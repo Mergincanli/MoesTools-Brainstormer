@@ -4,6 +4,7 @@ import { oval, rect } from '../../shape.js'
 import { skin } from '../../forms.js'
 import * as A from './armour.js'
 import { stencil } from './rolling.js'
+import { mastBase } from './us-sherman.js'
 
 export const models = {}
 const PI = Math.PI, M = A.M, lerp = (a, b, t) => a + (b - a) * t
@@ -65,7 +66,7 @@ export function pershingHull(k) {
     // the fender: flat on top, bent down at both ends, with a skirt along its outer edge
     const F = m([[3.13, 1.06], [3.06, 1.26], [2.93, 1.4], [2.72, 1.475], [2.3, 1.485], [1.8, 1.43], [-2.12, 1.42], [-2.5, 1.335], [-2.83, 1.155], [-3.05, .91], [-3.13, .73]]), a = HALF - .03, b = 1.757 * M
     k.one(() => skin(k, F.map(([z, y]) => [[a, y, z], [b, y, z], [b, y - .06, z - Math.sign(z) * .02], [a, y - .06, z - Math.sign(z) * .02]]), {}))
-    const S = m([[3.06, 1.03], [2.34, 1.09], [1.8, 1.14], [-1.75, 1.13], [-2.25, .95]]); k.at(b - .03, 0, 0, () => A.prism(k, [...F, ...S.reverse()], { w: .06, b: .02 })); const id = k.piece; A.on(k, [b, 1.28 * M, .98 * M], [1, 0, 0], () => k.at(0, .014, 0, () => stencil(k, 'USA 30119907', .2, { on: id })))
+    const S = m([[3.06, 1.03], [2.34, 1.09], [1.8, 1.14], [-1.75, 1.13], [-2.25, .95]]); k.at(b - .03, 0, 0, () => A.prism(k, [...F, ...S.reverse()], { w: .06, b: .02 })); const id = k.piece; A.on(k, [b, 1.29 * M, -.72 * M], [1, 0, 0], () => k.at(0, .014, 0, () => stencil(k, 'USA 30119907', .15, { on: id })))
     k.one(() => { for (const z of [2.0, .1, -1.6]) for (const y of [1.36, 1.28, 1.2]) k.at(b, y * M, z * M, () => X(k, [[.04, 0], [0, .04]], { n: 4 })) })
     k.one(() => { for (const z of [2.0, .1, -1.6]) A.on(k, [b + .002, 1.28 * M, z * M + .07], [1, 0, 0], () => { A.begin(k, 'ink'); k.quad([-.012, .004, .2], [.012, .004, .2], [.012, .004, -.2], [-.012, .004, -.2], [0, 1, 0]) }) })
   })
@@ -86,7 +87,7 @@ export function pershingDeck(k, { army, star } = {}) {
     // two lamps on the shoulder under a bent guard
     k.at(1.0 * M, 1.4 * M, 2.42 * M, () => { k.at(0, .02, 0, () => A.lamp(k, .16, { foot: .2, cover: s < 0 })); k.at(.3, .02, -.03, () => A.lamp(k, .1, { foot: .22 })); k.at(.14, .02, .02, () => A.lampGuard(k, .62, .62, .56)) })
     // the boxes
-    for (const [a, b] of s > 0 ? BOXES : [BOXES[0], [BOXES[1][0], 1.84]]) {
+    for (const [a, b] of BOXES) {
       const l = (b - a) * M, x0 = HALF, x1 = 1.63 * M, c = (x0 + x1) / 2, w = x1 - x0
       k.at(c, 1.41 * M, (a + b) / 2 * M, () => {
         k.box(w, .36, l, { foot: true, b: .03 }); k.at(.0, .35, 0, () => k.plate(rect(w + .05, l - .03, .03), .06, { b: .025 }))
@@ -104,15 +105,16 @@ export function pershingDeck(k, { army, star } = {}) {
     const s = Math.atan(.27); for (const [z, l] of [[-2.27, .4], [-2.68, .38]]) k.at(.56 * M, lerp(1.62, 1.42, (-z - 2.05) / .86) * M + .015, z * M, () => { A.louvre(k, .92 * M, l * M, { n: 6, cross: 0, rim: .06 }); k.at(.62, .06, 0, () => { A.brick(k, .4, .1, .22); k.at(.1, .09, .02, () => A.brick(k, .14, .1, .14)) }) }, [-s, 0, 0])
     k.at(.2, TOP, -1.94 * M, () => k.lathe([[.2, 0], [.18, .05], [0, .07]], { n: 12, m: 'main' }))
   })
-  // the exhaust: two pipes that end in one wide mouth over the back plate
+  // the back: a wide oval cover with bolts all round, through which the gears come out
+  A.on(k, [0, 1.06 * M, -2.885 * M], [0, -.096, -1], () => { k.plate(oval(.72 * M, .34 * M, 30), .07, { b: .03 }); k.one(() => { for (let i = 0; i < 26; i++) { const a = (i + .5) / 26 * PI * 2; k.at(Math.cos(a) * .67 * M, .07, Math.sin(a) * .295 * M, () => k.lathe([[.04, 0], [0, .045]], { n: 5 })) } }); k.at(.42 * M, .07, -.02, () => A.handle(k, .3, .09), [0, PI / 2, 0]) })
+  // the exhaust: two pipes that end in one wide mouth over that cover
   A.on(k, [0, 1.4 * M, -2.92 * M], [0, .06, -1], () => {
     k.mirror(() => k.at(.15, .1, -.06, () => k.lathe([[.2, -.42], [.23, -.1], [.2, .12], [.1, .2], [0, .22]], { axis: 'z', n: 12, soft: true })))
     k.at(0, .22, -.34, () => { k.plate(A.oblong(.8, .34, .15, 3), .24, { b: .04 }); k.at(0, .242, 0, () => k.plate(A.oblong(.64, .2, .09, 3), .01, { m: 'ink', b: 0 })) })
   })
   // the pintle, and the clamp for the barrel, standing up
   k.at(0, .72 * M, -2.93 * M, () => { k.box(.44, .3, .34, { b: .04 }); k.at(0, .02, -.24, () => k.lathe([[.07, -.05], [.15, -.05], [.15, .05], [.07, .05], [.07, -.05]], { n: 10, m: 'metal' })) })
-  k.at(0, 1.47 * M, -2.8 * M, () => { k.mirror(() => k.tube([[.44, -.04, 0], [.4, .2, 0], [.14, .34, 0]], .055, { n: 6, step: 2 })); k.at(0, .56, 0, () => k.lathe([[.17, -.07], [.25, -.07], [.25, .07], [.17, .07], [.17, -.07]], { axis: 'z', n: 14, hi: [2] })); k.at(.26, .6, 0, () => k.rod(.06, .2, { axis: 'y', n: 6, m: 'metal' })) })
-  A.on(k, [0, 1.12 * M, -2.9 * M], [0, .05, -1], () => A.cable(k, [[-1.2, .05, -.42], [-1.36, .07, .1], [-.9, .07, .5], [-.62, .07, .3]].map(([x, y, z]) => [x, y, z]), { r: .045, step: 3 }))
+  k.at(0, 1.51 * M, -2.5 * M, () => { k.mirror(() => k.tube([[.44, -.04, 0], [.4, .2, 0], [.14, .34, 0]], .055, { n: 6, step: 2 })); k.at(0, .56, 0, () => k.lathe([[.17, -.07], [.25, -.07], [.25, .07], [.17, .07], [.17, -.07]], { axis: 'z', n: 14, hi: [2] })); k.at(.26, .6, 0, () => k.rod(.06, .2, { axis: 'y', n: 6, m: 'metal' })) })
   k.at(1.22 * M, 1.42 * M + .03, 2.02 * M, () => A.tool(k, 'crank', .7))
 }
 
@@ -133,16 +135,16 @@ export function pershingTurret(k) {
   k.lathe([[.93 * M, -.03], [.93 * M, .12]], { n: 28, m: 'frame' })
   k.one(() => { A.shell(k, ROWS.map(r => { const h = row(r); return [...h, ...h.slice(1, -1).reverse().map(([x, y, z]) => [-x, y, z])] }), { soft: true }); k.at(-.66 * M, .42 * M, -.5 * M, () => k.lathe([[.4, -.5], [.72, -.3], [.8, 0], [.82, .45], [.86, .72], [.84, .8], [0, .8]], { n: 22, soft: true })) })
 }
-/** What is on it: cupola right, loader's hatch left, fan, periscopes, aerials, the heavy machine gun, spare links on the left, the rack with bags on the right, eyes. */
+/** What is on it: cupola right, loader's hatch left, fan, periscopes, the foot of the aerial, the heavy machine gun, spare links on the left, the rack with bags on the right, eyes. */
 export function pershingRoof(k, { army, star = .4 } = {}) {
   const R = z => roofAt(z) * M, at = (x, z, fn, r) => k.at(x * M, R(z), z * M, fn, r)
-  at(-.62, -.5, () => A.visionCupola(k, { r: .84 }), [0, 0, 0])
+  at(-.62, -.5, () => k.at(0, -.03, 0, () => A.visionCupola(k, { r: .84 }), [0, 0, 0], [1, .68, 1]))
   at(.46, -.55, () => { k.plate(oval(.6, .56, 22), .08, { b: .03 }); k.at(0, .07, 0, () => k.plate(oval(.5, .47, 22), .08, { b: .035 })); k.mirror(() => k.at(.18, .13, -.1, () => A.brick(k, .09, .09, .6))); k.at(0, .16, -.56, () => k.rod(.07, .66, { axis: 'x', n: 8, m: 'main' })); k.at(0, .15, .22, () => A.periscope(k, { s: .8, turning: false })) }, [0, .25, 0])
   at(.68, .02, () => A.mushroom(k, .25, .15)); at(-.62, .3, () => A.periscope(k, { s: 1.1, turning: false }), [.2, 0, 0]); at(.5, .28, () => A.periscope(k, { s: .95 }), [.2, 0, 0]); at(-.3, .34, () => k.at(0, 0, 0, () => A.brick(k, .06, .2, .2, { m: 'frame', foot: true })))
-  at(0, -1.2, () => A.browning(k, { h: .42 })); at(-.3, -1.62, () => A.aerial(k, 1.0)); at(.52, -1.2, () => A.aerial(k, 1.3))
+  at(0, -1.2, () => A.browning(k, { h: .42 })); at(.42, -1.5, () => mastBase(k))
   k.at(-.02, R(.42) - .02, .42 * M, () => A.liftEye(k, .1), [0, PI / 2, 0])
   // the canvas between turret and shield, in its bolted frame
-  k.at(0, .4 * M, .7 * M, () => { k.at(0, .02, 0, () => A.on(k, [0, 0, -.04], [0, 0, 1], () => { k.plate(A.oblong(1.5 * M, .8 * M, .22), .1, { b: .03 }); k.plate(A.oblong(1.36 * M, .7 * M, .2), .22, { m: 'trim', b: .04 }) })) })
+  k.at(0, .4 * M, .7 * M, () => { k.at(0, .02, 0, () => A.on(k, [0, 0, -.04], [0, 0, 1], () => { k.at(0, 0, -.05, () => { k.plate(A.oblong(1.5 * M, .74 * M, .22), .1, { b: .03 }); k.plate(A.oblong(1.36 * M, .66 * M, .2), .22, { m: 'frame', b: .04 }) }) })) })
   // left side: two racks with spare links and the handles below them
   const link = (k2, w, p) => { A.brick(k2, w, .12, p * .9, { m: 'frame' }); for (const s of [1, -1]) k2.at(s * w * .32, .07, 0, () => A.brick(k2, w * .2, .1, p * .7, { m: 'metal' })) }
   for (const [z, n] of [[-.62, 1], [-1.0, 1], [-1.34, 1]]) { const y = .46 * M, x = pershingWall(y, z * M), d = pershingWall(y, z * M - .2) - pershingWall(y, z * M + .2); A.on(k, [x, y, z * M], [1, .06, d / .4], () => { for (let i = 0; i < 4; i++) k.at(0, .1, (i - 1.5) * .27, () => k.one(() => link(k, .5, .27))); k.at(0, .04, .6, () => A.brick(k, .5, .1, .07)); k.at(0, .04, -.6, () => A.brick(k, .5, .1, .07)) }) }

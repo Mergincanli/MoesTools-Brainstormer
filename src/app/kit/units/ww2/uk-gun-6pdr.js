@@ -1,12 +1,23 @@
 // The 6-pounder and its American sister, the 57 mm M1, ready to fire: trails open, the crew away. All in metres inside real(); +X is the left of the gun, +Z its muzzle, y = 0 the ground.
 import { lerp } from '../../forms.js'
 import { flank, bar, bore, round, strap } from './uk-gun-17pdr.js'
-import { M, beam, box, gunTube, panel, pipe, put, real, rivets, roll, wheelLooks } from './rolling.js'
+import { M, beam, box, gunTube, panel, pipe, put, real, rivets, roll, tire } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI
 /** American olive drab, a little lighter than on a tank: a gun is small in its picture. */
 export const OLIVE = { main: '#69683f', frame: '#46463a', trim: '#a08a5a', panel: '#3a3b2c', metal: '#8a887a', rubber: '#353432', glow: '#ffc54a', accent: '#f2f0e4', ink: '#14140f', glass: '#b6d0d2' }
+
+const lx = (k, prof, o) => k.lathe(prof, { axis: 'x', n: 30, ...o })
+/** The American combat wheel of this gun: a bar tyre, a broad flat ring with ten bolts, a raised dish behind it with five half-moon hand holes at its edge and five nuts, a hub that stands far out with the ring of its pin. */
+export const wheel6 = (k, r, w) => {
+  const h = w / 2, q = r * .63; tire(k, r, w, { tread: 'bar', rim: .6, n: 24 }); lx(k, [[0, -h * .5], [q, -h * .74]], { m: 'frame' })
+  lx(k, [[q, h * .6], [q * 1.02, h * .82], [q * .97, h * .86], [q * .94, h * .74], [q * .7, h * .74], [q * .69, h * .4], [q * .66, h * .42], [q * .6, h * .62], [q * .5, h * .74], [q * .28, h * .8], [q * .27, h * .98], [q * .2, h * 1.02], [q * .185, h * 1.24], [q * .1, h * 1.3], [0, h * 1.3]], { m: 'main', hi: [1, 8] })
+  k.one(() => { for (let i = 0; i < 5; i++) { const a = (i + .5) / 5 * PI * 2; put(k, [h * .555, 0, 0], [1, 0, 0], () => k.at(0, 0, q * .62, () => k.plate([[-.17, .075], [-.135, -.02], [-.07, -.075], [.07, -.075], [.135, -.02], [.17, .075], [0, .1]].map(([x, y]) => [x * q, y * q]), h * .14, { m: 'ink', b: 0 })), [0, Math.cos(a), Math.sin(a)]) } })
+  k.one(() => { for (let i = 0; i < 10; i++) { const a = (i + .5) / 10 * PI * 2; k.at(h * .73, Math.cos(a) * q * .82, Math.sin(a) * q * .82, () => lx(k, [[r * .032, 0], [r * .03, r * .035], [r * .014, r * .038], [r * .012, r * .055], [0, r * .056]], { n: 6, m: 'metal' })) } })
+  k.one(() => { for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; k.at(h * .755, Math.cos(a) * q * .42, Math.sin(a) * q * .42, () => lx(k, [[r * .044, 0], [r * .04, r * .05], [r * .016, r * .054], [r * .014, r * .075], [0, r * .076]], { n: 6, m: 'metal' })) } })
+  k.at(h * 1.1, -q * .3, 0, () => lx(k, [[.016, -.006], [.028, -.006], [.028, .006], [.016, .006], [.016, -.006]], { n: 12, m: 'metal' }))
+}
 
 /** Where the bore lies at the trunnions of this carriage, and where they are. */
 export const BORE6 = { Y: .95, T: -.12 }
@@ -54,13 +65,15 @@ export function leg6(k, at, open, { l = 2.62, eye = false } = {}) {
     if (eye) { pipe(k, [[0, .06, l - .1], [0, .06, l + .12], [0, .0, l + .3], [0, -.03, l + .42]], .028, 'main', 10); k.at(0, -.035, l + .5, () => k.lathe([[.045, -.022], [.08, -.022], [.08, .022], [.045, .022], [.045, -.022]], { m: 'metal', n: 16 })) } else k.at(0, .03, l, () => k.lathe([[0, 0], [.03, 0], [.03, .06], [0, .065]], { axis: 'z', m: 'metal', n: 10 }))
   }, [0, PI - open, 0])
 }
-/** The carriage below: the axle, the fixed lower shield with an ear on each side, the curved bed the gun turns on, both legs. */
+/** The carriage below: the axle, the fixed lower shield with a short ear at the left and a tall wing at the right that stands out over the wheel, the curved bed the gun turns on, both legs. */
 export function carriage6(k, { open = .5 } = {}) {
   k.at(-.72, .395, 0, () => k.rod(.045, 1.44, { axis: 'x', m: 'main', n: 12 })); flank(k, 0, [[.2, .33], [.2, .55], [-.2, .55], [-.3, .5], [-.3, .4], [-.1, .33]], .62, { b: .014 })
   for (const s of [1, -1]) { k.at(s * .66, .395, 0, () => k.lathe([[0, -.03], [.1, -.03], [.1, .03], [0, .03]], { axis: 'x', m: 'main', n: 16, hi: [2] })); flank(k, s * .42, [[.16, .34], [.16, .5], [-.3, .62], [-.36, .6], [-.36, .4], [-.1, .33]], .26, { b: .012 }) }
-  k.mirror(s => leg6(k, [.4, .5, -.34], open, { eye: s > 0 }))
-  const z = y => .245 - (y - .3) * .06, P = [[-.665, .32], [-.675, .9], [-.655, .93], [-.53, .93], [-.5, .9], [-.48, .74], [-.44, .64], [-.38, .585], [.38, .585], [.44, .64], [.48, .74], [.5, .9], [.53, .93], [.655, .93], [.675, .9], [.665, .32]], q = panel(k, P.map(([x, y]) => [x, y, z(y)]), { out: [0, 0, 1], th: .012, hi: [2, 6, 7, 8, 12] })
-  for (const s of [1, -1]) { rivets(k, [s * .63, .86, z(.86)], [s * .63, .4, z(.4)], 4, q.n, .013); for (const x of [.57, .61]) pipe(k, [[s * x, .86, z(.86)], [s * x, .85, z(.86) + .025], [s * x, .78, z(.8) + .025], [s * x, .77, z(.77)]], .008, 'main', 5); k.at(s * .5, .36, .26, () => box(k, .06, .06, .04, { b: .008 })) }
+  k.mirror(s => leg6(k, [.4, .5, -.34], open, { eye: s < 0 }))
+  const z = y => .245 - (y - .3) * .06, P = [[-.665, .32], [-.675, .815], [-.7, .84], [-.9, .85], [-.925, .875], [-.93, 1.2], [-.91, 1.235], [-.81, 1.24], [-.79, 1.22], [-.535, .84], [-.49, .7], [-.44, .62], [-.38, .585], [.38, .585], [.44, .64], [.48, .74], [.5, .9], [.53, .93], [.655, .93], [.675, .9], [.665, .32]], q = panel(k, P.map(([x, y]) => [x, y, z(y)]), { out: [0, 0, 1], th: .012, hi: [6, 8, 12, 16] })
+  for (const s of [1, -1]) { rivets(k, [s * .64, .8, z(.8)], [s * .64, .4, z(.4)], 4, q.n, .013); if (s > 0) for (const x of [.57, .61]) pipe(k, [[s * x, .86, z(.86)], [s * x, .85, z(.86) + .025], [s * x, .78, z(.8) + .025], [s * x, .77, z(.77)]], .008, 'main', 5); k.at(s * .5, .36, .26, () => box(k, .06, .06, .04, { b: .008 })) }
+  // the angle iron that stiffens the tall wing
+  beam(k, [-.525, .46, z(.46) + .008], [-.845, 1.17, z(1.17) + .008], .034, .012, { b: .003 }); beam(k, [-.51, .467, z(.46) + .016], [-.83, 1.177, z(1.17) + .016], .008, .03, { b: 0 }); rivets(k, [-.555, .5, z(.5) + .014], [-.835, 1.12, z(1.12) + .014], 5, q.n, .012); for (const y of [.95, 1.12]) rivets(k, [-.885, y, z(y)], [-.885, y, z(y)], 1, q.n, .012)
   panel(k, [[.69, .33, .25], [.71, .27, .33], [-.71, .27, .33], [-.69, .33, .25]], { out: [0, 1, .6], th: .012, hi: [1] })
   // the bed: a box with a curved front, its lid, the pin and the hook for the ropes
   const arc = Array.from({ length: 9 }, (_, i) => { const x = lerp(-.36, .36, i / 8); return [x, .235 + .19 * (1 - (x / .36) ** 2)] }), body = [...arc, [.36, .1], [-.36, .1]]
@@ -93,7 +106,7 @@ export function layer6(k) {
   k.at(.33, 1.09, -.5, () => k.lathe([[0, 0], [.03, 0], [.034, .02], [.034, .06], [.022, .08], [.022, .3], [0, .3]], { axis: 'z', m: 'frame', n: 10, hi: [2] }))
 }
 /** The whole gun from its parts. looks: the wheel; gun: what gun6 takes. */
-export function build6(rig, { looks = wheelLooks.combat, gun = {}, up = .035, shield = {}, r = .4, w = .21 } = {}) {
+export function build6(rig, { looks = wheel6, gun = {}, up = .035, shield = {}, r = .4, w = .21 } = {}) {
   const { Y, T } = BORE6
   roll(rig, [[.8, 0, r, w]], (k, a, b) => looks(k, a, b), { steer: 99 }); rig.add('body', null, k => real(k, () => carriage6(k)))
   const tur = rig.node(null, [0, 0, 0]); rig.add('turret', tur, k => real(k, () => { shield6(k, shield); layer6(k) })); let end = 0
@@ -101,5 +114,5 @@ export function build6(rig, { looks = wheelLooks.combat, gun = {}, up = .035, sh
   rig.main = { ...g, mouth: [[0, (Y + Math.sin(up) * end) * M, (T + Math.cos(up) * end) * M]] }; return { tur }
 }
 
-// 57 mm M1: small and low, a slim bare barrel without a brake, a shield with a wavy edge and high corners, a second shield with two ears below, a round tube under the barrel with a domed cap, American combat wheels with fat tyres.
+// 57 mm M1: small and low, a slim bare barrel without a brake, a shield with a wavy edge and high corners, a second shield below with a short ear at the left and a tall wing over the right wheel, a round tube under the barrel with a domed cap, American combat wheels with fat tyres.
 models['us-gun-57mm-m1-towed'] = { family: 'uk-gun-6pdr', real: true, paint: OLIVE, build: rig => build6(rig) }

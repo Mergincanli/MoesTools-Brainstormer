@@ -3,8 +3,8 @@ import { rect } from '../../shape.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
 import { M, box, brick, panel, pipe, put, real } from './rolling.js'
 import { ribbon } from './people.js'
-import { crewman, openCase, spare } from './de-grw-34.js'
-import { YANK, yank } from './us-mortar.js'
+import { openCase, spare } from './de-grw-34.js'
+import { YANK, posed, yank } from './us-mortar.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t))
@@ -67,16 +67,16 @@ models['us-mg-browning-m1917'] = {
       tripod1917(spare(k)); k.at(0, W.y, 0, () => browning1917(k)); waterCan(k, [-.2, 0, .72], W.hose, { turn: .5 })
       clothBelt(k, [W.feed, [.11, .68, -.045], [.19, .6, -.035], [.26, .45, .02], [.31, .3, .1], [BOX[0], .165, BOX[2]]])
     }))
-    rig.add('turret', tur, k => real(k, () => crewman(k, yank({
-      net: true, pistol: true, at: [0, .115, -1.04], tip: -.12, lean: .22, look: .0, nod: .04,
-      legs: [{ at: [.25, .1, -.53], knee: [.5, 1, .1], toe: [.25, .42, 1] }, { at: [-.27, .1, -.48], knee: [-.5, 1, .1], toe: [-.25, .42, 1] }],
-      arms: [{ at: add(W.wheel, [.02, -.0, -.0]), bar: [1, 0, .1], back: [.0, -1, -.4], elbow: [.8, -.9, 0], r: 2.2 }, { at: W.grip, bar: [0, 1, .22], back: [-1, 0, -.1], elbow: [-.9, -.8, 0], r: 1.8, trigger: [.1, 1] }],
+    rig.add('turret', tur, k => real(k, () => posed(k, yank({
+      who: 'd', at: [0, .15, -.985], tip: -.05, lean: .56, look: .0, nod: .1,
+      legs: [{ foot: [.27, -.5], way: [.25, 1], heel: -.22, knee: [.4, 1, .1] }, { foot: [-.29, -.42], way: [-.3, 1], heel: -.3, knee: [-.45, 1, .1] }],
+      arms: [{ at: add(W.wheel, [.02, -.0, -.0]), bar: [-1, 0, .1], elbow: [.8, -.9, 0], r: 2.2 }, { at: W.grip, bar: [0, 1, .22], elbow: [-.9, -.8, 0], r: 1.8, trigger: [.1, 1] }],
     }))))
     rig.add('body', tur, k => real(k, () => {
-      crewman(k, yank({
-        clips: true, at: [.7, .29, -.22], turn: -.98, tip: .1, lean: .26, look: .1, nod: .14,
-        legs: [{ at: [.6, .106, .28], knee: [.4, 1, .4], toe: [-.25, -.05, 1] }, { down: [-1, .5], shin: [1, -.25] }],
-        arms: [{ at: [.285, .39, .055], bar: [.0, .3, 1], back: [.6, -1, 0], elbow: [.6, -1, .3], r: 1.7 }, { at: [.15, .645, -.04], bar: [0, 0, 1], back: [.3, -1, 0], elbow: [-.1, -1, -.6], r: 1.7 }],
+      posed(k, yank({
+        who: 'a', net: 'trim', at: [.72, .32, -.2], turn: -.98, tip: .1, lean: .4, look: -.98, nod: .3,
+        legs: [{ foot: [.56, .3], way: [-.4, 1], knee: [.2, 1, .5] }, { down: [-1, .35], shin: [1, -.25], dug: true }],
+        arms: [{ at: [.285, .39, .055], bar: [.0, .3, 1], elbow: [.6, -1, .3], r: 1.7 }, { at: [.15, .645, -.04], bar: [0, 0, 1], elbow: [-.1, -1, -.6], r: 1.7 }],
       }))
       k.at(...BOX, () => openCase(k, .275, .165, .1, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.022, .15], [.024, .132]]) q.at(0, y, z, () => foldedBelt(q, .25)) } }), [0, .15, 0]); k.at(.78, 0, .52, () => caliber30Box(k), [0, .9, 0]); k.at(-.62, 0, .02, () => caliber30Box(k), [0, 1.25, 0])
     }))

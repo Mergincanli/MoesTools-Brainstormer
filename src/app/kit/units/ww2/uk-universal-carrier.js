@@ -1,11 +1,12 @@
 // The British Universal Carrier: a low open box on short tracks, with the gunner's jutting box at the front left.
 import { rect } from '../../shape.js'
 import { aerial, bedroll, gear, tool, wrapMark } from './armour.js'
-import { M, beam, bent, box, brick, headlamp, kit, pack, painted, panel, pipe, put, real, rivets, seam, steeringWheel, stencil } from './rolling.js'
+import { M, beam, bent, box, brick, headlamp, kit, pack, painted, panel, pipe, put, real, rivets, seam, steeringWheel } from './rolling.js'
+import { bridgeClass, serial } from './uk-cromwell.js'
 
 export const models = {}
 /** The brown the army painted its vehicles in from 1941 on, with khaki canvas; red is for the signs of the units. */
-export const UK = { main: '#655d40', frame: '#3a372d', trim: '#94835a', panel: '#a2412f', metal: '#7d776b', rubber: '#312f2d', glow: '#fff0c4', accent: '#f2efe2', ink: '#14130f', glass: '#d3e4de' }
+export const UK = { main: '#655d40', frame: '#3a372d', trim: '#94835a', panel: '#a2412f', metal: '#7d776b', rubber: '#312f2d', glow: '#f0b400', accent: '#f2efe2', ink: '#14130f', glass: '#d3e4de' }
 const PI = Math.PI, X = .985, TAIL = -1.27
 const ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2) }
 /** A wheel's outline around the X axis. */
@@ -80,7 +81,9 @@ export function carrierHull(k) {
   // the driver's plate at the right
   ids.front = panel(k, [[.06, 1.35, .9], [.06, .97, .9], [-X, .97, .9], [-X, 1.35, .9]], { out: [0, 0, 1], hi: [3], th: .016 }).id; rivets(k, [.0, 1.31, .9], [-.93, 1.31, .9], 8, [0, 0, 1], .012); rivets(k, [-X + .04, 1.25, .9], [-X + .04, 1.03, .9], 3, [0, 0, 1], .012)
   k.at(-.33, 1.215, .912, () => { k.at(0, 0, 0, () => k.plate([[-.13, -.045], [-.09, .045], [.09, .045], [.13, -.045]].map(([x, z]) => [x, -z]), .018, { b: .004 }), [PI / 2, 0, 0]); k.at(0, -.012, .02, () => brick(k, .15, .012, .004, { m: 'ink' })) }); k.at(-.33, 1.07, .935, () => box(k, .25, .1, .05, { b: .01 }))
-  k.at(-.74, 1.14, 1.03, () => { headlamp(k, .1, { foot: .045 }); for (const s of [1, -1]) pipe(k, [[s * .135, -.15, -.02], [s * .135, .04, -.02]], .012, 'main', 5) })
+  // on the right fender the can of water in its frame, on the left one the lamp between its two rods
+  k.at(-.855, 1.0, 1.02, () => { k.at(0, .165, 0, () => box(k, .22, .28, .16, { b: .01 })); k.at(.05, .31, 0, () => k.lathe([[.026, 0], [.026, .025], [0, .027]], { n: 8, m: 'metal' })); pipe(k, [[-.08, .3, 0], [-.07, .34, 0], [-.01, .34, 0], [0, .3, 0]], .01, 'metal', 5); k.at(0, .02, 0, () => box(k, .27, .03, .2, { b: .004 })); for (const x of [.12, -.12]) for (const z of [.088, -.088]) k.at(x, .16, z, () => brick(k, .025, .3, .012)); for (const y of [.12, .24]) k.at(0, y, .09, () => brick(k, .25, .02, .012)) })
+  k.at(.862, 1.15, 1.23, () => { headlamp(k, .1, { foot: .045 }); for (const s of [1, -1]) pipe(k, [[s * .135, -.15, -.02], [s * .135, .04, -.02]], .012, 'main', 5) })
   // the gunner's box: a plate that turns out on each side, the front with its window, the hood above it. It rises to the front
   const A = [.06, .9], B = [.35, 1.25], C = [.76, 1.25], D = [X, .9], low = .93, W = [.475, .635], win = [1.09, 1.33], top = 1.57
   const inner = panel(k, [[A[0], 1.35, A[1]], [A[0], low, A[1]], [B[0], low, B[1]], [B[0], top, B[1]]], { from: [.55, 1.2, .9], hi: [3], th: .016 }), outer = panel(k, [[D[0], 1.35, D[1]], [D[0], low, D[1]], [C[0], low, C[1]], [C[0], top, C[1]]], { from: [.55, 1.2, .9], hi: [3], th: .016 }); ids.inner = inner.id
@@ -88,7 +91,7 @@ export function carrierHull(k) {
   k.at((B[0] + C[0]) / 2, top, 1.245, () => box(k, C[0] - B[0], .016, .03, { b: .004 })); for (const x of [B[0] + .045, C[0] - .045]) rivets(k, [x, 1.5, 1.25], [x, 1.0, 1.25], 5, [0, 0, 1], .012)
   const h0 = W[0] - .06, h1 = W[1] + .06; panel(k, [[h0, 1.565, 1.27], [h1, 1.565, 1.27], [h1, 1.33, 1.375], [h0, 1.33, 1.375]], { out: [0, .4, 1], th: .014, hi: [2] }); for (const x of [h0 + .007, h1 - .007]) panel(k, [[x, 1.56, 1.265], [x, 1.33, 1.37], [x, 1.33, 1.25], [x, 1.56, 1.25]], { out: [x > .55 ? 1 : -1, 0, 0], th: .014 })
   put(k, [.215, 1.26, 1.087], inner.n, () => { k.at(0, .01, 0, () => box(k, .2, .02, .075, { b: .005 })); k.at(0, .022, -.004, () => brick(k, .14, .004, .014, { m: 'ink' })) }); for (const t of [.12, .88]) rivets(k, [A[0] + (B[0] - A[0]) * t, 1.32 + t * .18, A[1] + (B[1] - A[1]) * t], [A[0] + (B[0] - A[0]) * t, 1.02, A[1] + (B[1] - A[1]) * t], 4, inner.n, .012)
-  put(k, [.872, 1.22, 1.075], outer.n, () => { k.at(0, .01, 0, () => box(k, .2, .02, .26, { b: .006 })); k.one(() => { for (let i = 0; i < 4; i++) k.at(0, .024, -.09 + i * .06, () => brick(k, .16, .008, .012, { m: 'ink' })) }) })
+  put(k, [.872, 1.3, 1.075], outer.n, () => { k.at(0, .01, 0, () => box(k, .2, .02, .075, { b: .005 })); k.at(0, .022, -.004, () => brick(k, .14, .004, .014, { m: 'ink' })) }); for (const t of [.12, .88]) rivets(k, [D[0] + (C[0] - D[0]) * t, 1.32 + t * .18, D[1] + (C[1] - D[1]) * t], [D[0] + (C[0] - D[0]) * t, 1.05, D[1] + (C[1] - D[1]) * t], 4, outer.n, .012)
   return ids
 }
 /** What you see from above: two seats and the wheel in front, the wall behind them with the radiator, the engine under its cover in the middle, a deep well on each side of it. */
@@ -123,26 +126,27 @@ export const beltBox = (k, m = 'main') => { k.at(0, .105, 0, () => box(k, .13, .
 /** The tripod of the Vickers folded for the road, along Z. */
 export const tripod = k => { for (const s of [1, -1]) pipe(k, [[s * .03, .05, .1], [s * .07, .04, .62]], .024, 'main', 7); pipe(k, [[0, .05, .06], [0, .03, -.5]], .026, 'main', 7); k.at(0, .06, .06, () => { k.lathe([[0, -.05], [.075, -.05], [.075, .03], [.05, .05], [.05, .12], [0, .12]], { n: 12, hi: [2] }); k.at(0, .13, 0, () => box(k, .1, .05, .09, { b: .01 })) }); for (const [x, z] of [[.07, .63], [-.07, .63], [0, -.52]]) k.at(x, .035, z, () => box(k, .07, .02, .08, { m: 'metal', b: .005 })) }
 
-const sign = (k, at, n, w, h, m, text, th = .1) => put(k, at, n, () => { k.at(0, .003, 0, () => brick(k, w, .005, h, { m, low: false })); k.at(0, .006, 0, () => stencil(k, text, th, { on: k.piece })) })
+const sign = (k, at, n, w, h, m, text, th = .1) => put(k, at, n, () => { k.at(0, -.012, 0, () => brick(k, w, .036, h, { m, low: false })); k.at(0, .006, 0, () => serial(k, text, th, { on: k.piece })) })
 /** The hull, what is in it, its number and the sign of its unit. */
-function common(k, { number, sq }) {
-  const q = carrierHull(k); carrierInside(k); for (const [s, id] of [[1, q.left2], [-1, q.right2]]) put(k, [s * X, 1.16, .59], [s, 0, 0], () => stencil(k, number, .1, { on: id })); sign(k, [-.4, .62, 1.7], [0, -.27, 1], .22, .2, 'panel', sq)
+function common(k, { number, sq, ground = 'panel' }) {
+  const q = carrierHull(k); carrierInside(k); for (const [s, id] of [[1, q.left2], [-1, q.right2]]) put(k, [s * X, 1.16, .59], [s, 0, 0], () => serial(k, number, .1, { on: id })); sign(k, [-.82, .92, 1.804], [0, .62, .785], .24, .17, ground, sq); put(k, [-.4, .62, 1.7], [0, -.27, 1], () => bridgeClass(k, '5', .085, { on: q.nose }))
   return q
 }
 const colours = { family: 'uk-universal-carrier', real: true, paint: UK }
 
-// Bren carrier: knee-high open box on two short tracks, the gunner's tall box with its window at the front left, the driver's low plate beside it; a slim light machine gun with its curved magazine looks out of the window. Blankets, packs and a tool or two hang on it.
+// Bren carrier: knee-high open box on two short tracks, the gunner's tall box with its window at the front left, the driver's low plate beside it; the one lamp on the left, a can of water on the right; a slim light machine gun with its curved magazine looks out of the window. Blankets, packs and a tool or two hang on it.
 models['uk-carrier-universal-bren'] = {
   ...colours,
   build(rig) {
     const P = [.555, 1.2, 1.2]; carrierGear(rig)
     rig.add('body', null, k => real(k, () => {
-      const q = common(k, { number: '58643', sq: '55' })
+      const q = common(k, { number: 'T58643', sq: '57' })
       for (const [s, id] of [[1, q.left], [-1, q.right]]) kit(k, [s * X, 1.17, -.24], [s, 0, 0], () => painted(k, id, () => wrapMark(k, 'uk', .18 * M)))
       // the crew's things: a rolled sheet on the front deck, blankets, packs and boxes in the wells, more packs hung over the sides, the tube for smoke bombs, the aerial of the wireless
       kit(k, [-.32, .93, 1.22], [0, 1, .12], () => bedroll(k, 1.0, .16)); k.at(.47, .86, -.78, () => pack(k, .3, .34, .42)); k.at(.46, .49, -.2, () => box(k, .28, .56, .4, { b: .014 })); k.at(-.46, .49, -.35, () => box(k, .28, .6, .5, { b: .014 })); k.at(-.77, .86, -.95, () => pack(k, .34, .36, .46)); k.at(.78, .86, -.25, () => { box(k, .3, .5, .55, { b: .012 }) }); kit(k, [.04, 1.43, -.9], [0, 1, 0], () => bedroll(k, .95, .16))
       for (const z of [-.62, -.98]) k.at(-X - .06, 1.05, z, () => pack(k, .3, .32, .09), [0, -PI / 2, 0]); k.at(X + .06, 1.12, -1.03, () => pack(k, .3, .3, .09), [0, PI / 2, 0]); kit(k, [X + .01, .98, -.7], [1, 0, 0], () => tool(k, 'shovel', .7), [0, 0, 1])
-      k.at(-X - .03, 1.4, .1, () => { box(k, .06, .12, .1, { b: .01 }); k.at(-.04, .02, 0, () => { k.lathe([[0, -.1], [.058, -.1], [.058, .2], [.05, .205], [.05, .12]], { axis: 'z', m: 'frame', n: 12, hi: [2] }); k.lathe([[.05, .19], [0, .19]], { axis: 'z', m: 'ink', n: 10 }) }, [-.6, -.25, 0]) })
+      // the smoke tube, nearly upright, on the outer edge of the gunner's box
+      k.at(.8, 1.4, 1.235, () => { k.at(0, .02, .02, () => box(k, .07, .2, .05, { b: .008 })); k.at(0, .03, .085, () => { k.lathe([[0, -.13], [.03, -.13], [.03, -.06], [.052, -.03], [.052, .16], [.062, .175], [.062, .2], [.05, .2]], { m: 'main', n: 12, hi: [5] }); k.lathe([[.05, .195], [0, .19]], { m: 'ink', n: 10 }) }, [.16, 0, 0]) })
       k.at(-X - .02, 1.33, TAIL + .1, () => box(k, .05, .14, .1, { b: .01 })); kit(k, [-X - .04, 1.4, TAIL + .1], [0, 1, 0], () => aerial(k, 1.9, { r: .022 }))
     }))
     const g = rig.node(null, P.map(x => x * M)); rig.main = { ...rig.add('main', g, k => real(k, () => bren(k))), mouth: [[0, 0, .64 * M]] }
@@ -174,7 +178,7 @@ models['uk-carrier-universal-vickers'] = {
   build(rig) {
     const Z = -.24, P = [0, 1.42 + PIN, Z]; carrierGear(rig)
     rig.add('body', null, k => real(k, () => {
-      common(k, { number: '27916', sq: '64' }); k.at(0, 1.42, Z, () => stand(k))
+      common(k, { number: 'T27916', sq: '64', ground: 'ink' }); k.at(0, 1.42, Z, () => stand(k))
       // two rows of belt tins in a frame at the back of each shelf, a seat with packs and blankets in each well
       for (const s of [1, -1]) {
         for (let i = 0; i < 5; i++) k.at(s * .79, 1.095, -1.17 + i * .145, () => beltBox(k), [0, PI / 2, 0]); k.at(s * .79, .975, -.88, () => box(k, .3, .21, .71, { b: 0 }))
@@ -186,7 +190,7 @@ models['uk-carrier-universal-vickers'] = {
       k.at(-.79, .87, -.12, () => { k.at(0, .13, 0, () => box(k, .26, .26, .16, { b: .016 })); for (const s of [1, -1]) k.at(0, .13, s * .082, () => { for (const a of [.8, -.8]) k.at(0, 0, 0, () => brick(k, .32, .014, .008), [0, 0, a]) }); k.at(.08, .26, 0, () => k.lathe([[.032, 0], [.032, .03], [0, .032]], { n: 9, m: 'metal' })); pipe(k, [[-.09, .26, 0], [-.08, .31, 0], [.0, .31, 0], [.01, .26, 0]], .01, 'metal', 5) })
       pipe(k, [[0, 1.49, Z], [-.1, 1.455, Z + .02], [-.22, 1.42, Z + .05], [-.36, 1.3, Z + .08], [-.52, 1.24, Z + .1], [-.66, 1.26, Z + .12], [-.71, 1.17, Z + .12]], .015, 'rubber', 6)
       // in front: the spare wheel, the rolled sheet with a shovel on it; behind: a bin with the net on top
-      put(k, [-.33, 1.0, 1.15], [0, .9, .4], () => k.at(0, .045, 0, () => carrierWheel(k, .25), [0, 0, PI / 2])); kit(k, [0, .885, 1.52], [0, 1, .28], () => bedroll(k, 1.85, .165)); kit(k, [.05, 1.06, 1.585], [0, 1, .5], () => tool(k, 'shovel', 1.25), [1, 0, 0])
+      put(k, [-.33, 1.0, 1.15], [0, .9, .4], () => k.at(0, .045, 0, () => carrierWheel(k, .25), [0, 0, PI / 2])); kit(k, [0, .885, 1.52], [0, 1, .28], () => bedroll(k, 1.85, .165)); kit(k, [-.12, 1.06, 1.585], [0, 1, .5], () => tool(k, 'shovel', 1.0), [1, 0, 0])
       k.at(0, 1.0, -1.42, () => { box(k, .58, .3, .27, { b: .012 }); k.at(0, .1, 0, () => brick(k, .586, .01, .276, { m: 'ink' })) }); kit(k, [0, 1.15, -1.42], [0, 1, 0], () => bedroll(k, .92, .17))
     }))
     const tur = rig.node(null, P.map(x => x * M)), g = rig.node(tur, [0, 0, 0], [-.17, 0, 0])

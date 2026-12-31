@@ -3,7 +3,8 @@ import { rect } from '../../shape.js'
 import { lerp, sub, unit } from '../../forms.js'
 import { M, box, brick, pipe, put, real } from './rolling.js'
 import { ammoBelt, guns } from './people.js'
-import { crewman, landser, openCase, spare } from './de-grw-34.js'
+import { chickenWire, helmetBand } from './de-dress.js'
+import { figure, landser, spare } from './de-grw-34.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t))
@@ -48,33 +49,42 @@ export function lafette42(k, { m = 'panel', steel = 'metal', pad = 'frame', sigh
 }
 /** The steel box for 300 rounds of the MG 34 and MG 42, closed, with its handle; it stands along X. */
 export const beltBox = (k, { m = 'rubber' } = {}) => { k.at(0, .09, 0, () => { box(k, .35, .18, .095, { m, b: .008 }); k.at(0, .078, 0, () => box(k, .36, .03, .105, { m, b: .006 })); for (const s of [1, -1]) for (const x of [-.09, .09]) k.at(x, -.02, s * .048, () => box(k, .1, .09, .006, { m, b: .002 })) }); pipe(k, [[-.05, .183, 0], [-.045, .205, 0], [.045, .205, 0], [.05, .183, 0]], .006, 'metal', 6); k.at(.178, .13, 0, () => box(k, .012, .07, .03, { m: 'metal', b: .002 })) }
-/** The same box open, the ends of a belt folded in it. */
-export const openBeltBox = (k, { m = 'rubber' } = {}) => openCase(k, .35, .165, .1, { m, inner: 'metal', lid: 2.3, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.02, .15], [.024, .13]]) q.at(0, y, z, () => { brick(q, .32, .012, .03, { m: 'metal' }); q.one(() => { for (let i = 0; i < 13; i++) q.at(-.15 + i * .025, .008, 0, () => q.lathe([[.0085, -.034], [.0085, .012], [.004, .02], [0, .036]], { axis: 'z', n: 5, m: 'trim' })) }) }) } })
+/** The same box open, as it stands beside the gun: its narrow lid hangs on a short end and lies folded back on the ground, the belt lies in folds, the rounds across the box. */
+export const openBeltBox = (k, { m = 'rubber' } = {}) => {
+  const w = .35, h = .165, l = .1, t = .008; k.at(0, t / 2, 0, () => brick(k, w, t, l, { m: 'metal' })); for (const s of [1, -1]) { k.at(s * (w - t) / 2, h / 2, 0, () => brick(k, t, h, l, { m })); k.at(0, h / 2, s * (l - t) / 2, () => brick(k, w, h, t, { m })); for (const x of [-.09, .09]) k.at(x, h * .45, s * .052, () => brick(k, .1, .09, .005, { m })) }
+  k.at(-w / 2 - .006, h * .78, 0, () => brick(k, .012, .06, .03, { m: 'metal' })); for (const [z, y] of [[-.02, .15], [.024, .13]]) k.at(0, y, z, () => { brick(k, w * .94, .012, .03, { m: 'metal' }); k.one(() => { for (let i = 0; i < 13; i++) k.at(-.15 + i * .025, .008, 0, () => k.lathe([[.0085, -.034], [.0085, .012], [.004, .02], [0, .036]], { axis: 'z', n: 5, m: 'trim' })) }) })
+  k.at(w / 2, h - .004, 0, () => { k.at(w / 2 + .01, .006, 0, () => { brick(k, w, .012, l + .006, { m: 'metal' }); k.at(0, -.012, 0, () => brick(k, w + .006, .014, l + .01, { m })); k.one(() => { for (const s of [1, -1]) k.at(0, .012, s * l * .5, () => brick(k, w, .016, .006, { m })) }) }) }, [0, 0, -.44])
+}
 /** The case for spare barrels, lying along Z: a half round trough of sheet metal with a hinge, its strap around it. */
 export const barrelCase = (k, { m = 'panel', l = .64 } = {}) => { k.at(0, .042, 0, () => { k.lathe([[0, -l / 2], [.036, -l / 2], [.042, -l / 2 + .008], [.042, l / 2 - .008], [.036, l / 2], [0, l / 2]], { axis: 'z', m, n: 12, hi: [1, 3] }); k.at(-.042, 0, 0, () => box(k, .01, .014, l * .96, { m, b: .002 })); k.one(() => { for (const z of [-.6, 0, .6]) k.at(0, 0, z * l / 2, () => k.lathe([[.043, -.012], [.046, -.009], [.046, .009], [.043, .012]], { axis: 'z', m: 'frame', n: 12 })) }) }) }
 
-// The MG 42 as a heavy gun: a square jacket with long slots, a cone at the muzzle and a wooden butt, on a folding tripod with one leg in front that wears two leather cushions, two long legs behind and a post with a periscope. The gunner sits behind it, the loader lies at its left and guides the belt.
+// The MG 42 as a heavy gun: a square jacket with long slots, a cone at the muzzle and a wooden butt, on a folding tripod with one leg in front that wears two leather cushions, two long legs behind and a post with a periscope.
+// A machine gun company in the summer of 1944: the gunner sits behind it with his eye at the periscope, the elbows on his thighs, a hand on the wheel for the height and one on the trigger. The loader kneels at its left in rolled sleeves and lifts the belt out of its box into the feed.
 models['de-mg-42-tripod'] = {
   family: 'de-mg-team', real: true,
-  paint: { main: '#7d836c', panel: '#b0945a', trim: '#d0a24a', frame: '#7c4a2c', metal: '#3f4144', rubber: '#5f6656', glow: '#fff0c4', accent: '#dfae88', ink: '#15120f', glass: '#d6e4df' },
+  paint: { main: '#767b69', panel: '#626652', trim: '#bd9f5e', frame: '#7a482c', metal: '#38393b', rubber: '#8a7d6c', glow: '#fff0c4', accent: '#d9a986', ink: '#15120f', glass: '#d6e4df' },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), G = LAFETTE.gun, f = LAFETTE.feed, BOX = [.5, 0, .3], out = ({ pack = 'rubber', ...o }) => landser({ gaiters: pack, bags: pack, ...o })
+    const tur = rig.node(null, [0, 0, 0]), G = LAFETTE.gun, f = LAFETTE.feed, BOX = [.46, 0, .36]
+    // the belt: out of the box, over the left hand of the loader, through his right one into the feed
+    const way = [f, [.1, .615, .155], [.19, .6, .18], [.27, .6, .22], [.33, .54, .26], [.38, .4, .3], [.42, .24, .34], [BOX[0], .15, BOX[2]]]
     const g = rig.add('main', tur, k => real(k, () => {
-      lafette42(spare(k)); k.at(...G, () => inCm(k, () => guns.mg42.draw(k, { legs: 'shut' })))
-      inCm(k, () => ammoBelt(k, [f, [.12, .62, .15], [.22, .53, .16], [.32, .36, .2], [.42, .22, .27], [BOX[0], .15, BOX[2]]].map(p => p.map(v => v * 100)), { step: 2.6, l: 7.4, side: -1 }))
+      lafette42(spare(k), { m: 'trim', pad: 'frame' }); k.at(...G, () => inCm(k, () => guns.mg42.draw(k, { legs: 'shut' })))
+      inCm(k, () => ammoBelt(k, way.map(p => p.map(v => v * 100)), { step: 2.6, l: 7.4, side: -1 }))
     }))
-    rig.add('turret', tur, k => real(k, () => crewman(k, out({
-      pistol: true, at: [.0, .115, -.83], tip: -.1, lean: .5, look: .05, nod: .06, long: .7,
-      legs: [{ at: [.56, .1, -.36], knee: [.6, 1, .1], toe: [.35, .12, 1] }, { at: [-.56, .1, -.34], knee: [-.6, 1, .1], toe: [-.35, .12, 1] }],
-      arms: [{ at: LAFETTE.wheel, bar: [.35, .1, -1], back: [1, .3, .3], elbow: [1, -.7, 0], r: 3.4 }, { at: add(LAFETTE.trigger, [0, -.005, 0]), bar: [0, 1, .16], back: [-1, 0, -.2], elbow: [-1, -.7, 0], r: 1.7 }],
+    rig.add('turret', tur, k => real(k, () => figure(k, landser({
+      who: 'c', beard: .6, moustache: true, rank: 2, ammo: 'mg', dress: (q, H) => helmetBand(q, H, { leaves: null }), hung: { spade: false, tin: false, swing: -.5 },
+      at: [.085, .125, -.665], tip: -.05, lean: 1.02, side: -.1, twist: .05, look: -.02, nod: .06, floor: 0,
+      legs: [{ at: [.56, .106, -.3], knee: [.5, 1, .1], toe: [.4, 0, 1] }, { at: [-.55, .106, -.27], knee: [-.5, 1, .1], toe: [-.4, 0, 1] }],
+      arms: [{ at: LAFETTE.wheel, bar: [.35, .1, -1], elbow: [1, -.8, 0], r: 3.4 }, { at: add(LAFETTE.trigger, [0, -.005, 0]), bar: [0, 1, .16], elbow: [-1, -.8, 0], r: 1.7, way: 'trigger' }],
     }))))
     rig.add('body', tur, k => real(k, () => {
-      crewman(k, out({
-        at: [.74, .135, -.58], turn: -.28, tip: 1.48, lean: 1.12, twist: .1, look: -.35, nod: -.02, long: .7, bags: null, dress: null,
-        legs: [{ at: [1.24, .085, -.96], knee: [1, -.12, .7], toe: [.8, -.1, -1] }, { at: [.84, .085, -1.32], knee: [-.8, -.2, .3], toe: [-.45, -.1, -1] }],
-        arms: [{ at: [.52, .185, .27], bar: [1, -.1, .1], back: [.2, 1, -.4], elbow: [1, -.6, 0], r: 1.6 }, { at: [.27, .43, .165], bar: [0, .2, 1], back: [.5, -1, 0], elbow: [-.3, -1, .2], r: 2.4 }],
+      figure(k, landser({
+        who: 'd', beard: .4, rolled: true, dress: (q, H) => chickenWire(q, H), hung: { bottle: false },
+        at: [.72, .33, .02], turn: -1.15, tip: .1, lean: .3, twist: .1, look: .12, nod: .16,
+        legs: [{ at: [.36, .106, .1], knee: [-.6, 1, .2], toe: [-1, 0, .3] }, { down: [-.8, .4], shin: [1, -.2], dug: true }],
+        arms: [{ at: [.31, .555, .235], bar: [0, .3, 1], elbow: [.6, -1, .3], r: 1.5, way: 'open' }, { at: [.15, .6, .17], bar: [0, .2, 1], elbow: [.2, -1, -.6], r: 1.6 }],
       }))
-      k.at(...BOX, () => openBeltBox(k), [0, .1, 0]); k.at(.86, 0, .2, () => beltBox(k), [0, .6, 0]); k.at(-.6, 0, .2, () => barrelCase(k), [0, .2, 0])
+      k.at(...BOX, () => openBeltBox(k, { m: 'panel' }), [0, .1, 0]); k.at(.9, 0, .42, () => beltBox(k, { m: 'panel' }), [0, .6, 0]); k.at(-.7, 0, .34, () => barrelCase(k, { m: 'panel' }), [0, .12, 0])
     }))
     rig.main = { ...g, mouth: [[0, G[1] * M, (G[2] + .86) * M]] }
     return { tur }

@@ -106,7 +106,6 @@ export function arc(k, [r0, r1], [z0, z1], [a0, a1], { m = 'main', n = 6, axis =
 }
 
 // ================================================================ camouflage and the ridged paste
-const SUN = unit([-.5, .92, .34])
 const hash = (i, j, l, s) => { let h = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(l, 2147483647) ^ Math.imul(s, 1274126177); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967295 }
 const noise3 = (x, y, z, s) => { const i = Math.floor(x), j = Math.floor(y), l = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j), w = f(z - l), q = (a, b, c) => hash(i + a, j + b, l + c, s); return lerp(lerp(lerp(q(0, 0, 0), q(1, 0, 0), u), lerp(q(0, 1, 0), q(1, 1, 0), u), v), lerp(lerp(q(0, 0, 1), q(1, 0, 1), u), lerp(q(0, 1, 1), q(1, 1, 1), u), v), w) }
 /** Camouflage of large patches with a soft outline. size: how wide one is, cover: how much of the paint it takes (0..1), long: stretched along Z, seed: another pattern. m: its colour. */
@@ -125,7 +124,7 @@ export function coat(k, { camo = [], paste = false, off = [0, 0, 0] } = {}, fn) 
   /** What of the corner list T lies where f > 0. */
   const cut = (T, f) => { const out = [], d = T.map(f); T.forEach((a, i) => { const j = (i + 1) % T.length, b = T[j]; if (d[i] > 0) out.push(a); if (d[i] > 0 !== d[j] > 0) out.push(mid(a, b, d[i] / (d[i] - d[j]))) }); return out }
   const lift = (a, h) => { const l = Math.hypot(...a.n) || 1; return a.p.map((v, i) => v + a.n[i] / l * h) }
-  const emit = (T, slot, h, tilt, hi) => { k.s = slot; const N = tilt ? T.map(a => { const l = Math.hypot(...a.n) || 1; return [a.n[0] / l, a.n[1] / l + tilt, a.n[2] / l] }) : T.map(a => a.n); for (let i = 1; i + 1 < T.length; i++) draw.call(k, lift(T[0], h), lift(T[i], h), lift(T[i + 1], h), [N[0], N[i], N[i + 1]], [T[0].k, T[i].k, T[i + 1].k], hi) }
+  const emit = (T, slot, h, tilt, hi) => { k.s = slot; const e = k.m.elements, q = Math.hypot(e[1], e[5], e[9]) || 1, N = tilt ? T.map(a => { const l = Math.hypot(...a.n) || 1; return a.n.map((v, i) => v / l + tilt * e[1 + i * 4] / q) }) : T.map(a => a.n); for (let i = 1; i + 1 < T.length; i++) draw.call(k, lift(T[0], h), lift(T[i], h), lift(T[i + 1], h), [N[0], N[i], N[i + 1]], [T[0].k, T[i].k, T[i + 1].k], hi) }
   const PROBE = []; for (let i = 0; i <= 4; i++) for (let j = 0; i + j <= 4; j++) PROBE.push([i / 4, j / 4, 1 - (i + j) / 4])
   const spread = (T, layer, h, tilt, hi, deep = 0) => {
     const f = a => layer.f(...a.q), E = [0, 1, 2].map(i => Math.hypot(...sub(T[i].q, T[(i + 1) % 3].q))), l = Math.max(...E), g = layer.grain
@@ -151,8 +150,8 @@ export function coat(k, { camo = [], paste = false, off = [0, 0, 0] } = {}, fn) 
     camo.forEach((l, i) => (thin ? along : spread)(T, l, .004 * (i + 1), 0, hi))
     if (paste && !hi) {
       const F = cross(sub(T[1].q, T[0].q), sub(T[2].q, T[0].q)), A = Math.hypot(...F), y = T.map(t => t.q[1]), lo = Math.min(...y), up = Math.max(...y), e = .29
-      const tilt = dot(unit(w.set(...N[0]).transformDirection(k.m).toArray()), SUN) > .15 ? -.5 : .42 // dark grooves in the light, light ridges in the shade
-      if (A > .5 && Math.abs(F[1]) / A < .72 && up - lo > .3) for (let i = Math.ceil(lo / e); i * e < up; i++) {
+      const tilt = -.5 // grooves that look down a little: dark wherever light falls on the wall
+      if (A > .2 && Math.abs(F[1]) / A < .72 && up - lo > .3) for (let i = Math.ceil(lo / e); i * e < up; i++) {
         const P = cut(cut(T, t => t.q[1] - i * e), t => i * e + .12 - t.q[1]); if (P.length < 3) continue
         const h = .004 * (camo.length + 1); emit(P, main, h, tilt, 0); camo.forEach((l, q) => along(P, l, h + .003 * (q + 1), tilt, 0))
       }
@@ -210,27 +209,27 @@ export function gear(rig, { half, w, pitch, in: t = .06, link, road, sprocket, i
 const lx = (k, prof, o) => k.lathe(prof, { axis: 'x', n: 16, ...o })
 /** Bolts in a circle on the face of a wheel. */
 export const studs = (k, n, R, x, r = .045, m = 'main', from = 0) => k.one(() => ring(n, a => k.at(x, Math.cos(a) * R, Math.sin(a) * R, () => lx(k, [[r * 1.1, 0], [0, r * 1.1]], { n: 4, m })), from))
-/** A flat dish with a rubber tyre: Tiger I (tyre .13), Panther (rim: 16 bolts), half-tracks. x: where it sits, th: how thick, partner: the x of its twin on the same axle (only where you can see it). */
-export function dish(k, r, { x = 0, th = .15, tyre = .13, deep = .05, bolts = 6, rim = 0, cap = .3, partner, m = 'main' } = {}) {
+/** A flat dish with a rubber tyre: Tiger I (open: a dark hole in the hub), Panther (rim: 16 bolts), half-tracks. x: where it sits, th: how thick, partner: the x of its twin on the same axle (only where you can see it). */
+export function dish(k, r, { x = 0, th = .15, tyre = .13, deep = .05, bolts = 6, rim = 0, cap = .3, partner, open = false, m = 'main' } = {}) {
   const h = th / 2, q = r - tyre
   k.at(x, 0, 0, () => {
     lx(k, [[q, -h], [r, -h], [r - .015, h], [q, h]], { m: 'rubber' })
     lx(k, [[q, h + .012], [q - .05, h + .012], [q - .1, h - deep], [r * cap, h + .03]], { m, hi: [0] })
-    lx(k, [[r * cap, h], [r * cap, h + .08], [r * cap * .58, h + .1], [0, h + .02]], { m, n: 10, hi: [1] })
+    if (open) { lx(k, [[r * cap, h], [r * cap, h + .05], [r * cap * .55, h + .06], [r * cap * .5, h - .02]], { m, n: 12, hi: [0] }); lx(k, [[r * cap * .52, h - .01], [0, h - .01]], { m: 'ink', n: 10 }) } else lx(k, [[r * cap, h], [r * cap, h + .08], [r * cap * .58, h + .1], [0, h + .02]], { m, n: 10, hi: [1] })
     lx(k, [[0, -h - .005], [q + .02, -h - .005]], { m: 'frame', n: 12 })
-    if (bolts) studs(k, bolts, r * cap * .8, h + .08, .038)
+    if (bolts) studs(k, bolts, r * cap * .8, h + (open ? .05 : .08), .038)
     if (rim) studs(k, rim, q - .05, h, .028)
   })
   if (partner !== undefined) { lx(k, [[r * .3, partner], [r * .26, x]], { m: 'frame', n: 6 }); k.at(partner, 0, 0, () => { lx(k, [[q, -h], [r, -h], [r, h], [q, h]], { m: 'rubber', n: 12 }); lx(k, [[0, -h - .005], [q, -h - .005]], { m, n: 10 }) }) }
 }
 /** The all-steel wheel with rubber inside: late Tiger I, Tiger II, last Panthers. A smooth steel tyre, a dark groove, a disc with bolts and a round hub cap. */
-export function steelDish(k, r, { x = 0, th = .2, partner, bolts = 10, m = 'main' } = {}) {
+export function steelDish(k, r, { x = 0, th = .2, partner, bolts = 12, m = 'main' } = {}) {
   const h = th / 2
   k.at(x, 0, 0, () => {
     lx(k, [[r * .9, -h], [r, -h], [r, h - .03], [r - .03, h], [r * .88, h]], { m, hi: [2] }); lx(k, [[r * .88, h - .01], [r * .81, h - .05]], { m: 'rubber' })
     lx(k, [[r * .82, h - .03], [r * .48, h - .06], [r * .44, h + .02], [r * .3, h + .03]], { m, n: 14, hi: [1] })
     lx(k, [[r * .27, h + .02], [r * .27, h + .1], [r * .2, h + .15], [0, h + .16]], { m, n: 10, hi: [1] }); lx(k, [[0, -h], [r * .9, -h]], { m: 'frame', n: 10 })
-    if (bolts) studs(k, bolts, r * .7, h - .03, .03)
+    if (bolts) studs(k, bolts, r * .63, h - .045, .034)
   })
   if (partner !== undefined) { lx(k, [[r * .3, partner], [r * .26, x]], { m: 'frame', n: 6 }); k.at(partner, 0, 0, () => { lx(k, [[0, -h], [r, -h], [r, h], [r * .8, h]], { m, n: 12 }) }) }
 }
@@ -258,14 +257,14 @@ export function christie(k, r, { w = .72, gap = .16, kind = 'disc', tyre = .11, 
   }
   studs(k, 6, r * .23, h + .06, .03)
 }
-/** A wheel with spokes and, if you like, teeth: every sprocket and idler. x: [from, to] of its rim; spokes; hub: its radius; back: a dark disc behind the spokes; teeth, rows: the x of each toothed ring; arm: how wide a spoke is. */
-export function spoked(k, r, { x = [-.1, .1], rim = .12, spokes = 6, hub = .3, arm = .16, back = true, teeth = 0, tooth = .11, rows, bolts = 6, dome = .1, m = 'main', tm = 'metal', n = 16 } = {}) {
+/** A wheel with spokes and, if you like, teeth: every sprocket and idler. x: [from, to] of its rim; spokes; hub: its radius; back: a dark disc behind the spokes; teeth, rows: the x of each toothed ring; broad: how much of the pitch a tooth takes at its foot; arm: how wide a spoke is; pair: two bars for each spoke, this far to both sides. */
+export function spoked(k, r, { x = [-.1, .1], rim = .12, spokes = 6, hub = .3, arm = .16, pair = 0, back = true, teeth = 0, tooth = .11, broad = .62, rows, bolts = 6, dome = .1, m = 'main', tm = 'metal', n = 16 } = {}) {
   const [a, b] = x, q = r - rim, H = r * hub
   lx(k, [[q, a], [r, a], [r, b - .02], [r - .02, b], [q, b], [q, a]], { m, n, hi: [2] })
   if (back) lx(k, [[q, b - .1], [0, b - .1]], { m: 'ink', n: 14 }); lx(k, [[0, a + .01], [q, a + .01]], { m: 'frame', n: 14 })
-  if (spokes) k.one(() => ring(spokes, t => k.at(b - .07, 0, 0, () => k.at(0, (H + q) / 2, 0, () => brick(k, .1, q - H + .06, arm, { m, b: .025 })), [t, 0, 0])))
+  if (spokes) k.one(() => ring(spokes, t => k.at(b - .07, 0, 0, () => { for (const z of pair ? [-pair, pair] : [0]) k.at(0, (H + q) / 2, z, () => brick(k, .1, q - H + .06, arm, { m, b: .025 })) }, [t, 0, 0])))
   lx(k, [[H, b - .1], [H, b], [H * .86, b + .03], [H * .6, b + .03], [H * .5, b + dome], [0, b + dome]], { m, n: 12, hi: [1] }); if (bolts) studs(k, bolts, H * .74, b + .02, Math.min(.045, H * .16))
-  if (teeth) for (const c of [Math.max(...(rows ?? [(a + b) / 2]))]) k.one(() => ring(teeth, t => k.at(c, Math.cos(t) * r, Math.sin(t) * r, () => k.loft([{ y: -.02, p: rect(.09, PI * 2 * r / teeth * .62) }, { y: tooth, p: rect(.07, PI * 2 * r / teeth * .26) }], { m: tm, low: false, top: false }), [t, 0, 0])))
+  if (teeth) for (const c of [Math.max(...(rows ?? [(a + b) / 2]))]) k.one(() => ring(teeth, t => k.at(c, Math.cos(t) * r, Math.sin(t) * r, () => k.loft([{ y: -.02, p: rect(.09, PI * 2 * r / teeth * broad) }, { y: tooth, p: rect(.07, PI * 2 * r / teeth * broad * .42) }], { m: tm, low: false, top: false }), [t, 0, 0])))
   if (rows && rows.length > 1) for (const c of rows) if (c < a || c > b) lx(k, [[r - .02, c - .04], [r, c - .04], [r, c + .04], [q, c + .04]], { m, n: 12 })
 }
 
@@ -318,15 +317,20 @@ export const waffleLinks = [true, false].map(horned => (k, w, p) => {
 
 // ---------------------------------------------------------------- whole running gears, measured. Each takes { rig, z: moves it along the hull, node } and what is said below; see gear() for what comes back.
 const shift = (l, z) => l.map(a => a + z)
-/** Tiger I: eight axles. steel: the overlapping steel wheels of 1944, else three rows of rubber-tyred dishes. */
+/** Tiger I: eight axles. steel: the overlapping steel wheels of 1944, else rows of rubber-tyred dishes. The outer dishes sit on the first axle and every other one, the outer steel wheels on the second one and every other one. */
 export const tigerGear = (rig, { steel = false, z = 0 } = {}) => {
-  const near = shift([3.33, 1.56, -.18, -1.95], z), far = shift([2.43, .68, -1.07, -2.83], z), y = .84, r = .68
+  const odd = shift([3.33, 1.56, -.18, -1.95], z), even = shift([2.43, .68, -1.07, -2.83], z), y = .84, r = .68
+  // the idler: a closed dish with eight thin ribs and a round cap; .70 m wide, on the last ones .60 m
+  const back = steel ? .51 : .595, idler = k => {
+    lx(k, [[back - .07, .06], [back, .06], [back, .3], [back - .02, .32], [back - .07, .32], [back - .09, .2], [back * .42, .22]], { m: 'main', n: 18, hi: [2] }); lx(k, [[0, .07], [back - .05, .07]], { m: 'frame', n: 14 })
+    k.one(() => ring(8, t => k.at(.24, 0, 0, () => k.at(0, back * .64, 0, () => brick(k, .09, back * .44, .04)), [t, 0, 0]))); lx(k, [[back * .44, .2], [back * .44, .36], [back * .36, .4], [back * .2, .46], [0, .48]], { m: 'main', n: 14, hi: [1] }); studs(k, 6, back * .39, .37, .032)
+  }
   return gear(rig, {
     half: 2.41, w: 1.23, pitch: .221, in: .055, link: castLink({ guides: 2 }), rest: shift([-2.83, -1.95, -1.07, -.18, .68, 1.56, 2.43], z), sag: .035,
-    road: steel ? [{ at: near, y, r, look: k => steelDish(k, r, { x: .3 }) }, { at: far, y, r, look: k => steelDish(k, r, { x: .1, bolts: 0 }) }]
-      : [{ at: near, y, r, look: k => dish(k, r, { x: .47 }) }, { at: far, y, r, look: k => dish(k, r, { x: .22 }) }],
-    sprocket: { at: [4.47 + z, 1.27], r: .66, look: k => spoked(k, .66, { x: [.28, .46], rows: [-.36, .38], teeth: 20, spokes: 10, arm: .1, hub: .42, rim: .11, bolts: 6, tooth: .09 }) },
-    idler: { at: [-3.94 + z, 1.03], r: .51, look: k => spoked(k, .51, { x: [.1, .4], spokes: 8, arm: .07, hub: .36, rim: .1, bolts: 6 }) },
+    road: steel ? [{ at: even, y, r, look: k => steelDish(k, r, { x: .3 }) }, { at: odd, y, r, look: k => steelDish(k, r, { x: .1, bolts: 0 }) }]
+      : [{ at: odd, y, r, look: k => dish(k, r, { x: .47, tyre: .1, cap: .33, open: true }) }, { at: even, y, r, look: k => dish(k, r, { x: .22, tyre: .1, cap: .33, open: true }) }],
+    sprocket: { at: [4.47 + z, 1.27], r: .66, look: k => { spoked(k, .66, { x: [.28, .46], rows: [-.36, .38], teeth: 20, spokes: 10, arm: .1, hub: .46, rim: .13, bolts: 5, tooth: .09, dome: .05 }); studs(k, 20, .595, .455, .022); lx(k, [[.06, .5], [0, .56]], { m: 'main', n: 6 }) } },
+    idler: { at: [-3.94 + z, 1.03], r: back, look: idler },
   })
 }
 /** Tiger II and Jagdtiger (longer by one axle: give its own rows): nine axles with overlapping steel wheels. */
@@ -335,17 +339,17 @@ export const royalGear = (rig, { z = 0, near = [3.94, 2.11, .28, -1.52, -3.33], 
   return gear(rig, {
     half: 2.48, w: 1.36, pitch: .258, in: .07, link: royalLinks, rest: [...a, ...b].sort((p, q) => p - q).slice(0, -1), sag: .03,
     road: [{ at: a, y, r, look: k => steelDish(k, r, { x: .3 }) }, { at: b, y, r, look: k => steelDish(k, r, { x: .08, bolts: 0 }) }],
-    sprocket: { at: [5.13 + z, 1.58], r: .72, look: k => spoked(k, .72, { x: [.26, .46], rows: [-.4, .36], teeth: 18, spokes: 5, arm: .26, hub: .36, rim: .14, tooth: .1, bolts: 9 }) },
-    idler: { at: [idler + z, 1.18], r: .56, look: k => spoked(k, .56, { x: [.12, .42], spokes: 8, arm: .13, hub: .36, rim: .11, bolts: 0, dome: .05 }) },
+    sprocket: { at: [5.13 + z, 1.58], r: .72, look: k => { spoked(k, .72, { x: [.26, .46], rows: [-.4, .36], teeth: 9, broad: .42, spokes: 5, arm: .24, hub: .42, rim: .14, tooth: .12, bolts: 10, dome: .05 }); studs(k, 20, .65, .455, .022); lx(k, [[.07, .5], [0, .57]], { m: 'main', n: 6 }) } },
+    idler: { at: [idler + z, 1.18], r: .56, look: k => spoked(k, .56, { x: [.12, .42], spokes: 6, arm: .055, pair: .07, hub: .38, rim: .1, bolts: 0, dome: .1 }) },
   })
 }
-/** Panther, Jagdpanther: eight axles, large dishes with a ring of bolts. rim: 16 bolts early, 24 later. steel: the last ones with steel wheels. */
+/** Panther, Jagdpanther: eight axles, large dishes with a ring of bolts; the outer ones on axles 2, 4, 6, 8. rim: 16 bolts early, 24 later. steel: the last ones with steel wheels. */
 export const pantherGear = (rig, { z = 0, rim = 16, steel = false } = {}) => {
-  const r = .73, y = .9, a = Array.from({ length: 8 }, (_, i) => 3.33 - i * .952 + z), near = a.filter((_, i) => i % 2 === 0), far = a.filter((_, i) => i % 2), look = (x, p) => k => (steel ? steelDish(k, r, { x, partner: p }) : dish(k, r, { x, partner: p, tyre: .1, bolts: 8, rim, cap: .27, deep: .07 }))
+  const r = .73, y = .9, a = Array.from({ length: 8 }, (_, i) => 3.33 - i * .952 + z), near = a.filter((_, i) => i % 2), far = a.filter((_, i) => i % 2 === 0), look = (x, p) => k => (steel ? steelDish(k, r, { x, partner: p }) : dish(k, r, { x, partner: p, tyre: .1, bolts: 8, rim, cap: .27, deep: .07 }))
   return gear(rig, {
     half: 2.22, w: 1.12, pitch: .255, in: .055, link: castLink({ guides: 2, pockets: 6 }), rest: a.slice(1), sag: .03,
     road: [{ at: near, y, r, look: look(.36) }, { at: far, y, r, look: look(.14) }],
-    sprocket: { at: [4.62 + z, 1.4], r: .66, look: k => spoked(k, .66, { x: [.26, .42], rows: [-.34, .34], teeth: 17, spokes: 8, arm: .15, hub: .46, rim: .13, bolts: 8, dome: .14 }) },
+    sprocket: { at: [4.62 + z, 1.4], r: .66, look: k => { spoked(k, .66, { x: [.26, .42], rows: [-.34, .34], teeth: 17, broad: .5, spokes: 6, arm: .17, hub: .48, rim: .14, bolts: 0, dome: .1 }); studs(k, 18, .59, .415, .024); studs(k, 6, .385, .37, .034) } },
     idler: { at: [-4.28 + z, 1.12], r: .5, look: k => spoked(k, .5, { x: [.06, .3], spokes: 7, arm: .11, hub: .34, rim: .1, bolts: 0 }) },
   })
 }
@@ -442,7 +446,7 @@ const eye = (k, x, y, z, r = .05) => on(k, [x, y, z], [0, 0, 1], () => k.lathe([
 /** The flat cast slab of a Tiger I: as wide as the turret, thick ends, a stepped collar. two: the two holes of the first sight. */
 export function slabMantlet(k, { w = 2.66, h = .98, two = true } = {}) {
   on(k, [0, .03, .02], [0, 0, 1], () => { k.plate(oblong(w, h, .1), .26, { b: .05 }); k.mirror(() => k.at(w * .42, .25, 0, () => k.box(w * .135, .1, h * .82, { b: .04 }))) })
-  k.lathe([[.62, .24], [.58, .36], [.46, .5], [.44, .66], [.36, .7]], { axis: 'z', n: 18, hi: [2] })
+  k.lathe([[.62, .24], [.6, .32], [.48, .5], [.34, .51], [.34, .6], [.31, .64], [.31, .74], [.28, .77]], { axis: 'z', n: 20, hi: [1, 3] }); k.one(() => ring(6, a => k.at(Math.cos(a) * .41, Math.sin(a) * .41, .5, () => k.lathe([[.052, 0], [.052, .03], [0, .06]], { axis: 'z', n: 6 }))))
   eye(k, -w * .293, .1, .28, .07); for (const x of two ? [.56, .7] : [.62]) eye(k, x, .12, .28)
 }
 /** The pig's snout: a cast bell with a ring at its end (Tiger II, Jagdpanther, StuG and Jagdpanzer IV). r: where it starts, l: its length, neck: its end. */
@@ -450,11 +454,11 @@ export function snoutMantlet(k, { r = .66, l = 1.76, neck = .35 } = {}) {
   const q = (a, b) => [lerp(neck, r, a), l * b]
   k.lathe([[r, -.1], q(1, .057), q(.87, .148), q(.48, .284), q(.16, .443), q(.03, .625), [neck, l * .86]], { axis: 'z', n: 20, soft: true }); k.lathe([[neck, l * .85], [neck + .04, l * .86], [neck + .04, l * .98], [neck - .01, l], [neck * .6, l]], { axis: 'z', n: 18, hi: [3] })
 }
-/** The half-round roll of a Panther. w: how wide, r: its radius. chin: the flat lower half of late 1944, which keeps shells off the hull roof. */
-export function rollMantlet(k, { w = 2.3, r = .54, chin = false } = {}) {
+/** The half-round roll of a Panther. w: how wide, r: its radius. chin: the flat lower half of late 1944, which keeps shells off the hull roof. two: the two sight holes of 1943. */
+export function rollMantlet(k, { w = 2.3, r = .54, chin = false, two = false } = {}) {
   const P = chin ? [[-.2, -r], [.42, -r], [.52, -.05], [.46, .26], [.28, .46], [0, r], [-.2, r]] : [[-.2, -r], [0, -r], [.28, -.46], [.46, -.26], [.53, 0], [.46, .26], [.28, .46], [0, r], [-.2, r]]
   prism(k, P.map(([z, y]) => [z * r / .54, y]), { w, b: .04 }); k.lathe([[.36, r * .7], [.34, r * 1.15], [.27, r * 1.3], [.26, r * 1.75], [.2, r * 1.8]], { axis: 'z', n: 18, hi: [3] })
-  eye(k, w * .33, .1, r * .92); eye(k, w * .25, .1, r * .94); eye(k, -w * .29, .06, r * .95, .06)
+  for (const x of two ? [.33, .25] : [.225]) eye(k, w * x, .1, r * .94); eye(k, -w * .29, .06, r * .95, .06)
 }
 /** The box shield of a Panzer III or IV: a flat plate with a round-edged block and the sleeve of the recoil gear. */
 export function boxMantlet(k, { w = 1.5, h = .74, d = .3, sleeve = .22, l = .85 } = {}) {

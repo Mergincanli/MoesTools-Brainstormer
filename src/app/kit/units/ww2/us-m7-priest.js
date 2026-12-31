@@ -43,7 +43,7 @@ export const earlyGear = (rig, { z = 0, link = smoothLink, wheels = 'open' } = {
 }
 
 // ---------------------------------------------------------------- the hull
-const NF = [0, .536, .844], W = 1.31, LOW = 1.12, TOP = 2.19, WALL = 1.93, DECK = 1.7
+const NF = [0, .536, .844], W = 1.31, LOW = 1.12, TOP = 2.19, WALL = 1.93, DECK = 1.7, PULPIT = [-.86, .69]
 /** On the leaning front plate: x in metres, t from its upper (0) to its lower edge (1). */
 export const priestFront = (k, x, t, fn, up) => A.on(k, [x * M, lerp(TOP, 1.45, t) * M, lerp(1.31, 1.78, t) * M], NF, fn, up)
 /** On a side: s = 1 left, -1 right; z and y in metres. */
@@ -61,8 +61,8 @@ export function priestHull(k, { nose = boltedNose, gap = true } = {}) {
   k.mirror(() => k.at(.79 * M, 0, 0, () => A.prism(k, m([[1.25, 1.22], [1.25, .5], [-1.2, .5], [-1.2, 1.22]]), { w: .02 * M, b: 0 }))); k.at(0, .56 * M, 0, () => k.box(2.7, .1, 2.4 * M, { b: 0, m: 'frame' }))
   // the slope over the gears, and what lies over the tracks beside it
   A.prism(k, m([[2.2, 1.27], [2.21, LOW], [1.1, LOW], [1.1, 1.6], [1.55, 1.545], [1.76, 1.45]]), { w: 2 * (W - .04) * M, b: .03 })
-  const ids = [], P = [[1.29, TOP], [1.76, 1.45], [2.19, 1.27], [2.19, LOW], [-1.36, LOW], [-1.36, 1.72], [-1.12, 1.74], [-1.12, WALL], [-.42, WALL], [-.24, 1.955], [-.08, 2.03], [.06, 2.12], [.2, 2.175], [.36, TOP]]
-  for (const s of [1, -1]) k.at(s * (W - .025) * M, 0, 0, () => { A.prism(k, m(P), { w: .05 * M, b: .02 }); ids.push(k.piece) })
+  const ids = [], P = [[1.29, TOP], [1.76, 1.45], [2.19, 1.27], [2.19, LOW], [-1.36, LOW], [-1.36, 1.72], [-1.12, 1.74], [-1.12, WALL]], CURVE = { 1: [[-.42, WALL], [-.24, 1.955], [-.08, 2.03], [.06, 2.12], [.2, 2.175], [.36, TOP]], [-1]: [[.0, WALL], [.07, 1.95], [.12, 2.0], [.17, 2.13], [.22, TOP]] }
+  for (const s of [1, -1]) k.at(s * (W - .025) * M, 0, 0, () => { A.prism(k, m([...P, ...CURVE[s]]), { w: .05 * M, b: .02 }); ids.push(k.piece) })
   k.mirror(() => k.at(1.0 * M, (LOW + .05) * M, 0, () => A.brick(k, .48 * M, .08, 2.5 * M, { m: 'frame' })))
   // the wall behind the crew
   k.at(0, (1.2 + WALL) / 2 * M, -1.09 * M, () => k.box(2.5 * M, (WALL - 1.2) * M, .08, { b: .02 }))
@@ -71,7 +71,7 @@ export function priestHull(k, { nose = boltedNose, gap = true } = {}) {
     slab(k, [[-.74, 0], [-1.0, 1], [-W, 1], [-W, 0]]); const wall = (a, b, c, d) => k.one(() => skin(k, [m([a, b, c, d]), m([a, b, c, d].map(([x, y, z]) => [x + (a[0] > -.3 ? .04 : -.04), y, z - .01]))], {}))
     wall([.03, TOP - .02, 1.265], [.24, 1.45, 1.725], [.1, 1.5, 1.3], [.0, TOP - .01, 1.08]); wall([-.75, TOP - .02, 1.265], [-1.01, 1.45, 1.725], [-.66, 1.5, 1.24], [-.52, TOP - .01, 1.06])
   }
-  k.at(0, (TOP - .03) * M, 0, () => { k.plate(m([[.0, 1.3], [W - .01, 1.3], [W - .01, .86], [.0, .86]]), .05, { b: .015 }); const c = [-.78, .69], R = .5, arc = []; for (let i = 0; i <= 6; i++) { const a = lerp(.95, -1.1, i / 6); arc.push([c[0] + Math.sin(a) * R, c[1] + Math.cos(a) * R]) } k.plate(m([[-W + .01, 1.3], ...[...arc].reverse(), [-.5, .98], [-.5, 1.3]]), .05, { b: 0 }) })
+  k.at(0, (TOP - .03) * M, 0, () => { k.plate(m([[.0, 1.3], [W - .01, 1.3], [W - .01, .86], [.0, .86]]), .05, { b: .015 }); const c = PULPIT, R = .5, arc = []; for (let i = 0; i <= 6; i++) { const a = lerp(.95, -1.1, i / 6); arc.push([c[0] + Math.sin(a) * R, c[1] + Math.cos(a) * R]) } k.plate(m([[-W + .01, 1.3], ...[...arc].reverse(), [-.45, .98], [-.5, 1.3]]), .05, { b: 0 }) })
   // behind: the deck, the boxes at both sides, the back plate with its cut, the doors under it
   A.prism(k, m([[-1.1, DECK], [-2.44, DECK], [-2.47, DECK - .03], [-2.47, 1.12], [-2.3, 1.12], [-2.3, 1.2], [-1.1, 1.2]]), { w: 1.8 * M, b: .03 })
   const boxes = []; for (const s of [1, -1]) k.at(s * 1.105 * M, 0, 0, () => { A.prism(k, m([[-1.34, 1.96], [-2.28, 1.96], [-2.34, 1.62], [-2.46, 1.52], [-2.46, LOW], [-1.34, LOW]]), { w: .41 * M, b: .03 }); boxes.push(k.piece) })
@@ -80,19 +80,20 @@ export function priestHull(k, { nose = boltedNose, gap = true } = {}) {
   k.mirror(() => { const F = [[1.24, 2.16], [1.235, 2.42], [1.17, 2.74], [1.02, 3.0]], a = .82 * M, b = 1.4 * M; k.one(() => skin(k, F.map(([y, z]) => [[a, y * M, z * M], [b, y * M, z * M], [b, y * M - .05, z * M - .03], [a, y * M - .05, z * M - .03]]), {})); k.at(b - .02, 0, 0, () => A.prism(k, m([...F.map(([y, z]) => [z, y]), [2.95, .98], [2.68, 1.09], [2.4, 1.13], [2.16, 1.13]]), { w: .05, b: 0 })) })
   return { walls: ids, boxes }
 }
-/** The round stand of the machine gun at the front right corner, open on top, with its rail. */
-export function priestPulpit(k, { gun = true, at = [-.78, .69], r = .525, h = 2.55 } = {}) {
+/** The round stand of the machine gun at the front right corner, open on top, with its rail. It stands out a hand's width over the side wall. */
+export function priestPulpit(k, { gun = true, at = PULPIT, r = .53, h = 2.55 } = {}) {
   k.at(at[0] * M, 0, at[1] * M, () => {
-    k.lathe([[r - .04, 2.0], [r - .04, h - .02], [r - .03, h], [r - .01, h], [r, h - .02], [r, TOP - .06]].map(p => m(p)).reverse(), { n: 28, hi: [1] }); k.lathe([[r + .002, h - .1], [r + .012, h - .1], [r + .012, h - .04], [r + .002, h - .04]].map(p => m(p)), { n: 28 })
+    k.lathe([[r - .04, TOP - .05], [r - .04, h - .02], [r - .03, h], [r - .01, h], [r, h - .02], [r, TOP - .06], [r - .14, TOP - .06]].map(p => m(p)).reverse(), { n: 28, hi: [2] }); k.lathe([[r + .002, h - .1], [r + .012, h - .1], [r + .012, h - .04], [r + .002, h - .04]].map(p => m(p)), { n: 28 })
     k.lathe([[r - .15, h - .02], [r - .05, h - .02], [r - .05, h + .035], [r - .15, h + .035], [r - .15, h - .02]].map(p => m(p)), { n: 26, m: 'metal', hi: [2] })
     if (gun) k.at(-.12 * M, (h + .02) * M, (r - .1) * M, () => { A.brick(k, .3, .1, .2, { foot: true }); k.at(0, 0, 0, () => A.browning(k, { h: .4, tip: -.06 }), [0, .12, 0]) })
   })
 }
-/** What you see from above: the dark floor, stools, the racks for rounds in the corners behind, the dials of the driver. */
+/** What you see from above: the dark floor, stools, the rounds in their tubes at both sides, the dials of the driver. */
 export function priestInside(k, { shells = true } = {}) {
   k.mirror(s => {
-    k.at(.985 * M, 0, -.81 * M, () => { k.at(0, 1.2 * M, 0, () => k.box(.45 * M, .55 * M, .48 * M, { foot: true, b: .02, m: 'frame' })); if (shells) k.at(0, 1.755 * M, 0, () => k.one(() => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) k.at((i - 1.5) * .19, 0, (j - 1.5) * .19, () => k.lathe([[.08, 0], [.075, .06], [.03, .1], [0, .1]], { n: 7, m: (i + j * 3) % 5 ? 'trim' : 'ink' })) })) })
-    for (const [x, z] of [[1.0, -.3], [.9, .1]]) k.at(x * M, 1.2 * M, z * M, () => { k.rod(.05, .34, { axis: 'y', m: 'metal', n: 6 }); k.at(0, .34, 0, () => k.lathe([[.22, 0], [.26, .03], [.22, .1], [0, .11]], { n: 12, m: 'trim' })) })
+    // the rounds stand upright in their tubes over the tracks, a hand's width higher than the wall
+    if (shells) k.at(1.03 * M, 0, -.6 * M, () => { k.one(() => { for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) if (s > 0 ? i + j * 3 !== 14 : i + j * 3 !== 12) { const h = (i * 2 + j * 5) % 7 ? 0 : -.1; k.at((i - 1) * .27, 1.66 * M + h, (j - 2) * .275, () => { k.lathe([[.115, 0], [.115, .5], [.125, .5], [.125, .56], [.1, .58]], { n: 9, m: 'frame', hi: [3] }); k.lathe([[.1, .575], [0, .575]], { n: 9, m: (i + j) % 4 ? 'frame' : 'trim' }) }) } }); k.at(0, 1.17 * M, 0, () => k.box(.47 * M, .5 * M, .86 * M, { foot: true, b: .02, m: 'frame' })) })
+    for (const [x, z] of [[.95, .1]]) k.at(x * M, 1.2 * M, z * M, () => { k.rod(.05, .34, { axis: 'y', m: 'metal', n: 6 }); k.at(0, .34, 0, () => k.lathe([[.22, 0], [.26, .03], [.22, .1], [0, .11]], { n: 12, m: 'trim' })) })
     if (s > 0) { k.at(.7 * M, 1.7 * M, 1.0 * M, () => { A.brick(k, .8 * M, .5, .1, { m: 'frame' }); for (const x of [-.3, -.05, .2, .45]) k.at(x, .06, -.05, () => k.lathe([[0, -.03], [.08, -.03], [.08, 0]], { axis: 'z', n: 8, m: 'metal' })) }); k.at(.42 * M, 1.0 * M, .5 * M, () => { A.brick(k, .5, .5, .5, { m: 'trim', foot: true }); k.at(0, .45, -.24, () => A.brick(k, .5, .6, .1, { m: 'trim', foot: true })) }) }
   })
   // the legs of the gun, spread over the floor
@@ -102,15 +103,17 @@ export function priestInside(k, { shells = true } = {}) {
 export function priestDeck(k, { army, star = .5, number = 'USA 4038761', on } = {}) {
   // racks: w wide, l long, n bars
   const rack = (x, y, z, w, l, n) => A.on(k, m([x, y, z]), [0, .66, .75], () => { k.box(w, .2, l, { foot: true, b: .02 }); k.at(0, .15, 0, () => k.box(w - .12, .1, l - .12, { m: 'ink', b: 0 })); k.one(() => { for (let i = 0; i < n; i++) k.at(0, .22, (i - (n - 1) / 2) * (l - .14) / n, () => { A.brick(k, w - .08, .07, .06, { m: 'metal' }); for (const q of [-.4, .4]) k.at(q * (w - .1), .05, 0, () => A.brick(k, .1, .09, .11, { m: 'metal' })) }) }) })
-  rack(.43, 1.38, 1.9, .66, .74, 5); rack(.95, 1.38, 1.9, .82, .8, 5); rack(-1.03, 1.35, 1.98, .7, .26, 2)
+  rack(.44, 1.38, 1.9, .74, .8, 5); rack(.91, 1.38, 1.9, .74, .8, 5); rack(-1.03, 1.35, 1.98, .7, .26, 2)
   // the square hatch before the driver, its flap up, with the glass to look through
   priestFront(k, .44, .3, () => { k.plate(A.oblong(.86, .74, .08), .05, { b: .02 }); k.at(0, .05, 0, () => k.plate(rect(.66, .54), .012, { m: 'ink', b: 0 })) }); k.at(.44 * M, 2.17 * M, 1.4 * M, () => { k.plate(A.oblong(.84, .62, .06), .08, { b: .025 }); k.at(0, .08, 0, () => A.brick(k, .4, .1, .2)); for (const x of [-.36, .36]) k.at(x, .04, -.3, () => A.brick(k, .14, .12, .12)); for (const x of [-.38, .38]) k.tube([[x, 0, .26], [x, -.38, .12]], .02, { n: 4, m: 'metal' }) }, [-.12, 0, 0]); k.at(.44 * M, 1.96 * M, 1.4 * M, () => A.brick(k, .34, .1, .04, { m: 'glass' }))
-  for (const x of [.98, -.98]) { priestFront(k, x, .42, () => { A.brick(k, .12, .16, .3); k.at(0, .07, -.14, () => A.brick(k, .1, .06, .22)) }); k.at(x * M, 1.86 * M, 1.58 * M, () => A.lamp(k, .15, { foot: .1, cover: false })) } k.at(.98 * M, 1.72 * M, 1.72 * M, () => k.lathe([[0, -.16], [.1, -.14], [.13, .06], [.13, .1], [.08, .1], [0, .06]], { axis: 'z', n: 10, m: 'metal' }))
+  for (const x of [.98, -.98]) { priestFront(k, x, .42, () => { A.brick(k, .12, .16, .3); k.at(0, .07, -.14, () => A.brick(k, .1, .06, .22)) }); k.at(x * M, 1.86 * M, 1.58 * M, () => A.lamp(k, .15, { foot: .1, cover: false })) } { const at = (x, t, d) => m([x, lerp(TOP, 1.45, t) + NF[1] * d, lerp(1.31, 1.78, t) + NF[2] * d]); for (const x of [.98, -.98]) { for (const q of [.13, -.13]) k.tube([at(x + q, .1, 0), at(x + q, .12, .19), at(x + q, .22, .24), at(x + q, .5, .24), at(x + q, .62, .18), at(x + q, .66, 0)], .026, { n: 5, step: 2 }); for (const t of [.22, .5]) k.tube([at(x - .13, t, .24), at(x + .13, t, .24)], .024, { n: 4, step: 1 }) } }
+  // under the left lamp the siren, under the right one the small lamp for the blackout
+  k.at(-.98 * M, 1.75 * M, 1.7 * M, () => { k.lathe([[0, -.12], [.06, -.1], [.085, 0], [.085, .06], [.06, .07]], { axis: 'z', n: 10 }); k.lathe([[.065, .05], [0, .05]], { axis: 'z', n: 10, m: 'glass' }) }); k.at(.98 * M, 1.72 * M, 1.72 * M, () => k.lathe([[0, -.16], [.1, -.14], [.13, .06], [.13, .1], [.08, .1], [0, .06]], { axis: 'z', n: 10, m: 'metal' }))
   // the flange with its bolts over the nose, the shackles
   k.at(0, 1.27 * M, 2.21 * M, () => { k.box(2.7, .09, .2, { b: .02 }); k.one(() => { for (let i = 0; i < 15; i++) k.at((i - 7) * .18, .045, 0, () => k.lathe([[.05, 0], [0, .06]], { n: 4 })) }) }, [.4, 0, 0]); k.mirror(() => k.at(.47 * M, .74 * M, 4.78, () => { A.prism(k, [[-.14, .16], [.14, .06], [.14, -.06], [-.14, -.16]], { w: .1, b: 0 }); k.at(0, -.02, .08, () => A.shackle(k, { w: .22, l: .34, r: .05 }), [-1.35, 0, 0]) }))
   // the walls: grips in two rows, sign and number, a rolled sheet on the left
   for (const s of [1, -1]) {
-    k.one(() => { for (const z of [-.42, -.82]) for (const y of [1.36, 1.7]) priestSide(k, s, z, y, () => A.handle(k, .4, .08)) })
+    k.one(() => { for (const z of [-.17, -.7]) for (const y of [1.33, 1.65]) priestSide(k, s, z, y, () => A.handle(k, .5, .08)) })
     if (star) priestSide(k, s, .3, 1.62, () => k.at(0, .006, 0, () => mark(k, army, .42))); if (number) priestSide(k, s, -1.76, 1.78, () => k.at(0, .012, 0, () => stencil(k, number, .16, { on: on?.boxes[s > 0 ? 0 : 1] })))
   }
   // the deck: a wide plate with the cable in a ring and the tools in it, caps, the grille, low rails
@@ -128,7 +131,7 @@ export function priestDeck(k, { army, star = .5, number = 'USA 4038761', on } = 
 export function howitzer105(k, { tip = 1.56 } = {}) {
   const T = tip * M
   // cradle, the small shield in front of it, the cylinder on top in its clamps
-  k.at(0, -.2 * M, -.5 * M, () => k.box(.24 * M, .1 * M, 2.2 * M, { b: .03 })); k.mirror(() => k.at(.13 * M, -.14 * M, -.5 * M, () => A.brick(k, .05, .16, 2.2 * M)))
+  k.at(0, -.2 * M, -.34 * M, () => k.box(.24 * M, .1 * M, 2.5 * M, { b: .03 })); k.mirror(() => k.at(.13 * M, -.14 * M, -.34 * M, () => A.brick(k, .05, .16, 2.5 * M)))
   A.prism(k, m([[.42, -.1], [.46, -.42], [.38, -.44], [.02, -.44], [.02, -.1]]), { w: .34 * M, b: .03 }); A.on(k, m([0, -.27, .445]), [0, .1, 1], () => k.lathe([[.06, 0], [.06, .05], [0, .06]], { n: 6 }))
   k.mirror(() => k.at(.25 * M, 0, 0, () => A.prism(k, m([[.14, .26], [.4, -.1], [.42, -.46], [.0, -.46], [.0, .26]]), { w: .05, b: 0 })))
   k.at(0, .19 * M, 0, () => k.lathe(m([[0, -.6], [.072, -.6], [.072, .7], [.086, .7], [.086, .88], [.072, .92], [.06, .96], [.045, .96], [.04, .93], [0, .93]]), { axis: 'z', n: 14, hi: [3, 6] }))
