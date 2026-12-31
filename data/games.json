@@ -2065,7 +2065,7 @@
       "developer": "Relic Entertainment",
       "franchise": "Company of Heroes",
       "control": "commanded",
-      "research_bucket": "later",
+      "research_bucket": "r6",
       "version_researched": "Version 2.700 (the 2014 Steam release, whose balance is that of patch 2.602 of July 2011) with Tales of Valor and Opposing Fronts, as described by the Company of Heroes Wiki in October 2026; the Definitive Edition announced for early 2027 is not covered",
       "expansions": [
         {
@@ -2225,7 +2225,7 @@
       ],
       "cost_thresholds": {
         "currency": "manpower and fuel, weighted",
-        "basis": "Anchor: the three standard medium tanks, the M4 Sherman (420 manpower, 90 fuel), the Panzer IV (410, 80) and the Cromwell (400, 70). One price = manpower + 3 × fuel (+ 3 × munitions on the rare unit priced in munitions); this weight is our convention, not a game rule: fuel is much scarcer than manpower, and a weight of 3 keeps manpower-only infantry in the lowest bands and heavy tanks in the top ones. That gives 690, 650 and 610, a mean of about 650; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. Population and upkeep are ignored; a call-in uses its call-in price.",
+        "basis": "Anchor: the three standard medium tanks, the M4 Sherman (420 manpower, 90 fuel), the Panzer IV (410, 80) and the Cromwell (400, 70). One price = manpower + 3 × fuel (+ 3 × munitions on the rare unit priced in munitions); this weight is our convention, not a game rule: fuel is much scarcer than manpower, and a weight of 3 keeps manpower-only infantry in the lowest bands and the heavy tanks bought at a building in the top ones. That gives 690, 650 and 610, a mean of about 650; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor. Population and upkeep are ignored; a call-in uses its call-in price. Where the call also cuts the income for a time, the lost manpower is added: about 1000 in all for the King Tiger and 1050 for the Jagdpanther. The Panzer Elite's Panthers come two for 1000, so one is 500. Units called onto the map cost no fuel, so their bands read low (Tiger and Pershing 800, medium); doctrine units that are built, such as the 88s, the M2 105mm Howitzer and the Tetrarch, also pay fuel.",
         "low": 325,
         "medium": 585,
         "high": 910,
@@ -2233,9 +2233,9 @@
       },
       "speed_reference": "Riflemen Squad (US basic rifle infantry): 3 m/s in the wiki's infobox, against 5.5 m/s for the M4 Sherman",
       "sight_reference": "About 35 m: the wiki says most units see 35 m (the Jeep, a scout car, sees 55 m), and it gives the Riflemen no other figure",
-      "range_reference": "None: the wiki gives best distances for rifles (about 20 m), not their maximum reach",
+      "range_reference": "Riflemen Squad's M1 Garand: about 35 m at most, the reach the wiki gives for most infantry weapons and for the Kar98k, which it calls nearly the same rifle; the Garand's own page gives no figure",
       "scope": "starting",
-      "status": "planned",
+      "status": "in-progress",
       "sources": [
         {
           "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
@@ -2267,7 +2267,7 @@
           "kind": "wiki",
           "accessed": "2026-10-18",
           "supports": ["speed_reference", "range_reference"],
-          "note": "Infobox: speed 3 m/s, 270 manpower, built at the Barracks. It gives the M1 Garand's best engagement distances, not its maximum reach."
+          "note": "Infobox: speed 3 m/s, 270 manpower, built at the Barracks. It gives the M1 Garand's best engagement distances and calls it nearly the same as the Kar98k; the 35 m reach comes from the Engineer Squad and Grenadier Squad pages."
         },
         {
           "url": "https://companyofheroes.fandom.com/wiki/Jeep",
@@ -2275,9 +2275,41 @@
           "kind": "wiki",
           "accessed": "2026-10-19",
           "supports": ["sight_reference"],
-          "note": "Most units see 35 m; the Jeep sees 55 m, the longest sight in the game."
+          "note": "Most units see 35 m; the Jeep sees 55 m. Since patch 2.602 the Kettenkrad and the Schwimmwagen Type 128 see as far (Changelog page), and nothing sees further."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Engineer_Squad",
+          "title": "Engineer Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["range_reference"],
+          "note": "Section on the M3 submachine gun: it reaches 20 m, against 35 m for most infantry weapons."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Grenadier_Squad",
+          "title": "Grenadier Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["range_reference"],
+          "note": "Weapons section: the Kar98k reaches 35 m at most."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour_map"],
+          "note": "Six infantry types, the type of every squad, and per weapon the change in accuracy, damage and suppression against each type."
         }
-      ]
+      ],
+      "armour_map": {
+        "Infantry": "unarmoured",
+        "Sniper": "unarmoured",
+        "Soldier": "light",
+        "Airborne": "light",
+        "Elite": "light",
+        "Heroic": "light"
+      }
     },
     {
       "id": "coh2",
@@ -2287,8 +2319,8 @@
       "developer": "Relic Entertainment",
       "franchise": "Company of Heroes",
       "control": "commanded",
-      "research_bucket": "later",
-      "version_researched": "The last official balance patch (4.0.0.24250 of 9 September 2021, restored by the June 2022 hotfixes) with The Western Front Armies and The British Forces, as described by the Company of Heroes Wiki in October 2026; many of the wiki's prices predate that patch, so check each number against its patch",
+      "research_bucket": "r6",
+      "version_researched": "The last build, 4.0.0.24336 of 15 June 2022, with the balance of the last official balance patch (4.0.0.24250 of 9 September 2021), The Western Front Armies and The British Forces; read from the official patch notes as copied on coh2.org, a community spreadsheet of the game's data (filled before 26 February 2021, so corrected with the later notes) and the Company of Heroes Wiki, many of whose prices are older",
       "expansions": [
         {
           "id": "coh2-western-front-armies",
@@ -2419,7 +2451,7 @@
         },
         {
           "gate": "Mechanized Regiment Headquarters",
-          "band": "t2",
+          "band": "t1",
           "faction": "okw"
         },
         {
@@ -2454,21 +2486,26 @@
         {
           "gate": "Call-in, late unlock",
           "band": "t3"
+        },
+        {
+          "gate": "Kampfgruppe Headquarters after Battle Phase 1",
+          "band": "t2",
+          "faction": "ostheer"
         }
       ],
       "cost_thresholds": {
         "currency": "manpower and fuel, weighted",
-        "basis": "Anchor: the four standard medium tanks as the wiki prices them, the M4A3 Sherman at 340 manpower plus 110 fuel, the Panzer IV (350, 120), the T-34/76 (300, 90) and the Cromwell (340, 120). One price = manpower + 3 × fuel (+ 3 × munitions on the rare unit priced in munitions), the same convention as Company of Heroes. That gives 670, 710, 570 and 700, a mean of about 660; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to 5. Population and upkeep are ignored; a commander call-in uses its call-in price.",
+        "basis": "Anchor: the four standard medium tanks as the last build prices them, the M4A3 Sherman at 340 manpower plus 110 fuel, the Panzer IV (350, 120), the T-34/76 (300, 90) and the Cromwell (340, 110). One price = manpower + 3 × fuel (+ 3 × munitions on the rare unit priced in munitions), the same convention as Company of Heroes. That gives 670, 710, 570 and 670, a mean of 655; thresholds at 0.5, 0.9, 1.4 and 2 times the anchor, rounded to 5. Population and upkeep are ignored; a commander call-in uses its call-in price.",
         "low": 330,
-        "medium": 595,
-        "high": 925,
-        "very-high": 1320
+        "medium": 590,
+        "high": 915,
+        "very-high": 1310
       },
       "speed_reference": "Conscripts (Soviet basic rifle infantry): 3 m/s in the wiki's infobox, the same as Ostheer Grenadiers, against 6.5 m/s for the T-34/76",
       "sight_reference": "Conscript Infantry Squad: sight range 35 m in the wiki's infobox",
       "range_reference": "Conscript Infantry Squad's Mosin-Nagant rifles: firing range 35 m in the wiki's infobox",
       "scope": "starting",
-      "status": "planned",
+      "status": "in-progress",
       "sources": [
         {
           "url": "https://companyofheroes.fandom.com/wiki/Soviet_Union_(CoH_2)",
@@ -2492,7 +2529,7 @@
           "kind": "wiki",
           "accessed": "2026-10-18",
           "supports": ["tier_map", "cost_thresholds"],
-          "note": "340 manpower, 110 fuel; unlocked by the Battalion Command Post. The US Forces page backs the other US gates: calling in a Lieutenant, a Captain or a Major unlocks the Platoon, Company or Battalion Command Post. The OKW and British bands are not yet confirmed: the Oberkommando West and British Forces pages list each building's units but not what each building needs, and the OKW bands follow the order of its trucks only."
+          "note": "340 manpower, 110 fuel; unlocked by the Battalion Command Post. The US Forces page backs the other US gates: calling in a Lieutenant, a Captain or a Major unlocks the Platoon, Company or Battalion Command Post. One British band is not confirmed: no page read says whether the Company Command Post needs the Platoon Command Post first, so its t2 follows the order of the buildings."
         },
         {
           "url": "https://companyofheroes.fandom.com/wiki/Conscripts",
@@ -2509,6 +2546,54 @@
           "accessed": "2026-10-19",
           "supports": ["sight_reference", "range_reference"],
           "note": "Infobox: Soviet core infantry, speed 3 m/s, firing range 35 m, sight range 35 m."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": ["version_researched"],
+          "note": "A forum thread that copies the official patch notes, here those of February 2021 to June 2022. The build of 15 June 2022 (4.0.0.24336) brought back the balance of September 2021 (4.0.0.24250), which the build of the day before had undone by mistake."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": ["tier_map"],
+          "note": "Copies the official patch notes of June 2019 to January 2021. Panzergrenadiers are trained at the headquarters once Battle Phase 1 is bought. Many call-in tanks need a tech building as well."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": ["cost_thresholds"],
+          "note": "Copies the official patch notes of August 2017 to May 2019. The notes of May 2018 lower the Cromwell to 110 fuel."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "Community spreadsheet of Company of Heroes 2 data, price tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": ["cost_thresholds"],
+          "note": "Prices by army and building, filled before the patch of 26 February 2021: M4A3 Sherman 340 and 110, Panzer IV 350 and 120, T-34/76 300 and 90, Cromwell 340 and 110. Later notes change none of the four."
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": ["tier_map"],
+          "note": "Building sections: the Battlegroup and the Mechanized Regiment Headquarters name no earlier truck. The Schwerer Panzer Headquarters needs one of the two."
+        },
+        {
+          "url": "https://support.feralinteractive.com/docs/en/companyofheroes2britishforces/latest/steam/manual/",
+          "title": "Company of Heroes 2: The British Forces, web manual (Feral Interactive)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["tier_map"],
+          "note": "Buildings: the Field Headquarters, a Platoon and a Company Command Post. It lists no third post."
         }
       ]
     },
@@ -2520,7 +2605,7 @@
       "developer": "Relic Entertainment",
       "franchise": "Company of Heroes",
       "control": "commanded",
-      "research_bucket": "later",
+      "research_bucket": "r6",
       "version_researched": "Patch 2.5.6 (16 September 2026) with every battlegroup DLC up to Dare & Destroy (the Hammer & Shield Expansion Pack of December 2023 was delisted in March 2026, and its two battlegroups have been sold since April 2026 as the Hammer & Shield Battlegroup DLC), as coh3stats.com and the official patch notes describe it in October 2026; the announced 3.0 update and the standalone Final Stand mode are not covered",
       "expansions": [
         {
@@ -2688,7 +2773,7 @@
         "flame throwers": "fire"
       },
       "scope": "starting",
-      "status": "planned",
+      "status": "in-progress",
       "sources": [
         {
           "url": "https://coh3stats.com/explorer/races/american",
