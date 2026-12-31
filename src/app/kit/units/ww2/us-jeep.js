@@ -2,8 +2,8 @@
 import { rect } from '../../shape.js'
 import { skin } from '../../forms.js'
 import { mark } from './marks.js'
-import { jerrycan, tool } from './armour.js'
-import { M, axle, beam, bent, blackout, bow, box, dashboard, foldedTop, headlamp, kit, leafSpring, painted, panel, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, wheelLooks, windscreen } from './rolling.js'
+import { bedroll, jerrycan, tool } from './armour.js'
+import { M, axle, beam, bent, blackout, bow, box, browning30, dashboard, foldedTop, headlamp, kit, leafSpring, pack, painted, panel, pedestal, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, wheelLooks, windscreen } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI
@@ -21,13 +21,13 @@ function grille(k) {
   return front
 }
 /** The hood: flat, with rounded shoulders, wider at the back, and the sheet that joins it to the windscreen. */
-function hood(k) {
+function hood(k, number = 'USA 20743321') {
   const ring = (z, w, y, low, r = .07) => [[w, low], [w, y - r], [w - r * .3, y - r * .3], [w - r, y], [0, y + .012], [r - w, y], [r * .3 - w, y - r * .3], [-w, y - r], [-w, low]].map(([x, h]) => [x, h, z])
   skin(k, [ring(1.35, .44, .985, .8), ring(.8, .505, 1.01, .8), ring(.32, .56, 1.03, .8)]); const id = k.piece; skin(k, [ring(.315, .565, 1.035, .8), ring(.22, .6, 1.045, .8), ring(.16, .62, 1.045, .8)])
   k.mirror(() => {
     seam(k, [.5, .845, 1.3], [.57, .845, .34], [1, 0, 0], .01); k.at(.468, .9, 1.16, () => { box(k, .03, .04, .16, { b: .008 }); k.at(.012, .0, .05, () => box(k, .03, .07, .03, { m: 'metal', b: .006 })) }, [0, -.12, 0])
     k.at(.2, 1.02, 1.2, () => box(k, .05, .04, .15, { m: 'trim', b: .01 })) // the blocks for the screen when it lies on the hood
-    put(k, [.531, .9, .78], [1, 0, .105], () => stencil(k, 'USA 20743321', .068, { on: id }))
+    put(k, [.531, .9, .78], [1, 0, .105], () => stencil(k, number, .068, { on: id }))
   })
   return id
 }
@@ -51,33 +51,73 @@ function tub(k) {
   return ids
 }
 
+/** The whole car on its wheels' springs, for every jeep. screen: the windscreen stands up; canvas: the folded top lies over the back. star, starR: where the mark is on the hood and its size. number, signs: what is stencilled on the hood and the bumper. */
+export function jeepBody(k, { army = 'us', screen = true, canvas = true, number, signs = ['H-8', '37-6'], star = .82, starR = .22 } = {}) {
+  grille(k); const lid = hood(k, number), sides = tub(k); if (army !== 'su') kit(k, [0, 1.024 - (star - .82) * .025, star], [0, .999, .045], () => painted(k, lid, () => mark(k, army, starR * M)))
+  // the frame, the bumper on its two horns, the shell under the engine
+  for (const s of [1, -1]) { beam(k, [s * .34, .47, 1.62], [s * .34, .47, -1.5], .05, .09, { m: 'frame' }); beam(k, [s * .34, .5, 1.62], [s * .34, .56, 1.38], .05, .07) } k.at(0, .54, 1.645, () => box(k, 1.3, .12, .04, { b: .012 })); const bar = k.piece; k.at(0, .52, .95, () => box(k, .5, .3, .7, { m: 'frame', b: .04 }))
+  put(k, [.46, .54, 1.666], [0, 0, 1], () => stencil(k, signs[0], .07, { on: bar })); put(k, [-.46, .54, 1.666], [0, 0, 1], () => stencil(k, signs[1], .07, { on: bar }))
+  // the lamp on the left fender in its hoop, the mirror on the driver's side
+  k.at(.62, .93, 1.24, () => { headlamp(k, .06, { mask: true, foot: .02 }); pipe(k, [[-.09, -.09, .1], [-.09, .05, .1], [0, .1, .1], [.09, .05, .1], [.09, -.09, .1]], .009) }); pipe(k, [[.66, 1.0, .26], [.78, 1.08, .3], [.79, 1.2, .3]], .009); k.at(.79, 1.25, .3, () => k.lathe([[0, -.02], [.06, -.015], [.065, .01], [0, .012]], { axis: 'z', m: 'main', n: 14 }))
+  // the screen, up; behind it the wheel, the board, the levers, two seats and a bench
+  if (screen) k.at(0, 1.03, .27, () => windscreen(k, 1.2, .69, { panes: 2, solid: .19, bar: .036, fold: -.27 })); k.at(0, .93, .15, () => dashboard(k, 1.2, .15, { dials: 4, at: .2 })); k.at(.34, 1.13, -.06, () => steeringWheel(k, .2, { tilt: .66, column: .42 })); for (const [x, z, h] of [[.02, .02, .34], [-.06, -.04, .2], [-.12, -.04, .2]]) { pipe(k, [[x, .6, z + .12], [x + .02, .6 + h, z - .02]], .009, 'metal', 5); k.at(x + .02, .6 + h, z - .02, () => k.lathe([[0, -.02], [.022, 0], [0, .02]], { m: 'frame', n: 8 })) }
+  for (const s of [1, -1]) k.at(s * .34, .49, -.33, () => seat(k, { w: .44, l: .42, h: .26, back: .34, m: 'trim' })); k.at(0, .49, -1.05, () => seat(k, { w: .9, l: .36, h: .26, back: .26, m: 'trim' }))
+  // the canvas top lies folded over the back, its bow with it
+  if (canvas) k.at(0, .93, -1.38, () => foldedTop(k, 1.36, { r: .065 })); k.mirror(() => pipe(k, [[.69, .95, -.62], [.7, .985, -.72], [.7, .985, -1.44]], .014))
+  // on the back: the spare wheel right, the can left, small bumpers, the tail lamps, the hook
+  put(k, [-.29, .83, -1.6], [0, 0, -1], () => spareWheel(k, .355, .16)); kit(k, [.27, .5, -1.61], [0, 1, 0], () => jerrycan(k), [1, 0, 0], .98); k.at(.27, .49, -1.6, () => box(k, .39, .03, .22, { b: .004 })); k.at(.27, .6, -1.6, () => box(k, .385, .025, .21, { b: .004 })); for (const s of [1, -1]) { k.at(s * .5, .5, -1.56, () => box(k, .26, .11, .05, { b: .012 })); k.at(s * .6, .66, REAR - .02, () => k.lathe([[0, -.03], [.034, -.028], [.034, 0]], { axis: 'z', m: 'panel', n: 12 })) }
+  // axe and shovel under the driver's opening
+  kit(k, [HALF + .012, .565, -.06], [1, 0, 0], () => tool(k, 'shovel', .62), [0, 0, -1]); kit(k, [HALF + .012, .49, -.04], [1, 0, 0], () => tool(k, 'axe', .6), [0, 0, 1])
+  for (const [i, s] of [1, -1].entries()) if (army !== 'su') kit(k, [s * (HALF + .002), .84, -1.24], [s, 0, 0], () => painted(k, sides[i], () => mark(k, army, .08 * M)))
+  return { lid, sides }
+}
+/** Its four wheels with axles and springs. */
+export function jeepWheels(rig) {
+  roll(rig, [[.625, 1.1, .36, .165], [.625, -.93, .36, .165]], wheelLooks.jeep)
+  rig.add('drive', null, k => real(k, () => { for (const [z, o] of [[1.1, .2], [-.93, .2]]) k.at(0, .36, z, () => axle(k, .56, { off: o, r: .035 })); for (const s of [1, -1]) for (const z of [1.1, -.93]) k.at(s * .42, .4, z, () => leafSpring(k, .86, { arch: .05 })) }))
+}
+
 // Willys MB / Ford GPW: low, open and slab-sided, no doors but a scoop in each side, a flat hood, a pressed grille of nine slots between two lamps, flat square fenders, the screen up, spare wheel and can on the back.
 models['us-jeep-mb'] = {
   family: 'us-jeep', real: true, paint: US, paints: { uk: { main: '#525a38' }, ca: { main: '#525a38' }, su: { main: '#6a6a3c' } },
   build(rig, u) {
     const army = u.army ?? 'us'
-    roll(rig, [[.625, 1.1, .36, .165], [.625, -.93, .36, .165]], wheelLooks.jeep)
-    rig.add('drive', null, k => real(k, () => { for (const [z, o] of [[1.1, .2], [-.93, .2]]) k.at(0, .36, z, () => axle(k, .56, { off: o, r: .035 })); for (const s of [1, -1]) for (const z of [1.1, -.93]) k.at(s * .42, .4, z, () => leafSpring(k, .86, { arch: .05 })) }))
-    const g = rig.add('body', null, k => real(k, () => {
-      grille(k); const lid = hood(k), sides = tub(k); if (army !== 'su') kit(k, [0, 1.024, .82], [0, .999, .045], () => painted(k, lid, () => mark(k, army, .22 * M)))
-      // the frame, the bumper on its two horns, the shell under the engine
-      for (const s of [1, -1]) { beam(k, [s * .34, .47, 1.62], [s * .34, .47, -1.5], .05, .09, { m: 'frame' }); beam(k, [s * .34, .5, 1.62], [s * .34, .56, 1.38], .05, .07) } k.at(0, .54, 1.645, () => box(k, 1.3, .12, .04, { b: .012 })); const bar = k.piece; k.at(0, .52, .95, () => box(k, .5, .3, .7, { m: 'frame', b: .04 }))
-      put(k, [.46, .54, 1.666], [0, 0, 1], () => stencil(k, 'H-8', .07, { on: bar })); put(k, [-.46, .54, 1.666], [0, 0, 1], () => stencil(k, '37-6', .07, { on: bar }))
-      // the lamp on the left fender in its hoop, the mirror on the driver's side
-      k.at(.62, .93, 1.24, () => { headlamp(k, .06, { mask: true, foot: .02 }); pipe(k, [[-.09, -.09, .1], [-.09, .05, .1], [0, .1, .1], [.09, .05, .1], [.09, -.09, .1]], .009) }); pipe(k, [[.66, 1.0, .26], [.78, 1.08, .3], [.79, 1.2, .3]], .009); k.at(.79, 1.25, .3, () => k.lathe([[0, -.02], [.06, -.015], [.065, .01], [0, .012]], { axis: 'z', m: 'main', n: 14 }))
-      // the screen, up; behind it the wheel, the board, the levers, two seats and a bench
-      k.at(0, 1.03, .27, () => windscreen(k, 1.2, .69, { panes: 2, solid: .19, bar: .036, fold: -.27 })); k.at(0, .93, .15, () => dashboard(k, 1.2, .15, { dials: 4, at: .2 })); k.at(.34, 1.13, -.06, () => steeringWheel(k, .2, { tilt: .66, column: .42 })); for (const [x, z, h] of [[.02, .02, .34], [-.06, -.04, .2], [-.12, -.04, .2]]) { pipe(k, [[x, .6, z + .12], [x + .02, .6 + h, z - .02]], .009, 'metal', 5); k.at(x + .02, .6 + h, z - .02, () => k.lathe([[0, -.02], [.022, 0], [0, .02]], { m: 'frame', n: 8 })) }
-      for (const s of [1, -1]) k.at(s * .34, .49, -.33, () => seat(k, { w: .44, l: .42, h: .26, back: .34, m: 'trim' })); k.at(0, .49, -1.05, () => seat(k, { w: .9, l: .36, h: .26, back: .26, m: 'trim' }))
-      // the canvas top lies folded over the back, its bow with it
-      k.at(0, .93, -1.38, () => foldedTop(k, 1.36, { r: .065 })); k.mirror(() => pipe(k, [[.69, .95, -.62], [.7, .985, -.72], [.7, .985, -1.44]], .014))
-      // on the back: the spare wheel right, the can left, small bumpers, the tail lamps, the hook
-      put(k, [-.29, .83, -1.6], [0, 0, -1], () => spareWheel(k, .355, .16)); kit(k, [.27, .5, -1.61], [0, 1, 0], () => jerrycan(k), [1, 0, 0], .98); k.at(.27, .49, -1.6, () => box(k, .39, .03, .22, { b: .004 })); k.at(.27, .6, -1.6, () => box(k, .385, .025, .21, { b: .004 })); for (const s of [1, -1]) { k.at(s * .5, .5, -1.56, () => box(k, .26, .11, .05, { b: .012 })); k.at(s * .6, .66, REAR - .02, () => k.lathe([[0, -.03], [.034, -.028], [.034, 0]], { axis: 'z', m: 'panel', n: 12 })) }
-      // axe and shovel under the driver's opening
-      kit(k, [HALF + .012, .565, -.06], [1, 0, 0], () => tool(k, 'shovel', .62), [0, 0, -1]); kit(k, [HALF + .012, .49, -.04], [1, 0, 0], () => tool(k, 'axe', .6), [0, 0, 1])
-      for (const [i, s] of [1, -1].entries()) if (army !== 'su') kit(k, [s * (HALF + .002), .84, -1.24], [s, 0, 0], () => painted(k, sides[i], () => mark(k, army, .08 * M)))
-    }))
+    jeepWheels(rig)
+    const g = rig.add('body', null, k => real(k, () => { jeepBody(k, { army }) }))
     // it carries no gun: a shot would leave over the hood
     rig.main = { ...g, mouth: [[0, 1.2 * M, 1.6 * M]] }
     return {}
+  },
+}
+
+/** The windscreen laid flat on the hood in its canvas cover. */
+export function screenDown(k, z = .62) {
+  k.at(0, 1.035, z, () => { k.loft([{ y: 0, p: rect(1.2, .72, .03) }, { y: .02, p: rect(1.23, .75, .05) }, { y: .045, p: rect(1.21, .73, .05) }, { y: .056, p: rect(1.15, .67, .05), hi: true }], { m: 'trim' }); k.at(0, .05, 0, () => k.loft([{ y: 0, p: rect(1.06, .56, .04) }, { y: .018, p: rect(1.02, .52, .04), hi: true }], { m: 'trim', low: false })); k.one(() => { for (const x of [-.4, .4]) k.at(x, .037, 0, () => box(k, .035, .068, .76, { m: 'frame', b: .008 })) }); seam(k, [-.3, .0685, -.2], [-.12, .0685, .16], [0, 1, 0], .008); seam(k, [.28, .0685, .2], [.16, .0685, -.08], [0, 1, 0], .008) }, [.02, 0, 0])
+  k.mirror(() => pipe(k, [[.6, 1.05, z - .33], [.63, 1.09, z - .38], [.6, 1.0, z - .42]], .014))
+}
+/** The bar against wires across the road, on the front bumper: an angle iron with a hook at its top, h high, on two stays. */
+export function wireCutter(k, h = 1.36) {
+  const z = 1.69; beam(k, [0, .5, z], [0, .5 + h, z], .055, .045, { up: [0, 0, 1] }); beam(k, [0, .47 + h, z - .01], [0, .6 + h, z + .13], .05, .045, { up: [0, 0, 1] }); beam(k, [0, .34 + h, z + .02], [0, .4 + h, z + .09], .045, .03, { up: [0, 0, 1] }); for (const s of [1, -1]) beam(k, [s * .02, .5 + h * .52, z - .02], [s * .3, .6, z - .02], .03, .03, { up: [0, 0, 1] }); k.at(0, .54, z + .005, () => box(k, .16, .12, .06, { b: .01 }))
+}
+/** A rope wound around the bumper, from x0 to x1. */
+export const bumperRope = (k, x0, x1, n = 9) => k.one(() => { for (let i = 0; i < n; i++) k.at(x0 + (x1 - x0) * (i + .5) / n, .54, 1.645, () => k.loft([{ y: -(x1 - x0) / n * .52, p: rect(.17, .1, .03) }, { y: 0, p: rect(.19, .12, .035) }, { y: (x1 - x0) / n * .52, p: rect(.17, .1, .03) }], { m: 'trim' }), [0, 0, PI / 2]) })
+
+/** The cradle of the .30: it holds the gun on the pin of its post, with the tray for a box of rounds. */
+const block30 = k => { k.at(0, -.1, -.02, () => box(k, .05, .06, .3, { b: .008 })); for (const s of [1, -1]) k.at(s * .042, -.05, .02, () => box(k, .012, .12, .1, { m: 'frame', b: 0 })); beam(k, [0, -.1, -.14], [0, -.28, -.03], .022, .022); k.at(.13, -.17, -.03, () => box(k, .12, .015, .28, { b: .003 })) }
+
+// The scout's jeep: a thin .30 in its jacket with holes on a braced post behind the front seats, the screen flat on the hood in its canvas, a tall bar against wires on the bumper, rations and blankets behind.
+models['us-jeep-mg-30'] = {
+  family: 'us-jeep', real: true, paint: US, paints: { uk: { main: '#525a38' }, ca: { main: '#525a38' }, su: { main: '#6a6a3c' } },
+  build(rig, u) {
+    const army = u.army ?? 'us', P = [0, 1.57, -.56]; jeepWheels(rig)
+    rig.add('body', null, k => real(k, () => {
+      jeepBody(k, { army, screen: false, canvas: false, number: 'USA 20296521', signs: ['H-12', '2A'], star: 1.17, starR: .14 }); screenDown(k); wireCutter(k); bumperRope(k, .12, .3, 5)
+      k.at(0, .485, P[2], () => pedestal(k, P[1] - .485 - .06, { r: .042 }))
+      // boxes of rounds on the back seat, blankets and packs over the back
+      for (const [x, z, a] of [[.24, -.98, .1], [.02, -1.0, -.08]]) k.at(x, .84, z, () => { box(k, .15, .19, .28, { b: .012 }); k.at(0, .1, 0, () => { box(k, .155, .02, .285, { b: .004 }); pipe(k, [[0, 0, -.05], [0, .035, -.04], [0, .035, .04], [0, 0, .05]], .008, 'metal', 5) }) }, [0, a, 0])
+      kit(k, [0, .925, -1.4], [0, 1, 0], () => bedroll(k, 2.0, .16)); k.at(-.34, .75, -1.02, () => pack(k, .36, .32, .24)); put(k, [-.79, .56, -.98], [0, 1, 0], () => pack(k, .34, .3, .14), [-1, 0, 0]); put(k, [.79, .56, -.98], [0, 1, 0], () => pack(k, .34, .3, .14), [1, 0, 0])
+    }))
+    const tur = rig.node(null, P.map(x => x * M)), g = rig.add('main', tur, k => real(k, () => { browning30(k); block30(k) })); rig.main = { ...g, mouth: [[0, 0, .69 * M]] }
+    return { tur }
   },
 }

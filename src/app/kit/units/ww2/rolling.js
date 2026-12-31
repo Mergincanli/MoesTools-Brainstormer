@@ -232,19 +232,6 @@ const disc = {
     k.one(() => ring(n, a => k.at(0, 0, 0, () => k.at(0, r * .97, 0, () => { brick(k, w * .9, r * .13, r * .15, { m: 'metal', low: false }) }), [a, 0, 0]), PI / n))
   },
 }
-/**
- * The German running gear: interleaved wheels, the sprocket high in front, the track running back over the wheels. Measured from side views; the defaults are the Sd.Kfz. 251 and 11.
- * Sd.Kfz. 250 and 10: wheels: 4 of them, about .355 apart. Sd.Kfz. 7 and 9: larger radius r and spacing. half: from the middle of the vehicle to the middle of a track.
- * sprocket, idler: [z, y, r]; first: z of the front road wheel, gap: from axle to axle, n: how many, y: their height, r: their radius. The front one is an inner wheel, then outer and inner in turn. Front wheels: roll(rig, ..., wheelLooks.german).
- */
-export function germanGear(rig, { half = .8, w = .28, sprocket = [.93, .56, .3], idler = [-1.85, .42, .285], first = .3, gap = .355, n = 6, y = .335, r = .29, pitch = .14, outerFirst = false } = {}) {
-  const zs = Array.from({ length: n }, (_, i) => (first - i * gap) * M), odd = i => (i % 2 === 0) !== outerFirst, L = f => (k, q) => real(k, () => f(k, q / M))
-  return gear(rig, {
-    half: half * M, w: w * M, pitch: pitch * M, in: .05 * M, link: padLink, sag: .012, rest: [zs[n - 1], zs[n - 3] ?? zs[0]],
-    road: [{ at: zs.filter((_, i) => odd(i)), y: y * M, r: r * M, look: L((k, q) => disc.inner(k, q)) }, { at: zs.filter((_, i) => !odd(i)), y: y * M, r: r * M, look: L((k, q) => disc.outer(k, q)) }],
-    sprocket: { at: [sprocket[0] * M, sprocket[1] * M], r: sprocket[2] * M, look: L((k, q) => disc.sprocket(k, q, { w })) }, idler: { at: [idler[0] * M, idler[1] * M], r: idler[2] * M, look: L((k, q) => disc.inner(k, q, { x: .06, n: 6, hub: .05 })) },
-  })
-}
 /** The skeleton wheels of the American half-track: two rims joined by bars, with spokes; the front one is the sprocket. */
 const cage = (k, r, { w = .22, spokes = 12, hub = .3 } = {}) => {
   for (const s of [1, -1]) lx(k, [[r * .84, s * w * .5 - .012], [r, s * w * .5 - .012], [r, s * w * .5 + .012], [r * .84, s * w * .5 + .012], [r * .84, s * w * .5 - .012]], { m: 'main', n: 18, hi: s > 0 ? [2] : [] })

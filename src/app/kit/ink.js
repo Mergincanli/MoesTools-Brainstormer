@@ -34,6 +34,8 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
   // 1: this shape is large enough for the full line. Less: its line must be thinner, or there is only ink left of it.
   vThin = clamp(thick * length(m[0].xyz) * projectionMatrix[1][1] * high * .5 / gl_Position.w * SHARE / wide, 0., 1.);
+  // people (their mark is .3, or .8 on a worn edge) are full of small things: a finer line
+  if (info.z > .15 && info.z < .9) vThin *= .62;
 }`.replace('SHARE', '.095')
 export const NOISE = /* glsl */`
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -80,7 +82,8 @@ void main() {
   if (s == 9) c = mix(c, vec3(1.), step(.62, fract((vP.x + vP.y * 1.4) * 1.1 + .2)) * .55);
   // paint worn off at the edges
   if (vHi > .5) { float w = noise(g * 3.1 + vI.y * 7.); c = mix(c, light[s], w > .26 ? 1. : .25); }
-  else if (s != 8 && s != 5) c = mix(c, light[s], .5 * step(.9, noise(g * vec2(1.4, 9.) + vI.y * 5.)) * step(.5, noise(g * .7 + 9.)));
+  // cloth and skin (about .3) have no scratches
+  else if (s != 8 && s != 5 && vHi < .15) c = mix(c, light[s], .5 * step(.9, noise(g * vec2(1.4, 9.) + vI.y * 5.)) * step(.5, noise(g * .7 + 9.)));
   c = mix(c, shade[s] * (.96 + .08 * b), smoothstep(.06, .86, d));
   c = mix(c, shade[s] * .55, .6 * smoothstep(.72, 1., d));
   c = mix(c, tintC, tint * .6); c += flash;

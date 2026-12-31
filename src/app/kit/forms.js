@@ -76,6 +76,8 @@ export function nozzle(k, r, { rim = 'metal', body = 'frame', n = 14, len = .9 }
 export const feather = (w, l, d = 1) => [[-w / 2, 0], [w / 2, 0], [w / 2, l - (d > 0 ? 0 : w * 1.3)], [w / 2 - w * .12 * d, l], [-w / 2, l - (d > 0 ? w * 1.3 : 0)]].map(([x, z], i) => (i === 3 ? [d * w / 2 - d * .12, l + .02] : [x, z]))
 /** A sheet of folded paper through corners [x, y, z] that lie more or less flat, h thick: its top is where they are. */
 export function sheet(k, p, h, { b = .06, ...o } = {}) {
+  // a worn edge as thick as the plate would turn its lower face inside out
+  if (h <= b) b = h * .4
   const c = mean(p); let n = [0, 0, 0]
   p.forEach((a, i) => { n = n.map((x, q) => x + cross(sub(a, c), sub(p[(i + 1) % p.length], c))[q]) })
   n = unit(n); if (n[1] < 0) n = n.map(x => -x)

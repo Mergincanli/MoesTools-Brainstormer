@@ -360,18 +360,6 @@ export const panzer3Gear = (rig, { z = 0, w = .68, rubber = true } = {}) => {
     still: k => { k.one(() => at.forEach(q => k.at(-.34, y, q, () => k.rod(.09, .4, { axis: 'x', m: 'frame', n: 8 })))); for (const q of [at[0], at[5]]) k.at(-.36, y + .5, q + (q > z ? -.36 : .36), () => k.rod(.1, .5, { axis: 'y', m: 'main', n: 8 }), [q > z ? .5 : -.5, 0, 0]) },
   })
 }
-/** Panzer IV, StuG IV, Nashorn, Hummel, Wespe's big brothers: eight small wheels in four sprung pairs, four rollers (three on the last ones). rollers: 'rubber' or 'steel'. */
-export const panzer4Gear = (rig, { z = 0, w = .68, rollers = 'rubber', count = 4 } = {}) => {
-  const at = Array.from({ length: 8 }, (_, i) => 2.99 - i * .855 + z), r = .4, y = .54, R = Array.from({ length: count }, (_, i) => [2.65 - i * 5.1 / (count - 1) + z, 1.5 - i * .02])
-  return gear(rig, {
-    half: 2.06, w, pitch: .204, in: .05, link: castLink({ guides: 1, pockets: 3 }), sag: .02, road: [{ at, y, r, look: k => twin(k, r, { w: .44, cap: .52, tyre: .1, bolts: 6 }) }],
-    sprocket: { at: [4.2 + z, 1.2], r: .55, look: k => spoked(k, .55, { x: [.14, .26], rows: [-.18, .2], teeth: 20, spokes: 6, arm: .12, hub: .42, rim: .12, bolts: 8, dome: .1, tooth: .08 }) },
-    idler: { at: [-4.06 + z, 1.0], r: .5, look: k => spoked(k, .5, { x: [-.1, .18], spokes: 7, arm: .09, hub: .3, rim: .08, bolts: 0, dome: .1 }) },
-    rollers: { at: R, r: .2, look: k => (rollers === 'steel' ? spoked(k, .2, { x: [-.14, .14], spokes: 5, arm: .05, hub: .4, bolts: 0, rim: .05 }) : twin(k, .2, { w: .34, tyre: .05, cap: .5 })) },
-    // each pair hangs on one bracket with a leaf spring
-    still: k => { for (let i = 0; i < 4; i++) { const c = (at[i * 2] + at[i * 2 + 1]) / 2; k.at(-.3, 0, c, () => { prism(k, [[-.24, 1.0], [.24, 1.0], [.12, .5], [-.12, .5]], { m: 'frame', w: .2, b: .03 }); for (const s of [1, -1]) k.at(.05, .62, s * .2, () => brick(k, .14, .14, .42, { m: 'frame', b: .03 }), [s * .2, 0, 0]) }) } },
-  })
-}
 /** T-34, SU-85, SU-122, SU-100: five big wheels, the smooth idler in front, the drive wheel at the back. w: .85 (500 mm) or .94 (550 mm). wheels: a list of five 'disc', 'spider' or 'steel'. */
 export const t34Gear = (rig, { z = 0, w = .85, wheels = ['disc', 'disc', 'disc', 'disc', 'disc'] } = {}) => {
   const at = [2.95, 1.4, -.33, -1.88, -3.43].map(q => q + z), r = .706, y = .83, kinds = [...new Set(wheels)]
