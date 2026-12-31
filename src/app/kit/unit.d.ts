@@ -10,5 +10,5 @@ export const weapons: Partial<Record<string, Draw>>
 export const parts: Partial<Record<string, Draw>>
 export const bodies: Partial<Record<string, Draw>>
 export const drives: Partial<Record<string, Draw>>
-/** paint: other colours than the side's own: a name in paint.js, or ten colours by the names of the surfaces. */
-export function makeUnit(u: DrawnUnit & { side: Flavour }, o?: { paint?: string | Record<string, string> }): UnitRig
+/** paint: other colours than its own: a name in paint.js, or ten colours by the names of the surfaces. plain: the paint of a unit with no colours of its own, instead of its side's. */
+export function makeUnit(u: DrawnUnit & { side: Flavour }, o?: { paint?: string | Record<string, string>; plain?: string }): UnitRig

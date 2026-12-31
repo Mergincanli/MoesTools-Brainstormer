@@ -43,9 +43,9 @@ const isSide = (s: string | undefined): s is Side => s !== undefined && s in PAI
 /** The paint of a researched unit: the side it fits best, or plain sand. */
 export const sideOf = (u: LibraryUnit): Side => (isSide(u.sides[0]) ? u.sides[0] : 'dummy')
 const SHAPES = ['soviet', 'allied', 'empire'] as const
-/** A researched unit in our own drawing, from its class, body, size and guns: no picture of the real one is used. */
+/** A researched unit in our own drawing: its own model in kit/units if there is one, or else a shape from its class, body, size and guns. */
 export function shapeOf(u: LibraryUnit, words: WorkshopData['words']): DrawnUnit {
   const gun = (slot: string | undefined): string | null => { const w = slot ? u.guns.find(x => x.slot === slot) : u.guns[0]; return w ? words.families[w.family]?.draw ?? 'cannon' : null }
   const side = sideOf(u)
-  return { side, ...(side === 'dummy' ? { shape: SHAPES[[...u.id].reduce((n, c) => n + c.charCodeAt(0), 0) % SHAPES.length] ?? 'soviet' } : {}), cls: u.class === 'naval' ? 'vehicle' : u.class, plan: u.plan, base: u.base, size: u.size, speed: u.speed, main: gun(undefined), second: gun('secondary'), twist: null, parts: [] }
+  return { side, ...(side === 'dummy' ? { shape: SHAPES[[...u.id].reduce((n, c) => n + c.charCodeAt(0), 0) % SHAPES.length] ?? 'soviet' } : {}), cls: u.class === 'naval' ? 'vehicle' : u.class, plan: u.plan, base: u.base, size: u.size, speed: u.speed, main: gun(undefined), second: gun('secondary'), twist: null, parts: [], model: u.id }
 }

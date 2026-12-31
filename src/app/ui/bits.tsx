@@ -52,7 +52,13 @@ export function Pic({ of, at, size = 144, label }: What & { size?: number; label
     if (stage?.has(what, size)) { put(); return }
     // The picture of the unit before this one goes: it would be wrong.
     el.replaceChildren()
-    const off = whenNear(el, () => { line.push(put); void drawLine() })
+    const queue = (): void => { line.push(put); void drawLine() }
+    const off = whenNear(el, () => {
+      const wait = stage?.wait(of)
+      // without its own model a unit still has a shape from its class and guns
+      if (wait) void wait.catch((e: unknown) => console.error(e)).then(queue)
+      else queue()
+    })
     return () => { on = false; off() }
   }, [nameOf({ of, at }), size])
   return <span class="pic" ref={box} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })} />

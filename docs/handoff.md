@@ -293,6 +293,7 @@ The procedure is [docs/research-runbook.md](research-runbook.md): its sections 1
   | `src/app/card-view.ts` | a unit in words for the screen, and as Markdown; and `canShow`, which tries a card from a saved or imported board before it gets on the screen |
   | `src/app/store.ts` | what the browser keeps: the board, the choices, light or dark, the blueprint. It copes with a broken or a closed store |
   | `src/app/kit/` | the 3D drawings, made in code. [drawing-kit.md](drawing-kit.md) says how to draw a part |
+  | `src/app/kit/units/` | a model of its own for each researched unit, close to the real one (Mustafa's rule of 30 December 2026). [drawing-kit.md](drawing-kit.md) says how to draw one. A unit without one still gets a shape from its class, body, size and guns |
   | `src/app/stage.ts` | shows the unit, turns it, pulls it apart, and makes every small picture. It is loaded apart from the rest, because three.js is large. `studio.ts` holds it |
   | `src/app/drawing/` | what happens on the test range (`range.ts`: who is where, who shoots what), and the flat drawings (`draw.ts`) for a browser without 3D |
   | `src/app/field/` | how the test range looks in 3D: the camera, the place of each side, how a unit moves (`actor.ts`), and a shot of its own for each of the 29 weapon families (`looks-*.ts`). `volley.ts` shows one shot on the table. [drawing-kit.md](drawing-kit.md) says how to draw a place or a shot |

@@ -1,11 +1,13 @@
 // The ink look: painted metal with smooth shade, soft cast shadows, worn edges, and steady ink lines.
 // Two passes: the first draws paint, normals and piece numbers; the second draws the ink where those change.
-import { WebGLRenderer, WebGLRenderTarget, DepthTexture, Scene, Mesh, BufferGeometry, Float32BufferAttribute, BufferAttribute, ShaderMaterial, GLSL3, OrthographicCamera, Camera, Vector2, Vector3, Matrix4, Color, NearestFilter, LinearFilter, ColorManagement, LinearSRGBColorSpace, NoBlending, DoubleSide, FrontSide } from 'three'
+import { WebGLRenderer, WebGLRenderTarget, DepthTexture, Scene, Mesh, BufferGeometry, Float32BufferAttribute, BufferAttribute, ShaderMaterial, GLSL3, OrthographicCamera, Camera, Vector2, Vector3, Matrix4, Color, NearestFilter, LinearFilter, ColorManagement, LinearSRGBColorSpace, NoBlending, CustomBlending, AddEquation, OneFactor, OneMinusSrcAlphaFactor, DoubleSide } from 'three'
 import { coats } from './paint.js'
 
 ColorManagement.enabled = false
 const LessEqualCompare = 515 // three.js's own number for it; the small bundle leaves the name out
 
+/** The layer of what you can see through: the ink and the sun do not know it. */
+export const CLEAR_LAYER = 1
 /** What all paint shares. */
 export const shared = {
   sun: { value: new Vector3(-.5, .92, .34).normalize() },
@@ -13,6 +15,8 @@ export const shared = {
   time: { value: 0 },
   // how many pixels high the picture is, and how thick its line is
   high: { value: 0 }, wide: { value: 1 },
+  // how deep the picture is, for what you can see through: it is drawn last
+  depth: { value: null }, res: { value: new Vector2() },
 }
 
 export const VERT = /* glsl */`
@@ -89,6 +93,30 @@ export const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.s
 export function paintOf(paint) {
   const c = coats(paint)
   return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: FRAG, blending: NoBlending, uniforms: { ...common, lit: { value: c.lit }, shade: { value: c.shade }, light: { value: c.light }, tint: { value: 0 }, tintC: { value: new Color('#fff') }, tag: { value: 0 }, flash: { value: 0 } } })
+}
+// What you can see through: domes, energy balls and sails. It lies over the ink, darker at its rim, with a light spot and, for a shield, cells.
+const CLEAR = /* glsl */`
+precision highp float;
+uniform vec3 lit[10]; uniform sampler2D depth; uniform vec2 res; uniform vec3 sun; uniform float wide, cells, full, seen;
+in vec3 vN, vK, vP, vW; flat in vec2 vI; in float vHi, vThin;
+out vec4 o;
+/** How far a place is from the edge of its cell in a honeycomb: 0 on the edge, 1 in the middle. */
+float comb(vec2 p) { const vec2 s = vec2(1., 1.7320508); vec4 c = floor(vec4(p, p - vec2(.5, 1.)) / s.xyxy) + .5, h = vec4(p - c.xy * s, p - (c.zw + .5) * s); vec2 q = abs(dot(h.xy, h.xy) < dot(h.zw, h.zw) ? h.xy : h.zw); return 1. - max(q.x, dot(q, s * .5)) * 2.; }
+void main() {
+  if (gl_FragCoord.z > texture(depth, gl_FragCoord.xy / res).x + .00002) discard;
+  vec3 n = normalize(vN), v = isOrthographic ? normalize(vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2])) : normalize(cameraPosition - vW), c = lit[int(vI.x + .5)];
+  float f = clamp(dot(n, v), 0., 1.), r = pow(1. - f, 2.2), a = mix(full, .88, r);
+  c = mix(c, vec3(1.), .3 * pow(1. - f, 4.));
+  if (cells > 0.) { vec3 m = abs(normalize(cross(dFdx(vP), dFdy(vP)))); vec2 p = m.y > .55 ? vP.xz : m.x > m.z ? vP.zy : vP.xy; float e = comb(p / cells), w = fwidth(e); e = 1. - smoothstep(.1 - w * .5, .1 + w, e); c = mix(c, mix(lit[6], vec3(1.), .25), e * .9); a = max(a, e * .85); }
+  float s = smoothstep(.955, .985, dot(reflect(-sun, n), v)); c = mix(c, vec3(1.), s * .9); a = max(a, s * .85);
+  // the ink around it
+  float q = f * f, e = 1. - smoothstep(wide * .8, wide * 1.5, q / max(fwidth(q), 1e-6)); if (fwidth(q) > 1e-5) { c = mix(c, lit[8], e * .9); a = max(a, e * .9); }
+  a *= seen; o = vec4(c * a, a);
+}`
+/** cells: how wide the cells of its honeycomb are, 0: none. full: how much of what is behind it is hidden. */
+export function clearOf(paint, { cells = 0, full = .3 } = {}) {
+  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: CLEAR, transparent: true, depthTest: false, depthWrite: false, blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
+    uniforms: { ...common, depth: shared.depth, res: shared.res, lit: { value: coats(paint).lit }, cells: { value: cells }, full: { value: full }, seen: { value: 1 } } })
 }
 export function repaint(mat, paint) { const c = coats(paint); mat.uniforms.lit.value = c.lit; mat.uniforms.shade.value = c.shade; mat.uniforms.light.value = c.light }
 
@@ -218,7 +246,10 @@ export class Ink {
     this.gl.setRenderTarget(t); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.render(scene, camera)
     u.tC.value = t.textures[0]; u.tK.value = t.textures[1]; u.tD.value = t.depthTexture; u.res.value.set(w, h); u.w.value = line
     u.near.value = camera.near; u.far.value = camera.far; u.ortho.value = !!camera.isOrthographicCamera; if (ink) u.ink.value.set(ink)
-    this.gl.setRenderTarget(to); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.render(this.quad, this.flat); this.gl.setRenderTarget(null)
+    this.gl.setRenderTarget(to); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.render(this.quad, this.flat)
+    // what you can see through, on top
+    shared.depth.value = t.depthTexture; shared.res.value.set(w, h); const was = camera.layers.mask; camera.layers.set(CLEAR_LAYER); this.gl.render(scene, camera); camera.layers.mask = was
+    this.gl.setRenderTarget(null)
   }
   /** A small picture of a scene, as ImageData. */
   snap(scene, camera, size, o = {}) {

@@ -176,24 +176,25 @@ function reach(a, b, f, g, bend) {
  * Legs that plant their feet and step in turns.
  * legs: [{ s: 1 or -1, hip: [x, y, z], foot: [x, z], a, b, h, w, bend, kind, at, yaw }]: a and b are the lengths of thigh and shin, h the height of the
  * ankle, at the moment in the step (0..1), yaw where the toes point; without yaw the whole leg swings out to its foot.
+ * make: how the pieces of a leg look, { hip, thigh, knee, shin, foot }, instead of those of a side; rams: false leaves out the pistons. Both can also stand on one leg.
  * Returns the frame: the joint that carries the body.
  */
-function walk(rig, side, { legs, stride = 4, duty = .6, lift = 1, bob = .1, sway = 0, tilt = 0 }) {
-  const f = sideOf(side), make = limbs[f], frame = rig.node(null), loose = [], n = legs.length
+export function walk(rig, side, { legs, stride = 4, duty = .6, lift = 1, bob = .1, sway = 0, tilt = 0, make: limb = limbs[sideOf(side)], rams = true }) {
+  const frame = rig.node(null), loose = [], n = legs.length
   const put = (node, fn, no) => { const { group } = rig.add('drive', node, k => { k.piece = no * 31 % 240; fn(k) }); loose.push([group, node]); return group }
   const all = legs.map((l, i) => {
-    const { s, a, b, h, w = 1, kind } = l, bend = l.bend ?? 1, hip = rig.node(frame, l.hip), thigh = rig.node(hip), shin = rig.node(thigh, [0, -a, 0]), foot = rig.node(shin, [0, -b, 0])
-    put(hip, k => k.at(0, 0, 0, () => make.hip(k, kind), [0, 0, 0], [s * w, w, w]), i * 5 + 1)
+    const { s, a, b, h, w = 1, kind, make = limb } = l, bend = l.bend ?? 1, hip = rig.node(frame, l.hip), thigh = rig.node(hip), shin = rig.node(thigh, [0, -a, 0]), foot = rig.node(shin, [0, -b, 0])
+    put(hip, k => k.at(0, 0, 0, () => make.hip?.(k, kind), [0, 0, 0], [s * w, w, w]), i * 5 + 1)
     put(thigh, k => k.at(0, 0, 0, () => make.thigh(k, a, kind), [0, 0, 0], [s * w, 1, w]), i * 5 + 2)
-    put(shin, k => { k.at(0, 0, 0, () => make.knee(k, kind), [0, 0, 0], [s * w, w, w]); k.at(0, 0, 0, () => make.shin(k, b, kind), [0, 0, 0], [s * w, 1, w]) }, i * 5 + 3)
+    put(shin, k => { k.at(0, 0, 0, () => make.knee?.(k, kind), [0, 0, 0], [s * w, w, w]); k.at(0, 0, 0, () => make.shin(k, b, kind), [0, 0, 0], [s * w, 1, w]) }, i * 5 + 3)
     put(foot, k => k.at(0, 0, 0, () => make.foot(k, h / w, kind), [0, 0, 0], [s * w, w, w]), i * 5 + 4)
     // the pistons: a sleeve on the thigh and a rod on the shin, that always point at each other
     const p = [-a * .42, -bend * .92 * w], q = [-b * .4, -bend * .88 * w], out = l.yaw === undefined
     const rest = out ? reach(a, b, Math.hypot(l.foot[0] - l.hip[0], l.foot[1] - l.hip[2]), l.hip[1] - h, bend) : reach(a, b, l.foot[1] - l.hip[2], Math.hypot(l.hip[1] - h, l.foot[0] - l.hip[0]), bend)
     const long = Math.hypot(-a + q[0] * Math.cos(rest[1]) - q[1] * Math.sin(rest[1]) - p[0], q[0] * Math.sin(rest[1]) + q[1] * Math.cos(rest[1]) - p[1])
     const sleeve = rig.node(thigh, [0, ...p]), rod = rig.node(shin, [0, ...q]), pair = (k, r, fn) => k.mirror(() => k.at(.36 * w, 0, 0, () => fn(r)))
-    put(sleeve, k => { pair(k, .2 * w, r => k.lathe([[0, -long * .62], [r, -long * .62], [r * 1.15, -long * .6], [r * 1.15, -long * .5], [r, -long * .48], [r, .1], [0, .1]], { n: 8, m: 'metal', hi: [1] })); k.lathe([[.2 * w, -.5 * w], [.2 * w, .5 * w]], { axis: 'x', n: 8, m: 'frame' }) }, i * 5 + 5)
-    put(rod, k => { pair(k, .12 * w, r => k.lathe([[r, 0], [r, long * .72]], { n: 8, m: 'accent' })); k.lathe([[0, -.52 * w], [.22 * w, -.52 * w], [.22 * w, .52 * w], [0, .52 * w]], { axis: 'x', n: 8, m: 'frame' }) }, i * 5 + 6)
+    if (l.rams ?? rams) put(sleeve, k => { pair(k, .2 * w, r => k.lathe([[0, -long * .62], [r, -long * .62], [r * 1.15, -long * .6], [r * 1.15, -long * .5], [r, -long * .48], [r, .1], [0, .1]], { n: 8, m: 'metal', hi: [1] })); k.lathe([[.2 * w, -.5 * w], [.2 * w, .5 * w]], { axis: 'x', n: 8, m: 'frame' }) }, i * 5 + 5)
+    if (l.rams ?? rams) put(rod, k => { pair(k, .12 * w, r => k.lathe([[r, 0], [r, long * .72]], { n: 8, m: 'accent' })); k.lathe([[0, -.52 * w], [.22 * w, -.52 * w], [.22 * w, .52 * w], [0, .52 * w]], { axis: 'x', n: 8, m: 'frame' }) }, i * 5 + 6)
     return { ...l, to: l.foot, bend, hip, thigh, shin, foot, sleeve, rod, p, q, out, home: new Vector3(...l.hip), aim: out ? Math.atan2(l.foot[0] - l.hip[0], l.foot[1] - l.hip[2]) : l.yaw, toe: 2.5 * w }
   })
   rig.feet = all.map(l => ({ node: l.foot, s: l.s, w: .92 * (l.w ?? 1), h: l.h })); rig.soles = all.map(l => l.foot)

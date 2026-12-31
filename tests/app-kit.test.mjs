@@ -9,8 +9,11 @@ import { appData } from '../src/app/data.ts'
 import { unitOf } from '../src/app/drawing/draw.ts'
 import { build } from '../src/app/drawing/model.ts'
 import { shapeOf } from '../src/app/drawing/picture.ts'
-import { Kit } from '../src/app/kit/shape.js'
 import { bodies, parts, weapons } from '../src/app/kit/unit.js'
+import { Kit, SLOTS } from '../src/app/kit/shape.js'
+import { loop } from '../src/app/kit/rig.js'
+import { fetchModels, models } from '../src/app/kit/units/index.js'
+import { nameOf } from '../src/app/studio.ts'
 
 const app = appData(generatorFile()), read = name => JSON.parse(fs.readFileSync(new URL(`../data/workshop/${name}.json`, import.meta.url), 'utf8'))
 const CLASSES = ['infantry', 'vehicle', 'walker', 'hover', 'aircraft', 'drone'], SIDES = ['soviet', 'allied', 'empire']
@@ -58,7 +61,28 @@ describe('the 3D drawings', () => {
     }
     assert.ok(n > 60)
   })
-  it('builds a picture for every real unit of the library', () => {
+  it('builds a picture for every real unit of the library, from its own model where it has one', async () => {
+    await fetchModels()
     for (const u of libraryFile().units) check(shapeOf(u, app.shop.words), u.name)
+  })
+  it('lays a track around the outside of its wheels, right way up, and lets it run backwards on the ground', () => {
+    // [z, y, r]: the last road wheel, the driving wheel behind it, the wheel in front, the first road wheel
+    const path = loop([[-3.6, .9, .8], [-5, 1.5, .8], [5, 1.6, .8], [3.6, .9, .8]]), at = Array.from({ length: 200 }, (_, i) => path.at(i / 200))
+    const low = at.filter(([y]) => y < .2), high = at.filter(([y]) => y > 2.2)
+    assert.ok(low.length > 40 && high.length > 60, 'a long run on the ground and one over the wheels')
+    assert.ok(at.every(([y, z]) => y > .09 && y < 2.41 && Math.abs(z) < 5.81), 'nothing hangs out')
+    assert.ok(low.every(([, , t]) => Math.sin(t) < -.9) && high.every(([, , t]) => Math.sin(t) > .8), 'the outside of a link looks away from the wheels')
+    assert.ok(path.at(.95)[0] < .2 && path.at(.96)[1] < path.at(.95)[1], 'on the ground it runs to the back')
+  })
+  it('has models only for units of the library, each in its own ten colours', async () => {
+    await fetchModels()
+    const ids = new Set(libraryFile().units.map(u => u.id))
+    assert.deepEqual(Object.keys(models).filter(id => !ids.has(id)), [])
+    for (const [id, { paint }] of Object.entries(models)) assert.deepEqual(SLOTS.filter(s => !/^#[0-9a-f]{6}$/.test(paint[s])), [], id)
+  })
+  it('keeps the small pictures of two units with their own models apart', () => {
+    const of = id => nameOf({ of: shapeOf(libraryFile().units.find(u => u.id === id), app.shop.words) })
+    assert.notEqual(of('sc2.protoss.void-ray'), of('sc2.protoss.oracle'))
+    assert.notEqual(of('sc2.protoss.phoenix'), of('sc2.protoss.oracle'))
   })
 })
