@@ -6,7 +6,7 @@ import { makeUnit } from './unit.js'
 import { fetchModel } from './units/index.js'
 
 const ONE = { side: 'soviet', plan: 'hull-turret', base: 'tracks', size: 'medium', main: 'cannon', parts: [] }
-const FROM = { front: [-.95, .62, 1], back: [.9, .7, -1.05], side: [-1.3, .22, .1], low: [-.8, .28, 1] }
+const FROM = { front: [-.95, .62, 1], back: [-.9, .7, 1.05], side: [-1.3, .22, .1], low: [-.8, .28, 1] }
 const q = new URLSearchParams(location.search), num = (key, or) => Number(q.get(key) ?? or)
 const list = JSON.parse(q.get('u') ?? JSON.stringify([ONE])), views = (q.get('v') ?? 'front,back,top').split(',')
 const W = num('w', 640), H = num('h', 480), zoom = num('zoom', 1)
@@ -40,9 +40,11 @@ try {
     rig.pose({ aim: num('aim', 0), t: 1 })
     const box = rig.box(), c = box.getCenter(new Vector3()), r = box.getSize(new Vector3()).length() / 2
     ink.reach = r * 1.15
-    ink.around.copy(c)
     views.forEach((view, col) => {
-      const cam = camera(view, c, r)
+      // for its back the unit turns around, so that the light still falls on what you see
+      const turned = view === 'back', o = turned ? new Vector3(-c.x, c.y, -c.z) : c, cam = camera(view, o, r)
+      rig.group.rotation.y = turned ? Math.PI : 0
+      ink.around.copy(o)
       cam.updateMatrixWorld()
       ink.draw(scene, cam, { line: num('line', 2.2) })
       g.drawImage(ink.canvas, col * W, row * H)
