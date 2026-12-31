@@ -52,7 +52,7 @@ models['de-inf-volksgrenadier'] = {
   paint: { main: '#73674a', panel: '#ab935c', trim: '#92876f', frame: '#6d4632', metal: '#38393b', rubber: '#6c7065', glow: '#ffffff', accent: '#d3a483', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: TRAIL, gun: atTheTrail(guns.kar98k), left: faustOverShoulder(), bones: { ...STAND, foot: [.66, .7, -.6], bow: .05, chest: .12 }, look: -.16,
-    coat: tunic({ year: 44, open: true, inner: 'rubber', tabs: 'rubber', eagle: 'rubber', eagleOn: 'rubber', piping: 'rubber', pipeLight: true, bends: [.6, 0] }), legs: trousers({ m: 'rubber', fat: .04, to: 1.48, puff: .07, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+    coat: tunic({ year: 44, open: true, inner: 'rubber', tabs: 'rubber', core: 'rubber', eagle: 'rubber', eagleOn: 'rubber', piping: 'rubber', pipeLight: true, bends: [.6, 0] }), legs: trousers({ m: 'rubber', fat: .04, to: 1.48, puff: .07, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
     head(k) { tiredFace(k, { who: 'c', beard: .5, tired: 1.3, moustache: true, hair: 'trim' }); k.at(0, -.05, .1, () => cap43(k, { m: 'rubber' }), [-.13, 0, .05], 1.05) },
     ...kit({ ammo: 'rifle', ammoSides: [-1], straps: false, tin: false, spade: 'folding', canvas: 'trim' }),
   }),

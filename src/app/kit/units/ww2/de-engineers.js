@@ -70,7 +70,7 @@ models['de-inf-pioneer-mp40'] = {
   build: (rig, u) => soldier(rig, u, {
     pose: HUNG, bones: UPRIGHT, look: -.12,
     left: { at: [1.66, -1.66, .22], rot: [.12, 0, 0], draw: k => cm(k, () => k.at(0, 0, 0, () => wireCutters(k), [-PI / 2, 0, 0])), grip: { at: [0, 0, 0], bar: [-.3, 0, 1], back: [.915, .296, .274], pole: [.2, -.2, -1], thick: 2.6 }, swing: .16 },
-    gun: unslung(BEFORE), gunOptions: { shut: true }, coat: tunic({ year: 36, collar: 'rubber', piping: 'metal', tabs: 'main', eagle: 'main', eagleOn: 'rubber', bends: [.1, .5] }), legs: trousers({ m: 'main', fat: .02, to: .94, puff: .09, wear: wraps.jackboots({ y: .92 }), boots: { m: 'metal', cap: false, laces: false } }),
+    gun: unslung(BEFORE), gunOptions: { shut: true }, coat: tunic({ year: 36, collar: 'rubber', piping: 'metal', tabs: 'main', core: 'rubber', eagle: 'main', eagleOn: 'rubber', bends: [.1, .5] }), legs: trousers({ m: 'main', fat: .02, to: .94, puff: .09, wear: wraps.jackboots({ y: .92 }), boots: { m: 'metal', cap: false, laces: false } }),
     head(k) { tiredFace(k, { who: 'c', beard: .7 }); helmets.stahlhelm(k, { raw: false }) },
     ...kit({ ammo: null, tin: false, felt: 'frame', bayonet: false, extra: {
       belt(k, S) { for (const s of [1, -1]) hang(k, S, BELT, around(S, BELT, s * .165), () => pioneerBag(k, { side: s, sticks: s < 0 ? 2 : 0 }), { off: .9 }) },

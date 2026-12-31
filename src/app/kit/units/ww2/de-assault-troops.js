@@ -1,7 +1,7 @@
 // German assault troops: the camouflaged storm trooper and the sergeant with the Knight's Cross.
 import { soldier, trousers, wraps, helmets, guns, hang, lay, around, BELT } from './people.js'
 import { cap43, held, kit, pistolHolster, tiredFace, tunic } from './de-dress.js'
-import { SPLINTER, armySmock, assaultBadge, buttonRibbon, collarBraid, dyedShell, faceFringe, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
+import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, faceFringe, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
 
 export const models = {}
 
@@ -30,11 +30,11 @@ models['de-inf-knights-cross-stg44'] = {
   paint: { main: '#717966', panel: '#3c4d42', trim: '#c9cbc3', frame: '#70402f', metal: '#38393b', rubber: '#77745c', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-.43, .35, 1.5], rot: [.15, .51, .2], right: [-.69, -.6, -.72], left: [.84, -1, .27] }, bones: { foot: [.7, .46, -.4], bow: 0, chest: .24 }, look: -.14,
-    gun: held(guns.stg44, { bar: [-.35, .93, .36], back: [-.83, -.44, .335] }, { at: [0, -.9, 23], thick: 3, bar: [.37, .4, .93], back: [.22, -.925, .31] }), coat: tunic({ year: 42, collar: 'panel', board: 'panel', piping: 'trim', tabs: null, eagle: 'trim', eagleOn: 'panel', boards: { braid: 'trim', pips: 1 } }), legs: trousers({ m: 'main', to: .84, fat: .03, puff: .1, wear: wraps.jackboots({ y: .8 }), boots: { m: 'metal', cap: false, laces: false } }),
+    gun: held(guns.stg44, { bar: [-.35, .93, .36], back: [-.83, -.44, .335] }, { at: [0, -.9, 23], thick: 3, bar: [.37, .4, .93], back: [.22, -.925, .31] }), coat: tunic({ year: 42, collar: 'panel', board: 'panel', piping: 'trim', tabs: 'trim', braid: 'trim', eagle: 'trim', eagleOn: 'panel', boards: { braid: 'trim', pips: 1 } }), legs: trousers({ m: 'main', to: .84, fat: .03, puff: .1, wear: wraps.jackboots({ y: .8 }), boots: { m: 'metal', cap: false, laces: false } }),
     head(k) { tiredFace(k, { who: 'd', beard: .3, tired: .8 }); k.at(0, -.06, .05, () => cap43(k, { m: 'main', bird: 'trim' }), [-.1, 0, -.05], 1.07) },
     ...kit({ ammo: 'stg44', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', felt: 'frame', extra: {
       belt: (k, S) => hang(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k), { off: .6 }),
-      chest(k, S) { collarBraid(k, S, { core: null }); neckCross(k, S); buttonRibbon(k, S); lay(k, S, 1.16, .74, () => ironCross(k, { r: 2.2 }), { d: .06 }); assaultBadge(k, S, .93, .5, { d: .06 }) },
+      chest(k, S) { neckCross(k, S); buttonRibbon(k, S); lay(k, S, 1.16, .74, () => ironCross(k, { r: 2.2 }), { d: .06 }); assaultBadge(k, S, .93, .5, { d: .06 }) },
     } }),
   }),
 }

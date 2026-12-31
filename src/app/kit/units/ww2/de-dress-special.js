@@ -4,6 +4,7 @@
 // The print lies exactly on the drawn cloth with all its folds, and runs on over the pockets. ink says which slot is brown and which green: { b: 'frame', g: 'panel' }; the ground is the slot of the cloth. rain: the slot of the short upright strokes between the patches (null: none).
 import { Euler, Matrix4, Quaternion, ShapeUtils, Vector2, Vector3 } from 'three'
 import { cross, sub, unit, lerp } from '../../forms.js'
+import { layCollar } from './de-dress.js'
 import { cloth, pen, patch, surf, trunk, skirt, hang, shoulderBoard, blots, grenades, lay, strap, ribbon, ankle, cm, CM } from './people.js'
 
 const PI = Math.PI, IN = 17.65, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -316,14 +317,6 @@ export const assaultBadge = (k, S, y, v, { m = 'trim', d = .03 } = {}) => lay(k,
   // the rifle: its butt low on the outer side, the bayonet up to the other
   k.at(0, 0, .3, () => { thin(k, m, .5, () => { const f = (L, z) => { for (let i = 1; i + 1 < L.length; i++) facing(k, [...L[0], z], [...L[i], z], [...L[i + 1], z], [0, 0, 1], 1) }; f([[-.62, -2.5], [.56, -2.5], [.42, -1.0], [.36, 1.3], [-.36, 1.3], [-.34, -1.0]], .4); f([[-.18, 1.3], [.18, 1.3], [.04, 2.8]], .4) }); k.tube([[.2, -1.7, .3], [.85, -1, .3], [.75, .1, .3], [.2, .8, .3]], .2, { m, n: 3, step: 1 }) }, [0, 0, .52])
 }, { d })
-/** Two flat bars of braid on each half of a collar, along its length: at: a place on it as lyingCollar() gives it, p: from its fold to its edge, q: from the front to the back. m: their slot, core: that of the line in each, or null. */
-export const collarBars = (k, at, { m = 'trim', core = null, p: P = [[.16, .38], [.46, .68]], q = [.05, .3], d = .05, pale: hi = false, id } = {}) => { for (const [a, b] of P) { const f = () => surf(k, (x, y) => at(lerp(a, b, x), lerp(...q, y), d), { m, ps: 1, qs: 4, id }); hi ? light(k, f) : f(); if (core) { const c = (a + b) / 2, w = (b - a) * .13; surf(k, (x, y) => at(lerp(c - w, c + w, x), lerp(q[0] + .008, q[1] - .008, y), d + .012), { m: core, ps: 1, qs: 4, id }) } } }
-/** The flat silver braid of a sergeant on the closed collar of tunic(), a finger from its lower edge and up its front, and the two bars inside it. S: the trunk, m: silver, core: the line in the bars. */
-export function collarBraid(k, S, { m = 'trim', bars = m, core = 'panel', d = .05, id = 91 } = {}) {
-  const F = [[.03, 2.24], [.5, 2.26], [1.1, 2.32], [1.8, 2.39], [2.5, 2.44], [PI, 2.47]], E = [[1.88, .19], [1.93, .44], [2.11, .98], [2.24, 1.57], [2.29, 2.3], [2.28, PI]]
-  const at = (p, q, d) => { const [a, y] = curve(F, q), [ye, ve] = curve(E, q), A = [Math.sin(a) * .43, y, .018 + Math.cos(a) * .4], u = S.to(ye), B = S(u, ve, .045), n = S.normal(u, ve), o = unit([Math.sin(a), .75, Math.cos(a)]), g = unit(o.map((x, i) => x * (1 - p) + n[i] * p)), e = Math.sin(p * PI) * .05 + (p < .12 ? -.03 * (1 - p / .12) : 0) + d; return A.map((x, i) => lerp(x, B[i], p) + g[i] * e) }
-  k.mirror(() => { surf(k, (p, q) => at(lerp(.76, .92, p), lerp(.014, 1, q), d), { m, ps: 1, qs: [0, .04, .1, .18, .3, .45, .6, .75, .88, 1], id }); surf(k, (p, q) => at(lerp(.06, .76, p), lerp(.014, .042, q), d), { m, ps: 4, qs: 1, id }); collarBars(k, at, { m: bars, core, p: [[.15, .38], [.45, .68]], q: [.065, .27], d, id }) })
-}
 
 // ================================================================ the camouflage smock of the army
 /** A cord tied in a bow at [y, v]. */
@@ -343,7 +336,7 @@ export const armySmock = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, pat = 
       const Y = i => lerp(1.98, 1.06, i / (laces - 1)); for (let i = 0; i < laces; i++) { for (const q of [-.095, .095]) lay(k, S, Y(i), q, () => thin(k, stud, .5, () => { for (let j = 0; j < 6; j++) { const g = u => [Math.sin(u * PI / 3) * .62, Math.cos(u * PI / 3) * .62, .15]; facing(k, [0, 0, .3], g(j), g(j + 1), [0, 0, 1]) } }), { d: .05 }); if (i + 1 < laces) for (const q of [-1, 1]) pen(k, S, [[Y(i), q * .095], [(Y(i) + Y(i + 1)) / 2, 0], [Y(i + 1), -q * .095]], .034, { m: lace, even: true, d: .062 + q * .006 }) }
       pen(k, S, [[Y(0), -.095], [Y(0) + .01, .095]], .036, { m: lace, even: true, d: .07 }); bow(k, S, Y(0) + .01, .01, lace)
       k.mirror(() => patchOn(k, S, [1.78, .92], [.5, .64], { m, h: .045, turn: -.1, na: 4, nb: 1 })); gathers(k, S, .42, .04, [-1.2, -.8, -.4, .1, .5, .9, 1.35, 1.9, 2.4, 2.9, 3.5, 4.0, 4.5]); pen(k, S, [[2.2, PI], [1.2, PI], [.1, PI]], .026, { even: true })
-      if (hood === 'down') dyedSurf(k, (p, q) => { const a = lerp(.8, 2 * PI - .8, q), b = (1 - Math.cos(a)) / 2, r = .08 + .17 * b ** 1.6, R = .52 + .13 * b, f = p * 2 * PI + .5, c = R + r * Math.cos(f) * 1.1; return [Math.sin(a) * c * 1.12, 2.36 - .12 * b + r * Math.sin(f) * (1 + .5 * b) - .3 * b * b * Math.max(0, Math.cos(f)), Math.cos(a) * c + .02] }, { m, ps: 6, qs: 12, wide: 90, high: 40, id: 68, turn: true }, { ...pr, move: [31, 12] }); if (collar) { const at = lyingCollar(k, S, { r: .47, off: .075, fold: [[.42, 2.22], [.8, 2.33], [1.35, 2.45], [2.0, 2.53], [2.6, 2.56], [PI, 2.58]], edge: [[1.93, .34], [2.0, .62], [2.15, 1.12], [2.25, 1.62], [2.25, 2.3], [2.22, PI]], m: collar }); if (bars) k.mirror(() => collarBars(k, at, { m: bars, pale: true, q: [.05, .27], p: [[.18, .4], [.5, .72]], d: .05, id: 68 })) } return S
+      if (hood === 'down') dyedSurf(k, (p, q) => { const a = lerp(.8, 2 * PI - .8, q), b = (1 - Math.cos(a)) / 2, r = .08 + .17 * b ** 1.6, R = .52 + .13 * b, f = p * 2 * PI + .5, c = R + r * Math.cos(f) * 1.1; return [Math.sin(a) * c * 1.12, 2.36 - .12 * b + r * Math.sin(f) * (1 + .5 * b) - .3 * b * b * Math.max(0, Math.cos(f)), Math.cos(a) * c + .02] }, { m, ps: 6, qs: 12, wide: 90, high: 40, id: 68, turn: true }, { ...pr, move: [31, 12] }); if (collar) layCollar(k, S, { m: collar, open: true, tabs: bars, over: .08 }); return S
     },
     pelvis(k) {
       const S = dyed(k, [[-.12, .02, .97 + fat + w, .72 + fat + w, .63 + fat + w, 2.3], [.02, .02, .94 + fat + w, .69 + fat + w, .6 + fat + w, 2.3], [.22, .02, 1.03 + fat, .76 + fat, .7 + fat, 2.3], [long * .5, .01, 1.1 + fat, .8 + fat, .8 + fat, 2.4], [long, 0, 1.13 + fat, .82 + fat, .84 + fat, 2.5]], { m, n: 22, seg: 1.4, id: 65, folds: [[-.4, .9, .7, .1, .05, .12], [-.42, -.9, .7, -.1, .05, .12], [-.4, 2.4, .8, .1, .05, .12], [-.42, -2.4, .8, -.1, .05, .12]] }, { ...pr, move: [21, 41] })
