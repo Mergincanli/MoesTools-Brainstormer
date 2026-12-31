@@ -2,14 +2,14 @@
 import { soldier, trousers, helmets, scope } from './people.js'
 import { fin } from '../../forms.js'
 import { form, hide } from '../../beasts.js'
-import { kit, tiredFace } from './de-dress.js'
-import { fg42Bandolier, jumpBoots2, jumpHarness, jumpSmock3, smockShorts, twineNet } from './de-dress-special.js'
+import { held, kit, tiredFace } from './de-dress.js'
+import { fg42Bandolier, jumpBoots2, jumpSmock3, smockShorts, twineNet } from './de-dress-special.js'
 
 export const models = {}
 const PI = Math.PI
 
 /** The first FG 42, model E: a ribbed butt of pressed steel, a grip that slants far back, the magazine straight out to the left above it, a wooden hand guard behind the folded legs, a long bare barrel with a spike bayonet below. scoped: with its short scope, else its two sights stand up. rounds: 20 or 10, how long its magazine is. */
-export const fg42E = { len: 96, butt: [0, -3.6, -40], grip: { at: [0, -8.4, -7.6], bar: [0, .76, .65], thick: 1.8 }, grip2: { at: [0, -1.8, 12], thick: 2.8 }, muzzle: 56, draw(k, { scoped = false, rounds = 20 } = {}) {
+export const fg42E = { len: 96, butt: [0, -3.6, -40], grip: { at: [0, -8.4, -7.6], bar: [0, .99, .14], thick: 1.8 }, grip2: { at: [0, -1.8, 12], thick: 2.8 }, muzzle: 56, draw(k, { scoped = false, rounds = 20 } = {}) {
   const m = 'metal', side = (pts, th, slot = m, o = {}) => fin(k, pts, th, { m: slot, b: Math.min(.5, th * .16), ...o }), turn = (prof, slot = m, n = 8) => k.lathe(prof, { axis: 'z', n, m: slot }), at = (y, z, prof, slot, n) => k.at(0, y, z, () => turn(prof, slot, n)), box = (x, y, z, w, h, l, slot = m) => k.at(x, y, z, () => k.box(w, h, l, { m: slot, b: 0 }))
   // the butt spreads like a fish tail, with ribs pressed into it
   side([[-41, 4.2], [-39, 4.4], [-33, 2.4], [-28, 1.4], [-14, 1.6], [-14, -4.8], [-26, -4.8], [-31, -7], [-37, -12], [-39.6, -12.2], [-40.4, -8], [-39.4, -4], [-40.4, 0]], 3.8); k.one(() => { for (let i = 0; i < 4; i++) k.mirror(() => k.at(1.95, -3.4 + .2 * i, -37.4 + i * 2.1, () => k.box(.2, 10 - i * 1.7, .7, { m: 'ink', b: 0 }), [-.12, 0, 0])) })
@@ -33,9 +33,9 @@ models['de-inf-fallschirmjaeger-fg42'] = {
   family: 'de-paratroopers', real: true,
   paint: { main: '#aba686', panel: '#4c6a48', trim: '#bba97c', frame: '#6e4a36', metal: '#3b3c40', rubber: '#8f8564', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.92, .42, 1.1], rot: [.1, .3, .12], right: [-.6, -.5, -1], left: [.6, -1, -.1], palm: [-1, .1, 0] }, bones: { foot: [.8, .86, -.7], waist: 5.92, hip: [.54, 5.02], bow: .07 }, look: -.12,
-    gun: fg42E, coat: jumpSmock3(), legs: smockShorts(trousers({ m: 'trim', fat: .07, to: 1.5, puff: .13, wear: jumpBoots2(), boots: { m: 'metal', cap: false, lace: 'rubber' } })),
-    head(k) { tiredFace(k, { who: 'c', beard: .3, tired: .7, look: -.3 }); helmets.para(k, { m: 'rubber', id: 72, dress(q, H) { twineNet(q, H); jumpHarness(q) } }) },
+    pose: { butt: [-.7, 1.82, .88], rot: [.26, .5, .1], right: [-1, -.82, .03], left: [.06, -1, .5] }, bones: { foot: [.8, .86, -.7], waist: 5.92, hip: [.54, 5.02], bow: .07, chest: .35 }, look: -.12,
+    gun: held(fg42E, { bar: [-.33, .99, .14], back: [-.71, -.32, .63] }, { at: [0, -1.8, 13], bar: [.56, -.4, .83], back: [-.69, -.71, .13] }), coat: jumpSmock3({ breast: false, eagle: 'trim' }), legs: smockShorts(trousers({ m: 'trim', fat: .07, to: 1.5, puff: .13, wear: jumpBoots2(), boots: { m: 'metal', cap: false, lace: 'rubber' } })),
+    head(k) { tiredFace(k, { who: 'c', beard: .3, tired: .7, look: -.3 }); helmets.para(k, { m: 'rubber', id: 72, dress: (q, H) => twineNet(q, H) }) },
     ...kit({ ammo: 'pistol', straps: false, tin: false, spade: null, bayonet: false, canvas: 'trim', felt: 'frame', extra: { chest: (k, S) => fg42Bandolier(k, S) } }),
   }),
 }

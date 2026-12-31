@@ -31,14 +31,14 @@ export const gauntlet = (m = 'metal') => (k, S, b) => { const C = cloth(k, [[b -
 export const kradmantel = ({ m = 'main', edge = 'trim', stud = 'metal', gloves = 'metal', fat = .1, long = .62 } = {}) => ({
   ...sleeves({ m, fat: .055, slim: .06, cuff: gloves ? gauntlet(gloves) : (k, S, b) => { strap(k, S, [[-b + .3, -.4], [-b + .3, .9], [-b + .3, 2.2]], 3, { m, h: .4 }); steelButton(k, S, -b + .3, 1.9, { m: stud, d: .04 }) } }),
   torso(k) {
-    const S = cloth(k, trunk(fat), { m, n: 24, seg: 1.6, id: 65, folds: PULLS }); pale(k, () => layCollar(k, S, { m, tabs: null, h: .05, stand: 2.68 }))
+    const S = cloth(k, trunk(fat), { m, n: 20, seg: 1.5, id: 65, folds: PULLS }); pale(k, () => layCollar(k, S, { m, tabs: null, h: .05, stand: 2.68 }))
     pen(k, S, [[2.16, -.16], [1.94, -.34], [1.6, -.46], [.8, -.44], [0, -.4]], .036, { even: true }); for (const y of [1.66, 1.0]) for (const v of [.44, -.3]) steelButton(k, S, y, v, { m: stud, r: 1.2 })
     // the cape across the back with its open lower edge, the seam below it
     pen(k, S, [[1.66, 1.75], [1.42, 2.2], [1.3, PI], [1.42, 2 * PI - 2.2], [1.66, 2 * PI - 1.75]], .05, { even: true, d: .03, seg: 4 }); pen(k, S, [[1.28, PI], [.6, PI], [0, PI]], .028, { even: true })
     shoulderStraps(k, S, { m, edge, light: true, stud }); return S
   },
   pelvis(k) {
-    const S = cloth(k, skirt(long, .1, fat), { m, n: 24, seg: 1.7, id: 65, folds: HEM(long) }); pen(k, S, [[0, -.4], [-long * .6, -.4], [-long, -.34]], .034, { even: true }); pen(k, S, [[-.2, PI], [-long, PI]], .036, { even: true }); steelButton(k, S, -.36, PI - .13, { m: stud, r: .9 })
+    const S = cloth(k, skirt(long, .1, fat), { m, n: 20, seg: 1.6, id: 65, folds: HEM(long) }); pen(k, S, [[0, -.4], [-long * .6, -.4], [-long, -.34]], .034, { even: true }); pen(k, S, [[-.2, PI], [-long, PI]], .036, { even: true }); steelButton(k, S, -.36, PI - .13, { m: stud, r: .9 })
     for (const s of [1, -1]) { cover(k, S, { u: [S.to(-.12), S.to(-.56)], v: [q => s * .84 - .12 + q * s * .12, q => s * .84 + .12 + q * s * .12], h: .055, m, b: .022, na: 3, nb: 2, sink: .02, worn: false }); steelButton(k, S, -.44, s * .97, { m: stud, r: .9, d: .045 }) } return S
   },
 })
@@ -186,7 +186,7 @@ function fork(k, { no = 'WH726114' } = {}) {
     // the arms from the fork to the head, above and below the spring
     beam(k, [.07, 1.05, .83], [.05, 1.06, .7], .02, .035); beam(k, [.075, .76, .97], [.05, .72, .72], .022, .04)
     // the handlebar with its grip and lever
-    pipe(k, [[0, 1.13, .775], [.1, 1.14, .775], [.2, 1.175, .73], [.29, 1.165, .62], [.35, 1.145, .5]], .0125, 'metal', 7); pipe(k, [[.312, 1.16, .582], [.36, 1.14, .47]], .02, 'rubber', 8); pipe(k, [[.29, 1.15, .65], [.35, 1.15, .6], [.39, 1.135, .5]], .007, 'metal', 5)
+    pipe(k, [[0, 1.13, .775], [.09, 1.145, .765], [.18, 1.17, .7], [.28, 1.165, .63], [.4, 1.15, .55]], .0125, 'metal', 7); pipe(k, [[.3, 1.163, .617], [.41, 1.149, .543]], .02, 'rubber', 8); pipe(k, [[.27, 1.155, .67], [.35, 1.155, .645], [.425, 1.137, .565]], .007, 'metal', 5)
   })
   k.at(0, 0, 0, () => pipe(k, [[0, .62, .76], [0, 1.12, .76]], .032, 'main', 9)); k.at(0, 1.1, .79, () => box(k, .2, .05, .085, { b: .012 })); k.at(0, 1.13, .775, () => k.lathe([[.035, 0], [.035, .02], [.02, .03], [0, .032]], { n: 10, m: 'metal' }))
   // the two springs, side by side behind the blades
@@ -206,7 +206,7 @@ models['de-kettenkrad-sdkfz-2'] = {
     rig.add('body', null, k => coat(k, { camo }, () => real(k, () => { body(k); k.at(0, Y - .004, 0, () => hood(k)); tail(k); fork(k) })))
     const tur = rig.node(null, [0, 0, 0])
     // the driver: field blouse and field cap of 1943, high boots, bare hands on both grips
-    const g = rig.add('main', tur, k => real(k, () => inSlots(k, RIDER, () => figure(k, landser({ year: 43, rank: 1, who: 'd', beard: .5, cap: true, boots: 'boots', ammo: 'rifle', straps: false, hung: null, lap: .4, at: [0, .845, .115], tip: .04, lean: .16, look: .16, nod: -.02, arms: [1, -1].map(s => ({ at: [s * .336, 1.152, .525], bar: [-s * .4, 0, s * .9], elbow: [s * 1.5, -.42, -.15], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .14, .5, .5], shoe: false, knee: [s * .25, .6, 1], toe: [0, 0, 1] })) })))))
+    const g = rig.add('main', tur, k => real(k, () => inSlots(k, RIDER, () => figure(k, landser({ year: 43, rank: 1, who: 'd', beard: .5, cap: true, boots: 'boots', ammo: 'rifle', straps: false, hung: null, lap: .4, at: [0, .845, .115], tip: .04, lean: .16, look: .16, nod: -.02, arms: [1, -1].map(s => ({ at: [s * .355, 1.156, .58], bar: [-s * .82, .1, .55], elbow: [s, -.8, -.3], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .14, .5, .5], shoe: false, knee: [s * .25, .6, 1], toe: [0, 0, 1] })) })))))
     rig.main = { ...g, mouth: [[0, 1.1 * M, .9 * M]] }
     return { tur }
   },

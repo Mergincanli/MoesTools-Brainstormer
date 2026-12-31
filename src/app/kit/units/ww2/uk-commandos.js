@@ -1,5 +1,5 @@
 // British Commandos: raiders in a green beret, and their silenced Sten and PIAT. Their dress is in uk-dress.js.
-import { surf, ribbon, soldier, face, guns, hang, around, trousers, wraps, BELT } from './people.js'
+import { surf, ribbon, soldier, face, guns, hand, hang, around, trousers, wraps, BELT } from './people.js'
 import * as D from './uk-dress.js'
 
 export const models = {}
@@ -27,7 +27,7 @@ export const stenSilenced = { ...guns.sten, len: 91, butt: [0, -9.6, -31.5], gri
 } }
 
 /** The PIAT as it really looks: the T of its butt in a thick canvas pad, a cloth wrapped around the tube, two sights that fold, a grip with a wooden cheek behind a wide bow, one leg with a square foot, and the long open trough with the bomb in it. leg: the way the leg swings [back, aside]. bomb: false leaves the trough empty. m: its paint, web: canvas. */
-export const piat = { ...guns.piat, len: 99, butt: [0, -1, -35], grip: { at: [0, -8.4, -4.6], bar: [0, .98, .18], thick: 1.8 }, grip2: { at: [0, -3.4, 18], thick: 3.4 }, muzzle: 64, shoulder: 8, r: 4.2, trigger: false, draw(k, { m = 'panel', web = 'trim', wood = 'frame', shell = 'panel', band = 'trim', leg = [0, 0], bomb = true, strap: st = 'trim' } = {}) {
+export const piat = { len: 99, butt: [0, -1, -35], grip: { at: [0, -8.4, -4.6], bar: [0, .98, .18], thick: 1.8 }, grip2: { at: [0, -3.4, 18], thick: 3.4 }, muzzle: 64, shoulder: 8, r: 4.2, trigger: false, draw(k, { m = 'panel', web = 'trim', wood = 'frame', shell = 'panel', band = 'trim', leg = [0, 0], bomb = true, sights = 'up', strap: st = 'trim' } = {}) {
   const turn = (P, slot = m, n = 14) => k.lathe(P, { axis: 'z', n, m: slot }), arc = (r, z0, z1, a0, a1, slot, t = false, qs = 10) => surf(k, (p, q) => { const a = mix(a0, a1, q); return [Math.cos(a) * r, -Math.sin(a) * r, mix(z0, z1, p)] }, { m: slot, ps: 1, qs, turn: t })
   // the pad: a cushion that hangs over the steel T
   k.at(0, -1.2, -35, () => k.loft([[-11.4, 2.4, 2.2], [-10, 3.2, 3], [-3, 3.4, 3], [2, 3.6, 3.4], [9, 3.4, 3.2], [11.2, 2.4, 2.3]].map(([y, a, b]) => ({ y, p: [[-a, -b * .7], [-a * .5, -b], [a * .5, -b], [a, -b * .7], [a, b * .7], [a * .5, b], [-a * .5, b], [-a, b * .7]] })), { m: web, soft: true }))
@@ -38,7 +38,8 @@ export const piat = { ...guns.piat, len: 99, butt: [0, -1, -35], grip: { at: [0,
   // the trigger group: a flat box, the grip with its wood, the wide bow and a trigger for two fingers
   k.at(0, -4.6, 3.4, () => k.box(2.6, 3.2, 17, { m, b: .3 })); k.at(0, -10.4, -5, () => k.box(2.6, 9.6, 3.6, { m: wood, b: .5 }), [.12, 0, 0]); k.tube([[0, -5.6, 12.4], [0, -10.4, 12.6], [0, -14.2, 8.4], [0, -15.4, 1], [0, -15.2, -5.4]], .7, { m, n: 5, step: 2 }); k.tube([[0, -5.6, 3], [0, -9, 4], [0, -12.8, 3]], .7, { m: 'metal', n: 5, step: 2 })
   // the sights, on the left
-  k.at(2.2, 5.2, 12.6, () => k.box(.9, 6.4, 8, { m, b: .2 })); k.at(2.2, 4.8, -13.6, () => { k.box(1.2, 5, 8.6, { m, b: .2 }); k.at(0, 4.4, -2.6, () => k.box(.8, 5.4, 1.2, { m, b: 0 })) })
+  if (sights === 'up') { k.at(2.2, 5.2, 12.6, () => k.box(.9, 6.4, 8, { m, b: .2 })); k.at(2.2, 4.8, -13.6, () => { k.box(1.2, 5, 8.6, { m, b: .2 }); k.at(0, 4.4, -2.6, () => k.box(.8, 5.4, 1.2, { m, b: 0 })) }) }
+  else for (const [z, l, w] of [[10.4, 7.6, 3.4], [-12.4, 9.6, 4.2]]) { k.at(2.9, 2.9, z, () => k.box(1.4, 1.4, 2.6, { m, b: .2 }), [0, 0, -.8]); k.at(3.75, 1.6, z - l * .3, () => k.box(.7, w, l, { m, b: .15 }), [0, 0, -.3]) }
   // the leg
   k.at(0, -4.4, 22.4, () => { k.lathe([[1.3, -25], [1.3, -20], [1.0, -19], [1.0, 0]], { n: 7, m }); k.at(0, -26, 0, () => k.box(9.6, 1.6, 9, { m, b: .3 })) }, [leg[0], 0, leg[1]]); k.at(0, 5.8, 22.4, () => k.box(3.6, 1.6, 1.2, { m: 'metal', b: 0 }))
   if (bomb) { turn([[0, 32], [1.5, 32], [1.5, 44], [4.0, 51], [4.35, 56], [4.35, 62.6]], shell, 12); k.one(() => { for (let i = 0; i < 4; i++) k.at(0, 0, 36, () => k.box(.5, 8.2, 7, { m: shell, b: 0 }), [0, 0, i * PI / 4]) }); turn([[4.4, 62.4], [4.4, 65], [4.0, 66.4]], band, 12); turn([[4.0, 66.2], [2.6, 69], [1.1, 71], [1.0, 78], [0, 78.4]], shell, 10) }
@@ -56,30 +57,30 @@ export const bombTubes = (k, { m = 'frame', tin = 'metal', web = 'trim' } = {}) 
 // A commando of the landing in Normandy, June 1944, who steals forward with the silenced Sten: a plain cylinder in front of a laced canvas sleeve, the magazine out to the left. A low green beret pulled down over the right ear, badge over the left eye; the painted Denison smock down to the thighs with a veil of net at the neck, the toggle rope around his waist with its wooden toggle in front, the dagger on his right thigh, the tall Bergen rucksack on its steel frame.
 models['uk-inf-commando-sten'] = {
   family: 'uk-commandos', real: true,
-  paint: { main: '#a08a58', panel: '#5a6040', trim: '#a39a74', frame: '#6b563e', metal: '#38393b', rubber: '#31473a', glow: '#ffffff', accent: '#cf9b77', ink: '#15120f', glass: '#b0904a' },
+  paint: { main: '#a08a58', panel: '#5a6040', trim: '#99946b', frame: '#69593c', metal: '#38393b', rubber: '#31473a', glow: '#ffffff', accent: '#cf9b77', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.84, 1.34, .74], rot: [.34, .24, 0], right: [-.8, -.8, -.5], left: [.55, -1, -.2] }, bones: { waist: 5.62, hip: [.54, 4.74], foot: [.8, 1.3, -1.0], bow: .24 }, look: -.3,
+    pose: { place: [-.98, .6, 1.0], rot: [-.1, .3, 0], right: [-.8, -1, -.55], left: [.5, -1, -.2] }, bones: { waist: 5.86, hip: [.54, 4.98], foot: [.8, 1.05, -.95], bow: .2 }, look: -.3,
     gun: stenSilenced, coat: D.denison({ back: false }), legs: D.serge({ m: 'frame', stud: 'metal', more(k, s, S) { if (s < 0) hang(k, S, -1.3, 1.4, () => D.dagger(k), { off: .4 }) } }),
-    head: k => k.at(0, 0, 0, () => { face(k, { who: 'b' }); D.weary(k, { who: 'b', beard: .5, lines: .75 }); D.beret(k) }, [-.14, 0, .03]),
-    belt(k, S) { D.belt37(k, S, { d: .9 }); D.ropeWaist(k, S) },
-    chest(k, S) { D.veil(k); D.straps37(k, S, { x: .62 }); k.mirror(() => hang(k, S, .74, .66, () => D.pouch37(k), { off: .7 })) },
+    head: k => k.at(0, 0, 0, () => { face(k, { who: 'b', beard: .55, tired: .75, look: -.3 }); D.beret(k) }, [-.14, 0, .03]),
+    belt(k, S) { D.belt37(k, S, { d: .9 }); D.ropeWaist(k, S, { m: 'main', wood: 'frame' }) },
+    chest(k, S) { D.veil(k, S, { m2: 'frame' }); D.straps37(k, S, { x: .6, pack: false }); D.bergenStraps(k, S); k.mirror(() => hang(k, S, .74, .66, () => D.pouch37(k), { off: .7 })) },
     back: (k, S) => hang(k, S, 2.05, PI, () => D.bergen(k), { off: 1 }),
-    more: D.stance({ left: [.5, 1.25, .05], right: [.72, -.95, .55], lean: .04 }),
+    more: D.stance({ left: [.56, .98, .08], right: [.7, -.9, .5], lean: .04 }),
   }),
 }
 
 // A commando of the same brigade in plain battledress on the march inland: the PIAT lies on his right shoulder, the empty trough in front with his hand under it, the padded T of the butt behind him, its one leg hanging down. The green beret, the title of the commandos and the sign of Combined Operations on his sleeves, the toggle rope double across his breast; the three joined tubes with bombs on his back, the dagger on his right thigh.
 models['uk-inf-commando-piat'] = {
   family: 'uk-commandos', real: true,
-  paint: { main: '#6d5f42', panel: '#34483a', trim: '#a39a74', frame: '#6e5436', metal: '#3e3e39', rubber: '#a12c22', glow: '#ffffff', accent: '#d9a783', ink: '#15120f', glass: '#b0904a' },
+  paint: { main: '#6d5f42', panel: '#34483a', trim: '#a39a74', frame: '#7d623c', metal: '#3e3e39', rubber: '#a12c22', glow: '#ffffff', accent: '#d9a783', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { shoulder: [-1.02, 2.46, .1], rot: [-.04, .06, .3], right: [-.75, -1, .1], free: true }, bones: { hip: [.54, 5.26], waist: 6.16, foot: [.62, 1.15, -.95], bow: .1, chest: .1 }, look: .3,
-    left: { at: [1.62, -.42, .82], rot: [PI / 2 - .7, -.3, .1] },
-    gun: { ...piat, grip: { at: [-1.2, -5.0, 57], bar: [0, 0, 1], thick: 3.4, back: [-.5, -1, 0] } }, gunOptions: { m: 'metal', leg: [-.2, .1], bomb: false }, coat: D.blouse({ badges: (k, S) => D.commandoSigns(k, S) }),
+    pose: { shoulder: [-.98, 2.36, .12], rot: [.05, .05, .12], right: [-.5, -1, -.05], free: true }, bones: { hip: [.54, 5.26], waist: 6.16, foot: [.62, 1.15, -.95], bow: .08, chest: .06 }, look: .22,
+    left: { at: [1.46, -1.05, .5], rot: [PI / 2 - .25, -.1, .06] },
+    gun: { ...piat, shoulder: 17, trigger: false, grip: { at: [1.1, -4.8, 56], bar: [0, 0, 1], thick: 2, back: [.65, -1, 0], fixed: true } }, hand: (k, q) => hand(k, q.bar === 2 ? { ...q, way: 'open' } : q), gunOptions: { m: 'metal', leg: [-.2, .1], bomb: false, sights: 'down' }, coat: D.blouse({ badges: (k, S, s) => D.commandoSigns(k, S, s) }),
     legs: D.serge({ more(k, s, S) { if (s < 0) hang(k, S, -.95, 1.4, () => D.dagger(k), { off: .4 }) } }),
-    head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', hair: 'ink' }); D.weary(k, { who: 'a', beard: 1 }); D.beret(k, { m: 'panel' }) }, [.02, 0, -.09]),
+    head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', hair: 'frame', beard: .85, tired: .8 }); D.beret(k, { m: 'panel' }) }, [.02, 0, -.09]),
     belt(k, S) { D.belt37(k, S); D.braceEnds(k, S); hang(k, S, BELT - .04, around(S, BELT, -.28), () => D.bottle37(k, { m: 'main' }), { off: 1.2 }) },
-    chest(k, S) { D.straps37(k, S); k.mirror(() => hang(k, S, .74, .58, () => D.pouch37(k), { off: .3 })); D.ropeSling(k, S) },
+    chest(k, S) { D.straps37(k, S); k.mirror(() => hang(k, S, .74, .58, () => D.pouch37(k), { off: .3 })); D.ropeSling(k, S, { m: 'frame', wood: 'frame' }) },
     back: (k, S) => hang(k, S, 2.06, PI, () => bombTubes(k), { off: 1.2 }),
     more: D.stance({ left: [.56, 1.2, .08], right: [.62, -.95, .42], tilt: .03, lean: .06 }),
   }),

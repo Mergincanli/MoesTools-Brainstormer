@@ -19,16 +19,16 @@ const AT = { bike: .43, car: -.29, front: .8, rear: -.645, side: -.55, wheel: -.
 /** A fat tyre with two staggered rows of blocks. */
 const fat = (k, r, w, rim) => {
   const h = w / 2, R = r * .968; k.one(() => {
-    lx(k, [[r * rim, -h * .7], [r * .8, -h * .98], [r * .92, -h * .9], [R, -h * .55], [R, h * .55], [r * .92, h * .9], [r * .8, h * .98], [r * rim, h * .7]], { m: 'rubber', soft: true, n: 22 })
-    for (const s of [1, -1]) ring(18, a => { const da = .095, at = (x, q, t) => [x, Math.cos(a + t) * q, Math.sin(a + t) * q], P = [[s * h * .06, r], [s * h * .62, r * .997], [s * h * .99, r * .885]]; for (let i = 0; i < 2; i++) { const [p, q] = [P[i], P[i + 1]], n = i ? unit([s * .8, Math.cos(a) * .6, Math.sin(a) * .6]) : [0, Math.cos(a), Math.sin(a)], A = [at(...p, -da), at(...q, -da), at(...q, da), at(...p, da)]; k.quad(...(s > 0 ? [...A].reverse() : A), n) }
-      for (const t of [-da, da]) { const n = [0, -Math.sin(a) * Math.sign(t), Math.cos(a) * Math.sign(t)], A = [at(P[0][0], r, t), at(P[1][0], P[1][1], t), at(P[2][0], P[2][1], t), at(P[1][0], R * .985, t)]; k.quad(...((s > 0) === (t > 0) ? A : [...A].reverse()), n) } }, s > 0 ? 0 : PI / 18)
+    lx(k, [[r * rim, -h * .7], [r * .8, -h * .98], [r * .92, -h * .9], [R, -h * .55], [R, h * .55], [r * .92, h * .9], [r * .8, h * .98], [r * rim, h * .7]], { m: 'rubber', soft: true, n: 20 })
+    for (const s of [1, -1]) ring(14, a => { const da = .12, at = (x, q, t) => [x, Math.cos(a + t) * q, Math.sin(a + t) * q], P = [[s * h * .06, r], [s * h * .62, r * .997], [s * h * .99, r * .885]]; for (let i = 0; i < 2; i++) { const [p, q] = [P[i], P[i + 1]], n = i ? unit([s * .8, Math.cos(a) * .6, Math.sin(a) * .6]) : [0, Math.cos(a), Math.sin(a)], A = [at(...p, -da), at(...q, -da), at(...q, da), at(...p, da)]; k.quad(...(s > 0 ? [...A].reverse() : A), n) }
+      for (const t of [-da, da]) { const n = [0, -Math.sin(a) * Math.sign(t), Math.cos(a) * Math.sign(t)], A = [at(P[0][0], r, t), at(P[1][0], P[1][1], t), at(P[2][0], P[2][1], t), at(P[1][0], R * .985, t)]; k.quad(...((s > 0) === (t > 0) ? A : [...A].reverse()), n) } }, s > 0 ? 0 : PI / 14)
   })
 }
 /** A wheel with wire spokes: a fat tyre with blocks, a deep rim, thin wires that cross, the wide drum of the brake. One can see through it. */
 export function wireWheel(k, r, w) {
   const q = r * .675, h = w / 2, d = r * .36; fat(k, r, w, .66)
-  lx(k, [[q * 1.03, h * .72], [q * .97, h * .78], [q * .92, h * .25], [q * .92, -h * .25], [q * .97, -h * .78], [q * 1.03, -h * .72]], { n: 20, hi: [0] })
-  lx(k, [[0, -h * .8], [d * .3, -h * .8], [d * .36, -h * .52], [d, -h * .45], [d, h * .42], [d * .92, h * .5], [d * .46, h * .52], [d * .4, h * .8], [d * .18, h * .84], [d * .16, h * 1.15], [0, h * 1.17]], { n: 14, hi: [4] })
+  lx(k, [[q * 1.03, h * .72], [q * .97, h * .78], [q * .92, h * .25], [q * .92, -h * .25], [q * .97, -h * .78], [q * 1.03, -h * .72]], { n: 16, hi: [0] })
+  lx(k, [[0, -h * .8], [d * .3, -h * .8], [d * .36, -h * .52], [d, -h * .45], [d, h * .42], [d * .92, h * .5], [d * .46, h * .52], [d * .4, h * .8], [d * .18, h * .84], [d * .16, h * 1.15], [0, h * 1.17]], { n: 12, hi: [4] })
   // the wires have no ink line, or the wheel would be black
   k.clear(() => {
     k.loft([{ y: 0, p: [[0, 0]] }], { m: 'main', top: false, low: false }); k.s = SLOTS.indexOf('main')
@@ -45,7 +45,7 @@ function engine(k) {
   k.at(0, .43, .3, () => k.lathe([[.085, 0], [.085, .03], [.07, .05], [0, .052]], { axis: 'z', m: 'metal', n: 16, hi: [1] })); k.at(0, .38, -.22, () => k.lathe([[.1, .1], [.1, 0], [.075, -.08], [.05, -.16], [0, -.16]].reverse(), { axis: 'z', m: 'metal', n: 14 }))
   k.mirror(() => {
     k.at(0, .4, .13, () => {
-      lx(k, [[.055, .11], ...Array.from({ length: 6 }, (_, i) => [[.058, .124 + i * .02], [.079, .132 + i * .02], [.079, .138 + i * .02]]).flat(), [.058, .244]], { m: 'metal', n: 11 })
+      lx(k, [[.055, .11], ...Array.from({ length: 6 }, (_, i) => [[.058, .124 + i * .02], [.079, .132 + i * .02], [.079, .138 + i * .02]]).flat(), [.058, .244]], { m: 'metal', n: 9 })
       // the head with its fins and the two halves of the cover
       k.at(.285, 0, 0, () => k.box(.075, .15, .16, { m: 'metal', b: .022 })); k.one(() => { for (let i = 0; i < 3; i++) k.at(.262 + i * .019, 0, 0, () => brick(k, .006, .168, .176, { m: 'metal' })) }); for (const z of [.038, -.038]) k.at(.335, 0, z, () => k.box(.045, .125, .062, { m: 'metal', b: .02 }))
     }, [0, 0, .04])
@@ -73,7 +73,7 @@ export function r75(k, { no = ['WH', '12957'], mask = false } = {}) {
     // the fork: a thick sheet metal cover from the clamps down, black bellows below it, then the thin tube that slides
     const a = [.1, .99, .455], b = [.1, r - .005, F + .005], l = Math.hypot(...sub(a, b)); put(k, b, unit(sub(a, b)), () => { k.lathe([[0, -.035], [.02, -.035], [.025, -.02], [.025, l * .28], [.031, l * .285], [.031, l * .32]], { n: 10, hi: [3] }); k.lathe(Array.from({ length: 15 }, (_, i) => [i % 2 ? .029 : .038, l * (.32 + i / 14 * .3)]), { n: 9, m: 'rubber' }); k.lathe([[.034, l * .615], [.039, l * .62], [.041, l * .8], [.045, l * .96], [.034, l], [0, l]], { n: 12, hi: [3] }) }); k.at(.11, r, F, () => lx(k, [[.022, 0], [.022, .025], [.012, .03], [.012, .05], [0, .052]], { n: 8, m: 'metal' }))
     // the wide bars
-    pipe(k, [[0, 1.0, .44], [.09, 1.01, .44], [.2, 1.05, .39], [.31, 1.055, .27], [.39, 1.04, .15]], .0125, 'main', 7); pipe(k, [[.337, 1.05, .235], [.405, 1.035, .115]], .02, 'rubber', 8); pipe(k, [[.3, 1.045, .31], [.375, 1.05, .25], [.425, 1.035, .13]], .007, 'metal', 5)
+    pipe(k, [[0, 1.0, .43], [.07, 1.01, .41], [.15, 1.05, .34], [.26, 1.065, .28], [.41, 1.05, .21]], .0125, 'main', 7); pipe(k, [[.3, 1.062, .262], [.415, 1.05, .208]], .02, 'rubber', 8); pipe(k, [[.27, 1.056, .315], [.35, 1.055, .3], [.43, 1.037, .235]], .007, 'metal', 5)
     // the rails of the guard: from the axle forward and up around its front, and back below its rear end; the same behind, a handle to lift it by
     pipe(k, [[.125, r + .01, F + .01], [.105, .66, F + .31], [.1, .72, F + .355], [.085, .765, F + .365], [.04, .78, F + .36], [-.0, .782, F + .36]], .0095, 'main', 6); pipe(k, [[.125, r, F - .01], [.1, .27, F - .3], [.09, .255, F - .39], [.05, .25, F - .405], [0, .25, F - .405]], .0095, 'main', 6)
     pipe(k, [[.12, r + .01, B - .01], [.108, .6, B - .38], [.1, .665, B - .455], [.08, .7, B - .47], [.04, .715, B - .465], [0, .717, B - .465]], .0095, 'main', 6)
@@ -143,7 +143,7 @@ models['de-motorcycle-bmw-r75-sidecar'] = {
     roll(rig, [[0, AT.front, ...W], [0, AT.rear, ...W]], wireWheel, { node: bike, steer: 9 }); roll(rig, [[0, AT.side, ...W]], (k, r, w) => k.at(0, 0, 0, () => wireWheel(k, r, w), [0, 0, 0], [-1, 1, 1]), { node: rig.node(null, [AT.wheel * M, 0, 0]), steer: 9 })
     rig.add('body', bike, k => real(k, () => { r75(k); inSlots(k, RIDER, () => figure(k, kradfahrer({
       who: 'a', beard: .5, eyes: true, map: true, at: [0, .915, -.29], tip: .12, lean: .36, nod: .06, look: .04,
-      arms: [1, -1].map(s => ({ at: [s * .372, 1.05, .175], bar: [-s * .5, 0, s * .87], elbow: [s, -.5, -.4], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .24, .36, -.16], toe: [s * .12, -.08, 1], knee: [s * .4, .4, 1] })),
+      arms: [1, -1].map(s => ({ at: [s * .357, 1.057, .235], bar: [-s * .9, .1, .43], elbow: [s, -.7, -.3], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .24, .36, -.16], toe: [s * .12, -.08, 1], knee: [s * .4, .4, 1] })),
     }))) }))
     rig.add('body', car, k => real(k, () => { sidecar(k); post(k) }))
     // the gun turns with the man behind it
@@ -151,7 +151,7 @@ models['de-motorcycle-bmw-r75-sidecar'] = {
     rig.add('turret', tur, k => real(k, () => k.at(0, -.55, .45, () => inSlots(k, RIDER, () => figure(k, kradfahrer({
       who: 'c', beard: .8, tin: false, boots: false, bare: false, at: [.02, .58, -.49], tip: -.1, lean: .22, nod: .1, look: -.06,
       arms: [{ at: [.03, .93, -.2], bar: [0, .1, 1], elbow: [1, -.8, 0], r: 2.6 }, { at: [-.005, .87, -.1], bar: [0, 1, .34], way: 'grip', elbow: [-1, -.7, -.3], r: 1.8 }],
-      legs: [1, -1].map(s => ({ at: [s * .12, .36, .28], shoe: false, knee: [s * .12, 1, .3], toe: [0, 0, 1] })),
+      legs: [1, -1].map(s => ({ at: [s * .1, .3, .42], shoe: false, knee: [s * .08, 1, .3], toe: [0, 0, 1] })),
     }))))))
     const g = rig.add('main', tur, k => real(k, () => k.at(...G, () => k.at(0, 0, 0, () => inSlots(k, { metal: 'frame' }, () => guns.mg34.draw(k, { legs: 'shut', drum: true })), [0, 0, 0], .01), [up, 0, 0])))
     rig.main = { ...g, mouth: [[G[0] * M, (G[1] + .86 * Math.sin(-up)) * M, (G[2] + .86 * Math.cos(up)) * M]] }

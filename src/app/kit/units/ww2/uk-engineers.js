@@ -28,22 +28,22 @@ export const toolBag = (k, { m = 'panel', web = 'trim', wood = 'frame' } = {}) =
   sack(k, 27, 22, 10, { m, e: 5, top: .96, low: .9 }); k.at(0, .2, 5, () => k.box(26.4, 2, 9.4, { m: web, b: .4 })); k.at(0, 1.2, 5, () => k.box(23.4, .3, 6.8, { m: 'ink', b: 0 })); for (const x of [-7.4, 7.4]) k.at(x, -9, 10.2, () => k.box(2.6, 18, .7, { m: web, b: 0 }))
 }
 /** What the engineers wear on the sleeve: the title of the corps, blue letters on red, and below it the strip in blue and red. For blouse({ badges }). blue: its slot. */
-export const sapperFlash = (k, S, { red = 'rubber', blue = 'metal' } = {}) => { D.title(k, S, { m: red, letters: blue }); D.strips(k, S, { m: red, m2: blue, y: -.3 }) }
+export const sapperFlash = (k, S, s, { red = 'rubber', blue = 'metal' } = {}) => { D.title(k, S, s, { text: 'ROYAL ENGINEERS', m: red, letters: blue, w: 10.4 }); D.strips(k, S, s, { m: red, m2: blue, y: -.3 }) }
 /** The older rifle, the No. 1 Mk III: wood right up to its blunt muzzle. */
 export const smle = { ...D.no4, len: 113, muzzle: 76, draw: (k, o = {}) => D.no4.draw(k, { sag: 6, ...o, no1: true }) }
 
 /** The pickaxe over the left shoulder, his left hand around the end of the helve: give it as `left`. */
-const pickOnShoulder = { at: [1.12, 1.62, 1.7], rot: [-1.13, .02, 0], draw: k => k.at(0, 0, 0, () => k.at(0, -9, 0, () => pick(k, { l: 86 }), [0, 1.2, 0]), [0, 0, 0], 1 / 17.65), grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [.5, 0, -1], pole: [.6, -1, -.1] }, swing: .02 }
+const pickOnShoulder = { at: [1.12, 1.62, 1.7], rot: [-1.13, .02, 0], draw: k => k.at(0, 0, 0, () => k.at(0, -9, 0, () => pick(k, { l: 86, m: 'panel' }), [0, 1.2, 0]), [0, 0, 0], 1 / 17.65), grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [.5, 0, -1], pole: [.6, -1, -.1] }, swing: .02 }
 
 // A sapper of a field company on his way to a bridge, 1943: the pickaxe over his left shoulder with the head behind it, the old rifle with wood to its blunt muzzle level in his right hand. A bare dish helmet, faded denims a size too large, the title of his corps and the strip in blue and red; no large pouches but the small carriers for clips at the belt, the ends of the braces below them; the large shovel behind the small pack, a bag of tools at his left hip.
 models['uk-inf-sapper-rifle'] = {
   family: 'uk-engineers', real: true,
   paint: { main: '#81775a', panel: '#5b573e', trim: '#a69b72', frame: '#84532f', metal: '#3a3c41', rubber: '#a12c22', glow: '#ffffff', accent: '#d7a27e', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { ...TRAIL, place: [-1.44, -.74, .4], rot: [.05, .06, 0] }, bones: { hip: [.54, 5.28], waist: 6.18, foot: [.6, 1.05, -.85], bow: .06, chest: .06 }, look: -.12,
+    pose: { ...TRAIL, place: [-1.62, -1.42, .3], rot: [.04, .03, 0], right: [-.3, -.1, -1] }, bones: { hip: [.54, 5.28], waist: 6.18, foot: [.6, 1.05, -.85], bow: .06, chest: .06 }, look: -.12,
     gun: atTheTrail(smle), left: pickOnShoulder,
-    coat: D.denim({ badges: (k, S) => sapperFlash(k, S) }), legs: D.denimLegs(),
-    head: k => k.at(0, 0, 0, () => { face(k, { who: 'd' }); D.weary(k, { who: 'd', beard: .9 }); D.mk2(k) }, [.02, 0, -.05]),
+    coat: D.denim({ badges: (k, S, s) => sapperFlash(k, S, s) }), legs: D.denimLegs(),
+    head: k => k.at(0, 0, 0, () => { face(k, { who: 'd', beard: .8, tired: .85 }); D.mk2(k) }, [.02, 0, -.05]),
     belt(k, S) {
       D.belt37(k, S); D.carriers37(k, S); D.frontEnds(k, S); D.braceEnds(k, S); hang(k, S, BELT - .04, around(S, BELT, .7), () => D.bottle37(k, { m: 'main' }), { off: 1.2 })
       hang(k, S, BELT + .06, around(S, BELT, .27), () => toolBag(k), { off: 1.6 })

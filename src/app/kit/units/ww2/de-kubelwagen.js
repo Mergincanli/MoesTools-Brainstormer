@@ -1,8 +1,8 @@
-// The swimming Volkswagens: open cars in the shape of a boat, with a propeller that folds up behind.
+// The field cars of Volkswagen: the slab-sided Kübelwagen on land, and the swimming ones, open cars in the shape of a boat with a propeller that folds up behind.
 import { SLOTS, rect } from '../../shape.js'
 import { cross, dot, lerp, mean, sub, unit } from '../../forms.js'
-import { coat, louvre, notek, patches } from './armour.js'
-import { M, beam, bent, bow, box, brick, dashboard, foldedTop, headlamp, kit, mg42, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, tire, windscreen } from './rolling.js'
+import { coat, jerrycan, louvre, notek, patches } from './armour.js'
+import { M, beam, bent, bow, box, brick, dashboard, foldedTop, headlamp, kit, mg34, mg42, panel, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, tire, windscreen } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s)
@@ -204,5 +204,112 @@ models['de-schwimmwagen-type-128'] = {
     // it carries no gun: a shot would leave over the hood
     rig.main = { ...g, mouth: [[0, 1.35 * M, 1.8 * M]] }
     return {}
+  },
+}
+
+// ---------------------------------------------------------------- Type 82
+/** Half the width of the Type 82 at z: it narrows from the doors to the nose, and a little to the tail. */
+const X82 = z => (z > .57 ? .61 - (z - .57) * .138 : z < -.72 ? .61 - (-.72 - z) * .026 : .61)
+/** Height of its hood at z. */
+const hood82 = z => 1.132 - (z - .57) * .35
+// the lines of its fenders from above, [z, y] from front to back
+const FENDER = { front: [[1.605, .57], [1.57, .665], [1.48, .755], [1.34, .805], [1.16, .818], [1.0, .79], [.885, .715], [.81, .6], [.77, .47], [.745, .345]], rear: [[-.75, .32], [-.765, .47], [-.81, .61], [-.9, .73], [-1.03, .8], [-1.2, .824], [-1.37, .81], [-1.5, .755], [-1.6, .66], [-1.655, .57]] }
+/** A fender of the left side: a sheet from the body outwards that is turned down softly at its outer edge. */
+function fender82(k, line, zc) {
+  const n = line.length, R = line.map(([z, y], i) => {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ny = (a[0] - b[0]) / l, nz = (b[1] - a[1]) / l
+    return [[X82(z) - .012, 0], [.68, .004], [.745, -.004], [.782, -.022], [.798, -.05], [.8, -.075]].map(([x, d]) => [x, y + ny * d, z + nz * d])
+  })
+  husk(k, R, { mid: [.7, .345, zc], crease: .9, th: .012 })
+}
+/** A rib pressed into the sheet of the side, from z0 to z1. */
+const rib = (k, y, z0, z1, r = .0115) => { const a = Math.max(z0, z1), b = Math.min(z0, z1), at = z => [X82(z) + .001, y, z]; put(k, at(b), sub(at(a), at(b)), () => { const l = Math.hypot(...sub(at(a), at(b))); k.lathe([[0, 0], [r, .035], [r, l - .035], [0, l]], { n: 6 }) }) }
+/** The body of the Type 82: flat sheets with ribs, four doors, the hood sloping down to the nose, the back sloping in; open, you look into it. */
+function body82(k) {
+  // the hood and the nose are one sheet
+  bent(k, [[1.6, .62], [1.585, .74], [1.555, .782], [1.5, .807], [.56, 1.137]], 0, 1, .02, { hi: [2], wide: [1.6, 1.585, 1.555, 1.5, .56].map(z => [-X82(z) - .006, X82(z) + .006]) })
+  k.mirror(() => {
+    const at = ([z, y]) => [X82(z), y, z], o = { from: [0, .7, 0] }
+    panel(k, [[.57, 1.13], [1.55, .775], [1.59, .62], [1.35, .42], [.57, .36]].map(at), { ...o, th: .02 }); panel(k, [[.57, 1.108], [.57, .36], [-.72, .36], [-.72, 1.1]].map(at), { ...o, th: .03 })
+    panel(k, [[-.72, 1.1], [-.72, .36], ...FENDER.rear.slice(1).map(([z, y]) => [z, y - .01]), [-1.83, .65], [-1.59, 1.086]].map(at), { ...o, th: .02 }); bent(k, FENDER.rear, .44, .6, .012, { m: 'frame', soft: true }); panel(k, [...FENDER.rear, [-1.66, .36]].map(([z, y]) => [.45, y - .01, z]), { out: [1, 0, 0], m: 'frame', th: .01 })
+    fender82(k, FENDER.front, 1.2); fender82(k, FENDER.rear, -1.2)
+    // the doors: seams, ribs, handles, hinges on the post between them; the edge along the top
+    const n = [1, 0, 0]; for (const [a, b] of [[[.61, 1.1, .555], [.61, .56, .555]], [[.61, 1.1, -.075], [.61, .56, -.075]], [[.61, 1.09, -.715], [.61, .56, -.715]], [[.61, .56, .555], [.61, .56, -.715]]]) seam(k, a, b, n, .009)
+    k.one(() => { for (const [y, z0, z1] of [[1.034, .51, -.03], [.91, .36, -.03], [.784, .36, -.03], [.66, .51, -.03], [1.034, -.12, -.68], [.91, -.12, -.54], [.784, -.12, -.54], [.66, -.12, -.68], [.525, .55, -.71], [.42, .55, -.71], [.91, 1.09, .62], [.79, .9, .62], [.66, .79, .62], [1.02, -.77, -1.55], [.9, -.77, -1.6], [.77, -.77, -.87], [.77, -1.56, -1.7], [.655, -1.68, -1.76]]) rib(k, y, z0, z1) })
+    for (const [z, d] of [[.46, -1], [-.6, 1]]) { k.at(.612, .855, z, () => { lx(k, [[.02, 0], [.02, .02], [.012, .03], [0, .03]], { n: 8, m: 'metal' }); beam(k, [.03, 0, 0], [.034, -.006, d * .1], .012, .022, { m: 'metal' }) }) }
+    k.one(() => { for (const y of [.97, .68]) for (const d of [.028, -.028]) k.at(.617, y, -.075 + d, () => box(k, .014, .055, .035, { b: 0 })) })
+    pipe(k, [[.607, 1.108, .55], [.607, 1.1, -.72], [.587, 1.088, -1.58]], .013, 'main', 6); k.at(.3, .35, .0, () => box(k, .5, .03, 1.6, { m: 'frame', b: 0 }));
+  })
+  // the back: a slope with the slits for the air, the lid of the engine with its ribs, tucked in below; the deck of the luggage space behind the bench
+  const back = [[1.086, -1.59], [.65, -1.83], [.42, -1.66]], w = z => X82(z) - .002, slope = Math.atan2(.24, .436)
+  for (let i = 0; i < 2; i++) panel(k, [[w(back[i][1]), ...back[i]], [w(back[i + 1][1]), ...back[i + 1]], [-w(back[i + 1][1]), ...back[i + 1]], [-w(back[i][1]), ...back[i]]], { from: [0, .7, 0], th: .02 })
+  k.at(0, 1.086, -1.59, () => k.at(0, 0, 0, () => {
+    // here -Y runs down the slope and -Z looks out of it
+    k.one(() => { for (let g = 0; g < 7; g++) for (let i = 0; i < 6; i++) k.at((g - 3) * .135 + (i - 2.5) * .017, -.075, -.003, () => brick(k, .009, .062, .008, { m: 'ink' })) })
+    for (const [a, b] of [[[.4, -.135], [.47, -.475]], [[-.4, -.135], [-.47, -.475]], [[.4, -.135], [-.4, -.135]], [[.47, -.475], [-.47, -.475]]]) seam(k, [...a, 0], [...b, 0], [0, 0, -1], .008)
+    k.one(() => { for (const x of [-.38, -.23, -.08, .08, .23, .38]) k.at(x * .97, -.44, 0, () => k.lathe([[0, 0], [.012, .035], [.012, .23], [0, .265]], { n: 6 })) })
+    k.at(0, -.39, -.004, () => { k.lathe([[.036, 0], [.036, -.006], [0, -.006]].reverse(), { axis: 'z', n: 14 }); k.at(0, 0, -.012, () => box(k, .05, .012, .014, { m: 'metal', b: 0 })) }); for (const s of [1, -1]) k.at(s * .3, -.12, -.008, () => box(k, .07, .035, .016, { b: .004 }))
+  }, [slope, 0, 0]))
+  k.at(0, 1.04, -1.27, () => box(k, 1.16, .02, .66, { b: 0 })); panel(k, [[.6, 1.04, -.94], [-.6, 1.04, -.94], [-.6, .4, -.86], [.6, .4, -.86]], { out: [0, 0, 1], m: 'main', th: .015 })
+  // the pan below, the engine with a silencer at each side
+  panel(k, [[.3, .62, 1.585], [-.3, .62, 1.585], [-.22, .33, 1.3], [.22, .33, 1.3]], { from: [0, .7, 0], th: .015 }); k.at(0, .42, .95, () => box(k, .5, .2, .72, { m: 'frame', b: .02 })); k.at(0, .4, -1.3, () => box(k, .62, .2, .66, { m: 'frame', b: .03 }))
+  for (const s of [1, -1]) k.at(s * .4, .44, -1.72, () => { lx(k, [[0, -.13], [.045, -.12], [.045, .12], [0, .13]], { m: 'rubber', n: 12 }); pipe(k, [[-s * .04, -.0, 0], [-s * .05, -.05, -.05], [-s * .05, -.07, -.14]], .016, 'rubber', 6) })
+}
+/** The wheels of the Type 82: the two tubes of the axle and trailing arms in front, swinging half axles with gear boxes behind. */
+function running82(rig) {
+  roll(rig, [[.678, 1.2, .345, .16], [.678, -1.2, .345, .16]], vwWheel(false))
+  rig.add('drive', null, k => real(k, () => k.mirror(() => { for (const s of [1, -1]) {
+    const z = s * 1.2, r = .345; k.at(.3, r, z, () => k.rod(.03, .3, { axis: 'x', m: 'frame', n: 8 })); k.at(.565, r, z, () => lx(k, [[0, -.03], [.115, -.03], [.125, 0], [.125, .05], [0, .05]], { n: 16 }))
+    if (s > 0) for (const y of [.045, .175]) { k.at(0, r + y, z - .16, () => k.rod(.042, .5, { axis: 'x', n: 10 })); beam(k, [.52, r + y, z - .17], [.55, r + y * .6, z + .02], .05, .075) } else beam(k, [.44, r + .06, z + .4], [.55, r, z], .035, .1)
+  } })))
+}
+/** What the Type 82 carries on hood, nose and back. no: its number after WH-. fold: the screen lies forward on the hood. */
+function fittings82(k, { no }) {
+  const lean = [0, 1, .35]
+  put(k, [0, hood82(1.13) + .078, 1.16], lean, () => spareWheel(k, .345, .16, vwWheel(true)))
+  // the screen lies forward, its edge on the tyre, with the two motors of the wipers and the mirror on it
+  k.at(0, 1.145, .55, () => { box(k, 1.2, .05, .05, { b: .01 }); k.at(0, .03, .01, () => { windscreen(k, 1.19, .39, { panes: 1, bar: .034, fold: PI / 2 - .03 }); for (const x of [-.18, .31]) k.at(x, .065, .06, () => { k.lathe([[.034, -.03], [.034, .035], [.028, .045], [0, .045]], { n: 10, m: 'frame' }); beam(k, [0, -.03, .02], [.04, -.02, .24], .008, .008, { m: 'frame' }) }) }); for (const s of [1, -1]) k.at(s * .6, .01, .0, () => box(k, .03, .11, .06, { b: .008 })) })
+  k.at(-.4, hood82(.7) + .005, .7, () => cap(k), [.33, 0, 0], .72)
+  // at the left the mirror on its arm and the arm that shows where it turns
+  pipe(k, [[.61, 1.09, .5], [.7, 1.17, .5], [.73, 1.25, .5]], .009, 'metal', 5); k.at(.73, 1.3, .5, () => k.lathe([[0, .03], [.055, .015], [.062, -.01], [0, -.012]].reverse(), { axis: 'z', n: 14 })); k.at(.632, 1.24, .54, () => { box(k, .035, .27, .045, { b: .008 }); k.at(0, -.15, 0, () => box(k, .05, .04, .05, { b: .006 })) })
+  // the nose: number, the bar with the tow rope wound around it, two jaws below it, lamps, horn, the lamp for the dark
+  put(k, [0, .7, 1.597], [0, .125, 1], () => numberPlate(k, 'WH-' + no, .5, .098)); pipe(k, [[.44, .66, 1.59], [.44, .65, 1.66], [.42, .648, 1.675], [-.42, .648, 1.675], [-.44, .65, 1.66], [-.44, .66, 1.59]], .014, 'main', 7)
+  k.tube(Array.from({ length: 41 }, (_, i) => { const t = i / 40, a = t * PI * 13; return [lerp(.4, -.4, t), .64 + Math.cos(a) * .03 - Math.sin(t * PI) * .012, 1.675 + Math.sin(a) * .03] }), .013, { m: 'trim', n: 5, step: 1 })
+  for (const s of [1, -1]) {
+    k.at(s * .36, .5, 1.53, () => { for (const d of [-.038, .038]) k.at(d, 0, 0, () => box(k, .014, .09, .22, { b: .004 })); k.at(0, 0, .075, () => { k.at(-.07, 0, 0, () => k.rod(.014, .14, { axis: 'x', m: 'metal', n: 8 })) }); k.at(0, .03, -.12, () => box(k, .1, .2, .05, { b: .008 })) })
+    k.at(s * .625, .905, 1.42, () => headlamp(k, .088, { mask: true, foot: .03 })); k.at(s * .535, .96, -1.7, () => tailLamp(k, .06, 'trim')); beam(k, [s * .535, .985, -1.66], [s * .535, 1.0, -1.7], .03, .03)
+  }
+  kit(k, [.38, hood82(1.49), 1.49], [0, 1, 0], () => notek(k), undefined, .85)
+  k.at(.56, .69, 1.63, () => { k.lathe([[0, -.03], [.045, -.02], [.06, .008], [.06, .02], [.044, .026], [.03, .02], [0, .024]], { axis: 'z', n: 16, hi: [2] }); k.one(() => { for (let i = 0; i < 3; i++) k.at(0, 0, .026, () => brick(k, .07, .008, .006, { m: 'ink' }), [0, 0, i / 3 * PI]) }); beam(k, [-.03, 0, -.02], [-.1, .02, -.06], .02, .03) })
+  // at the left of the hood the spade, handle to the front, and a box of belts for the gun
+  { const a = [X82(1.42) + .035, 1.0, 1.42], b = [X82(.62) + .035, .865, .6]; put(k, a, sub(b, a), () => { k.lathe([[0, -.03], [.024, -.02], [.024, .02], [.016, .04], [.017, .62], [.013, .66]], { m: 'trim', n: 7 }) }); put(k, [X82(.68) + .03, .872, .68], [1, .0, .1], () => k.plate([[-.07, -.12], [.07, -.12], [.085, .04], [.05, .13], [0, .15], [-.05, .13], [-.085, .04]], .014, { m: 'frame', b: .004 }), [0, .15, -1]); for (const z of [1.2, .84]) k.at(X82(z) + .024, lerp(1.0, .865, (1.42 - z) / .82), z, () => box(k, .06, .05, .025, { m: 'frame', b: .006 })) }
+  put(k, [.45, hood82(1.0) + .0, 1.0], lean, () => { k.at(0, .085, 0, () => box(k, .11, .15, .29, { m: 'frame', b: .01 })); k.at(0, .165, 0, () => box(k, .12, .025, .3, { m: 'frame', b: .006 })); k.at(0, .185, 0, () => pipe(k, [[0, -.01, -.05], [0, .015, -.04], [0, .015, .04], [0, -.01, .05]], .007, 'metal', 5)) })
+  // a can of petrol in its frame leans on the hood at the right, over the fender
+  k.at(-.62, .835, .98, () => { kit(k, [0, .02, 0], [0, 1, 0], () => jerrycan(k), undefined, .88); k.one(() => { for (const y of [.02, .16]) for (const [x, z, a, b] of [[-.09, 0, .012, .34], [.09, 0, .012, .34], [0, .17, .19, .012], [0, -.17, .19, .012]]) k.at(x, y, z, () => brick(k, a, .022, b)); for (const x of [-.09, .09]) for (const z of [-.17, .17]) k.at(x, .09, z, () => brick(k, .014, .17, .014)) }) }, [.12, 0, .1])
+  // the back: number and convoy lamp at the left, the bar with its two hooks
+  k.at(.3, .84, -1.755, () => k.at(0, 0, 0, () => { box(k, .26, .17, .01, { m: 'accent', b: .002 }); const id = k.piece; put(k, [0, 0, -.006], [0, 0, -1], () => { k.at(0, .001, .04, () => stencil(k, 'WH', .052, { m: 'ink', on: id })); k.at(0, .001, -.038, () => stencil(k, no, .045, { m: 'ink', on: id })) }); k.at(0, .125, -.01, () => { box(k, .16, .065, .05, { b: .008 }); k.one(() => { for (const x of [-.05, -.017, .017, .05]) k.at(x, 0, -.027, () => box(k, .02, .028, .005, { m: 'ink', b: 0 })) }) }) }, [slopeOf, 0, 0]))
+  pipe(k, [[.47, .66, -1.8], [.47, .625, -1.9], [.44, .615, -1.915], [-.44, .615, -1.915], [-.47, .625, -1.9], [-.47, .66, -1.8]], .015, 'main', 7); for (const s of [1, -1]) k.at(s * .43, .53, -1.83, () => { box(k, .03, .17, .03, { b: .006 }); pipe(k, [[0, -.06, 0], [0, -.09, -.05], [0, -.05, -.085], [0, -.02, -.07]], .012, 'metal', 6) })
+}
+const slopeOf = Math.atan2(.24, .436)
+/** The swan neck for the machine gun at the right of the hood: two ears with a tube between them, from which an arm bends back over the lying screen to the socket. at: the socket's upper end. */
+function swanNeck(k, [x, y, z]) {
+  const f = hood82(1.0); for (const [a, h] of [[-.505, .2], [-.345, .19]]) k.at(a, f, 1.0, () => k.at(0, 0, 0, () => put(k, [0, 0, 0], [1, 0, 0], () => k.plate([[-.0, -.075], [-.0, .085], [h - .04, .035], [h, .012], [h, -.012], [h - .04, -.035]].map(([u, v]) => [v, u]), .012, { b: .003, low: true }), [0, 1, 0])))
+  k.at(-.53, f + .15, 1.0, () => k.rod(.024, .21, { axis: 'x', n: 10 })); k.at(-.53, f + .15, 1.0, () => lx(k, [[0, -.03], [.02, -.03], [.02, 0], [0, 0]], { n: 6, m: 'metal' })); k.at(-.425, f + .045, 1.01, () => box(k, .17, .03, .03, { b: .006 }))
+  k.tube([[-.425, f + .15, 1.0], [-.425, f + .2, .955], [-.425, f + .235, .87], [lerp(-.425, x, .6), f + .24, .72], [x, f + .25, z + .06], [x, f + .285, z + .01], [x, y - .06, z]], .027, { n: 9, step: 3 })
+  k.at(x, y - .1, z, () => k.lathe([[.034, 0], [.038, .01], [.038, .075], [.03, .085], [0, .085]], { n: 12, hi: [1] }))
+}
+// Type 82, the Kübelwagen, with a machine gun, as the car WH-1644380 stands in photographs in the paint of 1944: a small open box of flat ribbed sheets on four wheels, four doors, the hood sloping straight down to the nose with the spare wheel on it, round fenders that stand off, the screen folded forward; an MG 34 on a swan neck that comes over the screen at the right, before the seat beside the driver; the roof lies rolled on the tail.
+models['de-kubelwagen-type-82-mg34'] = {
+  family: 'de-kubelwagen', real: true, paint: YELLOW, paints: { dak: { main: '#cbb07c', panel: '#8b8a63', trim: '#8a5c3a' } },
+  build(rig, u) {
+    const camo = u.army === 'dak' ? [patches({ size: 1.2, cover: .26, seed: 11, long: 1.4 })] : [patches({ size: .95, cover: .34, seed: 7, long: 1.2, m: 'trim' }), patches({ size: .9, cover: .28, seed: 43, long: 1.2 })], P = [-.4, 1.41, .5]
+    running82(rig)
+    rig.add('body', null, k => coat(k, { camo }, () => real(k, () => {
+      body82(k); fittings82(k, { no: '1644380' }); inside(k, { y: 1.09, floor: .4, z: [.53, .04, -.6], w: .575 }); swanNeck(k, P)
+      roofDown(k, 1.2, [1.09, -1.42], [1.1, -.74], 'panel'); for (const [z, y] of [[-1.2, 1.14], [-1.08, 1.12]]) pipe(k, [[.6, y, z], [.57, y + .03, z - .02], [-.57, y + .03, z - .02], [-.6, y, z]], .013, 'main', 5)
+    })))
+    const tur = rig.node(null, P.map(x => x * M)); let at
+    const g = rig.add('main', tur, k => real(k, () => k.at(0, .035, -.1, () => { at = mg34(k); for (const s of [1, -1]) k.at(s * .042, -.02, .11, () => box(k, .012, .085, .06, { m: 'frame', b: 0 })); k.at(0, -.05, .1, () => box(k, .09, .02, .06, { m: 'frame', b: .004 })) }, [0, 0, 0]))); rig.main = { ...g, mouth: [[at[0] * M, (at[1] + .035) * M, (at[2] - .1) * M]] }
+    return { tur }
   },
 }

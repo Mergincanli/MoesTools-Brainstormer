@@ -1,7 +1,7 @@
 // German Panzergrenadiers: the infantry that rides in half-tracks. Also the German camouflage smock and splinter cloth, for whoever wears them.
-import { oval } from '../../shape.js'
+import { oval, SLOTS } from '../../shape.js'
 import { soldier, STAND, coats, trousers, wraps, helmets, shards, patch, cloth, guns, gear, grenades, hang, strap, pen, collar, collarTab, roll, around, BELT } from './people.js'
-import { kit, layCollar, rain, tiredFace, tunic } from './de-dress.js'
+import { held, kit, layCollar, overHelmet, rest, tiredFace, tunic } from './de-dress.js'
 import { armySmock, dyedShell, SPLINTER } from './de-dress-special.js'
 
 export const models = {}
@@ -59,8 +59,10 @@ export const tarnSmock = ({ m = 'main', spots = splinterSmock(), under = 'rubber
 /** A roll of tools in brown leather, behind on the belt. */
 export const toolRoll = (k, S, { m = 'frame', tie = 'metal' } = {}) => hang(k, S, BELT - .06, around(S, BELT, .47), () => k.at(0, -5.4, 5, () => roll(k, 27, 4.6, { m, tie, ties: [-.5, .5], n: 10 })), { off: .6 })
 /** The rifle held up across the breast, its muzzle over the left shoulder. */
-const PORT = { place: [-.84, .74, 1.02], rot: [-.5, .6, .12], right: [-.9, -.6, -.6], left: [1, -.8, .1] }
+const PORT = { place: [-.655, .301, 1.35], rot: [-.72, .72, -.2], right: [-.736, -1.57, -.677], left: [.416, -1, .455] }
 
+/** Trousers for a deeply bent knee: the flat upper end of the shin is left out, which else shows as a pale crescent under the thigh; there one sees the round end of the thigh. T: trousers(). */
+export const kneed = T => ({ ...T, shin(k, b, s) { const own = Object.hasOwn(k, 'tri'), was = k.tri; k.tri = (p, q, r, n, ...more) => { if (!(n && !Array.isArray(n[0]) && n[1] > .9 && Math.min(p[1], q[1], r[1]) > .2)) was.call(k, p, q, r, n, ...more) }; try { return T.shin(k, b, s) } finally { if (own) k.tri = was; else delete k.tri } } })
 /** Sleeves rolled up over the elbow, the forearm bare: { ...coats.feldbluse(), ...rolledUp(coats.feldbluse()) }. m: the cloth, skin: the arm. */
 export const rolledUp = (C, { m = 'main', skin = 'accent' } = {}) => ({
   ...C,
@@ -76,36 +78,46 @@ export const bundle = (k, { m = 'panel', wood = 'frame', wire = 'metal', n = 9 }
   grenades.stick(k, { m, wood }); for (let i = 0; i < 6; i++) k.at(Math.sin(i / 6 * 2 * PI) * 6.7, 0, Math.cos(i / 6 * 2 * PI) * 6.7, () => { k.lathe([[0, 4.6], [3.2, 4.6], [3.4, 5], [3.4, 11.6], [3.1, 12.2], [0, 12.3]], { n, m }) })
   for (const y of [6.8, 10]) k.at(0, y, 0, () => k.loft([{ y: -.35, p: oval(10.2, 10.2, 18) }, { y: .35, p: oval(10.2, 10.2, 18) }], { m: wire, top: false, low: false }))
 }
+/** The same bundle hung on the belt behind: a short leather strap holds its stick, the heads lean on the small of the back. For rest(). m: the heads, strap: its leather. */
+export const bundleOnBelt = (k, { m = 'rubber', strap: tie = 'metal', out = 7.6 } = {}) => {
+  k.at(0, 0, out, () => bundle(k, { m }), [.26, 0, 0]); k.one(() => { k.mirror(() => k.at(1.85, 0, (out + 1.8) / 2, () => k.box(.45, 2.2, out + 1.6, { m: tie, b: 0 }))); k.at(0, 0, out + 2.4, () => k.box(4.1, 2.2, .5, { m: tie, b: .15 })) }); k.at(0, 0, 1.1, () => k.box(4.1, 6, .5, { m: tie, b: 0 }))
+}
 
 // ---------------------------------------------------------------- the men
+/** A coat C whose pen lines (folds, gathers, seams) are only q times as wide: on printed cloth the full lines read as cuts. */
+export const finely = (C, q = .45) => {
+  const INK = SLOTS.indexOf('ink'), near = (a, b) => Math.hypot(...a.map((x, i) => x - b[i])) < .07, to = (a, b) => a.map((x, i) => x + (b[i] - x) * (1 - q) / 2)
+  const thin = fn => (k, ...a) => { const own = Object.hasOwn(k, 'quad'), was = k.quad; k.quad = (a, b, c, d, ...more) => k.s === INK && near(a, b) && near(c, d) ? was.call(k, to(a, b), to(b, a), to(c, d), to(d, c), ...more) : was.call(k, a, b, c, d, ...more); try { return fn(k, ...a) } finally { if (own) k.quad = was; else delete k.quad } }
+  return { ...C, ...Object.fromEntries(['torso', 'pelvis', 'upper', 'fore', 'tail'].filter(n => C[n]).map(n => [n, thin(C[n])])) }
+}
 /** The camouflage smock of the army with the collar of the field blouse out over its neck. The options are those of armySmock(); wool: the slot of the blouse, wet: that of the printed strokes. */
 export const smockOverBlouse = ({ wool = 'rubber', wet = 'panel', ...o } = {}) => {
-  const C = armySmock({ belt: true, pat: SPLINTER, ...o }), drops = (k, S, n, id) => { if (wet) rain(k, S, { m: wet, n, id }); return S }
-  return { ...C, upper: (k, a, s, b) => drops(k, C.upper(k, a, s, b), 22, s > 0 ? 61 : 62), fore: (k, a, s, b) => drops(k, C.fore(k, a, s, b), 18, s > 0 ? 61 : 62), pelvis: k => drops(k, C.pelvis(k), 34, 65), torso(k) { const S = drops(k, C.torso(k), 60, 65); layCollar(k, S, { m: wool, tabs: wool, h: .045 }); return S } }
+  const C = finely(armySmock({ belt: true, pat: SPLINTER, rain: wet, ...o }))
+  return { ...C, torso(k) { const S = C.torso(k); layCollar(k, S, { m: wool, tabs: wool, h: .045, over: .12 }); return S } }
 }
-/** The helmet under its cloth cover: splinter cloth, or another print pat. sand: its ground, b, g: brown and green. */
-export const coveredHelmet = (k, { sand = 'main', b = 'frame', g = 'panel', pat = SPLINTER, id = 72, more, ...o } = {}) => helmets.stahlhelm(k, { cloth: sand, id, ...o, dress(q, H) { dyedShell(q, H, { pat, ink: { b, g } }, { id }); more?.(q, H) } })
+/** The helmet under its cloth cover: splinter cloth, or another print pat. A cord draws its hem together under the rim, so it lies there in small folds. sand: its ground, b, g: brown and green, wet: the strokes of rain. */
+export const coveredHelmet = (k, { sand = 'main', b = 'frame', g = 'panel', wet = g, pat = SPLINTER, id = 72, more, ...o } = {}) => helmets.stahlhelm(k, { cloth: sand, id, ...o, dress(q, H) { dyedShell(q, H, { pat, ink: { b, g }, rain: wet }, { id }); q.piece = id - 1; q.one(() => { for (let i = 0; i < 26; i++) { const a = (i + .3 * Math.sin(i * 7.3)) / 26 * 2 * PI; overHelmet(q, H, [[a, .995], [a + .02 * Math.sin(i * 3.1), .9 + .03 * Math.sin(i * 5.7)]], .13, { d: .2, seg: 1 }) } }); more?.(q, H) } })
 
 // The man of the half-track, Normandy, June 1944: the smock of splinter cloth over the field blouse, whose grey collar lies out over it, the cover of the helmet in the same cloth, field grey trousers in half-high marching boots. Light kit without a pack: black straps and pouches, two stick grenades, bread bag and bottle, the folding spade. The Kar98k across his chest.
 models['de-inf-panzergrenadier-kar98k'] = {
   family: 'de-panzergrenadiers', real: true,
   paint: { main: '#b3a47c', panel: '#55653f', trim: '#77785a', frame: '#7a4a30', metal: '#38393b', rubber: '#6d7465', glow: '#ffffff', accent: '#d9a986', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
-    pose: PORT, look: .3, bones: { ...STAND, foot: [.72, .5, -.62], bow: .04 }, gun: guns.kar98k, coat: smockOverBlouse({ long: 1.3 }), legs: trousers({ m: 'rubber', to: .98, puff: .07, wear: wraps.jackboots({ y: .96 }), boots: { m: 'metal', cap: false, laces: false } }),
+    pose: PORT, look: .3, bones: { ...STAND, foot: [.72, .5, -.62], bow: .04, chest: .238 }, gun: { ...held(guns.kar98k, { bar: [.3, .76, .65], back: [-.914, .015, .405] }, { at: [0, -1.8, 26.4], bar: [.453, -.045, .892], back: [-.324, -.939, .117] }), trigger: false }, coat: smockOverBlouse({ long: 1.3 }), legs: trousers({ m: 'rubber', to: .98, puff: .07, wear: wraps.jackboots({ y: .96 }), boots: { m: 'metal', cap: false, laces: false } }),
     head(k) { tiredFace(k, { who: 'd', beard: .35, tired: .8 }); coveredHelmet(k) },
-    ...kit({ ammo: 'rifle', canvas: 'trim', tin: false, spade: 'folding', sticks: 2, stickM: 'panel' }),
+    ...kit({ ammo: 'rifle', canvas: 'trim', tin: false, spade: 'folding', sticks: 2, stickAt: [.05, -.05], stickM: 'panel', buckle: 'rubber', lift: .7 }),
   }),
 }
 
 // The assault rifle man, September 1944: the blouse of 1943 with its collar open and its sleeves turned up, grass green edges on the shoulder straps, a helmet in splinter cloth, canvas gaiters, two sets of three long tan pouches for the bent magazines, the folding spade, a bundle of grenade heads under his belt behind. He moves forward with the butt in his shoulder.
-const READY = { butt: [-.82, 1.56, .54], rot: [.1, .2, 0], right: [-.8, -.8, -.5], left: [.55, -1, -.15] }
+const READY = { butt: [-.862, 1.402, .7], rot: [.06, .249, .05], right: [-.735, -.958, -.678], left: [-.13, -1, .5] }
 models['de-inf-panzergrenadier-stg44'] = {
   family: 'de-panzergrenadiers', real: true,
   paint: { main: '#74776a', panel: '#59683f', trim: '#a8976f', frame: '#74452d', metal: '#38393b', rubber: '#666a5e', glow: '#ffffff', accent: '#d9a783', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
-    pose: READY, gun: guns.stg44, bones: { waist: 5.72, hip: [.55, 4.82], foot: [.78, 1.25, -1.05], bow: .17 }, look: .02,
-    coat: tunic({ year: 43, open: true, inner: 'rubber', rolled: true, piping: 'panel', pipeLight: true, step: [.12, 0] }), legs: trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
-    head(k) { tiredFace(k, { who: 'b', beard: .6, hair: 'trim', ink: 'frame' }); coveredHelmet(k, { sand: 'trim' }) },
-    ...kit({ ammo: 'stg44', pouch: 'trim', canvas: 'trim', tin: false, spade: 'folding', bayonet: false, extra: { belt: (k, S) => hang(k, S, BELT, around(S, BELT, .47), () => k.at(0, 3.4, 8.6, () => bundle(k, { m: 'rubber' }), [.02, 0, -.2]), { off: .4 }) } }),
+    pose: READY, gun: held(guns.stg44, { bar: [-.3, .93, .36], back: [-.773, -.429, .468] }, { at: [0, 0, 25], bar: [.479, -.299, .878], back: [-.454, -.889, -.055] }), bones: { waist: 5.72, hip: [.55, 4.82], foot: [.78, 1.25, -1.05], bow: .17, chest: .537 }, look: .02,
+    coat: tunic({ year: 43, open: true, inner: 'rubber', rolled: true, piping: 'panel', step: [.12, 0] }), legs: kneed(trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) })),
+    head(k) { tiredFace(k, { who: 'b', beard: .6 }); coveredHelmet(k, { sand: 'trim' }) },
+    ...kit({ ammo: 'stg44', buckle: 'rubber', pouch: 'trim', canvas: 'trim', tin: false, spade: 'folding', bayonet: false, extra: { belt: (k, S) => rest(k, S, BELT, around(S, BELT, .44), () => bundleOnBelt(k), { w: 5, h: 22, off: .3 }) } }),
   }),
 }

@@ -2,11 +2,11 @@
 import { BELT, around, hang, soldier } from './people.js'
 import { form, hide } from '../../beasts.js'
 import { fin } from '../../forms.js'
-import { allAmerican, bellows, canteen, carbinePouch, fieldBag, fieldFace, firstAid, helmetM1, jumpJacket, jumpTrousers, mk2, pistolBelt, ropeCoil, shovel1910, sleeveFlag, suspenders, trenchKnife } from './us-dress.js'
+import { allAmerican, canteen, carbinePouch, fieldBag, fieldFace, firstAid, helmetM1, jumpJacket, jumpTrousers, mk2, pistolBelt, ropeCoil, shovel1910, sleeveFlag, suspenders, trenchKnife } from './us-dress.js'
 
 export const models = {}
 const PI = Math.PI
-export { bellows, fieldBag, jumpJacket, jumpTrousers, ropeCoil, sleeveFlag }
+export { fieldBag, jumpJacket, jumpTrousers, ropeCoil, sleeveFlag }
 
 /** The M1A1 carbine: a wooden pistol grip, a stock of steel wire with a leather pad for the cheek that folds to the side, a small straight magazine, one hand guard and a short bare barrel. */
 export const m1a1 = { len: 90, butt: [0, -8.4, -35], grip: { at: [0, -8, -7.4], bar: [0, .92, .39], thick: 1.9 }, grip2: { at: [0, -1.2, 23], thick: 2.3 }, muzzle: 56, draw(k, { strap: st = 'trim' } = {}) {
@@ -22,16 +22,16 @@ export const m1a1 = { len: 90, butt: [0, -8.4, -35], grip: { at: [0, -8, -7.4], 
 // A private of the 82nd Airborne Division near Sainte-Mere-Eglise, June 1944, on the way through an orchard: the jump suit of 1942 with canvas sewn on elbows, knees and pockets, tapes around the thighs, tall laced brown boots, a knife on the calf. The helmet under a net, its straps loose at the cheeks with the cup on the chin, the badge on his left sleeve and the flag of the landing on the right one, web suspenders, field bag on the back, a coil of rope, a short shovel. The small carbine with its stock of wire.
 models['us-inf-paratrooper-carbine'] = {
   family: 'us-airborne', real: true,
-  paint: { main: '#aa9b74', panel: '#68694c', trim: '#8c875c', frame: '#643a29', metal: '#40464d', rubber: '#4e533a', glow: '#6e0508', accent: '#d9a581', ink: '#15120f', glass: '#e9e4d2' },
+  paint: { main: '#aa9b74', panel: '#b51f2b', trim: '#8c875c', frame: '#6b3c28', metal: '#40464d', rubber: '#535639', glow: '#d9d4c4', accent: '#d9a581', ink: '#15120f', glass: '#1f449f' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-1.0, 1.42, .56], rot: [.2, .26, 0], right: [-.6, -1, -.3], left: [.5, -1, -.1], palm: [-1, -.1, 0] }, bones: { foot: [.8, 1.15, -.95], waist: 5.7, hip: [.55, 4.8], bow: .16, headZ: .5 }, look: -.06,
-    gun: m1a1, coat: jumpJacket({ patchOn: allAmerican, flagOn: sleeveFlag }), legs: jumpTrousers({ knife: trenchKnife }),
-    head(k) { fieldFace(k, { who: 'c', stubble: .5 }); helmetM1(k, { net: 'trim', strap: 'para' }) },
+    pose: { butt: [-.84, 1.62, .34], rot: [.2, .16, 0], right: [-1, -.55, 0], left: [.3, -1, -.1], palm: [-1, -.1, 0] }, bones: { foot: [.8, 1.15, -.95], waist: 5.7, hip: [.55, 4.8], bow: .16, headZ: .5 }, look: -.06,
+    gun: m1a1, coat: jumpJacket({ dark: 'rubber', shirt: 'rubber', patchOn: allAmerican, flagOn: sleeveFlag }), legs: jumpTrousers({ dark: 'rubber', knife: trenchKnife }),
+    head(k) { fieldFace(k, { who: 'c', stubble: .5 }); helmetM1(k, { net: 'trim', strap: 'para', mesh: 12 }) },
     belt(k, S) {
-      pistolBelt(k, S); for (const at of [.09, .17]) carbinePouch(k, S, { at }); firstAid(k, S, { at: -.09, off: 4.6 }); canteen(k, S, { at: -.36 })
-      hang(k, S, BELT - .06, around(S, BELT, -.24), () => ropeCoil(k), { off: 1.6 }); hang(k, S, BELT - .2, around(S, BELT, .36), () => shovel1910(k), { off: 1.8 })
+      pistolBelt(k, S); for (const at of [.09, .17]) carbinePouch(k, S, { at }); firstAid(k, S, { at: -.09, off: 2.4 }); canteen(k, S, { at: -.36 })
+      hang(k, S, BELT - .06, around(S, BELT, -.24), () => ropeCoil(k), { off: 1.6 }); hang(k, S, BELT - .2, around(S, BELT, .36), () => shovel1910(k), { off: 3.2 })
     },
-    chest(k, S) { suspenders(k, S); hang(k, S, 1.5, .62, () => k.at(0, -4, 6, () => mk2(k)), { off: 1.4 }) },
+    chest(k, S) { suspenders(k, S); hang(k, S, 1.86, .8, () => k.at(0, -4, 4, () => mk2(k)), { off: 1.2 }) },
     back: (k, S) => hang(k, S, 1.6, PI, () => fieldBag(k), { off: 1.6 }),
   }),
 }

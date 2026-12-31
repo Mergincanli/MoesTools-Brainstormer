@@ -1,53 +1,77 @@
-// US Rangers and raiders. Also the M9 bazooka and the bag for its rockets, for whoever carries them.
-import { hang, ribbon, sack, soldier, surf } from './people.js'
+// US Rangers and raiders. Also the bazookas M1A1 and M9 and the bag for their rockets, for whoever carries them.
+import { hang, ribbon, soldier, surf } from './people.js'
 import { fin, lerp } from '../../forms.js'
-import { canteen, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, maskBag, packStraps, pistolBelt, pistolPouch, rangers, slingStrap, woolTrousers } from './us-dress.js'
+import { canteen, chevron, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, maskBag, packStraps, painted, pistolBelt, pistolPouch, rangers, slingStrap, woolTrousers } from './us-dress.js'
 
 export { assaultMask } from './us-dress.js'
 
 export const models = {}
 const PI = Math.PI
 
-/** The bazooka M9: 1.55 m of steel pipe that comes apart in its middle, a wide funnel of sheet at the muzzle against the flash (the early kind, as the Rangers of June 1944 had it), a guard of wire around the breech, a grip and a trigger box of metal, and a bent iron bar for the shoulder instead of wood. m: the slot of the pipe. */
-export const m9 = { len: 155, grip: { at: [0, -9.4, 0], bar: [0, 1, .06], thick: 1.9 }, grip2: { at: [0, -4.2, 23], thick: 3.2, pole: [.5, -1, .1] }, muzzle: 74, shoulder: -34, r: 3.7, draw(k, { m = 'panel', sling = true } = {}) {
-  const turn = (prof, slot = m, n = 14) => k.lathe(prof, { axis: 'z', n, m: slot }), box = (x, y, z, w, h, l, slot = 'metal', b = .2) => k.at(x, y, z, () => k.box(w, h, l, { m: slot, b }))
-  turn([[3.1, -73], [3.7, -73], [3.7, 3]]); turn([[3.6, 6], [3.6, 75.4], [3.1, 75.4], [3.1, 73]]); k.lathe([[0, 73.6], [3.2, 73.6]].reverse(), { axis: 'z', n: 12, m: 'ink' }); turn([[3.7, 67.6], [4.4, 68], [9.8, 72.6], [10.2, 72.7], [10.2, 73.2], [9.7, 73.2], [4.2, 69.2], [3.7, 69.2]], m, 20); k.lathe([[0, -72.4], [3.2, -72.4]], { axis: 'z', n: 12, m: 'ink' })
+/** What both launchers are made of: turned parts, boxes and bent wire, in centimetres; the pipe lies along Z, its middle on the axis. */
+const parts = (k, m) => ({ turn: (prof, slot = m, n = 14) => k.lathe(prof, { axis: 'z', n, m: slot }), box: (x, y, z, w, h, l, slot = 'metal', b = .2, rot) => k.at(x, y, z, () => k.box(w, h, l, { m: slot, b }), rot), wire: (P, r = .4, slot = 'metal') => k.tube(P, r, { m: slot, n: 5, step: 1 }) })
+/**
+ * The bazooka M1A1, as the Rangers have it on the colour photographs of June 1944: 1.38 m of pipe in one piece, a grip of brown wood with a guard of wire around its trigger, a board of brown wood behind it that stands against the shoulder, a sleeve of sheet on the pipe where the cheek lies,
+ * a frame of wire behind the breech, two small frames at the left as sights, and a wide shade of sheet metal on the muzzle against the sparks, which falls back like that of a lamp. m: the slot of the pipe.
+ */
+export const m1a1 = { len: 138, grip: { at: [0, -9.6, 0], bar: [0, 1, .04], thick: 2.0 }, grip2: { at: [0, -3.6, 13], thick: 3.4, pole: [.3, -1, .1] }, muzzle: 52, shoulder: -39, r: 3.4, draw(k, { m = 'panel', sling = true, shade = true } = {}) {
+  const { turn, box, wire } = parts(k, m)
+  turn([[2.9, -79], [3.4, -79], [3.4, 52], [2.9, 52]]); k.lathe([[0, 50.6], [2.95, 50.6]].reverse(), { axis: 'z', n: 12, m: 'ink' }); k.lathe([[0, -78], [2.95, -78]], { axis: 'z', n: 12, m: 'ink' })
+  // the sleeve where the cheek lies, the bands, the winding of wire near the breech
+  turn([[3.4, -40], [3.85, -39.8], [3.85, 7.6], [3.4, 7.8]]); for (const z of [-38.6, -13, 6.4]) turn([[3.85, z - .5], [4.1, z - .4], [4.1, z + .4], [3.85, z + .5]]); turn([[3.4, -66], [3.75, -65.8], [3.75, -50.2], [3.4, -50]])
+  // the shade on the muzzle with the screw that clamps it
+  if (shade) { turn([[3.4, 48.6], [10.7, 43.4], [11, 43.8], [4.0, 49.4], [4.0, 52.2], [3.3, 52.4]], m, 22); box(0, -4.5, 51, 1.8, 1.6, 1.4) }
+  // the frame of wire behind the breech, the catch and the contact on the pipe
+  turn([[5.6, -85.6], [6.3, -85.3], [6.3, -84.5], [5.6, -84.2]], 'metal', 16); for (let i = 0; i < 4; i++) k.at(0, 0, 0, () => wire([[0, 3.5, -76], [0, 4, -80], [0, 5.9, -84.8]], .42), [0, 0, i / 4 * 2 * PI + PI / 4]); box(0, 3.9, -72, 2.2, 1.5, 6); box(2.4, 2.9, -58, .7, .7, 26, 'metal', 0)
+  // the grip, its trigger and guard, the board for the shoulder
+  fin(k, [[-1.9, -3.2], [2.1, -3.2], [2.2, -14.6], [1.4, -15.6], [-1.4, -15.6], [-2.2, -14.6]], 3.3, { m: 'frame', b: .7 }); wire([[0, -4.6, 2], [0, -5, 5.6], [0, -10.4, 5.4], [0, -11.8, 2]], .34); wire([[0, -5.4, 2], [0, -7.8, 3.2]], .4); wire([[0, -15.4, 0], [0, -17, -.8], [0, -15.4, -1.6]], .3)
+  fin(k, [[-10.6, -3.4], [-38, -3.4], [-38.6, -14.6], [-36.8, -16.6], [-31, -15.8], [-25, -12.8]], 3.6, { m: 'frame', b: .7 }); k.mirror(() => { for (const [z, y] of [[-17.6, -5.2], [-26, -5.4], [-34, -6]]) k.at(1.8, y, z, () => k.lathe([[.8, 0], [.6, .3], [0, .3]], { axis: 'x', n: 7, m: 'metal' })) })
+  // the two sights at the left
+  for (const [z, h] of [[4.4, 5.4], [44, 6]]) { box(3.5, 1.4, z, 1.2, 2.2, 2.6); wire([[4.4, 1, z], [4.4, h, z], [7.4, h, z], [7.4, 2, z], [4.4, 1.6, z]], .26) }
+  if (sling) ribbon(k, Array.from({ length: 9 }, (_, i) => { const t = i / 8, z = lerp(-70, -1, t), y = -3.6 - 13 * t ** 1.4 - Math.sin(t * PI) * 9; return [[0, y, z], [0, 1, 0]] }), 2.8, .4, { m: 'trim' })
+} }
+/** The bazooka M9 of 1944: 1.55 m of pipe that comes apart in its middle, a small flare at the muzzle that is part of the pipe, a guard of wire around the breech, a grip and a trigger box of metal, and a bent iron bar for the shoulder instead of wood. m: the slot of the pipe. */
+export const m9 = { len: 155, grip: { at: [0, -9.4, 0], bar: [0, 1, .06], thick: 1.9 }, grip2: { at: [0, -4.2, 18], thick: 3.4, pole: [.3, -1, .1] }, muzzle: 74, shoulder: -26, r: 3.7, draw(k, { m = 'panel', sling = true } = {}) {
+  const { turn, box, wire } = parts(k, m)
+  turn([[3.1, -73], [3.7, -73], [3.7, 3]]); turn([[3.6, 6], [3.6, 69], [4.0, 71.4], [5.2, 74.2], [5.0, 74.6], [3.1, 71]]); k.lathe([[0, 70.6], [3.2, 70.6]].reverse(), { axis: 'z', n: 12, m: 'ink' }); k.lathe([[0, -72.4], [3.2, -72.4]], { axis: 'z', n: 12, m: 'ink' })
   // the coupling in the middle with its lever, the bands
   turn([[3.7, 2], [4.5, 2.2], [4.5, 7.4], [3.6, 7.6]], 'metal'); box(-1.6, 4.8, 4.4, 4.6, 1, 2.4); for (const z of [-64, -46]) turn([[3.7, z - 1], [4.2, z - .8], [4.2, z + .8], [3.7, z + 1]], 'metal')
   // the wire guard of the breech
-  turn([[5.9, -81], [6.7, -80.6], [6.7, -79.2], [5.9, -78.8]], 'metal', 16); for (let i = 0; i < 4; i++) k.at(0, 0, 0, () => k.tube([[0, 3.7, -71], [0, 4.4, -75], [0, 6.2, -79.8]], .6, { m: 'metal', n: 4, step: 1 }), [0, 0, i / 4 * 2 * PI + .3])
-  // the grip, its trigger, the box of the magneto, the bar for the shoulder
-  fin(k, [[-2.3, -3.2], [2.3, -3.2], [2, -16], [-2.2, -16]], 3.2, { m: 'metal', b: .5 }); k.tube([[0, -4, 2.6], [0, -7.4, 5.4], [0, -11.4, 5], [0, -12.6, 2]], .4, { m: 'metal', n: 4, step: 1 }); box(0, -6, -11, 3.4, 5.2, 8.4); box(0, -4.2, -11, 4.4, 1.6, 11)
-  k.mirror(() => k.tube([[1.5, -3.4, -46], [1.6, -6, -44.4], [1.6, -8.4, -36], [1.6, -12, -28], [1.6, -18, -23.4], [0, -19.2, -22.6]], .62, { m: 'metal', n: 4, step: 1 })); k.mirror(() => k.tube([[0, -19.2, -22.6], [1.6, -17, -22], [1.6, -3.4, -22.8]], .62, { m: 'metal', n: 4, step: 1 }))
+  turn([[5.9, -81], [6.7, -80.6], [6.7, -79.2], [5.9, -78.8]], 'metal', 16); for (let i = 0; i < 4; i++) k.at(0, 0, 0, () => wire([[0, 3.7, -71], [0, 4.4, -75], [0, 6.2, -79.8]], .6), [0, 0, i / 4 * 2 * PI + .3])
+  // the grip, its trigger, the box of the magneto, the bar that stands against the shoulder
+  fin(k, [[-2.3, -3.2], [2.3, -3.2], [2, -16], [-2.2, -16]], 3.2, { m: 'metal', b: .5 }); wire([[0, -4, 2.6], [0, -7.4, 5.4], [0, -11.4, 5], [0, -12.6, 2]]); box(0, -6, -11, 3.4, 5.2, 8.4); box(0, -4.2, -11, 4.4, 1.6, 11)
+  k.mirror(() => wire([[1.5, -3.4, -46], [1.6, -5, -38], [1.6, -8.4, -29], [1.6, -16, -25.4], [0, -17.4, -24.6]], .62)); k.mirror(() => wire([[0, -17.4, -24.6], [1.6, -15.4, -24], [1.6, -3.4, -22.8]], .62))
   // the sight at the left, the catch for the sling, the sling
   box(4.6, 1.8, 11, 1.4, 4.4, 5); box(5.4, 2.6, 11, .6, 3, 3.4, 'ink', 0); box(0, -4.6, 61, 1.6, 1.8, 2.6)
   if (sling) ribbon(k, Array.from({ length: 9 }, (_, i) => { const t = i / 8, z = lerp(-70, 1, t), y = -4 - 12 * t ** 1.4 - Math.sin(t * PI) * 9; return [[0, y, z], [0, 1, 0]] }), 2.8, .4, { m: 'trim' })
 } }
 /** The rocket of the bazooka, 55 long, its nose up at y = 0. m: its steel. */
 export const bazookaRocket = (k, { m = 'panel' } = {}) => { k.lathe([[0, -26], [1.8, -26], [2.9, -20], [2.9, -5], [2.2, -1.6], [0, 0]], { n: 9, m }); k.lathe([[1.5, -54], [1.6, -26]], { n: 7, m }) }
-/** The canvas bag for three rockets, tall and flat, open: two noses look out of it. */
-export const rocketBag = (k, { m = 'trim', rocket = 'panel' } = {}) => {
-  for (const [x, y] of [[-5, 9], [4.6, 7]]) k.at(x, y, 5, () => bazookaRocket(k, { m: rocket })); sack(k, 22, 45, 10, { m, e: 7, top: .95, low: .95 }); k.at(0, .2, 5, () => k.box(22.4, 1.6, 10.2, { m, b: .4 }));
-  k.at(0, -33, 10.2, () => k.box(12, 10, 1.6, { m, b: .5 })); for (const x of [-7.5, 7.5]) k.at(x, -11, 10.3, () => k.box(2.4, 20, .8, { m, b: 0 }))
+/** The canvas bag for three rockets, tall, soft and open above: it is wide below, falls in folds and is bound along its mouth; the noses of the rockets look out. Its sling is slingStrap() of us-dress.js. In centimetres from the middle of its mouth. */
+export const rocketBag = (k, { m = 'trim', rocket = 'panel', w = 23, h = 44, d = 11 } = {}) => {
+  const R = [[0, .5, .42], [.07, .53, .5], [.3, .53, .52], [.6, .49, .47], [.85, .47, .44], [1, .5, .46]], row = p => { const s = p * 5, i = Math.min(4, Math.floor(s)); return R[i].map((x, j) => lerp(x, R[i + 1][j], s - i)) }
+  const at = (p, q, e = 0) => { const [y, a, b] = row(p), v = q * 2 * PI, c = Math.cos(v), s = Math.sin(v), r = (Math.abs(c) ** 3.4 + Math.abs(s) ** 3.4) ** (-1 / 3.4), f = 1 + .045 * Math.sin(v * 5 + y * 5) * Math.sin(y * PI) + .03 * Math.sin(v * 3 - y * 9) * Math.sin(y * PI); return [s * r * (w * a * f + e), (y - 1) * h + (y < .02 ? 1.2 * (1 - r * .5) : 0), d * .52 + c * r * (d * b * f + e)] }
+  surf(k, (p, q) => at(1 - p, q), { m, ps: 10, qs: 28 }); k.at(0, -h, d * .52, () => k.lathe([[w * .3, 0], [0, -.2]], { n: 10, m }), [0, 0, 0], [1.5, 1, .75])
+  // the bound edge of its mouth, and the dark inside
+  surf(k, (p, q) => at(1 - p * .1, q, .5 * Math.sin(p * PI) + .05), { m, ps: 3, qs: 28 }); surf(k, (p, q) => { const o = at(1, q); return [o[0] * (1 - p), o[1] - 1.5 * p, lerp(o[2], d * .5, p)] }, { m: 'ink', ps: 1, qs: 20 })
+  for (const [x, z, y, t] of [[-5.6, 4.4, 8.4, .07], [.6, 7.4, 6.2, -.03], [6.2, 4.2, 7.6, -.09]]) k.at(x, y, z, () => k.lathe([[2.9, -11], [2.9, -5], [2.2, -1.6], [.7, -.2], [0, 0]], { n: 9, m: rocket }), [0, 0, t])
+  // the tabs of the sling at both ends of the mouth
+  for (const e of [1, -1]) k.at(e * (w * .5 - .2), -4.5, d * .5, () => k.box(1.2, 10, 3.8, { m, b: .2 }))
 }
-/** The orange lozenge with the black number of the battalion, low on the back of a Ranger's helmet above the strap: give it to helmetM1 as dress. n: '2' or '5', null for none. */
-export const lozenge = (k, H, { m = 'glow', n = '2', t0 = .6 } = {}) => {
-  const on = (x, y, d) => { const a = PI + x, t = t0 - y, w = H.normal(a, t); return H(a, t).map((q, i) => q + w[i] * d) }
-  surf(k, (p, q) => { const y = p * 2 - 1; return on((q * 2 - 1) * (1.001 - Math.abs(y)) * .4, -y * .15, .06) }, { m, ps: 8, qs: 4, id: 72 })
-  const L = { 2: [[-.075, .045], [-.03, .075], [.045, .07], [.07, .035], [.02, -.02], [-.085, -.075], [.085, -.075]], 5: [[.07, .075], [-.05, .075], [-.065, .01], [.03, .015], [.075, -.025], [.03, -.07], [-.075, -.065]] }[n]
-  if (L) for (let i = 0; i + 1 < L.length; i++) ribbon(k, [0, .5, 1].map(f => { const p = on(lerp(L[i][0], L[i + 1][0], f), lerp(L[i][1], L[i + 1][1], f), .1), o = on(lerp(L[i][0], L[i + 1][0], f), lerp(L[i][1], L[i + 1][1], f), 1.1); return [p, o.map((x, j) => (x - p[j]))] }), .75, .1, { m: 'ink', id: 72 })
-}
+/** The orange lozenge with the black number of the battalion, painted low on the back of a Ranger's helmet above the strap: give it to helmetM1 as dress. n: '2' or '5', null for none. */
+export const lozenge = (k, H, { m = 'trim', n = '2', t = .6, w = 9.6, h = 6.4 } = {}) => { const B = painted(k, H, PI, t); B.area([[-w / 2, 0], [0, -h / 2], [w / 2, 0], [0, h / 2]], m, .02); if (n) B.text(n, 0, 0, 3.2, 'ink', .14, { w: .62, thick: .22 }) }
 
-// A private first class of the 2nd Ranger Battalion on the bluffs over Omaha Beach, 6 June 1944, his feet braced, about to fire: the M9 bazooka on his shoulder, a long dark pipe with a coupling in the middle, a wide funnel at the muzzle and wire around the breech; the bare deep helmet with the orange lozenge low on its back, a light field jacket with the blue diamond, brown wool trousers over tall laced boots. The black bag of the assault gas mask on his breast, the haversack behind, a pistol, a tall canvas bag with rockets.
+// A private first class of the 2nd Ranger Battalion on the bluffs over Omaha Beach, 6 June 1944, his feet braced, about to fire: the M1A1 bazooka on his shoulder, one long dark pipe with a grip and a shoulder board of brown wood, a wide shade of sheet metal at the muzzle and a frame of wire at the breech; the bare deep helmet with the orange lozenge low on its back, a light field jacket with the blue diamond, brown wool trousers over tall laced boots. The black bag of the assault gas mask on his breast, the haversack behind, a pistol, a tall canvas bag with rockets.
 models['us-inf-ranger-bazooka'] = {
   family: 'us-raiders', real: true,
-  paint: { main: '#a4996f', panel: '#67583a', trim: '#a8986b', frame: '#5b3828', metal: '#3b3f45', rubber: '#4d5138', glow: '#b8400a', accent: '#d39d78', ink: '#15120f', glass: '#e9e4d2' },
+  paint: { main: '#a4996f', panel: '#67583a', trim: '#e0602a', frame: '#6a412d', metal: '#42433f', rubber: '#4d5138', glow: '#c48a14', accent: '#d39d78', ink: '#15120f', glass: '#1f4796' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { shoulder: [-.98, 2.5, .1], rot: [-.07, .05, 0], right: [-.55, -1, -.05], left: [.35, -1, .1] }, gun: m9, gunOptions: { m: 'rubber', sling: false }, bones: { foot: [.86, 1.3, -1.02], waist: 5.72, hip: [.55, 4.82], bow: .04 }, look: .02,
-    coat: fieldJacket41({ patchOn: rangers }), legs: woolTrousers({ tall: true }),
-    head(k) { fieldFace(k, { who: 'd', stubble: .6, beard: 'moustache' }); helmetM1(k, { strap: 'back', dress: (q, H) => lozenge(q, H) }) },
-    belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.22 }); firstAid(k, S, { at: -.1 }); pistolPouch(k, S); canteen(k, S, { at: .42 }) },
-    chest(k, S) { packStraps(k, S); slingStrap(k, S, { d: 1.6 }); maskBag(k, S); hang(k, S, .3, 1.75, () => rocketBag(k, { rocket: 'rubber' }), { off: 2.6 }) },
-    back: (k, S) => haversack(k, S, { blade: false }),
+    pose: { shoulder: [-.82, 2.4, .02], rot: [-.03, .03, 0], right: [-.5, -1, -.05], left: [.2, -1, .1] }, gun: m1a1, gunOptions: { m: 'rubber', sling: false }, bones: { foot: [.86, 1.3, -1.02], waist: 5.72, hip: [.55, 4.82], chest: .55, bow: .04, neck: 2.28, headZ: .3 }, look: .03,
+    coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => chevron(k, S, { m: 'main' }) }), legs: woolTrousers({ tall: true }),
+    head: k => k.at(-.04, 0, 0, () => { fieldFace(k, { who: 'd', stubble: .6, beard: 'moustache' }); helmetM1(k, { strap: 'back', web: 'main', dress: (q, H) => lozenge(q, H) }) }, [.2, 0, .2]),
+    // the webbing is as pale as the washed jacket and has its colour: trim is the orange of the lozenge
+    belt(k, S) { const m = 'main'; pistolBelt(k, S, { m }); holster(k, S, { at: -.22 }); firstAid(k, S, { m, at: -.1 }); pistolPouch(k, S, { m }); canteen(k, S, { m, at: .375 }) },
+    chest(k, S) { const m = 'main'; packStraps(k, S, { m }); slingStrap(k, S, { m, d: 1.6 }); maskBag(k, S, { web: m }); hang(k, S, .34, 1.75, () => rocketBag(k, { m, rocket: 'rubber' }), { off: 1.6 }) },
+    back: (k, S) => haversack(k, S, { m: 'main', blade: false }),
   }),
 }

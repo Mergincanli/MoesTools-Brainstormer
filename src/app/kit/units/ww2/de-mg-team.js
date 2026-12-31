@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { lerp, sub, unit } from '../../forms.js'
 import { M, box, brick, pipe, put, real } from './rolling.js'
 import { ammoBelt, guns } from './people.js'
-import { chickenWire, helmetBand } from './de-dress.js'
+import { helmetBand } from './de-dress.js'
 import { figure, landser, spare } from './de-grw-34.js'
 
 export const models = {}
@@ -79,7 +79,7 @@ models['de-mg-42-tripod'] = {
     }))))
     rig.add('body', tur, k => real(k, () => {
       figure(k, landser({
-        who: 'd', beard: .4, rolled: true, dress: (q, H) => chickenWire(q, H), hung: { bottle: false },
+        who: 'd', beard: .4, rolled: true, dress: (q, H) => helmetBand(q, H, { leaves: 'panel' }), hung: { bottle: false },
         at: [.72, .33, .02], turn: -1.15, tip: .1, lean: .3, twist: .1, look: .12, nod: .16,
         legs: [{ at: [.36, .106, .1], knee: [-.6, 1, .2], toe: [-1, 0, .3] }, { down: [-.8, .4], shin: [1, -.2], dug: true }],
         arms: [{ at: [.31, .555, .235], bar: [0, .3, 1], elbow: [.6, -1, .3], r: 1.5, way: 'open' }, { at: [.15, .6, .17], bar: [0, .2, 1], elbow: [.2, -1, -.6], r: 1.6 }],
