@@ -1,11 +1,11 @@
 // The library: every researched unit and every ability on a card, with search and filters, and one of them open beside it.
 import type { ComponentChildren } from 'preact'
 import { memo } from 'preact/compat'
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useMemo, useRef, useState } from 'preact/hooks'
 import type { AppData, Library as Lib, LibraryAbility, LibraryUnit, Reason, Ref } from '../data.ts'
 import { shapeOf, sideOf } from '../drawing/picture.ts'
-import { filtersOf, find, gameTitle, kindLabel, type Shelf, type Wanted } from '../library.ts'
-import { Close, focusOn, Pips, UnitPicture, useMedia } from './bits.tsx'
+import { filtersOf, find, gameTitle, kindLabel, unitsOn, type Shelf, type Wanted } from '../library.ts'
+import { Close, Pips, UnitPicture, useMedia, useOpenCard } from './bits.tsx'
 import { Glyph } from './glyphs.tsx'
 
 /** Opens a card of the library by its ref, or closes the one that is open. */
@@ -106,17 +106,11 @@ export function Library({ app, lib, active, opened, open, mix, onMix }: LibraryP
   const filters = useMemo(() => (lib ? filtersOf(app, lib, shelf) : []), [lib, shelf])
   const units = useMemo(() => (lib && shelf === 'units' ? find(app, lib, 'units', words, on) : []), [lib, shelf, words, on])
   const abilities = useMemo(() => (lib && shelf === 'abilities' ? find(app, lib, 'abilities', words, on) : []), [lib, shelf, words, on])
-  // The card that opens gets the focus. When it closes, the focus goes back to where it was in the list.
-  const last = useRef<Ref | null>(null), over = useMedia('(max-width: 900px)')
-  useEffect(() => {
-    detail.current?.scrollTo(0, 0)
-    if (active && lib && opened) focusOn(detail.current)
-    else if (active && last.current) focusOn(`[data-ref="${CSS.escape(last.current)}"] button`)
-    last.current = opened
-  }, [opened, !!lib])
+  const over = useMedia('(max-width: 900px)')
+  useOpenCard(detail, opened, active, !!lib)
   if (!lib) return <section class="view library" hidden={!active} aria-label="Library">{lib === false ? <p class="msg" role="alert">The library did not load. The Forge and your board still work. <button type="button" class="btn" onClick={() => location.reload()}>Try again</button></p> : <p class="msg" role="status">Loading the library…</p>}</section>
   const go = (s: Shelf): void => { setShelf(s); setWords(''); setOn({}) }
-  const n = shelf === 'units' ? units.length : abilities.length, all = lib[shelf].length
+  const n = shelf === 'units' ? units.length : abilities.length, all = shelf === 'units' ? unitsOn(lib).length : lib.abilities.length
   const unit = lib.units.find(u => `unit:${u.id}` === opened), ability = lib.abilities.find(a => `pattern:${a.id}` === opened)
   const canMix = opened && app.things.some(t => t.ref === opened), has = !!opened && mix.includes(opened)
   /** On a small screen the open card lies over the list. */
@@ -126,7 +120,7 @@ export function Library({ app, lib, active, opened, open, mix, onMix }: LibraryP
     <section class="view library" data-side="dummy" hidden={!active} aria-label="Library">
       <div class="finder" inert={covered}>
         <div class="seg kinds" role="group" aria-label="What to show">
-          <button type="button" aria-pressed={shelf === 'units'} onClick={() => go('units')}>{lib.units.length} units</button>
+          <button type="button" aria-pressed={shelf === 'units'} onClick={() => go('units')}>{unitsOn(lib).length} units</button>
           <button type="button" aria-pressed={shelf === 'abilities'} onClick={() => go('abilities')}>{lib.abilities.length} abilities</button>
         </div>
         <label class="grow">Search<input type="search" autocomplete="off" placeholder="Name, gun, ability or word" value={words} onInput={e => setWords(e.currentTarget.value)} /></label>

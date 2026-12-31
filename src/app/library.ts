@@ -26,17 +26,21 @@ const ABILITY: Record<string, (a: LibraryAbility, v: string) => boolean> = {
   rarity: (a, v) => a.rarity === v,
 }
 
+/** The units on the shelf. Those of the realistic games are in the realism section; here they only open from a link. */
+export const unitsOn = (lib: Library): LibraryUnit[] => lib.units.filter(u => !u.real)
+
 /** The filters of a shelf, each with the values that are on it. */
 export function filtersOf(app: AppData, lib: Library, shelf: Shelf): Filter[] {
   const from = (id: string, name: string, ids: string[], label: (id: string) => string): Filter =>
     ({ id, name, options: uniq(ids).map(x => ({ id: x, label: label(x) })).sort((a, b) => a.label.localeCompare(b.label, 'en')) })
   const word = (list: string) => (id: string): string => app.words.label(list, id)
+  const units = unitsOn(lib)
   if (shelf === 'units') return [
-    from('game', 'Game', lib.units.map(u => u.game), id => gameTitle(app, id)),
-    from('class', 'Class', lib.units.map(u => u.class), word('classes')),
-    from('role', 'Role', lib.units.flatMap(u => [u.role, ...u.also]), word('roles')),
-    from('tier', 'Tier', lib.units.flatMap(u => (u.tier ? [u.tier] : [])), id => `Tier ${id.slice(1)}`),
-    from('side', 'Fits side', lib.units.flatMap(u => u.sides), word('faction-flavours')),
+    from('game', 'Game', units.map(u => u.game), id => gameTitle(app, id)),
+    from('class', 'Class', units.map(u => u.class), word('classes')),
+    from('role', 'Role', units.flatMap(u => [u.role, ...u.also]), word('roles')),
+    from('tier', 'Tier', units.flatMap(u => (u.tier ? [u.tier] : [])), id => `Tier ${id.slice(1)}`),
+    from('side', 'Fits side', units.flatMap(u => u.sides), word('faction-flavours')),
   ]
   return [
     from('kind', 'Kind', lib.abilities.map(a => a.kind), id => kindLabel(app, id)),
@@ -67,7 +71,7 @@ export function find(app: AppData, lib: Library, shelf: Shelf, words: string, on
   const wanted = Object.entries(on).filter((x): x is [string, string] => !!x[1])
   const hit = (x: LibraryUnit | LibraryAbility): boolean => each.every(w => textOf(app, x).includes(w))
   const found = shelf === 'units'
-    ? lib.units.filter(u => wanted.every(([k, v]) => UNIT[k]?.(u, v) ?? true) && hit(u))
+    ? unitsOn(lib).filter(u => wanted.every(([k, v]) => UNIT[k]?.(u, v) ?? true) && hit(u))
     : lib.abilities.filter(a => wanted.every(([k, v]) => ABILITY[k]?.(a, v) ?? true) && hit(a))
   if (!q) return found
   const rank = (x: { name: string }): number => { const n = x.name.toLowerCase(); return n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2 }

@@ -73,6 +73,20 @@ models['sc2.terran.marine'] = {
 - Stay under about 25,000 triangles; a person needs 7,000 to 13,000.
 - `units/index.js` brings a file in when the first unit of it is pictured. A new game needs a line there.
 
+## The real things of a war
+
+The realism section shows real tanks, vehicles, guns and soldiers (`data/realism.json`: by country, family and variant). Mustafa asked for it on 31 December 2026: "very cool looking, accurate ww2 tanks/vehicles/units", with the variants "organized properly and grouped together". Their models are in `units/ww2/`, one file for a family or for a few small ones, and `units/ww2/index.js` says which file holds which family.
+
+1. **Draw the real thing, never the one of a game.** Work from museum photos, walk-arounds and old plans. A game's own model, picture or texture is not a source, so these models are free of any game's rights.
+2. **True size and true proportions.** One metre is 1.7 units, for every one of them: a man of 1.75 m is 3 high, a Tiger is 10.7 long without its gun and 6 wide. Keep each main size within 5% of the figure in `facts`. Only small things may be a little thicker than real, so that they stay visible: a barrel up to a third, a machine gun up to a half.
+3. **A variant is its own model.** What sets it apart from its nearest relative (`look`) is the first thing to get right: another turret, gun, hull front, wheel, track or frame. Variants of a family share the code of what they really have in common, and only that.
+4. **Colours by army.** `paint` holds the usual colours; `paints: { dak: { main, panel } }` what differs for another army that uses it (us, uk, ca, su, de, dak for the desert, it, fr). Camouflage is large, clear patches in `panel` and `trim`, not noise.
+5. **Marks** come from `marks.js`: `mark(k, u.army, r)`. A German one wears the plain black and white cross only. No swastika, no SS sign, no death's head, on nothing, not even hinted at.
+
+```js
+models['de-tiger-1-early'] = { family: 'de-tiger', real: true, paint: { ... }, paints: { dak: { ... } }, build(rig, u) { ... } }
+```
+
 ## How to look at your work
 
 Run `npm run app` and open `sheet.html` on the address it gives. The page takes a list of units and shows a row for each:

@@ -19,6 +19,8 @@ export interface LibraryUnit {
   abilities: { name: string; kind: string; text: string; patterns: string[] }[]
   good: Reason[]; bad: Reason[]; beatenBy: Reason[]; beats: Reason[]; goesWith: Reason[]
   memorable: string; asPlayer: string; sources: { url: string; title: string }[]
+  /** For a unit of a realistic game: the model of the real thing it shows, and whose colours it wears. */
+  real?: { model: string; army: string }
 }
 export interface LibraryAbility {
   id: string; name: string; kind: string; text: string; short: string; asUser: string[]; asTarget: string[]; counterplay: string[]
@@ -27,6 +29,24 @@ export interface LibraryAbility {
   versions: { name: string; text: string }[]; units: string[]; related: string[]
 }
 export interface Library { units: LibraryUnit[]; abilities: LibraryAbility[] }
+
+export interface Named { id: string; name: string }
+/** One real tank, vehicle, gun or soldier. from: its first year. kind: only when it is not the family's. also: a family it could be in too. */
+export interface Variant {
+  id: string; name: string; from: number; kind?: string; facts: string; look: string; colours: string; also?: string; refs: string[]
+  /** Every game unit that shows it. known: it has a card in the library. */
+  units: { id: string; name: string; known?: true }[]
+}
+export interface Family { id: string; era: string; nation: string; kind: string; name: string; about: string; variants: Variant[] }
+export interface Realism {
+  eras: Named[]; nations: Named[]; kinds: Named[]
+  games: { id: string; name: string; tag: string }[]
+  /** The names of the armies whose colours a model can wear. */
+  armies: Record<string, string>
+  /** The sides of the games, such as 'coh3.dak'. army: whose colours they wear; null: those of each country. */
+  sides: Record<string, { name: string; army: string | null }>
+  families: Family[]
+}
 
 /** A researched unit or an ability, as a remix names it. */
 export type Ref = `unit:${string}` | `pattern:${string}`

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { describe, it } from 'node:test'
 import { PerspectiveCamera } from 'three'
-import { generatorFile, libraryFile } from '../scripts/lib/app-data.mjs'
+import { generatorFile, libraryFile, realismFile } from '../scripts/lib/app-data.mjs'
 import { newBench, rollUnit } from '../src/app/bench.ts'
 import { appData } from '../src/app/data.ts'
 import { aim, EDGE, frameOf } from '../src/app/drawing/aim.ts'
@@ -15,6 +15,7 @@ import { bodies, parts, weapons } from '../src/app/kit/unit.js'
 import { Kit, SLOTS } from '../src/app/kit/shape.js'
 import { loop } from '../src/app/kit/rig.js'
 import { fetchModels, models } from '../src/app/kit/units/index.js'
+import { modelOf } from '../src/app/realism.ts'
 import { nameOf } from '../src/app/studio.ts'
 
 const app = appData(generatorFile()), read = name => JSON.parse(fs.readFileSync(new URL(`../data/workshop/${name}.json`, import.meta.url), 'utf8'))
@@ -83,9 +84,9 @@ describe('the 3D drawings', () => {
     assert.ok(low.every(([, , t]) => Math.sin(t) < -.9) && high.every(([, , t]) => Math.sin(t) > .8), 'the outside of a link looks away from the wheels')
     assert.ok(path.at(.95)[0] < .2 && path.at(.96)[1] < path.at(.95)[1], 'on the ground it runs to the back')
   })
-  it('has models only for units of the library, each in its own ten colours', async () => {
+  it('has models only for units of the library and real things, each in its own ten colours', async () => {
     await fetchModels()
-    const ids = new Set(libraryFile().units.map(u => u.id))
+    const ids = new Set([...libraryFile().units.map(u => u.id), ...realismFile().families.flatMap(f => f.variants.map(v => modelOf(f, v)))])
     assert.deepEqual(Object.keys(models).filter(id => !ids.has(id)), [])
     for (const [id, { paint }] of Object.entries(models)) assert.deepEqual(SLOTS.filter(s => !/^#[0-9a-f]{6}$/.test(paint[s])), [], id)
   })

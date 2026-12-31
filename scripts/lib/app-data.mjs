@@ -1,7 +1,7 @@
-// The app's two data files, made from data/ when the app is built or served (vite.config.ts). generator.json has what
+// The app's three data files, made from data/ when the app is built or served (vite.config.ts). generator.json has what
 // a roll needs: the same data as `npm run roll`, without the sources and the review notes. library.json has what the
-// library shows of each researched unit and each pattern. The real names are in both, for the layer that shows them
-// and for the library; a card never has them.
+// library shows of each researched unit and each pattern. realism.json has the real things behind the units of realistic
+// war games. The real names are in all of them, for the layer that shows them and for the library; a card never has them.
 import fs from 'node:fs'
 import path from 'node:path'
 import { REPO_ROOT, loadGeneratorData, loadWorkshopData } from './generator-data.mjs'
@@ -39,8 +39,18 @@ export function generatorFile(root = REPO_ROOT) {
 
 const pairs = xs => (xs ?? []).map(x => ({ ref: x.ref, why: x.why }))
 
-/** One researched unit as the library shows it. */
-function libraryUnit(u, games) {
+/** The army of a unit: its game and its faction, such as 'coh3.dak'. */
+const armyOf = id => id.split('.').slice(0, 2).join('.')
+
+/** For each unit of a realistic game: the real thing it shows, and whose colours it wears. One that no real thing is known for has no model. */
+function realThings(root) {
+  const { games, armies, families } = read(root, 'data/realism.json'), things = new Map()
+  for (const f of families) for (const v of f.variants) for (const u of v.units) if (!things.has(u.id)) things.set(u.id, { model: `${f.era}/${f.id}/${v.id}`, army: armies[armyOf(u.id)] ?? f.nation })
+  return u => (games.includes(u.game) ? things.get(u.id) ?? { model: u.id, army: '' } : undefined)
+}
+
+/** One researched unit as the library shows it. real: for a unit of a realistic game, what realThings gives. */
+function libraryUnit(u, games, real) {
   const game = games.get(u.game)
   return {
     id: u.id, name: u.name, game: u.game, faction: game?.factions?.find(f => f.id === u.faction)?.name ?? u.faction,
@@ -51,6 +61,7 @@ function libraryUnit(u, games) {
     abilities: u.abilities.map(a => ({ name: a.name, kind: a.kind, text: a.summary, patterns: a.patterns })),
     good: pairs(u.strengths), bad: pairs(u.weaknesses), beatenBy: pairs(u.countered_by), beats: pairs(u.counters), goesWith: pairs(u.combos),
     memorable: u.memorable, asPlayer: u.as_player, sources: u.sources.map(s => ({ url: s.url, title: s.title })),
+    ...(real ? { real } : {}),
   }
 }
 
@@ -69,9 +80,29 @@ function libraryAbility(p, written) {
 /** Every researched unit and every pattern in use, for the library. */
 export function libraryFile(root = REPO_ROOT) {
   const patterns = jsonIn(root, 'data/patterns').filter(p => p.status !== 'merged' && p.status !== 'rejected'), written = new Set(patterns.map(p => p.id))
-  const games = gamesOf(root), byName = (a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1)
+  const games = gamesOf(root), real = realThings(root), byName = (a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1)
   return {
-    units: unitsOf(root).map(u => libraryUnit(u, games)).sort(byName),
+    units: unitsOf(root).map(u => libraryUnit(u, games, real(u))).sort(byName),
     abilities: patterns.map(p => libraryAbility(p, written)).sort(byName),
+  }
+}
+
+/** The realistic games: their names while data/games.json does not have them, and their short names for a tag. */
+const MORE_GAMES = { mow2: 'Men of War II', hll: 'Hell Let Loose' }, TAGS = { coh1: 'CoH1', coh2: 'CoH2', coh3: 'CoH3', mow2: 'MoW2', hll: 'HLL' }
+
+/** The real things behind the units of realistic war games, by family. known: the unit has a card in the library. */
+export function realismFile(root = REPO_ROOT) {
+  const { eras, nations, kinds, games, armies, families } = read(root, 'data/realism.json'), known = gamesOf(root), cards = new Set(unitsOf(root).map(u => u.id))
+  const names = { ...Object.fromEntries(nations.map(n => [n.id, n.name])), dak: 'Afrika Korps' }
+  const sides = [...new Set(families.flatMap(f => f.variants.flatMap(v => v.units.map(u => armyOf(u.id)))))].sort()
+  return {
+    eras, nations, kinds, armies: names,
+    games: games.map(id => ({ id, name: known.get(id)?.title ?? MORE_GAMES[id] ?? id, tag: TAGS[id] ?? id })),
+    // an army that is not in the list belongs to every country, such as the soldiers that all armies of a game share
+    sides: Object.fromEntries(sides.map(id => {
+      const [game, faction] = id.split('.'), army = armies[id] ?? null
+      return [id, { name: known.get(game)?.factions?.find(f => f.id === faction)?.name ?? names[army] ?? 'every army', army }]
+    })),
+    families: families.map(f => ({ ...f, variants: f.variants.map(({ uncertain, ...v }) => ({ ...v, units: v.units.map(u => (cards.has(u.id) ? { ...u, known: true } : u)) })) })),
   }
 }

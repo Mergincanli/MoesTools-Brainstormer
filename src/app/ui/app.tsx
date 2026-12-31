@@ -4,7 +4,7 @@ import { partsOf } from '../../core/render-card.ts'
 import { emptyMix, loadUnit, mixOf, newBench, rollUnit, firstPicks, toggleMix, undo, type Bench } from '../bench.ts'
 import { addBoard, cardOf, change, duplicate, edit, onBoard, pin, putBack, remove, rightNow, unitFrom, type Board as Saved, type BoardCard } from '../board.ts'
 import { canShow } from '../card-view.ts'
-import { nameOf, type AppData, type Library as Lib, type Ref } from '../data.ts'
+import { nameOf, type AppData, type Library as Lib, type Realism as Real, type Ref } from '../data.ts'
 import { BOARD_KEY, loadBoard, loadPicks, loadSettings, NEWER, newSeed, saveBoard, savePicks, saveSettings, type Loaded } from '../store.ts'
 import { studio } from '../studio.ts'
 import { focusOn, Icon, keysWait, useMedia } from './bits.tsx'
@@ -12,17 +12,18 @@ import { Board } from './board.tsx'
 import { Compare, EditCard, Exchange, type CardChange } from './dialogs.tsx'
 import { Forge } from './forge.tsx'
 import { Library } from './library.tsx'
+import { Realism } from './realism.tsx'
 
-const VIEWS = ['forge', 'library', 'board'] as const
+const VIEWS = ['forge', 'library', 'realism', 'board'] as const
 type View = (typeof VIEWS)[number]
-const NAMES: Record<View, string> = { forge: 'Forge', library: 'Library', board: 'Board' }
+const NAMES: Record<View, string> = { forge: 'Forge', library: 'Library', realism: 'Realism', board: 'Board' }
 
-/** The address after the #: the screen, and in the library the card that is open. */
-function place(): { view: View; opened: Ref | null } {
+/** The address after the #: the screen, and the card that is open in the library or in the realism section. */
+function place(): { view: View; opened: Ref | null; thing: string | null } {
   let at = location.hash.slice(1)
   try { at = decodeURIComponent(at) } catch { /* an address that was cut off */ }
   const [view, ...rest] = at.split('/'), ref = rest.join('/')
-  return { view: VIEWS.find(v => v === view) ?? 'forge', opened: /^(unit|pattern):/.test(ref) ? ref as Ref : null }
+  return { view: VIEWS.find(v => v === view) ?? 'forge', opened: /^(unit|pattern):/.test(ref) ? ref as Ref : null, thing: view === 'realism' && ref ? ref : null }
 }
 type Window = { kind: 'edit'; id: string } | { kind: 'compare'; ids: string[] } | { kind: 'exchange' } | null
 /** Something to tell for a moment. back: the card that was taken off, which can go back. */
@@ -38,10 +39,10 @@ function firstBench(app: AppData): Bench {
   return b.now ? b : { ...rollUnit(app, newBench(app), newSeed()), picks: saved.picks }
 }
 
-export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
+export function App({ app, lib, realism }: { app: AppData; lib: Lib | null | false; realism: () => Promise<Real | false> }) {
   const [bench, setBench] = useState(() => firstBench(app))
   const load = (): Loaded => loadBoard(c => canShow(app, c)), first = useMemo(load, []), [board, setSaved] = useState(first.board), [told, tell] = useState<Told | null>(first.said ? { text: first.said } : null)
-  const [settings, setSettings] = useState(loadSettings), [{ view, opened }, setPlace] = useState(place), [win, setWin] = useState<Window>(null)
+  const [settings, setSettings] = useState(loadSettings), [{ view, opened, thing }, setPlace] = useState(place), [win, setWin] = useState<Window>(null)
   const unit = bench.now, mix = useMemo(() => mixOf(app, bench.picks), [bench.picks]), pinned = useMemo(() => !!unit && !!onBoard(board, unit), [board, unit])
 
   // ---- saving
@@ -72,7 +73,7 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   useEffect(() => { if (!told) return; const t = setTimeout(() => tell(null), told.back ? 15000 : 7000); return () => clearTimeout(t) }, [told])
 
   // ---- where you are
-  const go = useCallback((v: View, ref?: Ref | null): void => { location.hash = ref ? `${v}/${ref}` : v }, [])
+  const go = useCallback((v: View, ref?: string | null): void => { location.hash = ref ? `${v}/${ref}` : v }, [])
   useEffect(() => {
     const moved = (): void => setPlace(old => { const next = place(); if (next.view !== old.view) scrollTo(0, 0); return next })
     addEventListener('hashchange', moved)
@@ -82,6 +83,11 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   // The side of the unit paints the Forge. The other screens are plain.
   const flavour = unit && view === 'forge' ? partsOf(unit.card).flavour : 'dummy'
   useEffect(() => { document.body.dataset.side = flavour }, [flavour])
+
+  // ---- the realism section: undefined until it is opened, null while it loads, false when it did not load
+  const [real, setReal] = useState<Real | null | false>()
+  const getReal = (): void => { setReal(null); void realism().then(setReal) }
+  useEffect(() => { if (view === 'realism' && real === undefined) getReal() }, [view])
 
   // ---- what the buttons do
   // The unit falls apart, and then the dice are thrown: that can take a moment.
@@ -95,6 +101,7 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   useEffect(() => { if (bench.said) tell({ text: bench.said }) }, [bench])
   const pinNow = useCallback(() => { if (unit) setBoard(b => pin(b, unit, rightNow())) }, [unit])
   const open = useCallback((ref: Ref | null) => go('library', ref), [])
+  const openThing = useCallback((id: string | null) => go('realism', id), [])
   const openCard = useCallback((id: string) => { const c = cardOf(saved.current, id); if (c) { setBench(b => loadUnit(b, unitFrom(c.card))); go('forge') } }, [])
   const editCard = useCallback((id: string) => setWin({ kind: 'edit', id }), [])
   const editUnit = (): void => {
@@ -140,7 +147,7 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
   // ---- keys
   const keys = useRef<Record<string, () => void>>({})
   keys.current = {
-    1: () => go('forge'), 2: () => go('library', opened), 3: () => go('board'),
+    1: () => go('forge'), 2: () => go('library', opened), 3: () => go('realism', thing), 4: () => go('board'),
     ...(view === 'forge' ? { r: roll, u: () => setBench(undo), p: pinNow, b: flipPrint } : {}),
   }
   useEffect(() => {
@@ -158,13 +165,14 @@ export function App({ app, lib }: { app: AppData; lib: Lib | null | false }) {
     <>
       <header class="top">
         <b class="logo">Unit Forge</b>
-        <nav aria-label="Screens">{VIEWS.map((v, i) => <button key={v} type="button" aria-current={view === v ? 'page' : undefined} title={`Key: ${i + 1}`} onClick={() => go(v, v === 'library' ? opened : null)}>{NAMES[v]}{v === 'board' && board.cards.length ? <span class="n"> {board.cards.length}</span> : null}</button>)}</nav>
+        <nav aria-label="Screens">{VIEWS.map((v, i) => <button key={v} type="button" aria-current={view === v ? 'page' : undefined} title={`Key: ${i + 1}`} onClick={() => go(v, v === 'library' ? opened : v === 'realism' ? thing : null)}>{NAMES[v]}{v === 'board' && board.cards.length ? <span class="n"> {board.cards.length}</span> : null}</button>)}</nav>
         {view === 'forge' && studio.stage ? <button type="button" class="print-on" aria-pressed={settings.blueprint} aria-label="Blueprint" title="A matte blueprint under the unit, on or off. Key: B" onClick={flipPrint}><Icon n="grid" /><span>Blueprint</span></button> : null}
         <button type="button" class="round theme" aria-label={dark ? 'Light mode' : 'Dark mode'} title={dark ? 'Light mode' : 'Dark mode'} onClick={() => setSettings({ ...settings, theme: dark ? 'light' : 'dark' })}><Icon n={dark ? 'sun' : 'moon'} /></button>
       </header>
       <main>
         <Forge app={app} bench={bench} setBench={setBench} active={view === 'forge'} dark={dark} blueprint={settings.blueprint} rolling={rolling} roll={roll} pinned={pinned} onPin={pinNow} onEdit={editUnit} />
         <Library app={app} lib={lib} active={view === 'library'} opened={opened} open={open} mix={mix} onMix={toggle} />
+        {real === undefined ? null : <Realism real={real} active={view === 'realism'} opened={thing} open={openThing} openUnit={open} retry={getReal} />}
         <Board app={app} board={board} setBoard={setBoard} active={view === 'board'} open={openCard} edit={editCard} compared={side} compare={pickSide} onExport={() => setWin({ kind: 'exchange' })} onForge={() => go('forge')} />
       </main>
       <div class={`low${view === 'forge' ? ' up' : ''}`}>

@@ -48,6 +48,8 @@ export interface DrawnUnit {
   parts: DrawnPart[]
   /** The id of a researched unit: the 3D kit may have a model of its own for it (kit/units). */
   model?: string
+  /** Whose colours and marks a real thing wears: us, uk, ca, su, de, dak (the desert), it or fr. Only a real thing has it, and it is never shown without its own model. */
+  army?: string
 }
 
 /** Where an extra gun points on the body: one angle, or a pair for a gun on each side. */
