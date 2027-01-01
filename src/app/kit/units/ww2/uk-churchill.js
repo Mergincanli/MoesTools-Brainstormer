@@ -27,9 +27,17 @@ const FRONT = [5.0, 1.92], REAR = [-5.6, 1.92], HUB = .735
 /** Eleven small steel wheels a side under the big loop of the track, each on its own coil spring; the toothed idler in front and the drive wheel behind, both as high as the hull. */
 export function churchillGear(rig, { node } = {}) {
   const half = 1.74, w = .94, R = .31, g = rig.node(node ?? null), path = loop([[...REAR, HUB], [...FRONT, HUB], [...WHEELS[0], R + .05], [...WHEELS[1], R + .05], [...WHEELS[9], R + .05], [...WHEELS[10], R + .05]]), n = Math.round(path.length / .36), step = path.length / n, sets = []
-  const big = teeth => k => {
-    lx(k, [[0, -.3], [.48, -.3], [.54, -.34], [.68, -.33], [.68, -.24]], { n: 16, hi: [2] }); if (teeth) k.one(() => ring(6, t => k.at(-.305, Math.cos(t) * .34, Math.sin(t) * .34, () => lx(k, [[0, -.01], [.085, -.01]], { n: 8, m: 'ink' })))); lx(k, [[.52, .16], [.67, .18], [.69, .3], [.54, .31], [.48, .22], [.24, .2], [.2, .32], [0, .34]], { n: 20, hi: [2] })
-    k.one(() => ring(6, t => k.at(.225, Math.cos(t) * .36, Math.sin(t) * .36, () => lx(k, [[.085, .01], [0, .01]], { n: 8, m: 'ink' })))); if (teeth) k.one(() => ring(20, t => k.at(.24, Math.cos(t) * .68, Math.sin(t) * .68, () => k.loft([{ y: -.02, p: rect(.08, .12) }, { y: .1, p: rect(.06, .05) }], { low: false, top: false }), [t, 0, 0])))
+  // the front wheel: on both faces a sunk ring with sixteen bolts inside the rim, and four long holes, a quarter of a turn apart
+  const front = k => {
+    lx(k, [[0, -.28], [.49, -.28], [.505, -.255], [.6, -.255], [.61, -.34], [.68, -.33], [.68, -.24]], { n: 22, hi: [4] }); lx(k, [[.52, .16], [.67, .18], [.69, .3], [.61, .31], [.6, .225], [.505, .225], [.49, .25], [.24, .25], [.2, .32], [0, .34]], { n: 22, hi: [2, 3] })
+    for (const [x, s, r] of [[.25, 1, .225], [-.28, -1, .255]]) A.on(k, [0, 0, 0], [s, 0, 0], () => {
+      k.one(() => ring(4, t => { const c = Math.cos(t), q = Math.sin(t); k.at(0, Math.abs(x), 0, () => k.plate(Array.from({ length: 12 }, (_, i) => { const a = (i + .5) / 12 * PI * 2, u = Math.cos(a) * .085 + Math.sign(Math.cos(a)) * .09, v = Math.sin(a) * .085 + .375; return [u * c + v * q, v * c - u * q] }), .012, { m: 'ink', b: 0 })) }, .45))
+      k.one(() => ring(16, t => k.at(Math.sin(t) * .553, r, Math.cos(t) * .553, () => k.lathe([[.03, 0], [.026, .035], [0, .04]], { n: 6 })), .1)) })
+    k.one(() => ring(20, t => k.at(.24, Math.cos(t) * .68, Math.sin(t) * .68, () => k.loft([{ y: -.02, p: rect(.08, .12) }, { y: .1, p: rect(.06, .05) }], { low: false, top: false }), [t, 0, 0])))
+  }
+  const big = k => {
+    lx(k, [[0, -.3], [.48, -.3], [.54, -.34], [.68, -.33], [.68, -.24]], { n: 16, hi: [2] }); lx(k, [[.52, .16], [.67, .18], [.69, .3], [.54, .31], [.48, .22], [.24, .2], [.2, .32], [0, .34]], { n: 20, hi: [2] })
+    k.one(() => ring(6, t => k.at(.225, Math.cos(t) * .36, Math.sin(t) * .36, () => lx(k, [[.085, .01], [0, .01]], { n: 8, m: 'ink' }))))
   }
   for (const s of [1, -1]) {
     let no = 60; const turning = (l, r, look) => { const id = no += 12; sets.push([s, rig.chain('drive', g, l.length, k => { k.piece = id; k.at(0, 0, 0, () => look(k), [0, 0, 0], [s, 1, 1]) }, (i, _, d) => [s * half, l[i][1], l[i][0], d / r]), 1]) }
@@ -37,7 +45,7 @@ export function churchillGear(rig, { node } = {}) {
     turning(WHEELS, R, k => {
       lx(k, [[R - .02, .3], [R, .31], [R, .4], [R - .02, .42], [R - .08, .42], [R - .1, .36], [.13, .36], [.11, .45], [0, .46]], { n: 13, hi: [2, 6] }); lx(k, [[0, .3], [R - .02, .3]], { m: 'frame', n: 9 }); lx(k, [[0, -.42], [R, -.42], [R, -.32]], { n: 9 }); lx(k, [[.09, -.34], [.09, .32]], { m: 'frame', n: 5 })
     })
-    turning([FRONT], HUB, big(true)); turning([REAR], HUB, big(false))
+    turning([FRONT], HUB, front); turning([REAR], HUB, big)
   }
   // each wheel trails behind a bracket that hangs from the hull in front of it: a web with a bolted pivot, the arm back to the axle between the two discs, the coil spring above. Nothing covers the discs.
   rig.add('drive', g, k => { k.piece = 150; k.mirror(() => { for (const [z, y] of WHEELS) { const high = y > .7, pz = z + (high ? .26 : .41), py = y + (high ? .4 : .17), top = high && z > 0 ? 1.5 : 1.14
@@ -53,6 +61,13 @@ export const SIDE = 2.36, ROOF = 2.84
 const IN = 1.14, SKIN = [[5.24, 1.68], [5.32, 2.12], [4.8, 2.24], [2.7, 2.61], [-5.1, 2.61], [-5.7, 2.4], [-6.04, 1.95], [-5.86, 1.48], [-5.3, 1.14], [-4.5, 1.06], [3.3, 1.06], [4.3, 1.27]]
 /** Domed heads of the bolts that hold the side plates. */
 const domes = (k, l, r = .085) => k.one(() => { for (const [z, y, x = SIDE] of l) A.on(k, [x, y, z], [1, 0, 0], () => k.lathe([[r, 0], [r * .75, r * .5], [0, r * .75]], { n: 6 })) })
+/** What holds the front wheel in its arm and tightens the track: two rails, the block that slides between them with the big nut, the screw, and the cross piece in front with two bolts on its face and three that look forward. y: out of the arm, x: forward. */
+const wheelScrew = k => {
+  for (const z of [.17, -.17]) k.at(-.04, .025, z, () => A.brick(k, .58, .05, .045)); k.at(.15, .006, 0, () => A.brick(k, .2, .012, .26, { m: 'ink' })); k.at(-.06, .05, 0, () => A.brick(k, .4, .1, .27))
+  k.lathe([[.17, .09], [.17, .12], [.14, .12]], { n: 14, hi: [1] }); k.lathe([[.145, .1], [.145, .25], [.12, .27], [0, .27]], { n: 6, hi: [1] }); k.at(-.36, .05, 0, () => { A.brick(k, .16, .05, .1); k.at(-.06, .02, 0, () => k.lathe([[.045, 0], [.045, .05], [0, .06]], { n: 6 })) })
+  const X = (x, z, p, m) => k.at(x, .09, z, () => k.lathe(p, { axis: 'x', n: 6, m })); X(0, 0, [[.045, .1], [.045, .3]], 'metal'); k.at(.32, .08, 0, () => A.brick(k, .12, .17, .5)); k.one(() => { for (const z of [.1, -.1]) k.at(.32, .165, z, () => k.lathe([[.042, 0], [.042, .04], [0, .05]], { n: 6 })) })
+  X(.38, 0, [[.066, 0], [.066, .13], [0, .14]]); k.one(() => { for (const z of [.19, -.19]) X(.38, z, [[.045, 0], [.045, .08], [0, .09]]) })
+}
 /** The hull without its fittings: the narrow box in the middle, the two long side boxes and the arms that hold the front wheels. covered: the full fender hides the outer bearing of the front wheel. thick: the outline of the late side plate. Returns the ids of the nose, front and side plates (side[1] and side[-1]), for numbers. */
 /** The outline of the thick side plate of the VII: upright in front, then slanting back. */
 export const THICK7 = [[4.42, 1.28], [4.42, 1.76], [3.42, 2.54], [2.7, 2.58], [-4.2, 2.58], [-4.2, 1.28]]
@@ -66,9 +81,11 @@ export function churchillHull(k, { late = false, covered = false, thick = [[3.52
     k.at(1.72, 0, 0, () => A.prism(k, [[4.5, 1.4], [4.4, 2.2], [2.6, 2.56], [-5.0, 2.56], [-5.4, 2.2], [-5.0, 1.24], [3.2, 1.0]], { w: 1.04, b: 0, m: 'frame' }))
     k.at(SIDE - .07, 0, 0, () => A.prism(k, SKIN, { w: .14, b: .035 })); k.at(IN + .02, 0, 0, () => A.prism(k, [[5.2, 1.68], [5.28, 2.12], [4.76, 2.26], [3.6, 2.58], [3.2, ROOF - .02], [-5.2, ROOF - .02], [-6.06, 2.5], [-6.3, 2.62], [-6.42, 2.44], [-6.28, 2.1], [-5.86, 1.48], [-5.2, 1.06], [3.4, .98], [4.3, 1.2]], { w: .14, b: .03 }))
     // the bearing of the front wheel with its big nut and the screw that tightens the track, on both sides of it
-    for (const [x, s] of [[SIDE, 1], [IN - .05, -1]]) if (s < 0 || !covered) A.on(k, [x, 1.92, 5.0], [s, 0, 0], () => { if (s < 0) { k.at(0, .06, 0, () => A.brick(k, .7, .12, .3)); k.lathe([[.1, .1], [.1, .28], [0, .3]], { n: 6 }); return } k.at(0, .06, .15, () => A.brick(k, .7, .12, .09)); k.at(0, .06, -.15, () => A.brick(k, .7, .12, .09)); k.at(0, .1, 0, () => A.brick(k, .24, .2, .24)); k.lathe([[.1, .18], [.1, .32], [0, .34]], { n: 6 }); k.at(s * .34, .09, 0, () => k.lathe([[0, -.2], [.05, -.2], [.05, .2], [0, .2]], { axis: 'x', n: 6, m: 'metal' })) })
-    // the round end over the drive wheel
-    A.on(k, [SIDE, 1.92, -5.44], [1, 0, 0], () => { k.lathe([[.36, 0], [.36, .05], [.32, .07], [.26, .04], [0, .04]], { n: 16, hi: [1] }); k.one(() => ring(8, a => k.at(Math.sin(a) * .3, .06, Math.cos(a) * .3, () => k.lathe([[.035, 0], [0, .035]], { n: 4 })))) })
+    for (const [x, s] of [[SIDE, 1], [IN - .05, -1]]) if (s < 0 || !covered) A.on(k, [x, 1.92, 5.0], [s, 0, 0], () => k.at(0, 0, 0, () => wheelScrew(k), [0, 0, 0], [s, 1, 1]))
+    // the round cover over the drive wheel: twelve bolts around a flat middle; low in front of it the lid of the oil with its pull
+    A.on(k, [SIDE, 1.92, -5.44], [1, 0, 0], () => {
+      k.at(.37, 0, -.3, () => { k.lathe([[.15, 0], [.15, .03], [.13, .04], [0, .04]], { n: 14, hi: [1] }); k.tube([[.05, .04, -.02], [.05, .1, -.06], [.05, .1, -.18], [-.04, .1, -.2], [-.05, .1, -.06], [-.05, .04, -.02]], .014, { n: 4, step: 1 }) })
+      k.lathe([[.36, 0], [.36, .05], [.34, .07], [.23, .07], [.225, .09], [0, .09]], { n: 24, hi: [1, 4] }); k.one(() => ring(12, a => k.at(Math.sin(a) * .288, .07, Math.cos(a) * .288, () => k.lathe([[.04, 0], [.04, .045], [0, .055]], { n: 6 })), PI / 12)) })
     if (!late) {
       // the added plate, pointed in front, with the square door
       k.at(SIDE + .04, 0, 0, () => A.prism(k, [[3.72, 1.66], [3.62, 1.78], [2.76, 2.44], [-.98, 2.5], [-.98, 1.16], [3.1, 1.16]], { w: .1, b: .03 })); id.side[s] = k.piece; A.on(k, [SIDE + .09, 1.8, 1.68], [1, 0, 0], () => {

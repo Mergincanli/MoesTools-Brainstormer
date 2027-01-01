@@ -4,7 +4,8 @@ import { Euler, Matrix4, Vector3 } from 'three'
 import { rect } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
-import { button, cloth, coats, cuffed, hand, pen, skirt, surf, trousers, trunk } from './people.js'
+import { bentLimb, button, cloth, coats, cuffed, draped, flex, hand, pen, skirt, sleeveEnd, surf, trousers, trunk } from './people.js'
+export { flex } from './people.js'
 import { canteen, elbow, fieldFace, fieldJacket41, firstAid, flat, foldCollar, helmetM1, holster, ivy, openCollar, pistolBelt, pistolPouch, shirtNeck, suspenders, woolTrousers } from './us-dress.js'
 import { buckleBoots } from './us-officers.js'
 import { mortarBomb, mortarTube, openCase, spare } from './de-grw-34.js'
@@ -50,30 +51,9 @@ export const fibreTube = (k, { r = .04, l = .3, m = 'ink', tape = 'trim' } = {})
 
 // ================================================================ a man in any posture
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), step = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
-/**
- * What fn draws is bent. f(p) moves a place, f.turn(p, n) turns a direction there, both in the frame of here and now: a back that stoops, a skirt that lies on the thighs, toes.
- * skip(a, b, c): leaves out a triangle that nobody sees.
- */
-export function flex(k, f, fn, skip) {
-  const inv = k.m.clone().invert(), own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri; let was, to, back
-  const go = (e, p) => [0, 1, 2].map(i => e[i] * p[0] + e[i + 4] * p[1] + e[i + 8] * p[2] + e[i + 12]), way = (e, p) => [0, 1, 2].map(i => e[i] * p[0] + e[i + 4] * p[1] + e[i + 8] * p[2])
-  k.tri = function (a, b, c, n, ink, hi) {
-    if (this.m !== was) { was = this.m; const t = inv.clone().multiply(was); to = [...t.elements]; back = [...t.invert().elements] }
-    const Q = [go(to, a), go(to, b), go(to, c)]; if (skip?.(...Q)) return; if (!f) return tri.call(this, a, b, c, n, ink, hi)
-    const P = Q.map(q => go(back, f(q))), all = v => v && (Array.isArray(v[0]) ? v : [v, v, v]).map((x, i) => way(back, f.turn(Q[i], way(to, x)))); return tri.call(this, ...P, all(n), all(ink), hi)
-  }
-  try { fn() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri }
-}
 const rx = ([x, y, z], a) => { const c = Math.cos(a), s = Math.sin(a); return [x, y * c - z * s, y * s + z * c] }, ry = ([x, y, z], a) => { const c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, y, z * c - x * s] }
 /** The spine: from the waist up to the neck it bends forward by h and turns to his left by w, evenly. */
 const spine = (h, w) => { const L = 2.2, z0 = -.25, r = h / L, bow = y => (y <= 0 || Math.abs(h) < 1e-4 ? [y, 0] : y < L ? [Math.sin(r * y) / r, (1 - Math.cos(r * y)) / r] : [Math.sin(h) / r + (y - L) * Math.cos(h), (1 - Math.cos(h)) / r + (y - L) * Math.sin(h)]), t = y => w * step(-.2, 1.7, y), a = y => r * clamp(y, 0, L); return Object.assign(p => { const q = ry(p, t(p[1])), [y, z] = bow(p[1]), o = rx([q[0], 0, q[2] - z0], a(p[1])); return [o[0], o[1] + y, o[2] + z + z0] }, { turn: (p, n) => rx(ry(n, t(p[1])), a(p[1])) }) }
-/** The skirt of a jacket below the belt: where a thigh is raised, it lies on that thigh. D: the ways of the two thighs, [left, right], in the frame of the hips with the waist at 0. y0: where it begins to give way, R: how thick the thigh is. */
-const lap = (D, y0 = -.22, R = .68) => {
-  const T = D.map((d, i) => { const s = i ? -1 : 1, H = [s * HIP, -.9, .02], up = step(.55, 1.15, Math.atan2(d[2], -d[1])), l = unit(add([1, 0, 0], d, -d[0])); return { s, H, d, l, n: cross(l, d).map(v => -v), up } })
-  const front = x => .72 * Math.max(0, 1 - Math.abs(x / 1.02) ** 2.3) ** .43, on = (p, q) => { const h = y0 - p[1], a = clamp((p[0] - q.s * HIP) / R, -1.1, 1.1), r = R + clamp(p[2] - front(p[0]), -.05, .06), o = [0, 1, 2].map(i => q.n[i] * Math.cos(a) + q.l[i] * Math.sin(a)); return [add(add(q.H, q.d, dot(sub([q.s * HIP, y0, p[2]], q.H), q.d) + h * .5), o, r), o] }
-  const at = p => { if (p[1] > y0) return null; const w = step(-.45, .45, p[0]), v = step(-.5, .45, p[2]) * step(0, .35, y0 - p[1]), k = v * lerp(T[1].up, T[0].up, w); if (k < .01) return null; const [A, a] = on(p, T[0]), [B, b] = on(p, T[1]); return { k, p: mix(B, A, w), n: unit(mix(b, a, w)) } }
-  return Object.assign(p => { const q = at(p); return q ? mix(p, q.p, q.k) : p }, { turn: (p, n) => { const q = at(p); return q ? mix(n, q.n.map(v => v * Math.hypot(...n)), q.k * .8) : n } })
-}
 /** Toes that bend up by a behind the ball of the foot. */
 const toes = a => { const o = [-.46, .7], at = z => a * clamp((z - o[1]) / .2), on = (p, q) => { const w = rx([p[0], p[1] - o[0], p[2] - o[1]], -at(q)); return [w[0], w[1] + o[0], w[2] + o[1]] }; return Object.assign(p => (p[2] > o[1] ? on(p, p[2]) : p), { turn: (p, n) => (p[2] > o[1] ? rx(n, -at(p[2])) : n) }) }
 /** The middle joint and the end of a limb from a to b with the lengths l1 and l2; it bends to pole. front: the way the bend looks. */
@@ -93,9 +73,7 @@ const soft = (k, fn) => { spare(k); const own = Object.getOwnPropertyDescriptor(
 export function posed(k, { at, turn = 0, tip = 0, lean = .1, side = 0, twist = 0, look = 0, nod = 0, tilt = 0, legs, arms, coat: C, legsOf: L, head, belt, chest, back, glove = 'accent' }) {
   const c = Math.cos(turn), n0 = Math.sin(turn), dir = ([x, y, z]) => [x * c - z * n0, y, x * n0 + z * c], own = p => dir(sub(p, at)).map(v => v / MAN), flat = ([x, z]) => unit(dir([x, 0, z]))
   const h0 = lerp(tip, lean, .3), S0 = spine(lean - h0, twist), waist = rx([0, .9, 0], tip), trunk = new Matrix4().makeRotationFromEuler(new Euler(h0, 0, side, 'YXZ')), up = p => add(waist, new Vector3(...S0(p)).applyMatrix4(trunk).toArray())
-  const bone = (a, b, front, s, fn, skip, f = null) => put(k, a, sub(a, b), () => k.at(0, 0, 0, () => flex(k, f, fn, skip), [0, 0, 0], [s, 1, 1]), front), under = y => (a, b, c) => Math.max(a[1], b[1], c[1]) < y, over = y => (a, b, c) => Math.min(a[1], b[1], c[1]) > y
-  // the bend of a knee or an elbow: cloth over a round bone, of one piece with both halves
-  const cap = (at, a, b, [w, d], m, id) => { const y = unit(add(unit(a), unit(b), 1)), q = cross(a, b), x = Math.hypot(...q) < .12 * Math.hypot(...a) * Math.hypot(...b) ? null : unit(q); if (x) k.at(...at, () => { const z = cross(x, y); surf(k, (p, q) => { const t = p * PI * .62, v = q * 2 * PI, l = Math.sin(t), P = [Math.cos(v) * l * w, -Math.cos(t) * d, Math.sin(v) * l * d]; return [0, 1, 2].map(i => x[i] * P[0] + y[i] * P[1] + z[i] * P[2]) }, { m, ps: 3, qs: 11, id }) }) }
+  const over = y => (a, b, c) => Math.min(a[1], b[1], c[1]) > y
   const LEG = legs.map((F, i) => {
     const s = i ? -1 : 1, hip = [s * HIP, 0, .02], g = v => v / MAN
     if (F.down) {
@@ -105,24 +83,22 @@ export function posed(k, { at, turn = 0, tip = 0, lean = .1, side = 0, twist = 0
     if (F.at) { const J = joint(hip, own(F.at), THIGH, SHIN, dir(F.knee)), f = unit(dir(F.toe)), u = F.up ? dir(F.up) : sub(J.mid, J.end); return { s, hip, ...J, f, u: unit(add(u, f, -dot(u, f))), toe: 0 } }
     const q = F.heel ?? 0, d = flat(F.way), f = add(d.map(v => v * Math.cos(q)), [0, -Math.sin(q), 0]), u = add(d.map(v => v * Math.sin(q)), [0, Math.cos(q), 0]), J = joint(hip, add(add(own([F.foot[0], 0, F.foot[1]]), u, g(.106)), f, g(q < 0 ? .06 : -.13)), THIGH, SHIN, dir(F.knee)); return { s, hip, ...J, f, u, toe: Math.max(0, q) }
   })
-  const thighs = LEG.map(({ hip, mid }) => unit(rx(sub(mid, hip), -tip)))
+  const low = p => rx(sub(p, waist), -tip), down = rx([0, -1, 0], -tip)
   soft(k, () => k.at(...at, () => {
-    k.at(...waist, () => { L.seat(k); let S; flex(k, lap(thighs), () => { S = C.pelvis(k) }); belt?.(k, S) }, [tip, 0, 0])
+    k.at(...waist, () => { const S = draped(k, C, L, { legs: LEG.map(({ s, hip, mid, end }) => ({ s, hip: low(hip), mid: low(mid), end: low(end) })), down, floor: at[1] / MAN + dot(waist, [0, 1, 0]) }); belt?.(k, S) }, [tip, 0, 0])
     k.at(...waist, () => flex(k, S0, () => { const S = C.torso(k); chest?.(k, S); back?.(k, S) }), [h0, 0, side])
     // the neck of face() stays with the chest when the head turns: see k.neck in people.js
     const bend = clamp(lean - nod - .05, 0, 1), J = up([0, 2.36 + .1 * bend, -.04 + .32 * bend])
     k.neck = { at: up([0, 2.03, -.02]), up: unit(sub(up([0, 2.4, 0]), up([0, 2, 0]))), front: unit(sub(up([0, 2.03, .3]), up([0, 2.03, 0]))), m: k.m.clone() }; try { k.at(...J, () => head(k), [nod - .12, look, tilt]) } finally { k.neck = undefined }
-    for (const { s, hip, mid, end, front, f, u, toe } of LEG) { bone(hip, mid, front, s, () => L.thigh(k, THIGH, s), (a, b, c) => under(-THIGH - .02)(a, b, c) || over(.34)(a, b, c)); bone(mid, end, front, s, () => L.shin(k, SHIN, s), over(.0)); cap(mid, sub(hip, mid), sub(end, mid), [.4, .43], L.cloth ?? 'panel', 63); const v = unit(sub(mid, end)); k.shin = [dot(v, cross(u, f)) * s, dot(v, u), dot(v, f)]; try { put(k, end, u, () => k.at(0, 0, 0, () => flex(k, toe ? toes(toe) : null, () => L.boot(k), over(.12)), [0, 0, 0], [s, 1, 1]), f) } finally { k.shin = undefined } }
+    for (const { s, hip, mid, end, front, f, u, toe } of LEG) { bentLimb(k, { a: hip, mid, end, front }, THIGH, s, () => L.thigh(k, THIGH, s), () => L.shin(k, SHIN, s)); const v = unit(sub(mid, end)); k.shin = [dot(v, cross(u, f)) * s, dot(v, u), dot(v, f)]; try { put(k, end, u, () => k.at(0, 0, 0, () => flex(k, toe ? toes(toe) : null, () => L.boot(k), over(.12)), [0, 0, 0], [s, 1, 1]), f) } finally { k.shin = undefined } }
     for (const [i, s] of [[0, 1], [1, -1]]) {
       const H = arms[i], y = unit(dir(H.bar)), P0 = own(H.at); let x, z; const aim = b => { x = unit(add(b, y, -dot(b, y))).map(v => v * s); z = cross(x, y) }
       const s0 = up([s * 1.09, 1.74 + (H.lift ?? 0), -.06]); let sh, A, w; const reach = () => { w = add(add(P0, z, -.55), x, s * .12); sh = s0; const far = Math.hypot(...sub(w, sh)) - ARM - FORE + .05; if (far > 0) sh = add(sh, unit(sub(w, sh)), Math.min(.42, far)); A = joint(sh, w, ARM, FORE, H.on ? sub(own(H.on), sh.map((v, j) => (v + w[j]) / 2)) : dir(H.elbow ?? [s * .5, -1, -.3])) }
       // the hand goes on in the way of the forearm, unless back tells otherwise
-      if (H.back) { aim(dir(H.back)); reach() } else { let f = sub(P0, s0); for (let j = 0; j < 4; j++) { aim(cross(y, f).map(v => v * s)); reach(); f = sub(A.end, A.mid) } if (H.bow) { aim(cross(y, add(unit(f), dir(H.bow))).map(v => v * s)); reach() } } const q = clamp((PI - A.bent) / 2); bone(sh, A.mid, A.front, s, () => C.upper(k, ARM, s, q), under(-ARM - .04)); 
+      if (H.back) { aim(dir(H.back)); reach() } else { let f = sub(P0, s0); for (let j = 0; j < 4; j++) { aim(cross(y, f).map(v => v * s)); reach(); f = sub(A.end, A.mid) } if (H.bow) { aim(cross(y, add(unit(f), dir(H.bow))).map(v => v * s)); reach() } } const q = clamp((PI - A.bent) / 2); 
       // the end of the sleeve turns to the hand, the hand bends to the forearm: see cuffed() and k.wrist in people.js
-      const y2 = unit(sub(A.mid, A.end)), z2 = unit(add(A.front, y2, -dot(A.front, y2))), h = [dot(z, cross(y2, z2)) * s, dot(z, y2), dot(z, z2)]; let bare = false
-      const cuff = Object.assign(p => { const e = step(FORE - .5, FORE - .06, -p[1]), t = bare ? 1 - .3 * e : 1, a = p[0] * t, b = p[2] * t; return e ? [a, p[1] + e * (.075 * (1 + h[1]) + clamp((h[0] * a + h[2] * b) / clamp(1 - h[1], .7, 2), -.16, .16)), b] : p }, { turn: (p, n) => n })
-      bone(A.mid, A.end, A.front, s, () => cuffed(k, FORE, null, () => { C.fore(k, FORE, s, q); bare = !!k.bareArm }), over(.03), cuff); cap(A.mid, sub(sh, A.mid), sub(A.end, A.mid), [.335, .345], C.cloth ?? 'main', s > 0 ? 61 : 62)
-      k.wrist = { at: A.end, to: y2, m: k.m.clone() }; try { put(k, add(add(A.end, z, .55), x, -s * .12), y, () => k.at(0, 0, 0, () => hand(k, { m: glove, bar: H.r ?? 1.9, trigger: H.trigger ?? false, ...(H.way ? { way: H.way } : {}) }), [0, 0, 0], [s, 1, 1]), z) } finally { k.wrist = undefined }
+      let bare = false; bentLimb(k, { a: sh, mid: A.mid, end: A.end, front: A.front }, ARM, s, () => C.upper(k, ARM, s, q), (k, way) => flex(k, sleeveEnd(FORE, way(z), () => bare), () => cuffed(k, FORE, null, () => { C.fore(k, FORE, s, q); bare = !!k.bareArm })))
+      k.wrist = { at: A.end, to: unit(sub(A.mid, A.end)), m: k.m.clone() }; try { put(k, add(add(A.end, z, .55), x, -s * .12), y, () => k.at(0, 0, 0, () => hand(k, { m: glove, bar: H.r ?? 1.9, trigger: H.trigger ?? false, ...(H.way ? { way: H.way } : {}) }), [0, 0, 0], [s, 1, 1]), z) } finally { k.wrist = undefined }
     }
   }, [0, turn, 0], MAN))
 }
@@ -135,7 +111,7 @@ export const yank = ({ who = 'a', stubble = .8, beard = 'none', hair = 'frame', 
   chest(k, S) { if (braces) suspenders(k, S); extra?.(k, S) }, ...posture,
 })
 /** The colours of the single riflemen, for men and weapon: main the jacket, panel the trousers, trim webbing, frame leather, metal steel, rubber the helmet and the paint of the weapon. glass: brass and yellow letters. */
-export const YANK = { main: '#97936b', panel: '#6b5837', trim: '#ab9a6a', frame: '#5e402c', metal: '#5b5d5a', rubber: '#595e3e', glow: '#ffffff', accent: '#dba986', ink: '#15120f', glass: '#d9b13e' }
+export const YANK = { main: '#97936b', panel: '#6b5837', trim: '#ab9a6a', frame: '#5e402c', metal: '#5b5d5a', rubber: '#595e3e', glow: '#ffffff', accent: '#dba986', ink: '#15120f', glass: '#d9b13e', calm: true }
 
 // The small mortar: a thin smooth tube hardly longer than an arm on a flat oblong tray with a rim, two short legs on round discs, the left one of bare steel, a crank below and an open screw across with its little wheel. The gunner squats at the sight on its left, the loader kneels at its right and drops a bomb in; more lie ready on a canvas.
 models['us-mortar-60mm-m2'] = {
@@ -151,7 +127,7 @@ models['us-mortar-60mm-m2'] = {
       posed(k, yank({
         who: 'b', net: 'trim', at: [-.5, .4, -.32], turn: .5, tip: .05, lean: .28, twist: -.1, look: .5, nod: .1,
         legs: [{ down: [.3, 1], shin: [.0, -1] }, { down: [-.3, 1], shin: [-.2, -1] }],
-        arms: [{ at: add(B, W.way, .035), bar: W.way, elbow: [.5, -1, 0], r: 2.7 }, { at: [-.6, .47, .06], bar: [.35, 1, .2], elbow: [-1, -.6, -.2], r: 2.7 }],
+        arms: [{ at: add(B, W.way, .035), bar: W.way, elbow: [.85, 0, -.5], r: 2.7 }, { at: [-.6, .47, .06], bar: [.35, 1, .2], elbow: [-1, -.6, -.2], r: 2.7 }],
       })); put(k, [-.6, .47, .06].map((v, i) => v + unit([.35, 1, .2])[i] * .02), [.35, 1, .2], () => bomb60(k))
       // the canvas with bombs on it, the wooden box with those still packed
       k.at(-.78, 0, .3, () => { k.plate(rect(.36, .5, .03), .012, { m: 'main', b: .004 }); for (let i = 0; i < 3; i++) k.at(0, .044, -.13 + i * .12, () => k.at(0, 0, 0, () => bomb60(k), [0, 0, PI / 2 - .03]), [0, (i % 2) * .08 - .04, 0]) }, [0, .35, 0])
@@ -256,13 +232,13 @@ models['us-mortar-81mm-m1'] = {
     rig.add('turret', tur, k => real(k, () => posed(k, yank({
       who: 'd', coat: woolSweater(), gun: null, aid: null, at: [.54, .125, -.16], turn: -.62, tip: -.12, lean: .34, twist: -.2, look: -.72, nod: .16,
       legs: [{ foot: [.82, .3], way: [.25, 1], heel: 0, knee: [.7, 1, .1] }, { foot: [.42, .36], way: [-.1, 1], heel: 0, knee: [.1, 1, .1] }],
-      arms: [{ at: add(W.sight, [.075, .008, 0]), bar: [0, 1, .2], elbow: [.6, -1, 0], r: 1.4 }, { at: W.crank, bar: [1, 0, 0], elbow: [-.2, -1, -.4], r: 1.3 }],
+      arms: [{ at: add(W.sight, [.075, .008, 0]), bar: [.1, .95, .33], elbow: [.05, -.5, .85], r: 1.4 }, { at: W.crank, bar: [1, 0, 0], elbow: [-.1, -.8, -.6], r: 1.3 }],
     }))))
     rig.add('body', tur, k => real(k, () => {
       posed(k, yank({
         who: 'b', coat: woolSweater(), legsOf: boots(), clips: .1, at: [-.52, .885, -.26], turn: .72, tip: .14, lean: .5, twist: 0, look: .1, nod: .5,
         legs: [{ foot: [-.28, -.2], way: [.7, 1], knee: [.7, .1, 1] }, { foot: [-.62, -.06], way: [.3, 1], knee: [.2, .1, 1] }],
-        arms: [{ at: add(W.muzzle, W.way, -.075), bar: W.way, elbow: [.3, -1, -.6], r: 4.9 }, { at: add(B, W.way, .02), bar: W.way, elbow: [-1, -.8, 0], r: 3.8 }],
+        arms: [{ at: add(W.muzzle, W.way, -.075), bar: W.way, elbow: [.6, -.35, -.7], r: 4.9 }, { at: add(B, W.way, .02), bar: W.way, elbow: [-1, -.8, 0], r: 3.8 }],
       }))
       // the crate with the bombs for the next rounds on its lid, tubes on the ground
       k.at(-1.0, 0, -.62, () => { k.at(0, .13, 0, () => brick(k, .3, .22, .62, { m: 'trim', low: false })); for (const z of [-.24, .24]) k.at(0, .13, z, () => brick(k, .32, .25, .05, { m: 'trim', low: false })); for (let i = 0; i < 3; i++) k.at(-.09 + i * .095, .285, .02 + (i % 2) * .03, () => mortarBomb(k, { fins: 6, m: 'rubber', nose: 'trim', tail: 'metal' }), [PI / 2, 0, 0]) }, [0, .35, 0])

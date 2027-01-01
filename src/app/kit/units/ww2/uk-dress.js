@@ -51,15 +51,15 @@ export const chin = (k, { m = 'trim', x = 8.3, y = 14.6, z = -.2, w = 1.7, up = 
   k.mirror(() => ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const p = sm(i / N); return [p, unit([p[0], (p[1] - 10) * .3, p[2] * .55])] }), w, .3, { m }));
 }
 /** The Mk II, the flat dish: a bowl of 29 by 31 cm over all with a brim that dips at the sides. net: the slot of a net, rag: true or a list of rags, strap: 'chin' or 'up' (over the brim). */
-export const mk2 = (k, { m = 'panel', net = null, rag = false, strap: st = 'chin', web = 'trim', tilt = .06, id = 77 } = {}) => cm(k, () => {
-  const H = shell(k, { top: 29, e: 2.12, z: -.6, tilt, bend: 1.3, m, id, bead: .35, size: a => [round(19.8, 19.4, 19)(a), round(11.2, 10.4, 11.4)(a)], rim: a => [round(17.7, 16.8, 16.6)(a), round(4.3, 3.9, 4.3)(a)] })
-  if (net) mesh(k, H, { m: net, id }); if (rag) rags(k, H, Array.isArray(rag) ? rag : RAGS, id); if (st === 'up') chin(k, { m: web, y: 15.6, up: true }); else if (st) chinStrap(k, { m: web, y: 15.5, x: 8.8 }); return H
-})
+export const mk2 = (k, { m = 'panel', net = null, rag = false, strap: st = 'chin', web = 'trim', tilt = .06, id = 77 } = {}) => { let H; cm(k, () => {
+  H = shell(k, { top: 29, e: 2.12, z: -.6, tilt, bend: 1.3, m, id, bead: .35, size: a => [round(19.8, 19.4, 19)(a), round(11.2, 10.4, 11.4)(a)], rim: a => [round(17.7, 16.8, 16.6)(a), round(4.3, 3.9, 4.3)(a)] })
+  if (net) mesh(k, H, { m: net, id }); if (rag) rags(k, H, Array.isArray(rag) ? rag : RAGS, id); if (st === 'up') chin(k, { m: web, y: 15.6, up: true }); else if (st) chinStrap(k, { m: web, y: 15.5, x: 8.8 })
+}); return H }
 /** The Mk III of 1944: deeper, level all around, its small brim falls towards the neck. */
-export const mk3 = (k, { m = 'panel', net = null, rag = false, strap: st = 'chin', web = 'trim', tilt = .03, id = 77 } = {}) => cm(k, () => {
-  const H = shell(k, { top: 29.8, e: 2.5, z: -.8, tilt, m, id, bead: .35, size: a => [round(19.4, 18.8, 18.4)(a), round(11.9, 11.1, 12.7)(a)], rim: a => [round(17.5, 15.4, 13.4, 12.6, 12.6)(a), round(1.9, 1.5, 1.4, 1.7, 2.1)(a)] })
-  if (net) mesh(k, H, { m: net, id }); if (rag) rags(k, H, Array.isArray(rag) ? rag : RAGS, id); if (st === 'up') chin(k, { m: web, y: 13.6, up: true }); else if (st) chinStrap(k, { m: web, y: 13.6, x: 8.6 }); return H
-})
+export const mk3 = (k, { m = 'panel', net = null, rag = false, strap: st = 'chin', web = 'trim', tilt = .03, id = 77 } = {}) => { let H; cm(k, () => {
+  H = shell(k, { top: 29.8, e: 2.5, z: -.8, tilt, m, id, bead: .35, size: a => [round(19.4, 18.8, 18.4)(a), round(11.9, 11.1, 12.7)(a)], rim: a => [round(17.5, 15.4, 13.4, 12.6, 12.6)(a), round(1.9, 1.5, 1.4, 1.7, 2.1)(a)] })
+  if (net) mesh(k, H, { m: net, id }); if (rag) rags(k, H, Array.isArray(rag) ? rag : RAGS, id); if (st === 'up') chin(k, { m: web, y: 13.6, up: true }); else if (st) chinStrap(k, { m: web, y: 13.6, x: 8.6 })
+}); return H }
 
 // ================================================================ the battledress
 const TRUNK = 65, ARM = s => (s > 0 ? 61 : 62)
@@ -146,12 +146,12 @@ export const sewn = (k, S, s, y, { v = -PI / 2, text = false, id } = {}) => {
   }
 }
 // Capital letters as strokes, 4 wide and 6 high
-const GLYPH = { A: [[[0, 0], [2, 6], [4, 0]], [[.8, 2.2], [3.2, 2.2]]], C: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1]]], D: [[[0, 0], [0, 6], [2.6, 6], [4, 4.6], [4, 1.4], [2.6, 0], [0, 0]]], E: [[[4, 6], [0, 6], [0, 0], [4, 0]], [[0, 3], [3, 3]]], F: [[[4, 6], [0, 6], [0, 0]], [[0, 3], [3, 3]]], G: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1], [4, 2.8], [2.4, 2.8]]], H: [[[0, 0], [0, 6]], [[4, 0], [4, 6]], [[0, 3], [4, 3]]], I: [[[2, 0], [2, 6]]], K: [[[0, 0], [0, 6]], [[4, 6], [0, 2.4]], [[1.4, 3.6], [4, 0]]], L: [[[0, 6], [0, 0], [4, 0]]], M: [[[0, 0], [0, 6], [2, 2.6], [4, 6], [4, 0]]], N: [[[0, 0], [0, 6], [4, 0], [4, 6]]], O: [[[1, 0], [0, 1], [0, 5], [1, 6], [3, 6], [4, 5], [4, 1], [3, 0], [1, 0]]], R: [[[0, 0], [0, 6], [3, 6], [4, 5], [4, 4], [3, 3], [0, 3]], [[2.2, 3], [4, 0]]], S: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 4], [1, 3], [3, 3], [4, 2], [4, 1], [3, 0], [1, 0], [0, 1]]], U: [[[0, 6], [0, 1], [1, 0], [3, 0], [4, 1], [4, 6]]], W: [[[0, 6], [1, 0], [2, 4], [3, 0], [4, 6]]], Y: [[[0, 6], [2, 3], [4, 6]], [[2, 3], [2, 0]]] }
+export const LETTERS = (() => { const U = [[0, 6], [0, 0]], O = [[1, 0], [0, 1], [0, 5], [1, 6], [3, 6], [4, 5], [4, 1], [3, 0], [1, 0]], D = [[0, 0], [0, 6], [2.6, 6], [4, 4.6], [4, 1.4], [2.6, 0], [0, 0]], P = [[0, 3], [3, 3], [4, 4], [4, 5], [3, 6], [0, 6]]; return { A: [[[0, 0], [2, 6], [4, 0]], [[.8, 2.2], [3.2, 2.2]]], B: [U, P, [[3, 3], [4, 2], [4, 1], [3, 0], [0, 0]]], C: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1]]], D: [D], E: [[[4, 6], [0, 6], [0, 0], [4, 0]], [[0, 3], [3, 3]]], F: [[[4, 6], [0, 6], [0, 0]], [[0, 3], [3, 3]]], G: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1], [4, 2.8], [2.4, 2.8]]], H: [U, [[4, 0], [4, 6]], [[0, 3], [4, 3]]], I: [[[2, 0], [2, 6]]], J: [[[4, 6], [4, 1], [3, 0], [1, 0], [0, 1]]], K: [U, [[4, 6], [0, 2.4]], [[1.4, 3.6], [4, 0]]], L: [[[0, 6], [0, 0], [4, 0]]], M: [[[0, 0], [0, 6], [2, 2.6], [4, 6], [4, 0]]], N: [[[0, 0], [0, 6], [4, 0], [4, 6]]], O: [O], P: [U, P], Q: [O, [[2.4, 1.8], [4.4, -.6]]], R: [U, P, [[2.2, 3], [4, 0]]], S: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 4], [1, 3], [3, 3], [4, 2], [4, 1], [3, 0], [1, 0], [0, 1]]], T: [[[0, 6], [4, 6]], [[2, 6], [2, 0]]], U: [[[0, 6], [0, 1], [1, 0], [3, 0], [4, 1], [4, 6]]], V: [[[0, 6], [2, 0], [4, 6]]], W: [[[0, 6], [1, 0], [2, 4], [3, 0], [4, 6]]], X: [[[0, 6], [4, 0]], [[0, 0], [4, 6]]], Y: [[[0, 6], [2, 3], [4, 6]], [[2, 3], [2, 0]]], Z: [[[0, 6], [4, 6], [0, 0], [4, 0]]] } })()
 /** The arched title of a regiment or a corps at the top of the sleeve, with its name in letters: text, m: its ground, letters: their slot, w: how long it is, high: how high its letters are. */
 export const title = (k, S, s, { text = '', m = 'rubber', letters = 'trim', y = .1, w = 9.4, high = 1.45, id = 92 } = {}) => {
   const B = sewn(k, S, s, y, { text: true, id }), sag = x => -((x / w * 2) ** 2) * 1.5, h = high / 2 + .5, n = 8; B.cloth([...Array.from({ length: n + 1 }, (_, i) => { const x = (i / n - .5) * w; return [x, h + sag(x)] }), ...Array.from({ length: n + 1 }, (_, i) => { const x = (.5 - i / n) * (w - .3); return [x, -h + sag(x)] })], m)
   const wide = c => (c === ' ' ? 3 : c === 'I' ? 2.4 : c === 'M' || c === 'W' ? 6.6 : 5.6), full = [...text].reduce((a, c) => a + wide(c), 0), q = (w - 1.2) / full; let x = -(w - 1.2) / 2; const L = []
-  for (const c of text) { const g = wide(c) * q; if (c !== ' ') { const x0 = x + g * .12, e = g * .76, mid = x + g / 2, tilt = -mid / w * 1.5 * 8 / w; for (const p of GLYPH[c]) L.push(p.map(([a, b]) => { const X = c === 'I' ? mid : x0 + a / 4 * e, Y = (b / 6 - .5) * high; return [X, Y + sag(mid) + (X - mid) * tilt] })) } x += g } B.lines(L, Math.min(.34, q * 1.5), letters)
+  for (const c of text) { const g = wide(c) * q; if (c !== ' ') { const x0 = x + g * .12, e = g * .76, mid = x + g / 2, tilt = -mid / w * 1.5 * 8 / w; for (const p of LETTERS[c] ?? []) L.push(p.map(([a, b]) => { const X = c === 'I' ? mid : x0 + a / 4 * e, Y = (b / 6 - .5) * high; return [X, Y + sag(mid) + (X - mid) * tilt] })) } x += g } B.lines(L, Math.min(.34, q * 1.5), letters)
 }
 /** The strips below the sign of the division, 5 cm by 1.3: scarlet for the infantry, red and blue for the engineers (m2: the half towards the front). n: how many. */
 export const strips = (k, S, s, { m = 'rubber', m2 = null, n = 1, y = -.82, w = 5.2, h = 1.4, id } = {}) => { for (let i = 0; i < n; i++) { const B = sewn(k, S, s, y - i * .115, { id }), bar = (a, b, q) => B.cloth([[a, -h / 2], [b, -h / 2], [b, h / 2], [a, h / 2]], q); if (m2) { bar(-w / 2, 0, m2); bar(0, w / 2, m) } else bar(-w / 2, w / 2, m) } }
@@ -290,7 +290,12 @@ export const denison = ({ m = 'main', b = 'frame', g = 'panel', knit = 'trim', s
   const C = coats.smock({ m, long, fat, neck: false, fly: false }), dress = (k, S, part, id) => { for (const [p, slot, pts] of paint) if (p === part) patch(k, S, pts, slot, { id, d: .04, size: part === 'arm' || part === 'fore' ? .46 : .6 }) }, arm = s => (s > 0 ? 61 : 62)
   return { ...C,
     upper(k, a, s) { const S = C.upper(k, a, s); dress(k, S, 'arm', arm(s)); badges?.(k, S, s); return S },
-    fore(k, l, s) { const S = C.fore(k, l, s); dress(k, S, 'fore', arm(s)); strap(k, S, [[-l + .16, 0], [-l + .16, PI], [-l + .16, 2 * PI]], 5.4, { m: knit, h: .3, d: .05, seg: 5 }); return S },
+    // the wide sleeve is gathered into a narrow cuff that is knitted: its painted strokes end above the gathers
+    fore(k, l, s, bent = .6) {
+      const h = .03 + .06 * bent, e = l - .36, q = (l - .5) / 1.12, S = cloth(k, [[-.35, .03, .06, .06, .06], [-.31, .03, .19, .19, .19], [-.18, .04, .35, .37, .34], [.06, .03, .385, .415, .385], [.5, 0, .37, .385, .38], [e - .22, 0, .335, .335, .335], [e - .07, 0, .32, .32, .32], [e, 0, .25, .25, .25], [e + .03, 0, .19, .19, .19]], { m, n: 20, seg: 2.6, id: arm(s), open: true, folds: [[-.14, PI, 2.3, -.06, h * 1.1, .09], [-.42, PI + .15, 2.0, -.2, h * .9, .1], [-.74, PI + .4, 1.6, -.32, h * .65, .1, .8], [-e + .2, .8, 1.3, .25, .04, .08, .6], [-e + .16, -1.9, 1.2, -.25, .04, .08, .6]] })
+      for (const [p, slot, pts] of paint) if (p === 'fore') patch(k, S, pts.map(([y, v]) => [y < 0 ? y * q : y, v]), slot, { id: arm(s), d: .04, size: .46 })
+      cloth(k, [[e - .05, 0, .12, .12, .12], [e - .02, 0, .225, .225, .225], [e + .1, 0, .23, .23, .23], [l - .06, 0, .208, .208, .208], [l + .06, 0, .204, .204, .204]], { m: knit, n: 18, seg: 1.6, id: 58 }); return S
+    },
     torso(k) {
       const S = C.torso(k); dress(k, S, 'trunk', 65); openNeck(k, S, { shirt: knit, to: 1.95, w: .5 }); softCollar(k, { S, m, gap: .44, w: .28, drop: .3, out: .18, h: .045 })
       cover(k, S, { u: [S.to(2.0), S.to(.98)], v: [q => -.1 + .1 * Math.max(0, q - .84) / .16, q => .1 - .1 * Math.max(0, q - .84) / .16], h: .06, m, b: .01, na: 6, nb: 1, sink: .02, worn: false }); pen(k, S, [[1.95, .055], [1.4, .055], [1.14, .055]], .02, { even: true, d: .07 })

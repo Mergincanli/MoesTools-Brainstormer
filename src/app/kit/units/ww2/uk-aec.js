@@ -21,7 +21,7 @@ export function numberF(k, text, h = .1, { on } = {}) {
 export const aecWheel = (k, r, w, front) => real(k, () => wheelIn(k, r / M, w / M, front))
 function wheelIn(k, r, w, front) {
   const lx = (p, o) => k.lathe(p, { axis: 'x', n: 22, ...o }), h = w / 2, nuts = (n, R, x, d, m = 'main') => k.one(() => { for (let i = 0; i < n; i++) k.at(x, Math.cos(i / n * PI * 2) * R, Math.sin(i / n * PI * 2) * R, () => lx([[d, 0], [0, d * .9]], { n: 5, m })) })
-  tire(k, r, w, { tread: 'bar', rim: .5, n: 22 }); lx([[0, -h * .5], [.15, -h * .5], [.29, -h * .72]], { m: 'frame', n: 16 })
+  tire(k, r, w, { tread: 'bar', rim: .5, n: 32 }); lx([[0, -h * .5], [.15, -h * .5], [.29, -h * .72]], { m: 'frame', n: 16 })
   if (front) { lx([[.297, h * .5], [.305, h * .8], [.28, h * .86], [.255, h * .6], [.235, h * .2], [.15, h * .16], [.145, h * .95], [.135, h * 1.03], [.115, h * 1.03], [.11, h * .97], [.055, h * .97], [.05, h * 1.12], [0, h * 1.13]], { hi: [1] }); nuts(10, .195, h * .18, .022); nuts(8, .088, h * .98, .013) } else { lx([[.297, h * .5], [.305, h * .8], [.28, h * .86], [.255, h * .5], [.225, -h * .1], [.12, -h * .3], [.095, h * .1], [.09, h * .34], [.05, h * .38], [.045, h * .62], [0, h * .63]], { hi: [1] }); nuts(10, .175, -h * .2, .02) }
 }
 /** The wheels, the axles with their springs. */
@@ -91,6 +91,8 @@ export function aecHullParts(k, ids) {
   for (const s of [1, -1]) { for (const z of [-1.08, -1.78]) kit(k, D(s * .33, z), dn, () => A.handle(k, .3, .1), [1, 0, .4 * s]); put(k, D(s * .3, -1.45), dn, () => k.lathe([[.05, 0], [.05, .02], [.035, .03], [.03, .07], [0, .075]], { n: 9 })); k.one(() => { for (const z of [-1.21, -1.42, -1.65]) k.at(s * .625, 1.805 + (z + 1.21) * .111, z, () => { k.at(s * .02, -.04, 0, () => brick(k, .025, .13, .03, { m: 'frame' })); k.at(s * .045, -.04, 0, () => brick(k, .02, .02, .13, { m: 'frame' })) }) }) }
   // the cover over the air outlet: thick, with cheeks, open below
   const C = [[.605, 1.75, -2.325], [.565, 1.4, -2.625]], cn = [0, .65, -.76], c = panel(k, [...C, ...both([...C].reverse(), -1)], { out: cn, th: .035, hi: [1], inner: 'ink' }); ids.cover = c
+  // three short lines of small white letters on it: the photograph shows where they stand, not what they say
+  put(k, [-.05, 1.645, -2.415], c.n, () => painted(k, c.id, () => k.one(() => { begin(k, 'accent'); [[4, 7, 4, 5], [2, 5, 4], [4, 3]].forEach((words, i) => { let x = (words.reduce((a, b) => a + b + 1, -1)) * .0115, z = .05 - i * .05; for (const w of words) { for (let j = 0; j < w; j++, x -= .023) face(k, [x, .006, z + .013], [x - .015, .006, z + .013], [x - .015, .006, z - .013], [x, .006, z - .013], [0, 1, 0]); x -= .023 } }) })))
   for (const s of [1, -1]) panel(k, both([[.6, 1.7, -2.34], [.603, 1.735, -2.33], [.565, 1.385, -2.62], [.575, 1.34, -2.545]], s), { out: [s, 0, 0], th: .015 }); panel(k, [[.56, 1.345, -2.525], [.56, 1.6, -2.34], [-.56, 1.6, -2.34], [-.56, 1.345, -2.525]], { out: cn, m: 'ink', th: .004 }); k.one(() => { for (const x of [-.3, .3]) k.at(x, 1.375, -2.6, () => brick(k, .1, .03, .05, { m: 'frame' })) })
 }
 /** A periscope under a flat hood that leans up in front. */
@@ -127,10 +129,19 @@ export function aecRoof(k, ids) {
   // loops: one on each front wall, one on the back
   const loop = (p, n) => put(k, p, n, () => k.one(() => { pipe(k, [[.045, .012, -.09], [.045, .02, .04], [.035, .03, .085], [0, .035, .1], [-.035, .03, .085], [-.045, .02, .04], [-.045, .012, -.09]], .012, 'main', 5); for (const s of [1, -1]) k.at(s * .045, .01, -.05, () => brick(k, .04, .02, .04)) }))
   loop(T(.82, 2.5, .53), ids.front1.n); loop(T(-.45, 2.5, .53), ids['front-1'].n); loop(T(.12, 2.43, -1.08), ids.back.n)
+  for (const [s, i, z, y] of [[1, 0, .29, 2.3], [-1, 1, .235, 2.345]]) { const t = (.8 - z) / .83; put(k, T(lerp(TF[i], TK[i], t) + s * .002, y, z), ids['front' + s].n, () => turretSign(k, s, { on: ids['front' + s].id })) }
   // behind the corner on both sides: a bolted patch, the vane over it; a round port in the back
   for (const [s, i] of [[1, 0], [-1, 1]]) { const n = ids['side' + s].n, W = (z, y) => { const t = (-.03 - z) / 1.05; return T(lerp(TK[i], TR[i], t), y, z) }; put(k, W(-.2, 2.38), n, () => { brick(k, .19, .012, .19); k.one(() => { for (const [a, b] of [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1]]) k.at(a * .075, .005, b * .075, () => k.lathe([[.012, 0], [0, .01]], { n: 5 })) }) }); put(k, W(-.24, 2.55), n, () => { k.at(0, .05, 0, () => brick(k, .012, .1, .1, { m: 'frame' })); k.at(0, .02, -.05, () => brick(k, .12, .035, .025, { m: 'frame' })) }); put(k, W(-.62, 2.56), n, () => { k.at(0, .035, 0, () => brick(k, .03, .07, .05, { m: 'frame' })); k.at(0, .06, -.03, () => brick(k, .09, .02, .02, { m: 'frame' })) }) }
   put(k, T(-.02, 2.19, -1.08), ids.back.n, () => { k.lathe([[.147, 0], [.147, .012], [0, .014]], { n: 20 }); k.one(() => { for (let i = 0; i < 8; i++) k.at(Math.sin(i / 4 * PI) * .12, .012, Math.cos(i / 4 * PI) * .12, () => k.lathe([[.012, 0], [0, .01]], { n: 5 })) }) })
   k.at(...T(1.01, 2.46, -.12), () => { pipe(k, [[-.07, -.13, -.02], [.01, -.13, -.01], [.01, -.06, 0]], .012, 'frame', 5); k.lathe([[0, -.1], [.045, -.09], [.08, -.03], [.088, .03], [.088, .05], [.078, .055]], { axis: 'z', n: 14 }); k.lathe([[.078, .05], [0, .06]], { axis: 'z', n: 14, m: 'glass' }) })
+}
+/** The sign on both front walls of the turret of F 88884: a pale triangle that points forward, and astride its back edge a small dark figure like a tube on a stand. f: where the front is, 1 for the viewer's left. */
+export function turretSign(k, f, { on } = {}) {
+  painted(k, on, () => k.one(() => {
+    const Q = (m, h, ...L) => { begin(k, m); for (const P of L) face(k, ...P.map(([u, v]) => [f * u, h, v]), [0, 1, 0]) }
+    Q('accent', .006, [[0, .19], [.32, .02], [.32, .015], [0, -.19]])
+    Q('ink', .012, [[-.08, .008], [.1, .022], [.1, .056], [-.08, .042]], [[-.085, .0], [-.045, .003], [-.045, .05], [-.085, .047]], [[.07, .012], [.108, .016], [.108, .064], [.07, .06]], [[-.012, .03], [.042, .03], [.035, -.032], [-.022, -.032]], [[.03, -.015], [.062, -.02], [.066, -.062], [.036, -.066]], [[-.022, -.014], [-.01, -.034], [-.082, -.058], [-.086, -.044]], [[-.05, -.04], [-.034, -.036], [-.044, -.076], [-.056, -.074]])
+  }))
 }
 /** The 75 mm gun with the machine gun beside it, around its trunnions (z = .62, y = 2.22): a plain barrel with a thicker foot, a flared end with a hole in each side. */
 export function aecGun(k) {

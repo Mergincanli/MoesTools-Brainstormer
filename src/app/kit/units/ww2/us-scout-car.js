@@ -3,10 +3,12 @@ import { cross, lerp, skin, sub } from '../../forms.js'
 import { aerial, begin, jerrycan, tool, wrapMark } from './armour.js'
 import { M, axle, beam, box, browning50, chassis, dashboard, ditchRoller, headlamp, kit, leafSpring, pack, painted, panel, pipe, put, real, rivets, roll, seam, steeringWheel, stencil, towHook, windscreen } from './rolling.js'
 import { serial } from './uk-cromwell.js'
-import { combatLight, lateLamp, pressed } from './us-half-track.js'
+import { combatLight, frontWheel, lateLamp, pressed } from './us-half-track.js'
 import { browning1917, caliber30Box } from './us-mg-browning.js'
 
 export const models = {}
+/** The rear wheel: like the front one, but the hub is flat, with its bolts in a shallow hollow. */
+const rearWheel = (k, r, w) => frontWheel(k, r, w, { n: 18, driven: false })
 const PI = Math.PI, US = { main: '#62603b', frame: '#3a3a30', trim: '#8f8258', panel: '#a2412f', metal: '#7f7d70', rubber: '#302f2c', glow: '#fff0c4', accent: '#f2efe2', ink: '#14130f', glass: '#d3e4de' }
 /** A star painted flat on a wall. */
 const star = (k, army, r) => k.at(0, -.034, 0, () => wrapMark(k, army, r))
@@ -142,7 +144,7 @@ function gear3(k) {
 models['us-scout-car-m3a1'] = {
   family: 'us-scout-car', real: true, paint: US, paints: { uk: { main: '#525a38' }, ca: { main: '#525a38' }, su: { main: '#6a6a3c' } },
   build(rig, u) {
-    const army = u.army ?? 'us', at = v => v.map(x => x * M); roll(rig, [[.805, FRONT, .485, .215], [.83, REAR, .485, .215]], combatLight, { steer: FRONT })
+    const army = u.army ?? 'us', at = v => v.map(x => x * M); roll(rig, [[.805, FRONT, .485, .215]], combatLight, { steer: FRONT }); roll(rig, [[.83, REAR, .485, .215]], rearWheel)
     rig.add('body', null, k => real(k, () => {
       nose3(k, army, army === 'us' || army === 'su' ? '609921' : ''); cab3(k); const w = body3(k, army); under3(k); gear3(k); skateRail(k);
       for (const [i, s] of [1, -1].entries()) if (army === 'su') put(k, [s * 1.001, 1.2, -.78], [s, 0, 0], () => serial(k, '118', .23, { on: w.sides[i] })); else kit(k, [s * 1.001, 1.235, -.76], [s, 0, 0], () => painted(k, w.sides[i], () => star(k, army, .24 * M)))

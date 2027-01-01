@@ -66,13 +66,13 @@ const strip = (k, [x0, z0], [x1, z1], w) => { const d = Math.hypot(x1 - x0, z1 -
 
 // ================================================================ the Opel Blitz 3,6-36 S. z of its axles
 const F = 2.25, A = -1.35
-/** The wheel of the three-ton Opel, 190-20: a disc that bulges out in front (behind, the outer one of two is turned in) with eight round openings near the rim, eight nuts and a flat hub with its own bolts. */
+/** The wheel of the three-ton Opel, 190-20: a disc that bulges out in front (behind, the outer one of two is turned in) with eight round openings near the rim, eight nuts, and in front a cap with one nut in the middle of a flange, for its front wheels are not driven. */
 export const blitzWheel = ({ rear = false, tread = 'block', bare = false, lugs = 22 } = {}) => (k, r, w) => lean(k, () => {
   const h = w / 2, q = r * .6, rim = [[q, h * .5], [q * 1.05, h * .84], [q * .98, h * .9], [q * .93, h * .76], [q * .9, h * .1]]; tire(k, r, w, { tread, rim: .59, n: lugs }); lx(k, [[0, -h * .5], [q, -h * .74]], { m: 'frame', n: 18 }); if (bare) return
-  const D = rear ? [[q * .88, h * .0], [q * .64, -h * .42], [q * .46, -h * .44], [q * .34, -h * .42], [q * .3, h * .3], [q * .24, h * .42], [0, h * .44]] : [[q * .88, h * .06], [q * .66, h * .58], [q * .52, h * .72], [q * .34, h * .74], [q * .3, h * .8], [q * .28, h * 1.16], [q * .23, h * 1.24], [0, h * 1.24]]
+  const D = rear ? [[q * .88, h * .0], [q * .64, -h * .42], [q * .46, -h * .44], [q * .34, -h * .42], [q * .3, h * .3], [q * .24, h * .42], [0, h * .44]] : [[q * .88, h * .06], [q * .66, h * .58], [q * .52, h * .72], [q * .4, h * .74], [q * .385, h * .84], [q * .34, h * .84], [q * .32, h * .72], [q * .19, h * .76], [q * .175, h * 1.12], [q * .15, h * 1.18], [0, h * 1.18]]
   lx(k, [...rim, ...D], { m: 'main', hi: [1] }); const [[ra, xa], [rb, xb]] = D, n = [ra - rb, 0, 0].map((_, i) => (i ? 0 : ra - rb)), s = xb - xa, l = Math.hypot(s, ra - rb)
   k.one(() => ring(8, a => { const m = (ra + rb) / 2, nx = (ra - rb) / l, nr = s / l; put(k, [(xa + xb) / 2 + nx * .003, Math.cos(a) * m + Math.cos(a) * nr * .003, Math.sin(a) * m + Math.sin(a) * nr * .003], [nx, Math.cos(a) * nr, Math.sin(a) * nr], () => k.at(0, 0, 0, () => k.lathe([[1, 0], [0, 0]], { n: 12, m: 'ink' }), [0, 0, 0], [q * .155, 1, q * .12]), [0, -Math.sin(a), Math.cos(a)]) }))
-  k.one(() => ring(8, a => k.at(rear ? -h * .44 : h * .7, Math.cos(a) * q * .5, Math.sin(a) * q * .5, () => lx(k, [[r * .036, 0], [r * .034, r * .045], [r * .02, r * .055], [0, r * .055]], { n: 6, m: 'metal' })), PI / 8)); if (!rear) k.one(() => ring(6, a => k.at(h * 1.22, Math.cos(a) * q * .17, Math.sin(a) * q * .17, () => lx(k, [[r * .018, 0], [r * .018, r * .025], [0, r * .025]], { n: 5, m: 'metal' }))))
+  k.one(() => ring(8, a => k.at(rear ? -h * .44 : h * .7, Math.cos(a) * q * .5, Math.sin(a) * q * .5, () => lx(k, [[r * .036, 0], [r * .034, r * .045], [r * .02, r * .055], [0, r * .055]], { n: 6, m: 'metal' })), PI / 8)); if (!rear) lx(k, [[q * .105, h * 1.17], [q * .1, h * 1.36], [0, h * 1.38]], { n: 6, m: 'metal' })
 })
 /** Half the width of the body at z: narrow at the radiator, wide at the cab. */
 const bonnet = z => .4 + (F + .467 - z) * .281, grilleZ = y => F + .707 - (y - .63) * .109, jointZ = y => F + .567 - (y - .67) * .125
@@ -83,8 +83,8 @@ export function blitzFront(k, { no = '743216', tools = true } = {}) {
   husk(k, [G(.305, 1.385, .075, y => grilleZ(y) - .03), G(.308, 1.388, .078, grilleZ), G(.338, 1.418, .1, grilleZ), G(.372, 1.445, .12, y => grilleZ(y) - .02), G(.394, 1.462, .13, y => grilleZ(y) - .06), G(.4, 1.468, .13, jointZ)], { mid: [0, .8, 2.7], crease: .8 }); const shell = k.piece
   panel(k, G(.31, 1.39, .075, y => grilleZ(y) - .045), { out: [0, .1, 1], th: .01, m: 'ink', inner: null })
   const slope = [0, -1, .109]; k.one(() => { for (let i = 0; i < 15; i++) { const x = (i - 7) * .0405, y = 1.387 + (1 - (x / .305) ** 2) * .02 - (Math.abs(i - 7) > 5.5 ? .02 : 0); beam(k, [x, .635, grilleZ(.635) - .012], [x, y, grilleZ(y) - .012], .017, .02, { up: [0, 0, 1], b: 0 }) } }); beam(k, [-.3, 1.17, grilleZ(1.17) - .034], [.3, 1.17, grilleZ(1.17) - .034], .02, .02, { b: 0 }); beam(k, [-.31, .643, grilleZ(.64) - .006], [.31, .643, grilleZ(.64) - .006], .03, .03, { b: 0 })
-  // where the maker's name was are two plain strips, like a flash of lightning
-  for (const [a, b] of [[[-.0, 1.265], [.155, 1.215]], [[-.155, 1.295], [.0, 1.245]]]) panel(k, [[a[0], a[1] + .022], [b[0], b[1] + .022], [b[0], b[1] - .022], [a[0], a[1] - .022]].map(([x, y]) => [x, y, grilleZ(y) + .012]), { out: [0, 0, 1], th: .012 })
+  // where the maker's name was are two plain strips, both rising to the left side of the lorry, like a flash of lightning
+  for (const [a, b] of [[[-.02, 1.257], [.155, 1.32]], [[-.15, 1.258], [.022, 1.32]]]) panel(k, [[a[0], a[1] + .024], [b[0], b[1] + .024], [b[0] + .006, b[1] - .024], [a[0] + .006, a[1] - .024]].map(([x, y]) => [x, y, grilleZ(y) + .012]), { out: [0, 0, 1], th: .012 })
   k.at(0, 1.483, F + .5, () => { k.lathe([[.045, 0], [.045, .012], [.062, .018], [.064, .034], [.045, .05], [0, .055]], { n: 14, hi: [3] }) })
   // the bonnet and the plates below it: narrow in front, as wide as the cab behind
   const N = [[F + .467, 1.472], [F + .2, 1.48], [F - .15, 1.49], [F - .57, 1.5]], half = ([z, y]) => { const w = bonnet(z); return [[w, .66], [w, 1.0], [w - .004, y - .17], [w - .014, y - .1], [w - .045, y - .05], [w - .1, y - .024], [w * .55, y], [0, y + .016]].map(([x, h]) => [x, h, h < 1.1 && z > F + .4 ? jointZ(h) : z]) }
@@ -110,7 +110,7 @@ export function blitzFront(k, { no = '743216', tools = true } = {}) {
   panel(k, [...B.map(([x, z]) => [x * .97, .652, z - .03])], { out: [0, 1, 0], th: .006, inner: 'frame' })
   put(k, [0, .588, F + .711], [0, 0, 1], () => plateWH(k, no, { w: .47, h: .095 }))
   // the towing jaw with its pin; the distance lamp left of the shell on its bracket
-  k.at(0, .49, F + .69, () => { box(k, .1, .05, .1, { m: 'frame', b: .01 }); for (const y of [.03, -.03]) k.at(0, y, .07, () => box(k, .08, .016, .09, { m: 'frame', b: .005 })); k.at(0, 0, .085, () => k.lathe([[0, -.09], [.013, -.085], [.013, .07], [.024, .075], [.024, .09], [0, .092]], { n: 8, m: 'frame' })) })
+  k.at(0, .452, F + .69, () => { box(k, .1, .05, .1, { m: 'frame', b: .01 }); for (const y of [.03, -.03]) k.at(0, y, .07, () => box(k, .08, .016, .09, { m: 'frame', b: .005 })); k.at(0, 0, .085, () => k.lathe([[0, -.15], [.013, -.145], [.013, .055], [.024, .06], [.024, .078], [0, .08]], { n: 8, m: 'frame' })) })
   beam(k, [.385, .8, F + .52], [.49, .82, F + .55], .05, .03); kit(k, [.49, .82, F + .56], [0, 1, 0], () => notek(k), undefined, .8)
 
   // the cab: its front leans back in one wide pane, the roof is a low dome that rises to the back
@@ -386,8 +386,8 @@ export function swsGear(rig, { z = 0 } = {}) {
     still: k => lean(k, () => real(k, () => { for (const q of [.207, -.273, -.767, -1.273, -1.767, -2.56]) { const y = q < -2 ? .625 : .44; k.at(-.4, y, z + q, () => lx(k, [[.045, 0], [.045, .36]], { n: 8, m: 'frame' })); if (q > -2) beam(k, [-.33, .62, z + q + .28], [-.33, y, z + q], .05, .09, { m: 'frame' }) } k.at(-.42, .6, z + 1.113, () => lx(k, [[.13, 0], [.1, .3]], { n: 12, m: 'frame' })) })),
   })
 }
-/** Its front wheel, 270-20: a disc with four slots near the rim, eight nuts and a long hub. */
-const swsFront = (k, r, w) => lean(k, () => { const h = w / 2, q = r * .55; tire(k, r, w, { tread: 'road', rim: .54 }); lx(k, [[0, -h * .5], [q, -h * .74]], { m: 'frame', n: 18 }); lx(k, [[q, h * .5], [q * 1.05, h * .82], [q * .97, h * .88], [q * .9, h * .7], [q * .86, h * .3], [q * .66, h * .36], [q * .6, h * .5], [q * .3, h * .52], [q * .28, h * .95], [q * .2, h * 1.02], [0, h * 1.02]], { m: 'main', hi: [1, 5] }); k.one(() => { ring(4, a => k.at(h * .345, 0, 0, () => k.at(0, q * .77, 0, () => lx(k, [[1, 0], [0, 0]], { n: 10, m: 'ink' }), [0, 0, 0], [1, q * .065, q * .15]), [a, 0, 0]), .5) }); k.one(() => ring(8, a => k.at(h * .51, Math.cos(a) * q * .46, Math.sin(a) * q * .46, () => lx(k, [[.02, 0], [.018, .024], [0, .028]], { n: 6, m: 'metal' })), PI / 8)) })
+/** Its front wheel, 270-20: a closed dish that stands in a dark gap inside the rim, eight nuts around a hub that tapers far out; a cross-country tread. */
+const swsFront = (k, r, w) => lean(k, () => { const h = w / 2, q = r * .55; tire(k, r, w, { tread: 'block', rim: .54, n: 26 }); lx(k, [[0, -h * .5], [q, -h * .74]], { m: 'frame', n: 18 }); lx(k, [[q, h * .5], [q * 1.05, h * .82], [q * .97, h * .88], [q * .88, h * .74], [q * .83, h * .6]], { m: 'main', hi: [1] }); lx(k, [[q * .84, h * .59], [q * .72, h * .44], [0, h * .44]], { m: 'ink', n: 20 }); lx(k, [[q * .73, h * .44], [q * .725, h * .52], [q * .68, h * .6], [q * .56, h * .66], [q * .36, h * .7], [q * .33, h * .76]], { m: 'main', hi: [1] }); lx(k, [[q * .33, h * .74], [q * .29, h * .98], [q * .17, h * 1.2], [q * .14, h * 1.55], [q * .1, h * 1.56], [q * .09, h * 1.48], [0, h * 1.48]], { m: 'main', n: 16, hi: [3] }); k.one(() => ring(8, a => k.at(h * .68, Math.cos(a) * q * .46, Math.sin(a) * q * .46, () => lx(k, [[.02, 0], [.018, .024], [0, .028]], { n: 6, m: 'metal' })), PI / 8)) })
 
 /** Half the width of the bonnet at z, and how high its middle is. */
 const swsHalf = z => .665 + (2.86 - z) * .2677, swsTop = z => 1.617 + (2.86 - z) * .0925, swsFace = y => 3.2 - (y - .87) * .125

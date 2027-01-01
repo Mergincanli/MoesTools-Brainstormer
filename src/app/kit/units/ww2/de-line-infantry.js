@@ -9,7 +9,7 @@ models['de-inf-grenadier-kar98k'] = {
   family: 'de-line-infantry', real: true,
   paint: { main: '#767b69', panel: '#626652', trim: '#b7a67e', frame: '#74452b', metal: '#38393b', rubber: '#8a7d6c', glow: '#ffffff', accent: '#d9a986', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.766, 1.5, .7], rot: [.32, .449, .091], right: [-1, -1.06, -.08], left: [.31, -1, .48] }, bones: { ...STAND, foot: [.66, .62, -.62], bow: .06, chest: .43 }, gun: held(guns.kar98k, { bar: [-.3, .76, .65], back: [-.42, -.68, .601] }, { at: [0, -1.8, 24], bar: [.463, -.276, .887], back: [-.47, -.882, -.029] }),
+    pose: { butt: [-.72, 1.43, .58], rot: [.3, .43, .17], right: [-.92, -.39, .02], left: [.76, -.62, -.18] }, bones: { ...STAND, foot: [.66, .62, -.62], bow: .06, chest: .43 }, gun: held(guns.kar98k, { bar: [-.53, .72, .45], back: [-.51, -.69, .51], fixed: true }, { at: [0, -1.8, 24], bar: [.5, -.12, .86], back: [-.42, -.9, .12], fixed: true }),
     coat: tunic({ year: 43, rank: 2, piping: 'glass' }), legs: trousers({ m: 'main', to: 1.5, fat: .02, wear: wraps.anklets({ m: 'panel', strap: 'metal' }), boots: { m: 'metal', cap: false } }),
     head(k) { tiredFace(k, { who: 'b', beard: .8 }); helmets.stahlhelm(k, { m: 'panel', id: 72, dress: (q, H) => chickenWire(q, H, { id: 72, w: .26 }) }) },
     ...kit({ ammo: 'rifle', sling: false, sticks: 1, stickAt: .05, stickM: 'panel', buckle: 'panel', zelt: 'back', tent: { m: 'trim', b: 'frame', g: 'panel' } }),
@@ -18,8 +18,8 @@ models['de-inf-grenadier-kar98k'] = {
 
 // The machine gunner, Russia, summer 1943: the blouse of 1942 with six buttons and pointed flaps but no pleats, one chevron, marching boots, a dull helmet with a strap around it for leaves. The MG 42 hangs on its sling over the left shoulder, the left hand on the folded legs, a belt of brass cartridges round the neck.
 // No pouches for a rifle: the hard box for spare bolt and sight right of the buckle, the pistol left with its butt to the front, behind it the spade without a bayonet, the tent cloth rolled on the belt.
-const HIP = { place: [-1.074, .32, .74], rot: [.05, .14, -.05], right: [-.9, -1.5, -.44], left: [.98, -1, .1] }, BENT = { foot: [.7, .95, -.8], bow: .1, chest: .4 }
-const ON_HIP = held(guns.mg42, { bar: [-.3, .94, .34], back: [-.701, -.43, .569] }, { at: [0, -2.6, 32.5], bar: [.405, .191, .914], back: [-.118, -.96, .252] })
+const HIP = { place: [-1.074, .32, .74], rot: [.05, .14, -.05], right: [-.14, -.35, -.93], left: [.8, -.6, .09] }, BENT = { foot: [.7, .95, -.8], bow: .1, chest: .4 }
+const ON_HIP = held(guns.mg42, { bar: [.01, .99, .11], back: [-1, .01, -.04], fixed: true }, { at: [0, -2.6, 32.5], bar: [.34, -.03, .94], back: [-.06, -1, -.01], fixed: true })
 models['de-inf-grenadier-mg42'] = {
   family: 'de-line-infantry', real: true,
   paint: { main: '#717a68', panel: '#5e6450', trim: '#c79a45', frame: '#6b4430', metal: '#37383a', rubber: '#857866', glow: '#ffffff', accent: '#d6a580', ink: '#15120f', glass: '#ffffff' },

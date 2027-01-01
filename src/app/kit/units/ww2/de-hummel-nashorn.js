@@ -4,6 +4,7 @@ import { rect } from '../../shape.js'
 import { sheet } from '../../forms.js'
 import * as A from './armour.js'
 import { castSkin } from './de-panzer-38t.js'
+import { idler4 } from './de-panzer-4.js'
 
 export const models = {}
 const PI = Math.PI
@@ -25,7 +26,7 @@ export const carriageGear = rig => {
   const at = Array.from({ length: 8 }, (_, i) => 2.99 - i * .855), y = .54
   return A.gear(rig, {
     half: 2.06, w: .68, pitch: .204, in: .05, link: A.castLink({ guides: 1, pockets: 2 }), sag: .02, road: [{ at, y, r: .4, look: wheel }],
-    sprocket: { at: [4.3, 1.25], r: .58, look: k => A.spoked(k, .58, { x: [.14, .26], rows: [-.18, .2], teeth: 20, spokes: 6, arm: .24, hub: .54, rim: .13, bolts: 14, dome: .08, tooth: .08 }) }, idler: { at: [-4.1, 1.06], r: .54, look: k => A.spoked(k, .54, { x: [-.1, .18], spokes: 8, arm: .085, hub: .28, rim: .08, bolts: 6, dome: .1 }) },
+    sprocket: { at: [4.3, 1.25], r: .58, look: k => A.spoked(k, .58, { x: [.14, .26], rows: [-.18, .2], teeth: 20, spokes: 6, arm: .24, hub: .54, rim: .13, bolts: 14, dome: .08, tooth: .08 }) }, idler: { at: [-4.1, 1.06], r: .585, look: k => idler4(k) },
     rollers: { at: [2.76, 1.04, -.7, -2.5].map((z, i) => [z, 1.54 - i * .02]), r: .22, look: roller },
     still: k => { for (let i = 0; i < 4; i++) { const c = (at[i * 2] + at[i * 2 + 1]) / 2; k.at(-.3, 0, c, () => { A.prism(k, [[-.24, 1.0], [.24, 1.0], [.12, .5], [-.12, .5]], { m: 'main', w: .2, b: 0 }); for (const s of [1, -1]) k.at(.05, .62, s * .2, () => A.brick(k, .14, .14, .42, { m: 'frame' }), [s * .2, 0, 0]) }) } },
   })

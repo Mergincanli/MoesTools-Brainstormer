@@ -36,7 +36,8 @@ export function suRoom(k, { pit = [.51, .21] } = {}) {
   }
   for (const s of [1, -1]) {
     const [a, b, c, d] = suWall(s), P = s > 0 ? [a, b, c, d] : [d, c, b, a]; ids[s] = panel(k, P, { out: [s, .3, 0], th: .045, hi: s > 0 ? [2, 3] : [0, 3] }).id
-    // the plug of a pistol port, a bar for riders, the weld
+    // the plug of a pistol port, a bar for riders, a small lug below the edge of the roof
+    at(k, suSide(s, 1.887, .76), () => box(k, .09, .02, .022, { b: .004 }))
     at(k, suSide(s, 1.75, 1.06), () => k.lathe([[.05, 0], [.05, .012], [.04, .03], [.016, .075], [0, .078]], { n: 12, hi: [1] }))
     const q = (z, h) => suSide(s, 1.47, z, h)[0]; pipe(k, [q(.8, 0), q(.79, .045), q(.75, .058), q(.22, .058), q(.18, .045), q(.17, 0)], .012, 'main', 6)
   }
@@ -83,8 +84,8 @@ export function suRoof(k) {
 }
 /** On the mudguards: the tool box on the left with the lamp and the horn before it, the towing cable and a rolled sheet on the right. */
 export function suStowage(k) {
-  kit(k, [1.385, 1.14, .98], [0, 1, 0], () => A.bin(k, .19 * M, .2 * M, 1.22 * M, { straps: 0, lidH: .06 })); k.one(() => { for (const z of [.56, 1.38]) k.at(1.483, 1.29, z, () => box(k, .014, .07, .045, { m: 'frame', b: 0 })) })
-  put(k, suSide(1, 1.5, 1.6)[0], [0, 1, 0], () => box(k, .1, .03, .06, { b: .006 })); k.at(1.235, 1.545, 1.62, () => { k.lathe([[0, -.1], [.05, -.085], [.095, -.01], [.11, .02], [.118, .025], [.118, .05], [.1, .054]], { axis: 'z', n: 18, hi: [4] }); k.lathe([[.1, .05], [.06, .058], [0, .062]], { axis: 'z', n: 16, m: 'glass' }) })
+  kit(k, [1.385, 1.14, .98], [0, 1, 0], () => A.bin(k, .19 * M, .175 * M, 1.22 * M, { straps: 0, lidH: .06 })); k.one(() => { for (const z of [.56, 1.38]) k.at(1.483, 1.268, z, () => box(k, .014, .07, .045, { m: 'frame', b: 0 })) })
+  put(k, [1.23, 1.46, 1.57], [0, 1, 0], () => box(k, .17, .03, .06, { b: .006 })); k.at(1.305, 1.46, 1.57, () => k.lathe([[.02, 0], [.016, .05]], { n: 8 })); k.at(1.305, 1.55, 1.63, () => { k.lathe([[0, -.1], [.05, -.085], [.095, -.01], [.11, .02], [.118, .025], [.118, .05], [.1, .054]], { axis: 'z', n: 18, hi: [4] }); k.lathe([[.1, .05], [.06, .058], [0, .062]], { axis: 'z', n: 16, m: 'glass' }) })
   k.at(1.36, 1.27, 1.68, () => { k.lathe([[0, -.1], [.045, -.09], [.05, 0], [.075, .02], [.08, .05], [.062, .06], [0, .056]], { axis: 'z', n: 14, hi: [4] }); k.at(0, -.09, -.02, () => box(k, .06, .1, .05, { b: .008 })) })
   A.cable(k, [[-1.4, 1.165, 2.0], [-1.43, 1.165, 1.4], [-1.42, 1.165, .5], [-1.43, 1.165, -.5], [-1.41, 1.165, -1.6]], { r: .02, eyes: false, step: 2 }); for (const [z, d] of [[2, 1], [-1.6, -1]]) k.at(-1.405, 1.17, z + d * .1, () => k.tube([[0, 0, -d * .12], [.045, 0, -d * .02], [.03, 0, d * .06], [-.03, 0, d * .06], [-.045, 0, -d * .02], [0, 0, -d * .12]], .016, { n: 5, m: 'metal', step: 2 })); k.one(() => { for (const z of [1.5, .3, -.9]) k.at(-1.42, 1.17, z, () => box(k, .09, .05, .035, { b: 0 })) })
   // a long saw in its flat case on the right wall
@@ -106,13 +107,24 @@ export function mountD5S(k, { x = -.16, y = 1.6 } = {}) {
 export function gunD5S(k, { tip = 3.55, visor = true } = {}) {
   k.at(0, 0, 0, () => { k.lathe([[.38, .24], [.408, .25], [.413, .34], [.41, .46], [.402, .58], [.383, .7], [.345, .8], [.29, .865], [.24, .89], [.2, .9]], { axis: 'z', n: 32, soft: true }); k.lathe([[.4, .252], [.3, .254]].reverse(), { axis: 'z', n: 24, m: 'ink' }) }, [0, 0, 0], [1, .9, 1])
   k.lathe([[.215, .87], [.215, .935], [.205, .945], [.12, .945], [.12, .99], [.106, 1.0], [.08, 1.0]], { axis: 'z', n: 26, hi: [1, 4] }); k.one(() => ring(6, a => k.at(Math.sin(a) * .17, Math.cos(a) * .17, .945, () => k.lathe([[.022, 0], [.022, .016], [0, .022]], { axis: 'z', n: 6 })), PI / 6))
-  if (visor) { const V = (z, r, a1, y1) => Array.from({ length: 13 }, (_, i) => { const a = (i / 12 * 2 - 1) * a1; return [Math.sin(a) * r, Math.cos(a) * r * .9 + y1, z] }), P = [V(.27, .418, 1.1, .002), V(.5, .424, 1.32, .004), V(.68, .43, 1.36, .004), V(.8, .432, 1.2, .002)]
-    k.one(() => { const f = (th, out, m) => { A.begin(k, m); for (let i = 0; i < 3; i++) for (let j = 0; j < 12; j++) { const q = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]].map(([a, b, c]) => { const l = Math.hypot(a, b); return [a + a / l * th, b + b / l * th, c] }), n = q.map(([a, b]) => { const l = Math.hypot(a, b) * out; return [a / l, b / l, 0] }); if (out < 0) { q.reverse(); n.reverse() } k.quad(...q, n) } }; f(.018, 1, 'main'); f(.0, -1, 'frame'); for (const i of [3, 0]) { A.begin(k, 'main'); for (let j = 0; j < 12; j++) { const e = ([a, b, c], t) => { const l = Math.hypot(a, b); return [a + a / l * t, b + b / l * t, c] }, q = [e(P[i][j], 0), e(P[i][j + 1], 0), e(P[i][j + 1], .018), e(P[i][j], .018)]; if (i) q.reverse(); k.quad(...q, [0, 0, i ? 1 : -1]) } } })
-    k.at(0, .318, .86, () => pipe(k, [[-.03, 0, 0], [-.03, .05, .01], [.03, .05, .01], [.03, 0, 0]], .012, 'main', 5)) }
-  put(k, [.31, .2, .645], [.8, .42, .4], () => { k.lathe([[.036, -.02], [.034, .012], [.024, .014]], { n: 12 }); k.lathe([[.024, .013], [0, .014]], { n: 10, m: 'ink' }) })
+  // the visor: a bent sheet that stands clear of the shield, flatter than it, its corners well above the bore. Rows: [z, half width, height of the middle, how far the sides come down]
+  if (visor) { const N = 12, TH = .016, P = [[.26, .405, .385, .2], [.42, .44, .405, .215], [.6, .435, .42, .18], [.76, .4, .425, .15]].map(([z, w, y, d]) => Array.from({ length: N + 1 }, (_, i) => { const t = i / N * 2 - 1, n = Math.hypot(2 * d * t, w); return { p: [w * t, y - d * t * t, z], n: [2 * d * t / n, w / n, 0] } })), at = (q, h) => q.p.map((v, i) => v + q.n[i] * h)
+    k.one(() => {
+      for (const [h, m, o] of [[TH, 'main', 1], [0, 'frame', -1]]) { A.begin(k, m); for (let i = 0; i < 3; i++) for (let j = 0; j < N; j++) { const q = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]]; if (o < 0) q.reverse(); k.quad(...q.map(v => at(v, h)), q.map(v => v.n.map(x => x * o))) } }
+      A.begin(k, 'main'); const edge = (a, b, n) => k.quad(at(a, 0), at(b, 0), at(b, TH), at(a, TH), n)
+      for (let j = 0; j < N; j++) { edge(P[3][j], P[3][j + 1], [0, 0, 1]); edge(P[0][j + 1], P[0][j], [0, 0, -1]) } for (let i = 0; i < 3; i++) { edge(P[i][0], P[i + 1][0], [-1, 0, 0]); edge(P[i + 1][N], P[i][N], [1, 0, 0]) }
+    })
+    k.at(0, .288, .815, () => pipe(k, [[-.03, 0, 0], [-.03, .05, .01], [.03, .05, .01], [.03, 0, 0]], .012, 'main', 5)) }
+  put(k, [.346, .164, .645], [.86, .4, .3], () => { k.lathe([[.036, -.02], [.034, .012], [.024, .014]], { n: 12 }); k.lathe([[.024, .013], [0, .014]], { n: 10, m: 'ink' }) })
   k.moving('recoil', [0, 0, .7], () => A.barrel(k, [[.95, .098], [1.3, .096], [2.2, .083], [tip - .16, .066], [tip - .155, .069], [tip, .069]], { n: 18, bore: .0425 }))
 }
 
+/** Letters by brush for the slogans, as lines in a box of 1 by 1. */
+const HAND = (() => {
+  const E = (x, y, w, h, a, b) => Array.from({ length: 9 }, (_, i) => { const t = (a + (b - a) * i / 8) * PI / 180; return [x + Math.sin(t) * w, y + Math.cos(t) * h] }), L = (...p) => p, v = x => L([x, 0], [x, 1]), h = (y, a = 0, b = 1) => L([a, y], [b, y]), O = E(.5, .5, .5, .5, 0, 372), bow = (x, y, w, h) => L([x, y + h], ...E(1 - w, y, w, h, 0, 180), [x, y - h])
+  return { 1: [v(.5)], O: [O], A: [L([0, 0], [.5, 1], [1, 0]), h(.3, .2, .8)], C: [E(.52, .5, .5, .5, 50, -230)], E: [L([1, 1], [0, 1], [0, 0], [1, 0]), h(.52, 0, .8)], T: [h(1), v(.5)], K: [v(0), L([1, 1], [.05, .48], [1, 0])], U: [L([0, 1], ...E(.5, .4, .5, .4, 270, 90), [1, 1])], N: [L([0, 0], [0, 1], [1, 0], [1, 1])], D: [L([0, 0], [0, 1], ...E(.45, .5, .55, .5, 0, 180), [0, 0])], S: [L(...E(.5, .75, .45, .25, 70, -180), ...E(.5, .25, .5, .25, 20, 250))], I: [v(.5)], G: [L(...E(.52, .5, .5, .5, 50, -270), [.6, .48])],
+    Õ: [E(.5, .38, .5, .38, 0, 372), L([.15, .9], [.38, 1], [.62, .9], [.85, 1])], З: [L(...E(.46, .75, .42, .25, -60, 180), ...E(.46, .26, .5, .26, 0, 240))], В: [L([0, 0], [0, 1], ...bow(.1, .75, .45, .25), [.1, .5], ...bow(.1, .25, .5, .25), [0, 0])], У: [L([0, 1], [.5, .42]), L([1, 1], [.5, .42], [.25, 0])], Ю: [v(0), h(.5, 0, .4), E(.68, .5, .3, .5, 0, 372)], Э: [E(.45, .5, .52, .5, -55, 235), h(.5, .35, .95)], И: [L([0, 1], [0, 0], [1, 1], [1, 0])], Н: [v(0), v(1), h(.5)] }
+})()
 /** SU-85 of the Uralmash works, spring and summer 1944: the hull of the T-34 with a flat-roofed fighting room in front, one plate from the nose to the roof, the long 85 mm gun in a round shield right of the middle, a low dome in the right corner. */
 models['su-su-85-d5s'] = { family: 'su-su-85', real: true, paint: GREEN, build(rig) {
   t34Gear(rig); let ids
@@ -120,9 +132,14 @@ models['su-su-85-d5s'] = { family: 'su-su-85', real: true, paint: GREEN, build(r
     real(k, () => {
       suHull(k); suGuards(k); ids = suRoom(k); suDriver(k); suNose(k); suDome(k); suRoof(k); mountD5S(k); t34Deck(k); t34Back(k); suStowage(k)
       for (const s of [1, -1]) t34Drum(k, s, -.36); t34Drum(k, 1, -1.4); t34Drum(k, -1, -1.4)
-      for (const s of [1, -1]) A.onWall(k, suWall(s), .84, .7, () => painted(k, ids[s], () => flatStar(k, .125)))
+      // the star is a white outline around red
+      for (const s of [1, -1]) A.onWall(k, suWall(s), .83, .615, () => painted(k, ids[s], () => { flatStar(k, .13); flatStar(k, .082, 'panel', .009) }))
     })
-    for (const s of [1, -1]) t34Number(k, '1021', suWall(s), [.5, .7], .235, { s, on: ids[s], wide: .105 * M, w: .034 * M, gap: .034 * M })
+    // the number between two slogans in duller paint: "For Soviet Estonia" in Russian under the roof, "Soviet Estonia" in Estonian above the tool box
+    for (const s of [1, -1]) {
+      t34Number(k, '1021', suWall(s), [.515, .62], .235, { s, on: ids[s], wide: .105 * M, w: .034 * M, gap: .034 * M, hand: { 1: HAND[1] } })
+      for (const [text, u, v, h, wide, gap] of [['ЗА СОВЕТСКУЮ ЭСТОНИЮ', .511, .868, .078, .043, .016], ['NÕUKOGUDE EESTI', .382, .325, .1, .053, .022]]) t34Number(k, [...text].map(c => 'АСЕТКО'.includes(c) ? 'ACETKO'['АСЕТКО'.indexOf(c)] : c).join(''), suWall(s), [u, v], h, { s, on: ids[s], m: 'metal', hand: HAND, wide: wide * M, w: .013 * M, gap: gap * M })
+    }
   })
   const g = rig.node(null, [-.16 * M, 1.6 * M, 1.5 * M]); rig.main = { ...rig.add('main', g, k => real(k, () => gunD5S(k))), mouth: [[0, 0, 3.55 * M]] }
   rig.tick.push(o => { g.rotation.x = -(o.lift ?? 0) })

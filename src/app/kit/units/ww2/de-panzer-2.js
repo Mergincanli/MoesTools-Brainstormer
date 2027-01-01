@@ -5,19 +5,25 @@ import { bent, plain } from './rolling.js'
 import { plates } from './de-stug.js'
 import { YELLOW } from './de-panzer-4.js'
 import { starAerial } from './de-panther.js'
-import { serial } from './uk-cromwell.js'
 
 /** @type {Record<string, any>} */
 export const models = {}
 const PI = Math.PI, X = (k, p, o) => k.lathe(p, { axis: 'x', n: 16, ...o })
 const bolt = (k, r = .04) => k.lathe([[r, 0], [r, r * .7], [r * .5, r * 1.1], [0, r * 1.1]], { n: 6 })
 
+/** The figures 35 in full white with broad strokes, as on the photograph, .18 m high. on: the piece they lie on, so that no ink runs around them. */
+function white35(k, on) {
+  const way = k.m.determinant() < 0 ? -1 : 1, was = k.piece, t = .078, w = .2, h = .31, R = (x0, x1, z0, z1) => { const x = a => a * way; k.quad([x(x0), .016, z1], [x(x1), .016, z1], [x(x1), .016, z0], [x(x0), .016, z0], [0, 1, 0]) }
+  k.piece = on - 1; k.one(() => { A.begin(k, 'accent'); const a = h / 2, m = t * .42
+    for (const [o, L] of [[.04, 1], [-.04 - w, 0]]) { R(o, o + w, a - t, a); R(o, o + w, -a, -a + t); R(o + (L ? 0 : .02), o + w * (L ? .74 : 1), -m, m); R(o, o + t, -a + t, L ? a - t : m); if (!L) R(o + w - t, o + w, m, a - t) } }); k.piece = was
+}
+
 // ================================================================ the running gear
 /** A road wheel of the Luchs: a smooth disc with a thin tyre, its twin on the same axle. x: where it sits, far: its twin, long: the hub is a drum that reaches out past the wheels beside it. */
 export function wheelL(k, r = .57, { x = .19, far = -.28, long = false } = {}) {
   const h = .06, q = r - .075
   k.at(x, 0, 0, () => {
-    X(k, [[q, -h], [r - .01, -h], [r, h - .015], [r - .015, h], [q, h]], { m: 'rubber', n: 22 }); X(k, [[q + .005, h - .005], [q - .02, h + .018], [q - .05, h + .012], [q - .07, h - .02], [.2, h + .012]], { n: 22, hi: [1] })
+    X(k, [[q, -h], [r - .01, -h], [r, h - .015], [r - .015, h], [q, h]], { m: 'rubber', n: 22 }); X(k, [[q + .005, h - .005], [q - .02, h + .018], [q - .05, h + .012], [q - .07, h - .02], [.2, h + .012], [.09, h + .014]], { n: 22, hi: [1] })
     X(k, [[0, -h - .004], [q + .02, -h - .004]], { m: 'frame', n: 12 })
     if (long) { X(k, [[.15, h], [.11, h + .03], [.105, .23], [.085, .25], [0, .25]], { n: 11, hi: [2] }); k.one(() => { for (let i = 0; i < 4; i++) { const a = i / 4 * PI * 2; k.at(.25, Math.cos(a) * .062, Math.sin(a) * .062, () => X(k, [[.02, 0], [0, .025]], { n: 4 })) } }) } else {
       X(k, [[.17, h], [.17, h + .035], [.1, h + .045], [.085, h + .1], [.05, h + .115], [0, h + .115]], { n: 13, hi: [1, 3] }); A.studs(k, 6, .135, h + .035, .024)
@@ -63,11 +69,11 @@ export function boxLuchs(k) {
   plates(k, V, [[a, a + 1, b + 1, b], [a + 1, a + 2, b + 2, 12, b + 1], [c, c + 1, d + 1, d], [c + 1, c + 2, d + 2, 13, d + 1], [a + 2, c + 2, d + 2, b + 2], [b, b + 1, 12, 13, d + 1, d], [12, b + 2, d + 2, 13], [a, c, d, b]], { b: .03 })
 }
 const LINE = [[3.95, 1.46], [3.84, 1.72], [3.66, 1.93], [3.4, 2.09], [3.05, 2.19], [2.6, 2.235], [2.1, 2.24], [-2.95, 2.18], [-3.77, 1.42]]
-/** The track guards: rounded down in front, a slope behind, a lip along the outer edge, a slanted strip across that keeps water and mud from the crew. */
+/** The track guards: rounded down in front, a slope behind, a lip along the outer edge, a low slanted strip across that keeps water from the crew. */
 export function fendersLuchs(k) {
   k.mirror(() => {
     bent(k, LINE, 1.24, 2.1, .035); plain(k, () => k.at(2.085, 2.155, -.42, () => A.brick(k, .03, .1, 5.05), [-.012, 0, 0]))
-    A.on(k, [1.52, 2.26, 2.78], [0, .98, .19], () => k.at(0, .07, 0, () => A.brick(k, 1.06, .16, .03), [-.35, .13, 0]))
+    A.on(k, [1.52, 2.26, 2.78], [0, .98, .19], () => k.at(0, .03, 0, () => A.brick(k, 1.06, .08, .03), [-.35, .13, 0]))
     bent(k, [[-2.98, 2.2], [-3.3, 1.88], [-3.32, 1.98], [-3.06, 2.22]], 1.26, 2.02, .03)
   })
 }
@@ -115,9 +121,10 @@ const LEAN = .55, SIDE = y => 1.32 - y * LEAN, T = [[.6, 1.12], [.75, .04], [.73
 /** The bare turret: on each side one large leaning plate with six corners, small ones below it in front and behind, a roof in two planes, a back plate; in front the broad curved shield with its round cheeks. */
 export function turretLuchs(k) {
   const H = [...T.map(([y, z]) => [SIDE(y), y, z]), [1.05, 0, 1.22], [.95, 0, -1.2]], n = H.length, V = [...H, ...H.map(([x, y, z]) => [-x, y, z])], both = f => [f, f.map(i => i + n)]
-  plates(k, V, [...both([0, 1, 2, 3, 4, 5, 6]), ...both([6, 5, 7]), ...both([3, 8, 4]), [0, n, n + 1, 1], [1, n + 1, n + 2, 2], [2, n + 2, n + 3, n + 8, 8, 3], [0, 6, 7, n + 7, n + 6, n]], { b: .03 })
+  plates(k, V, [...both([0, 1, 2, 3, 4, 5, 6]), ...both([6, 5, 7]), ...both([3, 8, 4]), [0, n, n + 1, 1], [1, n + 1, n + 2, 2], [2, n + 2, n + 3, n + 8, 8, 3], [0, 6, 7, n + 7, n + 6, n]], { b: .03 }); const id = k.piece
   A.prism(k, [[1.02, .02], [1.22, .02], [1.31, .1], [1.355, .22], [1.36, .32], [1.33, .44], [1.26, .53], [1.14, .61], [1.02, .61]], { w: 2.0, b: .016 })
   k.mirror(() => k.at(.99, .3, 1.06, () => X(k, [[.29, 0], [.24, .05], [.12, .085], [0, .095]], { n: 16, hi: [1] })))
+  return id
 }
 /** Its wall for A.onWall: s 1 the left, -1 the right one. */
 export const wallLuchs = (s = 1) => [[SIDE(0) * s, 0, 1.12], [SIDE(0) * s, 0, -1.0], [SIDE(.7) * s, .7, -1.0], [SIDE(.7) * s, .7, 1.12]]
@@ -154,11 +161,14 @@ models['de-panzer-2-luchs'] = { family: 'de-panzer-2', real: true, paint: YELLOW
       k.at(-1.83, 2.225, -1.05, () => { k.plate(rect(.42, 2.1, .02), .3, { b: .015 }); k.at(-.01, .29, 0, () => k.plate(rect(.46, 2.14, .03), .05, { b: .015 })); k.one(() => { for (const z of [-.6, .6]) k.at(-.22, .24, z, () => A.brick(k, .03, .14, .07)) }) }) })
     const P = (x, z, fn, turn = 0, y = 2.235) => k.at(x, y, z, fn, [0, turn, 0])
     k.mirror(() => P(1.66, 2.42, () => A.lamp(k, .17, { foot: .14 })))
-    P(1.9, 2.02, () => A.tool(k, 'extinguisher', .8), 0); P(1.74, 1.42, () => A.tool(k, 'axe', .7)); P(-1.95, 1.7, () => A.tool(k, 'shovel', .85)); P(-1.68, 1.5, () => A.tool(k, 'crank', .7)); P(-1.66, -2.95, () => A.tool(k, 'jack', .75), PI)
+    // left: a long bar along the edge in clamps and a staff beside it; on both sides a rod with a white ball; right, before the lamp, a flat box
+    P(2.0, 0, () => { k.lathe([[0, .72], [.028, .74], [.028, 2.8], [0, 2.86]], { axis: 'z', m: 'frame', n: 7 }); k.one(() => { for (const z of [1.0, 1.9]) k.at(0, 0, z, () => A.brick(k, .11, .12, .06, { m: 'main' })) }) }, 0, 2.285); P(1.83, 0, () => { k.lathe([[0, .74], [.035, .74], [.035, 2.1], [0, 2.1]], { axis: 'z', m: 'trim', n: 7 }); k.lathe([[0, 2.0], [.05, 2.0], [.05, 2.14], [0, 2.16]], { axis: 'z', m: 'metal', n: 7 }) }, 0, 2.285)
+    k.mirror(() => k.at(2.05, 2.18, 2.72, () => { k.rod(.014, .36, { axis: 'y', m: 'frame', n: 5 }); k.at(0, .38, 0, () => k.lathe([[0, -.032], [.03, -.012], [.03, .012], [0, .032]], { n: 7, m: 'accent' })) }))
+    A.coat(k, { camo }, () => A.on(k, [-1.76, 2.2, 2.9], [0, .985, .17], () => { k.plate(rect(.64, .5, .02), .2, { b: .015 }); k.at(0, .19, 0, () => k.plate(rect(.68, .54, .03), .045, { b: .014 })); k.one(() => { for (const x of [-.18, .18]) k.at(x, .17, .265, () => A.brick(k, .06, .13, .03)) }) })); P(-1.95, 1.6, () => A.tool(k, 'shovel', .85)); P(-1.68, 1.5, () => A.tool(k, 'crank', .7)); P(-1.66, -2.95, () => A.tool(k, 'jack', .75), PI)
     k.at(-1.83, 2.44, .42, () => { k.at(.12, .1, 0, () => A.brick(k, .2, .16, .2)); starAerial(k, { h: 2.05, arm: .86 }) })
   })
   const tur = rig.node(null, [0, 2.835, 0]), g = rig.node(tur, [.03, .33, .95])
-  rig.add('turret', tur, k => A.coat(k, { camo, off }, () => { turretLuchs(k); turretKitLuchs(k); for (const s of [1, -1]) A.onWall(k, wallLuchs(s), s > 0 ? .37 : .4, .64, () => serial(k, '35', .3)) }))
+  rig.add('turret', tur, k => A.coat(k, { camo, off }, () => { const id = turretLuchs(k); turretKitLuchs(k); for (const s of [1, -1]) A.onWall(k, wallLuchs(s), s > 0 ? .37 : .4, .62, () => white35(k, id)) }))
   rig.main = rig.add('main', g, k => gun20(k))
   rig.add('secondary', g, k => { k.at(.63, 0, 0, () => { k.lathe([[.085, .38], [.065, .43], [.06, .5], [0, .5]], { axis: 'z', n: 10 }); k.lathe([[.032, .48], [.032, .66], [.022, .67], [.022, .72], [0, .72]], { axis: 'z', n: 7, m: 'frame' }) }); return { mouth: [[.63, 0, .72]] } })
   return { tur, gun: g }

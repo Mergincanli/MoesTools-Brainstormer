@@ -6,6 +6,7 @@
 // Places on a man: [y, v], y the height (0 the waist, 2.3 the shoulder), v the angle (0 in front, above 0 to his left, PI the back).
 import { BELT, CM, ankle, around, blots, button, chinStrap, cloth, coats, cm, face, hang, lay, patch, pen, pocket, ribbon, round, sack, shell, skirt, strap, surf, trousers, trunk, wraps } from './people.js'
 import { lerp, sub, unit } from '../../forms.js'
+import { overShoulder, patchPocket } from './uk-dress.js'
 
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 
@@ -64,7 +65,7 @@ export function flatWork(k, at, id = 91) {
   const go = (m, fn) => { if (!k.held) k.piece = id - 1; k.one(() => { k.lathe([[0, 0], [0, 0]], { m }); fn() }) }, mid = (a, b, t = .5) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]
   const tri = (a, b, c, d) => { const [A, B, C] = [a, b, c].map(q => at(q[0], q[1], d)), u = sub(B.p, A.p), v = sub(C.p, A.p), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (n[0] * A.n[0] + n[1] * A.n[1] + n[2] * A.n[2] > 0) k.tri(A.p, B.p, C.p, [A.n, B.n, C.n]); else k.tri(A.p, C.p, B.p, [A.n, C.n, B.n]) }
   const T = {
-    area(P, m, d = .1, { from, size = 1.7 } = {}) { const c = from ?? [0, 1].map(i => P.reduce((a, q) => a + q[i], 0) / P.length); go(m, () => P.forEach((a, i) => { const b = P[(i + 1) % P.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / size)); for (let j = 0; j < n; j++) { const p = mid(a, b, j / n), q = mid(a, b, (j + 1) / n), r = Math.max(1, Math.round(Math.hypot(p[0] - c[0], p[1] - c[1]) / size)); for (let e = 0; e < r; e++) { const [p0, q0, p1, q1] = [mid(c, p, e / r), mid(c, q, e / r), mid(c, p, (e + 1) / r), mid(c, q, (e + 1) / r)]; tri(p0, p1, q1, d); if (e) tri(p0, q1, q0, d) } } })) },
+    area(P, m, d = .1, { from, size = 1.7 } = {}) { const c = from ?? [0, 1].map(i => P.reduce((a, q) => a + q[i], 0) / P.length), r = Math.max(1, Math.round(Math.max(...P.map(q => Math.hypot(q[0] - c[0], q[1] - c[1]))) / size)); go(m, () => P.forEach((a, i) => { const b = P[(i + 1) % P.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / size)); for (let j = 0; j < n; j++) { const p = mid(a, b, j / n), q = mid(a, b, (j + 1) / n); for (let e = 0; e < r; e++) { const [p0, q0, p1, q1] = [mid(c, p, e / r), mid(c, q, e / r), mid(c, p, (e + 1) / r), mid(c, q, (e + 1) / r)]; tri(p0, p1, q1, d); if (e) tri(p0, q1, q0, d) } } })) },
     stroke(P, w, m, d = .2) { go(m, () => { for (let i = 0; i + 1 < P.length; i++) { let [a, b] = [P[i], P[i + 1]]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], o = [-t[1] * w / 2, t[0] * w / 2], e = P.length > 2 ? w * .32 : 0; a = [a[0] - t[0] * (i ? e : 0), a[1] - t[1] * (i ? e : 0)]; b = [b[0] + t[0] * (i + 2 < P.length ? e : 0), b[1] + t[1] * (i + 2 < P.length ? e : 0)]; const n = Math.max(1, Math.ceil(l / 1.6)); for (let j = 0; j < n; j++) { const p = mid(a, b, j / n), q = mid(a, b, (j + 1) / n), c = [[p[0] + o[0], p[1] + o[1]], [q[0] + o[0], q[1] + o[1]], [q[0] - o[0], q[1] - o[1]], [p[0] - o[0], p[1] - o[1]]]; tri(c[0], c[1], c[2], d); tri(c[0], c[2], c[3], d) } } }) },
     text(word, x, y, h, m, d = .2, { w = .62, gap = .28, thick = .19, bend } = {}) { const W = [...word].map(c => (c === 'I' ? .3 : w) * h), all = W.reduce((a, b) => a + b, 0) + gap * h * (word.length - 1); let q = -all / 2; go(m, () => { [...word].forEach((c, i) => { for (const L of LETTERS[c] ?? []) T.stroke(L.map(([a, b]) => { const u = q + (c === 'I' ? .5 : a) * W[i], v = (b - .5) * h; if (!bend) return [x + u, y + v]; const f = u / bend; return [x + Math.sin(f) * (bend + v), y - bend + Math.cos(f) * (bend + v)] }), h * thick, m, d); q += W[i] + gap * h }) }) },
   }
@@ -172,7 +173,7 @@ export const woolShirt = ({ m = 'main', legs = 'panel', stud = 'frame', fat = .0
       const S = cloth(k, bloused(fat), { m, n: 26, seg: 2, id: 65, folds: [...BODYFOLDS, [.16, .5, .6, .06, .05, .1], [.16, -.5, .6, -.06, .05, .1]], open: true }); shirtNeck(k, S, { m, low: 1.86, stud })
       foldCollar(k, S, ...openCollar({ neck: 2.6, start: [2.0, .05], tip: [1.72, .44], fall: .32 }), { m, h: .03 })
       k.mirror(() => pen(k, S, [[1.9, .085], [.9, .085], [0, .085]], .018, { even: true })); for (const y of [1.6, 1.15, .7, .25]) button(k, S, y, 0, { m: stud, r: .75 })
-      k.mirror(() => { pocket(k, S, [1.6, .82], [.3, .96], { m, flap: .3, point: .1, stud: null, h: .035 }); button(k, S, 1.36, .63, { m: stud, r: .75, d: .08 }) })
+      k.mirror(() => patchPocket(k, S, [1.6, .82], [.3, .96], { m, flap: .3, point: .12, stud, h: .018 }))
       pen(k, S, [[1.78, 2.0], [1.72, PI], [1.78, 2 * PI - 2.0]], .018, { even: true }); return S
     },
     pelvis(k) { const S = cloth(k, [[-.04, .02, .93, .67, .59, 2.3], [.04, .02, .97, .7, .63, 2.3], [.2, .02, .98, .7, .66, 2.3], [.42, .02, 1.0, .69, .7, 2.3]], { m: legs, n: 22, id: 63 }); pen(k, S, [[-.2, 0], [-.4, 0]], .03, { even: true }); return S },
@@ -327,8 +328,8 @@ export const chargeBag = (k, S, { m = 'trim', at = .27, w = 27, h = 25, d = 9 } 
   sack(k, w, h, d, { m, e: 5, top: .96, low: .95, n: 14 }); plate(k, [[-w / 2 - .4, .8], [w / 2 + .4, .8], [w / 2 + .4, -h * .5], [w / 2 - 2, -h * .58], [-w / 2 + 2, -h * .58], [-w / 2 - .4, -h * .5]], d * .92, .8, m, .25); k.at(0, .2, d * .46, () => k.box(w * .95, 1.5, d * .92, { m, b: .5 }))
   for (const x of [-w * .25, w * .25]) { box(k, x, -h * .55, d + .5, 2.4, h * .34, .6, m, .1); box(k, x, -h * .68, d + .8, 3.4, 2.4, .7, 'metal', .1) }
 }, { off: 2.2 })
-/** The web sling of a bag, from the right shoulder to the left hip in front and behind. flip: the other way. */
-export const slingStrap = (k, S, { m = 'trim', w = 3.8, d = .9, flip = false } = {}) => { const f = flip ? 1 : -1; strap(k, S, [[2.24, 1.36 * f], [1.86, .84 * f], [1.36, .34 * f], [.78, -.3 * f], [.3, -.95 * f], [.0, -1.5 * f]], w, { m, h: .45, d, seg: 4 }); strap(k, S, [[2.24, 1.36 * f], [1.9, 2.3 * f], [1.2, PI * f], [.5, 4.0 * f], [.0, 4.72 * f]], w, { m, h: .45, d, seg: 4 }) }
+/** The web sling of a bag in one piece, from the left hip over the right shoulder and down across the back. flip: the other way. */
+export const slingStrap = (k, S, { m = 'trim', w = 3.8, d = .9, flip = false } = {}) => { const f = flip ? 1 : -1; overShoulder(k, S, [[.0, -1.5 * f], [.3, -.95 * f], [.78, -.3 * f], [1.36, .32 * f], [1.84, .84 * f], { x: .62 * f, z: .24 }, { x: .67 * f, z: -.04 }, { x: .6 * f, z: -.33 }, [1.9, 2.5 * f], [1.55, 2.78 * f], [1.08, 3.3 * f], [.52, 3.95 * f], [.0, 4.66 * f]], w, { m, h: .45, d, seg: 4 }) }
 /** The web suspenders of 1936, which carry the belt: wide over the shoulders, narrow with a buckle in front, crossed behind. */
 export function suspenders(k, S, { m = 'trim', x = .5 } = {}) {
   k.mirror(() => {
@@ -419,8 +420,8 @@ export const allAmerican = (k, S, { red = 'panel', blue = 'glass', white = 'glow
 /** The flag of the landing on the right sleeve S: 13 stripes and 48 stars, the stars to the rear, as it was then (never turned around as today). */
 export const sleeveFlag = (k, S, { red = 'panel', white = 'glow', blue = 'glass', y = -.36, v = -PI / 2 } = {}) => {
   const w = 11, h = 7, r = h / 13, top = 3.77 / 2, B = sewn(k, S, calm(S, y + .1, v, top, top, true) - (h / 2 - top) * CM, v, { flip: true })
-  B.area([[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2]], white, .12); for (let i = 0; i < 13; i += 2) { const q = h / 2 - r * (i + .5), x = i < 7 ? -w / 2 + 4.4 : -w / 2; B.stroke([[x, q], [w / 2, q]], r, red, .2) }
-  B.area([[-w / 2, h / 2], [-w / 2 + 4.6, h / 2], [-w / 2 + 4.6, h / 2 - r * 7], [-w / 2, h / 2 - r * 7]], blue, .2); for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) { const x = -w / 2 + .38 + j * .55, q = h / 2 - .36 - i * .61; B.area([[x, q + .17], [x + .17, q], [x, q - .17], [x - .17, q]], white, .28) }
+  B.area([[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2]], white, .12); for (let i = 0; i < 13; i += 2) { const q = h / 2 - r * (i + .5), x = i < 7 ? -w / 2 + 4.4 : -w / 2; B.stroke([[x, q], [w / 2, q]], r, red, .28) }
+  B.area([[-w / 2, h / 2], [-w / 2 + 4.6, h / 2], [-w / 2 + 4.6, h / 2 - r * 7], [-w / 2, h / 2 - r * 7]], blue, .28); for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) { const x = -w / 2 + .38 + j * .55, q = h / 2 - .36 - i * .61; B.area([[x, q + .17], [x + .17, q], [x, q - .17], [x - .17, q]], white, .36) }
 }
 /** The blue diamond of the Rangers with RANGERS and its edge in gold. */
 export const rangers = (k, S, { blue = 'glass', gold = 'glow', y = -.3, v = -PI / 2 } = {}) => {

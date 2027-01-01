@@ -28,7 +28,7 @@ const eye = (k, r, t) => lx(k, Array.from({ length: 9 }, (_, i) => { const a = i
 
 // ================================================================ what stands still. Metres; the axle lies at y = .355, z = 0
 const R = .355, PIVOT = [0, .601, -.317]
-/** The wheel: a 6.00-16 tyre, a deep rim with a disc far inside it, six long openings near its edge, a flange with six bolts and a thick round hub with a crowned nut. */
+/** The wheel: a 6.00-16 tyre, a deep rim with a disc far inside it, six long openings near its edge, sixteen small studs and the valve on the inner face of the rim beside it, a flange with six bolts and a thick round hub with a crowned nut. */
 export const packWheel = (k, r) => k.at(0, 0, 0, () => {
   const h = .08, x = -.031
   packTyre(k)
@@ -36,9 +36,10 @@ export const packWheel = (k, r) => k.at(0, 0, 0, () => {
   lx(k, [[.19, x - .008], [.19, -h * .4], [.206, -h * .8], [.222, -h * .9], [.222, -h * 1.02], [.206, -h * .98]], { n: 22 })
   // the disc with its openings: each a round hole pulled long along the rim
   k.one(() => { for (const s of [1, -1]) for (let i = 0; i < 6; i++) k.at(0, 0, 0, () => pierced(k, (u, v, d) => [x + s * (.006 - d), v, u], sector(.105, .192, PI / 6), [[0, .158, .043, .026]], .006, { n: 10, shut: false }), [i / 6 * PI * 2 + PI / 2, 0, 0]) })
-  lx(k, [[.112, x], [.11, x + .012], [.066, x + .014], [.06, x + .02], [.056, .008], [.054, .02], [.047, .022], [.042, .012], [.03, .012]], { n: 22, hi: [5] }); lx(k, [[.03, .012], [.028, .034], [.014, .036], [.012, .05], [0, .052]], { n: 8, m: 'metal' }); k.at(.03, 0, 0, () => k.rod(.005, .075, { axis: 'y', m: 'metal', n: 5 }))
+  lx(k, [[.121, x], [.119, x + .012], [.066, x + .014], [.06, x + .02], [.057, .022], [.055, .035], [.048, .037], [.042, .026], [.03, .026]], { n: 22, hi: [5] }); lx(k, [[.03, .026], [.028, .046], [.014, .048], [.012, .06], [0, .062]], { n: 8, m: 'metal' }); k.at(.04, 0, 0, () => k.at(0, -.036, 0, () => k.rod(.004, .072, { axis: 'y', m: 'metal', n: 5 }), [0, 0, 0]), [.5, 0, 0])
+  k.one(() => ring(16, a => k.at(.012, 0, 0, () => k.at(0, .19, 0, () => k.lathe([[.0075, 0], [.006, .006], [0, .008]], { n: 6, m: 'metal' }), [PI, 0, 0]), [a, 0, 0]), PI / 2)); k.at(-.002, 0, 0, () => k.at(0, .19, 0, () => k.lathe([[.007, 0], [.0045, .012], [.0045, .03], [0, .032]], { n: 6, m: 'metal' }), [PI, 0, -.5]), [PI / 2 + PI / 16 * 5, 0, 0])
   k.one(() => ring(6, a => k.at(x + .012, Math.cos(a) * .087, Math.sin(a) * .087, () => lx(k, [[.013, 0], [.012, .012], [0, .014]], { n: 6, m: 'metal' })), PI / 6))
-  lx(k, [[.03, -.143], [.056, -.143], [.066, -.135], [.066, x - .03], [.075, x - .016], [.112, x - .012], [.112, x]], { n: 20 }); k.one(() => ring(6, a => k.at(x - .012, Math.cos(a) * .09, Math.sin(a) * .09, () => lx(k, [[0, -.02], [.014, -.018], [.015, 0]], { n: 6, m: 'metal' })), PI / 6))
+  lx(k, [[.03, -.143], [.056, -.143], [.066, -.135], [.066, x - .03], [.075, x - .016], [.121, x - .012], [.121, x]], { n: 20 }); k.one(() => ring(6, a => k.at(x - .012, Math.cos(a) * .09, Math.sin(a) * .09, () => lx(k, [[0, -.02], [.014, -.018], [.015, 0]], { n: 6, m: 'metal' })), PI / 6))
 }, [0, 0, 0], r / R)
 /** Its tyre: a rib in the middle and broad bars from it over the shoulders with narrow gaps, those of one side set between those of the other, so that it rolls the same both ways. */
 function packTyre(k) {

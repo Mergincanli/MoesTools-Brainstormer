@@ -2,7 +2,7 @@
 import { rect } from '../../shape.js'
 import { lerp, sub, unit } from '../../forms.js'
 import { M, box, brick, pipe, put, real } from './rolling.js'
-import { ammoBelt, cm, guns, surf } from './people.js'
+import { ammoBelt, cm, guns } from './people.js'
 import { helmetBand } from './de-dress.js'
 import { figure, landser, spare } from './de-grw-34.js'
 import { posed } from './us-mortar.js'
@@ -106,7 +106,7 @@ export const glassesUp = (k, { m = 'metal', strap = 'frame' } = {}) => {
 // A machine gun company in the summer of 1944: the gunner sits behind it with his eye at the periscope, the elbows on his thighs, a hand on the wheel for the height and one on the trigger. The loader kneels at its left in rolled sleeves and lifts the belt out of its box into the feed.
 models['de-mg-42-tripod'] = {
   family: 'de-mg-team', real: true,
-  paint: { main: '#767b69', panel: '#626652', trim: '#bd9f5e', frame: '#7a482c', metal: '#38393b', rubber: '#8a7d6c', glow: '#fff0c4', accent: '#d9a986', ink: '#15120f', glass: '#d6e4df' },
+  paint: { main: '#767b69', panel: '#626652', trim: '#bd9f5e', frame: '#7a482c', metal: '#38393b', rubber: '#8a7d6c', glow: '#fff0c4', accent: '#d9a986', ink: '#15120f', glass: '#d6e4df', calm: true },
   build(rig) {
     const tur = rig.node(null, [0, 0, 0]), G = LAFETTE.gun, f = LAFETTE.feed, BOX = [.46, 0, .36]
     // the belt: out of the box, over the left hand of the loader, through his right one into the feed
@@ -119,14 +119,14 @@ models['de-mg-42-tripod'] = {
       who: 'c', beard: .6, moustache: true, rank: 2, ammo: 'mg', dress: (q, H) => helmetBand(q, H, { leaves: null }), hung: { spade: false, tin: false, swing: -.5 },
       at: [.085, .125, -.665], tip: -.05, lean: 1.02, side: -.1, twist: .05, look: -.02, nod: .06, floor: 0,
       legs: [{ at: [.56, .106, -.3], knee: [.5, 1, .1], toe: [.4, 0, 1] }, { at: [-.55, .106, -.27], knee: [-.5, 1, .1], toe: [-.4, 0, 1] }],
-      arms: [{ at: LAFETTE.wheel, bar: [.35, .1, -1], elbow: [1, -.8, 0], r: 3.4 }, { at: add(LAFETTE.trigger, [0, -.005, 0]), bar: [0, 1, .16], elbow: [-1, -.8, 0], r: 1.7, way: 'trigger' }],
+      arms: [{ at: LAFETTE.wheel, bar: [-.05, .1, -1], elbow: [.9, -.45, 0], r: 3.4 }, { at: add(LAFETTE.trigger, [0, -.005, 0]), bar: [0, 1, .16], elbow: [-1, -.8, 0], r: 1.7, way: 'trigger' }],
     }))))
     rig.add('body', tur, k => real(k, () => {
       figure(k, landser({
         who: 'd', beard: .4, rolled: true, dress: (q, H) => helmetBand(q, H, { leaves: 'panel' }), hung: { bottle: false },
         at: [.72, .33, .02], turn: -1.15, tip: .1, lean: .3, twist: .1, look: .12, nod: .16,
         legs: [{ at: [.36, .106, .1], knee: [-.6, 1, .2], toe: [-1, 0, .3] }, { down: [-.8, .4], shin: [1, -.2], dug: true }],
-        arms: [{ at: [.31, .555, .235], bar: [0, .3, 1], elbow: [.6, -1, .3], r: 1.5, way: 'open' }, { at: [.15, .6, .17], bar: [0, .2, 1], elbow: [.2, -1, -.6], r: 1.6 }],
+        arms: [{ at: [.31, .555, .235], bar: [0, .3, 1], elbow: [.6, -1, .3], r: 1.5, way: 'open' }, { at: [.15, .6, .17], bar: [0, .2, 1], elbow: [.58, -.8, .11], r: 1.6 }],
       }))
       k.at(...BOX, () => openBeltBox(k, { m: 'panel' }), [0, .1, 0]); k.at(.9, 0, .42, () => beltBox(k, { m: 'panel' }), [0, .6, 0]); k.at(-.7, 0, .34, () => barrelCase(k, { m: 'panel' }), [0, .12, 0])
     }))
@@ -139,7 +139,7 @@ models['de-mg-42-tripod'] = {
 // A machine gun company in the north of Russia, August 1941: blouses with pleated pockets, marching boots, bare helmets. The gunner lies between the legs of the tripod on his elbows, his eye at the sight, one hand on the wheel for the height and one at the trigger. The gun leader kneels upright at his left and looks for the target through his field glasses.
 models['de-mg-34-tripod'] = {
   family: 'de-mg-team', real: true,
-  paint: { main: '#6f7767', panel: '#5b615c', trim: '#bd9f5e', frame: '#5e3a28', metal: '#36373b', rubber: '#857866', glow: '#fff0c4', accent: '#d6a481', ink: '#15120f', glass: '#8c9ea1' },
+  paint: { main: '#6f7767', panel: '#5b615c', trim: '#bd9f5e', frame: '#5e3a28', metal: '#36373b', rubber: '#857866', glow: '#fff0c4', accent: '#d6a481', ink: '#15120f', glass: '#8c9ea1', calm: true },
   build(rig) {
     const tur = rig.node(null, [0, 0, 0]), G = LAFETTE34.gun, BOX = [.4, 0, .2]
     const way = [LAFETTE34.feed, [.09, .385, .095], [.17, .375, .105], [.25, .33, .125], [.32, .26, .15], [BOX[0] - .04, .2, .18], [BOX[0], .15, BOX[2]]]
@@ -149,22 +149,20 @@ models['de-mg-34-tripod'] = {
     }))
     rig.add('turret', tur, k => real(k, () => {
       const L = landser({ year: 40, boots: 'boots', who: 'b', beard: .5, ammo: 'mg', hung: { spade: false } })
-      posed(k, { ...L, legsOf: { ...L.trousers, cloth: 'main' },
+      posed(k, { ...L, legsOf: L.trousers,
         at: [.12, .13, -.98], turn: 0, tip: 1.42, lean: .885, look: 0, nod: .1,
         legs: [{ at: [.46, .07, -1.73], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.2, .07, -1.77], knee: [-1, -.1, .1], toe: [-.6, -.12, -1], up: [0, -1, 0] }],
-        arms: [{ at: LAFETTE34.wheel, bar: [1, .1, -.35], on: [.37, .05, -.5], r: 3.4 }, { at: LAFETTE34.trigger, bar: [0, 1, .16], on: [-.15, .05, -.53], r: 1.7, way: 'trigger' }],
+        arms: [{ at: LAFETTE34.wheel, bar: [1, .09, -.16], elbow: [0, -.82, -.58], r: 3.4 }, { at: LAFETTE34.trigger, bar: [0, 1, .16], elbow: [-.77, -.5, -.4], r: 1.7, way: 'trigger' }],
       })
-      // the seat of his trousers between the thighs, which shows because he lies
-      for (const s of [1, -1]) surf(k, (p, q) => { const a = p * PI, v = q * 2 * PI, r = Math.sin(a); return [.12 + s * .073 + Math.cos(v) * r * .1, .145 + Math.sin(v) * r * .09, -1.01 - Math.cos(a) * .125] }, { m: 'main', ps: 7, qs: 14, id: 63, turn: true })
     }))
     rig.add('body', tur, k => real(k, () => {
       const L = landser({
         year: 40, boots: 'boots', who: 'd', beard: .7, rank: 2, ammo: 'pistol',
         at: [.86, .46, -.62], turn: -.1, tip: 0, lean: -.02, look: .1, nod: 0,
         legs: [{ down: [.35, 1], shin: [.1, -1], dug: true }, { down: [-.5, .5], shin: [-.12, -1], dug: true }],
-        arms: [{ at: [.924, 1.177, -.499], bar: [0, .05, 1], elbow: [.8, -1, .3], r: 2.4 }, { at: [.798, 1.177, -.499], bar: [0, .05, 1], elbow: [-.8, -1, .3], r: 2.4 }],
+        arms: [{ at: [.924, 1.177, -.499], bar: [-.14, .15, 1], elbow: [.56, -.35, .75], r: 2.4 }, { at: [.798, 1.177, -.499], bar: [0, .05, 1], elbow: [-.64, -.37, .68], r: 2.4 }],
       }), face = L.head
-      posed(k, { ...L, legsOf: { ...L.trousers, cloth: 'main' }, head: k => { face(k); cm(k, () => k.at(0, 13.5, 8.4, () => glassesUp(k))) } })
+      posed(k, { ...L, legsOf: L.trousers, head: k => { face(k); cm(k, () => k.at(0, 13.5, 8.4, () => glassesUp(k))) } })
       k.at(...BOX, () => openBeltBox(k, { m: 'panel' }), [0, .1, 0]); k.at(.72, 0, -.01, () => beltBox(k, { m: 'panel' }), [0, -.08, 0])
     }))
     rig.main = { ...g, mouth: [[0, G[1] * M, (G[2] + .86) * M]] }

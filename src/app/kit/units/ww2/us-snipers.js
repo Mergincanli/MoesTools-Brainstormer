@@ -34,8 +34,8 @@ models['us-inf-sniper-m1903a4'] = {
   family: 'us-snipers', real: true,
   paint: { main: '#8c8056', panel: '#5e5037', trim: '#a8986b', frame: '#5e3d2b', metal: '#454849', rubber: '#6b6a48', glow: '#ffffff', accent: '#cf9a74', ink: '#15120f', glass: '#d9dfe0' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.62, 1.99, .06], rot: [.02, .1, 0], right: [-1, -.1, 0], left: [.15, -1, -.1] }, bones: { foot: [.66, .98, -.9], waist: 5.95, hip: [.54, 5.06], chest: .75, bow: .06, headZ: .35, neck: 2.26 }, look: .08,
-    gun: { ...m1903a4, grip2: { at: [0, -1.8, 21], thick: 2.4 } }, gunOptions: { rag: null }, coat: woolShirt(), legs: woolTrousers(),
+    pose: { butt: [-.71, 1.94, .36], rot: [.03, .1, .05], right: [-.94, -.33, -.06], left: [.18, -.98, .12], palm: [-.51, -.69, .51], palm2: [-.72, -.68, .14] }, bones: { foot: [.66, .98, -.9], waist: 5.95, hip: [.54, 5.06], chest: .75, bow: .06, headZ: .35, neck: 2.26 }, look: .08,
+    gun: { ...m1903a4, grip: { ...m1903a4.grip, bar: [-.53, .72, .45], fixed: true }, grip2: { at: [0, -1.8, 21], bar: [.44, -.29, .85], thick: 2.4, fixed: true } }, gunOptions: { rag: null }, coat: woolShirt(), legs: woolTrousers(),
     head: k => k.at(-.1, 0, 0, () => { fieldFace(k, { who: 'b', stubble: 1 }); helmetM1(k, { strap: null, leather: null, dress: clothCover }) }, [.3, 0, .33]),
     belt(k, S) { cartridgeBelt(k, S); canteen(k, S); firstAid(k, S) },
     chest: (k, S) => gear.binoculars(k, S, { y: 1.05, web: 'frame' }),

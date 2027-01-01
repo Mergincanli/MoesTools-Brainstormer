@@ -1,13 +1,13 @@
 // The mortars of the Red Army with their crews: 82 mm of 1941, 120 mm of 1938. In metres, inside real(): +X is the left of the mortar, +Z where it points, y = 0 the ground.
 import { rect } from '../../shape.js'
 import { cross, fin, lerp, sub, unit } from '../../forms.js'
-import { M, beam, box, brick, pipe, put, real } from './rolling.js'
+import { M, beam, box, brick, pipe, put } from './rolling.js'
 import { helmets } from './people.js'
 import { mortarBomb, mortarTube, openCase, spare } from './de-grw-34.js'
 import { posed } from './us-mortar.js'
 import { screw } from './uk-mortar-3in.js'
 import { flask, guardsBadge, maskBag, maskBand, riflePouches, sharovary, ssh40, telogreika, tunic35, tunic43 } from './su-dress.js'
-import { ivan } from './su-maxim.js'
+import { inRed, ivan } from './su-maxim.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)), ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -75,20 +75,20 @@ export function bombCase(k, { m = 'rubber', steel = 'metal', open = null, bombs 
   if (open === null) { k.loft([{ y: 0, p: rect(w - .02, l - .02, .02) }, { y: .012, p: rect(w, l, .025) }, { y: h * .52, p: rect(w, l, .025) }, { y: h * .53, p: rect(w + .008, l + .008, .025) }, { y: h * .57, p: rect(w + .008, l + .008, .025) }, { y: h * .58, p: rect(w, l, .025) }, { y: h - .014, p: rect(w, l, .025) }, { y: h, p: rect(w - .024, l - .024, .02), hi: 1 }], { m }); k.one(() => { for (const x of [-.09, -.045, 0, .045, .09]) k.at(x, h - .001, -.02, () => k.plate(rect(.012, .3, .005), .004, { m, b: .001 })) }); grip() }
   else { openCase(k, w, h * .56, l, { m, inner: m, lid: open, lidH: .045, th: .008, catches: steel, inside(q, y) { for (let i = 0; i < bombs; i++) q.at((i - 1) * .098, y + .046, 0, () => bomb82(q), [i % 2 ? -PI / 2 : PI / 2, 0, 0]) } }) }
 }
-const PAINT = { main: '#978a5f', panel: '#6f6b48', trim: '#7b7a5c', frame: '#6b3f26', metal: '#34342f', rubber: '#5a6137', glow: '#7d1229', accent: '#d8a581', ink: '#15120f', glass: '#b9a45c' }
+const PAINT = { main: '#978a5f', panel: '#6f6b48', trim: '#86142a', frame: '#6b3f26', metal: '#34342f', rubber: '#5a6137', glow: '#86142a', accent: '#d8a581', ink: '#15120f', glass: '#b9a45c', calm: true }
 
 // The 82 mm battalion mortar of 1941 in a rifle battalion at Stalingrad in September 1942: a smooth tube on a round plate with one straight edge, and in place of two legs a single column on a low crossbeam; its two pressed wheels with six round holes lie beside it. Both men wear the tunic with the folded collar and khaki tabs. The gunner in the side cap kneels at the left with his eye at the sight and one hand on the crank, the loader in the helmet stoops at the right and lets a bomb slide into the tube.
 models['su-mortar-82-pm-41'] = {
   family: 'su-mortar', real: true, paint: PAINT,
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = PM41, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => real(k, () => { mortar82(spare(k)); put(k, B, W.way, () => bomb82(k)) }))
-    rig.add('turret', tur, k => real(k, () => posed(k, ivan({
+    const tur = rig.node(null, [0, 0, 0]), W = PM41, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => inRed(k, () => { mortar82(spare(k)); put(k, B, W.way, () => bomb82(k)) }))
+    rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
       who: 'c', beard: .6, coat: tunic35({ tabs: 'field', liner: null }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), on: [[maskBag, { at: .3 }]], extra(k, S) { maskBand(k, S) },
       at: [.42, .36, -.46], turn: -.35, tip: .2, lean: .82, look: -.25, nod: .1,
       legs: [{ foot: [.62, .06], way: [.0, 1], knee: [.3, 1, .4] }, { down: [-.15, 1], shin: [.2, -1], dug: true }],
-      arms: [{ at: add(W.sight, [.03, -.01, -.02]), bar: [-.2, 1, 0], elbow: [.2, -.5, -1], r: 1.8 }, { at: W.crank, bar: [0, 1, .2], elbow: [-.1, -1, -.4], r: 1.7 }],
+      arms: [{ at: add(W.sight, [.03, -.01, -.02]), bar: [-.17, .87, -.47], elbow: [-.19, -.91, -.38], r: 1.8 }, { at: W.crank, bar: [0, 1, .2], elbow: [-.1, -1, -.4], r: 1.7 }],
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
         who: 'a', beard: .8, hat: ssh40, coat: tunic35({ tabs: 'field', liner: null }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), web: 'panel', on: [[riflePouches, {}], [flask, { at: -.3 }]],
         at: [-.6, .77, -.1], turn: .85, tip: .15, lean: .55, look: .8, nod: .22,
@@ -141,22 +141,22 @@ export function mortar120(k, { m = 'rubber', steel = 'metal' } = {}) {
   mortarSight(k, PM38.sight, on(1.3, .06, .07), { m, steel })
 }
 /** The bomb of the 120 mm mortar: as long as an arm, grooves around its waist, a brass fuze, and pale silk rolls of powder tied around the tail. */
-export const bomb120 = (k, { m = 'metal', powder = 'trim', ...o } = {}) => { mortarBomb(k, { r: .0595, l: .66, belly: .6, fins: 8, m, nose: 'glass', tail: m, boom: .27, ...o }); for (const y of [-.198, -.17]) k.lathe([[.022, y - .016], [.04, y - .013], [.047, y], [.04, y + .013], [.022, y + .016]], { m: powder, n: 9, soft: true }); for (const y of [.058, .072]) k.lathe([[.0592, y], [.0606, y + .002], [.0606, y + .006], [.0592, y + .008]], { m, n: 12 }) }
+export const bomb120 = (k, { m = 'metal', powder = 'trim', ...o } = {}) => { mortarBomb(k, { r: .0595, l: .66, belly: .6, fins: 8, m, nose: 'glass', tail: m, boom: .27, ...o }); for (const y of [-.198, -.17]) k.lathe([[.022, y - .016], [.04, y - .013], [.047, y], [.04, y + .013], [.022, y + .016]], { m: powder, n: 7, soft: true }); for (const y of [.058, .072]) k.lathe([[.0592, y], [.0606, y + .002], [.0606, y + .006], [.0592, y + .008]], { m, n: 9 }) }
 
 // The 120 mm regimental mortar of 1938 with a mortar battery of the Guards on the way to Vienna in April 1945: a tube taller than a man on a dish a metre wide, two fat spring tubes and two legs with a bare screw between them. Fur caps are still worn in spring. The gunner in the quilted jacket bends to the sight at the left, the loader in the tunic with the Guards badge and puttees lifts a bomb as long as his arm over the muzzle; more lie ready on a tent cape.
 models['su-mortar-120-pm-38'] = {
-  family: 'su-mortar', real: true, paint: { ...PAINT, panel: '#7d7852', trim: '#a8a17e', frame: '#604b38', metal: '#3a3a35' },
+  family: 'su-mortar', real: true, paint: { ...PAINT, panel: '#7d7852', frame: '#604b38', metal: '#3a3a35' },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = PM38, up = d => W.on(1.86 + d), hat = k => helmets.ushanka(k, { m: 'panel', fur: 'frame', star: 'glow' }), g = rig.add('main', tur, k => real(k, () => { mortar120(spare(k)); put(k, up(.21), W.way, () => bomb120(k)) }))
-    rig.add('turret', tur, k => real(k, () => posed(k, ivan({
+    const tur = rig.node(null, [0, 0, 0]), W = PM38, up = d => W.on(1.86 + d), hat = k => helmets.ushanka(k, { m: 'panel', fur: 'frame', star: 'glow', fine: .65 }), g = rig.add('main', tur, k => inRed(k, () => { mortar120(spare(k)); put(k, up(.21), W.way, () => bomb120(k)) }))
+    rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
       who: 'd', beard: ['moustache', .8], hat, coat: telogreika({ m: 'panel' }), legsOf: sharovary({ wear: 'boots' }), on: [[flask, { at: -.3 }]],
       at: [.5, .7, -.4], turn: -.3, tip: .25, lean: .78, look: -.05, nod: .2,
       legs: [{ foot: [.6, .06], way: [.1, 1], knee: [.2, .3, 1] }, { foot: [.62, -.52], way: [.3, 1], heel: .3, knee: [.1, .3, 1] }],
       arms: [{ at: W.wheel, bar: [0, 1, 0], elbow: [0, -1, .5], r: 2.8 }, { at: W.crank, bar: [-.95, .31, -.04], elbow: [0, -.5, -1], r: 1.6 }],
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
-        who: 'b', beard: .5, hat, coat: tunic43({ white: 'trim' }), legsOf: sharovary({ wear: 'puttees' }), on: [[riflePouches, {}]], extra(k, S) { guardsBadge(k, S, { gold: 'glass', white: 'trim' }) },
+        who: 'b', beard: .5, hat, coat: tunic43({ white: 'trim' }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), on: [[riflePouches, {}]], extra(k, S) { guardsBadge(k, S, { gold: 'glass', white: 'trim' }) },
         at: [-.55, .83, .2], turn: 1.0, tip: .0, lean: .08, look: .9, nod: -.25,
         legs: [{ foot: [-.36, .36], way: [.6, 1], knee: [.4, .3, 1] }, { foot: [-.68, -.02], way: [-.1, 1], knee: [0, .3, 1] }],
         arms: [{ at: up(.24), bar: add(W.way, [-.35, .24, -.38]), elbow: [-1, -.5, -1], r: 4.8 }, { at: up(.12), bar: add(W.way, [-.35, 0, 0]), elbow: [-1, 0, 0], r: 4.4 }],

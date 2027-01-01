@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { fin, lerp, sub, unit } from '../../forms.js'
 import { M, beam, bow, box, brick, panel, pipe, put, real } from './rolling.js'
 import { openCase, spare } from './de-grw-34.js'
-import { face } from './people.js'
+import { dyed, face } from './people.js'
 import { posed } from './us-mortar.js'
 import { clothBelt, foldedBelt } from './us-mg-browning.js'
 import { belt, flask, maskBag, maskBand, pilotka, riflePouches, sharovary, spade, ssh40, tunic43 } from './su-dress.js'
@@ -96,6 +96,8 @@ export function maximShield(k, { m = 'rubber', steel = 'metal', y = MAXIM.y } = 
 }
 
 // ================================================================ the crew
+/** Draws fn in metres with the red of stars and edges in trim, which stands still (glow blinks), and the pale linen of collars and belts in the light tone of panel. */
+export const inRed = (k, fn) => real(k, () => dyed(k, { glow: ['trim'], trim: ['panel', true] }, fn))
 /** What a Soviet man of a weapon crew wears, to give to posed() with a posture. coat, legsOf: from su-dress.js. hat(k): after the face. who, beard, hair, eyes: his face. on: [[piece, options]...] what hangs on the belt, web: his belt is of canvas. extra(k, S): on the chest, back(k, S): on the back. */
 export const ivan = ({ who = 'a', beard = .5, hair = 'frame', eyes = 0, tired, coat = tunic43(), legsOf = sharovary(), hat = pilotka, web = null, on = [], extra, back, ...posture }) => ({
   coat, legsOf, head(k) { face(k, { who, beard, hair, look: eyes, ...(tired === undefined ? {} : { tired }) }); hat(k) }, belt(k, S) { belt(k, S, { web }); for (const [f, o] of on) f(k, S, o) }, chest: extra, back, ...posture,
@@ -108,18 +110,18 @@ export const maximBox = (k, { m = 'rubber', strap = 'frame', steel = 'metal' } =
 
 // The Maxim of 1910 as it left the works from 1940 on, in a rifle regiment near Kursk in July 1943: a fat jacket with broad flutes and a wide round lid for snow, on two small wheels with thick spokes, a shield with one shoulder cut away, the loop of the trail behind. The gunner lies behind it in the helmet with a hand on each wooden grip; the loader in the side cap kneels low at its right and lets the woven belt run over his hands from the green box.
 models['su-maxim-m1910'] = {
-  family: 'su-maxim', real: true, paint: { main: '#978a5f', panel: '#6f6b48', trim: '#b6af96', frame: '#6b3f26', metal: '#34342f', rubber: '#5a6137', glow: '#7d1229', accent: '#d8a581', ink: '#15120f', glass: '#c4a04e' },
+  family: 'su-maxim', real: true, paint: { main: '#978a5f', panel: '#6f6b48', trim: '#86142a', frame: '#6b3f26', metal: '#34342f', rubber: '#5a6137', glow: '#86142a', accent: '#d8a581', ink: '#15120f', glass: '#c4a04e', calm: true },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = MAXIM, BOX = [-.43, 0, .02], g = rig.add('main', tur, k => real(k, () => {
-      sokolov(spare(k)); k.at(0, W.y, 0, () => maxim(k, { bare: 'trim' })); clothBelt(k, [W.feed, [-.13, .4, -.08], [-.2, .375, -.07], [-.29, .33, -.045], [-.37, .27, -.01], [BOX[0], .19, BOX[2]]])
+    const tur = rig.node(null, [0, 0, 0]), W = MAXIM, BOX = [-.43, 0, .02], g = rig.add('main', tur, k => inRed(k, () => {
+      sokolov(spare(k)); k.at(0, W.y, 0, () => dyed(k, { trim: ['metal', true] }, () => maxim(k, { bare: 'trim' }))); clothBelt(k, [W.feed, [-.13, .4, -.08], [-.2, .375, -.07], [-.29, .33, -.045], [-.37, .27, -.01], [BOX[0], .19, BOX[2]]])
     }))
-    rig.add('turret', tur, k => real(k, () => posed(k, ivan({
+    rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
       who: 'b', beard: .7, hat: ssh40, coat: tunic43({ white: 'trim', long: 1.44 }), on: [[maskBag, { at: .3 }], [flask, { at: -.3 }]], extra(k, S) { maskBand(k, S) },
       at: [0, .14, -1.37], tip: 1.4, lean: .9, nod: .0, look: 0,
       legs: [{ at: [.36, .085, -2.14], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.3, .085, -2.18], knee: [-1, -.1, .1], toe: [-.6, -.12, -1], up: [0, -1, 0] }],
       arms: [1, -1].map(s => ({ at: [s * W.grip[0], .37, -.456], bar: [0, 1, -.41], on: [s * .22, .06, -.92], r: 1.75 })),
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
         who: 'c', beard: .4, coat: tunic43({ white: 'trim' }), web: 'panel', on: [[riflePouches, {}], [spade, { at: -.36 }]],
         at: [-.78, .28, -.64], turn: .62, tip: .35, lean: 1.0, look: .75, nod: .2,

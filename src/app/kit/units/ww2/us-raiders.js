@@ -67,7 +67,7 @@ models['us-inf-ranger-bazooka'] = {
   family: 'us-raiders', real: true,
   paint: { main: '#a4996f', panel: '#67583a', trim: '#e0602a', frame: '#6a412d', metal: '#42433f', rubber: '#4d5138', glow: '#c48a14', accent: '#d39d78', ink: '#15120f', glass: '#1f4796' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { shoulder: [-.82, 2.4, .02], rot: [-.03, .03, 0], right: [-.5, -1, -.05], left: [.2, -1, .1] }, gun: m1a1, gunOptions: { m: 'rubber', sling: false }, bones: { foot: [.86, 1.3, -1.02], waist: 5.72, hip: [.55, 4.82], chest: .55, bow: .04, neck: 2.28, headZ: .3 }, look: .03,
+    pose: { shoulder: [-.82, 2.4, .02], rot: [-.03, .03, 0], right: [-1.5, -1.23, .1], left: [1.5, -1.25, 0], palm: [-.87, -.13, .48], palm2: [-.42, -.91, 0] }, gun: { ...m1a1, grip: { ...m1a1.grip, bar: [-.13, .99, .04] }, grip2: { ...m1a1.grip2, back: [-.42, -.91, 0], pole: [1.5, -1.25, 0] } }, gunOptions: { m: 'rubber', sling: false }, bones: { foot: [.86, 1.3, -1.02], waist: 5.72, hip: [.55, 4.82], chest: .55, bow: .04, neck: 2.28, headZ: .3 }, look: .03,
     coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => chevron(k, S, { m: 'main' }) }), legs: woolTrousers({ tall: true }),
     head: k => k.at(-.04, 0, 0, () => { fieldFace(k, { who: 'd', stubble: .6, beard: 'moustache' }); helmetM1(k, { strap: 'back', web: 'main', dress: (q, H) => lozenge(q, H) }) }, [.2, 0, .2]),
     // the webbing is as pale as the washed jacket and has its colour: trim is the orange of the lozenge

@@ -5,7 +5,7 @@ import { sheet, skin } from '../../forms.js'
 import * as A from './armour.js'
 import { mark } from './marks.js'
 import { stencil } from './rolling.js'
-import { boltedNose, castNose, NOSE47, onNose47, ringStar, discGear, exhaustVanes, towing47, tailLamp, horn, domeCap } from './us-sherman.js'
+import { boltedNose, castNose, NOSE47, onNose47, ringStar, discGear, exhaustVanes, towing47, tailLamp, horn, domeCap, smallPrint } from './us-sherman.js'
 
 export const models = {}
 const PI = Math.PI, M = A.M, lerp = (a, b, t) => a + (b - a) * t
@@ -83,13 +83,13 @@ export function priestHull(k, { nose = boltedNose, gap = true } = {}) {
   k.mirror(() => { const F = [[1.24, 2.16], [1.235, 2.42], [1.17, 2.74], [1.02, 3.0]], a = .82 * M, b = 1.4 * M; k.one(() => skin(k, F.map(([y, z]) => [[a, y * M, z * M], [b, y * M, z * M], [b, y * M - .05, z * M - .03], [a, y * M - .05, z * M - .03]]), {})); k.at(b - .02, 0, 0, () => A.prism(k, m([...F.map(([y, z]) => [z, y]), [2.95, .98], [2.68, 1.09], [2.4, 1.13], [2.16, 1.13]]), { w: .05, b: 0 })) })
   return { walls: ids, boxes }
 }
-/** The round stand of the machine gun at the front right corner, open on top, with its rail. It stands out a hand's width over the side wall. low: how far down its outer half reaches on that wall, in metres (the deep one of 1943 and later). */
-export function priestPulpit(k, { gun = true, at = PULPIT, r = .53, h = 2.55, low } = {}) {
+/** The round stand of the machine gun at the front right corner, open on top, with its rail. It stands out a hand's width over the side wall. low: how far down its outer half reaches on that wall, in metres (the deep one of 1943 and later). box: a box of rounds hangs on the gun. */
+export function priestPulpit(k, { gun = true, at = PULPIT, r = .53, h = 2.55, low, box = true } = {}) {
   k.at(at[0] * M, 0, at[1] * M, () => {
     k.lathe([[r - .04, TOP - .05], [r - .04, h - .02], [r - .03, h], [r - .01, h], [r, h - .02], [r, TOP - .06], [r - .14, TOP - .06]].map(p => m(p)).reverse(), { n: 28, hi: [2] }); k.lathe([[r + .002, h - .1], [r + .012, h - .1], [r + .012, h - .04], [r + .002, h - .04]].map(p => m(p)), { n: 28 })
     k.lathe([[r - .15, h - .02], [r - .05, h - .02], [r - .05, h + .035], [r - .15, h + .035], [r - .15, h - .02]].map(p => m(p)), { n: 26, m: 'metal', hi: [2] })
     if (low) { const a = Math.asin(Math.min(1, (W + at[0]) / r)); A.arc(k, [r * .5 * M, r * M + .015], [low * M, (TOP - .05) * M], [a - PI, -a], { axis: 'y', n: 14 }) }
-    if (gun) k.at(-.12 * M, (h + .02) * M, (r - .1) * M, () => { A.brick(k, .3, .1, .2, { foot: true }); k.at(0, 0, 0, () => A.browning(k, { h: .4, tip: -.06 }), [0, .12, 0]) })
+    if (gun) k.at(-.12 * M, (h + .02) * M, (r - .1) * M, () => { A.brick(k, .3, .1, .2, { foot: true }); k.at(0, 0, 0, () => A.browning(k, { h: .4, tip: -.06, box }), [0, .12, 0]) })
   })
 }
 /** What you see from above: the dark floor, stools, the rounds in their tubes at both sides, the dials of the driver. */
@@ -250,6 +250,8 @@ export function fittingsB1(k, { army, number, walls } = {}) {
     if (army) priestSide(k, s, .735, 1.57, () => k.at(0, .004, 0, () => mark(k, army, .535), [0, 0, 0], [1, .2, 1]))
     if (number) { const on = walls?.[s > 0 ? 0 : 1]; priestSide(k, s, -2.62, 1.44, () => k.at(0, .012, 0, () => stencil(k, 'USA', .1, { on, m: 'metal' }))); priestSide(k, s, -2.62, 1.36, () => k.at(0, .012, 0, () => stencil(k, number, .11, { on, m: 'metal' }))) }
   }
+  // small white stencils low on the right, above the sand shield: two lines in front, one under the rods
+  if (number) for (const [z, y, L] of [[1.79, 1.31, [[[-.15, -.1], [-.085, -.04], [-.01, .02], [.045, .09], [.11, .15]], [[-.14, -.09], [-.07, .01], [.035, .06], [.08, .14]]]], [.93, 1.3, [[[-.09, -.01], [.02, .1]]]]]) smallPrint(k, walls?.[1], L, (u, v) => [-W * M, y * M + v, z * M + u], { h: .04, gap: .085 })
   if (army === 'us') k.at(0, 0, -.13, () => ringStar(k, .5, (x, v) => onNose47(x, v + .1), { ring: false }))
   // right side: three rods in a holder; the cable, held by clips, over the slope to its clamp on the nose
   priestSide(k, -1, .65, 1.38, () => { k.one(() => { for (const z of [-1, 0, 1]) k.at(-.52, .08, z * .055, () => k.rod(.026, 1.04, { axis: 'x', n: 5, m: 'metal' })) }); k.one(() => { for (const x of [-.53, .53]) k.at(x, .06, 0, () => A.brick(k, .04, .12, .2)) }); k.at(.02, .06, 0, () => A.brick(k, .06, .14, .22, { m: 'trim' })) })
@@ -267,9 +269,9 @@ export function fittingsB1(k, { army, number, walls } = {}) {
 }
 // M7B1, serial 3896 / USA 40152359, built by Pressed Steel Car in May 1944, as photographed that September: the Priest on the welded chassis of the late M4A3, with the smooth nose, sand shields that curve over the sprockets, folding plates that make the walls level, wire baskets on the rear boxes, falling shoulders, a back plate that leans out over the vanes of the V8, the cable along the right side.
 models['us-m7-priest-m7b1'] = { family: 'us-m7-priest', real: true, paint: OLIVE, paints: { uk: { main: '#5a6040', frame: '#434638' } }, build(rig, u) {
-  discGear(rig, { z: -.13, face: 'chevron', holes: true, ribs: 5 })
+  discGear(rig, { z: -.13, face: 'chevron', bolts: true, ribs: 5 })
   rig.add('body', null, k => {
-    const { walls } = hullB1(k); priestInside(k, { shells: false }); cellRacks(k); priestPulpit(k, { at: PULPITB1, r: .51, low: 1.9 }); fittingsB1(k, { army: u.army, number: u.army === 'us' ? '40152359' : '', walls })
+    const { walls } = hullB1(k); priestInside(k, { shells: false }); cellRacks(k); priestPulpit(k, { at: PULPITB1, r: .51, low: 1.9, box: false }); fittingsB1(k, { army: u.army, number: u.army === 'us' ? '40152359' : '', walls })
     // a rolled cover and a net in the right basket, as in the photograph
     k.at(-1.085 * M, 1.99 * M, -1.98 * M, () => { A.bedroll(k, 1.62, .17); k.at(.1, .24, .14, () => A.bedroll(k, 1.2, .13, 'frame')) }, [0, PI / 2, 0])
   })

@@ -34,8 +34,8 @@ models['us-inf-engineer-m3'] = {
   family: 'us-engineers', real: true,
   paint: { main: '#848463', panel: '#b9935f', trim: '#a8986b', frame: '#6b4a31', metal: '#474b4b', rubber: '#4d5238', glow: '#ffffff', accent: '#d6a07c', ink: '#15120f', glass: '#e9e4d2' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.84, .5, .8], rot: [.12, .34, 0], right: [-.55, -.5, -1], left: [.7, -1, -.1], palm: [-1, .1, 0] }, bones: { foot: [.72, .85, -.75], bow: .06, headZ: .32 }, look: -.2, glove: 'panel', gauntlet: 3.4,
-    gun: greaseGun, gunOptions: { stock: 'in', strap: null }, coat: hbtJacket({ shirt: 'rubber' }), legs: hbtTrousers(),
+    pose: { place: [-.85, .36, .95], rot: [.05, .26, 0], right: [-.26, -.6, -.8], left: [.5, -1, -.2], palm: [-.99, -.05, .04] }, bones: { foot: [.72, .85, -.75], bow: .06, headZ: .32 }, look: -.2, glove: 'panel', gauntlet: 3.4,
+    gun: { ...greaseGun, grip: { ...greaseGun.grip, bar: [-.05, .97, .2] }, grip2: { ...greaseGun.grip2, bar: [-.2, .97, -.06], back: [.25, 0, .97], pole: [.9, -.6, .1] } }, gunOptions: { stock: 'in', strap: null }, coat: hbtJacket({ shirt: 'rubber' }), legs: hbtTrousers(),
     head(k) { fieldFace(k, { who: 'b', stubble: .9 }); helmetM1(k, { strap: 'back', dress: (q, H) => { for (const a of [1.5, -1.5]) castle(q, H, { a }) } }) },
     belt(k, S) { pistolBelt(k, S); smgCase(k, S); firstAid(k, S, { at: -.14 }); cutterPouch(k, S); handAxe(k, S); chargeBag(k, S, { at: .28 }); canteen(k, S, { at: .43 }) },
     chest: (k, S) => slingStrap(k, S),

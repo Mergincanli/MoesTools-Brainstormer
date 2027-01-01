@@ -2,7 +2,7 @@
 import { rect } from '../../shape.js'
 import { lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
-import { BELT, CM, around, face, hang, surf } from './people.js'
+import { BELT, CM, around, dyed, face, hang, surf } from './people.js'
 import { belt37, beret, blouse, bottle37, braceEnds, commandoSigns, dagger, pouch37, ropeSling, ropeWaist, serge, straps37, weary } from './uk-dress.js'
 import { mortarTube, openCase, spare } from './de-grw-34.js'
 import { posed } from './us-mortar.js'
@@ -11,15 +11,17 @@ export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)), ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
 
 // ================================================================ what both teams use
-/** The colours of a commando team, those of the single commandos: brown battledress, olive steel, pale webbing, the green of the beret, the red of the signs. glass: bare steel. */
-export const COMMANDO = { main: '#6d5f42', panel: '#5a6040', trim: '#a39a74', frame: '#6e5436', metal: '#3e3e39', rubber: '#31473a', glow: '#a12c22', accent: '#d3a07c', ink: '#15120f', glass: '#a3a79f' }
+/** The colours of a commando team, those of the single commandos: brown battledress, olive steel, the green of the beret, the red of the signs in trim. glass: bare steel. Draw it in inCommando(). */
+export const COMMANDO = { main: '#6d5f42', panel: '#5a6040', trim: '#8f2119', frame: '#6e5436', metal: '#3e3e39', rubber: '#31473a', glow: '#8f2119', accent: '#d3a07c', ink: '#15120f', glass: '#a3a79f', calm: true }
+/** Draws fn in metres with the red of the signs in trim, which stands still (glow blinks), and the pale webbing in the light tone of the battledress. */
+export const inCommando = (k, fn) => real(k, () => dyed(k, { glow: ['trim'], trim: ['main', true] }, fn))
 /**
  * What a commando of a weapon crew wears: the battledress with the signs of the commandos on both sleeves, web belt and anklets, the green beret. Give it to posed() with a posture.
  * who, beard (0 to 1), hair, eyes (where he looks): his face. knit: the cap comforter in place of the beret. rope: 'chest', 'waist' or null for the toggle rope. pouches: with both large pouches and the straps over the shoulders; else the bare belt. bottle, knife: what else hangs on him. web: the slot of buckles.
  */
 export const commando = ({ who = 'a', beard = .7, hair = 'frame', eyes = 0, knit = false, rope = 'chest', pouches = false, bottle = false, knife = false, web = 'metal', more, ...posture }) => ({
   coat: blouse({ neck: 'open', badges: (k, S, s) => commandoSigns(k, S, s, { m: 'glow' }) }),
-  legsOf: { ...serge({ metal: web, more(k, s, S) { if (knife && s < 0) hang(k, S, -1.0, 1.4, () => dagger(k), { off: .4 }) } }), cloth: 'main' },
+  legsOf: serge({ metal: web, more(k, s, S) { if (knife && s < 0) hang(k, S, -1.0, 1.4, () => dagger(k), { off: .4 }) } }),
   head(k) { face(k, { who, hair, look: eyes, id: 70 }); weary(k, { who, beard, lines: .8 }); knit ? comforter(k) : beret(k) },
   belt(k, S) { belt37(k, S, { metal: web }); if (!pouches) braceEnds(k, S, { metal: web }); if (bottle) hang(k, S, BELT - .04, around(S, BELT, -.3), () => bottle37(k, { m: 'main', metal: web }), { off: 1.2 }); if (rope === 'waist') ropeWaist(k, S) },
   chest(k, S) { if (pouches) { straps37(k, S, { metal: web, pack: false }); k.mirror(() => hang(k, S, .74, .58, () => pouch37(k, { metal: web }), { off: .3 })) } if (rope === 'chest') ropeSling(k, S); more?.(k, S) }, ...posture,
@@ -103,17 +105,17 @@ export const bombPack = (k, { l = .54, r = .05, m = 'frame', tin = 'metal', web 
 models['uk-mortar-3in-commando'] = {
   family: 'uk-mortar-3in', real: true, paint: COMMANDO,
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = ML3, B = add(W.muzzle, W.way, .15), g = rig.add('main', tur, k => real(k, () => { mortar3in(spare(k)); put(k, B, W.way, () => bomb3in(k)) }))
-    rig.add('turret', tur, k => real(k, () => posed(k, commando({
+    const tur = rig.node(null, [0, 0, 0]), W = ML3, B = add(W.muzzle, W.way, .15), g = rig.add('main', tur, k => inCommando(k, () => { mortar3in(spare(k)); put(k, B, W.way, () => bomb3in(k)) }))
+    rig.add('turret', tur, k => inCommando(k, () => posed(k, commando({
       who: 'c', knit: true, pouches: true, at: [.76, .42, -.3], turn: -.62, tip: .12, lean: .42, look: -.72, nod: .2,
       legs: [{ foot: [.78, .32], way: [.2, 1], knee: [.4, 1, .5] }, { down: [-.3, 1], shin: [.1, -1], dug: true }],
-      arms: [{ at: add(W.sight, [.05, -.005, .0]), bar: [0, .5, 1], elbow: [.9, -.8, 0], r: 1.7 }, { at: add(W.crank, [.02, -.01, 0]), bar: [0, .5, 1], elbow: [-.1, -1, -.3], r: 1.6 }],
+      arms: [{ at: add(W.sight, [.05, -.005, .0]), bar: [0, .5, 1], elbow: [.9, -.8, 0], r: 1.7 }, { at: add(W.crank, [.02, -.01, 0]), bar: [0, .5, 1], elbow: [.87, -.3, .38], r: 1.6 }],
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inCommando(k, () => {
       posed(k, commando({
         who: 'a', hair: 'ink', knife: true, bottle: true, at: [-.5, .88, -.12], turn: .78, tip: .1, lean: .34, look: .6, nod: .2,
         legs: [{ foot: [-.26, -.2], way: [.2, 1], knee: [.3, .1, 1] }, { foot: [-.72, .16], way: [-.25, 1], knee: [-.2, .1, 1] }],
-        arms: [{ at: add(B, W.way, -.01), bar: W.way, elbow: [.6, -1, -.2], r: 3.9 }, { at: add(B, W.way, .15), bar: W.way, elbow: [-.9, -.7, .1], r: 3.6 }],
+        arms: [{ at: add(B, W.way, -.01), bar: [.05, .96, .28], elbow: [.78, -.1, -.62], r: 3.9 }, { at: add(B, W.way, .15), bar: W.way, elbow: [-.45, -.2, .87], r: 3.6 }],
       }))
       k.at(-.98, 0, -.3, () => openCase(k, .36, .38, .26, { m: 'panel', inner: 'panel', lid: 1.95, lidH: .04, th: .014, inside: (q, y) => { for (const [i, x] of [-.108, 0, .108].entries()) for (const z of [-.056, .056]) q.at(x, y, z, () => { q.lathe([[.048, .2], [.048, .34], [.042, .34]], { m: 'frame', n: 9 }); q.lathe([[.042, .34], [.04, .24]], { m: 'ink', n: 9 }); if (i !== 1 || z < 0) q.at(0, .222, 0, () => bomb3in(q, { l: .435, whole: false })) }) } }), [0, .5, 0])
       k.at(-.86, 0, .42, () => bombPack(k), [0, .62, 0])

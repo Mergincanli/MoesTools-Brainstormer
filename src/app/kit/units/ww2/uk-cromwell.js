@@ -3,7 +3,7 @@ import { ShapeUtils, Vector2 } from 'three'
 import { rect } from '../../shape.js'
 import { lerp, skin } from '../../forms.js'
 import * as A from './armour.js'
-import { bent, painted, panel } from './rolling.js'
+import { beam, bent, painted, panel } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI, ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -43,13 +43,13 @@ export function cruiserWheel(k, r, { w = .64, gap = .15 } = {}) {
   const h = w / 2, a = (w - gap) / 2, q = r - .1
   lx(k, [[q, h - a], [r, h - a], [r, h - .02], [q, h]], { m: 'rubber' }); lx(k, [[q, -h], [r, -h], [r, -h + a], [q * .5, -h + a]], { m: 'rubber', n: 14 }); lx(k, [[0, -h + .01], [q, -h + .01]], { m: 'frame', n: 12 })
   lx(k, [[q, h - .01], [q - .05, h - .01], [q - .1, h - .13], [r * .6, h - .2], [r * .36, h - .2], [r * .32, h - .1], [r * .2, h - .06], [r * .17, h + .05], [0, h + .08]], { hi: [0, 6] })
-  A.studs(k, 8, r * .47, h - .21, .034); A.studs(k, 5, r * .25, h - .09, .03, 'main', .3)
+  A.studs(k, 8, r * .47, h - .21, .034); A.studs(k, 6, r * .25, h - .09, .026, 'main', .3)
 }
-/** The drive wheel of the family: two toothed rings on a drum with a bolted face. r = .56. */
+/** The drive wheel of the family: two toothed rings, bolted on between the teeth, on a drum whose face has eight large holes around the hub. r = .56. */
 export function cruiserSprocket(k) {
   for (const x of [.2, -.2]) { k.one(() => ring(23, t => k.at(x, Math.cos(t) * .55, Math.sin(t) * .55, () => k.loft([{ y: -.03, p: rect(.07, .11) }, { y: .11, p: rect(.06, .05) }], { low: false, top: false }), [t, 0, 0]))) }
-  lx(k, [[0, -.24], [.55, -.24], [.55, -.16]], { n: 14 }); lx(k, [[.4, -.16], [.4, .14], [.55, .15], [.56, .24], [.4, .25], [.37, .17], [.27, .17], [.26, .26], [.17, .28], [.14, .36], [0, .37]], { hi: [3, 7] })
-  A.studs(k, 9, .21, .26, .032); k.one(() => ring(6, t => k.at(.172, Math.cos(t) * .32, Math.sin(t) * .32, () => lx(k, [[.04, .01], [0, .01]], { n: 6, m: 'ink' })), .2))
+  lx(k, [[0, -.24], [.55, -.24], [.55, -.16]], { n: 14 }); lx(k, [[.4, -.16], [.4, .14], [.55, .15], [.56, .24], [.41, .25], [.39, .17], [.21, .17], [.2, .24], [.14, .27], [.12, .35], [0, .36]], { hi: [3, 7] })
+  A.studs(k, 8, .17, .245, .026, 'main', .39); A.studs(k, 23, .485, .242, .02, 'main', PI / 23); k.one(() => ring(8, t => k.at(.172, Math.cos(t) * .3, Math.sin(t) * .3, () => lx(k, [[.062, .01], [0, .01]], { n: 9, m: 'ink' })), .2))
 }
 /** Cromwell, Centaur, Comet and Challenger (long: how much longer the Challenger's is): five big wheels that carry the upper run too, the drive wheel at the back. wheel: how one looks. */
 export const cruiserGear = (rig, { z = 0, w = .6, half = 2.12, at = [2.65, 1.1, -.6, -2.24, -3.69], wheel = cruiserWheel } = {}) => A.gear(rig, {
@@ -57,8 +57,9 @@ export const cruiserGear = (rig, { z = 0, w = .6, half = 2.12, at = [2.65, 1.1, 
   road: [{ at: at.map(q => q + z), y: .82, r: .672, look: k => wheel(k, .672) }],
   sprocket: { at: [at[at.length - 1] - 1.33 + z, 1.08], r: .56, look: cruiserSprocket },
   idler: { at: [at[0] + 1.29 + z, 1.05], r: .5, look: k => {
-    lx(k, [[.42, -.24], [.5, -.24], [.5, -.09], [.4, -.09]], { n: 14 }); lx(k, [[0, -.22], [.43, -.22]], { m: 'frame', n: 12 }); lx(k, [[.4, .09], [.5, .09], [.5, .22], [.48, .24], [.42, .24], [.4, .12], [.2, .08], [.18, .22], [.11, .25], [.09, .33], [0, .34]], { hi: [2, 7] })
-    k.one(() => ring(8, t => k.at(.12, 0, 0, () => k.at(0, .3, 0, () => A.brick(k, .1, .26, .05)), [t, 0, 0]))); A.studs(k, 6, .145, .23, .025)
+    lx(k, [[.42, -.24], [.5, -.24], [.5, -.09], [.4, -.09]], { n: 14 }); lx(k, [[0, -.22], [.43, -.22]], { m: 'frame', n: 12 }); lx(k, [[.4, .09], [.5, .09], [.5, .22], [.48, .24], [.43, .24], [.42, .12]], { hi: [2] }); lx(k, [[.42, .06], [.2, .03]], { m: 'ink' }); lx(k, [[.2, .03], [.2, .19], [.17, .2], [.165, .25], [.15, .265], [0, .27]], { hi: [4] })
+    // six thin webs from the hub to the rim, a lug at the root of each
+    k.one(() => ring(6, t => k.at(.12, 0, 0, () => k.at(0, .3, 0, () => A.brick(k, .14, .25, .034)), [t, 0, 0]))); A.studs(k, 6, .2, .17, .036)
   } },
 })
 
@@ -248,10 +249,10 @@ models['uk-cromwell-command'] = { family: 'uk-cromwell', real: true, paint: { ..
 // ================================================================ the Comet
 // Its hull is that of the Cromwell, but welded, .2 higher, with guards that lie level above four return rollers. From photographs of 1944 and 1945.
 const C = { roof: 2.75, guard: 2.24, front: 2.75, back: -5.72, out: 2.62 }
-/** The front wheel of 1944: a dish with a rubber tyre and six round holes. */
+/** The front wheel of 1944: a dish with a rubber tyre and eight small round holes near its edge. */
 const cometIdler = k => {
   const r = .54; lx(k, [[r - .1, -.26], [r, -.26], [r, -.06], [r - .1, -.05]], { m: 'rubber', n: 14 }); lx(k, [[0, -.24], [r - .09, -.24]], { m: 'frame', n: 12 }); lx(k, [[r - .1, .05], [r, .06], [r, .24], [r - .02, .26], [r - .1, .26]], { m: 'rubber' })
-  lx(k, [[r - .09, .25], [r - .13, .24], [r - .17, .12], [.2, .08], [.18, .2], [.12, .25], [.1, .34], [0, .35]], { hi: [0, 5] }); k.one(() => ring(6, t => k.at(.105, Math.cos(t) * .29, Math.sin(t) * .29, () => lx(k, [[.055, .012], [0, .012]], { n: 8, m: 'ink' })))); A.studs(k, 6, .15, .23, .025)
+  lx(k, [[r - .09, .25], [r - .13, .24], [r - .17, .12], [.2, .08], [.18, .2], [.12, .25], [.1, .34], [0, .35]], { hi: [0, 5] }); k.one(() => ring(8, t => k.at(.108, Math.cos(t) * .325, Math.sin(t) * .325, () => lx(k, [[.042, .012], [0, .012]], { n: 8, m: 'ink' })))); A.studs(k, 6, .15, .23, .025)
 }
 /** A return roller: two small rubber tyres on one hub, a dish with five holes. */
 const cometRoller = k => { lx(k, [[.14, -.3], [.24, -.3], [.24, -.08], [.14, -.07]], { m: 'rubber', n: 14 }); lx(k, [[.12, -.09], [.12, .09]], { m: 'frame', n: 8 }); lx(k, [[.14, .07], [.24, .08], [.24, .3], [.2, .32], [.19, .31]], { m: 'rubber', n: 16 }); lx(k, [[.19, .31], [.17, .3], [.15, .2], [.06, .18], [.05, .23], [0, .24]], { n: 14, hi: [0] }) }
@@ -324,15 +325,22 @@ export function cometDeck(k) {
     // a hood: the plate rises in a curve and ends above the back edge; a cheek at each end
     k.at(.79, 0, 0, () => { const L = [[-4.62, H + .02], [-4.68, H + .2], [-4.8, H + .34], [-4.98, H + .4], [-5.64, H + .36], [-5.72, H + .3]]; bent(k, L, -.74, .74, .045, { soft: true }); k.at(0, H + .17, -5.3, () => A.brick(k, 1.4, .3, .03, { m: 'ink' })); for (const x of [.72, -.72]) k.at(x, 0, 0, () => A.prism(k, [...L, [-5.6, H + .02]], { w: .045, b: 0 })) })
   })
-  k.at(0, H, -5.12, () => A.louvre(k, 3.14, .94, { kind: 'mesh', n: 5, cross: 11, rim: .09, h: .06 }))
+  k.at(0, H, -5.12, () => A.louvre(k, 3.14, .94, { kind: 'mesh', n: 5, cross: 11, rim: .09, h: .06 })); k.at(0, H + .09, -3.13, () => crutch(k), [.24, 0, 0])
 }
-/** The back of the Comet: the upper plate with its bolts, a box in the middle, two hooded lamps, two bolted covers; below it the bar for towing with the hook. Returns the id of the plate. */
+/** The rest for the barrel of a tank that drives with its turret turned back: it is hinged on the deck behind the turret box and leans against it. Two legs that cross like an X, the ring that holds the barrel on top. */
+const crutch = k => {
+  for (const s of [1, -1]) { k.at(s * .46, -.02, 0, () => A.brick(k, .09, .15, .2)); k.at(s * .22, .6, 0, () => A.brick(k, .09, .1, .13)) }
+  k.at(0, 0, 0, () => k.lathe([[0, -.5], [.032, -.5], [.032, .5], [0, .5]], { axis: 'x', n: 7, m: 'metal' }))
+  k.one(() => { for (const s of [1, -1]) for (const [a, b, w] of [[[.44, .02], [.2, .56], .075], [[.42, .04], [0, .3], .07], [[0, .3], [.2, .56], .07]]) beam(k, [s * a[0], a[1], 0], [s * b[0], b[1], 0], w, .05, { up: [0, 0, 1], b: 0 }); k.at(0, .29, 0, () => A.brick(k, .13, .1, .05)) })
+  k.at(0, .66, 0, () => { A.arc(k, [.165, .225], [-.045, .045], [0, PI], { n: 8 }); A.arc(k, [.165, .215], [-.035, .035], [PI * 1.08, PI * 1.92], { n: 6 }) })
+}
+/** The back of the Comet: the upper plate with its bolts, a box in the middle, two hooded lamps, two square covers with six bolts each; below it the bar for towing with the hook. Returns the id of the plate. */
 export function cometStern(k) {
   const B = C.back; let id
   A.on(k, [0, 2.14, B], [0, 0, -1], () => {
     k.plate(rect(3.24, 1.12), .06, { b: .02 }); id = k.piece; k.one(() => { for (const s of [1, -1]) for (let i = 0; i < 5; i++) k.at(s * 1.54, .06, (i - 2) * .24, () => k.lathe([[.04, 0], [0, .04]], { n: 5 })) }); for (const x of [-1.24, -.76, .76, 1.24]) k.at(x, .08, .52, () => A.brick(k, .16, .06, .08))
     k.at(0, .06, -.12, () => { k.plate(rect(.62, .56, .04), .3, { b: .03 }); k.at(0, .3, .2, () => A.brick(k, .66, .05, .06)); k.at(0, .16, .33, () => k.rod(.07, .12, { n: 8 })) }); k.tube([[.12, .2, .22], [.4, .2, .26], [.52, .06, .26]], .035, { n: 6 })
-    k.mirror(s => { if (s > 0) k.at(.9, .06, .2, () => { k.plate(rect(.36, .36), .05, { b: .015 }); k.one(() => { for (const x of [.12, -.12]) for (const z of [.12, -.12]) k.at(x, .05, z, () => k.lathe([[.032, 0], [0, .035]], { n: 5 })) }) }); k.at(1.12, .06, -.34, () => { k.at(0, .16, .06, () => A.brick(k, .46, .32, .05)); for (const x of [.21, -.21]) k.at(x, .14, -.03, () => A.brick(k, .04, .28, .14)); k.at(0, .1, -.05, () => A.brick(k, .36, .16, .1, { m: 'frame' })); k.at(0, .05, .18, () => A.brick(k, .2, .1, .14)) }) })
+    k.mirror(() => { k.at(.9, .06, .2, () => { k.plate(rect(.36, .36), .05, { b: .015 }); k.one(() => { for (const x of [.12, -.12]) for (const z of [.125, 0, -.125]) k.at(x, .05, z, () => k.lathe([[.03, 0], [0, .034]], { n: 5 })) }) }); k.at(1.12, .06, -.34, () => { k.at(0, .16, .06, () => A.brick(k, .46, .32, .05)); for (const x of [.21, -.21]) k.at(x, .14, -.03, () => A.brick(k, .04, .28, .14)); k.at(0, .1, -.05, () => A.brick(k, .36, .16, .1, { m: 'frame' })); k.at(0, .05, .18, () => A.brick(k, .2, .1, .14)) }) })
   })
   A.on(k, [0, 1.28, B + .16], [0, 0, -1], () => {
     k.at(0, .12, .04, () => { A.brick(k, 1.9, .16, .2); k.one(() => { for (const x of [-.88, -.42, .42, .88]) k.at(x, .02, 0, () => A.brick(k, .11, .2, .3)) }); k.at(0, .18, -.02, () => { A.brick(k, .22, .22, .26); k.at(0, .16, -.02, () => k.lathe([[.05, 0], [.12, 0], [.12, .1], [.05, .1], [.05, 0]], { n: 10, m: 'metal' })) }) })
@@ -393,10 +401,10 @@ export function gun77(k, { tip = 5.72 } = {}) {
   })
   return { mouth: [[0, 0, tip]] }
 }
-/** The sign of the 11th Armoured Division: a black bull that charges, on yellow. w: how wide the field is. */
+/** The sign of the 11th Armoured Division: a black bull that charges to the left as you look at it, its tail up, on yellow. w: how wide the field is. */
 export const chargingBull = (k, w = .5, { on } = {}) => painted(k, on, () => k.one(() => {
-  const u = w / 20, h = 7.4 * u, B = [[-7.6, 1.2], [-6.4, 3.2], [-4.6, 3.8], [-1, 2.8], [3, 2.9], [5.6, 2.2], [7.2, 4.4], [7.8, 4.2], [6.8, 1.4], [6.4, -1], [7.6, -3.4], [8.4, -4.6], [7.2, -4.8], [5, -2.2], [3.2, -1.4], [-2, -1.2], [-3, -2.2], [-4.6, -4.8], [-5.8, -4.6], [-4.8, -2.4], [-5, -.8], [-6.4, -1], [-8, -2.2], [-8.8, -1]].map(([x, z]) => [x * 1.08, z * 1.2])
-  A.begin(k, 'glow'); k.quad([-w / 2, .006, h], [w / 2, .006, h], [w / 2, .006, -h], [-w / 2, .006, -h], [0, 1, 0]); A.begin(k, 'ink'); for (const [a, b, c] of ShapeUtils.triangulateShape(B.map(p => new Vector2(...p)), [])) { const P = [a, b, c].map(i => [B[i][0] * u, .012, B[i][1] * u]), s = (P[1][2] - P[0][2]) * (P[2][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[2][2] - P[0][2]); s > 0 ? k.tri(...P, [0, 1, 0]) : k.tri(P[0], P[2], P[1], [0, 1, 0]) }
+  const h = w * .39, B = [[13, 58], [4, 54], [1, 44], [8, 50], [19, 50], [20, 38], [26, 44], [31, 40], [42, 32], [58, 29], [76, 32], [100, 37], [121, 39], [130, 35], [132, 26], [123, 18], [107, 16], [108, 10], [127, 11], [139, 23], [138, 38], [132, 50], [135, 64], [131, 74], [139, 86], [146, 92], [136, 96], [126, 87], [118, 72], [112, 74], [107, 84], [105, 95], [110, 103], [95, 103], [97, 84], [94, 76], [76, 82], [67, 82], [69, 95], [78, 108], [66, 111], [57, 100], [54, 84], [48, 88], [45, 98], [34, 111], [26, 107], [38, 92], [38, 84], [30, 93], [21, 95], [15, 86], [11, 71]].map(([x, y]) => [(75 - x) / 150 * w, (59 - y) / 59 * h])
+  A.begin(k, 'glow'); k.quad([-w / 2, .006, h], [w / 2, .006, h], [w / 2, .006, -h], [-w / 2, .006, -h], [0, 1, 0]); A.begin(k, 'ink'); for (const [a, b, c] of ShapeUtils.triangulateShape(B.map(p => new Vector2(...p)), [])) { const P = [a, b, c].map(i => [B[i][0], .012, B[i][1]]), s = (P[1][2] - P[0][2]) * (P[2][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[2][2] - P[0][2]); s > 0 ? k.tri(...P, [0, 1, 0]) : k.tri(P[0], P[2], P[1], [0, 1, 0]) }
 }))
 
 // Comet I, spring of 1945, 29th Armoured Brigade: five big wheels below four small return rollers, level guards with low corners, an upright front plate, a low welded turret with a canvas cover over the mantlet, the long slim 77 mm gun with its round brake, spare links and a long box on the turret, two hoods over the outlet at the back.
@@ -405,7 +413,7 @@ models['uk-comet'] = { family: 'uk-cromwell', real: true, paint: { ...GREEN, tri
   rig.add('body', null, k => {
     const id = cometHull(k); cometGuards(k); cometFront(k); cometNose(k); cometDeck(k); id.back = cometStern(k)
     const N = (x, fn) => A.on(k, [x, 1.27, 4.445], [0, -.08, 1], fn); N(-.68, () => serial(k, '52', .24, { on: id.nose, back: 'panel' })); N(0, () => serial(k, 'T335049', .14, { on: id.nose })); N(.68, () => chargingBull(k, .5, { on: id.nose }))
-    A.on(k, [0, 2.54, C.back - .062], [0, 0, -1], () => serial(k, 'T335049', .16, { on: id.back })); A.on(k, [-.84, 2.32, C.back - .062], [0, 0, -1], () => serial(k, '52', .22, { on: id.back, back: 'panel' }))
+    const B = (x, y, fn) => A.on(k, [x, y, C.back - .062], [0, 0, -1], fn); B(.15, 2.53, () => serial(k, 'T335049', .15, { on: id.back })); B(.6, 1.93, () => chargingBull(k, .46, { on: id.back })); B(-.6, 1.93, () => serial(k, '52', .19, { on: id.back, back: 'panel' }))
     k.at(2.16, C.guard, -1.9, () => A.tool(k, 'shovel', .7)); k.at(-2.16, C.guard, -1.9, () => A.tool(k, 'pick', .7)); k.at(-2.0, C.guard, -3.5, () => A.tool(k, 'bar', .7))
   })
   const tur = rig.node(null, [0, C.roof + .06, 0])
@@ -419,7 +427,7 @@ models['uk-comet'] = { family: 'uk-cromwell', real: true, paint: { ...GREEN, tri
 // ================================================================ the Centaur with the anti-aircraft turret
 // The hull of the Cromwell with flat front fenders, no machine gun and boxes that differ left and right. From the maker's photographs of the Mk I and Mk II.
 /** The big wheel with the first tyre: a ring of round holes through the rubber. */
-export function holedWheel(k, r, o) { cruiserWheel(k, r, o); const h = (o?.w ?? .64) / 2; k.one(() => ring(28, t => k.at(h - .008, Math.cos(t) * (r - .05), Math.sin(t) * (r - .05), () => lx(k, [[.033, .004], [0, .004]], { n: 6, m: 'ink' })))) }
+export function holedWheel(k, r, o) { cruiserWheel(k, r, o); const h = (o?.w ?? .64) / 2; k.one(() => ring(30, t => k.at(h - .008, Math.cos(t) * (r - .05), Math.sin(t) * (r - .05), () => lx(k, [[.033, .004], [0, .004]], { n: 6, m: 'ink' })))) }
 /** Level guards with flat fenders: a crease, a steep front plate, a side plate with a pressed rib that hangs low in front and behind. */
 export function flatGuards(k) {
   const G = GUARD, F = [[2.4, G], [3.96, G], [4.5, 1.88], [4.78, 1.36]], R = [[-4.8, G], [-5.3, 1.86], [-6.02, 1.3]], X = 2.5
@@ -445,7 +453,7 @@ export function blankFront(k) {
     k.lathe([[.27, .03], [.3, .03], [.31, .012], [.34, .01]], { n: 20, hi: [0] }); k.lathe([[.27, .025], [0, .012]], { n: 20, m: 'ink' }); k.at(-.06, .02, .02, () => A.brick(k, .12, .03, .3, { m: 'frame' })); k.at(.37, .05, 0, () => { A.brick(k, .09, .1, .68); k.at(.02, .06, -.36, () => k.rod(.045, .72, { axis: 'z', n: 7 })) })
     k.at(.74, .06, 0, () => { k.lathe([[.31, 0], [.31, .13], [.28, .15], [.25, .11], [0, .11]], { n: 22, hi: [2] }); k.at(0, .15, -.01, () => { A.brick(k, .4, .1, .22); k.at(0, .055, 0, () => A.brick(k, .26, .01, .07, { m: 'ink' })) }); k.one(() => { for (const z of [.19, -.2]) k.at(0, .12, z, () => A.brick(k, .22, .05, .05)) }); for (const z of [.13, -.13]) k.at(-.29, .06, z, () => A.brick(k, .2, .08, .1)) })
   })
-  A.on(k, [.46, 2.2, 3.15], [0, 0, 1], () => { k.lathe([[.345, 0], [.345, .045], [.33, .055], [0, .055]], { n: 26, hi: [1] }); k.one(() => ring(6, a => k.at(Math.sin(a) * .28, .055, Math.cos(a) * .28, () => k.lathe([[.03, 0], [0, .025]], { n: 6 })), PI / 6)) })
+  A.on(k, [.46, 2.2, 3.15], [0, 0, 1], () => { k.lathe([[.365, 0], [.365, .045], [.35, .055], [0, .055]], { n: 26, hi: [1] }); k.one(() => ring(6, a => k.at(Math.sin(a) * .28, .055, Math.cos(a) * .28, () => k.lathe([[.03, 0], [0, .025]], { n: 6 })), PI / 6)) })
   for (const x of [-1.02, -.56]) k.at(x, ROOF, 2.88, () => { k.lathe([[.17, 0], [.17, .1], [.14, .12], [.14, .15], [.1, .15]], { n: 14, hi: [1] }); k.lathe([[.1, .13], [0, .13]], { n: 10, m: 'ink' }); k.at(0, .14, 0, () => A.brick(k, .14, .1, .12, { m: 'frame' })) })
   k.at(.02, ROOF, 2.82, () => k.lathe([[.22, 0], [.22, .05], [.31, .06], [.31, .1], [.2, .15], [0, .165]], { n: 20, hi: [3] })); k.at(-.76, ROOF, 2.3, () => { k.plate(rect(.94, .68, .05), .04, { b: .015 }); for (const s of [1, -1]) k.at(s * .23, .04, 0, () => { k.plate(rect(.43, .6, .04), .05, { b: .02 }); k.at(0, .05, .1, () => A.handle(k, .2, .07)) }) }); k.at(.66, ROOF, 2.3, () => { k.plate(rect(.8, .6, .05), .05, { b: .02 }); k.at(0, .05, 0, () => A.handle(k, .22, .08)) })
   A.on(k, [HALF, 2.26, 2.32], [1, 0, 0], () => {

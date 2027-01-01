@@ -7,7 +7,7 @@ import { Matrix4, ShapeUtils, Vector2, Vector3 } from 'three'
 import { SLOTS, rect } from '../../shape.js'
 import { cross, dot, lerp, mean, sub, unit } from '../../forms.js'
 import { wheels } from '../../frames.js'
-import { M, gear } from './armour.js'
+import { M, gear, gun34 } from './armour.js'
 
 const PI = Math.PI, V = a => new Vector3(...a), add = (a, b, s = 1) => a.map((x, i) => x + b[i] * s)
 const ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -96,7 +96,7 @@ export function painted(k, id, fn) { if (id === undefined || k.held) return fn()
 /** White letters and figures from a stencil, h high: on a surface it is read with +Z up. text: 0-9, U S A W H N and -. on: the id of the panel below it, so that no line is drawn around the signs. */
 export function stencil(k, text, h = .11, { m = 'accent', gap = .2, on } = {}) {
   // each sign from strokes on a field 2 wide and 4 high
-  const S = { 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-22-20-00', 6: '24-04-00-20-22-02', 7: '04-24-10', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', U: '04-00-20-24', S: '24-04-02-22-20-00', A: '00-04-24-20 02-22', W: '04-00-20-24 10-13', H: '00-04 24-20 02-22', N: '00-04-20-24', '-': '02-22' }
+  const S = { 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', U: '04-00-20-24', S: '24-04-02-22-20-00', A: '00-04-24-20 02-22', W: '04-00-20-24 10-13', H: '00-04 24-20 02-22', N: '00-04-20-24', '-': '02-22' }
   const u = h / 4, w = h * .16, all = [...text], wide = all.length * (2 + gap * 4) * u, way = k.m.determinant() < 0 ? -1 : 1 // it reads right on a mirrored side too
   painted(k, on, () => k.one(() => { begin(k, m); all.forEach((c, i) => { const x0 = wide / 2 - (i + .2) * (2 + gap * 4) * u - gap * u; for (const line of (S[c] ?? '').split(' ')) { const P = line.split('-').filter(Boolean).map(q => [(x0 - q[0] * u) * way, .004, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const d = unit(sub(P[j + 1], P[j])), s = [d[2] * w / 2, 0, -d[0] * w / 2], a = add(P[j], d, -w / 2), b = add(P[j + 1], d, w / 2); face(k, add(a, s), add(b, s), add(b, s, -1), add(a, s, -1), [0, 1, 0]) } } }) }))
 }
@@ -195,7 +195,7 @@ export const wheelLooks = {
   },
 }
 /**
- * Wheels that turn and steer. at: [[x, z, r, w, y = r]...], x above 0 stands on both sides. look: one of wheelLooks, or (k, r, w). steer: from which z on they steer (default: the front ones).
+ * Wheels that turn and steer. at: [[x, z, r, w]...], x above 0 stands on both sides, and every wheel touches the ground: to lift one, give a node that is higher. look: one of wheelLooks, or (k, r, w). steer: from which z on they steer (default: the front ones).
  * Use it as roll(rig, [[.62, 1.1, .36, .15], [.62, -.93, .36, .15]], wheelLooks.jeep).
  */
 export const roll = (rig, at, look, { steer, node } = {}) => wheels(rig, { at: at.map(a => a.map(v => v * M)), look, steer: steer === undefined ? undefined : steer * M, node })
@@ -373,12 +373,8 @@ export function mg42(k, { drum = true, bipod = true } = {}) {
   turned(k, [[.024, .67], [.024, .7], [.036, .76], [.036, .78], [.014, .78]]); block(k, 0, .075, .18, .012, .035, .03)
   if (drum) k.at(.05, -.01, 0, () => k.lathe([[0, 0], [.075, 0], [.08, .01], [.08, .07], [.07, .08], [0, .08]], { axis: 'x', m: 'frame', n: 14, hi: [2] })); if (bipod) for (const s of [1, -1]) beam(k, [s * .02, -.05, .62], [s * .032, -.07, .28], .014, .02, { m: 'metal' }); return [0, 0, .79]
 }
-/** MG 34: a round jacket with rows of holes, a long thin barrel end. */
-export function mg34(k, { drum = true, bipod = true } = {}) {
-  stockOf(k); block(k, 0, 0, -.08, .055, .075, .36); block(k, 0, .045, -.05, .05, .025, .24); grip(k, -.2); turned(k, [[0, .1], [.034, .1], [.034, .62], [.026, .64], [.016, .66], [.016, .7], [.03, .72], [.034, .77], [.014, .77]], 'frame', 12)
-  k.one(() => { for (let i = 0; i < 7; i++) for (const a of [.4, 1.57, 2.74, -.4, -1.57, -2.74]) k.at(0, 0, .16 + i * .064, () => k.at(0, .0345, 0, () => brick(k, .018, .003, .024, { m: 'ink' })), [0, 0, a + (i % 2) * .3]) })
-  if (drum) k.at(.045, -.01, -.02, () => k.lathe([[0, 0], [.072, 0], [.077, .01], [.077, .07], [0, .075]], { axis: 'x', m: 'frame', n: 14, hi: [2] })); if (bipod) for (const s of [1, -1]) beam(k, [s * .02, -.045, .6], [s * .03, -.065, .26], .013, .02, { m: 'metal' }); return [0, 0, .78]
-}
+/** The MG 34 of armour.js in metres, with its drum and its folded bipod. Returns the muzzle. */
+export const mg34 = (k, { drum = true, bipod = true } = {}) => gun34(k, { drum, bipod })
 /** Browning .30, M1919A4: a square receiver, a jacket with holes, a pistol grip behind. ammo: its box of rounds at the left. */
 export function browning30(k, { ammo = true } = {}) {
   block(k, 0, 0, -.06, .06, .13, .34); block(k, 0, .07, -.02, .055, .02, .2); k.at(0, -.03, -.27, () => box(k, .03, .1, .05, { m: 'frame', b: .01 }), [.25, 0, 0]); block(k, 0, .0, -.24, .03, .05, .04); turned(k, [[0, .11], [.034, .11], [.034, .55], [.026, .57], [.018, .58], [.018, .66], [.012, .66]], 'frame', 12)
@@ -440,8 +436,8 @@ export function trail(k, at, l, open, { r = .055, m = 'main', y1 = .16, eye = tr
 }
 /** A gun shield from its left half: [[x, y, z]...] from the middle, both sides alike, in one or two layers. bend: the x where the plate is folded: give the corners of the inner part and of the wing as two lists. gap: between the layers, 0 for one. */
 export function gunShield(k, parts, { gap = .035, m = 'main', th = .012, back = [0, .8, -3], hi = [] } = {}) { for (const s of [1, -1]) for (const [i, P] of parts.entries()) { const Q = P.map(([x, y, z]) => [x * s, y, z]), o = { m, th, from: back, hi: hi[i] ?? [] }, { n } = panel(k, Q, o); if (gap) { const c = mean(Q); panel(k, Q.map(p => add(add(c, sub(p, c), .985), n, -gap)), { ...o, hi: [] }) } } }
-/** A hand wheel for laying a gun, facing +Y: r large, with its knob. */
-export const handWheel = (k, r = .1, m = 'metal') => { k.lathe([[r - .012, 0], [r, -.012], [r + .012, 0], [r, .012], [r - .012, 0]], { m, n: 18 }); k.one(() => ring(3, a => k.at(0, 0, 0, () => k.at(0, 0, r / 2, () => brick(k, .02, .012, r, { m })), [0, a, 0]))); k.lathe([[0, -.1], [.018, -.1], [.018, .02], [0, .02]], { m, n: 8 }); k.at(0, 0, r, () => k.lathe([[.012, 0], [.016, .05], [0, .055]], { m: 'trim', n: 8 })) }
+/** A hand wheel for laying a gun, facing +Y: r large, with its knob. spokes: how many it has (most wheels of the time have 3 or 4). */
+export const handWheel = (k, r = .1, m = 'metal', spokes = 3) => { k.lathe([[r - .012, 0], [r, -.012], [r + .012, 0], [r, .012], [r - .012, 0]], { m, n: 18 }); k.one(() => ring(spokes, a => k.at(0, 0, 0, () => k.at(0, 0, r / 2, () => brick(k, .02, .012, r, { m })), [0, a, 0]))); k.lathe([[0, -.1], [.018, -.1], [.018, .02], [0, .02]], { m, n: 8 }); k.at(0, 0, r, () => k.lathe([[.012, 0], [.016, .05], [0, .055]], { m: 'trim', n: 8 })) }
 /** The telescope of an anti-tank gun on its arm: it looks to +Z. */
 export const gunSight = (k, m = 'frame') => { box(k, .05, .09, .1, { m, b: .012 }); k.at(0, .05, -.12, () => k.lathe([[0, 0], [.022, 0], [.026, .03], [.026, .22], [.034, .25], [.034, .32], [0, .32]], { axis: 'z', m, n: 10, hi: [4] })); k.at(0, .05, .201, () => k.lathe([[.026, 0], [0, .004]], { axis: 'z', m: 'glass', n: 10 })) }
 export { M }

@@ -71,7 +71,7 @@ models['su-inf-rifleman-1941'] = {
   paint: { main: '#978a5f', panel: '#6f6b48', trim: '#86142a', frame: '#5f3b27', metal: '#34322e', rubber: '#766a58', glow: '#7d1229', accent: '#d8a581', ink: '#15120f', glass: '#efece2' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.21, .52, .8], rot: [-.22, .34, .01], right: [-1.4, -1.6, -1], left: [.8, -.7, -.3] }, bones: { hip: [.54, 4.92], waist: 5.82, foot: [.8, 1.5, -1.25], bow: .2, chest: .55 }, look: .16,
-    gun: held(mosin, { bar: [-.08, .78, .62], back: [-.99, -.11, 0] }, { back: [-.37, -.93, 0] }), gunOptions: { bayonet: true, sag: 11, strap: 'panel' }, coat: tunic35({ arm: 'trim' }), legs: sharovary({ wear: 'puttees', wrap: 'panel' }),
+    gun: held(mosin, { bar: [-.08, .78, .62], back: [-.99, -.11, 0] }, { back: [-.37, -.93, 0] }), gunOptions: { bayonet: true, sag: 11, strap: 'panel' }, coat: tunic35({ arm: 'trim', step: [.16, -.06] }), legs: sharovary({ wear: 'puttees', wrap: 'panel' }),
     head(k) { face(k, { who: 'c', beard: .6 }); pilotka(k, { star: 'trim' }) },
     belt(k, S) { belt(k, S); riflePouches(k, S); maskBag(k, S); flask(k, S, { at: -.4 }); spade(k, S, { at: -.27 }); breadBag(k, S, { at: .46 }) },
     chest(k, S) { maskBand(k, S); coatRoll(k, S, { m: 'rubber', r: 6.8 }) },

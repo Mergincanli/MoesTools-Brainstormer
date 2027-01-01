@@ -4,7 +4,7 @@ import { Euler, Quaternion, Vector3 } from 'three'
 import { SLOTS } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
-import { BELT, around, cuffed, hand, hang, helmets, trousers, wraps } from './people.js'
+import { BELT, around, bentLimb, cuffed, draped, dyed, flex, hand, hang, helmets, sleeveEnd, trousers, wraps } from './people.js'
 import { brotbeutel, cap43, feldflasche, gunnersBox, helmetBand, koppel, maskStrap, maskTin, pistolHolster, riflePouch, shortSpade, tiredFace, tunic, yStraps } from './de-dress.js'
 
 export const models = {}
@@ -19,73 +19,40 @@ const bend = (a, b, l1, l2, pole) => { const d = sub(b, a), n = unit(d), l = Mat
 const kneel = (hip, h, { down: [x, z], shin: [u, w] = [-x, -z], dug = false }, dir) => { const d = unit(dir([x, 0, z])), e = unit(dir([u, 0, w])), g = v => v / MAN, y = Math.min(h - g(.075), 2.33), mid = add(add(hip, d, Math.sqrt(2.34 ** 2 - y * y)), [0, -1, 0], y), up = g(dug ? .16 : .04), end = add(add(mid, e, Math.sqrt(2.16 ** 2 - up * up)), [0, up, 0]); return { mid, end, front: unit(add(d, [0, -1, 0], .6)), toe: dug ? unit(add([0, -1, 0], e, -.1)) : unit(add(e, [0, -.12, 0])) } }
 /** Leaves out triangles without a surface, as at the tip of a turned shape. */
 export const spare = k => { if (!k.spare) { const tri = k.tri; k.spare = true; k.tri = function (a, b, c, ...o) { const n = cross(sub(b, a), sub(c, a)); return n[0] * n[0] + n[1] * n[1] + n[2] * n[2] < 1e-14 ? undefined : tri.call(this, a, b, c, ...o) } } return k }
-// His body bends: his back, his knees and elbows are round, and his coat lies on his lap.
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
-/** Runs fn and then moves every corner that it drew: f takes a place [x, y, z] of this frame to its new place. gone(p): corners whose triangles are left out, because nobody can see them. */
-export function warp(k, fn, f, gone) {
-  const end = () => k.lathe([[0, 0], [0, 0]]), was = {}, V = (a, i) => new Vector3(a[i], a[i + 1], a[i + 2]); end(); for (const [n, s] of Object.entries(k.subs)) was[n] = s.p.length; fn(); end()
-  const m = k.m.clone(), inv = m.clone().invert(), out = m.clone().invert().transpose(), back = m.clone().transpose(), turned = (v, q) => { const e = q.elements; return new Vector3(e[0] * v.x + e[4] * v.y + e[8] * v.z, e[1] * v.x + e[5] * v.y + e[9] * v.z, e[2] * v.x + e[6] * v.y + e[10] * v.z) }, d = 2e-3
-  for (const [n, s] of Object.entries(k.subs)) {
-    const from = was[n] ?? 0; let w = from
-    for (let t = from; t < s.p.length; t += 9) {
-      const P = [0, 3, 6].map(q => V(s.p, t + q).applyMatrix4(inv).toArray()); if (gone && P.some(gone)) continue
-      P.forEach((p, q) => {
-        const i = t + q * 3, o = f(p), J = [[d, 0, 0], [0, d, 0], [0, 0, d]].map(e => sub(f(add(p, e)), o)), C = [cross(J[1], J[2]), cross(J[2], J[0]), cross(J[0], J[1])], to = (a, j) => { const v = turned(V(a, i), back), r = turned(new Vector3(...[0, 1, 2].map(x => v.x * C[0][x] + v.y * C[1][x] + v.z * C[2][x])), out).normalize(); a[j] = r.x; a[j + 1] = r.y; a[j + 2] = r.z }
-        const j = w + q * 3, r = new Vector3(...o).applyMatrix4(m), same = s.k[i] === s.n[i] && s.k[i + 1] === s.n[i + 1] && s.k[i + 2] === s.n[i + 2]; to(s.n, j); if (same) for (let x = 0; x < 3; x++) s.k[j + x] = s.n[j + x]; else to(s.k, j)
-        s.p[j] = r.x; s.p[j + 1] = r.y; s.p[j + 2] = r.z; if (j !== i) { for (let x = 0; x < 3; x++) s.i[j + x] = s.i[i + x]; s.w[j / 3] = s.w[i / 3] }
-      }); w += 9
-    }
-    for (const a of [s.p, s.n, s.k, s.i]) a.length = w; s.w.length = w / 3
-  }
-  end()
-}
 /** Tells the paint that these are people, as soldier() does: a finer line, and no scratches of worn steel. */
 export const people = (k, fn) => { const own = Object.hasOwn(k, 'tri'), was = k.tri; k.tri = function (a, b, c, n, ink, hi) { return was.call(this, a, b, c, n, ink, hi > .2 && hi < .9 ? hi : hi ? .8 : .3) }; try { fn() } finally { if (own) k.tri = was; else delete k.tri } }
-/** How a limb with its joint at the depth l bends there by a radians, so that the skin stays whole. */
-const knee = (l, a, r = .44) => ([x, y, z]) => { const t = -y - l, q = a * ease(t, -r, r), c = Math.cos(q), s = Math.sin(q), h = y + l; return [x, h * c - z * s - l, h * s + z * c] }
 /**
  * A man who sits, kneels, squats, lies or rides, in metres (inside real). at: the middle between his hips, turn: which way he looks (0: forward, above 0 to his left).
  * tip, roll: how far his hips lean forward (below 0: he sits back, PI / 2: he lies on his belly) and over to his right; lean, side, twist: the same for his breast, and how far it turns to his left: the back bends evenly from one to the other. look, nod, tilt: his head, to his left, down and over to his right; it does not follow the chest.
  * legs: [left, right], each { at: the ankle (.106 over the ground on a flat foot), knee: the way the knee points, toe: the way the toes point }, or for a knee on the ground { down: [x, z] the way the thigh goes, shin: [x, z] the way the shin goes behind it (default: back), dug: the toes stand in the ground }. shoe: false, shin: false leave out what nobody sees inside a vehicle.
  * arms: [left, right], each { at, bar, back, elbow, r, way, glove }: the middle of what the hand holds, the way of that bar, the way the back of the hand looks (without it the hand goes on in the line of the forearm), where the elbow goes, how thick the bar is in centimetres, way: of hand(); shrug: how far that shoulder comes forward. A hand out of reach pulls its shoulder along, and then falls short. The wrist bends and the end of the sleeve turns to the hand by themselves.
- * floor: how high the ground or the seat is under him, in metres: his coat spreads out on it. lap: how much of the skirt of the coat is left over (1: all). soft: false for a coat that is not bent over the thighs.
+ * floor: how high the ground or the seat is under him, in metres: his coat spreads out on it. bare: false leaves out the seat of his trousers, under a long coat.
  * coat, trousers: from people.js, head(k), belt(k, S), chest(k, S), back(k, S): as for soldier(). glove: the colour of the hands. gear(k): what lies beside his hips, in metres around the middle between them, turned with him.
  */
-export function figure(k, { at, turn = 0, tip = 0, roll = 0, lean = .1, side = 0, twist = 0, look = 0, nod = 0, tilt = 0, legs, arms, coat: C, trousers: L, head, glove = 'accent', belt, chest, back, gear, floor = null, lap = .86, soft = true, bare = true }) {
+export function figure(k, { at, turn = 0, tip = 0, roll = 0, lean = .1, side = 0, twist = 0, look = 0, nod = 0, tilt = 0, legs, arms, coat: C, trousers: L, head, glove = 'accent', belt, chest, back, gear, floor = null, bare = true }) {
   spare(k)
   const c0 = Math.cos(turn), n0 = Math.sin(turn), dir = ([x, y, z]) => [x * c0 - z * n0, y, x * n0 + z * c0], own = p => dir(sub(p, at)).map(v => v / MAN), quat = (x, y, z) => new Quaternion().setFromEuler(new Euler(x, y, z, 'YXZ')), by = (q, v) => new Vector3(...v).applyQuaternion(q).toArray()
   const Qp = quat(tip, 0, roll), Qc = quat(lean, 0, side).multiply(quat(0, twist, 0)), waist = by(Qp, [0, .9, 0])
   // the way of his back: a frame for every height above the belt
   const N = 40, H = 2.8, spine = []; { let c = waist; for (let i = 0; i <= N; i++) { const q = Qp.clone().slerp(Qc, ease(i / N * H, -.15, 1.75)); if (i) c = add(c, by(Qp.clone().slerp(Qc, ease((i - .5) / N * H, -.15, 1.75)), [0, H / N, 0])); spine.push({ c, x: by(q, [1, 0, 0]), y: by(q, [0, 1, 0]), z: by(q, [0, 0, 1]) }) } }
   const up = ([x, y, z]) => { const u = clamp(y / H * N, 0, N - 1e-6), i = Math.floor(u), t = u - i, a = spine[i], b = spine[i + 1], e = y < 0 ? y : 0; return [0, 1, 2].map(j => lerp(a.c[j], b.c[j], t) + lerp(a.x[j], b.x[j], t) * x + lerp(a.z[j], b.z[j], t) * z + a.y[j] * e) }
-  const bent = (a, J, l1, l2, s, one, two, gone, end) => { const y1 = unit(sub(a, J.mid)), y2 = unit(sub(J.mid, J.end)), off = add(y2, y1, -dot(y1, y2)); put(k, a, y1, () => k.at(0, 0, 0, () => warp(k, () => { one(); k.at(0, -l1, 0, two) }, (j => (end ? p => j(end(p, y1, y2, Math.hypot(...off) > .2 ? off : J.front)) : j))(knee(l1, Math.acos(clamp(dot(y1, y2), -1, 1)))), gone), [0, 0, 0], [s, 1, 1]), Math.hypot(...off) > .2 ? off : J.front) }
   people(k, () => k.at(...at, () => {
-    const D = [], hips = [1, -1].map(s => by(Qp, [s * .52, 0, .05])), Js = legs.map((F, i) => { const J = F.down ? kneel(hips[i], at[1] / MAN - (F.on ?? 0) / MAN, F, dir) : bend(hips[i], own(F.at), 2.34, 2.16, dir(F.knee)); D[i] = by(Qp.clone().invert(), unit(sub(J.mid, hips[i]))); return J })
-    // the skirt of his coat: in front it goes along the thighs, behind it hangs down or lies on the seat
-    const low = floor === null ? -99 : (floor - at[1]) / MAN + .04
-    const lie = p => {
-      const [x, y, z] = p, r = Math.max(0, -y - .2), m = ease(x, -.42, .42), d = unit(D[0].map((v, j) => lerp(D[1][j], v, m))), flex = Math.acos(clamp(-d[1], -1, 1)), w = ease(z, -.05, .62) * ease(flex, .1, .5); let q = p
-      if (w > 0 && r > 0) { const zh = .73 * Math.max(0, 1 - Math.abs(x / 1.02) ** 2.3) ** .43, l = r * lap, bow = .34, a = clamp(l / bow, 0, 1), f1 = a * a / 2 * bow, f2 = Math.min(l, bow) - f1, rest = Math.max(0, l - bow), g = ease(l, 0, bow), o = (z - zh) * .8, nrm = unit(add([0, 0, 1 - g], add([0, 1, 0], d, -d[1]), g)); q = [x + d[0] * (f1 + rest), -.2 - f2 + d[1] * (f1 + rest), zh + d[2] * (f1 + rest)]; q = add(q, nrm, o); q = p.map((v, j) => lerp(v, q[j], w)) }
-      // nothing goes into a thigh
-      for (const i of [0, 1]) { const b = [i ? -.52 : .52, -.9, .05], v = sub(q, b), t = clamp(dot(v, D[i]), 0, 2.34), n = sub(v, D[i].map(e => e * t)), l = Math.hypot(...n), R0 = lerp(.6, .46, t / 2.34), R1 = R0 + .22; if (l < R1 && l > 1e-4 && flex > .15) q = add(q, n, ((R0 + l / R1 * (R1 - R0)) / l - 1) * ease(-y, .22, .6)) }
-      const g = by(Qp, add(q, [0, .9, 0])); if (g[1] < low + .25) { const lost = low + .25 - g[1], e = .25 * Math.exp(-lost / .25), a = Math.atan2(g[0], g[2] + .3); return [g[0] + Math.sin(a) * lost * .8, low + e, g[2] + Math.cos(a) * lost * .8] } return g
-    }
-    let S; const axis = ([x, y, z]) => Math.abs(x) < .03 && Math.abs(z - .02) < .05 && y < -.3
-    if (soft) warp(k, () => { S = C.pelvis(k) }, lie, axis); else k.at(...waist, () => { S = C.pelvis(k) }, [tip, 0, roll])
-    k.at(...waist, () => { if (!soft || bare) L.seat(k); belt?.(k, S) }, [tip, 0, roll])
-    warp(k, () => { const T = C.torso(k); chest?.(k, T); back?.(k, T) }, up, ([x, y, z]) => y < -.02 && Math.abs(x) < .03 && Math.abs(z) < .05)
+    const hips = [1, -1].map(s => by(Qp, [s * .52, 0, .05])), Js = legs.map((F, i) => (F.down ? kneel(hips[i], at[1] / MAN - (F.on ?? 0) / MAN, F, dir) : bend(hips[i], own(F.at), 2.34, 2.16, dir(F.knee)))), Qi = Qp.clone().invert(), low = p => by(Qi, sub(p, waist))
+    k.at(...waist, () => { const S = draped(k, C, L, { legs: Js.map((J, i) => ({ s: i ? -1 : 1, hip: low(hips[i]), mid: low(J.mid), end: low(J.end) })), down: by(Qi, [0, -1, 0]), floor: floor === null ? null : waist[1] + (at[1] - floor) / MAN, seat: bare }); belt?.(k, S) }, [tip, 0, roll])
+    flex(k, up, () => { const T = C.torso(k); chest?.(k, T); back?.(k, T) }, (...P) => P.some(([x, y, z]) => y < -.02 && Math.abs(x) < .03 && Math.abs(z) < .05))
     k.neck = { at: up([0, 2.03, -.02]), up: unit(sub(up([0, 2.4, 0]), up([0, 2, 0]))), front: unit(sub(up([0, 2.03, .3]), up([0, 2.03, 0]))), m: k.m.clone() }; try { k.at(...up([0, 2.48, .08]), () => head(k), [nod, look, tilt]) } finally { k.neck = undefined }
     for (const [i, s] of [[0, 1], [1, -1]]) {
-      const F = legs[i], J = Js[i], f = F.down ? J.toe : unit(dir(F.toe)), shin = sub(J.mid, J.end), mid = ([x, , z]) => Math.abs(x) < .02 && Math.abs(z) < .07
-      bent(hips[i], J, 2.34, 2.16, s, () => L.thigh(k, 2.34, s), () => F.shin !== false && L.shin(k, 2.16, s), p => mid(p) || (soft && p[1] > -.02 && p[1] < 0 && false))
+      const F = legs[i], J = Js[i], f = F.down ? J.toe : unit(dir(F.toe)), shin = sub(J.mid, J.end)
+      bentLimb(k, { a: hips[i], ...J }, 2.34, s, () => L.thigh(k, 2.34, s), () => F.shin !== false && L.shin(k, 2.16, s))
       if (F.shoe !== false) { const y = unit(add(shin, f, -dot(shin, f))); k.shin = [0, dot(unit(shin), y), dot(unit(shin), f)]; try { put(k, J.end, y, () => k.at(0, 0, 0, () => L.boot(k), [0, 0, 0], [s, 1, 1]), f) } finally { k.shin = undefined } }
       const G = arms[i], y = unit(dir(G.bar)); let sh = up([s * 1.0, 1.83, -.02 + (G.shrug ?? 0)]), x, z, w, A; const pole = dir(G.elbow ?? [s * .8, -.7, -.5]), wrist = () => { w = add(add(own(G.at), z, -.55), x, s * .12) }, reach = () => { const far = Math.hypot(...sub(w, sh)) - 3.1; return bend(far > 0 ? add(sh, unit(sub(w, sh)), Math.min(.42, far)) : sh, w, 1.68, 1.5, pole) }
       if (G.back) { const b = dir(G.back); x = unit(add(b, y, -dot(b, y))).map(v => v * s); z = cross(x, y); wrist(); A = reach() } else { let v = sub(own(G.at), sh); for (let n = 0; n < 5; n++) { z = unit(add(v, y, -dot(v, y))); x = cross(y, z); wrist(); A = reach(); v = sub(A.end, A.mid) } }
       const far = Math.hypot(...sub(w, sh)) - 3.1; if (far > 0) sh = add(sh, unit(sub(w, sh)), Math.min(.42, far))
-      const bow = 1 - clamp(dot(unit(sub(A.mid, sh)), unit(sub(A.end, A.mid))), 0, 1), q = .25 + .75 * Math.min(1, bow * 1.3); 
+      const bow = 1 - clamp(dot(unit(sub(A.mid, sh)), unit(sub(A.end, A.mid))), 0, 1), q = .25 + .75 * Math.min(1, bow * 1.3)
       // the end of the sleeve turns to the hand, the hand bends to the forearm
-      let skin = false; const w3 = q => q * q * (3 - 2 * q), cuffTo = ([x0, y0, z0], y1, y2, f0) => { const e = w3(clamp((-y0 - 2.68) / .44, 0, 1)); if (!e || G.bare) return [x0, y0, z0]; const z1 = unit(add(f0, y1, -dot(f0, y1))), c = dot(y1, y2), n = Math.hypot(...add(y2, y1, -c)), z2 = add(z1.map(v => v * c), y1, -n), x2 = cross(y1, z1), h = [dot(z, x2) * s, dot(z, y2), dot(z, z2)], t = skin ? 1 - .3 * e : 1; return [x0 * t, y0 + e * (.075 * (1 + h[1]) + clamp((h[0] * x0 * t + h[2] * z0 * t) / clamp(1 - h[1], .7, 2), -.16, .16)), z0 * t] }
-      bent(sh, A, 1.68, 1.5, s, () => C.upper(k, 1.68, s, q), () => cuffed(k, 1.5, null, () => { C.fore(k, 1.5, s, q); skin = !!k.bareArm }), mid, cuffTo); k.wrist = { at: A.end, to: unit(sub(A.mid, A.end)), m: k.m.clone() }
+      let skin = false; const fore = () => cuffed(k, 1.5, null, () => { C.fore(k, 1.5, s, q); skin = !!k.bareArm })
+      bentLimb(k, { a: sh, ...A }, 1.68, s, () => C.upper(k, 1.68, s, q), (k, way) => (G.bare ? fore() : flex(k, sleeveEnd(1.5, way(z), () => skin), fore))); k.wrist = { at: A.end, to: unit(sub(A.mid, A.end)), m: k.m.clone() }
       if (!G.bare) put(k, add(add(A.end, z, .55), x, -s * .12), y, () => k.at(0, 0, 0, () => hand(k, { m: G.glove ?? glove, bar: G.r ?? 1.9, ...(G.way ? { way: G.way } : {}) }), [0, 0, 0], [s, 1, 1]), z); k.wrist = undefined
     }
     if (gear) k.at(0, 0, 0, () => gear(k), [0, 0, 0], 1 / MAN)
@@ -160,15 +127,15 @@ export const inSlots = (k, map, fn) => { const own = Object.hasOwn(k, 'tri'), wa
 export const beside = (k, at, rot, fn) => k.at(...at, () => fn(k), rot, .01)
 /**
  * What a German of the later war wears at his weapon: tunic() of de-dress.js, the face of a tired man, helmet, belt and straps. Give it to figure() with a posture.
- * year, rank, rolled, coat: the blouse. boots: 'gaiters' or 'boots'. who, beard, tired, moustache: his face. dress(k, H): what is on the helmet. ammo: 'mg' (the box of the gunner and the pistol), 'pistol', 'rifle' or null. hung: false leaves out what hangs on the belt behind: bread bag, bottle, mask and spade.
+ * year, rank, rolled, coat: the blouse. boots: 'gaiters' or 'boots'. who, beard, tired, moustache: his face. dress(k, H): what is on the helmet. ammo: 'mg' (the box of the gunner and the pistol), 'pistol', 'rifle' or null. pistol: { at, off, swing, turn } of its holster, further back over a raised thigh. hung: false leaves out what hangs on the belt behind: bread bag, bottle, mask and spade.
  */
-export const landser = ({ year = 43, rank = 0, rolled = false, coat = {}, boots = 'gaiters', web = 'panel', who = 'a', beard = .6, tired = 1, moustache = false, hair = 'frame', helmet: H = {}, cap = false, dress, ammo = 'pistol', straps = true, sling = false, hung = {}, more = {}, ...posture }) => {
+export const landser = ({ year = 43, rank = 0, rolled = false, coat = {}, boots = 'gaiters', web = 'panel', who = 'a', beard = .6, tired = 1, moustache = false, hair = 'frame', helmet: H = {}, cap = false, dress, ammo = 'pistol', pistol = {}, straps = true, sling = false, hung = {}, more = {}, ...posture }) => {
   const at = (k, S, s, fn, { y = BELT, off = .6, swing = 0, turn = 0 } = {}) => hang(k, S, y, around(S, BELT, s), () => k.at(0, 0, 0, () => fn(k), [swing, 0, 0]), { off, turn }), G = { bag: true, bottle: true, tin: true, spade: true, ...hung }
   return {
     coat: tunic({ year, rank, rolled, piping: 'trim', pipeLight: true, ...coat }), trousers: boots === 'boots' ? trousers({ m: 'main', to: .94, fat: .02, wear: wraps.jackboots({ m: 'metal', y: .92 }), boots: { m: 'metal', cap: false, laces: false } }) : trousers({ m: 'main', to: 1.5, fat: .02, wear: wraps.anklets({ m: web, strap: 'metal' }), boots: { m: 'metal', cap: false } }),
     head: k => { tiredFace(k, { who, beard, tired, moustache, hair }); cap ? cap43(k, { m: 'main' }) : helmets.stahlhelm(k, { m: 'panel', dress, ...H }) },
     belt(k, S) {
-      koppel(k, S); if (ammo === 'mg') at(k, S, -.17, gunnersBox, { swing: -.3 }); if (ammo === 'mg' || ammo === 'pistol') at(k, S, .16, pistolHolster, { swing: -.3 }); if (ammo === 'rifle') riflePouch(k, S)
+      koppel(k, S); if (ammo === 'mg') at(k, S, -.17, gunnersBox, { swing: -.3 }); if (ammo === 'mg' || ammo === 'pistol') at(k, S, pistol.at ?? .16, pistolHolster, { swing: -.3, ...pistol }); if (ammo === 'rifle') riflePouch(k, S)
       if (hung) { if (G.bag) at(k, S, -.4, brotbeutel, { y: BELT - .06, swing: G.swing ?? 0 }); if (G.bottle) at(k, S, -.31, k => feldflasche(k), { y: BELT - .2, off: G.bag ? 3.4 : .6, swing: G.swing ?? 0 }); if (G.tin) at(k, S, .37, k => k.at(-9, 0, 0, () => maskTin(k), [0, .1, .8]), { y: BELT + .1, off: 1.2 }); if (G.spade) at(k, S, .275, k => shortSpade(k, { bayonet: ammo === 'rifle' }), { swing: G.swing ?? 0 }) }
       more.belt?.(k, S)
     },
@@ -181,15 +148,15 @@ export const bombCase = (k, { m = 'trim' } = {}) => { k.at(0, .2, 0, () => { box
 // The 8 cm mortar of 1934 on its square plate with the handle behind: a long smooth tube with two rings at the muzzle, a cross slide with a fluted wheel, a slanted fat handle between two thin legs on saucers. The gunner in the field cap kneels at the sight on its left, the loader in the helmet lets a red-brown bomb into the tube from the right.
 models['de-grw-34-81mm'] = {
   family: 'de-grw-34', real: true,
-  paint: { main: '#767b69', panel: '#626652', trim: '#bd9f5e', frame: '#7a4230', metal: '#38393b', rubber: '#8a7d6c', glow: '#fff0c4', accent: '#d9a986', ink: '#15120f', glass: '#d6e4df' },
+  paint: { main: '#767b69', panel: '#626652', trim: '#bd9f5e', frame: '#7a4230', metal: '#38393b', rubber: '#8a7d6c', glow: '#fff0c4', accent: '#d9a986', ink: '#15120f', glass: '#d6e4df', calm: true },
   paints: { dak: { main: '#a99a6b', panel: '#8d8358', trim: '#c4a873', rubber: '#b39c69' } },
   build(rig) {
     const tur = rig.node(null, [0, 0, 0]), W = GRW, g = rig.add('main', tur, k => real(k, () => grw34(spare(k))))
     rig.add('turret', tur, k => real(k, () => figure(k, landser({
       who: 'b', beard: .8, cap: true, boots: 'boots', straps: false,
-      hung: { spade: false }, at: [.46, .285, -.44], turn: -.42, tip: .2, lean: 1.12, twist: -.05, look: .32, nod: -.05, side: -.1,
+      hung: { spade: false }, pistol: { at: .25, off: 1.6, swing: -.1, turn: .5 }, at: [.46, .285, -.44], turn: -.42, tip: .2, lean: 1.12, twist: -.05, look: .32, nod: -.05, side: -.1,
       legs: [{ at: [.7, .106, .14], knee: [.5, .9, .3], toe: [.05, -.05, 1] }, { down: [.05, 1], shin: [.25, -1], dug: true }],
-      arms: [{ at: add(W.sight, [.05, .03, .0]), bar: [0, 1, 0], elbow: [.7, -1, 0], r: 1.6 }, { at: [.113, .42, .247], bar: [-.29, .48, -.38], elbow: [-.2, -1, -.2], r: 1.2 }],
+      arms: [{ at: add(W.sight, [.05, .03, .0]), bar: [0, 1, 0], elbow: [.74, -.28, .62], r: 1.6 }, { at: [.113, .42, .247], bar: [-.56, .7, -.45], elbow: [.56, -.72, -.4], r: 1.2 }],
     }))))
     const B = add(W.muzzle, W.way, .13)
     rig.add('body', tur, k => real(k, () => {
@@ -197,10 +164,10 @@ models['de-grw-34-81mm'] = {
         who: 'd', beard: .5, rank: 1, dress: helmetBand,
         at: [-.45, .475, -.19], turn: .78, tip: .12, lean: .26, twist: 0, look: .2, nod: .02,
         legs: [{ at: [-.43, .106, .21], knee: [0, .9, .6], toe: [.12, -.05, 1] }, { down: [-.3, 1], shin: [-.45, -1], dug: true }],
-        arms: [{ at: add(B, W.way, .03), bar: W.way, elbow: [.3, -1, .3], r: 3.6 }, { at: add(B, W.way, -.02), bar: W.way, elbow: [-.8, -.8, 0], r: 3.2 }],
+        arms: [{ at: add(B, W.way, .03), bar: [-.28, .92, .26], elbow: [-.8, .6, -.08], r: 3.6 }, { at: add(B, W.way, -.02), bar: [-.17, .87, .46], elbow: [-.32, -.34, .88], r: 3.2 }],
       }))
       put(k, B, W.way, () => mortarBomb(k))
-      k.at(-.95, 0, .22, () => openCase(k, .42, .12, .36, { m: 'trim', inner: 'metal', lid: 1.95, inside: (q, y) => { for (const x of [-.12, 0, .12]) q.at(x, y + .042, 0, () => mortarBomb(q), [PI / 2, 0, 0]); q.at(0, .12, -.18, () => q.at(-.06, -.003, .2, () => brick(q, .17, .003, .12, { m: 'glass' })), [-1.95, 0, 0]) } }), [0, .5, 0])
+      k.at(-.95, 0, .22, () => openCase(k, .42, .12, .36, { m: 'trim', inner: 'metal', lid: 1.95, inside: (q, y) => { for (const x of [-.12, 0, .12]) q.at(x, y + .042, 0, () => mortarBomb(q), [PI / 2, 0, 0]); q.at(0, .12, -.18, () => q.at(-.06, -.003, .2, () => dyed(q, { trim: ['trim', true] }, () => brick(q, .17, .003, .12, { m: 'trim' }))), [-1.95, 0, 0]) } }), [0, .5, 0])
       k.at(-1.2, 0, -.24, () => bombCase(k), [0, 1.0, 0])
     }))
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }

@@ -1,11 +1,12 @@
 // The large machine gun DShK of 1938 on its low mount with two wheels, with its crew. In metres, inside real(): +X is the left of the gun, +Z where it points, y = 0 the ground.
 import { rect } from '../../shape.js'
 import { cross, fin, lerp, sub, unit } from '../../forms.js'
-import { M, beam, bent, box, brick, panel, pipe, put, real } from './rolling.js'
+import { M, beam, bent, box, brick, panel, pipe, put } from './rolling.js'
 import { openCase, spare } from './de-grw-34.js'
+import { dyed } from './people.js'
 import { posed } from './us-mortar.js'
 import { capeRoll, drumPouch, spade, ssh40, tunic43 } from './su-dress.js'
-import { ivan } from './su-maxim.js'
+import { inRed, ivan } from './su-maxim.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)), ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -117,18 +118,18 @@ export function dshkBox(k, { m = 'rubber', steel = 'metal', open = null } = {}) 
 
 // The DShK of 1938 with an anti-aircraft machine-gun company on the Narva front in August 1944, laid at the ground: a long barrel with rings close together, a thin disc and a hollow bulb at its end, a round cover over the feed drum, a low mount on two cast wheels with one high rounded shield, three tubes together as a trail. The sergeant sits on the leaf seat with a hand on each grip and looks along the ladder sight; the loader kneels at the left and carries the heavy belt from its box.
 models['su-dshk-m1938'] = {
-  family: 'su-dshk', real: true, paint: { main: '#978a5f', panel: '#6f6b48', trim: '#a39f8d', frame: '#6b3f26', metal: '#33332f', rubber: '#5a6137', glow: '#7d1229', accent: '#d8a581', ink: '#15120f', glass: '#c4a04e' },
+  family: 'su-dshk', real: true, paint: { main: '#978a5f', panel: '#6f6b48', trim: '#86142a', frame: '#6b3f26', metal: '#33332f', rubber: '#5a6137', glow: '#86142a', accent: '#d8a581', ink: '#15120f', glass: '#c4a04e', calm: true },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = DSHK, BOX = [.46, 0, -.17], g = rig.add('main', tur, k => real(k, () => {
-      dshkMount(spare(k)); k.at(...at([0, 0, 0]), () => dshk(k), [-UP, 0, 0]); dshkBelt(k, [W.feed, add(W.feed, [.07, -.015, 0]), [.2, .49, -.19], [.29, .38, -.18], [.36, .27, -.175], [.4, .185, -.17]])
+    const tur = rig.node(null, [0, 0, 0]), W = DSHK, BOX = [.46, 0, -.17], g = rig.add('main', tur, k => inRed(k, () => {
+      spare(k); dyed(k, { trim: ['metal', true] }, () => { dshkMount(k); k.at(...at([0, 0, 0]), () => dshk(k), [-UP, 0, 0]); dshkBelt(k, [W.feed, add(W.feed, [.07, -.015, 0]), [.2, .49, -.19], [.29, .38, -.18], [.36, .27, -.175], [.4, .185, -.17]]) })
     }))
-    rig.add('turret', tur, k => real(k, () => posed(k, ivan({
+    rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
       who: 'd', beard: .8, coat: tunic43({ white: 'trim', stripes: 3 }), on: [[drumPouch, { at: -.2 }]],
       at: [0, .3, -1.01], tip: .25, lean: 1.05, look: 0, nod: .02,
       legs: [{ foot: [.4, -.4], way: [.45, 1], knee: [1, .9, .1] }, { foot: [-.4, -.36], way: [-.5, 1], knee: [-1, .9, .1] }],
       arms: [1, -1].map(s => ({ at: [s * W.grip[0], W.grip[1], W.grip[2]], bar: W.way, elbow: [s, -.25, .15], r: 1.7 })),
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
         who: 'a', beard: .3, hat: ssh40, coat: tunic43({ white: 'trim' }), on: [[spade, { at: .42 }]], extra(k, S) { capeRoll(k, S) },
         at: [.86, .37, -.32], turn: -1.35, tip: .2, lean: .7, look: -1.3, nod: .25, twist: 0,

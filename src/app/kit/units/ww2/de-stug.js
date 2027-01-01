@@ -4,7 +4,6 @@ import { rect } from '../../shape.js'
 import { cross, dot, lerp, mean, sub, unit } from '../../forms.js'
 import * as A from './armour.js'
 import { plain } from './rolling.js'
-import { serial } from './uk-cromwell.js'
 import { YELLOW, GREY, AFRICA, camo43, gear4, link4, tub4, engine4, fenders4, nose4, engineDeck4, back4, onNose, onChin, wheel4 } from './de-panzer-4.js'
 
 export const models = {}
@@ -36,12 +35,30 @@ export function plates(k, V, F, { b = .045, m = 'main' } = {}) {
 }
 
 // ================================================================ the Panzer III running gear and hull. z = 0 lies .18 in front of the middle of the wheels, the track guards are at y = 2.2
-/** The double road wheel: a dish with eight holes, a small one between each two, and a hub cap. */
-export function wheel3(k, r = .442) {
-  const h = .22, q = r - .095, X = (p, o) => k.lathe(p, { axis: 'x', n: 14, ...o })
-  X([[r - .01, .05], [r, h - .025], [r - .02, h], [q, h]], { m: 'rubber' }); X([[q, -h], [r - .02, -h], [r, -.05]], { m: 'rubber', n: 12 }); X([[0, .05], [r - .02, .05]], { m: 'rubber', n: 6 }); X([[0, -h + .01], [q, -h + .01]], { m: 'frame', n: 7 })
-  k.one(() => X([[q, h - .005], [q * .93, h + .015], [q * .86, h - .03], [q * .42, h - .02], [q * .4, h + .04], [q * .3, h + .07], [q * .28, h + .12], [0, h + .12]], { m: 'main', hi: [0, 4, 6] }))
-  k.one(() => { for (let i = 0; i < 8; i++) { const t = i / 8 * PI * 2; k.at(h - .022, Math.cos(t) * q * .64, Math.sin(t) * q * .64, () => X([[q * .125, 0], [0, .004]], { m: 'ink', n: 6 })); const v = t + PI / 8; k.at(h - .024, Math.cos(v) * q * .72, Math.sin(v) * q * .72, () => X([[q * .052, 0], [0, .004]], { m: 'ink', n: 5 })) } })
+/** The double road wheel: a dish with six holes, a small one between each two, and a round hub cap on a flange with six bolts. spare: also what shows between its two halves when it lies on the deck. */
+export function wheel3(k, r = .442, { spare = false } = {}) {
+  const h = .22, q = r - .088, X = (p, o) => k.lathe(p, { axis: 'x', n: 14, ...o })
+  X([[r - .01, .05], [r, h - .025], [r - .02, h], [q, h]], { m: 'rubber' }); X([[q, -h], [r - .02, -h], [r, -.05], ...(spare ? [[r - .02, -.03], [q, -.03]] : [])], { m: 'rubber', n: 14 }); if (spare) X([[q, -.04], [0, -.04]], { m: 'main', n: 10 }); X([[0, .05], [r - .02, .05]], { m: 'rubber', n: 6 }); X([[0, -h + .01], [q, -h + .01]], { m: 'frame', n: 7 })
+  k.one(() => X([[q, h - .005], [q * .93, h + .015], [q * .84, h - .03], [q * .42, h - .02], [q * .4, h + .035], [q * .27, h + .04], [q * .26, h + .09], [q * .17, h + .125], [0, h + .135]], { m: 'main', hi: [0, 4, 6] }))
+  k.one(() => { for (let i = 0; i < 6; i++) { const t = (i + .25) / 6 * PI * 2; k.at(h - .018, Math.cos(t) * q * .59, Math.sin(t) * q * .59, () => X([[q * .125, 0], [0, .004]], { m: 'ink', n: 8 })); const v = t + PI / 6; k.at(h - .018, Math.cos(v) * q * .62, Math.sin(v) * q * .62, () => X([[q * .052, 0], [0, .004]], { m: 'ink', n: 6 })) } })
+  A.studs(k, 6, q * .335, h + .03, .018)
+}
+/** The drive wheel: six arms that grow wider at both ends, a flange with a ring of twenty bolts around a sunken cover, twelve bolts that hold the toothed ring. */
+function drive3(k, r = .58) {
+  A.spoked(k, r, { x: [.12, .26], rows: [-.18, .2], n: 21, teeth: 21, spokes: 0, hub: .4, rim: .09, bolts: 0, dome: 0, tooth: .08 })
+  const P = [[.45, .18], [.53, .135], [.62, .12], [.71, .14], [.79, .2], [.87, .3]]
+  k.one(() => { for (let i = 0; i < 6; i++) k.at(.16, 0, 0, () => k.at(0, 0, 0, () => k.plate([...P, ...[...P].reverse().map(([y, z]) => [y, -z])].map(([y, z]) => [-y * r, z * r]), .085, { b: .018 }), [0, 0, -PI / 2]), [(i + .5) / 6 * PI * 2, 0, 0]) })
+  k.lathe([[.47 * r, .24], [.46 * r, .33], [.335 * r, .33], [.325 * r, .297], [.05 * r, .305], [.04 * r, .297], [0, .297]], { axis: 'x', n: 20, m: 'main', hi: [1] })
+  A.studs(k, 20, .395 * r, .327, .016); A.studs(k, 12, .935 * r, .258, .015)
+}
+/** The idler: two open rims on a drum with six bolts, eight spokes each that are broad at the drum and thin at the rim; one looks through it. */
+function idler3(k, r = .63) {
+  const H = .205, q = r - .05, X = (p, o) => k.lathe(p, { axis: 'x', m: 'main', ...o })
+  for (const [x, s] of [[.13, 1], [-.14, 0]]) {
+    X([[q, x - .06], [r, x - .06], [r, x + .045], [r - .015, x + .06], [q, x + .06], [q, x - .06]], { n: s ? 22 : 16, hi: [2] })
+    k.one(() => { for (let i = 0; i < 8; i++) k.at(x - .03, 0, 0, () => k.at(0, 0, 0, () => k.plate([[-H + .03, .085], [-.34, .04], [-q - .01, .022], [-q - .01, -.022], [-.34, -.04], [-H + .03, -.085]], .07, { b: s ? .012 : 0 }), [0, 0, -PI / 2]), [(i + .25) / 8 * PI * 2, 0, 0]) })
+  }
+  X([[H, -.2], [H, .17], [H - .02, .2], [.04, .2], [.035, .225], [0, .225]], { n: 14, hi: [1] }); A.studs(k, 6, H * .66, .198, .024)
 }
 /** A return roller with its tyre. */
 const roller3 = (k, r = .26) => { const X = (p, o) => k.lathe(p, { axis: 'x', n: 13, ...o }); X([[r, -.19], [r, .16], [r - .02, .18], [r - .07, .18]], { m: 'rubber' }); X([[r - .07, .175], [r - .085, .13], [r * .42, .14], [r * .4, .22], [0, .23]], { m: 'main', hi: [3] }); X([[0, -.19], [r, -.19]], { m: 'frame', n: 7 }) }
@@ -50,8 +67,8 @@ export const gear3 = (rig, { z = 0, w = .68, wheel = wheel3, rollers = roller3 }
   const at = Array.from({ length: 6 }, (_, i) => 2.25 - i * .972 + z), y = .58
   return A.gear(rig, {
     half: 2.12, w, pitch: .204, in: .05, link: link4, sag: .02, road: [{ at, y, r: .442, look: wheel }],
-    sprocket: { at: [3.6 + z, 1.22], r: .58, look: k => A.spoked(k, .58, { x: [.12, .26], rows: [-.18, .2], n: 15, teeth: 21, spokes: 6, arm: .2, hub: .5, rim: .15, bolts: 8, dome: .09, tooth: .08 }) },
-    idler: { at: [-3.68 + z, 1.2], r: .54, look: k => A.spoked(k, .54, { x: [-.1, .2], spokes: 8, arm: .075, hub: .3, rim: .08, bolts: 6, dome: .12 }) },
+    sprocket: { at: [3.6 + z, 1.22], r: .58, look: drive3 },
+    idler: { at: [-3.66 + z, 1.3], r: .63, look: idler3 },
     rollers: { at: [[2.1 + z, 1.52], [-.2 + z, 1.5], [-1.98 + z, 1.5]], r: .26, look: rollers },
     // the arms of the wheels, their stops, and the dampers at both ends
     still: k => { k.one(() => at.forEach(q => { k.at(-.3, y + .1, q + .22, () => A.brick(k, .12, .16, .56, { m: 'frame' }), [.42, 0, 0]); k.at(-.36, y + .52, q - .08, () => A.brick(k, .14, .2, .14)) })); for (const q of [at[0] + .3, at[5] - .32]) k.at(-.34, y + .28, q, () => k.lathe([[0, 0], [.07, 0], [.07, .34], [.1, .36], [.1, .74], [0, .76]], { n: 8, m: 'main', hi: [2] })) },
@@ -97,7 +114,7 @@ const cover = (k, w, l) => { k.plate(rect(w - .16, l - .16), .07, { m: 'ink', b:
 export function back3(k, { wheels = true } = {}) {
   const D = (x, z, fn) => A.on(k, [x, z > -3.3 ? 2.62 + (z + 1.3) * .03 : 2.56 + (z + 3.3) * .262, z], z > -3.3 ? [0, 1, -.03] : [0, .967, -.253], fn)
   k.mirror(() => { D(.76, -2.35, () => { k.plate(rect(1.4, 1.5, .04), .03, { b: .012 }); k.at(0, .02, -.1, () => cover(k, 1.1, .62)); k.one(() => { for (const z of [-.5, .5]) k.at(.56, .05, z, () => A.brick(k, .22, .05, .12)) }) }); D(.78, -3.86, () => { k.plate(rect(1.36, 1.0, .04), .03, { b: .012 }); if (!wheels) k.at(0, .02, .02, () => cover(k, 1.06, .62)) }) })
-  if (wheels) k.mirror(() => D(.8, -3.86, () => k.at(0, .24, 0, () => { wheel3(k); k.at(-.22, 0, 0, () => k.rod(.05, .3, { axis: 'x', m: 'frame', n: 6 })) }, [0, 0, PI / 2])))
+  if (wheels) k.mirror(() => D(.8, -3.86, () => k.at(0, .24, 0, () => { wheel3(k, .442, { spare: true }); k.at(-.22, 0, 0, () => k.rod(.05, .3, { axis: 'x', m: 'frame', n: 6 })) }, [0, 0, PI / 2])))
   A.on(k, [0, 1.92, -4.64], [0, .34, -.94], () => { k.one(() => { for (const x of [-1.3, -.7, .7, 1.3]) for (const z of [.18, 0, -.18]) k.at(x, .0, z, () => k.lathe([[.04, 0], [0, .045]], { n: 4 })) }); k.at(.98, .02, .06, () => { A.brick(k, .14, .2, .12); k.at(0, .16, 0, () => k.rod(.1, .3, { axis: 'x', n: 10 })) }) })
   k.mirror(() => { k.at(.86, 1.42, -4.52, () => k.lathe([[0, -.5], [.14, -.5], [.17, -.44], [.17, .44], [.14, .5], [0, .5]], { axis: 'x', m: 'frame', n: 11, hi: [1, 3] })); k.at(1.3, 1.1, -4.5, () => A.prism(k, [[.1, .2], [-.24, .1], [-.24, -.1], [.1, -.24]], { w: .1, b: .02 })) })
   k.at(0, 1.2, -4.5, () => { k.box(.5, .5, .26, { b: .03 }); for (const x of [-.1, .1]) k.at(x, 0, -.2, () => A.brick(k, .06, .26, .24)); k.at(-.17, 0, -.24, () => k.rod(.045, .34, { axis: 'x', m: 'metal', n: 6 })) })
@@ -107,7 +124,9 @@ export function deck3(k, { lamps = false } = {}) {
   const F = (x, z, fn, turn = 0) => k.at(x, 2.2, z, fn, [0, turn, 0])
   if (lamps) k.mirror(() => F(2.0, 3.5, () => A.lamp(k, .15, { foot: .2 })))
   F(-2.24, -3.62, () => A.tool(k, 'jack', .95), PI); F(-2.27, .25, () => A.tool(k, 'crank', .9)); F(-2.27, -1.5, () => A.tool(k, 'shovel')); F(-2.06, 2.72, () => A.tool(k, 'block', .8))
-  F(2.06, 2.9, () => A.tool(k, 'extinguisher', .9), .2); F(2.26, 1.3, () => A.tool(k, 'axe', .9)); F(2.27, -.6, () => A.tool(k, 'bar')); F(2.26, -3.2, () => A.tool(k, 'sledge', .9))
+  F(2.3, 1.3, () => A.tool(k, 'axe', .9)); F(2.3, -.6, () => A.tool(k, 'bar')); F(2.3, -2.5, () => A.tool(k, 'sledge', .9)); F(2.28, -3.85, () => A.tool(k, 'extinguisher', .8))
+  // the cable lies along the foot of the casemate, over its front corner, with the eye out in front
+  A.cable(k, [[2.16, 2.25, 3.0], [2.14, 2.25, 2.55], [2.06, 2.27, 2.1], [2.09, 2.38, 1.75], [2.1, 2.4, 1.5], [2.09, 2.28, 1.1], [2.09, 2.25, .5], [2.09, 2.25, -1.2], [2.13, 2.25, -2.0], [2.11, 2.25, -2.8]], { r: .04 })
 }
 /** The thin plates that hang beside it: four on each side, the first and the last cut at a slope. left, right: which ones are there. */
 export function skirts3(k, { left = [0, 1, 2, 3], right = left, x = 2.72 } = {}) {
@@ -180,8 +199,8 @@ export function roof3(k, { shot = false, mg = true, aerials = 1, open = false, s
 
 /** The extra plates of 1943, bolted on the steep plate and the nose of the hull, with their cone-shaped bolts. */
 export function noseBolted3(k) {
-  onSlope3(k, 0, .5, () => { k.plate(rect(2.98, .7), .05, { b: .02 }); k.one(() => { for (const x of [-1.3, -.85, -.4, .4, .85, 1.3]) for (const z of [.24, -.24]) k.at(x, .05, z, () => bolt(k)) }) })
-  onNose3(k, 0, 1.17, () => { k.plate(rect(2.98, .7), .06, { b: .02 }); k.one(() => { for (const x of [-1.15, -.4, .4, 1.15]) k.at(x, .06, .22, () => bolt(k)); for (const x of [-1.3, -.8, -.27, .27, .8, 1.3]) k.at(x, .06, -.25, () => bolt(k)) }) })
+  onSlope3(k, 0, .5, () => { k.plate(rect(2.98, .7), .05, { b: .02 }); k.one(() => { for (const x of [-1.28, -.66, 0, .66, 1.28]) k.at(x, .05, .25, () => bolt(k)); for (const x of [-1.3, -.73, -.23, .23, .73, 1.3]) k.at(x, .05, -.25, () => bolt(k)) }) })
+  onNose3(k, 0, 1.17, () => { k.plate(rect(2.98, .7), .06, { b: .02 }); k.one(() => { for (const x of [-1.37, -.97, -.31, .31, .97, 1.37]) k.at(x, .06, .22, () => bolt(k)); for (const x of [-1.3, -.92, -.55, .55, .92, 1.3]) k.at(x, .06, -.25, () => bolt(k)) }) })
 }
 /** Three tubes for smoke on each side of the casemate, one behind and above the other, beside the boxes at the front (spring 1943). */
 export const smoke3 = k => k.mirror(() => {
@@ -225,27 +244,29 @@ export function top3(rig, { camo = [], paste = false, own = false, y = 0, z = 0,
 export const roofShort3 = (x, z) => 3.3 - Math.max(0, Math.abs(x) - .62) * .158 - Math.max(0, -.35 - z) * .147
 /** A flat plate that stands on edge: its side view P = [[z, y]...], at x0 where z = P[0][0] and at x1 where z = z1; d: how thick, to the outside. */
 const cheek = (k, P, x0, x1, z1, d) => { const X = z => lerp(x0, x1, (P[0][0] - z) / (P[0][0] - z1)), n = P.length, V = [...P.map(([z, y]) => [X(z), y, z]), ...P.map(([z, y]) => [X(z) + d, y, z])]; plates(k, V, [P.map((_, i) => i), P.map((_, i) => i + n), ...P.map((_, i) => [i, (i + 1) % n, (i + 1) % n + n, i + n])], { b: .015 }) }
-/** The bare low room: a box on each side of the gun with a flat sloped roof, two cheeks along the gun, the room behind with its roof in four planes, and the long armoured boxes on both sides. boxes: false leaves those out. */
+/** The bare low room: a box on each side of the gun with a flat sloped roof, two cheeks along the gun, the room behind with its roof in four planes, and the long armoured boxes on both sides. boxes: false leaves those out. Gives back the ids of the side plates (1 left, -1 right), for what is painted on them. */
 export function casemateShort3(k, { boxes = true } = {}) {
-  const H = [[.62, 3.3, 1.15], [1.63, 3.14, 1.15], [.62, 3.3, -.35], [1.63, 3.14, -.35], [.62, 3.143, -1.42], [1.63, 2.983, -1.42], [1.63, 2.2, 1.15], [1.63, 2.2, -1.3]], n = 8, V = [...H, ...H.map(([x, y, z]) => [-x, y, z])], both = f => [f, f.map(i => i + n)]
+  const H = [[.62, 3.3, 1.15], [1.595, 3.14, 1.15], [.62, 3.3, -.35], [1.63, 3.14, -.35], [.62, 3.143, -1.42], [1.63, 2.983, -1.42], [1.595, 2.2, 1.15], [1.63, 2.2, -1.3]], n = 8, V = [...H, ...H.map(([x, y, z]) => [-x, y, z])], side = {}, both = f => [f, f.map(i => i + n)]
   plates(k, V, [[0, 8, 10, 2], [2, 10, 12, 4], ...both([0, 1, 3, 2]), ...both([2, 3, 5, 4]), ...both([1, 6, 7, 5, 3]), [7, 15, 13, 12, 4, 5], [0, 1, 6, 14, 9, 8]])
   for (const [s, a, b] of [[1, .36, .62], [-1, .72, .96]]) {
-    plates(k, [[a, 2.2, 2.42], [1.63, 2.2, 2.42], [1.63, 2.72, 2.37], [a, 2.72, 2.37], [b, 2.2, 1.1], [1.63, 2.2, 1.1], [1.63, 2.93, 1.1], [b, 2.93, 1.1]].map(([x, y, z]) => [x * s, y, z]), [[0, 1, 2, 3], [3, 2, 6, 7], [1, 5, 6, 2], [0, 3, 7, 4]], { b: .035 })
-    k.at(s * 1.6, 0, 0, () => A.prism(k, [[2.415, 2.2], [2.375, 2.745], [1.1, 3.15], [1.1, 2.2]], { w: .075, b: .018 }))
+    plates(k, [[a, 2.2, 2.42], [1.6, 2.2, 2.42], [1.6, 2.72, 2.37], [a, 2.72, 2.37], [b, 2.2, 1.1], [1.595, 2.2, 1.1], [1.595, 2.93, 1.1], [b, 2.93, 1.1]].map(([x, y, z]) => [x * s, y, z]), [[0, 1, 2, 3], [3, 2, 6, 7], [1, 5, 6, 2], [0, 3, 7, 4]], { b: .035 })
+    // the side is one plate from the front to the long box
+    k.at(s * 1.608, 0, 0, () => A.prism(k, [[2.415, 2.2], [2.375, 2.745], [1.1, 3.13], [.83, 3.13], [.83, 2.2]], { w: .1, b: .018 })); side[s] = k.piece
     cheek(k, [[2.36, 2.2], [2.36, 2.75], [1.95, 3.07], [1.12, 3.26], [1.12, 2.2]], s * a, s * b, 1.12, s * .075)
     if (boxes) plates(k, [[1.6, 2.25, .85], [2.13, 2.25, .85], [2.13, 2.95, .85], [1.6, 3.0, .85], [1.6, 2.25, -1.32], [2.13, 2.25, -1.32], [2.13, 2.95, -1.32], [1.6, 3.0, -1.32]].map(([x, y, z]) => [x * s, y, z]), [[0, 1, 2, 3], [4, 5, 6, 7], [1, 5, 6, 2], [3, 2, 6, 7]], { b: .035 })
   }
   plain(k, () => { k.at(-.18, 2.215, 1.8, () => A.brick(k, .98, .03, 1.2, { m: 'frame' })); A.on(k, [-.17, 2.72, 1.16], [0, 0, 1], () => k.plate([[-.62, -.45], [-.76, .42], [.76, .42], [.62, -.45]], .02, { m: 'ink', b: 0 })) })
+  return side
 }
 /** Its walls for A.onWall: the outer side of the long box, the side wall before it. */
-export const boxWall3 = (s = 1) => [[2.13 * s, 2.25, .85], [2.13 * s, 2.25, -1.32], [2.13 * s, 2.95, -1.32], [2.13 * s, 2.95, .85]], sideShort3 = (s = 1) => [[1.64 * s, 2.2, 2.4], [1.64 * s, 2.2, .85], [1.64 * s, 2.72, .85], [1.64 * s, 2.72, 2.4]]
-/** What is on it: the driver's flap with its slot and the two eye holes above it, the small flap on the left, hooks, two double hatches, the cover and the head of the gun sight, rows of bolts, a mast at the back of each box. */
-export function roofShort(k, { aerials = [1, -1] } = {}) {
+export const boxWall3 = (s = 1) => [[2.13 * s, 2.25, .85], [2.13 * s, 2.25, -1.32], [2.13 * s, 2.95, -1.32], [2.13 * s, 2.95, .85]], sideShort3 = (s = 1) => [[1.66 * s, 2.2, 2.4], [1.66 * s, 2.2, .85], [1.66 * s, 2.72, .85], [1.66 * s, 2.72, 2.4]]
+/** What is on it: the driver's flap with its slot and the two eye holes above it, the small flap on the left, hooks, two double hatches, the cover and the head of the gun sight, rows of bolts, the folding masts at the back of the boxes. aerials: on which sides one stands, laid: on which sides it lies folded on the plank beside the engine (1 left, -1 right). */
+export function roofShort(k, { aerials = [1], laid = [-1] } = {}) {
   const P = (x, y, fn) => A.on(k, [x, y, 2.42 - (y - 2.2) * .096], [0, .096, .995], fn), R = (x, z, fn) => A.on(k, [x, roofShort3(x, z), z], [Math.abs(x) > .62 ? Math.sign(x) * .156 : 0, .988, z < -.35 ? -.145 : 0], fn)
   P(1.02, 2.36, () => { k.at(0, .05, -.05, () => A.brick(k, .8, .06, .16, { m: 'ink' })); k.at(0, .02, .04, () => k.loft([{ y: 0, p: rect(.9, .22, .03) }, { y: .12, p: rect(.88, .2, .03) }, { y: .2, p: rect(.72, .1, .03), hi: true }], { m: 'main' })); k.at(0, .06, -.14, () => A.brick(k, .94, .1, .05)) })
   k.one(() => { for (const x of [.94, 1.14]) P(x, 2.6, () => { k.lathe([[.062, 0], [.062, .02], [.045, .025]], { n: 9 }); k.lathe([[.045, .015], [0, .015]], { n: 8, m: 'ink' }) }) })
-  A.onWall(k, sideShort3(), .31, .25, () => { k.loft([{ y: 0, p: rect(.44, .2, .03) }, { y: .08, p: rect(.4, .16, .03), hi: true }], { m: 'main' }); k.at(0, .082, -.02, () => A.brick(k, .26, .012, .035, { m: 'ink' })) })
-  for (const s of [1, -1]) A.onWall(k, sideShort3(s), .26, .84, () => k.tube([[-.07, 0, -.08], [-.07, .1, -.04], [-.07, .1, .06], [.07, .1, .06], [.07, .1, -.04], [.07, 0, -.08]], .024, { n: 5, m: 'main', step: 1 }))
+  A.onWall(k, sideShort3(), .36, .46, () => { k.loft([{ y: 0, p: rect(.44, .2, .03) }, { y: .08, p: rect(.4, .16, .03), hi: true }], { m: 'main' }); k.at(0, .082, -.02, () => A.brick(k, .26, .012, .035, { m: 'ink' })) })
+  for (const s of [1, -1]) A.onWall(k, sideShort3(s), .35, 1.2, () => k.tube([[-.07, 0, -.08], [-.07, .1, -.04], [-.07, .1, .06], [.07, .1, .06], [.07, .1, -.04], [.07, 0, -.08]], .024, { n: 5, m: 'main', step: 1 }))
   for (const s of [1, -1]) R(s * 1.1, -.74, () => {
     for (const z of [.31, -.31]) k.at(0, 0, z, () => k.plate(A.oblong(.92, .6, .05), .045, { b: .015 }))
     k.one(() => { for (const x of [-.27, .27]) for (const z of [.6, -.6]) k.at(x, .05, z, () => { A.brick(k, .16, .05, .13); k.rod(.035, .18, { axis: 'x', m: 'main', n: 5 }) }) }); for (const z of [.2, -.2]) k.at(s * .15, .05, z, () => A.handle(k, .18, .06))
@@ -255,6 +276,14 @@ export function roofShort(k, { aerials = [1, -1] } = {}) {
   k.one(() => { const b = (x, z) => R(x, z, () => k.lathe([[.026, 0], [0, .026]], { n: 4 })); for (let i = -7; i <= 7; i++) b(i * .205, 1.06); for (const s of [1, -1]) for (let i = 0; i < 6; i++) { b(s * .6, .85 - i * .4); b(s * 1.56, .85 - i * .4) } for (const x of [-.4, 0, .4]) b(x, -1.34) })
   R(0, -.35, () => k.at(0, 0, 0, () => A.brick(k, 1.2, .012, .02, { m: 'frame' })))
   for (const s of aerials) k.at(s * 1.88, 2.98, -1.42, () => { k.at(0, -.1, .06, () => A.brick(k, .12, .1, .16)); k.at(0, -.05, 0, () => k.rod(.05, .16, { axis: 'x', n: 7 })); k.at(0, 0, 0, () => A.aerial(k, 2.6), [-.12, 0, 0]) })
+  for (const s of laid) { k.at(s * 1.88, 2.98, -1.42, () => { k.at(0, -.1, .06, () => A.brick(k, .12, .1, .16)); k.at(0, -.05, 0, () => k.rod(.05, .16, { axis: 'x', n: 7 })) }); k.at(s * 1.8, 2.92, -1.44, () => A.aerial(k, 2.6), [-PI / 2 - .02, 0, 0]) }
+}
+/** "375" in round white figures, .22 m high, as on the photograph. on: the piece they lie on, so that no ink runs around them. */
+function white375(k, on) {
+  const S = [[[[0, .86], [.12, .97], [.38, 1], [.7, .97], [.88, .84], [.88, .69], [.72, .57], [.42, .53], [.76, .48], [.95, .34], [.95, .18], [.77, .04], [.42, 0], [.12, .03], [0, .14]]], [[[0, .97], [1, .97]], [[.94, .97], [.6, .5], [.38, 0]]], [[[.92, .97], [.1, .97]], [[.16, .97], [.08, .53], [.35, .61], [.65, .59], [.9, .46], [.97, .28], [.86, .1], [.55, 0], [.25, .01], [0, .12]]]]
+  const way = k.m.determinant() < 0 ? -1 : 1, was = k.piece, h = .36, w = .15, step = .2, t = .026
+  k.piece = on - 1; k.one(() => { A.begin(k, 'accent'); S.forEach((L, i) => { for (const P of L) { const Q = P.map(([x, y]) => [(1.5 * step - .025 - i * step - x * w) * way, (y - .5) * h]), D = Q.slice(1).map((b, j) => { const a = Q[j], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d] }), E = Q.map((_, j) => { const a = D[Math.max(0, j - 1)], b = D[Math.min(D.length - 1, j)], q = Math.max(.35, 1 + a[0] * b[0] + a[1] * b[1]); return [(a[0] + b[0]) / q * t, (a[1] + b[1]) / q * t] })
+    for (let j = 0; j + 1 < Q.length; j++) k.quad(...[[Q[j], E[j], 1], [Q[j + 1], E[j + 1], 1], [Q[j + 1], E[j + 1], -1], [Q[j], E[j], -1]].map(([p, e, q]) => [p[0] + e[0] * q, .014, p[1] + e[1] * q]), [0, 1, 0]) } }) }); k.piece = was
 }
 /** The short 75 mm L/24: a cast block with round shoulders, a flange like a lens, the thick sleeve and the short barrel. y = 0 is its axis, z = 0 lies 1.4 in front of the casemate's zero. */
 export function gunShort3(k) {
@@ -361,15 +390,17 @@ models['de-stug-3-short'] = { family: 'de-stug', real: true, paint: GREY, paints
       for (const z of [-.6, -1.85]) k.at(0, 0, z, () => { A.brick(k, .06, .56, .08, { foot: true }); k.at(.02, .54, 0, () => A.brick(k, .14, .05, .1)); k.at(.02, .34, 0, () => A.brick(k, .14, .05, .1)) })
       for (const [y, z0, z1] of [[.46, -.35, -2.35], [.27, -.3, -2.0]]) k.at(.06, y, 0, () => { k.lathe([[0, z1], [.045, z1], [.045, z0], [0, z0]], { axis: 'z', m: 'trim', n: 7 }); k.lathe([[.05, z0 - .3], [.052, z0 - .12]], { axis: 'z', m: 'metal', n: 7 }) }); k.at(.06, .44, .0, () => k.lathe([[0, -.42], [.1, -.4], [.12, -.3], [.12, .1], [.08, .18], [0, .18]], { axis: 'z', m: 'frame', n: 10 }))
     })
-    F(2.12, -1.6, () => A.tool(k, 'shovel', .95)); F(2.4, 1.3, () => A.tool(k, 'bar', .9)); F(2.06, -3.3, () => A.tool(k, 'extinguisher', .9)); F(2.36, -3.2, () => A.tool(k, 'axe', .8))
+    k.at(0, .07, 0, () => F(2.2, -.85, () => A.tool(k, 'shovel', .95), PI)); F(2.42, -.3, () => A.tool(k, 'bar', .9)); F(2.14, -2.85, () => A.tool(k, 'extinguisher', .9)); F(2.36, -3.3, () => A.tool(k, 'axe', .8))
+    // the towing cable: its eye lies before the long box, then a bend stands up at the corner of the box
+    A.cable(k, [[2.06, 2.25, 1.6], [2.08, 2.26, 1.2], [2.16, 2.44, 1.0], [2.22, 2.5, .82], [2.22, 2.3, .6], [2.2, 2.24, .3], [2.2, 2.24, -1.0], [2.19, 2.24, -2.1]], { r: .035 })
     // right: hammer, wire cutters, bar, crank, the jack at the back with its block
     F(-2.1, 2.85, () => A.tool(k, 'sledge', .8)); F(-2.38, .75, () => A.tool(k, 'bar', .9)); F(-1.95, 1.75, () => A.tool(k, 'crank', .8)); F(-2.32, -1.45, () => A.tool(k, 'cutter')); F(-2.12, -3.3, () => A.tool(k, 'jack', .95), PI); F(-2.12, -2.35, () => A.tool(k, 'block', .7))
     // the plank along each side of the engine, on brackets
     k.mirror(() => { k.at(1.74, 2.76, -2.9, () => { k.box(.09, .14, 3.0, { m: 'trim', b: .012 }); k.one(() => { for (const z of [1.1, .1, -.95]) k.at(-.07, -.2, z, () => A.brick(k, .05, .5, .07)) }) }) })
   })
   return top3(rig, { gun: k => gunShort3(k), body: k => {
-    casemateShort3(k); roofShort(k)
+    const side = casemateShort3(k); roofShort(k)
     A.onWall(k, boxWall3(), .32, .52, () => A.wrapMark(k, u.army, .28)); A.onWall(k, boxWall3(-1), .5, .52, () => A.wrapMark(k, u.army, .28))
-    if (u.army !== 'dak') for (const s of [1, -1]) A.onWall(k, sideShort3(s), .75, .56, () => serial(k, '375', .31))
+    if (u.army !== 'dak') for (const s of [1, -1]) A.onWall(k, sideShort3(s), .73, .72, () => white375(k, side[s]))
   } })
 } }

@@ -51,8 +51,8 @@ models['uk-inf-boys-rifleman'] = {
   family: 'uk-rifle-section', real: true,
   paint: { main: '#6e6044', panel: '#5b573e', trim: '#a49b76', frame: '#5e3a25', metal: '#34383c', rubber: '#8d8f88', glow: '#ffffff', accent: '#dfae88', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.62, .02, 1.42], rot: [-.1, .72, .05], right: [-.5, -1, -.7], left: [.7, -1, -.3] }, bones: { hip: [.54, 5.24], waist: 6.14, foot: [.66, 1.0, -.85], bow: -.03, chest: .3 }, look: .25,
-    gun: boys, gunOptions: { steel: 'rubber', leg: .5 }, coat: D.blouse({ neck: 'closed' }), legs: D.serge(),
+    pose: { place: [-.63, .1, 1.4], rot: [-.05, .71, .06], right: [-.4, -.58, -.71], left: [.53, -.73, -.42], palm: [-.93, -.19, -.31], palm2: [-.18, -.98, 0] }, bones: { hip: [.54, 5.24], waist: 6.14, foot: [.66, 1.0, -.85], bow: -.03, chest: .3 }, look: .25,
+    gun: { ...boys, grip: { ...boys.grip, bar: [-.13, .97, -.2], fixed: true }, grip2: { ...boys.grip2, bar: [.28, -.05, .96], fixed: true } }, gunOptions: { steel: 'rubber', leg: .5 }, coat: D.blouse({ neck: 'closed' }), legs: D.serge(),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', beard: .35, tired: .6 }); D.mk2(k) }, [.03, 0, -.04]),
     belt(k, S) {
       D.belt37(k, S); D.braceEnds(k, S); hang(k, S, BELT - .04, around(S, BELT, .7), () => D.bottle37(k, { m: 'main' }), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, .24), () => D.frog37(k, { sword: true }), { off: 1.2 })
@@ -145,12 +145,10 @@ models['uk-inf-raider-rifleman'] = {
   }),
 }
 
-// Capital letters as strokes, 4 wide and 6 high
-const LETTERS = (() => { const U = [[0, 6], [0, 0]], O = [[1, 0], [0, 1], [0, 5], [1, 6], [3, 6], [4, 5], [4, 1], [3, 0], [1, 0]], D = [[0, 0], [0, 6], [2.6, 6], [4, 4.6], [4, 1.4], [2.6, 0], [0, 0]], P = [[0, 3], [3, 3], [4, 4], [4, 5], [3, 6], [0, 6]]; return { A: [[[0, 0], [2, 6], [4, 0]], [[.8, 2.2], [3.2, 2.2]]], B: [U, P, [[3, 3], [4, 2], [4, 1], [3, 0], [0, 0]]], C: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1]]], D: [D], E: [[[4, 6], [0, 6], [0, 0], [4, 0]], [[0, 3], [3, 3]]], F: [[[4, 6], [0, 6], [0, 0]], [[0, 3], [3, 3]]], G: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1], [4, 2.8], [2.4, 2.8]]], H: [U, [[4, 0], [4, 6]], [[0, 3], [4, 3]]], I: [[[2, 0], [2, 6]]], J: [[[4, 6], [4, 1], [3, 0], [1, 0], [0, 1]]], K: [U, [[4, 6], [0, 2.4]], [[1.4, 3.6], [4, 0]]], L: [[[0, 6], [0, 0], [4, 0]]], M: [[[0, 0], [0, 6], [2, 2.6], [4, 6], [4, 0]]], N: [[[0, 0], [0, 6], [4, 0], [4, 6]]], O: [O], P: [U, P], Q: [O, [[2.4, 1.8], [4.4, -.6]]], R: [U, P, [[2.2, 3], [4, 0]]], S: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 4], [1, 3], [3, 3], [4, 2], [4, 1], [3, 0], [1, 0], [0, 1]]], T: [[[0, 6], [4, 6]], [[2, 6], [2, 0]]], U: [[[0, 6], [0, 1], [1, 0], [3, 0], [4, 1], [4, 6]]], V: [[[0, 6], [2, 0], [4, 6]]], W: [[[0, 6], [1, 0], [2, 4], [3, 0], [4, 6]]], X: [[[0, 6], [4, 0]], [[0, 0], [4, 6]]], Y: [[[0, 6], [2, 3], [4, 6]], [[2, 3], [2, 0]]], Z: [[[0, 6], [4, 6], [0, 0], [4, 0]]] } })()
-/** As title() of uk-dress.js, with the whole alphabet: the arched title of a regiment at the top of the sleeve. text, m: its ground, letters: their slot, w: how long, high: how high the letters are. */
+/** As title() of uk-dress.js with letters that stand upright along the arch, for long names: text, m: its ground, letters: their slot, w: how long, high: how high the letters are. */
 export const regiment = (k, S, s, { text = '', m = 'rubber', letters = 'glow', y = .1, w = 11, high = 1.45, id = 92 } = {}) => {
   D.title(k, S, s, { text: '', m, y, w, high, id }); const B = D.sewn(k, S, s, y, { text: true, id }), sag = x => -((x / w * 2) ** 2) * 1.5, wide = c => (c === ' ' ? 3 : c === 'I' ? 2.4 : c === 'M' || c === 'W' ? 6.6 : 5.6), q = (w - 1.2) / [...text].reduce((a, c) => a + wide(c), 0), L = []; let x = -(w - 1.2) / 2
-  for (const c of text) { const g = wide(c) * q, mid = x + g / 2; for (const p of LETTERS[c] ?? []) L.push(p.map(([a, b]) => { const X = c === 'I' ? mid : x + g * .12 + a / 4 * g * .76; return [X, (b / 6 - .5) * high + sag(mid) - (X - mid) * mid * 12 / w / w] })); x += g } B.lines(L, Math.min(.34, q * 1.5), letters)
+  for (const c of text) { const g = wide(c) * q, mid = x + g / 2; for (const p of D.LETTERS[c] ?? []) L.push(p.map(([a, b]) => { const X = c === 'I' ? mid : x + g * .12 + a / 4 * g * .76; return [X, (b / 6 - .5) * high + sag(mid) - (X - mid) * mid * 12 / w / w] })); x += g } B.lines(L, Math.min(.34, q * 1.5), letters)
 }
 /**
  * The bandolier for seven Sten magazines, of 1944: a broad sheet of canvas across the breast with seven tall narrow pockets side by side, 57 cm wide and 23 high, its lower edge a bow; over each pocket a flap of web of its own with a thin strap and a small buckle; one broad strap from corner to corner over the left shoulder and round behind. Draw it with chest(k, S), after the braces.

@@ -56,7 +56,7 @@ const at = (k, [p, n], fn, up) => put(k, p, n, fn, up)
 /** The driver's hatch of the T-70: a cast lid that stands out to the top, one long slot across it, hinges at the edge of the roof. scope: a turning periscope instead of the slot, as on the SU-76M. On its own: Y out, +Z up the plate, l long. */
 export function t70Hatch(k, { w = .54, l = .74, scope = false } = {}) {
   const h = w / 2, R = (y, d) => { const o = A.oblong(w - d * 2, l - d * 2, .1, 3); return o.map(([x, z]) => [x, y === 0 ? 0 : .028 + Math.max(0, Math.min(1, (z + .03) / .17)) * .055 * Math.min(1, Math.max(0, (l / 2 - z) / .12)) + y, z]) }
-  skin(k, [R(0, 0), R(.001, .012), R(.012, .03)], { hi: [] }); if (scope) put(k, [0, .085, l / 2 - .13], [0, .883, -.469], () => { k.lathe([[.1, -.04], [.1, .012], [.085, .02], [.07, .022], [.07, .06], [.06, .068], [0, .07]], { n: 16, hi: [1] }); k.at(0, .04, .066, () => brick(k, .09, .035, .012, { m: 'glass' })) }, [0, .469, .883]); else k.at(0, .0475, -.035, () => { box(k, .27, .012, .06, { b: .005 }); k.at(0, .008, 0, () => brick(k, .2, .006, .026, { m: 'ink' })) })
+  skin(k, [R(0, 0), R(.001, .012), R(.012, .03)], { hi: [] }); if (scope) put(k, [0, .056, l / 2 - .13], [0, .883, .469], () => { k.lathe([[.105, -.04], [.105, .01], [.095, .016], [.07, .018], [.07, .066]], { n: 18, hi: [1] }); k.at(0, .07, .004, () => k.lathe([[0, 0], [.08, 0], [.082, .004], [.08, .012], [0, .014]], { n: 18, hi: [3] }), [.06, 0, 0]); k.at(0, .042, .067, () => brick(k, .085, .03, .01, { m: 'glass' })) }, [0, .469, -.883]); else k.at(0, .0475, -.035, () => { box(k, .27, .012, .06, { b: .005 }); k.at(0, .008, 0, () => brick(k, .2, .006, .026, { m: 'ink' })) })
   for (const x of [-.17, 0, .17]) k.at(x, .03, l / 2 - .01, () => box(k, .09, .05, .05, { b: .01 })); k.at(0, .036, l / 2 + .004, () => k.rod(.015, w * .9, { axis: 'x', m: 'metal', n: 6 }))
   k.one(() => { const T = A.oblong(w + .05, l + .02, .12, 3).filter(([, z]) => z < l * .4).sort((a, b) => Math.atan2(a[0], -a[1]) - Math.atan2(b[0], -b[1])); k.tube(T.map(([x, z]) => [x, .002, z]), .007, { n: 4, m: 'main', step: 1 }) })
 }
@@ -81,7 +81,8 @@ export function t70Deck(k, { wheel = true } = {}) {
   at(k, t70Aft(.42, -1.83), () => { k.plate([[-.42, -.4], [.42, -.4], [.42, .42], [-.42, .42]], .01, { b: .003 }) })
   k.one(() => { for (let i = 0; i < 5; i++) for (const e of [-1.47, -2.18]) at(k, t70Aft(.05 + i * .185, e, .01), () => k.lathe([[.014, 0], [0, .012]], { n: 5 })); for (let i = 1; i < 4; i++) for (const x of [.03, .81]) at(k, t70Aft(x, -1.47 - i * .178, .01), () => k.lathe([[.014, 0], [0, .012]], { n: 5 })) })
   at(k, t70Aft(-.425, -1.79), () => { k.at(0, .002, 0, () => k.plate([[-.4, -.36], [.4, -.36], [.4, .38], [-.4, .38]], .004, { m: 'ink', b: 0 })); for (const s of [1, -1]) k.at(s * .4, .03, .01, () => box(k, .014, .09, .76, { b: .003 })); k.at(0, .03, -.36, () => box(k, .8, .07, .016, { b: .003 })); for (let i = 0; i < 7; i++) k.at(0, .052, .345 - i * .108, () => box(k, .79, .012, .1, { b: .003 }), [.62, 0, 0]) })
-  if (wheel) k.at(.36, 1.425, -1.09, () => t70Wheel(k, .262, .1), [0, 0, PI / 2])
+  // the spare wheel lies on the sloping plate, left of the louvres
+  if (wheel) at(k, t70Aft(.42, -1.69, .064), () => k.at(0, 0, 0, () => t70Wheel(k, .262, .1), [0, 0, PI / 2]))
   // roof: seams, bolts, the lid over the filler
   k.one(() => { for (const x of [-.7, -.35, 0, .35, .7]) k.at(x, 1.369, -1.38, () => k.lathe([[.014, 0], [0, .012]], { n: 5 })) }); seam(k, [-.2, 1.369, -.72], [-.2, 1.369, -1.4], [0, 1, 0], .012); k.at(-.32, 1.369, -1.2, () => k.lathe([[.09, 0], [.09, .012], [.075, .02], [0, .024]], { n: 16, hi: [1] }))
   // the back plate: hook, cap of the starting handle, lamp, the ends of the axles of the idlers
@@ -140,7 +141,7 @@ export function t70Turret(k) {
     ids[s] = panel(k, P, { out: [s, .3, 0], th: .034, hi: [4, 5] }).id
     A.onWall(k, t70Wall(s), .24, .32, () => k.lathe([[.045, 0], [.045, .008], [.036, .02], [.014, .032], [0, .034]], { n: 12 }))
     // the plates beside the gun and a loop for lifting on each
-    const a = [S(0), F(0)], c = [S(1), F(1)], W = [[s * a[0][0], .01, a[0][1]], [s * a[1][0], .01, a[1][1]], [s * c[1][0], TOP, c[1][1]], [s * c[0][0], TOP, c[0][1]]]; panel(k, W.map(([x, y, z], i) => [x + s * .008, y, z + (i === 1 || i === 2 ? .03 : -.012)]), { out: [s, .3, .6], th: .03, hi: [1] })
+    const a = [S(0), F(0)], c = [S(1), F(1)], W = [[s * a[0][0], .01, a[0][1]], [s * a[1][0], .01, a[1][1]], [s * c[1][0], TOP, c[1][1]], [s * c[0][0], TOP, c[0][1]]]; panel(k, W.map(([x, y, z], i) => [x + s * .015, y, z + (i === 1 || i === 2 ? .03 : -.012)]), { out: [s, .3, .6], th: .03, hi: [1] })
     A.onWall(k, W, .42, .62, () => pipe(k, [[-.035, .0, -.12], [-.035, .02, .0], [-.03, .04, .05], [0, .05, .08], [.03, .04, .05], [.035, .02, .0], [.035, 0, -.12]], .011, 'main', 5))
   }
   // back: a loop and the flap of the port; the roof with the round lid and its turning periscope, a hood for the sight
@@ -161,7 +162,7 @@ export function gun20K(k, { gx = -.12 } = {}) {
   for (const s of [1, -1]) k.at(s * .3, .185, .11, () => pipe(k, [[-.03, 0, .03], [-.03, .045, .01], [0, .085, -.01], [.03, .045, .01], [.03, 0, .03]], .009, 'main', 5))
   k.at(gx, 0, 0, () => { lz(k, [[.19, .1], [.165, .19], [.13, .245], [.1, .29], [.088, .33], [.084, .46], [.078, .468], [.068, .468]], { n: 22, soft: false, hi: [5] }); k.at(-.075, .02, .36, () => { box(k, .02, .02, .24, { b: .004 }) }) })
   // the machine gun and the hole of the sight on its left
-  k.at(gx + .19, .02, .195, () => { lz(k, [[.045, 0], [.04, .025], [.026, .03]], { n: 14, soft: true }); lz(k, [[.024, .028], [0, .029]], { n: 10, m: 'ink' }); lz(k, [[.014, .02], [.014, .1], [0, .1]], { n: 8, m: 'metal' }) }); k.at(gx + .3, .005, .2, () => { lz(k, [[.034, -.02], [.03, .014], [.021, .016]], { n: 12 }); lz(k, [[.021, .015], [0, .016]], { n: 10, m: 'ink' }) })
+  k.at(gx + .19, .02, .195, () => { lz(k, [[.045, 0], [.04, .025], [.026, .03]], { n: 14, soft: true }); lz(k, [[.024, .028], [0, .029]], { n: 10, m: 'ink' }); lz(k, [[.014, .02], [.014, .17], [.007, .171], [0, .168]], { n: 8, m: 'metal' }) }); k.at(gx + .3, .005, .2, () => { lz(k, [[.034, -.02], [.03, .014], [.021, .016]], { n: 12 }); lz(k, [[.021, .015], [0, .016]], { n: 10, m: 'ink' }) })
   k.moving('recoil', [0, 0, .4], () => k.at(gx, 0, 0, () => A.barrel(k, [[.4, .069], [.838, .069], [.903, .0475], [1.6, .041], [1.602, .046], [1.622, .046]], { n: 16, bore: .0225 })))
 }
 

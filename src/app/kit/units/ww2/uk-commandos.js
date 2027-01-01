@@ -59,8 +59,8 @@ models['uk-inf-commando-sten'] = {
   family: 'uk-commandos', real: true,
   paint: { main: '#a08a58', panel: '#5a6040', trim: '#99946b', frame: '#69593c', metal: '#38393b', rubber: '#31473a', glow: '#ffffff', accent: '#cf9b77', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.98, .6, 1.0], rot: [-.1, .3, 0], right: [-.8, -1, -.55], left: [.5, -1, -.2] }, bones: { waist: 5.86, hip: [.54, 4.98], foot: [.8, 1.05, -.95], bow: .2 }, look: -.3,
-    gun: stenSilenced, coat: D.denison({ back: false }), legs: D.serge({ m: 'frame', stud: 'metal', more(k, s, S) { if (s < 0) hang(k, S, -1.3, 1.4, () => D.dagger(k), { off: .4 }) } }),
+    pose: { place: [-1.05, .45, 1.17], rot: [-.14, .18, .02], right: [-.46, -.49, -.74], left: [.74, -.66, .06], palm: [-.82, -.56, .11], palm2: [-.18, -.97, .15] }, bones: { waist: 5.86, hip: [.54, 4.98], foot: [.8, 1.05, -.95], bow: .2 }, look: -.3,
+    gun: { ...stenSilenced, grip: { ...stenSilenced.grip, bar: [-.45, .76, .47], fixed: true }, grip2: { ...stenSilenced.grip2, bar: [.53, .03, .85], fixed: true } }, coat: D.denison({ back: false }), legs: D.serge({ m: 'frame', stud: 'metal', more(k, s, S) { if (s < 0) hang(k, S, -1.3, 1.4, () => D.dagger(k), { off: .4 }) } }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'b', beard: .55, tired: .75, look: -.3 }); D.beret(k) }, [-.14, 0, .03]),
     belt(k, S) { D.belt37(k, S, { d: .9 }); D.ropeWaist(k, S, { m: 'main', wood: 'frame' }) },
     chest(k, S) { D.veil(k, S, { m2: 'frame' }); D.straps37(k, S, { x: .6, pack: false }); D.bergenStraps(k, S); k.mirror(() => hang(k, S, .74, .66, () => D.pouch37(k), { off: .7 })) },
@@ -74,9 +74,9 @@ models['uk-inf-commando-piat'] = {
   family: 'uk-commandos', real: true,
   paint: { main: '#6d5f42', panel: '#34483a', trim: '#a39a74', frame: '#7d623c', metal: '#3e3e39', rubber: '#a12c22', glow: '#ffffff', accent: '#d9a783', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { shoulder: [-.98, 2.36, .12], rot: [.05, .05, .12], right: [-.5, -1, -.05], free: true }, bones: { hip: [.54, 5.26], waist: 6.16, foot: [.62, 1.15, -.95], bow: .08, chest: .06 }, look: .22,
-    left: { at: [1.46, -1.05, .5], rot: [PI / 2 - .25, -.1, .06] },
-    gun: { ...piat, shoulder: 17, trigger: false, grip: { at: [1.1, -4.8, 56], bar: [0, 0, 1], thick: 2, back: [.65, -1, 0], fixed: true } }, hand: (k, q) => hand(k, q.bar === 2 ? { ...q, way: 'open' } : q), gunOptions: { m: 'metal', leg: [-.2, .1], bomb: false, sights: 'down' }, coat: D.blouse({ badges: (k, S, s) => D.commandoSigns(k, S, s) }),
+    pose: { shoulder: [-.98, 2.36, .12], rot: [.05, .05, .12], right: [-.62, -.78, .01], free: true }, bones: { hip: [.54, 5.26], waist: 6.16, foot: [.62, 1.15, -.95], bow: .08, chest: .06 }, look: .22,
+    left: { at: [1.46, -1.08, .48], rot: [PI / 2 - .51, -.18, .06] },
+    gun: { ...piat, shoulder: 17, trigger: false, grip: { at: [2.3, -5.7, 48], bar: [-.12, -.14, .98], thick: 2, back: [.69, -.72, -.01], fixed: true } }, hand: (k, q) => hand(k, q.bar === 2 ? { ...q, way: 'open' } : q), gunOptions: { m: 'metal', leg: [-.2, .1], bomb: false, sights: 'down' }, coat: D.blouse({ badges: (k, S, s) => D.commandoSigns(k, S, s) }),
     legs: D.serge({ more(k, s, S) { if (s < 0) hang(k, S, -.95, 1.4, () => D.dagger(k), { off: .4 }) } }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', hair: 'frame', beard: .85, tired: .8 }); D.beret(k, { m: 'panel' }) }, [.02, 0, -.09]),
     belt(k, S) { D.belt37(k, S); D.braceEnds(k, S); hang(k, S, BELT - .04, around(S, BELT, -.28), () => D.bottle37(k, { m: 'main' }), { off: 1.2 }) },

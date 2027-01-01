@@ -4,7 +4,7 @@ import * as A from './armour.js'
 import { M, beam, bent, box, brick, gunTube, handWheel, kit, panel, pipe, put, radio, real, rivets, seam } from './rolling.js'
 import { skin } from '../../forms.js'
 import { GREEN, t34Number } from './su-t-34.js'
-import { catchHook, t70Boxes, t70Gear, t70Lamps, t70Nose, t70Struts } from './su-t-70.js'
+import { catchHook, t70Boxes, t70Front, t70Gear, t70Lamps, t70Nose, t70Struts } from './su-t-70.js'
 import { ported } from './su-guns.js'
 
 /** @type {Record<string, any>} */
@@ -123,12 +123,16 @@ export function right76(k) {
 
 // ================================================================ the gun
 /** The ZiS-3 in the SU-76M with all that rises and falls with it. y = 0 and z = 0: the trunnions (1.42, -.74 on the hull); its bore lies .2 above them. tip: where the brake ends. */
+const ringArc = (x, y, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [x + Math.sin(t) * r, y + Math.cos(t) * r] })
 export function gun76(k) {
   const R = .69, H = .26, N = 9, arc = Array.from({ length: N }, (_, i) => { const a = .0 + i / (N - 1) * 1.06; return [Math.cos(a) * R, Math.sin(a) * R] })
   // the round shield, the armoured cover over cradle and cylinders with its thick front plate
   A.prism(k, [[.4, -.03], [R - .03, -.03], ...arc, [.29, .602], [.12, .602]], { w: H * 2, b: .008 }); put(k, [0, .604, .24], [0, 1, .05], () => box(k, H * 2, .014, .22, { b: .004 }))
-  const sec = (z, lean = 0, w = .285, h = .425) => A.oblong(w, h, .1, 4).map(([x, y]) => [x, .222 + y, z - lean * (y / h)]); skin(k, [sec(.5), sec(1.29, .03)]); skin(k, [sec(1.285, .03, .3, .44), sec(1.325, .03, .3, .44)], { hi: [] })
-  k.one(() => { for (const [x, y] of [[.115, .33], [.12, .2], [.115, .08], [-.115, .33], [-.12, .2], [-.115, .08], [.05, .41], [-.05, .41]]) k.at(x, y, 1.322 - (y - .222) * .07, () => lz(k, [[.014, 0], [.01, .012], [0, .013]], { n: 6 })) }); k.at(0, .37, 1.318, () => { for (const s of [1, -1]) k.at(s * .03, 0, 0, () => pipe(k, [[-.018, -.03, .0], [-.018, 0, .02], [0, .03, .028], [.018, 0, .02], [.018, -.03, 0]], .007, 'main', 5)) })
+  // its top is quite round, the corners below less so
+  const sec = (z, lean = 0, w = .285, h = .425) => [...ringArc(0, h / 2 - w / 2 + .012, w / 2 - .004, -PI / 2, PI / 2, 12), ...ringArc(w / 2 - .09, -h / 2 + .09, .09, PI / 2, PI, 4), ...ringArc(-w / 2 + .09, -h / 2 + .09, .09, PI, PI * 1.5, 4)].map(([x, y]) => [x, .222 + y, z - lean * (y / h)]); skin(k, [sec(.5), sec(1.29, .03)]); skin(k, [sec(1.285, .03, .3, .44), sec(1.325, .03, .3, .44)], { hi: [] })
+  // six bolts and one large loop on the front plate
+  const fz = y => 1.322 - (y - .222) * .07; k.one(() => { for (const [x, y] of [[0, .425], [.122, .27], [.122, .15], [-.122, .27], [-.122, .15], [0, .024]]) k.at(x, y, fz(y), () => lz(k, [[.014, 0], [.014, .008], [.009, .014], [0, .015]], { n: 6 })) })
+  k.at(0, .33, fz(.33), () => pipe(k, [[-.03, -.012, .004], [-.036, .004, .012], [-.03, .05, .02], [0, .075, .022], [.03, .05, .02], [.036, .004, .012], [.03, -.012, .004]], .0085, 'main', 6))
   put(k, [-.143, .22, .98], [-1, 0, 0], () => { k.plate(A.oblong(.21, .27, .025), .01, { b: .003 }); k.one(() => { for (const x of [-.08, .08]) for (const z of [-.11, 0, .11]) k.at(x, .009, z, () => k.lathe([[.01, 0], [0, .009]], { n: 5 })) }) }); for (const s of [1, -1]) k.at(s * .2, .47, .5, () => pipe(k, [[-.03, .02, .03], [-.03, .07, .05], [0, .1, .055], [.03, .07, .05], [.03, .02, .03]], .009, 'main', 5))
   k.at(0, .2, 1.31, () => { lz(k, [[.095, 0], [.09, .03], [.078, .04], [.064, .04]], { n: 20, hi: [1] }) })
   // the carriage inside: trunnions, cradle with its rails, the arc of the elevating gear, wheels, sight and the guard of the layer
@@ -151,11 +155,21 @@ export function gun76(k) {
 /** The clamp on the roof that holds the barrel on the march. */
 export const clamp76 = k => { k.at(GX, S76.roof, .93, () => { for (const s of [1, -1]) { k.at(s * .13, .015, -.02, () => box(k, .05, .04, .1, { b: .006 })); beam(k, [s * .13, .02, 0], [s * .06, .14, .0], .035, .02, { up: [0, 0, 1] }); beam(k, [s * .06, .13, 0], [s * .07, .24, 0], .02, .04, { up: [0, 0, 1] }) } k.at(0, .13, 0, () => box(k, .16, .05, .035, { b: .006 })); k.at(0, .251, 0, () => { A.arc(k, [.058, .085], [-.02, .02], [-1.75, 1.75], { n: 10 }); A.arc(k, [.058, .08], [-.02, .02], [1.75, PI * 2 - 1.75], { n: 8 }) }); k.at(0, .06, .02, () => k.lathe([[.016, -.05], [.016, .1]], { n: 7, m: 'metal' })) }) }
 
+/** The towing cable: one wide loop over the front plate and along the edge of the roof, held by four bent clips, both eyes on pegs low in the middle. */
+export function cable76(k) {
+  const P = (x, t, d = .014) => { const [[a, b, c], n] = t70Front(x, S76.roof - .666 * t, d); return [[a, b, c + S76.dz], n] }, roof = (x, z = .995) => [x, S76.roof + .016, z]
+  const L = [[-.235, .775], [-.4, .69], [-.65, .55], [-.83, .39], [-.875, .29], [-.84, .17], [-.7, .055]].map(q => P(...q)[0]), R = [[.16, .855], [.34, .835], [.63, .71], [.82, .5], [.872, .35], [.82, .22], [.68, .06]].map(q => P(...q)[0])
+  k.tube([...L, roof(-.5, 1.015), roof(-.2), roof(.15, .99), roof(.45, 1.01), ...R.reverse()], .0145, { n: 6, m: 'frame', step: 3 })
+  for (const [x, t, a] of [[-.7, .055, .75], [-.873, .33, 1.5], [.68, .06, -.75], [.87, .37, -1.5]]) { const [p, n] = P(x, t, 0); put(k, p, n, () => k.at(0, 0, 0, () => { box(k, .036, .012, .13, { b: .003 }); k.at(0, .018, .012, () => box(k, .036, .036, .01, { b: 0 })); k.at(0, .038, -.012, () => box(k, .036, .009, .06, { b: .003 })) }, [0, Math.PI / 2 + a, 0])) }
+  for (const [x, t, qx, qt] of [[-.15, .815, -.235, .775], [.075, .87, .16, .855]]) {
+    const [p, n] = P(x, t), q = P(qx, qt)[0], up = q.map((v, i) => v - p[i]); put(k, p, n, () => { k.at(0, .003, 0, () => k.lathe([[.026, -.013], [.05, -.013], [.05, .013], [.026, .013], [.026, -.013]], { n: 16, m: 'frame', hi: [2] }), [0, 0, 0], [1, 1, 1.35]); k.at(0, .002, .06, () => lz(k, [[.02, 0], [.026, .01], [.021, .07], [.015, .075]], { n: 10, m: 'frame' })); k.at(0, -.012, -.03, () => k.lathe([[.011, 0], [.011, .042], [.017, .044], [.017, .054], [0, .056]], { n: 8 })) }, up)
+  }
+}
 /** SU-76M of the Gorky and Mytishchi works, 1944-45: a small hull with six closed wheels, at the back an open room whose walls fall to a low back, the ZiS-3 gun in a rounded box left of the middle, a radiator with upright slats on the right. */
 models['su-su-76m'] = { family: 'su-su-76', real: true, paint: GREEN, build(rig) {
   let ids; gear76(rig)
   rig.add('body', null, k => {
-    real(k, () => { hull76(k); guards76(k); ids = room76(k); inside76(k); right76(k); canvas76(k); clamp76(k); k.at(.07, 0, S76.dz - .06, () => t70Lamps(k)); t70Boxes(k, [[-.5, -1.24], [-1.32, -2.06]], z => guard76(z), { x: .932, w: .31, h: .29 }); t70Struts(k, 1, [1.0, .35, -.4], guard76, { wall: .93, out: 1.33, rise: .15 }); t70Struts(k, -1, [1.3], guard76, { wall: .93, out: 1.33, rise: .15 }) })
+    real(k, () => { hull76(k); guards76(k); ids = room76(k); inside76(k); right76(k); canvas76(k); clamp76(k); cable76(k); k.at(.07, 0, S76.dz - .06, () => t70Lamps(k)); t70Boxes(k, [[-.5, -1.24], [-1.32, -2.06]], z => guard76(z), { x: .932, w: .31, h: .29 }); t70Struts(k, 1, [1.0, .35, -.4], guard76, { wall: .93, out: 1.33, rise: .15 }); t70Struts(k, -1, [1.3], guard76, { wall: .93, out: 1.33, rise: .15 }) })
     const w = { wide: .062 * M, w: .017 * M, gap: .026 * M }, B = S76.back - .002, P = [[-.93, 1.2, B], [.93, 1.2, B], [.93, 1.6, B], [-.93, 1.6, B]]; t34Number(k, '412487', [P[1], P[0], P[3], P[2]], [.73, .78], .12, { s: 1, on: ids[0], ...w }); t34Number(k, '412487', side76(-1), [.3, .72], .12, { s: -1, on: ids[-1], ...w })
   })
   const g = rig.node(null, [GX * M, 1.42 * M, -.74 * M]); rig.main = { ...rig.add('main', g, k => real(k, () => gun76(k))), mouth: [[0, .2 * M, 2.716 * M]] }

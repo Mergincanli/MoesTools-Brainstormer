@@ -2,7 +2,7 @@
 import { rect } from '../../shape.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, panel, pipe, put, real, rivets } from './rolling.js'
-import { ribbon, surf, trousers } from './people.js'
+import { ribbon, trousers } from './people.js'
 import { openCase, spare } from './de-grw-34.js'
 import { fieldJacket41 } from './us-dress.js'
 import { YANK, posed, yank } from './us-mortar.js'
@@ -73,13 +73,13 @@ models['us-mg-browning-m1917'] = {
     rig.add('turret', tur, k => real(k, () => posed(k, yank({
       who: 'd', at: [0, .15, -.985], tip: -.05, lean: .56, look: .0, nod: .1,
       legs: [{ foot: [.27, -.5], way: [.25, 1], heel: -.22, knee: [.4, 1, .1] }, { foot: [-.29, -.42], way: [-.3, 1], heel: -.3, knee: [-.45, 1, .1] }],
-      arms: [{ at: add(W.wheel, [.02, -.0, -.0]), bar: [-1, 0, .1], elbow: [.8, -.9, 0], r: 2.2 }, { at: W.grip, bar: [0, 1, .22], elbow: [-.9, -.8, 0], r: 1.8, trigger: [.1, 1] }],
+      arms: [{ at: add(W.wheel, [.02, -.0, -.0]), bar: [-1, 0, .1], elbow: [0, -1, -.15], r: 2.2 }, { at: W.grip, bar: [0, 1, .22], elbow: [-.9, -.3, .25], r: 1.8, trigger: [.1, 1] }],
     }))))
     rig.add('body', tur, k => real(k, () => {
       posed(k, yank({
         who: 'a', net: 'trim', at: [.72, .32, -.2], turn: -.98, tip: .1, lean: .4, look: -.98, nod: .3,
         legs: [{ foot: [.56, .3], way: [-.4, 1], knee: [.2, 1, .5] }, { down: [-1, .35], shin: [1, -.25], dug: true }],
-        arms: [{ at: [.285, .39, .055], bar: [.0, .3, 1], elbow: [.6, -1, .3], r: 1.7 }, { at: [.15, .645, -.04], bar: [0, 0, 1], elbow: [-.1, -1, -.6], r: 1.7 }],
+        arms: [{ at: [.285, .39, .055], bar: [.0, .3, 1], elbow: [.6, -1, .3], r: 1.7 }, { at: [.15, .645, -.04], bar: [0, 0, 1], elbow: [.5, -.87, .07], r: 1.7 }],
       }))
       k.at(...BOX, () => openCase(k, .275, .165, .1, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.022, .15], [.024, .132]]) q.at(0, y, z, () => foldedBelt(q, .25)) } }), [0, .15, 0]); k.at(.78, 0, .52, () => caliber30Box(k), [0, .9, 0]); k.at(-.62, 0, .02, () => caliber30Box(k), [0, 1.25, 0])
     }))
@@ -138,8 +138,6 @@ export const caliber50Box = (k, { m = 'rubber', open = false } = {}) => {
   if (open) { openCase(k, .305, .18, .158, { m, inner: 'metal', lid: 1.95, lidH: .02, th: .006, inside: q => { for (const y of [.128]) q.at(0, y, 0, () => linkBelt50(q, [[-.13, 0, 0], [0, .003, 0], [.13, 0, 0]])) } }) } else k.at(0, .095, 0, () => { box(k, .3, .19, .155, { m, b: .006 }); k.at(0, .088, 0, () => box(k, .312, .024, .167, { m, b: .005 })) })
   for (const s of [1, -1]) for (const y of [.045, .115]) k.at(0, y, s * .0805, () => box(k, .25, .045, .006, { m, b: .002 })); if (!open) { pipe(k, [[-.06, .198, 0], [-.055, .218, 0], [.055, .218, 0], [.06, .198, 0]], .006, 'metal', 5); k.at(.157, .15, 0, () => box(k, .008, .06, .04, { m: 'metal', b: .002 })) }
 }
-/** The seat of the trousers of a man who lies on his belly, between his thighs: at the hips, turn: as for posed(). */
-export const lyingSeat = (k, at, turn = 0, m = 'panel') => k.at(...at, () => { for (const s of [1, -1]) surf(k, (p, q) => { const a = p * PI, v = q * 2 * PI, r = Math.sin(a); return [s * .073 + Math.cos(v) * r * .1, .015 + Math.sin(v) * r * .09, -.03 - Math.cos(a) * .125] }, { m, ps: 6, qs: 12, id: 63, turn: true }) }, [0, turn, 0])
 
 // The heavy Browning M2HB of the 120th Infantry, 30th Infantry Division, near Malmedy in the Ardennes, 22 December 1944: a gun as long as a man is tall, a long bare barrel, only a short jacket full of holes, a deep riveted box with two upright grips behind, all of it hardly a foot above the ground on the low tripod with one short and two long legs. Gunner and loader lie behind it: the gunner in the dark field jacket of 1943 with both hands on the grips, the loader at its left in the pale one of 1941, propped on his elbow, a hand under the belt of thick rounds that comes out of its steel chest.
 models['us-mg-browning-m2hb'] = {
@@ -149,17 +147,19 @@ models['us-mg-browning-m2hb'] = {
     const g = rig.add('main', tur, k => real(k, () => {
       tripodM3(spare(k)); k.at(0, W.y, 0, () => browning50HB(k)); linkBelt50(k, [W.feed, [.12, .368, -.072], [.2, .352, -.068], [.275, .3, -.064], [.33, .23, -.06], [BOX[0] - .03, .155, BOX[2]]])
     }))
-    const flat = (at, turn, fn) => k => real(k, () => { posed(k, fn); lyingSeat(k, at, turn) }), H = [.04, .125, -1.36], A = [.66, .125, -1.02]
-    rig.add('turret', tur, flat(H, 0, yank({
-      who: 'd', coat: Object.assign(jacket43({ m: 'rubber', wrap: null, long: .95 }), { cloth: 'rubber' }), legsOf: boots(), clips: null, bottle: null, at: H, turn: 0, tip: 1.42, lean: .84, look: 0, nod: .02,
+    const H = [.04, .125, -1.36], A = [.66, .125, -1.02]
+    rig.add('turret', tur, k => real(k, () => posed(k, yank({
+      who: 'd', coat: jacket43({ m: 'rubber', wrap: null, long: .95 }), legsOf: boots(), clips: null, bottle: null, at: H, turn: 0, tip: 1.42, lean: .84, look: 0, nod: .02,
       legs: [{ at: [.36, .07, -2.12], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.3, .07, -2.14], knee: [-1, -.1, .1], toe: [-.65, -.12, -1], up: [0, -1, 0] }],
-      arms: [{ at: [W.grips[0], W.grips[1], W.grips[2]], bar: [0, 1, 0], on: [.24, .05, -.86], r: 1.7 }, { at: [-W.grips[0], W.grips[1], W.grips[2]], bar: [0, 1, 0], on: [-.2, .05, -.88], r: 1.7 }],
-    })))
-    rig.add('body', tur, k => { flat(A, -.2, yank({
-      who: 'a', net: 'trim', coat: fieldJacket41(), at: A, turn: -.2, tip: 1.42, lean: .8, look: -.25, nod: .05,
-      legs: [{ at: [1.12, .07, -1.68], knee: [1, -.1, 0], toe: [.8, -.12, -1], up: [0, -1, 0] }, { at: [.72, .07, -1.82], knee: [-1, -.1, .1], toe: [-.5, -.12, -1], up: [0, -1, 0] }],
-      arms: [{ at: [.72, .06, -.36], bar: [-1, .1, .2], elbow: [1, -.4, -.4], r: 1.5 }, { at: [.185, .352, -.142], bar: [1, -.12, .1], on: [.42, .1, -.56], r: 1.7 }],
-    }))(k); real(k, () => { k.at(...BOX, () => caliber50Box(k, { open: true })); k.at(.98, 0, .02, () => caliber50Box(k), [0, .5, 0]) }) })
+      arms: [{ at: [W.grips[0], W.grips[1], W.grips[2]], bar: [.17, 1, 0], elbow: [.9, -.42, .05], r: 1.7 }, { at: [-W.grips[0], W.grips[1], W.grips[2]], bar: [-.17, 1, 0], elbow: [-.9, -.42, .05], r: 1.7 }],
+    }))))
+    rig.add('body', tur, k => real(k, () => {
+      posed(k, yank({
+        who: 'a', net: 'trim', coat: fieldJacket41(), at: A, turn: -.2, tip: 1.42, lean: .8, look: -.25, nod: .05,
+        legs: [{ at: [1.12, .07, -1.68], knee: [1, -.1, 0], toe: [.8, -.12, -1], up: [0, -1, 0] }, { at: [.72, .07, -1.82], knee: [-1, -.1, .1], toe: [-.5, -.12, -1], up: [0, -1, 0] }],
+        arms: [{ at: [.72, .06, -.36], bar: [-1, .1, .2], elbow: [.15, -.45, -.88], r: 1.5 }, { at: [.185, .352, -.142], bar: [1, -.12, .1], elbow: [.1, -1, .05], r: 1.7 }],
+      })); k.at(...BOX, () => caliber50Box(k, { open: true })); k.at(.98, 0, .02, () => caliber50Box(k), [0, .5, 0])
+    }))
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
     return { tur }
   },

@@ -2,7 +2,7 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import { rect } from '../../shape.js'
 import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, drape, ribbon, shards, cm, CM, BELT } from './people.js'
-import { cap43, held, kit, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
+import { cap43, held, kit, mpPouch, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
 import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, faceFringe, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
 
 export const models = {}
@@ -43,18 +43,6 @@ export const grenadeBags = (k, S, { open = 3, m = 'panel', web = 'frame', y = 1.
   const way = [[y - .02, .2, 4.4], [1.9, .27, 2.6], [2.08, .56, 2.6], [2.2, 1.2, 2.9], [2.25, 2.1, 3], [2.25, PI, 3.3]], all = [...way, ...way.slice(0, -1).reverse().map(([a, b, c]) => [a, 2 * PI - b, c])], N = 40
   ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const [a, b, up] = smooth(all, i / N), u = S.to(a); return [S.out(u, b).map((x, j) => x + S.normal(u, b)[j] * up * CM), S.normal(u, b)] }), 2.6 * CM, .4 * CM, { m })
 }
-/**
- * The pouch for three magazines of the MP 38 and MP 40 in centimetres around the middle of its upper edge, for rest(): canvas, 17 wide and 25 high, a lid on each pocket whose leather strap goes down to a stud.
- * s: 1 the left one, -1 the right one. The left one has the small pocket for the loader at its outer edge. m: canvas, web: leather.
- */
-export const mpPouch = (k, { s = 1, m = 'panel', web = 'frame', steel = 'metal', loader = s > 0 } = {}) => {
-  for (const i of [-1, 0, 1]) k.at(i * 5.65, 3, .2, () => {
-    taper(k, [[-24.6, 4.9, 2.9], [-23.6, 5.4, 3.7], [-12, 5.6, 4.1], [0, 5.5, 3.9]], m, { c: 1.2 }); taper(k, [[-5.2, 5.7, 4.5], [-.3, 5.7, 4.5], [.4, 5.1, 3.8]], m, { c: .9 })
-    flat(k, [[-.95, -13.2], [0, -14.4], [.95, -13.2], [.95, -1], [-.95, -1]], 4.45, .45, web); pale(k, () => k.at(0, -8.6, 4.9, () => k.lathe([[.75, 0], [.65, .4], [0, .5]], { axis: 'z', n: 7, m: steel })))
-  })
-  for (const x of [-5, 5]) flat(k, [[x - 1.2, -2.6], [x + 1.2, -2.6], [x + 1.2, 3.2], [x - 1.2, 3.2]], .1, .7, web)
-  if (loader) k.at(s * 8.6, -12.6, 1.6, () => { taper(k, [[-9.4, 5.2, 3.4], [-8.6, 6.2, 4], [0, 6.2, 4]], m, { c: 1 }); flat(k, [[-3.4, .4], [3.4, .4], [3.4, -2.6], [0, -5], [-3.4, -2.6]], 3.7, .7, m, .2); pale(k, () => k.at(0, -3.4, 4.4, () => k.lathe([[.7, 0], [.6, .4], [0, .5]], { axis: 'z', n: 7, m: steel }))) }, [0, s * .35, s * .16])
-}
 /** Wet clay smeared on a helmet H with the fingers and dried there (in dress(k, H)): broad strokes from the crown to the rim, so that the steel does not shine. m: the clay, id: that of the helmet, so that no line runs around them. */
 export const claySmears = (k, H, { m = 'panel', id = 72, n = 7 } = {}) => shards(k, H, Array.from({ length: n }, (_, i) => {
   const r = q => ((Math.sin(i * 12.9898 + q * 78.233) * 43758.5453) % 1 + 1) % 1, a = i / n * 2 * PI + .5 * r(1), t0 = .12 + .22 * r(2), t1 = .6 + .26 * r(3), w = .14 + .08 * r(4), turn = (r(5) - .5) * .5, N = 8
@@ -74,7 +62,7 @@ models['de-inf-assault-mp40'] = {
     const r = soldier(rig, u, {
       pose: COCKED, bones: { waist: 5.86, hip: [.56, 4.96], foot: [.84, 1.35, -1.35], bow: -.04, chest: .55 }, look: .02,
       gun: THROWN, left: { at: [1.2, .7, .6], rot: [.14, .04, -.1], draw: k => cm(k, () => guns.mp40.draw(k, { shut: true })), grip: { at: [0, -8 * CM, 23.6 * CM], bar: [0, 1, 0], back: [1, 0, .3], pole: [.6, -1, -.3], thick: 2 }, mouth: [[0, 0, 50 * CM]], swing: .1 },
-      coat: tunic({ year: 40, open: true, inner: 'rubber', rolled: true, rank: 1 }), legs: trousers({ m: 'main', to: .9, fat: .02, puff: .09, wear: withGrenade(wraps.jackboots({ y: .86 })), boots: { m: 'metal', cap: false, laces: false } }),
+      coat: tunic({ year: 40, open: true, inner: 'rubber', rolled: true, rank: 1, step: [.16, -.06] }), legs: trousers({ m: 'main', to: .9, fat: .02, puff: .09, wear: withGrenade(wraps.jackboots({ y: .86 })), boots: { m: 'metal', cap: false, laces: false } }),
       head(k) { tiredFace(k, { who: 'b', beard: .75 }); helmets.stahlhelm(k, { raw: false, id: 72, dress: (q, H) => claySmears(q, H) }) },
       ...kit({ ammo: null, sling: false, felt: 'frame', bayonet: false, extra: { chest: (k, S) => grenadeBags(k, S), belt(k, S) { for (const s of [1, -1]) rest(k, S, BELT, around(S, BELT, s * .15), () => mpPouch(k, { s }), { w: 15, h: 24, off: .6, turn: s * .4 }) } } }),
     })

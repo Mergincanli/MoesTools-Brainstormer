@@ -455,6 +455,6 @@ export function slungRifle(g, { at: O, rot, hand: H, back = [-.5, .1, .9], pole 
   const q = new Quaternion().setFromEuler(new Euler(...rot, 'YXZ')).invert(), dir = v => new Vector3(...v).applyQuaternion(q).toArray(), own = p => dir(sub(p, O)).map(x => x * IN), N = (path.length - 1) * 4, P = Array.from({ length: N + 1 }, (_, i) => curve(path, i / N)), near = P.reduce((a, p, i) => (Math.hypot(...sub(p, H)) < Math.hypot(...sub(P[a], H)) ? i : a), 0), run = unit(sub(P[Math.max(0, near - 1)], P[Math.min(N, near + 1)]))
   return {
     pose: { free: true, place: H, rot, right: pole, ...more },
-    gun: { ...g, trigger: false, grip: { at: own(H), bar: dir(run), back: dir(back), thick: 1.1 }, draw(k, o) { g.draw(k, { ...o, strap: null }); ribbon(k, P.map((p, i) => { const e = curve(path, clamp(i / N, 0, 1)), n = unit([e[0] * .55, e[1] > 2 ? .9 : 0, e[2] + .05]); return [own(p), dir(n)] }), w, .45, { m: slot }) } },
+    gun: { ...g, trigger: false, grip: { at: own(H), bar: dir(run), back: dir(back), thick: 1.1 }, draw(k, o) { g.draw(k, { ...o, strap: null }); ribbon(k, P.map((p, i) => { const e = curve(path, clamp(i / N, 0, 1)), n = unit([e[0] * .55, e[1] > 2 ? .9 : 0, e[2] + .05]); return [own(p), dir(n)] }), w, .45, { m: slot, under: true }) } },
   }
 }

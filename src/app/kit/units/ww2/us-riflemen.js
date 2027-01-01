@@ -14,8 +14,8 @@ models['us-inf-rifleman-garand'] = {
   family: 'us-riflemen', real: true,
   paint: { main: '#97936b', panel: '#6b5837', trim: '#ab9a6a', frame: '#5e402c', metal: '#494b4a', rubber: '#50543a', glow: '#ffffff', accent: '#dba986', ink: '#15120f', glass: '#3a6434' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.85, 1.6, .24], rot: [.46, .2, 0], right: [-1, -.55, .1], left: [.3, -1, -.1] }, bones: { foot: [.7, 1.0, -.8], bow: .08 }, look: -.02,
-    gun: { ...guns.garand, grip2: { at: [0, -1.8, 22], thick: 2.6 } }, coat: fieldJacket41({ patchOn: (k, S) => ivy(k, S, { leaf: 'glass' }) }), legs: woolTrousers(),
+    pose: { butt: [-.73, 1.44, .51], rot: [.41, .41, .14], right: [-.95, -.33, 0], left: [.69, -.66, -.29], palm: [-.5, -.69, .52], palm2: [-.43, -.9, .05] }, bones: { foot: [.7, 1.0, -.8], bow: .08 }, look: -.02,
+    gun: { ...guns.garand, grip: { ...guns.garand.grip, bar: [-.53, .72, .45], fixed: true }, grip2: { at: [0, -1.8, 22], bar: [.38, -.13, .92], thick: 2.6, fixed: true } }, coat: fieldJacket41({ patchOn: (k, S) => ivy(k, S, { leaf: 'glass' }) }), legs: woolTrousers(),
     head(k) { fieldFace(k, { who: 'a' }); helmetM1(k, { net: 'trim' }) },
     belt(k, S) { cartridgeBelt(k, S); canteen(k, S); firstAid(k, S) },
     chest(k, S) { packStraps(k, S); bandolier(k, S) },

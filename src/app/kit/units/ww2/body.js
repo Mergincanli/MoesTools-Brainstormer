@@ -96,12 +96,16 @@ function necked(W, V, all, { at, up, front }) {
   // the shoulders of the head's own mesh go; the edge that is left runs once around the neck
   const F = all.filter(f => f.every(i => { const [x, y, z] = V[i]; return y > -.5 && !(y < 1 && z < 2 && Math.hypot(x, (z + 3.6) * 1.05) > 8.2) })), next = new Map(), twin = new Set(F.flatMap(([a, b, c]) => [`${b} ${a}`, `${c} ${b}`, `${a} ${c}`]))
   for (const [a, b, c] of F) for (const [p, q] of [[a, b], [b, c], [c, a]]) if (!twin.has(`${p} ${q}`)) next.set(p, q)
-  const P = W.slice(), ring = []; let i = next.keys().next().value; for (const from = i; i !== undefined && ring.length < 60;) { ring.push(i); i = next.get(i); if (i === from) break }
-  const side = cross(up, front), n = ring.length, steps = 4, mid = [0, 0, -3.8]
+  const side = cross(up, front)
+  // the nape stays inside the collar, also when he bows his back: there the neck is no wider than this, at the height y over its root
+  const slim = v => { const e = sub(v, at), y = dot(e, up), z = dot(e, front), x = dot(e, side), far = Math.hypot(x, z), to = y < 7.5 ? 5.8 : 5.8 + (y - 7.5) * 1.5; if (far <= to || z > 0) return v; const t = Math.min(1, -z / 2.5), f = (to / far - 1) * t * t * (3 - 2 * t); return v.map((q, o) => q + (side[o] * x + front[o] * z) * f) }
+  const ring = []; let i = next.keys().next().value; for (const from = i; i !== undefined && ring.length < 60;) { ring.push(i); i = next.get(i); if (i === from) break }
+  const n = ring.length, steps = 4, mid = [0, 0, -3.8]
+  W = W.map(slim); const P = W.slice()
   // each place on the edge goes down to its place on the root, first straight down, at last along the trunk
   const down = ring.map(j => { const p = W[j], a = Math.atan2(p[0] - mid[0], p[2] - mid[2]), s = Math.sin(a), c = Math.cos(a), q = at.map((x, o) => x + side[o] * s * 6.7 + front[o] * c * (c > 0 ? 5.3 : 5.6)); return { p, q, l: Math.hypot(...sub(p, q)), a } })
   const rows = [ring]
-  for (let r = 1; r <= steps; r++) { const t = r / steps, t2 = t * t, t3 = t2 * t, h = [2 * t3 - 3 * t2 + 1, t3 - 2 * t2 + t, -2 * t3 + 3 * t2, t3 - t2]; rows.push(down.map(({ p, q, l }) => { P.push([0, 1, 2].map(o => h[0] * p[o] + h[1] * l * (o === 1 ? -.8 : o === 2 ? -.25 : 0) + h[2] * q[o] - h[3] * l * up[o])); return P.length - 1 })) }
+  for (let r = 1; r <= steps; r++) { const t = r / steps, t2 = t * t, t3 = t2 * t, h = [2 * t3 - 3 * t2 + 1, t3 - 2 * t2 + t, -2 * t3 + 3 * t2, t3 - t2]; rows.push(down.map(({ p, q, l }) => { P.push(slim([0, 1, 2].map(o => h[0] * p[o] + h[1] * l * (o === 1 ? -.8 : o === 2 ? -.25 : 0) + h[2] * q[o] - h[3] * l * up[o]))); return P.length - 1 })) }
   for (let r = 0; r < steps; r++) for (let j = 0; j < n; j++) { const a = rows[r][j], b = rows[r][(j + 1) % n], c = rows[r + 1][(j + 1) % n], d = rows[r + 1][j]; F.push([b, a, d], [b, d, c]) }
   return { W: P, F, N: normals(P, F) }
 }

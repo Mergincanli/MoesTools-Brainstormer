@@ -56,9 +56,18 @@ export function mattressPack(k, { loaded = () => true } = {}) {
   })
   return mouth
 }
-/** Its wheel: a road tyre with grooves, a deep dish, the long sleeve of the hub with its big nut. */
+/** The tread of its road tyre: four grooves in a small zigzag between five ribs, and short cuts all along both shoulders. */
+function zigzag(k, r, h) {
+  const N = 52, on = (q, a, x) => [x, Math.cos(a) * q, Math.sin(a) * q], A = i => i / N * PI * 2
+  k.one(() => {
+    begin(k, 'ink')
+    for (const x of [-.42, -.14, .14, .42]) for (let i = 0; i < N; i++) { const [a, b] = [A(i), A(i + 1)], [p, q] = i % 2 ? [.035, -.035] : [-.035, .035], t = (a + b) / 2; k.quad(on(r * 1.005, a, h * (x + p - .03)), on(r * 1.005, b, h * (x + q - .03)), on(r * 1.005, b, h * (x + q + .03)), on(r * 1.005, a, h * (x + p + .03)), [0, Math.cos(t), Math.sin(t)]) }
+    for (const s of [1, -1]) for (let i = 0; i < N * 1.5; i++) { const a = i / N / 1.5 * PI * 2, e = .009, P = [on(r * .999, a - e, s * h * .66), on(r * .999, a + e, s * h * .66), on(r * .963, a + e, s * h * .86), on(r * .963, a - e, s * h * .86)]; k.quad(...(s < 0 ? P.reverse() : P), [s * .5, Math.cos(a) * .87, Math.sin(a) * .87]) }
+  })
+}
+/** Its wheel: a road tyre with zigzag grooves, a deep dish, the long sleeve of the hub with its big nut. */
 export const mattressWheel = (k, r, w) => real(k, () => {
-  r /= M; w /= M; const h = w / 2, lx = (p, o) => k.lathe(p, { axis: 'x', n: 22, ...o }); tire(k, r, w, { tread: 'road', rim: .52 }); lx([[0, -h * .6], [.12, -h * .6], [r * .53, -h * .76]], { m: 'frame', n: 16 })
+  r /= M; w /= M; const h = w / 2, lx = (p, o) => k.lathe(p, { axis: 'x', n: 22, ...o }); tire(k, r, w, { tread: 'none', rim: .52 }); zigzag(k, r, h); lx([[0, -h * .6], [.12, -h * .6], [r * .53, -h * .76]], { m: 'frame', n: 16 })
   lx([[r * .525, h * .66], [r * .54, h * .8], [r * .5, h * .84], [r * .47, h * .6], [r * .455, h * .1], [r * .4, -h * .1], [r * .2, -h * .16], [.062, -h * .1], [.058, h * .52], [.047, h * .56], [.047, h * .78], [.034, h * .8]], { hi: [1, 9] }); lx([[.032, h * .78], [.032, h * .98], [.026, h * 1.03], [0, h * 1.03]], { n: 6 })
   k.one(() => { for (let i = 0; i < 6; i++) k.at(-h * .13, Math.cos(i / 3 * PI) * .115, Math.sin(i / 3 * PI) * .115, () => lx([[.017, 0], [.015, .018], [0, .02]], { n: 6 })) })
 })

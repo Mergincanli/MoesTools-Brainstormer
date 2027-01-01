@@ -175,15 +175,15 @@ export function t34Stowage(k, { box: chest = true, cable: rope = true } = {}) {
 // ================================================================ the six-sided turret for the 76 mm gun
 // Its frame: y = 0 is the roof of the hull, z = 0 the middle of the turret ring.
 /** Its corners seen from above, at the foot and at the roof, from front to back. */
-export const NUT = { low: [[.64, .8], [.82, -.03], [.54, -1.17]], top: [[.47, .44], [.64, -.23], [.45, -1]], foot: .105, roof: z => .755 - Math.abs(z + .1) * .045 }
+export const NUT = { low: [[.64, .8], [.875, -.03], [.55, -1.18]], top: [[.47, .44], [.64, -.23], [.45, -1]], foot: .14, roof: z => .755 - Math.abs(z + .1) * .045 }
 /** The corners of one side plate for A.onWall: i = 0 the front half, 1 the back half; s: the side. */
 export const nutWall = (s, i) => { const { low: L, top: T, foot, roof } = NUT, p = ([x, z], y) => [s * x, y ?? roof(z), z]; return [p(L[i], foot), p(L[i + 1], foot), p(T[i + 1]), p(T[i])] }
 /** The turret itself: walls, collar, the round cheeks beside the gun, the plate below it. Returns the id of the walls, for numbers on them. */
 export function nutTurret(k) {
   const o = P => [[0, P[0][1]], ...P, [0, P[2][1]]], less = P => P.map(([x, z]) => [x - .03, z - Math.sign(z) * .03])
-  k.lathe([[.79, -.012], [.835, .02], [.835, .1], [.7, .1]], { n: 32 })
-  A.shell(k, [A.slice(o(less(NUT.low)), .05), A.slice(o(NUT.low), .078), A.slice(o(NUT.low), NUT.foot), A.slice(o(NUT.top), (x, z) => NUT.roof(z))], { b: .022 }); const id = k.piece
-  k.mirror(() => k.at(.0, .445, .6, () => lx(k, [[.3, .265], [.303, .31], [.29, .39], [.25, .465], [.18, .52], [.09, .55], [0, .556]], { n: 24, soft: true }), [0, 0, 0], [1, 1, 1.22]))
+  k.lathe([[.8, -.012], [.84, .015], [.84, .12], [.7, .12]], { n: 32 })
+  A.shell(k, [A.slice(o(less(NUT.low)), .1), A.slice(o(NUT.low), .116), A.slice(o(NUT.low), NUT.foot), A.slice(o(NUT.top), (x, z) => NUT.roof(z))], { b: .022 }); const id = k.piece
+  k.mirror(() => k.at(.0, .445, .6, () => lx(k, [[.3, .265], [.304, .3], [.3, .345], [.288, .39], [.268, .43], [.238, .467], [.2, .498], [.155, .523], [.105, .541], [.05, .552], [0, .556]], { n: 36, soft: true }), [0, 0, 0], [1, 1, 1.22]))
   A.prism(k, [[.4, .7], [.45, .742], [.64, .752], [.64, .738], [.45, .7]], { w: .52, b: .004 })
   // the seat of the cheeks in the front plate and the little plate that covers the gap below the gun
   k.at(0, .1, .84, () => box(k, .56, .16, .1, { b: .012 })); put(k, [0, .13, .92], [0, -.34, .94], () => k.plate(rect(.52, .22), .016, { b: .004 }))
@@ -200,7 +200,7 @@ export function nutFittings(k, { open = false } = {}) {
     })
     on(s * .37, .32, () => kit(k, [0, 0, 0], [0, 1, 0], () => A.liftEye(k, .07))); on(s * .33, -.9, () => kit(k, [0, 0, 0], [0, 1, 0], () => A.liftEye(k, .07)))
     const F = nutWall(s, 0), B = nutWall(s, 1)
-    A.onWall(k, F, .8, .6, () => { k.at(0, 0, 0, () => box(k, .2, .03, .045, { b: .006 })); k.at(0, .016, 0, () => brick(k, .15, .004, .018, { m: 'ink' })) }); A.onWall(k, F, .8, .36, () => k.lathe([[.055, 0], [.05, .012], [.036, .016], [.034, .034], [0, .048]], { n: 10 }))
+    A.onWall(k, F, .86, .58, () => { k.at(0, 0, 0, () => box(k, .2, .03, .045, { b: .006 })); k.at(0, .016, 0, () => brick(k, .15, .004, .018, { m: 'ink' })) }); A.onWall(k, F, .86, .33, () => k.lathe([[.055, 0], [.05, .012], [.036, .016], [.034, .034], [0, .048]], { n: 10 }))
     A.onWall(k, B, .42, .8, () => k.tube([[-.26, 0, 0], [-.255, .05, 0], [-.22, .058, 0], [.22, .058, 0], [.255, .05, 0], [.26, 0, 0]], .012, { n: 5, step: 2 }))
   }
   on(0, -.77, () => k.lathe([[.19, 0], [.19, .018], [.165, .05], [.11, .078], [.04, .09], [0, .092]], { n: 20, soft: true }))
@@ -212,8 +212,9 @@ export function gunF34(k, { tip = 2.38 } = {}) {
   k.at(0, -.02, 0, () => lx(k, [[0, -.258], [.275, -.258], [.285, -.248], [.285, .248], [.275, .258], [0, .258]], { n: 26, hi: [1, 3] }), [0, 0, 0], [1, 1, 1.2])
   k.one(() => { A.prism(k, [[.22, -.215], [.785, -.245], [.775, -.03], [.22, -.03]].map(([z, y]) => [z, y, .21]), { b: .01 }); A.prism(k, [[.22, -.032, .21], [.775, -.032, .21], [.655, .165, .125], [.22, .178, .125]], { b: .01 }) })
   // the thick front plate stands out a little from the sides
-  for (const s of [1, -1]) { k.one(() => { for (const z of [.4, .61]) { put(k, [s * .21, -.13, z], [s, 0, 0], () => k.lathe([[.018, 0], [0, .016]], { n: 6 })); put(k, [s * .165, .072, z - .05], [s * .92, .4, 0], () => k.lathe([[.018, 0], [0, .016]], { n: 6 })) } }); seam(k, [s * .2125, -.24, .72], [s * .2125, -.03, .715], [s, 0, 0], .01) }
-  k.at(.236, .1, .33, () => k.lathe([[.022, 0], [0, .002]], { axis: 'z', n: 8, m: 'ink' })); k.at(-.236, .06, .33, () => k.lathe([[.024, 0], [0, .002]], { axis: 'z', n: 8, m: 'ink' }))
+  for (const s of [1, -1]) { k.one(() => { const head = (p, n) => put(k, p, n, () => k.lathe([[.0225, -.002], [.0225, .015], [.016, .021], [0, .022]], { n: 6 })); for (const [z, y] of [[.39, -.072], [.645, -.072], [.39, -.165], [.66, -.165]]) head([s * .21, y, z], [s, 0, 0]); for (const z of [.37, .57]) head([s * .164, .074, z], [s * .92, .4, 0]) }); seam(k, [s * .2125, -.24, .72], [s * .2125, -.03, .715], [s, 0, 0], .01) }
+  k.at(.236, .1, .33, () => k.lathe([[.022, 0], [0, .002]], { axis: 'z', n: 8, m: 'ink' })); // right of the gun two holes: the small one to aim through, the tall one for the machine gun
+  k.at(-.234, .03, .338, () => k.lathe([[.016, 0], [0, .002]], { axis: 'z', n: 8, m: 'ink' })); k.at(-.235, -.075, .331, () => k.lathe([[.02, 0], [0, .004]], { axis: 'z', n: 10, m: 'ink' }), [.28, 0, 0], [1, 1.7, 1])
   k.moving('recoil', [0, 0, .7], () => A.barrel(k, [[.5, .08], [.8, .078], [tip - .09, .064], [tip - .09, .068], [tip, .068]], { n: 16, bore: .04 }))
 }
 /** A turret joint, its gun joint and the gun: at = the trunnions in the frame of the turret. */
@@ -267,7 +268,7 @@ export function castFittings(k, { early = false } = {}) {
     k.at(0, .17, 0, () => { lid85(k, .372, { scope: .2, hinge: false }); k.at(0, .037, 0, () => { for (const z of early ? [-.03, .09] : [.035]) seam(k, [-.33, .002, z], [.33, .002, z], [0, 1, 0], .012); for (const x of [-.2, .2]) k.at(x, .006, .035, () => box(k, .07, .026, .1, { b: .006 })) }); kit(k, [.04, .036, -.2], [0, 1, 0], () => A.handle(k, .2, .06), [1, 0, 0]) })
   })
   // the loader's lid, two domes over the fans at the back, the periscopes, the foot of the aerial
-  roof(-.43, -.38, () => { k.lathe([[.315, 0], [.315, .012], [.3, .02], [.285, .02]], { n: 26, hi: [1] }); k.at(0, .012, 0, () => lid85(k, .285)) }, [.3, 0, .95])
+  roof(-.43, -.38, () => { k.lathe([[.315, 0], [.315, .012], [.3, .02], [.285, .02]], { n: 26, hi: [1] }); k.at(0, .012, 0, () => lid85(k, .285, { scope: null })) }, [.3, 0, .95])
   for (const x of [.24, -.21]) roof(x, -1.14, () => { k.lathe([[.215, 0], [.215, .018], [.2, .024], [.19, .05], [.16, .085], [.11, .112], [.05, .126], [0, .13]], { n: 22, soft: true }) })
   roof(.44, .3, () => mk4(k)); roof(-.42, .5, () => mk4(k)); roof(.66, .03, () => { k.lathe([[.07, 0], [.07, .02], [.052, .03], [.05, .09], [.03, .1], [.02, .16], [0, .165]], { n: 12, hi: [1] }) })
   // seams of the roof plate and the bolted plate over the gun

@@ -233,30 +233,6 @@ export function steelDish(k, r, { x = 0, th = .2, partner, bolts = 12, m = 'main
   })
   if (partner !== undefined) { lx(k, [[r * .3, partner], [r * .26, x]], { m: 'frame', n: 6 }); k.at(partner, 0, 0, () => { lx(k, [[0, -h], [r, -h], [r, h], [r * .8, h]], { m, n: 12 }) }) }
 }
-/** A small double wheel with a tyre: Panzer III (holes 6), Panzer IV (holes 0, cap .5) and return rollers. gap: between its two halves. */
-export function twin(k, r, { w = .42, gap = .1, tyre = .1, holes = 0, cap = .34, m = 'main', bolts = 0 } = {}) {
-  const a = (w - gap) / 2, q = r - tyre
-  for (const [x0, x1] of [[-w / 2, -w / 2 + a], [w / 2 - a, w / 2]]) lx(k, [[q * .6, x0], [r - .02, x0], [r, x0 + .02], [r, x1 - .02], [r - .02, x1], [q, x1]], { m: 'rubber', n: 16 })
-  const h = w / 2
-  lx(k, [[q, h - .005], [q * .92, h + .01], [q * .84, h - .05], [q * (cap + .12), h - .03], [q * cap, h + .05], [q * cap * .8, h + .08], [0, h + .08]], { m, n: 16, hi: [0, 4] }); lx(k, [[0, -h], [q, -h]], { m: 'frame', n: 12 })
-  if (holes) k.one(() => ring(holes, t => k.at(h - .035, Math.cos(t) * q * .66, Math.sin(t) * q * .66, () => lx(k, [[q * .13, .012], [0, .012]], { m: 'ink', n: 8 }))))
-  if (bolts) studs(k, bolts, q * cap * .62, h + .07, .028)
-}
-/** The big Christie wheel of a T-34. kind: 'disc' (pressed, ribs and holes) or 'spider' (cast spokes, 1942-43). tyre 0: the steel-rimmed one. Two halves with a gap for the guide horns. */
-export function christie(k, r, { w = .72, gap = .16, kind = 'disc', tyre = .11, m = 'main' } = {}) {
-  const h = w / 2, a = (w - gap) / 2, q = r - (tyre || .08), t = tyre ? 'rubber' : 'metal'
-  for (const [x0, x1] of [[-h, -h + a], [h - a, h]]) lx(k, [[q * .9, x0], [r - .02, x0], [r, x0 + .02], [r, x1 - .02], [r - .02, x1], [q, x1]], { m: t, n: 20 })
-  lx(k, [[0, -h + .05], [q, -h + .05]], { m: 'frame', n: 16 })
-  if (kind === 'disc') {
-    lx(k, [[q, h - .01], [q - .05, h + .01], [q - .1, h - .07], [r * .42, h - .1], [r * .34, h - .02], [r * .26, h + .06], [r * .2, h + .08], [0, h + .08]], { m, n: 20, hi: [0, 5] })
-    k.one(() => ring(6, b => { k.at(h - .09, 0, 0, () => k.at(0, r * .59, 0, () => brick(k, .07, r * .34, .1, { m, b: .02 })), [b, 0, 0]) }))
-    k.one(() => { ring(6, b => k.at(h - .075, Math.cos(b) * r * .62, Math.sin(b) * r * .62, () => lx(k, [[r * .1, .012], [0, .012]], { m: 'ink', n: 8 })), PI / 6); ring(12, b => k.at(h - .07, Math.cos(b) * r * .77, Math.sin(b) * r * .77, () => lx(k, [[r * .045, .012], [0, .012]], { m: 'ink', n: 6 })), PI / 12) })
-  } else {
-    lx(k, [[q * .84, h - .12], [q, h - .12], [q, h], [q * .84, h], [q * .84, h - .12]], { m, n: 20, hi: [2] }); lx(k, [[q * .84, h - .2], [0, h - .2]], { m: 'ink', n: 16 })
-    k.one(() => ring(12, b => k.at(h - .09, 0, 0, () => k.at(0, r * .55, 0, () => brick(k, .12, r * .5, r * .11, { m, b: .025 })), [b, 0, 0]))); lx(k, [[r * .34, h - .2], [r * .34, h - .02], [r * .26, h + .06], [r * .2, h + .08], [0, h + .08]], { m, n: 14, hi: [1] })
-  }
-  studs(k, 6, r * .23, h + .06, .03)
-}
 /** A wheel with spokes and, if you like, teeth: every sprocket and idler. x: [from, to] of its rim; spokes; hub: its radius; back: a dark disc behind the spokes; teeth, rows: the x of each toothed ring; broad: how much of the pitch a tooth takes at its foot; arm: how wide a spoke is; pair: two bars for each spoke, this far to both sides. */
 export function spoked(k, r, { x = [-.1, .1], rim = .12, spokes = 6, hub = .3, arm = .16, pair = 0, back = true, teeth = 0, tooth = .11, broad = .62, rows, bolts = 6, dome = .1, m = 'main', tm = 'metal', n = 16 } = {}) {
   const [a, b] = x, q = r - rim, H = r * hub
@@ -302,11 +278,6 @@ export const blockLink = ({ face = 'chevron', duck = false } = {}) => (k, w, p) 
   for (const s of [1, -1]) k.at(s * w * .45, 0, p / 2, () => { bar(k, w * .13, p * .74, -.05, .05, 0, 0, 'metal', .9); horn(k, -s * .01, .08, p * .56, .21, 'metal') })
   if (duck) k.at(w * .6, 0, p / 2, () => bar(k, w * .24, p * .7, -.03, .06, 0, 0, 'metal', .8))
 }
-/** The Sherman's wide track (HVSS, 23 inch): two half blocks, a row of guides down the middle and connectors at the edges. */
-export const wideLink = (k, w, p) => {
-  for (const s of [1, -1]) { k.loft([{ y: -.05, p: rect(w * .42, p * .84).map(([x, z]) => [x + s * w * .25, z]) }, { y: .045, p: rect(w * .42, p * .8).map(([x, z]) => [x + s * w * .25, z]) }], { m: 'rubber' }); k.at(s * w * .24, .045, 0, () => ridge(k, w * .42, p * .32, .06, 'rubber'), [0, s * .3, 0]); bar(k, w * .06, p * .7, -.05, .05, s * w * .49, p / 2, 'metal', .9) }
-  bar(k, w * .1, p * .8, -.05, .04, 0, p / 2, 'metal', .9); k.at(0, 0, p / 2, () => horn(k, 0, .11, p * .7, .26, 'metal'))
-}
 /** The two plates of a T-34, in turn: both with a waffle pattern, the first with the horn that the drive wheel takes. */
 export const waffleLinks = [true, false].map(horned => (k, w, p) => {
   plate(k, w, p * .94, -.04, .03)
@@ -343,34 +314,19 @@ export const royalGear = (rig, { z = 0, near = [3.94, 2.11, .28, -1.52, -3.33], 
     idler: { at: [idler + z, 1.18], r: .56, look: k => spoked(k, .56, { x: [.12, .42], spokes: 6, arm: .055, pair: .07, hub: .38, rim: .1, bolts: 0, dome: .1 }) },
   })
 }
-/** Panther, Jagdpanther: eight axles, large dishes with a ring of bolts; the outer ones on axles 2, 4, 6, 8. rim: 16 bolts early, 24 later. steel: the last ones with steel wheels. */
-export const pantherGear = (rig, { z = 0, rim = 16, steel = false } = {}) => {
+/** Panther, Jagdpanther: eight axles, large dishes with a ring of bolts; the outer ones on axles 2, 4, 6, 8. rim: 16 bolts early, 24 later. steel: the last ones with steel wheels. late: the larger idler that cleans itself, from October 1944 on: open, with six spokes of two ribs each; the older one is a closed dish with six thin ribs. */
+export const pantherGear = (rig, { z = 0, rim = 16, steel = false, late = false } = {}) => {
+  const back = late ? .56 : .51, idler = k => {
+    if (late) { const q = back - .085, H = back * .41; spoked(k, back, { x: [.02, .28], spokes: 6, arm: .045, pair: .06, hub: .41, rim: .085, bolts: 6, dome: .09 }); return k.one(() => ring(6, t => k.at(.185, 0, 0, () => k.at(0, (H + q) / 2, 0, () => brick(k, .03, q - H + .04, .1)), [t, 0, 0]))) }
+    lx(k, [[back * .8, .0], [back, .0], [back, .26], [back - .02, .28], [back * .79, .28], [back * .74, .2], [back * .52, .1], [back * .44, .12]], { m: 'main', n: 18, hi: [2] }); lx(k, [[0, .01], [back * .9, .01]], { m: 'frame', n: 12 })
+    k.one(() => ring(6, t => k.at(.17, 0, 0, () => k.at(0, back * .61, 0, () => brick(k, .17, back * .36, .035)), [t, 0, 0]), .3)); lx(k, [[back * .42, .1], [back * .42, .3], [back * .4, .32], [back * .29, .32], [back * .27, .36], [back * .12, .37], [back * .1, .39], [0, .39]], { m: 'main', n: 14, hi: [1] }); studs(k, 6, back * .35, .32, .03)
+  }
   const r = .73, y = .9, a = Array.from({ length: 8 }, (_, i) => 3.33 - i * .952 + z), near = a.filter((_, i) => i % 2), far = a.filter((_, i) => i % 2 === 0), look = (x, p) => k => (steel ? steelDish(k, r, { x, partner: p }) : dish(k, r, { x, partner: p, tyre: .1, bolts: 8, rim, cap: .27, deep: .07 }))
   return gear(rig, {
     half: 2.22, w: 1.12, pitch: .255, in: .055, link: castLink({ guides: 2, pockets: 6 }), rest: a.slice(1), sag: .03,
     road: [{ at: near, y, r, look: look(.36) }, { at: far, y, r, look: look(.14) }],
-    sprocket: { at: [4.62 + z, 1.4], r: .66, look: k => { spoked(k, .66, { x: [.26, .42], rows: [-.34, .34], teeth: 17, broad: .5, spokes: 6, arm: .17, hub: .48, rim: .14, bolts: 0, dome: .1 }); studs(k, 18, .59, .415, .024); studs(k, 6, .385, .37, .034) } },
-    idler: { at: [-4.28 + z, 1.12], r: .5, look: k => spoked(k, .5, { x: [.06, .3], spokes: 7, arm: .11, hub: .34, rim: .1, bolts: 0 }) },
-  })
-}
-/** Panzer III, StuG III and what was built on them: six wheels, three rollers. early: the sprocket and idler of Ausf. E to G are alike but for the rings. rubber: false for all-steel rollers (1943 on). */
-export const panzer3Gear = (rig, { z = 0, w = .68, rubber = true } = {}) => {
-  const at = Array.from({ length: 6 }, (_, i) => 2.25 - i * .972 + z), r = .442, y = .58
-  return gear(rig, {
-    half: 2.12, w, pitch: .204, in: .05, link: castLink({ guides: 1, pockets: 3 }), sag: .02, road: [{ at, y, r, look: k => twin(k, r, { w: .44, holes: 8, cap: .3, bolts: 5 }) }],
-    sprocket: { at: [3.72 + z, 1.22], r: .58, look: k => spoked(k, .58, { x: [.14, .26], rows: [-.18, .2], teeth: 21, spokes: 8, arm: .16, hub: .5, rim: .13, bolts: 8, dome: .08, tooth: .08 }) },
-    idler: { at: [-3.72 + z, 1.12], r: .52, look: k => spoked(k, .52, { x: [-.16, .2], spokes: 8, arm: .07, hub: .3, rim: .09, bolts: 0, dome: .12, back: true }) },
-    rollers: { at: [[2.2 + z, 1.5], [.1 + z, 1.46], [-2.1 + z, 1.42]], r: .26, look: k => (rubber ? twin(k, .26, { w: .36, tyre: .07, cap: .5 }) : spoked(k, .26, { x: [-.16, .16], spokes: 6, arm: .06, hub: .4, bolts: 0, rim: .06 })) },
-    still: k => { k.one(() => at.forEach(q => k.at(-.34, y, q, () => k.rod(.09, .4, { axis: 'x', m: 'frame', n: 8 })))); for (const q of [at[0], at[5]]) k.at(-.36, y + .5, q + (q > z ? -.36 : .36), () => k.rod(.1, .5, { axis: 'y', m: 'main', n: 8 }), [q > z ? .5 : -.5, 0, 0]) },
-  })
-}
-/** T-34, SU-85, SU-122, SU-100: five big wheels, the smooth idler in front, the drive wheel at the back. w: .85 (500 mm) or .94 (550 mm). wheels: a list of five 'disc', 'spider' or 'steel'. */
-export const t34Gear = (rig, { z = 0, w = .85, wheels = ['disc', 'disc', 'disc', 'disc', 'disc'] } = {}) => {
-  const at = [2.95, 1.4, -.33, -1.88, -3.43].map(q => q + z), r = .706, y = .83, kinds = [...new Set(wheels)]
-  return gear(rig, {
-    half: 2.08, w, pitch: .2925, in: .045, link: waffleLinks, rest: at, sag: .02, road: kinds.map(q => ({ at: at.filter((_, i) => wheels[i] === q), y, r, look: k => christie(k, r, { kind: q === 'spider' || q === 'steel' ? 'spider' : 'disc', tyre: q === 'steel' ? 0 : .11 }) })),
-    sprocket: { at: [-4.6 + z, 1.12], r: .53, look: k => { spoked(k, .53, { x: [.16, .3], rim: .1, spokes: 6, arm: .16, hub: .4, bolts: 6, dome: .08, rows: [-.24, .24] }); k.one(() => ring(6, t => k.at(-.2, Math.cos(t) * .44, Math.sin(t) * .44, () => k.rod(.08, .4, { axis: 'x', m: 'metal', n: 6 })))) } },
-    idler: { at: [4.3 + z, 1.14], r: .42, look: k => spoked(k, .42, { x: [.08, .32], rim: .08, spokes: 8, arm: .07, hub: .42, bolts: 6, dome: .06, rows: [-.2, .2] }) },
+    sprocket: { at: [4.62 + z, 1.5], r: .66, look: k => { spoked(k, .66, { x: [.26, .42], rows: [-.34, .34], teeth: 17, broad: .5, spokes: 6, arm: .17, hub: .48, rim: .14, bolts: 0, dome: .1 }); studs(k, 18, .59, .415, .024); studs(k, 6, .385, .37, .034) } },
+    idler: { at: [-4.33 + z, 1.22], r: back, look: idler },
   })
 }
 /** The Sherman's bogie with its upright spring, seen from the outside (VVSS): the bracket with its ribs, two arms with sliding shoes, and the arm of the return roller behind it. early: the roller sits on top of the bracket (M3 and first M4). Drawn with the axle height at y = 0. */
@@ -398,22 +354,6 @@ export const shermanGear = (rig, { z = 0, early = false, face = 'chevron', spoke
     idler: { at: [-4.13 - long + z, 1.3], r: .47, look: k => spoked(k, .47, { x: [-.16, .16], rim: .08, spokes: 6, arm: .08, hub: .34, bolts: 0, dome: .1, back: !spokes }) },
     rollers: { at: c.map(q => [q - (early ? 0 : .76), 1.56]), r: .18, look: k => { lx(k, [[0, -.18], [.18, -.18], [.18, .18], [.13, .18], [.11, .12], [.06, .12], [.05, .2], [0, .2]], { m: 'main', n: 12, hi: [1] }) } },
     still: k => { for (const q of c) k.at(0, y, q, () => springBogie(k, { early })); k.at(-.36, 1.3, -4.13 - long + z, () => { k.rod(.12, .3, { axis: 'x', m: 'main', n: 8 }); k.at(-.02, .1, .2, () => brick(k, .2, .5, .7, { m: 'main', b: .05 })) }) },
-  })
-}
-/** M4A3E8 and other late Shermans with level springs (HVSS): three bogies of two double wheels, the wide track, five rollers. */
-export const wideShermanGear = (rig, { z = 0, long = 0 } = {}) => {
-  const c = [2.71 + long, .285, -2.15 - long].map(q => q + z), at = c.flatMap(q => [q + .74, q - .74]), r = .435, y = .6, w = 1.0
-  const tyred = (k, x) => k.at(x, 0, 0, () => { lx(k, [[r - .11, -.12], [r - .02, -.12], [r, -.1], [r, .1], [r - .02, .12], [r - .11, .12]], { m: 'rubber', n: 18 }); lx(k, [[r - .11, .11], [r - .14, .11], [r * .6, .04], [r * .46, .02], [r * .4, .06], [r * .2, .07], [0, .12]], { m: 'main', n: 16, hi: [0] }); lx(k, [[0, -.11], [r - .1, -.11]], { m: 'frame', n: 12 }) })
-  return gear(rig, {
-    half: 1.92, w, pitch: .259, in: .055, link: wideLink, sag: .012, road: [{ at, y, r, look: k => { tyred(k, .27); tyred(k, -.27); studs(k, 8, r * .52, .31, .034) } }],
-    sprocket: { at: [4.27 + long + z, 1.34], r: .5, look: k => { spoked(k, .46, { x: [.3, .38], rows: [-.34, .34], rim: .2, spokes: 0, back: false, hub: .56, bolts: 9, teeth: 13, tooth: .14, tm: 'main', dome: .06 }); lx(k, [[.26, -.3], [.26, .32]], { m: 'main', n: 12 }) } },
-    idler: { at: [-4.13 - long + z, 1.28], r: .47, look: k => { for (const x of [.24, -.24]) k.at(x, 0, 0, () => twin(k, .47, { w: .22, gap: .01, tyre: .06, cap: .4, bolts: 8 })) } },
-    rollers: { at: [2.9, 1.6, .28, -1.1, -2.5].map((q, i) => [q * (1 + long * .2) + z, i % 2 ? 1.58 : 1.6]), r: .17, look: k => { lx(k, [[0, -.16], [.17, -.16], [.17, .16], [.12, .16], [.1, .1], [.06, .1], [.05, .18], [0, .18]], { m: 'main', n: 12, hi: [1] }) } },
-    still: k => { for (const q of c) k.at(0, y, q, () => {
-      // the spring lies between two arms, the damper above it
-      for (const d of [1, -1]) prism(k, [[d * .7, -.1], [d * .8, .04], [d * .5, .22], [d * .42, .58], [d * .3, .6], [d * .26, .16], [d * .16, -.1]], { w: .22, b: .03 })
-      k.at(0, .36, -.3, () => k.lathe([[0, 0], [.15, 0], [.15, .12], [.12, .14], [.15, .2], [.12, .26], [.15, .32], [.12, .38], [.15, .46], [.15, .6], [0, .6]], { axis: 'z', m: 'main', n: 10 })); k.at(.1, .62, -.4, () => k.rod(.075, .8, { m: 'main', n: 8 })); k.at(0, .02, 0, () => brick(k, .5, .34, .4, { m: 'main', b: .05 })); k.at(-.42, .3, 0, () => brick(k, .3, .7, .5, { m: 'main', b: .06 }))
-    }) },
   })
 }
 
@@ -460,11 +400,6 @@ export function rollMantlet(k, { w = 2.3, r = .54, chin = false, two = false } =
   prism(k, P.map(([z, y]) => [z * r / .54, y]), { w, b: .04 }); k.lathe([[.36, r * .7], [.34, r * 1.15], [.27, r * 1.3], [.26, r * 1.75], [.2, r * 1.8]], { axis: 'z', n: 18, hi: [3] })
   for (const x of two ? [.33, .25] : [.225]) eye(k, w * x, .1, r * .94); eye(k, -w * .29, .06, r * .95, .06)
 }
-/** The box shield of a Panzer III or IV: a flat plate with a round-edged block and the sleeve of the recoil gear. */
-export function boxMantlet(k, { w = 1.5, h = .74, d = .3, sleeve = .22, l = .85 } = {}) {
-  prism(k, [[-.1, -h / 2], [d * .7, -h / 2], [d, -h * .3], [d, h * .3], [d * .7, h / 2], [-.1, h / 2]], { w, b: .04 }); k.lathe([[sleeve * 1.35, d - .02], [sleeve * 1.3, d + .1], [sleeve, d + .16], [sleeve, d + l], [sleeve * .8, d + l + .04]], { axis: 'z', n: 16, hi: [1, 3] })
-  eye(k, w * .32, .08, d + .002); eye(k, -w * .3, .04, d + .002, .06)
-}
 /** The wide cast shield of a 75 mm Sherman (M34A1): curved from side to side, a raised ring around the gun, ears with lifting eyes, holes for the sight (left) and the machine gun (right). wide false: the narrow one of 1942 (M34). */
 export function shermanMantlet(k, { w = 2.36, h = 1.02, wide = true } = {}) {
   const W = wide ? w : w * .5, half = W / 2, bow = x => .34 - (x / 1.18) ** 2 * .34
@@ -472,11 +407,6 @@ export function shermanMantlet(k, { w = 2.36, h = 1.02, wide = true } = {}) {
   k.one(() => { strips(k, [[-h / 2, -.16, .93], [-h / 2, .0, .95], [-h * .36, .1, 1], [0, .14, 1], [h * .36, .08, 1], [h / 2, -.03, .95], [h / 2, -.16, .93]].map(([y, d, q]) => [...row(y, d, q), ...row(y, -.3, q).reverse()]), { soft: true }) })
   k.lathe([[.5, .34], [.47, .5], [.4, .56], [.33, .6], [.31, .78], [.24, .82]], { axis: 'z', n: 20, hi: [3] })
   if (wide) { k.at(.62, .12, .34, () => k.lathe([[.17, -.1], [.15, .08], [.09, .1]], { axis: 'z', n: 12 }), [0, .26, 0]); on(k, [.645, .12, .437], [.26, 0, .966], () => k.lathe([[.09, 0], [0, .005]], { n: 10, m: 'ink' })); k.at(-.6, .06, .3, () => { k.lathe([[.14, 0], [.12, .14], [.07, .16]], { axis: 'z', n: 12 }); k.lathe([[.045, .1], [.045, .36], [0, .36]], { axis: 'z', n: 7, m: 'frame' }) }); k.mirror(() => k.at(half * .7, h * .5 - .02, .1, () => liftEye(k, .1))) }
-}
-/** The round cast bulge of a T-34 (76 mm: a riveted hood with 'hood'; 85 mm: a smooth ball). */
-export function ballMantlet(k, { r = .56, l = .95, neck = .24, hood = false } = {}) {
-  if (hood) { prism(k, [[-.2, -.42], [.3, -.42], [.62, -.24], [.66, 0], [.62, .2], [.3, .4], [-.2, .44]], { w: .92, b: .05 }); k.lathe([[.3, .6], [.28, .9], [neck, .94], [neck, l], [neck * .8, l + .03]], { axis: 'z', n: 16, hi: [1, 3] }); eye(k, .3, .1, .6, .04); return }
-  k.lathe([[r, -.2], [r * 1.02, 0], [r * .93, l * .24], [r * .7, l * .5], [neck * 1.25, l * .8], [neck * 1.1, l]], { axis: 'z', n: 20, soft: true })
 }
 
 // ================================================================ the roof: cupolas, hatches, periscopes. They stand on y = 0, +Z looks forward.
@@ -492,11 +422,6 @@ export function castCupola(k, { r = .78, h = .4, mg = false } = {}) {
   ring(7, a => k.at(0, h * .42, 0, () => k.at(0, 0, r * .7, () => { prism(k, [[-.16, 0], [.2, 0], [.14, h * .5], [-.16, h * .56]], { w: .3, b: 0 }); k.at(0, h * .24, .185, () => brick(k, .2, h * .24, .03, { m: 'ink', b: 0 })) }), [0, a, 0]))
   k.lathe([[r * .84, h * .98], [r * .9, h * .98], [r * .9, h * 1.1], [r * .84, h * 1.1], [r * .84, h * .98]], { n: 17, m: 'frame', hi: [2] }); k.at(0, h, 0, () => { k.lathe([[r * .56, 0], [r * .56, .05], [r * .5, .08], [0, .08]], { n: 18, hi: [1] }); k.at(-r * .3, .1, -r * .3, () => brick(k, .14, .1, .62, { b: .03 }), [0, .7, 0]) })
   if (mg) k.at(0, h * 1.1, r * .87, () => { k.at(0, .16, 0, () => brick(k, .12, .36, .12, { m: 'frame', b: .03 })); k.at(0, .42, -.1, () => mg34(k)) })
-}
-/** The drum of the Panzer III and IV: five shutters around it and a lid of two halves. */
-export function shutterCupola(k, { r = .62, h = .46 } = {}) {
-  k.lathe([[r * .94, 0], [r * .94, h * .2], [r * .88, h * .24], [r * .88, h * .8], [r * .94, h * .84], [r * .94, h], [r * .84, h + .03], [r * .7, h + .03]], { n: 24, hi: [5] })
-  ring(5, a => k.at(0, h * .5, 0, () => k.at(0, 0, r * .92, () => { brick(k, .44, h * .56, .14, { b: .04 }); k.at(0, 0, .072, () => brick(k, .32, .06, .02, { m: 'ink', b: 0 })) }), [0, a, 0])); for (const s of [1, -1]) k.at(0, h + .01, 0, () => k.plate([[s * .02, -r * .66], [s * r * .4, -r * .54], [s * r * .64, -r * .2], [s * r * .64, r * .2], [s * r * .4, r * .54], [s * .02, r * .66]], .06, { b: .02 }))
 }
 /** The Sherman commander's cupola of 1944: a cast ring with six windows of thick glass and a domed lid with a periscope. */
 export function visionCupola(k, { r = .8 } = {}) {
@@ -598,8 +523,18 @@ export function wrapMark(k, army, r, at) {
     for (let i = 0; i < 10; i++) { const a = S[i], b = S[(i + 1) % 10]; face([O, half(a), half(b)]); face([half(a), a, b]); face([half(a), b, half(b)]) }
   })
 }
-/** The MG 34 / 42 along +Z, held at 0: 1.2 m long. */
-export function mg34(k, { drum = true } = {}) { k.at(0, 0, -.2, () => brick(k, .11, .16, .76, { m: 'frame', b: .02 })); k.at(0, -.01, -.86, () => k.loft([{ y: -.12, p: rect(.07, .5) }, { y: .06, p: rect(.07, .56) }], { m: 'frame' })); k.lathe([[0, .16], [.06, .16], [.06, .98], [.035, 1.0], [.035, 1.12], [.055, 1.14], [.055, 1.24], [0, 1.24]], { axis: 'z', m: 'frame', n: 8 }); if (drum) k.at(.12, .02, -.04, () => lx(k, [[0, -.05], [.12, -.05], [.12, .08], [0, .08]], { m: 'frame', n: 10 })) }
+/** The MG 34 in metres, 1.22 m long, along +Z and held at 0: a round barrel jacket with rows of round holes, a slim body with a higher feed block, a butt that spreads like a fish tail, the cone of the muzzle. drum: the round box of 50 on its left, lying along the gun. bipod: folded back below. Returns the muzzle. */
+export function gun34(k, { drum = true, bipod = false } = {}) {
+  const f = 'frame', side = (p, w, b = .005) => prism(k, p.map(([z, y]) => [z / 100 - .066, y / 100]), { m: f, w, b }), block = (x, y, z, w, h, l, m = f) => k.at(x, y, z, () => brick(k, w, h, l, { m }))
+  side([[-36, 5], [-34, 5.2], [-28, 2.7], [-20, 1.9], [-14, 2], [-14, -2.8], [-24, -3.4], [-31, -7.6], [-34.6, -9], [-36, -8.4]], .042, .008); side([[-15, 2], [2, 2.4], [2, -4], [-8, -4], [-15, -3]], .046); side([[0, 2.6], [2, 4.2], [15, 4.4], [17, 2.4], [17, -3.6], [0, -4]], .054); side([[-6.4, -3.4], [-2.6, -3.4], [-5.8, -14.2], [-9.6, -13.6]], .036)
+  k.tube([[0, -.04, -.1], [0, -.068, -.085], [0, -.07, -.045], [0, -.04, -.02]], .005, { m: f, n: 5, step: 3 }); k.lathe([[0, 16], [2.6, 16.4], [3, 17], [3, 73], [2.5, 74], [2.5, 76], [3.1, 76.4], [3.1, 80], [2.3, 82], [2.7, 86], [1.3, 86], [1.3, 84], [0, 84]].map(([r, z]) => [r / 100, z / 100 - .066]), { axis: 'z', m: f, n: 12 })
+  k.one(() => { for (let i = 0; i < 12; i++) for (let j = 0; j < 6; j++) { const a = (j + (i % 2) / 2) / 6 * 2 * PI; k.at(Math.cos(a) * .0272, Math.sin(a) * .0272, .148 + i * .043, () => k.lathe([[.0092, .0035], [0, .0035]], { n: 6, m: 'ink' }), [0, 0, a - PI / 2]) } })
+  block(0, .046, .134, .014, .036, .014); block(0, .037, .634, .01, .024, .022); block(-.036, .01, -.03, .026, .011, .014, 'metal')
+  if (drum) k.at(.064, 0, .024, () => { k.lathe([[0, -.05], [.06, -.05], [.066, -.044], [.066, .044], [.06, .05], [0, .05]], { axis: 'z', m: f, n: 14, hi: [3] }); k.at(-.03, .05, 0, () => brick(k, .06, .03, .07, { m: f })) })
+  if (bipod) { block(0, -.032, .574, .04, .022, .03, 'metal'); for (const s of [1, -1]) { k.tube([[s * .014, -.038, .574], [s * .026, -.056, .3]], .008, { m: 'metal', n: 5, step: 1 }); block(s * .026, -.058, .285, .018, .016, .034, 'metal') } } return [0, 0, .794]
+}
+/** The same gun in units. */
+export const mg34 = (k, o) => k.at(0, 0, 0, () => gun34(k, o), [0, 0, 0], M)
 /** The heavy Browning .50 on its post: the post stands on y = 0, h high; the gun looks to +Z. box: with its box of rounds. light: the small .30. */
 export function browning(k, { h = .5, light = false, box = true, tip = 0 } = {}) {
   const s = light ? .72 : 1

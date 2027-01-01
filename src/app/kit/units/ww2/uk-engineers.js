@@ -36,7 +36,7 @@ export const sapperFlash = (k, S, s, { red = 'rubber', blue = 'metal' } = {}) =>
 export const smle = { ...D.no4, len: 113, muzzle: 76, draw: (k, o = {}) => D.no4.draw(k, { sag: 6, ...o, no1: true }) }
 
 /** The pickaxe over the left shoulder, his left hand around the end of the helve: give it as `left`. */
-const pickOnShoulder = { at: [1.12, 1.62, 1.7], rot: [-1.13, .02, 0], draw: k => k.at(0, 0, 0, () => k.at(0, -9, 0, () => pick(k, { l: 86, m: 'panel' }), [0, 1.2, 0]), [0, 0, 0], 1 / 17.65), grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [.5, 0, -1], pole: [.6, -1, -.1] }, swing: .02 }
+const pickOnShoulder = { at: [1.13, 1.74, 1.7], rot: [-1.11, 0, 0], draw: k => k.at(0, 0, 0, () => k.at(0, -9, 0, () => pick(k, { l: 86, m: 'panel' }), [0, 1.2, 0]), [0, 0, 0], 1 / 17.65), grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [.99, 0, -.14], pole: [.07, -.93, -.35], fixed: true }, swing: .02 }
 
 // A sapper of a field company on his way to a bridge, 1943: the pickaxe over his left shoulder with the head behind it, the old rifle with wood to its blunt muzzle level in his right hand. A bare dish helmet, faded denims a size too large, the title of his corps and the strip in blue and red; no large pouches but the small carriers for clips at the belt, the ends of the braces below them; the large shovel behind the small pack, a bag of tools at his left hip.
 models['uk-inf-sapper-rifle'] = {
@@ -175,7 +175,7 @@ models['uk-inf-sapper-recovery'] = {
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.38, -1.5, .06], rot: [.3, .1, 0], right: [-.6, -.3, -.5], free: true }, bones: SWEEP, look: .1,
     gun: { len: 22, muzzle: 13, trigger: false, grip: { at: [0, 0, 0], bar: [0, 0, 1], back: [-1, -.2, 0], thick: 1.5 }, draw: k => mineTape(k, { level: .3 }) },
-    left: { ...POLE, draw: k => k.at(0, 0, 0, () => mineDetector(k, { down: DOWN }), [0, 0, 0], CM), grip: { at: [0, 0, 0], bar: [0, 0, 1], back: [1, -.6, 0], pole: [.95, -.3, -.12], thick: 2 }, swing: .02 },
+    left: { ...POLE, draw: k => k.at(0, 0, 0, () => mineDetector(k, { down: DOWN }), [0, 0, 0], CM), grip: { at: [0, 0, 0], bar: [.15, .21, .97], back: [.86, -.52, -.02], pole: [.98, .18, .06], thick: 2, fixed: true }, swing: .02 },
     coat: D.blouse({ pattern: 1942, stud: 'glass', badges(k, S, s) { D.title(k, S, s, { text: 'ROYAL ENGINEERS', letters: 'metal', w: 10.4 }); D.thirdSign(k, S, s); stripes(k, S, s) } }), legs: D.serge({ plain: true, stud: 'frame' }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', beard: .4, tired: 1, look: .1 }); headPhones(k); capGS(k, { badge: null }) }, [.42, 0, -.03]),
     chest(k, S) {

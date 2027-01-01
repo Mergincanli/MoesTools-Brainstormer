@@ -59,7 +59,7 @@ export const tarnSmock = ({ m = 'main', spots = splinterSmock(), under = 'rubber
 /** A roll of tools in brown leather, behind on the belt. */
 export const toolRoll = (k, S, { m = 'frame', tie = 'metal' } = {}) => hang(k, S, BELT - .06, around(S, BELT, .47), () => k.at(0, -5.4, 5, () => roll(k, 27, 4.6, { m, tie, ties: [-.5, .5], n: 10 })), { off: .6 })
 /** The rifle held up across the breast, its muzzle over the left shoulder. */
-const PORT = { place: [-.655, .301, 1.35], rot: [-.72, .72, -.2], right: [-.736, -1.57, -.677], left: [.416, -1, .455] }
+const PORT = { place: [-.655, .301, 1.35], rot: [-.72, .72, -.2], right: [-.35, -.6, -.72], left: [.55, -.83, 0] }
 
 /** Trousers for a deeply bent knee: the flat upper end of the shin is left out, which else shows as a pale crescent under the thigh; there one sees the round end of the thigh. T: trousers(). */
 export const kneed = T => ({ ...T, shin(k, b, s) { const own = Object.hasOwn(k, 'tri'), was = k.tri; k.tri = (p, q, r, n, ...more) => { if (!(n && !Array.isArray(n[0]) && n[1] > .9 && Math.min(p[1], q[1], r[1]) > .2)) was.call(k, p, q, r, n, ...more) }; try { return T.shin(k, b, s) } finally { if (own) k.tri = was; else delete k.tri } } })
@@ -103,7 +103,7 @@ models['de-inf-panzergrenadier-kar98k'] = {
   family: 'de-panzergrenadiers', real: true,
   paint: { main: '#b3a47c', panel: '#55653f', trim: '#77785a', frame: '#7a4a30', metal: '#38393b', rubber: '#6d7465', glow: '#ffffff', accent: '#d9a986', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
-    pose: PORT, look: .3, bones: { ...STAND, foot: [.72, .5, -.62], bow: .04, chest: .238 }, gun: { ...held(guns.kar98k, { bar: [.3, .76, .65], back: [-.914, .015, .405] }, { at: [0, -1.8, 26.4], bar: [.453, -.045, .892], back: [-.324, -.939, .117] }), trigger: false }, coat: smockOverBlouse({ long: 1.3 }), legs: trousers({ m: 'rubber', to: .98, puff: .07, wear: wraps.jackboots({ y: .96 }), boots: { m: 'metal', cap: false, laces: false } }),
+    pose: PORT, look: .3, bones: { ...STAND, foot: [.72, .5, -.62], bow: .04, chest: .238 }, gun: { ...held(guns.kar98k, { bar: [0, .76, .65], back: [-1, .05, -.06], fixed: true }, { at: [0, -1.8, 26.4], bar: [.22, -.1, .97], back: [-.4, -.92, 0], fixed: true }), trigger: false }, coat: smockOverBlouse({ long: 1.3 }), legs: trousers({ m: 'rubber', to: .98, puff: .07, wear: wraps.jackboots({ y: .96 }), boots: { m: 'metal', cap: false, laces: false } }),
     head(k) { tiredFace(k, { who: 'd', beard: .35, tired: .8 }); coveredHelmet(k) },
     ...kit({ ammo: 'rifle', canvas: 'trim', tin: false, spade: 'folding', sticks: 2, stickAt: [.05, -.05], stickM: 'panel', buckle: 'rubber', lift: .7 }),
   }),
@@ -116,7 +116,7 @@ models['de-inf-panzergrenadier-stg44'] = {
   paint: { main: '#74776a', panel: '#59683f', trim: '#a8976f', frame: '#74452d', metal: '#38393b', rubber: '#666a5e', glow: '#ffffff', accent: '#d9a783', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: READY, gun: held(guns.stg44, { bar: [-.3, .93, .36], back: [-.773, -.429, .468] }, { at: [0, 0, 25], bar: [.479, -.299, .878], back: [-.454, -.889, -.055] }), bones: { waist: 5.72, hip: [.55, 4.82], foot: [.78, 1.25, -1.05], bow: .17, chest: .537 }, look: .02,
-    coat: tunic({ year: 43, open: true, inner: 'rubber', rolled: true, piping: 'panel', step: [.12, 0] }), legs: kneed(trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) })),
+    coat: tunic({ year: 43, open: true, inner: 'rubber', rolled: true, piping: 'panel', step: [.3, -.12] }), legs: kneed(trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) })),
     head(k) { tiredFace(k, { who: 'b', beard: .6 }); coveredHelmet(k, { sand: 'trim' }) },
     ...kit({ ammo: 'stg44', buckle: 'rubber', pouch: 'trim', canvas: 'trim', tin: false, spade: 'folding', bayonet: false, extra: { belt: (k, S) => rest(k, S, BELT, around(S, BELT, .44), () => bundleOnBelt(k), { w: 5, h: 22, off: .3 }) } }),
   }),
@@ -183,7 +183,7 @@ models['de-inf-panzerfuesilier'] = {
   paint: { main: '#757a68', panel: '#49523f', trim: '#dcdbcd', frame: '#74452d', metal: '#35363a', rubber: '#a9a086', glow: '#a89f63', accent: '#dba987', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: LAUNCH, look: .02, bones: { waist: 5.62, hip: [.55, 4.72], foot: [.84, 1.3, -1.05], bow: .08, chest: .42 }, gun: held(cupRifle(), { bar: [-.08, .84, .54], back: [-.98, .09, .19] }, { at: [0, -1.8, 24.5], bar: [.26, -.3, .92], back: [-.4, -.9, .16] }),
-    coat: (T => ({ ...T, fore(k, b, s, bent) { const S = T.fore(k, b, s, bent); if (s < 0) cuffTitle(k, S); return S }, torso(k) { const S = T.torso(k); strapLetters(k, S); return S } }))(tunic({ year: 40, open: true, inner: 'rubber', board: 'panel', piping: 'trim', tabs: 'rubber', patch: 'panel', core: 'panel', eagle: 'trim', eagleOn: 'panel', step: [.35, 0] })),
+    coat: (T => ({ ...T, fore(k, b, s, bent) { const S = T.fore(k, b, s, bent); if (s < 0) cuffTitle(k, S); return S }, torso(k) { const S = T.torso(k); strapLetters(k, S); return S } }))(tunic({ year: 40, open: true, inner: 'rubber', board: 'panel', piping: 'trim', tabs: 'rubber', patch: 'panel', core: 'panel', eagle: 'trim', eagleOn: 'panel', step: [.34, -.12] })),
     legs: trousers({ m: 'main', to: 1.5, fat: .02, wear: wraps.anklets({ m: 'panel', strap: 'metal' }), boots: { m: 'metal', cap: false } }),
     head(k) { tiredFace(k, { who: 'a', beard: .15, tired: .5 }); clayHelmet(k) },
     ...kit({ ammo: 'rifle', buckle: 'rubber', straps: false, tin: false, bag: false, bottle: false, spade: null, bayonet: false, extra: {

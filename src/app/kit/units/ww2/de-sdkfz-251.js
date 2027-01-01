@@ -92,10 +92,10 @@ export function gear251(rig) {
 }
 
 // ---------------------------------------------------------------- Ausf. C: the corners of the left half of its hull, [x, y, z] in metres, from its side plan
-const C = { roof: [.66, 1.75, .37], roofEnd: [.66, 1.75, -2.75], fold: [1.05, 1.33, .64], knee: [.95, 1.26, .98], foldEnd: [1.05, 1.31, -2.75], visor: [.855, 1.54, .505], noseTop: [.335, 1.31, 2.318], noseSide: [.55, 1.05, 2.406], noseLow: [.42, .58, 2.566], door: [.62, 1.73, -2.77], doorFold: [.95, 1.31, -3.12], doorLow: [.62, .64, -2.75] }
-const CNOSE = [0, .322, .947], CTOP = [0, .992, .1259], CFRONT = [0, .5408, .8412], cHood = z => 1.54 - (z - .505) * .1269, doorAt = y => (y > 1.31 ? -2.77 - (1.73 - y) * .8333 : -2.75 - (y - .64) * .5522), noseAt = (y, d = 0) => 2.318 + (1.31 - y) * .34 + d
+const C = { roof: [.66, 1.75, .37], roofEnd: [.66, 1.75, -2.75], fold: [1.05, 1.33, .64], knee: [.95, 1.26, .98], foldEnd: [1.05, 1.31, -2.75], visor: [.855, 1.54, .505], noseTop: [.335, 1.31, 2.318], noseSide: [.55, 1.05, 2.406], noseLow: [.445, .61, 2.556], lip: [.405, .475, 2.49], door: [.665, 1.73, -2.77], doorFold: [.7, 1.31, -3.12], doorLow: [.5, .64, -2.75] }
+const CNOSE = [0, .322, .947], CLIP = [0, -.44, .898], CTOP = [0, .992, .1259], CFRONT = [0, .5408, .8412], cHood = z => 1.54 - (z - .505) * .1269, doorAt = y => (y > 1.31 ? -2.77 - (1.73 - y) * .8333 : -2.75 - (y - .64) * .5522), noseAt = (y, d = 0) => 2.318 + (1.31 - y) * .34 + d
 /**
- * The hull of the Ausf. C (and A, B): the sides fold in again over the fenders, a six-sided nose plate, armoured hoods over the air slits at both sides of the engine, and two doors at the back that bulge out in a wedge.
+ * The hull of the Ausf. C (and A, B): the sides fold in again over the fenders, a six-sided nose plate with a lip that turns in below it, armoured hoods over the air slits at both sides of the engine, and a back that bulges out in a wedge: 1.4 wide in the middle with two doors of half a metre each, a slanting cheek at each side.
  * bins: the lockers on the fenders. cowls: the hoods at the engine (Ausf. C only). open: the driver's flap stands open. wide: the side walls of the crew's room are replaced by the wider ones of the flak, see WIDE and wideSide(). Returns the ids of the faces for crosses: left, right, doors [left, right], nose.
  */
 export function hullC(k, { bins = true, cowls = true, open = true, wide = false } = {}) {
@@ -103,7 +103,7 @@ export function hullC(k, { bins = true, cowls = true, open = true, wide = false 
   k.mirror(s => {
     const side = panel(k, wide ? [h.roof, h.visor, h.fold, WIDE.d1, WIDE.a1] : [h.roof, h.visor, h.fold, h.foldEnd, h.roofEnd], { hi: [4] }), n = side.n, bend = [.719, 1.4797, .98]; ids[s > 0 ? 'left' : 'right'] = wide ? wideSide(k, h) : side.id; let hood; k.one(() => { panel(k, [h.visor, bend, h.knee, h.fold], { hi: [0] }); hood = panel(k, [bend, h.noseTop, h.noseSide, h.knee], { hi: [0] }) })
     // under the fold it draws in to the fenders
-    panel(k, [h.fold, h.foldEnd, [.72, .95, -2.72], [.72, .97, .78]], { out: [1, -.6, 0] }); panel(k, [h.knee, h.fold, [.72, .97, .78], [.66, .97, 1.12]], { out: [1, -.6, .3] }); panel(k, [h.knee, h.noseSide, h.noseLow, [.45, .5, 1.25], [.66, .97, 1.12]], { out: [1, -.4, 0] })
+    panel(k, [h.fold, h.foldEnd, [.72, .95, -2.72], [.72, .97, .78]], { out: [1, -.6, 0] }); panel(k, [h.knee, h.fold, [.72, .97, .78], [.66, .97, 1.12]], { out: [1, -.6, .3] }); panel(k, [h.knee, h.noseSide, h.noseLow, h.lip, [.45, .46, 1.25], [.66, .97, 1.12]], { out: [1, -.4, 0] })
     panel(k, [[.6, .98, 1.25], [.6, .97, -2.5], [.6, .42, -2.35], [.6, .42, 1.0]], { out: [1, 0, 0], m: 'frame' }); panel(k, [[.72, .95, -2.72], h.doorLow, [.6, .42, -2.35], [.6, .97, -2.4]], { out: [1, -.3, 0] })
     // the flap to look sideways, eyes and rivets
     put(k, [.785, 1.6154, .155], n, () => { box(k, .33, .026, .17, { b: .008 }); k.at(0, .012, 0, () => k.loft([{ y: 0, p: [[-.13, -.055], [.13, -.055], [.13, .055], [-.13, .055]] }, { y: .035, p: [[-.105, -.028], [.105, -.028], [.105, .028], [-.105, .028]], hi: true }], {})); k.at(0, .048, -.01, () => box(k, .16, .01, .018, { m: 'ink', b: 0 })) }); for (const z of wide ? [-2.52] : [-.2, -1.55]) put(k, [.725, 1.68, z], n, () => pipe(k, [[-.04, 0, 0], [-.03, .035, 0], [.03, .035, 0], [.04, 0, 0]], .008))
@@ -112,13 +112,15 @@ export function hullC(k, { bins = true, cowls = true, open = true, wide = false 
     const S = (u, v) => mix(mix(h.visor, h.noseTop, u), mix(h.knee, h.noseSide, u), v)
     if (cowls) { const a = S(.34, .28), b = S(.79, .28), c = add3(S(.82, .98), hood.n, .14), d = add3(S(.33, .98), hood.n, .16), e = S(.79, 1), f = S(.34, 1); k.one(() => { panel(k, [a, b, c, d], { out: hood.n, hi: [0], th: .015 }); panel(k, [b, c, e], { out: [0, 0, 1], th: .012 }); panel(k, [a, d, f], { out: [0, 0, -1], th: .012 }) }); for (const u of [.42, .7]) put(k, S(u, .25), hood.n, () => box(k, .1, .03, .07, { b: .007 })) }
     // the fender in one piece: over the wheel, down to a step, along the track, down at the end; with a turned edge
-    const line = [[2.6, .965], [2.42, 1.08], [1.82, 1.09], [1.69, .72], [1.38, .72], [1.22, 1.03], [-.28, .935], [-2.32, .91], [-2.46, .88], [-2.62, .68]]; bent(k, line, .5, 1.014, .02, { wide: line.map((_, i) => [.5, i ? 1.014 : .93]) }); bent(k, line.map(([z, y]) => [z, y - .021]), 1.013, 1.04, .065, { wide: line.map((_, i) => (i ? [1.013, 1.04] : [.929, .956])) }); panel(k, [[1.0, .7, -2.622], [.7, .7, -2.622], [.7, .43, -2.635], [1.0, .43, -2.635]], { out: [0, 0, -1], m: 'rubber', th: .012 }); panel(k, [[1.035, .89, -2.0], [1.035, .87, -2.45], [1.035, .67, -2.62], [1.035, .67, -2.42], [1.035, .8, -2.12]], { out: [1, 0, 0], th: .012 })
+    const line = [[2.6, .965], [2.42, 1.08], [1.82, 1.09], [1.69, .72], [1.38, .72], [1.22, 1.03], [-.28, .935], [-2.32, .91], [-2.46, .88], [-2.62, .68]]; bent(k, line, .5, 1.014, .02, { wide: line.map((_, i) => [.5, i ? 1.014 : .93]) }); bent(k, line.map(([z, y]) => [z, y - .021]), 1.013, 1.04, .065, { wide: line.map((_, i) => (i ? [1.013, 1.04] : [.929, .956])) }); panel(k, [[1.005, .7, -2.622], [.59, .7, -2.622], [.59, .38, -2.635], [1.005, .38, -2.635]], { out: [0, 0, -1], th: .012 }); k.at(.8, .46, -2.634, () => k.lathe([[0, -.018], [.03, -.016], [.036, 0]], { axis: 'z', m: 'metal', n: 12 })); panel(k, [[1.035, .89, -2.0], [1.035, .87, -2.45], [1.035, .67, -2.62], [1.035, .67, -2.42], [1.035, .8, -2.12]], { out: [1, 0, 0], th: .012 })
     k.at(.92, 1.19, 1.05, () => box(k, .022, .36, .06, { b: .006 })) // the guard before the crew
     if (bins) for (let i = 0; i < 3; i++) k.at(.905, 1.085, -.63 - i * .687, () => { box(k, .24, .32, .675, { b: .012 }); k.at(0, .15, 0, () => box(k, .255, .03, .679, { b: .008 })); for (const z of [-.2, .2]) k.at(.125, .11, z, () => box(k, .02, .07, .05, { m: 'metal', b: .005 })) })
   })
   const flat = (a, b, o) => panel(k, [a, b, R(b), R(a)], o)
-  flat(h.roof, h.visor, { hi: [3], out: CFRONT }); ids.hood = flat(h.visor, h.noseTop, { out: CTOP, hi: [2] }).id; flat(h.noseLow, [.45, .5, 1.25], { out: [0, -1, 0], m: 'frame' }); flat([.6, .42, 1.0], [.6, .42, -2.35], { out: [0, -1, 0], m: 'frame' }); flat([.6, .42, 1.0], [.45, .5, 1.25], { out: [0, -1, .5], m: 'frame' })
+  flat(h.roof, h.visor, { hi: [3], out: CFRONT }); ids.hood = flat(h.visor, h.noseTop, { out: CTOP, hi: [2] }).id; ids.lip = flat(h.noseLow, h.lip, { out: CLIP }).id; flat(h.lip, [.45, .46, 1.25], { out: [0, -1, 0], m: 'frame' }); flat([.6, .42, 1.0], [.6, .42, -2.35], { out: [0, -1, 0], m: 'frame' }); flat([.6, .42, 1.0], [.45, .46, 1.25], { out: [0, -1, .5], m: 'frame' })
   const nose = panel(k, [h.noseTop, h.noseSide, h.noseLow, R(h.noseLow), R(h.noseSide), R(h.noseTop)], { hi: [5], out: CNOSE }); ids.nose = nose.id; ids.NOSE = nose.n
+  // the round cover over the hole for the crank, low in the middle of it
+  put(k, [0, .72, noseAt(.72)], nose.n, () => { k.lathe([[.058, 0], [.056, .012], [.044, .018], [0, .018]], { n: 16, hi: [0] }); for (const s of [1, -1]) k.at(s * .022, .019, 0, () => box(k, .012, .006, .012, { m: 'ink', b: 0 })) })
   // two long lids over the engine with hinges, a filler cap, hooks to lift them
   const lid = [[.6, .97], [.36, 1.93], [.005, 1.93], [.005, .97]]; for (const s of [1, -1]) { const p = lid.map(([x, z]) => [s * x, cHood(z), z]); for (let i = 0; i < 4; i++) seam(k, p[i], p[(i + 1) % 4], CTOP); for (const z of [1.14, 1.76]) put(k, [s * (.6 - (z - .97) * .25), cHood(z), z], CTOP, () => box(k, .13, .03, .07, { b: .008 })); put(k, [s * .14, cHood(1.82), 1.82], CTOP, () => pipe(k, [[-.05, 0, 0], [-.045, .03, 0], [.045, .03, 0], [.05, 0, 0]], .009)) } put(k, [0, cHood(2.12), 2.12], CTOP, () => k.lathe([[.08, 0], [.08, .014], [.065, .024], [0, .026]], { n: 16, hi: [1] }))
   // the flaps before the driver and the man beside him: his stands open
@@ -126,8 +128,8 @@ export function hullC(k, { bins = true, cowls = true, open = true, wide = false 
   // the back: two doors in a wedge, the cheeks beside them, hinges, handles
   k.mirror(s => {
     const a = h.door, b = h.doorFold, c = h.doorLow, z = ([, y, w]) => [0, y, w]; const up = panel(k, [z(a), a, b, z(b)], { out: [0, .4, -1], hi: [0] }); ids.doors.push(up.id); ids.DOOR = up.n; const low = panel(k, [z(b), b, c, z(c)], { out: [0, -.4, -1], hi: [0] }); ids.lows.push(low.id); panel(k, [h.roofEnd, h.foldEnd, b, a], { out: [1, .3, -1] }); panel(k, [h.foldEnd, [.72, .95, -2.72], c, b], { out: [1, -.3, -1] })
-    seam(k, [.004, 1.72, doorAt(1.72)], [.004, 1.32, doorAt(1.32)], up.n, .016); seam(k, [.004, 1.3, doorAt(1.3)], [.004, .65, doorAt(.65)], low.n, .016); for (const [p, n, r] of [[[.72, 1.55, doorAt(1.55)], up.n, .4], [[.72, .92, doorAt(.92)], low.n, -.4]]) put(k, p, n, () => k.at(0, .018, 0, () => k.rod(.02, .16, { m: 'main', n: 8, b: .004 })), [r, 1, 0]); put(k, [.12, 1.12, doorAt(1.12)], low.n, () => pipe(k, [[0, 0, -.09], [0, .05, -.07], [0, .05, .07], [0, 0, .09]], .011, 'metal'))
-  }); panel(k, [h.doorLow, [.6, .42, -2.35], [-.6, .42, -2.35], R(h.doorLow)], { out: [0, -1, -.5], m: 'frame' }); k.at(0, .575, -2.72, () => box(k, 1.3, .12, .07, { b: .012 }))
+    seam(k, [.004, 1.72, doorAt(1.72)], [.004, 1.32, doorAt(1.32)], up.n, .016); seam(k, [.004, 1.3, doorAt(1.3)], [.004, .65, doorAt(.65)], low.n, .016); seam(k, [.5, 1.72, doorAt(1.72)], [.5, 1.32, doorAt(1.32)], up.n); seam(k, [.5, 1.3, doorAt(1.3)], [.5, .71, doorAt(.71)], low.n); seam(k, [0, .71, doorAt(.71)], [.52, .71, doorAt(.71)], low.n); put(k, [.615, 1.52, doorAt(1.52)], up.n, () => pipe(k, [[-.04, 0, 0], [-.03, .035, 0], [.03, .035, 0], [.04, 0, 0]], .009), [-.5, 1, 0]); put(k, [.42, .685, doorAt(.685)], low.n, () => { box(k, .07, .02, .1, { b: .005 }); k.at(0, .012, .025, () => k.lathe([[.014, 0], [0, .01]], { n: 6, m: 'metal' })) })
+  }); panel(k, [h.doorLow, [.6, .42, -2.35], [-.6, .42, -2.35], R(h.doorLow)], { out: [0, -1, -.5], m: 'frame' }); k.at(0, .585, -2.72, () => box(k, 1.1, .11, .07, { b: .012 })); k.at(-.03, 1.3, -3.13, () => { box(k, .1, .05, .03, { b: .008 }); k.at(-.02, -.05, -.012, () => box(k, .025, .11, .018, { m: 'metal', b: .005 })) }) // the latch on the fold, where both doors meet
   // the roof over the driver and the edge of the open top
   panel(k, [h.roof, [.66, 1.75, -.07], [-.66, 1.75, -.07], R(h.roof)], { out: [0, 1, 0], hi: [1, 3] }); for (const s of [1, -1]) if (!wide) beam(k, [s * .65, 1.755, -.07], [s * .65, 1.755, -2.74], .06, .03); beam(k, [.665, 1.757, -2.75], [-.665, 1.757, -2.75], .065, .036)
   return ids
@@ -158,14 +160,14 @@ export function sign(k, text, h = .1, { m = 'ink', on, step = 3.05 } = {}) {
   const u = h / 4, w = h * .15, way = k.m.determinant() < 0 ? -1 : 1, W = text.length * step * u
   painted(k, on, () => k.one(() => { begin(k, m); [...text].forEach((c, i) => { const x0 = W / 2 - i * step * u - u * .5; for (const l of (SIGN[c] ?? '').split(' ')) { const P = l.split('-').filter(q => q).map(q => [(x0 - q[0] * u) * way, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / d * w / 2, (b[1] - a[1]) / d * w / 2]; k.quad(...[[a[0] - e[0] - e[1], a[1] - e[1] + e[0]], [b[0] + e[0] - e[1], b[1] + e[1] + e[0]], [b[0] + e[0] + e[1], b[1] + e[1] - e[0]], [a[0] - e[0] + e[1], a[1] - e[1] - e[0]]].map(([x, z]) => [x, .004, z]), [0, 1, 0]) } } }) }))
 }
-/** Lamps, rods, number, hooks and tools of the Ausf. C. lw: a vehicle of the air force, WL instead of WH. plate: how high the number sits on the nose. no: '' where no photograph tells the number, then the plates say WH alone. */
-export function fittingsC(k, ids, { no = '260183', tools = true, lw = false, plate = .84 } = {}) {
+/** Lamps, rods, number, hooks and tools of the Ausf. C. lw: a vehicle of the air force, WL instead of WH. plate: how high the number sits on the nose. low: it sits on the lip below it. slit: the lamps wear their covers. */
+export function fittingsC(k, ids, { no = '260183', tools = true, lw = false, plate = .87, low = false, slit = false } = {}) {
   const wh = lw ? 'WL' : 'WH', say = lw ? (k, t, h, { on }) => sign(k, t, h * 1.1, { on }) : stencil
-  k.mirror(() => { pipe(k, [[.53, 1.1, 2.34], [.62, 1.06, 2.42], [.7, 1.04, 2.5]], .02, 'main'); k.at(.7, 1.13, 2.56, () => headlamp(k, .11)) }); for (const s of [1, -1]) k.at(s * .985, 1.085, 2.4, () => widthRod(k, .42)); k.at(.985, 1.4, 2.38, () => k.lathe([[0, -.012], [.085, -.012], [.09, 0], [.085, .01], [0, .014]], { axis: 'z', m: 'main', n: 16 })); kit(k, [.85, 1.092, 2.27], [0, 1, 0], () => notek(k), undefined, .8)
-  put(k, [0, plate, noseAt(plate)], ids.NOSE, () => { box(k, .54, .016, .125, { m: 'accent', b: .004 }); const id = k.piece; k.at(0, .01, 0, () => say(k, no ? wh + '-' + no : wh, .066, { m: 'ink', on: id, gap: .3 })) }); for (const s of [1, -1]) k.at(s * .34, .56, 2.5, () => towHook(k)); k.at(0, .575, -2.77, () => towHook(k, 1.3), [0, Math.PI, 0]); silencer251(k, 1.545, .725)
+  k.mirror(() => { pipe(k, [[.53, 1.0, 2.38], [.6, .98, 2.46], [.62, 1.0, 2.55]], .02, 'main'); k.at(.62, 1.105, 2.56, () => { headlamp(k, .11, { mask: slit }); k.at(0, -.12, -.01, () => box(k, .05, .05, .06, { b: .008 })); if (!slit) k.at(0, 0, .05, () => box(k, .09, .016, .012, { m: 'ink', b: 0 })) }) }); for (const s of [1, -1]) k.at(s * .985, 1.085, 2.4, () => widthRod(k, .42)); k.at(.985, 1.4, 2.38, () => k.lathe([[0, -.012], [.085, -.012], [.09, 0], [.085, .01], [0, .014]], { axis: 'z', m: 'main', n: 16 })); pipe(k, [[.54, 1.03, 2.3], [.52, 1.06, 2.28], [.52, 1.12, 2.28]], .018, 'main'); kit(k, [.52, 1.1, 2.28], [0, 1, 0], () => notek(k), undefined, .8)
+  put(k, low ? [0, .54, 2.522] : [0, plate, noseAt(plate)], low ? CLIP : ids.NOSE, () => { box(k, .54, .016, low ? .11 : .125, { m: 'accent', b: .004 }); const id = k.piece; k.at(0, .01, 0, () => say(k, wh + '-' + no, .066, { m: 'ink', on: id, gap: .3 })) }); for (const s of [1, -1]) { beam(k, [s * .455, .66, 2.3], [s * .445, .655, 2.55], .022, .07); k.at(s * .445, .645, 2.54, () => towHook(k, .9)) } k.at(0, .585, -2.77, () => towHook(k, 1.3), [0, Math.PI, 0]); silencer251(k, 1.545, .725)
   if (tools) { kit(k, [-.82, 1.1, 2.12], [0, 1, 0], () => tool(k, 'shovel', .55), [.12, 0, 1]); kit(k, [.86, 1.1, 2.05], [0, 1, 0], () => tool(k, 'pick', .62), [-.05, 0, 1]); kit(k, [-.9, 1.0, .42], [0, 1, .063], () => tool(k, 'axe', .8)); kit(k, [.9, 1.0, .42], [0, 1, .063], () => tool(k, 'bar', .75)) }
   // at the end of both fenders the number, the lamp for the convoy left and a round one right
-  k.mirror(s => { put(k, [.85, .79, -2.545], [0, .64, -.768], () => { k.at(0, .008, 0, () => box(k, .3, .014, .19, { m: 'accent', b: .004 })); const id = k.piece; k.at(0, .017, no ? .045 : 0, () => say(k, wh, .06, { m: 'ink', on: id })); if (no) k.at(0, .017, -.045, () => say(k, no, .06, { m: 'ink', on: id })) }); if (s > 0) k.at(.86, .955, -2.43, () => box(k, .14, .07, .07, { m: 'frame', b: .01 })); else k.at(.95, .96, -2.42, () => k.lathe([[0, .04], [.035, .035], [.05, 0], [.05, -.03], [0, -.034]].reverse(), { axis: 'z', n: 12, m: 'main' })) })
+  k.mirror(s => { put(k, [.82, .79, -2.545], [0, .64, -.768], () => { k.at(0, .008, 0, () => box(k, .37, .014, .2, { m: 'accent', b: .004 })); const id = k.piece; k.at(s * .01, .017, .048, () => say(k, wh, .064, { m: 'ink', on: id })); k.at(s * .01, .017, -.045, () => say(k, no, .064, { m: 'ink', on: id })) }); if (s > 0) k.at(.86, .955, -2.43, () => box(k, .14, .07, .07, { m: 'frame', b: .01 })); else k.at(.95, .96, -2.42, () => k.lathe([[0, .04], [.035, .035], [.05, 0], [.05, -.03], [0, -.034]].reverse(), { axis: 'z', n: 12, m: 'main' })) })
 }
 /** Crosses on the sides and on the right door of an Ausf. C. z: where on the side. */
 const crossesC = (k, ids, army, { z = -1.35, r = .24 } = {}) => { for (const s of [1, -1]) kit(k, [s * .8812, 1.515, z], [s * .733, .68, 0], () => painted(k, s > 0 ? ids.left : ids.right, () => mark(k, army, r))); kit(k, [-.36, 1.52, doorAt(1.52) - .008], ids.DOOR, () => painted(k, ids.doors[1], () => mark(k, army, r * .8))) }
@@ -246,13 +248,13 @@ models['de-sdkfz-251-supply'] = {
   },
 }
 
-/** Lamps, rods, number, spare links, hooks, silencer and tools of the Ausf. D, on what hullD() gives. spare, cross: false leaves out the links on the nose, the crosses. no: '' puts WH alone on the plates. */
-export function fittingsD(k, { nose, back, lids }, { army = 'de', no = '173605', tools = true, spare = true, cross = true } = {}) {
+/** Lamps, rods, number, spare links, hooks, silencer and tools of the Ausf. D, on what hullD() gives. spare, cross, mirror: false leaves out the links on the nose, the crosses, the round mirror on the left rod. */
+export function fittingsD(k, { nose, back, lids }, { army = 'de', no = '173605', tools = true, spare = true, cross = true, mirror = true } = {}) {
   const on = (y, d = .012) => [0, y, 2.25 + (1.33 - y) * .3397 + d]; if (spare) kit(k, on(1.14, .035), nose, () => spareTrack(k, 5, padLink, .28 * M, .15 * M)); put(k, on(.89, .022), nose, () => { box(k, .5, .02, .125, { m: 'accent', b: .004 }); const id = k.piece; k.at(0, .012, 0, () => stencil(k, no ? 'WH-' + no : 'WH', .064, { m: 'ink', on: id, gap: .3 })) }); silencer251(k)
   // a hook at each side of the nose on a strap along the hull
   for (const s of [1, -1]) { beam(k, [s * .49, .7, 2.2], [s * .485, .7, 2.5], .022, .07); k.at(s * .485, .68, 2.47, () => towHook(k, .85)) }
   // on the left fender the lamp on its stand; a rod with a ball on both, the left one carries the round mirror
-  k.at(.72, 1.105, 2.3, () => { k.lathe([[.065, 0], [.05, .03], [.028, .05], [.028, .1]], { m: 'main', n: 10 }); k.at(0, .17, .01, () => headlamp(k, .1, { mask: true })) }); pipe(k, [[.7, 1.13, 2.24], [.6, 1.13, 2.26], [.56, 1.0, 2.32], [.52, .78, 2.38]], .012, 'main', 5); for (const s of [1, -1]) k.at(s * .97, 1.105, 2.44, () => widthRod(k, .42)); k.at(.97, 1.41, 2.42, () => k.lathe([[0, -.012], [.085, -.012], [.09, 0], [.085, .01], [0, .014]], { axis: 'z', m: 'main', n: 16 }))
+  k.at(.72, 1.105, 2.3, () => { k.lathe([[.065, 0], [.05, .03], [.028, .05], [.028, .1]], { m: 'main', n: 10 }); k.at(0, .17, .01, () => headlamp(k, .1, { mask: true })) }); pipe(k, [[.7, 1.13, 2.24], [.6, 1.13, 2.26], [.56, 1.0, 2.32], [.52, .78, 2.38]], .012, 'main', 5); for (const s of [1, -1]) k.at(s * .97, 1.105, 2.44, () => widthRod(k, .42)); if (mirror) k.at(.97, 1.41, 2.42, () => k.lathe([[0, -.012], [.085, -.012], [.09, 0], [.085, .01], [0, .014]], { axis: 'z', m: 'main', n: 16 }))
   if (tools) { kit(k, [-.82, 1.115, 2.12], [0, 1, 0], () => tool(k, 'shovel', .62), [.12, 0, 1]); kit(k, [.88, 1.115, 2.0], [0, 1, 0], () => tool(k, 'pick', .7), [0, 0, 1]) }
   if (cross) for (const [i, s] of [1, -1].entries()) kit(k, [s * 1.022, 1.112, -1.105], [s, -.17, 0], () => painted(k, lids[i], () => mark(k, army, .17))); if (cross) kit(k, rear(-.5, 1.0, .032), back, () => painted(k, lids[3], () => mark(k, army, .16)))
   // behind: the hitch, and at the left the number on a flap with the lamp for the convoy over it
@@ -319,7 +321,7 @@ models['de-sdkfz-251-1-ausf-c'] = {
     const camo = u.army === 'dak' ? [patches({ size: 1.5, cover: .32, seed: 29, long: 1.5, m: 'panel' })] : [], army = u.army ?? 'de'
     gear251(rig)
     rig.add('body', null, k => coat(k, { camo }, () => real(k, () => {
-      const ids = hullC(k); fittingsC(k, ids, { no: '' }); crossesC(k, ids, army, { z: -1.35, r: .21 }); plain(k, () => squadC(k))
+      const ids = hullC(k); fittingsC(k, ids, { no: '253312' }); crossesC(k, ids, army, { z: -1.35, r: .21 }); plain(k, () => squadC(k))
       // the bow on the roof that keeps the gun from firing into it, the aerial at the right
       const a = Array.from({ length: 9 }, (_, i) => { const t = (i / 4 - 1) * .86; return [Math.sin(t) * .72, 1.79, -.43 + Math.cos(t) * .72] }); pipe(k, a, .014, 'main', 6); for (const i of [0, 4, 8]) k.at(a[i][0], 1.775, a[i][2], () => box(k, .04, .03, .04, { b: 0 })); aerial251(k, [-.8, 1.68, -.4])
     })))
@@ -367,7 +369,7 @@ models['de-sdkfz-251-17-flak'] = {
     const camo = u.army === 'dak' ? [patches({ size: 1.5, cover: .3, seed: 41, long: 1.5, m: 'panel' })] : [], army = u.army ?? 'de', at = [0, 1.42, -1.24]
     gear251(rig)
     rig.add('body', null, k => coat(k, { camo }, () => real(k, () => {
-      const ids = hullC(k, { wide: true, bins: false, open: false }); fittingsC(k, ids, { no: '128482', lw: true, plate: .66 }); for (const s of [1, -1]) put(k, [s * 1.085, 1.36, -1.24], [s * .886, -.46, 0], () => openCross(k, [s > 0 ? ids.left : ids.right]))
+      const ids = hullC(k, { wide: true, bins: false, open: false }); fittingsC(k, ids, { no: '128482', lw: true, low: true, slit: true }); for (const s of [1, -1]) put(k, [s * 1.085, 1.36, -1.24], [s * .886, -.46, 0], () => openCross(k, [s > 0 ? ids.left : ids.right]))
       plain(k, () => {
         front251(k, { back: -2.72 })
         // the stand of the gun: a frame on four legs with the flat triangle of the ground mount on it; boxes of rounds in the corners
@@ -376,11 +378,11 @@ models['de-sdkfz-251-17-flak'] = {
       })
       // spare links in two rows at the right: on the seam behind the flap, and on the side of the hood
       kit(k, [-.86, 1.545, -.13], [-.733, .68, 0], () => spareTrack(k, 4, padLink, .15 * M, .13 * M), [-.3, .7, .28]); kit(k, [-.86, 1.28, .98], [-.8, .5, .35], () => spareTrack(k, 4, padLink, .15 * M, .13 * M), [-.2, .8, .1])
-      // the padded rail on the front of the roof that keeps the barrel off the crew, a rope from hook to hook over the nose
+      // the padded rail on the front of the roof that keeps the barrel off the crew; a steel cable with an eye, slung from hook to hook just above the number
       for (const [y, z] of [[1.79, .29], [1.835, .25]]) { beam(k, [.62, y, z], [-.62, y, z], .05, .035, { m: 'rubber' }); for (const s of [1, -1]) beam(k, [s * .6, y, z], [s * .6, y, z - .3], .05, .035, { m: 'rubber' }) }
-      k.tube([[.4, .66, 2.57], [.52, .77, 2.53], [.4, .745, 2.6], [.2, .7, 2.6], [0, .69, 2.6], [-.2, .7, 2.6], [-.4, .75, 2.6], [-.52, .78, 2.53], [-.42, .66, 2.57]], .02, { m: 'trim', n: 6, step: 3 }); k.tube([[.44, .64, 2.58], [.25, .575, 2.64], [0, .56, 2.65], [-.25, .575, 2.64], [-.44, .63, 2.58]], .02, { m: 'trim', n: 6, step: 3 })
+      k.tube([[-.44, .665, 2.6], [-.25, .655, 2.575], [0, .622, 2.59], [.25, .665, 2.57], [.45, .715, 2.57], [.515, .69, 2.55], [.47, .635, 2.575], [.25, .622, 2.59], [0, .615, 2.6]], .0135, { m: 'metal', n: 6, step: 3 }); k.tube([[0, .615, 2.6], [-.25, .605, 2.605], [-.43, .6, 2.605], [-.515, .64, 2.56], [-.46, .7, 2.575], [-.25, .675, 2.58]], .0135, { m: 'metal', n: 6, step: 3 }); k.at(-.375, .632, 2.612, () => k.lathe([[.026, -.011], [.045, -.011], [.045, .011], [.026, .011], [.026, -.011]], { axis: 'z', m: 'metal', n: 14 })); k.tube([[-.5, .63, 2.57], [-.46, .55, 2.575], [-.37, .5, 2.56], [-.32, .53, 2.57], [-.33, .6, 2.6]], .0135, { m: 'metal', n: 6, step: 3 })
       // the cross on the back lies over both doors and both halves of the wedge; a box on two legs at the right edge of the opening
-      const D = ids.DOOR, L = [0, -.55, -.835]; for (const s of [1, -1]) for (const [n, id, y] of [[D, ids.doors[s > 0 ? 0 : 1], 1], [L, ids.lows[s > 0 ? 0 : 1], -1]]) corner(k, id, (a, b) => { const q = 1.31 + y * b * .8; return [s * a, q, doorAt(q)].map((v, i) => v + n[i] * .008) }, n)
+      const D = ids.DOOR, L = [0, -.55, -.835]; for (const s of [1, -1]) for (const [n, id, y] of [[D, ids.doors[s > 0 ? 0 : 1], 1], [L, ids.lows[s > 0 ? 0 : 1], -1]]) corner(k, id, (a, b) => { const q = 1.31 + y * b * (y > 0 ? .77 : .876); return [s * a, q, doorAt(q)].map((v, i) => v + n[i] * .008) }, n, .29)
       for (const e of [-.05, .05]) k.at(-1.03, 1.81, -1.3 + e, () => k.rod(.008, .1, { m: 'metal', n: 5 })); k.at(-1.03, 1.9, -1.3, () => box(k, .06, .09, .18, { m: 'frame', b: .01 }))
     })))
     const tur = rig.node(null, at.map(v => v * M)), up = .2; let mouth
@@ -426,18 +428,30 @@ const bent2 = (k, P, t) => panel(k, P.map(([z, y]) => [t / 2, y, z]), { out: [1,
 /** A walkway of long slats, its middle at 0: l long (along Z), w wide, on cross bars every half metre. */
 export function grating(k, l, w, n = 5) { k.one(() => { for (let i = 0; i < n; i++) k.at((i - (n - 1) / 2) * w / (n - .35), 0, 0, () => brick(k, w / n * .5, .02, l, { m: 'trim' })) }); const c = Math.max(2, Math.round(l / .62)); k.one(() => { for (let i = 0; i < c; i++) k.at(0, -.022, (i / (c - 1) - .5) * (l - .08), () => brick(k, w, .025, .04)) }) }
 
-// Sd.Kfz. 251/20 "Uhu", 1945: the infrared searchlight for the Panthers that fought at night. The hull is the Ausf. D in plain dark yellow, without a gun: a black glass of 60 cm in a drum with two hot-air boxes stands high over the back on a frame that turns on the floor, with its switch box, long handles and the sight below it; walkways of slats fold out at both sides and before the driver.
+/** What the driver of the lamp vehicle sees by at night: a small infrared lamp with an eight-sided rim on a post in the middle of the hood, before his open flap the viewer on its bracket, a cable into the cab. */
+function driverSet(k) {
+  const rim = Array.from({ length: 8 }, (_, i) => { const a = (i + .5) / 8 * Math.PI * 2; return [Math.cos(a) * .165, Math.sin(a) * .165] })
+  k.at(.12, 1.83, .93, () => { k.lathe([[0, -.17], [.07, -.165], [.105, -.13], [.125, -.06], [.13, .03]], { axis: 'z', n: 18, soft: true }); k.at(0, 0, .05, () => k.loft([{ y: -.022, p: rim }, { y: .015, p: rim }, { y: .022, p: rim.map(([a, b]) => [a * .94, b * .94]), hi: true }], {}), [Math.PI / 2, 0, 0]); k.lathe([[.125, .073], [0, .078]], { axis: 'z', m: 'rubber', n: 18 }); k.at(0, -.14, -.04, () => box(k, .06, .06, .06, { b: .008 })) })
+  pipe(k, [[.12, 1.7, .89], [.12, 1.49, .89]], .02, 'main', 7); k.at(.12, 1.5, .89, () => box(k, .12, .03, .12, { b: .006 }))
+  k.at(.33, 1.6, 0, () => { k.lathe([[0, .55], [.025, .55], [.03, .6], [.052, .62], [.056, .74], [.04, .77], [.04, .93], [.05, .95]], { axis: 'z', n: 14, hi: [4] }); k.lathe([[.05, .95], [.062, .955], [.062, 1.05], [.056, 1.07]], { axis: 'z', m: 'metal', n: 14, hi: [1] }); k.lathe([[.056, 1.065], [0, 1.05]], { axis: 'z', m: 'glass', n: 14 }); for (const z of [.68, .88]) k.at(0, -.06, z, () => box(k, .07, .09, .035, { m: 'frame', b: .005 })) })
+  k.tube([[.33, 1.65, .84], [.35, 1.74, .8], [.4, 1.76, .7], [.46, 1.72, .58], [.48, 1.64, .48]], .011, { m: 'rubber', n: 5, step: 3 })
+}
+
+// Sd.Kfz. 251/20 "Uhu", 1945: the infrared searchlight for the Panthers that fought at night. The hull is the Ausf. D in plain dark yellow, without a gun: a black glass of 60 cm in a drum with two hot-air boxes stands high over the back on a frame that turns on the floor, with its switch box, long handles and the sight below it; a long walkway of slats at the right, a short one at the left beside the lamp, a small lamp and a viewer for the driver on the hood.
 models['de-sdkfz-251-20-uhu'] = {
   family: 'de-sdkfz-251', real: true, paint: { ...DE, main: '#bda56c', trim: '#8c7148' },
   build(rig, u) {
     const at = [0, .64, -1.9]
     gear251(rig)
     rig.add('body', null, k => real(k, () => {
-      const h = hull(k); fittingsD(k, h, { army: u.army ?? 'de', no: '', spare: false, cross: false })
+      const h = hull(k); fittingsD(k, h, { army: u.army ?? 'de', no: '188866', spare: false, cross: false, mirror: false })
       front251(k, { back: -2.5 }); k.at(-.42, 1.02, .42, () => radio(k, .36, .24)); for (const [x, z, a, b, c] of [[-.44, -.85, .3, .62, .7], [.46, -.8, .28, .5, .6]]) k.at(x, .62 + b / 2, z, () => { box(k, a, b, c, { m: 'panel', b: .012 }); k.at(-Math.sign(x) * a / 2, b * .2, 0, () => box(k, .01, b * .3, c * .7, { m: 'frame', b: 0 })) }); k.mirror(() => k.at(.865, 1.11, -1.05, () => box(k, .2, .3, 2.9, { b: .012 })))
-      // the walkways at the sides on their struts, the one before the driver
-      k.mirror(() => { k.at(.92, 1.785, -1.72, () => grating(k, 2.72, .42)); for (const z of [-.45, -1.3, -2.15, -3.0]) { pipe(k, [[1.1, 1.76, z], [1.04, 1.36, z]], .012, 'main', 5); pipe(k, [[.68, 1.755, z], [1.12, 1.755, z]], .012, 'main', 5) } })
-      k.at(0, 1.785, .64, () => k.at(0, 0, 0, () => grating(k, 1.3, .42), [0, Math.PI / 2, 0])); for (const s of [1, -1]) pipe(k, [[s * .56, 1.76, .82], [s * .53, 1.51, .8]], .013, 'main', 5)
+      // the walkways: a long one at the right from the cab to the back, at the left only a short one beside the lamp, each on posts that stand on the fold of the hull
+      for (const [s, z0, z1, at] of [[-1, .45, -3.0, [-.3, -1.5, -2.7]], [1, -1.05, -2.53, [-1.24, -1.84, -2.42]]]) { k.at(s * .89, 1.785, (z0 + z1) / 2, () => grating(k, z0 - z1, .42)); for (const z of at) { pipe(k, [[s * 1.06, 1.765, z], [s * 1.055, 1.3, z]], .015, 'main', 6); pipe(k, [[s * .67, 1.755, z], [s * 1.08, 1.755, z]], .012, 'main', 5); if (s < 0) pipe(k, [[-1.04, 1.34, z], [-.98, 1.765, z + .34]], .01, 'main', 5) } }
+      pipe(k, [[1.03, 1.56, -2.5], [1.03, 1.56, -.95], [1.03, 1.59, -.91], [1.03, 1.56, -.88], [1.03, 1.53, -.91], [1.03, 1.55, -.95]], .008, 'metal', 5)
+      // the one that goes before the cab lies folded back on the roof, its two feet on top; the knobs on the hood are for its legs
+      k.at(0, 1.79, -.05, () => { k.at(0, 0, 0, () => grating(k, 1.26, .62, 6), [0, Math.PI / 2, 0]); for (const x of [-.05, .33]) k.at(x, .03, .06, () => box(k, .1, .045, .08, { m: 'frame', b: .008 })) }); for (const s of [1, -1]) put(k, [s * .6, 1.499, .9], [0, .9923, .1239], () => k.lathe([[.045, 0], [.045, .012], [.022, .022], [.018, .09], [0, .095]], { m: 'frame', n: 9 }))
+      driverSet(k); aerial251(k, [-.58, 1.765, .33], .62)
     }))
     const tur = rig.node(null, at.map(v => v * M)); let mouth
     rig.add('turret', tur, k => real(k, () => lampStand(k)))

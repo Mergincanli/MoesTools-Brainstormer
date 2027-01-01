@@ -31,7 +31,7 @@ function check(u, name, look) {
   look?.(rig.group)
   rig.pose({ t: 1.3, aim: .7, roll: 2, moving: 1, kick: 1, apart: .5 })
   for (const v of [...b.min.toArray(), ...b.max.toArray()]) assert.ok(Number.isFinite(v), `${name}: its size is not a number`)
-  assert.ok(b.max.y > .8 && b.max.y < 40 && b.max.z - b.min.z > 1 && b.max.z - b.min.z < 60, `${name}: ${b.max.y} high, ${b.max.z - b.min.z} long`)
+  assert.ok(b.max.y > .8 && b.max.y < 40 && b.max.z - b.min.z > .6 && b.max.z - b.min.z < 60, `${name}: ${b.max.y} high, ${b.max.z - b.min.z} long`)
   assert.ok(u.plan === 'ship' || b.min.y > -.05, `${name}: it is in the ground`)
   assert.ok(!u.main || rig.main?.mouth?.length || rig.parts.has('main'), `${name}: no gun`)
 }

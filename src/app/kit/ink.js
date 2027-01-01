@@ -61,7 +61,7 @@ const FRAG = /* glsl */`
 precision highp float;
 ${NOISE}
 uniform vec3 lit[10], shade[10], light[10];
-uniform float tint, tag, flash;
+uniform float tint, tag, flash, calm, pane;
 uniform vec3 tintC;
 in vec3 vN, vK, vP, vW; flat in vec2 vI; in float vHi, vThin;
 layout(location = 0) out vec4 outC; layout(location = 1) out vec4 outK;
@@ -79,9 +79,17 @@ void main() {
   float b = noise(g * vec2(.9, 2.6) + vI.y) * .6 + noise(g * vec2(5., 1.3) + vI.y * 3.) * .4;
   c *= .955 + .09 * b;
   if (s == 6) { outC = vec4(mix(c, vec3(1.), .25 + .25 * sin(time * 5. + vI.y)), 1.); outK = vec4(k.xy * .5 + .5, vThin, vI.y / 255.); return; }
-  if (s == 9) c = mix(c, vec3(1.), step(.62, fract((vP.x + vP.y * 1.4) * 1.1 + .2)) * .55);
-  // paint worn off at the edges
-  if (vHi > .5) { float w = noise(g * 3.1 + vI.y * 7.); c = mix(c, light[s], w > .26 ? 1. : .25); }
+  if (s == 9) {
+    // real vehicles and men have no stripes: a pane is dark with one soft light on it, anything else in this slot (brass, a badge, all that a man wears) is plain paint
+    bool man = vHi > .15 && vHi < .9;
+    if (calm < .5 && !man) c = mix(c, vec3(1.), step(.62, fract((vP.x + vP.y * 1.4) * 1.1 + .2)) * .55);
+    else if (pane > .5 && !man) {
+      c = mix(vec3(.10, .15, .17), c, .2 + .1 * b) * (1. - .3 * smoothstep(.06, .86, d)) + .4 * pow(max(dot(k, vec3(-.33, .5, .8)), 0.), 20.);
+      outC = vec4(mix(c, tintC, tint * .6) + flash, 1.); outK = vec4(k.xy * .5 + .5, vThin, vI.y / 255.); return;
+    }
+  }
+  // paint worn off at the edges; a mark of .65 is the light tone all over
+  if (vHi > .5) { float w = noise(g * 3.1 + vI.y * 7.); c = mix(c, light[s], w > .26 || vHi < .7 ? 1. : .25); }
   // cloth and skin (about .3) have no scratches
   else if (s != 8 && s != 5 && vHi < .15) c = mix(c, light[s], .5 * step(.9, noise(g * vec2(1.4, 9.) + vI.y * 5.)) * step(.5, noise(g * .7 + 9.)));
   c = mix(c, shade[s] * (.96 + .08 * b), smoothstep(.06, .86, d));
@@ -93,9 +101,12 @@ void main() {
 const DEEP = /* glsl */`precision highp float; layout(location = 0) out vec4 o; layout(location = 1) out vec4 p; void main() { o = vec4(1.); p = vec4(1.); }`
 
 export const common = { sun: shared.sun, sunMap: shared.sunMap, sunMat: shared.sunMat, sunOn: shared.sunOn, time: shared.time, high: shared.high, wide: shared.wide }
+/** Is the slot glass real glass? Brass, badges and white marks are drawn in it too: only a pale colour with more blue than red is a pane. */
+const pane = ([r, , b]) => +(r > .35 && b - r > .02)
+/** paint: the name of a paint or the colour of every slot; calm: true in it gives glass without stripes (people have it always). */
 export function paintOf(paint) {
   const c = coats(paint)
-  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: FRAG, blending: NoBlending, uniforms: { ...common, lit: { value: c.lit }, shade: { value: c.shade }, light: { value: c.light }, tint: { value: 0 }, tintC: { value: new Color('#fff') }, tag: { value: 0 }, flash: { value: 0 } } })
+  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: FRAG, blending: NoBlending, uniforms: { ...common, lit: { value: c.lit }, shade: { value: c.shade }, light: { value: c.light }, tint: { value: 0 }, tintC: { value: new Color('#fff') }, tag: { value: 0 }, flash: { value: 0 }, calm: { value: +!!paint.calm }, pane: { value: pane(c.lit.slice(27, 30)) } } })
 }
 // What you can see through: domes, energy balls and sails. It lies over the ink, darker at its rim, with a light spot and, for a shield, cells.
 const CLEAR = /* glsl */`
@@ -121,7 +132,7 @@ export function clearOf(paint, { cells = 0, full = .3 } = {}) {
   return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: VERT, fragmentShader: CLEAR, transparent: true, depthTest: false, depthWrite: false, blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
     uniforms: { ...common, depth: shared.depth, res: shared.res, lit: { value: coats(paint).lit }, cells: { value: cells }, full: { value: full }, seen: { value: 1 } } })
 }
-export function repaint(mat, paint) { const c = coats(paint); mat.uniforms.lit.value = c.lit; mat.uniforms.shade.value = c.shade; mat.uniforms.light.value = c.light }
+export function repaint(mat, paint) { const c = coats(paint); mat.uniforms.lit.value = c.lit; mat.uniforms.shade.value = c.shade; mat.uniforms.light.value = c.light; mat.uniforms.pane.value = pane(c.lit.slice(27, 30)) }
 
 /** The ground: see-through, so that the page's own colour is the table. Shadows fall on it, and it can carry the squares of a blueprint. */
 export function groundMat(colour = '#120d0c', strength = .85) {

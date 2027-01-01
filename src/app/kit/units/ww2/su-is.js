@@ -4,7 +4,7 @@ import * as A from './armour.js'
 import { M, beam, bent, box, brick, kit, panel, pipe, put, real, seam } from './rolling.js'
 import { both, rect } from '../../shape.js'
 import { cross, dot, mean, skin, sub, unit } from '../../forms.js'
-import { GREEN, bolt, boltRing, dark, holes, kvRoller, oneSide, onSlices, ridge, vanes, wallPoint } from './su-kv.js'
+import { GREEN, bolt, boltRing, dark, holes, oneSide, onSlices, ridge, vanes, wallPoint } from './su-kv.js'
 import { wrapFigures } from './us-sherman.js'
 
 /** @type {Record<string, any>} */
@@ -13,6 +13,9 @@ const PI = Math.PI, ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn
 const lx = (k, prof, o) => k.lathe(prof, { axis: 'x', n: 16, ...o }), lz = (k, prof, o) => k.lathe(prof, { axis: 'z', n: 16, ...o }), at = (k, [p, n], fn, up) => put(k, p, n, fn, up)
 /** One flat face with corners [x, y, z] in any order around it, that looks along out. N: its own normals at the corners. */
 const face = (k, P, out, N) => { let n = cross(sub(P[1], P[0]), sub(P[2], P[0])); if (dot(n, out) < 0) { P = [...P].reverse(); N = N && [...N].reverse(); n = n.map(x => -x) } n = N ?? unit(n); if (P.length === 3) k.tri(...P, n); else k.quad(...P, n) }
+
+/** Small bolt heads that point along X, drawn with as few faces as they need: n of them on the circle R round the axis, r wide, h high, foot at x. R = 0: one in the middle. */
+const studs = (k, n, R, x, r, h, from = 0, m = 'main', sides = 5) => { A.begin(k, m); ring(n, a => { const y = Math.cos(a) * R, z = Math.sin(a) * R, l = Math.hypot(r, h), p = t => [x, y + Math.cos(t) * r, z + Math.sin(t) * r]; ring(sides, t => { const e = PI * 2 / sides, q = t + e / 2; k.tri(p(t), p(t + e), [x + h, y, z], [r / l, Math.cos(q) * h / l, Math.sin(q) * h / l]) }) }, from) }
 
 // ================================================================ the running gear
 /** The link of the IS track, .65 m wide: an open window on each side, a tall pointed horn in the middle, wings at both ends. */
@@ -25,18 +28,27 @@ export const isLink = k => real(k, () => {
   A.begin(k, 'frame'); const [p, q, r, h] = [.03, .05, .016, .135]
   for (const s of [1, -1]) { face(k, [[s * p, y0, q], [s * p, y0, -q], [s * p * .5, -h, -r], [s * p * .5, -h, r]], [s, 0, 0]); face(k, [[-p, y0, s * q], [p, y0, s * q], [p * .5, -h, s * r], [-p * .5, -h, s * r]], [0, 0, s]) } face(k, [[-p * .5, -h, r], [-p * .5, -h, -r], [p * .5, -h, -r], [p * .5, -h, r]], [0, -1, 0])
 })
-/** The road wheel, .55 m: two cast discs with a gap for the horns; the outer one has eighteen ribs, six round holes and a domed cap in a ring of bolts. The idler is the same wheel. */
+/** The road wheel, .55 m: two cast discs with a gap for the horns; the outer one has fifteen ribs from the hub to the rim with a short one between each pair, five round holes and a wide domed cap with ten bolts and a nut in the middle. The idler is the same wheel. */
 export function isWheel(k) {
   const R = .275
-  lx(k, [[0, -.165], [.262, -.165]], { m: 'frame', n: 10 }); lx(k, [[R - .012, -.17], [R, -.16], [R, -.062], [.1, -.062]], { m: 'metal', n: 16 }); lx(k, [[.08, -.065], [.08, .065]], { m: 'frame', n: 6 }); lx(k, [[.1, .062], [R, .062], [R, .158]], { m: 'metal', n: 18 })
-  lx(k, [[R, .158], [.268, .168], [.25, .168], [.244, .13], [.12, .108]], { n: 18, hi: [1] }); vanes(k, 18, [.115, .148], [.248, .16], .105, .015); holes(k, 6, .172, .02, .1185, PI / 18, 6)
-  lx(k, [[.118, .1], [.118, .155], [.078, .158], [.072, .204], [.045, .226], [0, .228]], { n: 12, hi: [1] }); k.one(() => ring(6, a => k.at(.156, Math.cos(a) * .096, Math.sin(a) * .096, () => lx(k, [[.013, 0], [0, .011]], { n: 4 }))))
+  lx(k, [[0, -.165], [.262, -.165]], { m: 'frame', n: 8 }); lx(k, [[R - .012, -.17], [R, -.16], [R, -.062], [.1, -.062]], { m: 'metal', n: 14 }); lx(k, [[.08, -.065], [.08, .065]], { m: 'frame', n: 6 }); lx(k, [[.1, .062], [R, .062], [R, .158]], { m: 'metal', n: 18 })
+  lx(k, [[R, .158], [.266, .168], [.25, .166], [.245, .124], [.14, .108]], { n: 18, hi: [1] }); vanes(k, 15, [.14, .144], [.249, .162], .105, .013); holes(k, 5, .19, .0185, .1175, PI / 15, 7)
+  // the short ribs: a ridge with two sides
+  k.one(() => ring(15, a => k.at(0, 0, 0, () => { A.begin(k); for (const q of [1, -1]) { const P = [[.115, .212, q * .009], [.134, .214, 0], [.162, .249, 0], [.122, .249, q * .009]]; k.quad(...(q > 0 ? P : P.reverse()), [.5, 0, q * .87]) } }, [a, 0, 0]), PI / 15))
+  lx(k, [[.146, .1], [.146, .154], [.114, .158], [.103, .182], [.066, .211], [0, .222]], { n: 14, hi: [1] }); k.one(() => { studs(k, 10, .13, .154, .014, .012); studs(k, 1, 0, .216, .016, .016, 0, 'main', 6) })
+}
+/** The return roller: two dishes, six short ribs, three round holes with a collar between them, a flat cap with six bolts. */
+export function isRoller(k) {
+  const R = .19
+  lx(k, [[.05, -.15], [.18, -.15], [R, -.14], [R, -.06], [.05, -.06]], { m: 'metal', n: 12 }); lx(k, [[.05, .06], [R, .06], [R, .142], [.18, .15]], { m: 'metal', n: 16, hi: [2] }); lx(k, [[.18, .149], [.168, .147], [.163, .1], [.1, .094]], { n: 16, hi: [0] }); lx(k, [[.06, -.07], [.06, .07]], { m: 'frame', n: 6 })
+  vanes(k, 6, [.1, .142], [.167, .136], .092, .014); k.one(() => ring(3, a => k.at(0, Math.cos(a) * .135, Math.sin(a) * .135, () => lx(k, [[.036, .094], [.028, .113]], { n: 9 })), PI / 6)); holes(k, 3, .135, .028, .109, PI / 6, 9)
+  lx(k, [[.108, .09], [.108, .147], [.08, .151], [.066, .17], [0, .182]], { n: 12, hi: [1] }); k.one(() => { studs(k, 6, .093, .147, .014, .012); studs(k, 1, 0, .176, .013, .015, 0, 'main', 6) })
 }
 /** The drive wheel at the back: fourteen long teeth on two rings, a ring of bolts, a big domed cap. */
 export function isSprocket(k) {
   for (const x of [-.12, .12]) { lx(k, [[.1, x - .02], [.3, x - .02], [.31, x], [.3, x + .02], [.2, x + .02]], { n: 16, hi: [2] }); k.one(() => ring(14, a => k.at(x, 0, 0, () => k.loft([{ y: .3, p: rect(.036, .084) }, { y: .392, p: rect(.026, .024) }], { low: false }), [a, 0, 0]))) }
   lx(k, [[.24, -.12], [.24, .13]], { m: 'frame', n: 16 }); lx(k, [[.238, .138], [.238, .158], [.228, .166], [.16, .166], [.155, .18], [.138, .184], [.12, .228], [.07, .257], [0, .265]], { n: 18, hi: [1, 4] })
-  k.one(() => ring(14, a => k.at(.138, Math.cos(a) * .272, Math.sin(a) * .272, () => lx(k, [[.0135, 0], [0, .012]], { n: 4 })), PI / 14)); k.one(() => ring(10, a => k.at(.164, Math.cos(a) * .2, Math.sin(a) * .2, () => lx(k, [[.0125, 0], [0, .011]], { n: 4 })))); k.one(() => ring(3, a => k.at(.238, Math.cos(a) * .085, Math.sin(a) * .085, () => lx(k, [[.017, 0], [.012, .014], [0, .014]], { n: 6, m: 'frame' }))))
+  k.one(() => studs(k, 14, .272, .138, .0135, .012, PI / 14)); k.one(() => studs(k, 10, .2, .164, .0125, .011)); k.one(() => ring(3, a => k.at(.238, Math.cos(a) * .085, Math.sin(a) * .085, () => lx(k, [[.017, 0], [.012, .014], [0, .014]], { n: 6, m: 'frame' }))))
 }
 /** Where the axles are on the left; on the right each wheel stands .13 m further forward, because the torsion bars lie side by side. */
 export const ISAXLES = [2.166, 1.26, .388, -.485, -1.41, -2.147]
@@ -47,12 +59,12 @@ export function isGear(rig) {
     const Z = ISAXLES.map(z => z + (s > 0 ? 0 : .13))
     out = A.gear(oneSide(rig, s), {
       half: 1.22 * M, w: .65 * M, pitch: .16 * M, in: .025 * M, link: isLink, sag: .02, road: [{ at: Z.map(z => z * M), y: .325 * M, r: .275 * M, look: look(isWheel) }],
-      sprocket: { at: [-2.76 * M, .741 * M], r: .33 * M, look: look(isSprocket) }, idler: { at: [2.93 * M, .78 * M], r: .275 * M, look: look(isWheel) }, rollers: { at: [1.756, -.042, -1.78].map(z => [z * M, .9 * M]), r: .19 * M, look: look(k => kvRoller(k)) },
+      sprocket: { at: [-2.76 * M, .741 * M], r: .33 * M, look: look(isSprocket) }, idler: { at: [2.93 * M, .78 * M], r: .275 * M, look: look(isWheel) }, rollers: { at: [1.756, -.042, -1.78].map(z => [z * M, .9 * M]), r: .19 * M, look: look(isRoller) },
     })
     // the arms and their round housings in front of the wheels, the stops above the wheels, the big plate of the last gear
     rig.add('drive', null, k => real(k, () => k.at(0, 0, 0, () => {
       for (const z of Z) {
-        k.at(.79, .585, z + .5, () => { lx(k, [[.12, 0], [.12, .02], [.085, .03], [.085, .13], [0, .14]], { n: 10 }); k.one(() => ring(6, a => k.at(.02, Math.cos(a) * .103, Math.sin(a) * .103, () => lx(k, [[.014, 0], [0, .012]], { n: 4 })))) })
+        k.at(.79, .585, z + .5, () => { lx(k, [[.12, 0], [.12, .02], [.085, .03], [.085, .13], [0, .14]], { n: 10 }); k.one(() => studs(k, 6, .103, .02, .014, .012)) })
         beam(k, [.88, .58, z + .46], [1.0, .335, z + .02], .07, .09, { b: 0 }); k.at(.845, .72, z, () => A.prism(k, [[-.075, -.12], [.075, -.12], [.085, 0], [.075, .12], [-.075, .12], [-.085, 0]], { w: .11, b: 0 }))
       }
       for (const z of [1.756, -.042, -1.78]) k.at(.79, .9, z, () => lx(k, [[.12, 0], [.11, .03], [.06, .05], [.055, .34]], { n: 10 }))
@@ -100,7 +112,7 @@ export function isGuards(k, { props = [2.05, -.45, -2.45] } = {}) {
     bent(k, [[3.385, .98], [3.36, 1.1], [3.26, 1.2], [3.08, 1.268], [2.8, 1.284], [2.72, 1.29]], .8, IS.out, .012, { inner: 'frame' }); bent(k, [[2.74, 1.276], [-2.8, 1.276]], .79, IS.out, .012, { inner: 'frame' }); k.at(IS.out - .005, 1.245, .0, () => box(k, .012, .075, 5.55, { b: 0 }))
     panel(k, [[IS.out, 1.29, 2.75], [IS.out, 1.268, 3.08], [IS.out, 1.2, 3.26], [IS.out, 1.1, 3.36], [IS.out, .98, 3.385], [IS.out, 1.05, 3.3], [IS.out, 1.16, 3.1], [IS.out, 1.22, 2.75]], { out: [1, 0, 0], th: .012 })
     panel(k, [[.8, 1.284, 2.7], [.8, 1.268, 3.08], [.8, 1.2, 3.26], [.8, 1.1, 3.36], [.8, .98, 3.385], [.8, .95, 3.2], [.8, 1.1, 2.95], [.8, 1.2, 2.72]], { out: [-1, 0, 0], th: .012 })
-    k.one(() => { for (const x of [.98, 1.165, 1.35]) bent(k, [[3.386, 1.0], [3.367, 1.106], [3.264, 1.208], [3.082, 1.276], [2.85, 1.291]], x - .009, x + .009, .008) }); k.at(1.165, 1.294, 2.76, () => box(k, .73, .016, .08, { b: 0 })); k.one(() => { for (const x of [.9, 1.1, 1.3, 1.45]) k.at(x, 1.302, 2.76, () => bolt(k, .013)) })
+    seam(k, [.81, 1.158, 3.312], [IS.out - .01, 1.158, 3.312], [0, .71, .7], .011); k.at(1.165, 1.294, 2.76, () => box(k, .73, .016, .08, { b: 0 })); k.one(() => { for (const x of [.9, 1.1, 1.3, 1.45]) k.at(x, 1.302, 2.76, () => bolt(k, .013)) })
     // the sheet at the back lies in the plane of the back plate
     panel(k, [[.8, 1.283, -2.79], [IS.out, 1.283, -2.79], [IS.out, .95, -3.17], [.8, .9, -3.42]], { out: [0, .75, -.66], th: .012, inner: 'frame' })
     for (const z of props) panel(k, [[z > 1 ? .95 : 1.29, 1.283, z], [1.5, 1.283, z], [z > 1 ? .95 : 1.25, 1.42, z]], { out: [0, 0, 1], th: .014 })
@@ -136,6 +148,11 @@ export function isDrum(k, s, z, l = 1, { x = 1.345, y = 1.585, r = .185 } = {}) 
     lz(k, [[0, .025], [r - .022, .025], [r - .02, 0], [r, .005], [r, l - .005], [r - .02, l], [r - .022, l - .025], [0, l - .025]], { n: 18, hi: [2, 4] }); k.one(() => { for (const q of [.22, .78]) lz(k, [[r, q * l - .017], [r + .009, q * l - .015], [r + .009, q * l + .015], [r, q * l + .017]], { n: 18, m: 'main' }) })
     for (const e of [.022, l - .022]) k.at(0, .01, e, () => box(k, .13, .022, .03, { m: 'frame', b: 0 })); k.at(0, r - .004, l * .5, () => k.lathe([[.036, 0], [.036, .016], [0, .024]], { n: 9 })); k.one(() => { for (const q of [.22, .78]) k.at(-s * .035, -r * .98, q * l, () => box(k, .3, .025, .045, { b: 0 }), [0, 0, s * -1.05]) })
   })
+}
+
+/** The flat can that hangs on the right wall of the hull just before the front drum: its narrow side at the wall, its broad side to the front. z: its middle. */
+export function isCan(k, z, { y = 1.57 } = {}) {
+  at(k, onSide(-1, y, z), () => k.at(0, .135, -.155, () => { k.plate(A.oblong(.13, .25, .052, 4), .29, { b: .006 }); k.at(0, .288, 0, () => k.plate(A.oblong(.142, .262, .056, 4), .02, { b: .005 })); k.at(0, .1, -.127, () => box(k, .05, .05, .01, { m: 'frame', b: 0 })) }, [PI / 2, 0, 0]))
 }
 
 // ================================================================ the turret of the IS-2 and IS-1
@@ -176,7 +193,7 @@ export function isRoof(k, { gun } = {}) {
   k.at(.27, .8, -.52, () => { isCupola(k); if (gun) k.at(0, .27, .29, () => gun(k)) })
   k.at(-.33, .806, -.38, () => { k.lathe([[.275, 0], [.275, .006], [.262, .012]], { n: 24 }); k.lathe([[.258, 0], [.258, .026], [.246, .034], [0, .037]], { n: 24, hi: [1] }); k.at(0, .04, .16, () => box(k, .15, .035, .13, { b: .008 })); pipe(k, [[.08, .06, .25], [.33, .06, .2]], .016, 'main', 6); kit(k, [0, .034, -.08], [0, 1, 0], () => A.handle(k, .22, .06)) })
   k.at(-.02, .806, .33, () => { k.lathe([[.18, 0], [.18, .014], [.165, .022], [.155, .022]], { n: 20, hi: [1] }); k.lathe([[.15, .02], [.135, .05], [.09, .075], [.04, .086], [0, .088]], { n: 18, soft: true }) })
-  for (const [x, z] of [[.33, .22], [-.36, .26]]) k.at(x, .806, z, () => { k.lathe([[.085, 0], [.085, .014], [.07, .02], [.07, .07], [.06, .08], [0, .082]], { n: 14, hi: [1, 3] }); k.at(0, .05, .066, () => box(k, .09, .036, .02, { m: 'glass', b: 0 })) }); k.at(.55, .806, -.05, () => k.lathe([[.05, 0], [.05, .05], [.035, .055], [.03, .02]], { n: 10 }))
+  for (const [x, z] of [[.33, .22], [-.36, .26]]) k.at(x, .806, z, () => { k.lathe([[.085, 0], [.085, .014], [.07, .02], [.07, .07], [.06, .08], [0, .082]], { n: 14, hi: [1, 3] }); k.at(0, .05, .066, () => box(k, .09, .036, .02, { m: 'glass', b: 0 })) }); k.at(.55, .806, -.05, () => { k.lathe([[.05, 0], [.05, .05], [.035, .055], [.03, .02]], { n: 10 }); k.lathe([[.012, .02], [.01, .12], [.005, .16], [.0035, .85], [0, .85]], { n: 5, m: 'frame' }) })
   // the sheet over the gap of the mantlet
   A.prism(k, [[.93, .815], [1.18, .825], [1.42, .77], [1.42, .755], [1.18, .81], [.93, .8]].map(([z, y]) => [z, y, .5]), { b: .003 }); k.one(() => { for (const x of [-.42, -.21, 0, .21, .42]) k.at(x, .815, .98, () => bolt(k, .013)) })
 }
@@ -204,7 +221,7 @@ export function isMount(rig, trunnion, gun, tip) {
   rig.tick.push(o => { g.rotation.x = -(o.lift ?? 0) }); return { tur, g }
 }
 /** White figures on the cast turret, h high, their middle at a (counted along ISWALL from the front) and y. Draw it outside of real(). */
-export const isNumber = (k, text, s, a, y, h, id, len = .47) => wrapFigures(k, text, h * M, (u, v) => wallPoint(ISWALL, s, a + s * u / M / len, y + v / M).map(x => x * M), { on: id, wide: h * .52 * M, w: h * .15 * M, gap: h * .2 * M })
+export const isNumber = (k, text, s, a, y, h, id, len = .47) => wrapFigures(k, text, h * M, (u, v) => wallPoint(ISWALL, s, a + s * u / M / len, y + v / M).map((x, i) => (i ? x : x + s * .007) * M), { on: id, wide: h * .52 * M, w: h * .15 * M, gap: h * .2 * M })
 
 // ================================================================ the casemate of the ISU-152 and ISU-122
 /** Its outline from above, [x, z] of the left half from front to back, at the foot and at the roof: the front leans back 30 degrees, the sides 15, the back stands upright. */
@@ -298,22 +315,30 @@ export function isuCable(k) {
 export const isuNumber = (k, text, s, a, y, h, id, len = 1.82) => wrapFigures(k, text, h * M, (u, v) => wallPoint(ISCASE, s, a + s * u / M / len, y + v / M).map(x => x * M), { on: id, wide: h * .46 * M, w: h * .13 * M, gap: h * .2 * M })
 
 // ================================================================ the vehicles
+/** Square letters by brush for the name of a tank, as lines in a box of 1 by 1. */
+const NAME = (() => {
+  const p = t => t.split(' ').map(l => l.split('-').map(q => [q[0] / 4, q[1] / 4])), O = p('00-40-44-04-00')
+  return { О: O, Б: p('44-04-00-40-42-02'), Е: p('44-04-00-40 02-32'), В: p('00-04-34-32-02 32-42-40-00'), А: p('00-04-44-40 02-42'), Я: p('40-44-04-02-42 12-00'), П: p('00-04-44-40'), Д: p('00-10-14-34-30-40 10-30'), Р: p('00-04-44-42-02'), У: p('04-02-42 44-40-00'), Г: p('00-04-44') }
+})()
 /** IS-2, Chelyabinsk, the end of 1944: the straight cast nose, the wide mantlet, the heavy machine gun on the cupola and the clamp for the barrel on the back plate. The number is that of the tank in front of the Reichstag. */
 models['su-is-2-1944'] = { family: 'su-is', real: true, paint: GREEN, build(rig) {
   isGear(rig)
   rig.add('body', null, k => real(k, () => {
-    isTub(k); isUpper(k); isFront(k); isGuards(k); isDeck(k); isBack(k); for (const s of [1, -1]) { isDrum(k, s, -.74); isDrum(k, s, -1.79) }
+    isTub(k); isUpper(k); isFront(k); isGuards(k); isDeck(k); isBack(k); for (const s of [1, -1]) { isDrum(k, s, -.67); isDrum(k, s, -1.7) } isCan(k, -.5)
     kit(k, [1.2, 1.285, 1.6], [0, 1, 0], () => A.bin(k, .3 * M, .17 * M, .8 * M, { straps: 0, lidH: .07 })); for (const s of [1, -1]) at(k, onSide(s, 1.5, .1, 0), () => pipe(k, [[-.3, 0, 0], [-.29, .05, 0], [-.26, .06, 0], [.26, .06, 0], [.29, .05, 0], [.3, 0, 0]], .012, 'main', 5))
   }))
   const { tur } = isMount(rig, [0, .4, 1.1], k => gunD25(k), 4.62)
-  rig.add('turret', tur, k => { let id; real(k, () => { id = isTurret(k); isRoof(k, { gun: isDshk }) }); for (const s of [1, -1]) isNumber(k, '434', s, 2.8, .37, .28, id) })
+  rig.add('turret', tur, k => { let id; real(k, () => { id = isTurret(k); isRoof(k, { gun: isDshk }) }); for (const s of [1, -1]) isNumber(k, '434', s, 2.72, .41, .35, id)
+    // the name of that tank, "Fighting Girlfriend", in duller paint behind the number: known from the right side
+    wrapFigures(k, 'БОЕВАЯ ПОДРУГА', .17 * M, (u, v) => wallPoint(ISWALL, -1, 4.55 - u / M / .575, .585 + v / M).map((x, i) => (i ? x : x - .007) * M), { on: id, m: 'metal', hand: NAME, wide: .068 * M, w: .019 * M, gap: .027 * M })
+  })
   return { tur }
 } }
 /** ISU-152, Chelyabinsk, the winter of 1944 to 1945: the welded hull, late wheels, links on the nose, the heavy machine gun on the right hatch, a thick mask right of the middle. The number is that of a vehicle in Manchuria in August 1945. */
 models['su-isu-152'] = { family: 'su-isu', real: true, paint: GREEN, build(rig) {
   isGear(rig)
   rig.add('body', null, k => { let id; real(k, () => {
-    isuHull(k); isGuards(k, { props: [-.45, -2.45] }); isDeck(k); isBack(k, { lock: false, cable: false }); for (const s of [1, -1]) for (const z of [-.52, -1.72]) isDrum(k, s, z, 1.1, { x: 1.35, y: 1.6, r: .19 })
+    isuHull(k); isGuards(k, { props: [-.45, -2.45] }); isDeck(k); isBack(k, { lock: false, cable: false }); for (const s of [1, -1]) for (const z of [-.58, -1.64]) isDrum(k, s, z, 1.03, { x: 1.35, y: 1.6, r: .19 }); isCan(k, -.49, { y: 1.6 })
     id = isuCase(k); isuRoof(k, { gun: isDshk }); k.at(ISGUN[0], 0, 0, () => isuCheeks(k)); isuCable(k)
     k.at(1.36, 1.3, 1.95, () => k.one(() => { for (const x of [-.06, .06]) k.at(x, .035, 0, () => k.tube([[0, 0, .1], [-.05, 0, .04], [-.045, 0, -.05], [0, 0, -.09], [.045, 0, -.05], [.05, 0, .04], [0, 0, .1]], .02, { n: 5, m: 'main', step: 2 })) }), [0, .3, 0])
   }); for (const s of [1, -1]) isuNumber(k, '155', s, 2.72, 1.83, .3, id) })

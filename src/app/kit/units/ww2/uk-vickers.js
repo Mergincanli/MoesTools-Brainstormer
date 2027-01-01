@@ -7,7 +7,7 @@ import { BELT, CM, around, cm, face, hang, lay, ribbon, strap } from './people.j
 import { openCase, spare } from './de-grw-34.js'
 import { clothBelt, foldedBelt, waterCan } from './us-mg-browning.js'
 import { belt37, bergen, blouse, bottle37, braceEnds, mk2, serge, sewn, title } from './uk-dress.js'
-import { COMMANDO, commando } from './uk-mortar-3in.js'
+import { COMMANDO, commando, inCommando } from './uk-mortar-3in.js'
 import { posed } from './us-mortar.js'
 
 export const models = {}
@@ -66,22 +66,22 @@ export const vickersBox = (k, { m = 'panel', web = 'trim' } = {}) => { k.at(0, .
 models['uk-vickers-mg-commando'] = {
   family: 'uk-vickers', real: true, paint: { ...COMMANDO, glass: '#c9a24a' },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = VICKERS, BOX = [-.46, 0, .24], g = rig.add('main', tur, k => real(k, () => {
+    const tur = rig.node(null, [0, 0, 0]), W = VICKERS, BOX = [-.46, 0, .24], g = rig.add('main', tur, k => inCommando(k, () => {
       tripodVickers(spare(k)); k.at(0, W.y, 0, () => vickers(k)); waterCan(k, [.38, 0, .64], W.hose, { m: 'panel', turn: -.35, side: 1 })
       clothBelt(k, [W.feed, [-.1, .665, -.055], [-.18, .6, -.04], [-.27, .46, .03], [-.37, .32, .13], [-.44, .24, .2], [BOX[0], .185, BOX[2]]])
       // the empty belt hangs out at the left
       ribbon(k, [[[.05, .668, -.055], [0, 1, 0]], [[.085, .655, -.055], [.5, 1, 0]], [[.105, .58, -.05], [1, .2, 0]], [[.1, .48, -.045], [1, 0, 0]], [[.115, .4, -.04], [1, .1, 0]]], .046, .006, { m: 'trim' })
     }))
-    rig.add('turret', tur, k => real(k, () => posed(k, commando({
+    rig.add('turret', tur, k => inCommando(k, () => posed(k, commando({
       who: 'd', beard: .9, web: 'glass', bottle: true, at: [0, .13, -.98], tip: -.05, lean: .52, look: .0, nod: .1,
       legs: [{ foot: [.27, -.44], way: [.25, 1], heel: -.2, knee: [.4, 1, .1] }, { foot: [-.27, -.42], way: [-.25, 1], heel: -.26, knee: [-.42, 1, .1] }],
-      arms: [{ at: W.grip, bar: [0, 1, .05], elbow: [.9, -.8, -.1], r: 1.7 }, { at: [-W.grip[0], W.grip[1], W.grip[2]], bar: [0, 1, .05], elbow: [-.9, -.8, -.1], r: 1.7 }],
+      arms: [{ at: W.grip, bar: [0, 1, .05], elbow: [.92, -.35, .2], r: 1.7 }, { at: [-W.grip[0], W.grip[1], W.grip[2]], bar: [0, 1, .05], elbow: [-.92, -.35, .2], r: 1.7 }],
     }))))
-    rig.add('body', tur, k => real(k, () => {
+    rig.add('body', tur, k => inCommando(k, () => {
       posed(k, commando({
         who: 'b', knit: true, rope: null, web: 'glass', at: [-.78, .135, -.66], turn: .3, tip: 1.45, lean: 1.02, look: .55, nod: -.02,
         legs: [{ at: [-.66, .085, -1.5], knee: [1, -.1, 0], toe: [.55, -.12, -1], up: [0, -1, 0] }, { at: [-1.12, .085, -1.4], knee: [-1, -.1, .2], toe: [-.8, -.12, -1], up: [0, -1, 0] }],
-        arms: [{ at: [-.265, .44, .035], bar: [0, .2, 1], on: [-.34, .03, -.05], r: 2.0 }, { at: [-.6, .205, .24], bar: [.15, 0, 1], on: [-.95, .03, -.05], r: 1.6 }],
+        arms: [{ at: [-.265, .44, .035], bar: [-.05, .03, 1], on: [-.34, .03, -.05], r: 2.0 }, { at: [-.6, .205, .24], bar: [-.13, -.2, .97], elbow: [-.8, -.6, .12], r: 1.6 }],
       }))
       k.at(...BOX, () => openCase(k, .3, .2, .11, { m: 'panel', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.024, .18], [.026, .162]]) q.at(0, y, z, () => foldedBelt(q, .275)) } }), [0, .12, 0])
       k.at(-1.04, 0, .14, () => vickersBox(k), [0, -.7, 0]); k.at(.76, .525, -.82, () => bergen(k), [-.12, .3, 0], .01)
@@ -96,17 +96,11 @@ models['uk-vickers-mg-commando'] = {
 export const fiftiethSign = (k, S, s, { red = 'rubber', ground = 'ink', y = -.44 } = {}) => { const B = sewn(k, S, s, y, { text: true, id: 90 }), bar = (x0, x1, y0, y1) => B.cloth([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], red, { d: .02 }); B.cloth([[-3.2, -3], [3.2, -3], [3.2, 3], [-3.2, 3]], ground); bar(-2.4, 1.5, 1.75, 2.35); bar(-.65, -.05, -1.6, 1.75); bar(-1.35, -.75, .55, 1.1); bar(.05, 2.7, .55, 1.1); bar(.55, 1.15, -2.3, .55) }
 /** The belt of brown leather that many wore in place of the web one, with a few badges of other regiments on it as keepsakes. m: leather, metal: buckle and badges. at: where the badges are, as parts of the way around. */
 export const leatherBelt = (k, S, { m = 'frame', metal = 'glass', at = [.07, .12, .17, -.09, -.15] } = {}) => { const y = BELT; strap(k, S, [[y, 0], [y, PI], [y, 2 * PI]], 4.6, { m, h: .5, d: .5, seg: 12 }); lay(k, S, y, 0, () => { k.box(5.4, 5.2, .5, { m: metal, b: .1 }); k.at(0, 0, .3, () => k.box(3.4, 3.4, .4, { m, b: 0 })); k.at(-.6, 0, .55, () => k.box(.5, 3.6, .3, { m: metal, b: 0 })) }, { off: 1.2 }); for (const [i, a] of at.entries()) lay(k, S, y, around(S, y, a), () => k.lathe(i % 2 ? [[1.5, 0], [1.3, .35], [.6, .3], [0, .6]] : [[1.2, 0], [1.2, .3], [0, .5]], { axis: 'z', n: i % 2 ? 6 : 9, m: metal }), { off: 1.05 }) }
-/** Trousers for a man who squats with his knees bent sharply: the ends of thigh and shin draw in below the round knee, no corner of cloth stands out there. L: what serge() gives. */
-export const squatting = L => {
-  const soft = (k, f, fn) => { const own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri, m = k.m.clone(); k.tri = function (a, b, c, ...o) { return this.m.equals(m) ? tri.call(this, f(a), f(b), f(c), ...o) : tri.call(this, a, b, c, ...o) }; try { return fn() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri } }, step = t => { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x) }
-  const draw = (p, t, y) => { const q = 1 - .16 * step(t); return [p[0] * q, y, p[2] * q] }
-  return { ...L, thigh: (k, a, s) => soft(k, p => draw(p, (-p[1] - a + .5) / .5, Math.max(p[1], -a - .02)), () => L.thigh(k, a, s)), shin: (k, b, s) => soft(k, p => draw(p, (p[1] + .5) / .5, Math.min(p[1], .02)), () => L.shin(k, b, s)) }
-}
 /** The waistband of the blouse, for a man without a belt: a broad band of the same serge with a small buckle at the right in front. */
 export const waistband = (k, S, { m = 'main', metal = 'metal' } = {}) => { const y = BELT - .02, v = around(S, y, -.09); strap(k, S, [[y, 0], [y, PI], [y, 2 * PI]], 5.8, { m, h: .5, d: .7, seg: 12 }); lay(k, S, y, v, () => { k.box(3.4, 2.9, .4, { m: metal, b: 0 }); k.at(0, 0, .2, () => k.box(2.2, 1.6, .3, { m, b: 0 })) }, { off: 1.4 }) }
 /** What a man of a machine gun battalion wears at his gun in summer: battledress with the title of the regiment and the sign of the division on both sleeves, the bare flat helmet, anklets and boots, no webbing but a belt. Give it to posed() with a posture. who, beard, hair, eyes: his face. belt: 'web', 'leather' or null. bottle: the bottle at the right hip. text: the title. tip: how far the helmet sits back. held(k): what he holds before his eyes, in centimetres of the head. */
 export const machineGunner = ({ who = 'a', beard = .4, tired = .7, hair = 'frame', eyes = 0, belt = 'web', bottle = false, text = 'CHESHIRE', tip = .06, held, ...posture }) => ({
-  coat: blouse({ neck: 'open', badges(k, S, s) { title(k, S, s, { text, letters: 'glow', w: 8.6 }); fiftiethSign(k, S, s) } }), legsOf: { ...squatting(serge({ metal: 'metal' })), cloth: 'main' },
+  coat: blouse({ neck: 'open', badges(k, S, s) { title(k, S, s, { text, letters: 'glow', w: 8.6 }); fiftiethSign(k, S, s) } }), legsOf: serge({ metal: 'metal' }),
   head(k) { if (k.neck) k.neck = { ...k.neck, at: add(k.neck.at, k.neck.front, .14) }; face(k, { who, hair, beard, tired, look: eyes, id: 70 }); mk2(k, { tilt: tip }); held?.(k) },
   belt(k, S) { if (belt === 'leather') leatherBelt(k, S); if (belt === 'web') { belt37(k, S); braceEnds(k, S) } if (!belt) waistband(k, S); if (bottle) hang(k, S, BELT - .04, around(S, BELT, -.3), () => bottle37(k, { m: 'main' }), { off: 1.2 }) }, ...posture,
 })
@@ -122,7 +116,7 @@ export const rangefinder = (k, { m = 'panel', black = 'metal', leather = 'frame'
 // A Vickers of a machine gun battalion near Audrieu, Normandy, June 1944, infantry of the 50th Division: the same gun and tripod as that of the commandos, its water can on the left, the woven belt running in by itself from the box at the right. The gunner kneels upright behind it, sits on his heels and has both hands at the grips; the man who takes the range squats at the left beside the muzzle, the long green tube of the rangefinder before his eyes. Bare flat helmets, battledress without webbing, on both sleeves the title of the regiment and the two red T on black; the gunner has a leather belt with old badges.
 models['uk-vickers-mg'] = {
   family: 'uk-vickers', real: true,
-  paint: { main: '#72633f', panel: '#545a3b', trim: '#aba27c', frame: '#6b4a30', metal: '#393b3a', rubber: '#a12c22', glow: '#e9e4d4', accent: '#d8a47f', ink: '#15120f', glass: '#c2a052' },
+  paint: { main: '#72633f', panel: '#545a3b', trim: '#aba27c', frame: '#6b4a30', metal: '#393b3a', rubber: '#a12c22', glow: '#e9e4d4', accent: '#d8a47f', ink: '#15120f', glass: '#c2a052', calm: true },
   build(rig) {
     const tur = rig.node(null, [0, 0, 0]), W = VICKERS, BOX = [-.44, 0, .16], g = rig.add('main', tur, k => real(k, () => {
       tripodVickers(spare(k)); k.at(0, W.y, 0, () => vickers(k)); waterCan(k, [-.26, 0, .86], W.hose, { m: 'panel', turn: .5, side: -1 })
@@ -132,7 +126,7 @@ models['uk-vickers-mg'] = {
     rig.add('turret', tur, k => real(k, () => posed(k, machineGunner({
       who: 'c', beard: .5, belt: 'leather', at: [0, .25, -1.06], tip: .08, lean: .42, look: .04, nod: .06,
       legs: [{ down: [.3, 1], shin: [-.12, -1] }, { down: [-.3, 1], shin: [.12, -1] }],
-      arms: [{ at: W.grip, bar: [0, 1, .05], elbow: [.7, -1, -.2], r: 1.7 }, { at: [-W.grip[0], W.grip[1], W.grip[2]], bar: [0, 1, .05], elbow: [-.7, -1, -.2], r: 1.7 }],
+      arms: [{ at: W.grip, bar: [0, 1, .05], elbow: [.7, -.72, .05], r: 1.7 }, { at: [-W.grip[0], W.grip[1], W.grip[2]], bar: [0, 1, .05], elbow: [-.7, -.72, .05], r: 1.7 }],
     }))))
     rig.add('body', tur, k => real(k, () => {
       // his hands go where the tube before his eyes is: the head is drawn before the arms

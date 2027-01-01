@@ -53,6 +53,8 @@ export function hullJ(k) {
   const lo = [[1.38, 1.6, 4.03], [1.41, 1.97, 3.386], [1.42, 2.05, -3.7], [1.2, .85, -3.42], [1.15, .68, -3.1], [1.15, .68, 3.26]], n = lo.length, F = [[0, 1, 2, 3, 4, 5], [n, n + 1, n + 2, n + 3, n + 4, n + 5], ...lo.map((_, i) => [i, (i + 1) % n, n + (i + 1) % n, n + i])]
   plates(k, [...lo, ...lo.map(([x, y, z]) => [-x, y, z])], F, { b: .035 })
   plates(k, VH, [[0, 1, 7, 6], [0, 2, 8, 6], [0, 1, 3, 2], [6, 7, 9, 8], [1, 3, 4, 5], [7, 9, 10, 11], [1, 5, 11, 7], [4, 5, 11, 10], [2, 3, 4, 10, 9, 8]], { b: .035 })
+  // the front is one plate from the roof to the nose: this part lies over the joint of the two bodies, as one piece with the lid, so that no line runs across it
+  const was = k.piece; k.piece = was - 1; k.one(() => { A.begin(k, 'main'); const at = (x, z) => [x, 3.08 - (z - 1.48) * .58 + .006, z + .003]; k.quad(at(-1.372, 3.99), at(1.372, 3.99), at(1.372, 3.2), at(-1.372, 3.2), [0, .865, .502]) }); k.piece = was
   return k.piece
 }
 /** The three thin side plates, bent in at both ends, with their brackets; the fenders before and behind them. */
@@ -162,12 +164,13 @@ const idlerS = (k, r) => {
 }
 /** Where the flame gun turns: low in the collar. */
 export const FLAMEJ = [-.646, 2.39, 2.1]
-/** The thick round plug that fills the collar, with the hole of the flame gun low in its face, and over it, on the collar, the lid that shields the periscope. */
+/** The cast collar without its pig's snout, a smooth round dome that bulges out of the front plate, its flat foot around it; the thick round plug stands a little out of its front, with the hole of the flame gun low in its face; on top the lid that shields the periscope. */
 export function plugJ(k, camo) {
-  const X = FLAMEJ[0], y0 = 2.53, L = (w, h, z, e = .8) => loop(22, (c, s) => [X + c * w, y0 + s * h, z], e)
-  castSkin(k, [L(.52, .48, 2.35), L(.52, .48, 2.68), L(.5, .46, 2.75), L(.44, .4, 2.79)], { camo, cap: true }); A.on(k, [X, FLAMEJ[1], 2.785], [0, 0, 1], () => k.lathe([[.235, 0], [.235, .014], [.205, .016], [.2, .006], [0, .006]], { n: 18, m: 'frame' })); A.on(k, [X, FLAMEJ[1], 2.76], [0, 0, 1], () => k.lathe([[.19, 0], [.17, .07], [.1, .11], [0, .12]], { n: 16, soft: true }))
-  // the lip of the casting in front of the plug
-  A.coat(k, { camo }, () => onFrontJ(k, X, 3.2, () => k.plate([[-.5, .3], [-.62, .1], [-.56, -.1], [-.36, -.17], [.36, -.17], [.56, -.1], [.62, .1], [.5, .3]].map(([x, z]) => [x, -z]), .07, { b: .025 })))
+  const X = FLAMEJ[0], y0 = 2.56, g = y => 1.48 + (3.08 - y) * 1.724, n = 24, yc = 2.47, foot = loop(n, (c, s) => { const y = y0 + s * (s > 0 ? .51 : .5); return [X + c * .76, y, g(y) - .03] }, .8), rim = loop(n, (c, s) => [X + c * .45, yc + s * .45, 2.7], 1)
+  castSkin(k, [0, .14, .3, .46, .6, .73, .85, .94, 1].map(t => { const w = t * PI / 2, side = 1 - Math.cos(w) ** .85, out = Math.sin(w) ** .8; return foot.map((p, i) => { const q = rim[i]; return [p[0] + (q[0] - p[0]) * side, p[1] + (q[1] - p[1]) * side, p[2] + (q[2] - p[2]) * out] }) }), { camo })
+  const L = (w, z) => loop(20, (c, s) => [X + c * w, yc + s * w, z], 1); castSkin(k, [L(.41, 2.6), L(.41, 2.76), L(.395, 2.785), L(.36, 2.79)], { camo, cap: true }); A.on(k, [X, FLAMEJ[1], 2.785], [0, 0, 1], () => k.lathe([[.235, 0], [.235, .014], [.205, .016], [.2, .006], [0, .006]], { n: 18, m: 'frame' })); A.on(k, [X, FLAMEJ[1], 2.76], [0, 0, 1], () => k.lathe([[.19, 0], [.17, .07], [.1, .11], [0, .12]], { n: 16, soft: true }))
+  // the foot of the casting, flat on the plate, with rounded corners below
+  A.coat(k, { camo }, () => onFrontJ(k, X, g(y0), () => k.plate(loop(28, (c, s) => [c * .82, s > 0 ? s * 1.16 : s * .7], .6), .05, { b: .02 })))
   k.at(X + .06, 3.02, 2.12, () => { k.at(0, .05, .02, () => A.prism(k, [[-.18, -.1], [.14, -.1], [.12, .12], [-.18, .12]], { w: .26, b: .025, m: 'frame' })); k.at(0, .09, .165, () => A.brick(k, .19, .09, .012, { m: 'glass' })); for (const x of [.22, -.22]) k.at(x, .05, -.03, () => A.brick(k, .04, .2, .34)); k.at(0, .15, .02, () => k.plate(A.oblong(.58, .58, .1), .05, { b: .018 }), [-.05, 0, 0]) })
 }
 /** The flame gun in its false barrel of sheet steel: a round plate, a cone, a tube of even width that is open below near its end; the jet pipe lies in it. y = 0 is its axis, z = 0 the pivot. */
@@ -183,19 +186,21 @@ export function flameJ(k, { base = .83, m = 'panel' } = {}) {
   k.one(() => { for (const s of [1, -1]) A.on(k, [s * .2, -.04, base + .18], [s, 0, .45], () => k.lathe([[.026, 0], [0, .012]], { n: 6, m: 'ink' })) })
   return { mouth: [[0, 0, tip]] }
 }
-/** "S 14" as it was painted on with a stencil, .48 high, with the gaps of the stencil. on: the piece it lies on, so that no ink runs around it. */
+/** "S 14" as it was painted on with a stencil, .4 m high, with the gaps of the stencil. on: the piece it lies on, so that no ink runs around it. */
 function stencilS14(k, on) {
-  const w = .035, way = k.m.determinant() < 0 ? -1 : 1, was = k.piece, bend = (cx, cz, a, b) => Array.from({ length: 8 }, (_, i) => { const t = a + (b - a) * i / 7; return [cx - Math.sin(t) * .125, cz + Math.cos(t) * .12] })
-  const L = [[...bend(.58, .12, 1.15, 0), ...bend(.62, .12, 0, -1.45)], [...bend(.62, .12, -1.75, -PI), [.6, 0], ...bend(.58, -.12, 0, 1.4)], [...bend(.58, -.12, 1.75, PI), ...bend(.62, -.12, PI, PI + 1.15)], [[.28, .13], [.16, .24], [.16, -.24]], [[-.36, .24], [-.2, -.03]], [[-.2, -.06], [-.5, -.06]], [[-.42, .06], [-.42, -.24]]]
+  const w = .034, way = k.m.determinant() < 0 ? -1 : 1, was = k.piece, bend = (cx, cz, a, b) => Array.from({ length: 8 }, (_, i) => { const t = a + (b - a) * i / 7; return [cx - Math.sin(t) * .19, cz + Math.cos(t) * .15] })
+  const L = [[...bend(.45, .15, 1.15, 0), ...bend(.49, .15, 0, -1.45)], [...bend(.49, .15, -1.75, -PI), [.47, 0], ...bend(.45, -.15, 0, 1.4)], [...bend(.45, -.15, 1.75, PI), ...bend(.49, -.15, PI, PI + 1.15)], [[.0, .04], [-.15, .25]], [[-.19, .25], [-.19, -.3]], [[-.57, .26], [-.45, -.08]], [[-.43, -.13], [-.7, -.13]], [[-.62, .07], [-.62, -.07]], [[-.62, -.19], [-.62, -.3]]]
   k.piece = on - 1; k.one(() => { A.begin(k, 'accent'); for (const P of L) for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]].map(([x, z]) => [x * way, z]), d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 1e-4) continue; const e = [(b[0] - a[0]) / d * w, (b[1] - a[1]) / d * w]; k.quad(...[[a[0] - e[0] * .6 - e[1], a[1] - e[1] * .6 + e[0]], [b[0] + e[0] * .6 - e[1], b[1] + e[1] * .6 + e[0]], [b[0] + e[0] * .6 + e[1], b[1] + e[1] * .6 - e[0]], [a[0] - e[0] * .6 + e[1], a[1] - e[1] * .6 - e[0]]].map(([x, z]) => [x, .016, z]), [0, 1, 0]) } }); k.piece = was
 }
 // Flammpanzer 38(t), "S 14" of Panzer-Flamm-Kompanie 353, lost at Gros-Rederching on 13 January 1945: a Hetzer of December 1944 without gun and pig's snout; a flat round plug fills the collar, from its lower half comes a short false barrel, a cone and a tube without a brake; two rows of spare links on the right side.
 models['de-hetzer-flamm'] = { family: 'de-panzer-38t', real: true, paint: YELLOW, build(rig, u) {
-  const camo = [A.patches({ size: 1.5, cover: .52, seed: 31, long: 1.1 }), A.patches({ size: 1.3, cover: .4, seed: 5, long: 1.05, m: 'trim' })], army = u.army ?? 'de', link = A.castLink({ guides: 1, pockets: 2 })
+  // as on the photographs: mostly two dark colours in wavy lobes, the yellow shows only in narrow wavy stripes
+  const light = A.bands({ width: .54, gap: 1.85, slant: -.1, wave: 1, seed: 12, at: -.35 }).f, lobe = A.patches({ size: 1.25, cover: .5, seed: 31, long: .8 }).f
+  const camo = [{ m: 'trim', grain: .42, f: (x, y, z) => -light(x, y, z) }, { m: 'panel', grain: .36, f: (x, y, z) => Math.min(lobe(x, y, z), -light(x, y, z) * .6 - .02) }], army = u.army ?? 'de', link = A.castLink({ guides: 1, pockets: 2 })
   gear38(rig, { ...GEARJ, front: (k, r) => sprocketJ(k, r, { hole: .056, at: .49 }), back: idlerS })
   rig.add('body', null, k => {
-    let lid; A.coat(k, { camo }, () => { lid = hullJ(k); skirtsJ(k); kitJ(k, { army, flame: true }) }); collarJ(k, camo, { face: 2.62, low: .6 }); plugJ(k, camo)
-    onSideJ(k, 1, .725, .66, () => stencilS14(k, lid)); onSideJ(k, 1, .69, .27, () => { for (const z of [0, -.1]) k.at(0, .05, z, () => A.brick(k, .24, .1, .035)) })
+    let lid; A.coat(k, { camo }, () => { lid = hullJ(k); skirtsJ(k); kitJ(k, { army, flame: true }) }); plugJ(k, camo)
+    onSideJ(k, 1, .743, .57, () => stencilS14(k, lid)); onSideJ(k, 1, .69, .27, () => { for (const z of [0, -.1]) k.at(0, .05, z, () => A.brick(k, .24, .1, .035)) })
     for (const v of [.42, .68]) onSideJ(k, -1, .27, v, () => A.spareTrack(k, 8, link, .36, .18))
   })
   const gun = rig.node(null, FLAMEJ)

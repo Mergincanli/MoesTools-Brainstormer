@@ -6,7 +6,7 @@ import * as A from './armour.js'
 import { mark } from './marks.js'
 import { painted, stencil } from './rolling.js'
 import { bridgeClass } from './uk-cromwell.js'
-import { castWall } from './us-m10.js'
+import { castWall, openWheel } from './us-m10.js'
 import { smoothLink } from './us-m7-priest.js'
 import { mastBase, siren, tailLamp } from './us-sherman.js'
 
@@ -18,8 +18,8 @@ const OLIVE = { main: '#68683f', frame: '#4b4a3c', trim: '#a08a5a', panel: '#2f3
 const X = (k, p, o) => k.lathe(p, { axis: 'x', n: 14, ...o })
 
 // ---------------------------------------------------------------- the running gear
-/** A road wheel: a pressed disc in a rubber tyre. */
-export const stuartWheel = (k, r) => { X(k, [[r - .09, -.15], [r, -.15], [r, .14], [r - .03, .16], [r - .09, .16]], { m: 'rubber', n: 16 }); X(k, [[r - .09, .15], [r - .13, .15], [r * .6, .06], [r * .36, .05], [r * .3, .13], [r * .16, .16], [0, .16]], { n: 16, hi: [0, 4] }); X(k, [[0, -.14], [r - .09, -.14]], { n: 10 }); k.one(() => { for (let i = 0; i < 5; i++) k.at(.085, 0, 0, () => k.at(0, r * .56, 0, () => A.brick(k, .03, .06, .1, { m: 'ink' })), [i / 5 * PI * 2, 0, 0]) }) }
+/** A road wheel: five broad spokes in a rubber tyre, open between them. */
+export const stuartWheel = (k, r) => openWheel(k, r, { h: .155, rim: .115 })
 /** One bogie of the light tanks: a square post with the springs behind it, two bent arms, one for each wheel. The axles are at y = 0. */
 export function stuartBogie(k) {
   A.prism(k, [[-.24, 1.0], [.24, 1.0], [.24, .42], [.17, .1], [-.17, .1], [-.24, .42]], { w: .5, b: .03 }); k.at(.26, .74, 0, () => A.brick(k, .08, .5, .3)); k.at(.28, .2, 0, () => X(k, [[.13, 0], [.12, .06], [.05, .09], [0, .09]], { n: 9 })); k.at(.27, .52, 0, () => A.brick(k, .1, .1, .12))
@@ -35,12 +35,14 @@ export const stuartGear = (rig, { z = 0, link = smoothLink } = {}) => {
     half: .93 * M, w: .3 * M, pitch: .238, in: .05, link, sag: .02,
     road: [{ at: c.flatMap(q => [q + .595, q - .595]), y, r, look: stuartWheel }],
     sprocket: { at: [1.835 * M + z, .655 * M], r: .275 * M, look: (k, q) => {
-      for (const x of [.17, -.17]) { X(k, [[q * .3, x - .03], [q * .94, x - .03], [q * .94, x + .03], [q * .3, x + .03]], { n: 16, hi: [1] }) } k.one(() => { for (const x of [.17]) for (let i = 0; i < 14; i++) { const t = i / 14 * PI * 2; k.at(x, Math.cos(t) * q * .92, Math.sin(t) * q * .92, () => k.loft([{ y: -.02, p: rect(.06, .17) }, { y: .13, p: rect(.05, .06) }], { low: false }), [t, 0, 0]) } })
-      k.one(() => { for (let i = 0; i < 10; i++) k.at(.2, 0, 0, () => k.at(0, q * .58, 0, () => A.brick(k, .05, q * .5, .045)), [i / 10 * PI * 2, 0, 0]) }); X(k, [[q * .3, -.2], [q * .3, .2], [q * .22, .27], [0, .27]], { n: 10, hi: [1] })
+      // a toothed plate on each side; the outer one is bolted on with 14 bolts round a sunk middle with eight ribs and eight nuts
+      X(k, [[0, -.2], [q * .94, -.2], [q * .94, -.14], [q * .62, -.14]], { n: 16 }); X(k, [[q * .5, .14], [q * .94, .14], [q * .94, .2], [q * .66, .2], [q * .62, .15], [q * .24, .12], [q * .22, .2], [q * .17, .21], [q * .15, .17], [0, .17]], { n: 20, hi: [6] })
+      k.one(() => { for (let i = 0; i < 14; i++) { const t = i / 14 * PI * 2; k.at(.16, Math.cos(t) * q * .92, Math.sin(t) * q * .92, () => k.loft([{ y: -.02, p: rect(.06, .17) }, { y: .13, p: rect(.05, .06) }], { low: false }), [t, 0, 0]) } })
+      k.one(() => { for (let i = 0; i < 8; i++) k.at(0, 0, 0, () => { A.prism(k, [[-.018, q * .2], [.018, q * .2], [.012, q * .55], [-.012, q * .55]], { w: .31, b: 0 }) }, [i / 8 * PI * 2, 0, 0]); A.studs(k, 14, q * .76, .195, .022); k.at(0, 0, 0, () => A.studs(k, 8, q * .3, .13, .036), [PI / 8, 0, 0]) })
     } },
     idler: { at: I, r: R, look: (k, q) => {
       X(k, [[q - .06, -.17], [q, -.17], [q, .15], [q - .02, .17], [q - .08, .17], [q - .1, .1], [q - .1, -.1], [q - .06, -.17]], { n: 20, hi: [3] }); X(k, [[0, -.13], [.17, -.13], [.17, .1], [.1, .16], [0, .16]], { n: 12, hi: [2] })
-      k.one(() => { for (let i = 0; i < 6; i++) k.at(0, 0, 0, () => A.prism(k, [[-.09, .12], [.09, .12], [.055, q * .6], [.1, q - .07], [-.1, q - .07], [-.055, q * .6]], { w: .12, b: 0 }), [i / 6 * PI * 2, 0, 0]) })
+      k.one(() => { for (let i = 0; i < 8; i++) k.at(0, 0, 0, () => A.prism(k, [[-.065, .13], [.065, .13], [.05, q * .6], [.095, q - .07], [-.095, q - .07], [-.05, q * .6]], { w: .12, b: 0 }), [i / 8 * PI * 2, 0, 0]) })
     } },
     rollers: { at: [.77, -.14, -.86].map(q => [q * M + z, .93 * M]), r: .095 * M, look: (k, q) => X(k, [[0, -.14], [q, -.14], [q, .12], [q - .03, .14], [q * .6, .1], [q * .4, .16], [0, .16]], { n: 12, hi: [1] }) },
     still: k => {
@@ -217,7 +219,7 @@ export function m8Turret(k) {
   k.at(0, .555 * M, -Z8 * M, () => k.plate([...e, ...hole], .05, { b: 0 }))
   k.at(-.11 * M, .585 * M, (-.47 - Z8) * M, () => A.gunRing(k, .36 * M))
 }
-/** What hangs on it: bars for the tracks in three racks on each side, eyes, hooks for the cover, the basket behind with two rolls, the aerial, the heavy machine gun on the ring. */
+/** What hangs on it: bars for the tracks in three racks on each side, eyes, hooks for the cover, the basket behind with a thick roll, the aerial, the heavy machine gun on the ring. */
 export function m8Fittings(k) {
   k.mirror(() => {
     for (const [z, h, n] of [[.33, .32, 6], [-.18, .32, 6], [-.65, .37, 4]]) m8Wall(k, 1, z - Z8, h, () => k.at(0, 0, 0, () => grousers(k, n, .56), [0, PI / 2, 0]))
@@ -225,7 +227,9 @@ export function m8Fittings(k) {
     k.one(() => { for (const z of [.5, .22, .02, -.18, -.4, -.62, -.84]) m8Wall(k, 1, z - Z8, .535, () => A.brick(k, .09, .05, .05, { foot: true })) })
     A.on(k, m([.605, .33, .885 - Z8]), [.93, .22, .28], () => { k.lathe([[.115, -.03], [.115, .015], [.1, .025], [0, .025]], { n: 15, hi: [1] }) })
   })
-  A.on(k, m([0, .32, -.935 - Z8]), [0, .02, -1], () => { k.mirror(() => k.at(.37 * M, 0, 0, () => A.brick(k, .06, .3, .34, { foot: true }))); k.at(0, .27, -.02, () => A.on(k, [0, 0, 0], [0, 1, 0], () => A.louvre(k, .74 * M, .16 * M, { kind: 'mesh', n: 3, cross: 9, rim: .03 }))); k.at(0, .02, .02, () => A.bedroll(k, 1.0, .13)) })
+  A.on(k, m([0, .32, -.935 - Z8]), [0, .02, -1], () => { k.mirror(() => k.at(.37 * M, 0, 0, () => A.brick(k, .06, .3, .34, { foot: true }))); k.at(0, .015, -.2, () => A.brick(k, .78 * M, .3, .04, { foot: true }))
+    // a thick rolled sheet as on this vehicle: wider than the basket, its left end looks out beside the wall
+    k.at(.2 * M, .02, 0, () => A.bedroll(k, 1.0 * M, .28)) })
   k.at(.33 * M, .6 * M, (-.82 - Z8) * M, () => mastBase(k))
   k.at((-.11 - .16) * M, .585 * M + .1, (-.47 - Z8 + .3) * M, () => { A.brick(k, .26, .08, .24); A.browning(k, { h: .4 }) }, [0, -.42, 0])
 }
@@ -275,6 +279,8 @@ models['us-stuart-m8-hmc'] = { family: 'us-stuart', real: true, paint: OLIVE, bu
     A.on(k, m([-.4, 1.076, 1.82]), NL, () => k.at(0, .012, 0, () => letters(k, '3^-33^', .17, on)))
     A.on(k, m([.42, 1.076, 1.82]), NL, () => k.at(0, .012, 0, () => letters(k, 'R-18', .17, on)))
     A.on(k, m([.88, 1.2, 1.82]), [0, .97, .24], () => k.at(0, .03, 0, () => bridgeClass(k, '15', .16)), [0, 0, -1]); A.on(k, m([-.86, 1.16, 1.97]), [0, .94, .34], () => k.one(() => { for (let i = 0; i < 4; i++) k.at(0, .03, (i - 1.5) * .075, () => A.brick(k, .26, .006, .042, { m: 'accent', low: false })) }))
+    // below them two bars of darker paint over the old signs
+    for (const [x, w, h] of [[-.45, .46, .11], [.45, .36, .085]]) A.on(k, m([x, .99, 1.92]), NL, () => k.at(0, .052, 0, () => k.plate(A.oblong(w * M, h * M * .7, .03), .006, { m: 'frame', b: 0 })))
     // a rolled tent on the left mudguard, a kit bag on the right one and a smaller one over the lamp
     k.at(.93 * M, 1.235 * M, 1.42 * M, () => A.bedroll(k, .8, .19), [0, PI / 2, 0]); k.at(-.92 * M, 1.235 * M, 1.42 * M, () => { k.at(0, .24, 0, () => { k.lathe([[0, -.4], [.18, -.36], [.25, -.2], [.27, .06], [.23, .25], [.09, .35], [.15, .46], [0, .44]], { axis: 'z', n: 12, m: 'frame', soft: true }); k.lathe([[.1, .32], [.1, .37]], { axis: 'z', n: 10, m: 'trim' }) }) }, [.12, .25, 0]); k.at(-.5 * M, 1.42 * M, 1.67 * M, () => k.lathe([[0, -.2], [.08, -.17], [.11, -.02], [.06, .1], [.09, .17], [0, .16]], { axis: 'y', n: 9, m: 'frame', soft: true }), [.1, 0, .5])
   })

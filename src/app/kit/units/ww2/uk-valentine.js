@@ -20,25 +20,27 @@ export const valentineLink = (k, w, p) => {
   for (const s of [1, -1]) { pad(s * w * .35, p * .14, w * .27, p * .46); A.begin(k, 'ink'); k.quad([s * w * .2 - .035, .028, -p * .06], [s * w * .2 + .035, .028, -p * .06], [s * w * .2 + .035, .028, -p * .4], [s * w * .2 - .035, .028, -p * .4], [0, 1, 0]); k.at(s * w * .2, -.02, 0, () => { A.begin(k, 'frame'); const q = p * .28; for (const f of [1, -1]) { const t = f * .022; k.quad([-f * .035, 0, f * q], [-f * .015, -.115, t], [f * .015, -.115, t], [f * .035, 0, f * q]); k.quad([f * .035, 0, f * q], [f * .015, -.115, t], [f * .015, -.115, -t], [f * .035, 0, -f * q]) } }) }
   pad(0, -p * .1, w * .36, p * .46)
 }
-/** A road wheel: rubber tyre, a dish with a bolted rim, dark gaps around the hub (gaps: how many) and a long domed hub. */
-export function valentineWheel(k, r, { gaps = 6, hub = .125, h = .12, x = .02 } = {}) {
+/** Fifteen bolts, as the Valentine has them on all its wheels and on the drum: twelve, and three more between them, a third of a turn apart. */
+const fifteen = (k, R, x, r, from = 0) => { A.studs(k, 12, R, x, r, 'main', from); A.studs(k, 3, R, x, r, 'main', from + PI / 12) }
+/** A road wheel: rubber tyre, a dish with a bolted rim, dark hollows around the hub (gaps: how many) and a long domed hub in a ring of six nuts. The front wheel (studs) has a closed dish, and its nuts sit on long studs. */
+export function valentineWheel(k, r, { gaps = 6, hub = .125, h = .12, x = .02, studs = false } = {}) {
   const q = r - .085; k.at(x, 0, 0, () => {
     lx(k, [[q, -h], [r, -h], [r, h - .025], [r - .02, h], [q, h]], { m: 'rubber', n: 16 }); lx(k, [[0, -h + .02], [q, -h + .02]], { m: 'frame', n: 12 })
-    lx(k, [[q, h - .005], [q - .03, h + .012], [q - .06, h - .06], [hub * 1.9, h - .1], [hub * 1.7, h - .02], [hub * 1.05, h], [hub * .95, h + .08], [hub * .6, h + .15], [0, h + .16]], { hi: [0], n: 14 })
-    k.one(() => ring(gaps, t => k.at(h - .062, Math.cos(t) * r * .56, Math.sin(t) * r * .56, () => { A.begin(k, 'ink'); k.quad([.012, .035, -r * .13], [.012, .035, r * .13], [0, -.045, r * .08], [0, -.045, -r * .08], [1, 0, 0]) }, [t, 0, 0]))); A.studs(k, 8, hub * 1.42, h - .012, .024); A.studs(k, 7, q - .1, h - .075, .024, 'main', .1)
+    lx(k, [[q, h - .005], [q - .03, h + .012], [q - .06, h - .06], [hub * 1.9, h - .1], [hub * 1.7, h - .02], [hub * 1.05, h], [hub * .95, h + .08], [hub * .6, h + .15], [0, h + .16]], { hi: [0], n: r > .45 ? 14 : 12 })
+    k.one(() => ring(gaps, t => k.at(h - .062, Math.cos(t) * r * .56, Math.sin(t) * r * .56, () => { A.begin(k, 'ink'); k.quad([.012, .035, -r * .13], [.012, .035, r * .13], [0, -.045, r * .08], [0, -.045, -r * .08], [1, 0, 0]) }, [t, 0, 0]))); if (studs) k.one(() => ring(6, t => k.at(h - .1, Math.cos(t) * hub * 1.62, Math.sin(t) * hub * 1.62, () => lx(k, [[.03, 0], [.03, .07], [.016, .1], [0, .1]], { n: 5 })), .3)); else A.studs(k, 6, hub * 1.42, h - .012, .026); fifteen(k, q - .085, h - .07, .02, .12)
   })
 }
 /** The drive wheel: teeth on the inside, and outside them a wide domed drum with a ring of bolts. */
 export function valentineSprocket(k) {
   k.one(() => ring(19, t => k.at(-.12, Math.cos(t) * .5, Math.sin(t) * .5, () => k.loft([{ y: -.05, p: rect(.09, .12) }, { y: .1, p: rect(.07, .05) }], { m: 'metal', low: false, top: false }), [t, 0, 0]))); lx(k, [[0, -.2], [.5, -.2], [.5, -.06], [.4, -.05]], { m: 'frame', n: 16 })
-  lx(k, [[.42, -.05], [.455, -.04], [.455, .05], [.435, .06], [.455, .07], [.455, .16], [.435, .17], [.455, .18], [.45, .27], [.42, .325], [.36, .35], [.23, .36], [.215, .34], [.2, .355], [.06, .36], [.05, .4], [0, .41]], { n: 22, hi: [8] }); A.studs(k, 10, .165, .355, .018)
+  lx(k, [[.42, -.05], [.455, -.04], [.455, .05], [.435, .06], [.455, .07], [.455, .16], [.435, .17], [.455, .18], [.45, .27], [.42, .325], [.36, .35], [.23, .36], [.215, .34], [.2, .355], [.06, .36], [.05, .4], [0, .41]], { n: 20, hi: [8] }); fifteen(k, .178, .352, .02, .24); for (const s of [1, -1]) k.at(.362, s * .32, s * .07, () => lx(k, [[.022, 0], [0, 0]], { n: 7, m: 'ink' }))
 }
 /** The Valentine's running gear: on each side two bogies of one large and two small wheels, hung on a riveted bracket with one long spring that lies aslant between them. */
 export const valentineGear = rig => A.gear(rig, {
   half: HALF, w: .605, pitch: .17, in: .045, link: valentineLink, sag: .02,
-  road: [{ at: [1.61, -3.455], y: .518, r: .518, look: k => valentineWheel(k, .518, { gaps: 5, hub: .13 }) }, { at: [.615, -.23, -1.615, -2.46], y: .42, r: .42, look: k => valentineWheel(k, .42) }],
-  sprocket: { at: [-4.67, .97], r: .5, look: valentineSprocket }, idler: { at: [2.92, 1.13], r: .475, look: k => valentineWheel(k, .475, { gaps: 5, hub: .15 }) },
-  rollers: { at: [[-3.0, 1.38], [-1.33, 1.38], [.43, 1.38]], r: .2, look: k => { lx(k, [[.14, -.12], [.2, -.12], [.2, .12], [.14, .12]], { m: 'rubber', n: 14 }); lx(k, [[.145, .115], [.12, .13], [.1, .09], [.05, .1], [.04, .15], [0, .15]], { n: 12 }); A.studs(k, 5, .085, .095, .014) } },
+  road: [{ at: [1.61, -3.455], y: .518, r: .518, look: k => valentineWheel(k, .518, { hub: .13 }) }, { at: [.615, -.23, -1.615, -2.46], y: .42, r: .42, look: k => valentineWheel(k, .42) }],
+  sprocket: { at: [-4.67, .97], r: .5, look: valentineSprocket }, idler: { at: [2.92, 1.13], r: .475, look: k => valentineWheel(k, .475, { gaps: 0, hub: .15, studs: true }) },
+  rollers: { at: [[-3.0, 1.38], [-1.33, 1.38], [.43, 1.38]], r: .2, look: k => { lx(k, [[.14, -.12], [.2, -.12], [.2, .12], [.14, .12]], { m: 'rubber', n: 12 }); lx(k, [[.145, .115], [.12, .13], [.1, .09], [.05, .1], [.04, .15], [0, .15]], { n: 10 }); A.studs(k, 5, .085, .095, .014) } },
   still: k => {
     for (const [z, s] of [[.692, 1], [-2.537, -1]]) k.at(0, 0, z, () => {
       // the bracket: a wedge of plate with flanges, the arms to the wheels, the spring towards the middle of the tank
@@ -47,7 +49,7 @@ export const valentineGear = rig => A.gear(rig, {
       k.one(() => { for (const [y, w] of [[1.12, .3], [.98, .2], [.84, .1]]) for (const t of [w, -w]) A.on(k, [-.145, y, Z(t)], [1, 0, 0], () => bolt(k, .022)) })
       for (const [a, ya, b, yb] of [[.05, .76, .918, .518], [0, .74, -.5, .52], [-.923, .44, -.08, .44]]) A.on(k, [-.3, (ya + yb) / 2, Z((a + b) / 2)], [1, 0, 0], () => A.brick(k, .13, .14, Math.hypot(a - b, ya - yb) + .1), [0, yb - ya, Z(b - a)])
       const P = [[-.24, .9], [-.66, .74]], L = Math.hypot(.42, .16), prof = [[0, 0]]; for (let i = 0; i < 6; i++) prof.push([.15, L * (i + .2) / 6], [.15, L * (i + .5) / 6], [.105, L * (i + .75) / 6]); prof.push([0, L])
-      A.on(k, [-.16, P[0][1], Z(P[0][0])], [0, P[1][1] - P[0][1], Z(P[1][0] - P[0][0])], () => { k.lathe(prof, { n: 8 }); k.at(0, L, 0, () => k.lathe([[.1, -.02], [.1, .1], [.06, .15], [0, .15]], { n: 8 })) }, [1, 0, 0])
+      A.on(k, [-.16, P[0][1], Z(P[0][0])], [0, P[1][1] - P[0][1], Z(P[1][0] - P[0][0])], () => { k.lathe(prof, { n: 6 }); k.at(0, L, 0, () => k.lathe([[.1, -.02], [.1, .1], [.06, .15], [0, .15]], { n: 8 })) }, [1, 0, 0])
     })
     // the axles of the rollers, the front wheel with its crank, the housing of the drive
     k.one(() => { for (const z of [-3.0, -1.33, .43]) k.at(-.36, 1.38, z, () => k.rod(.055, .36, { axis: 'x', m: 'frame', n: 7 })) }); k.at(-.6, 1.13, 2.92, () => k.rod(.09, .6, { axis: 'x', m: 'frame', n: 8 })); A.on(k, [-.42, 1.22, 2.66], [1, 0, 0], () => A.brick(k, .16, .14, .66), [0, .35, -1])

@@ -90,13 +90,13 @@ export function kvSprocket(k) {
 export const KVAXLES = [2.21, 1.295, .385, -.53, -1.385, -2.15]
 /** Passes only one side of A.gear on to the rig: so the two sides of a tank with torsion bars can stand a little apart. */
 export const oneSide = (rig, s) => ({ node: (...a) => rig.node(...a), tick: rig.tick, add: () => {}, chain: (tag, g, n, make, place) => (place(0, n, 0)[0] * s > 0 ? rig.chain(tag, g, n, make, place) : { set() {} }) })
-/** The whole running gear of a KV. wheels: the kind of kvWheel, or six kinds from front to back. rubber: rollers with tyres (1940-41). */
-export function kvGear(rig, { wheels = 'ribs', rubber = false } = {}) {
+/** The whole running gear of a KV. wheels: the kind of kvWheel, or six kinds from front to back. rubber: rollers with tyres (1940-41). split: every second link is the one cast in two halves (from the spring of 1942), else all have the tall horn. */
+export function kvGear(rig, { wheels = 'ribs', rubber = false, split = true } = {}) {
   const kinds = Array.isArray(wheels) ? wheels : Array(6).fill(wheels), y = .355 * M, look = fn => k => real(k, () => fn(k)); let out
   for (const s of [1, -1]) {
     const at = KVAXLES.map(z => (z + (s > 0 ? .125 : 0)) * M)
     out = A.gear(oneSide(rig, s), {
-      half: 1.3 * M, w: .7 * M, pitch: .16 * M, in: .027 * M, link: kvLinks, sag: .022, road: [...new Set(kinds)].map(q => ({ at: at.filter((_, i) => kinds[i] === q), y, r: .3 * M, look: look(k => kvWheel(k, q)) })),
+      half: 1.3 * M, w: .7 * M, pitch: .16 * M, in: .027 * M, link: split ? kvLinks : kvLinks[0], sag: .022, road: [...new Set(kinds)].map(q => ({ at: at.filter((_, i) => kinds[i] === q), y, r: .3 * M, look: look(k => kvWheel(k, q)) })),
       sprocket: { at: [-2.86 * M, .8 * M], r: .372 * M, look: look(kvSprocket) }, idler: { at: [2.95 * M, .845 * M], r: .355 * M, look: look(kvIdler) }, rollers: { at: [1.7, -.09, -1.8].map(z => [z * M, .925 * M]), r: .19 * M, look: look(k => kvRoller(k, rubber)) },
     })
     // the arms with their round housings, the stops above them, the axles of the rollers
@@ -129,8 +129,8 @@ export function kvHull(k, { round = true } = {}) {
   // the driver's plate stands a little above the roof, with a second plate on it
   at(k, onDriver(0, 1.525), () => { k.at(0, 0, 0, () => k.plate([[-.86, -.185], [.86, -.185], [.86, .1], [.78, .205], [-.78, .205], [-.86, .1]], .035, { b: .01 })) })
 }
-/** What sits on the front: the driver's lid with its slit in the middle, the ball of the machine gun in a bolted ring on the left, the lamp and the horn on the right, the periscope under its hood, the foot of the aerial, two eyes for the cable. aerial: its height, 0: none. strips: the x of extra bars of armour on the driver's plate (1942). */
-export function kvFront(k, { aerial = 1.05, lamp = true, strips = [] } = {}) {
+/** What sits on the front: the driver's lid with its slit in the middle, the ball of the machine gun in a bolted ring on the left, the lamp and the horn on the right, the periscope under its hood, the foot of the aerial, two eyes for the cable. aerial: its height, 0: none. strips: the x of extra bars of armour on the driver's plate (1942). bolts: how many hold the bent edge of the bow (1941). */
+export function kvFront(k, { aerial = 1.05, lamp = true, strips = [], bolts = 0 } = {}) {
   for (const x of strips) at(k, onDriver(x, 1.55, .035), () => k.plate(rect(.1, .37), .028, { b: .007 }))
   at(k, onDriver(0, 1.5, .035), () => { k.plate(A.oblong(.36, .25, .04), .02, { b: .006 }); k.at(0, .02, 0, () => k.plate(A.oblong(.31, .2, .035), .035, { b: .012 })); k.at(0, .056, -.045, () => dark(k, .11, .014)); k.at(0, .02, .125, () => k.lathe([[0, -.13], [.016, -.13], [.016, .13], [0, .13]], { axis: 'x', n: 6 })) })
   at(k, onDriver(.43, 1.52, .035), () => {
@@ -139,10 +139,11 @@ export function kvFront(k, { aerial = 1.05, lamp = true, strips = [] } = {}) {
   })
   // the hood of the driver's periscope on the edge of the roof
   k.at(-.24, 1.66, 2.05, () => { A.prism(k, [[-.14, 0], [.15, 0], [.15, .085], [.1, .11], [-.06, .1], [-.14, .04]], { w: .2, b: .014 }); put(k, [0, .05, .152], [0, 0, 1], () => dark(k, .14, .045)) })
-  if (lamp) { at(k, onDriver(-.51, 1.56, .035), () => box(k, .05, .05, .2, { b: .008 })); k.at(-.51, 1.565, 2.36, () => kit(k, [0, 0, 0], [0, 1, 0], () => A.lamp(k, .19, { foot: 0, cover: false }))); k.at(-.7, 1.44, 2.36, () => { lz(k, [[0, -.06], [.05, -.05], [.052, 0], [.06, .02], [.04, .035], [0, .03]], { n: 12, hi: [3] }) }) }
+  if (lamp) { at(k, onDriver(-.51, 1.56, .035), () => box(k, .05, .05, .2, { b: .008 })); k.at(-.51, 1.565, 2.36, () => kit(k, [0, 0, 0], [0, 1, 0], () => A.lamp(k, .19, { foot: 0, cover: false }))); k.at(strips.length ? -.54 : -.7, 1.44, 2.36, () => { lz(k, [[0, -.06], [.05, -.05], [.052, 0], [.06, .02], [.04, .035], [0, .03]], { n: 12, hi: [3] }) }) }
   k.at(.74, 1.36, 2.42, () => { box(k, .1, .09, .1, { b: .012 }); if (aerial) k.lathe([[.026, .04], [.022, .12], [.008, .15], [.004, aerial], [0, aerial]], { n: 5, m: 'frame' }); else k.lathe([[.026, .04], [.02, .12], [0, .125]], { n: 7 }) })
   for (const s of [1, -1]) at(k, onNose(s * .5, .82), () => { k.lathe([[.13, 0], [.12, .02], [.06, .026]], { n: 14 }); A.prism(k, [[-.055, 0], [.055, 0], [.06, .07], [.035, .115], [-.035, .115], [-.06, .07]], { w: .055, b: .01 }); k.at(0, .065, 0, () => lx(k, [[0, -.035], [.026, -.035], [.026, .035], [0, .035]], { n: 8, m: 'metal' })) })
-  // the lip that joins the two plates of the bow
+  // the lip that joins the two plates of the bow, and its edge over the lower one
+  at(k, onNose(0, 1.025), () => k.plate(rect(1.786, .15), .016, { b: .005 })); if (bolts) k.one(() => { for (let i = 0; i < bolts; i++) at(k, onNose(-.82 + 1.64 * i / (bolts - 1), .99, .016), () => k.lathe([[.024, 0], [.022, .008], [0, .009]], { n: 8 })) })
   k.at(0, 1.12, 3.345, () => lx(k, [[0, -.905], [.045, -.905], [.045, .905], [0, .905]], { n: 10 }))
 }
 /** The roof in front of and beside the turret: the round lid over the radio operator on the left, the bars that guard the turret ring. guard: they came in 1941. */
@@ -185,7 +186,7 @@ export function kvGuards(k, { boxes = [], brackets = [[1.66, 1], [.93, 0], [.24,
 }
 /** A towing cable that hangs along one side of the hull, its eyes on the mudguard. */
 export function kvCable(k, s, { z0 = 2.0, z1 = -2.1 } = {}) {
-  A.cable(k, [[1.2, 1.4, z0], [1.0, 1.43, z0 - .3], [.95, 1.5, z0 - .75], [.95, 1.5, .2], [.95, 1.48, -.8], [1.0, 1.42, z1 + .4], [1.16, 1.39, z1]].map(([x, y, z]) => [x * s, y, z]), { r: .017, eyes: false, step: 3 })
+  A.cable(k, [[1.2, 1.4, z0], [1.0, 1.43, z0 - .3], [.95, 1.5, z0 - .75], [.95, 1.5, Math.max(.2, z1 + 1.3)], [.95, 1.48, Math.max(-.8, z1 + .8)], [1.0, 1.42, z1 + .4], [1.16, 1.39, z1]].map(([x, y, z]) => [x * s, y, z]), { r: .017, eyes: false, step: 3 })
   for (const [z, d] of [[z0, 1], [z1, -1]]) k.at(s * 1.2, 1.395, z + d * .08, () => k.tube([[0, 0, -d * .12], [.045, 0, -d * .02], [.03, 0, d * .06], [-.03, 0, d * .06], [-.045, 0, -d * .02], [0, 0, -d * .12]], .015, { n: 5, m: 'metal', step: 2 }))
 }
 
@@ -214,6 +215,8 @@ export function castTurret(k) {
     // the round cheeks beside the gun, and the bar that keeps bullets from sliding into them
     k.at(0, .475, .8, () => lx(k, [[.372, .24], [.375, .3], [.362, .4], [.32, .49], [.24, .555], [.13, .59], [0, .6]], { n: 26, soft: true }))
     put(k, [.63, .5, .765], [.86, .25, .45], () => box(k, .05, .05, .32, { b: .012 }))
+    // a loop of round steel on the edge of the roof, to lift the turret by
+    pipe(k, [[.585, .872, .165], [.625, .89, .163], [.672, .905, .145], [.684, .909, .085], [.672, .905, .025], [.627, .89, .007], [.587, .872, .005]], .0115, 'main', 6)
   }); return id
 }
 const WELD = [
@@ -296,7 +299,7 @@ export function tallTurret(k) {
     // cheeks, the bar beside them, the hook on the corner, bolts down the edges
     k.at(0, .865, .755, () => lx(k, [[.455, .3], [.46, .34], [.452, .4], [.42, .46], [.35, .5], [.22, .52], [0, .525]], { n: 28, soft: true }))
     put(k, [.545, .88, .955], F, () => { k.at(0, .03, 0, () => box(k, .055, .06, .56, { b: .012 })) }); put(k, [.63, 1.235, .945], [.9, 0, .42], () => A.prism(k, [[-.09, 0], [.05, 0], [.055, .05], [.03, .095], [-.01, .085], [0, .05], [-.03, .035], [-.09, .035]], { w: .04, b: .008 }))
-    k.one(() => { for (const y of [.18, .4, .58, 1.18]) put(k, [.575, y, .955], F, () => bolt(k, .02)); for (const y of [.3, .5, .72, .94, 1.16]) put(k, [.755, y, -1.345], B, () => bolt(k, .018)) }); beam(k, [.612, .1, .95], [.612, 1.35, .95], .02, .02)
+    k.one(() => { for (const y of [.18, .4, .58, 1.18]) put(k, [.575, y, .955], F, () => bolt(k, .02)); for (let i = 0; i < 7; i++) put(k, [.76, .28 + i * .17, -1.345], B, () => bolt(k, .018)) }); beam(k, [.612, .1, .95], [.612, 1.35, .95], .02, .02)
     // caps over the periscopes with a loop behind them, hoods over the vision blocks
     roof(.47, .62, () => { k.lathe([[.1, 0], [.1, .018], [.084, .024], [.08, .1], [.066, .15], [.036, .172], [0, .176]], { n: 14, soft: true }); k.at(0, .1, .074, () => lz(k, [[.028, 0], [0, .004]], { n: 9, m: 'glass' }), [-.12, 0, 0]); pipe(k, [[0, 0, -.14], [0, .1, -.15], [0, .12, -.19], [0, .12, -.36], [0, .1, -.4], [0, 0, -.41]], .013, 'main', 5) })
     for (const [x, z, a] of [[.72, -.3, PI / 2], [.42, -1.16, PI]]) roof(x, z, () => { A.prism(k, [[-.13, 0], [.1, 0], [.1, .07], [.05, .095], [-.07, .08], [-.13, .03]], { w: .22, b: .012 }); put(k, [0, .04, .102], F, () => dark(k, .16, .034)) }, a)
@@ -305,11 +308,15 @@ export function tallTurret(k) {
   A.prism(k, [[.94, 1.355], [1.13, 1.3], [1.13, 1.28], [.94, 1.33]], { w: .68, b: .004 })
   // the round lid on the right, the fan, an eye at the back
   roof(-.33, -.25, () => { k.lathe([[.36, 0], [.36, .02], [.345, .03], [.305, .03]], { n: 28, hi: [1] }); k.lathe([[.298, .01], [.298, .044], [.284, .056], [0, .06]], { n: 28, hi: [1] }); k.at(0, .056, .06, () => kit(k, [0, 0, 0], [0, 1, 0], () => A.handle(k, .24, .08))); k.at(0, .03, -.32, () => box(k, .22, .055, .12, { b: .012 })) })
-  roof(.05, .42, () => k.lathe([[.15, 0], [.15, .016], [.13, .034], [.08, .056], [0, .064]], { n: 18, soft: true })); k.at(0, 1.28, -1.355, () => kit(k, [0, 0, 0], [0, 0, -1], () => A.liftEye(k, .11)))
-  // the door: seen from behind its hinges are on the right, the machine gun is on the left of it
-  put(k, [0, .74, -1.345], B, () => { k.plate(A.oblong(.8, .92, .03), .012, { b: .004 }); k.plate(A.oblong(.73, .85, .03), .05, { b: .014 }); k.one(() => { for (const x of [-.31, 0, .31]) for (const z of [-.37, .37]) if (x || z > 0) k.at(x, .05, z, () => bolt(k, .02)); for (const x of [-.31, .31]) k.at(x, .05, 0, () => bolt(k, .02)) }); k.at(0, .05, 0, () => k.lathe([[.045, 0], [.04, .012], [0, .02]], { n: 10 })); pipe(k, [[-.24, .05, .1], [-.24, .09, .09], [-.24, .09, -.05], [-.24, .05, -.06]], .012, 'main', 5)
-    for (const z of [-.31, .31]) k.at(.36, .04, z, () => { box(k, .24, .05, .1, { b: .01 }); k.at(.06, .035, -.075, () => lz(k, [[0, 0], [.036, 0], [.036, .15], [0, .15]], { n: 10, hi: [1] })) }) })
-  put(k, [.55, .97, -1.345], B, () => { k.lathe([[.165, 0], [.165, .024], [.15, .036], [.115, .038]], { n: 20, hi: [1] }); k.at(0, .034, 0, () => boltRing(k, 8, .134, .013)); k.lathe([[.11, .03], [.105, .07], [.08, .108], [.04, .124], [0, .126]], { n: 16, soft: true }) }); k.at(.55, .97, -1.46, () => lz(k, [[0, -.2], [.022, -.2], [.022, 0]], { n: 7, m: 'frame' }))
+  roof(.05, .42, () => k.lathe([[.15, 0], [.15, .016], [.13, .034], [.08, .056], [0, .064]], { n: 18, soft: true })); A.prism(k, [[-1.34, 1.24], [-1.34, 1.34], [-1.33, 1.345], [-1.335, 1.4], [-1.36, 1.418], [-1.385, 1.4], [-1.395, 1.26]].map(([z, y]) => [z, y]), { w: .045, b: .008 }); k.at(0, 1.378, -1.361, () => lx(k, [[.0, -.0235], [.014, -.023], [.014, .023], [0, .0235]], { n: 9, m: 'ink' }))
+  // the door: seen from behind its hinges are on the right, the handle on the left, beside the machine gun. Two bolts at each corner, in notches of the edge
+  put(k, [-.02, .825, -1.345], B, () => {
+    k.plate(A.oblong(.74, .86, .02), .055, { b: .022 }); const P = [[.3, .325], [.3, -.29], [.19, .378], [-.21, .378], [.19, -.365], [-.21, -.365], [-.325, .205], [-.325, -.205], [.3, .017]]
+    for (const [x, z] of P) k.at(x, .0555, z, () => k.lathe([[.036, -.003], [.036, .0], [0, .001]], { n: 12, m: 'frame' })); k.one(() => { for (const [x, z] of P) k.at(x, .056, z, () => bolt(k, .021)) })
+    k.at(0, .055, 0, () => k.lathe([[.044, 0], [.038, .012], [0, .018]], { n: 14 })); pipe(k, [[.2, .05, .062], [.235, .095, .06], [.235, .095, -.056], [.2, .05, -.058]], .012, 'main', 5)
+    for (const z of [-.308, .3]) { k.at(-.455, 0, z, () => k.plate(A.oblong(.125, .215, .03), .1, { b: .016 })); k.at(-.36, .045, z, () => { k.plate(A.oblong(.15, .1, .04), .05, { b: .014 }); }); k.at(-.415, .0, z, () => box(k, .03, .212, .13, { b: .008 })) }
+  })
+  put(k, [.505, 1.02, -1.345], B, () => { k.lathe([[.155, 0], [.155, .024], [.142, .036], [.112, .038]], { n: 22, hi: [1] }); k.at(0, .034, 0, () => boltRing(k, 6, .131, .016)); k.lathe([[.108, .03], [.103, .07], [.08, .108], [.04, .124], [0, .126]], { n: 16, soft: true }) }); k.at(.505, 1.02, -1.46, () => lz(k, [[0, -.2], [.022, -.2], [.022, 0]], { n: 7, m: 'frame' }))
   return id
 }
 /** The 152 mm howitzer M-10T: a bent shield with bolts, the faceted box round the recoil gear, the short thick barrel. y = 0 is the bore, z = 0 the trunnions. tip: the end of the barrel. */
@@ -351,8 +358,8 @@ models['su-kv-8'] = { family: 'su-kv', real: true, paint: GREEN, build(rig) {
 
 /** KV-2 with the lowered turret, Leningrad, spring 1941: an upright box as high as the hull, a door in its back, the short 152 mm howitzer; flat wheels with round holes, boxes on the shelves, no marks. */
 models['su-kv-2'] = { family: 'su-kv', real: true, paint: GREEN, build(rig) {
-  kvGear(rig, { wheels: 'disc', rubber: true })
-  rig.add('body', null, k => real(k, () => { kvHull(k); kvFront(k); kvRoof(k, { guard: false }); kvDeck(k); kvBack(k); kvGuards(k, { boxes: [[-1, -.58, 1.2], [-1, -1.95, .96], [1, -1.95, .96]] }); kvCable(k, 1, { z1: -1.0 }) }))
+  kvGear(rig, { wheels: 'disc', rubber: true, split: false })
+  rig.add('body', null, k => real(k, () => { kvHull(k); kvFront(k, { bolts: 11 }); kvRoof(k, { guard: false }); kvDeck(k); kvBack(k); kvGuards(k, { boxes: [[-1, -.58, 1.2], [-1, -1.95, .96], [1, -1.95, .96]] }); kvCable(k, 1, { z1: -1.0 }) }))
   const { tur } = kvMount(rig, [0, .945, .755], k => gunM10(k), 1.85)
   rig.add('turret', tur, k => real(k, () => { tallTurret(k) }))
   return { tur }

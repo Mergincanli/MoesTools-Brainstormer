@@ -26,8 +26,8 @@ models['us-inf-paratrooper-carbine'] = {
   family: 'us-airborne', real: true,
   paint: { main: '#aa9b74', panel: '#b51f2b', trim: '#8c875c', frame: '#6b3c28', metal: '#40464d', rubber: '#535639', glow: '#d9d4c4', accent: '#d9a581', ink: '#15120f', glass: '#1f449f' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.84, 1.62, .34], rot: [.2, .16, 0], right: [-1, -.55, 0], left: [.3, -1, -.1], palm: [-1, -.1, 0] }, bones: { foot: [.8, 1.15, -.95], waist: 5.7, hip: [.55, 4.8], bow: .16, headZ: .5 }, look: -.06,
-    gun: m1a1, coat: jumpJacket({ dark: 'rubber', shirt: 'rubber', patchOn: allAmerican, flagOn: sleeveFlag }), legs: jumpTrousers({ dark: 'rubber', knife: trenchKnife }),
+    pose: { butt: [-.83, 1.44, .64], rot: [.09, .36, .14], right: [-.87, -.49, .02], left: [.72, -.69, -.05], palm: [-.83, -.38, .41], palm2: [-.52, -.85, .07] }, bones: { foot: [.8, 1.15, -.95], waist: 5.7, hip: [.55, 4.8], bow: .16, headZ: .5 }, look: -.06,
+    gun: { ...m1a1, grip: { ...m1a1.grip, bar: [-.22, .9, .38] }, grip2: { ...m1a1.grip2, bar: [.2, -.04, .98] } }, coat: jumpJacket({ dark: 'rubber', shirt: 'rubber', patchOn: allAmerican, flagOn: sleeveFlag }), legs: jumpTrousers({ dark: 'rubber', knife: trenchKnife }),
     head(k) { fieldFace(k, { who: 'c', stubble: .5 }); helmetM1(k, { net: 'trim', strap: 'para', mesh: 12 }) },
     belt(k, S) {
       pistolBelt(k, S); for (const at of [.09, .17]) carbinePouch(k, S, { at }); firstAid(k, S, { at: -.09, off: 2.4 }); canteen(k, S, { at: -.36 })

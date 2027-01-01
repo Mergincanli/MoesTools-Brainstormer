@@ -36,13 +36,13 @@ export function overThighs(k, legs, fn, { turn = 0, r = [.66, .52], front = .8 }
         const e = deg * w * soft(0, .28, s), q = new Vector3(v.x, v.y + .24, v.z - front).applyAxisAngle(axis, e), t = Math.max(0, q.x * to[0] + q.y * to[1] + q.z * to[2]) * -.3 * w
         v.set(q.x + to[0] * t, q.y - .24 + to[1] * t, q.z + front + to[2] * t)
         // and it lies close on it
-        const d = [v.x - at[0], v.y - at[1], v.z - at[2]], z = d[0] * to[0] + d[1] * to[1] + d[2] * to[2], o = d.map((x, j) => x - to[j] * z), R = Math.hypot(...o), B = lerp(...r, clamp(z / l, 0, 1)) + .02 + .16 * Math.min(1, Math.abs(o[0]) / R), g = R > B ? (B + (R - B) * .16) / R - 1 : 0, W = g * w * soft(.1, .4, s); v.x += o[0] * W; v.y += o[1] * W; v.z += o[2] * W
+        const d = [v.x - at[0], v.y - at[1], v.z - at[2]], z = d[0] * to[0] + d[1] * to[1] + d[2] * to[2], o = d.map((x, j) => x - to[j] * z), R = Math.hypot(...o), B = lerp(...r, clamp(z / l, 0, 1)) + .02 + .16 * Math.min(1, Math.abs(o[0]) / R), g = R > B ? (B + (R - B) * .16) / R - 1 : 0, W = g * soft(0, .3, w) * soft(.1, .4, s); v.x += o[0] * W; v.y += o[1] * W; v.z += o[2] * W
         if (Array.isArray(N?.[0])) N[i] = new Vector3(...N[i]).applyAxisAngle(axis, e).toArray(); moved = 1
       }
       for (const { at, to, l, deg } of L) {
         const d = [v.x - at[0], v.y - at[1], v.z - at[2]], t = d[0] * to[0] + d[1] * to[1] + d[2] * to[2], w = soft(-.45, .15, t) * soft(l + .5, l, t) * (deg > 1 ? soft(.1, .26, -v.y) : 1); if (!w) continue
         // straight away from the middle of the body, seen across the leg, until it is out: a pocket on the cloth stays a little further out than the cloth
-        const o = d.map((q, j) => q - to[j] * t), R = lerp(r[0], r[1], clamp(t / l, 0, 1)) + .1 + (deg > 1 ? .18 * Math.min(1, Math.abs(o[0]) / (Math.hypot(...o) + .01)) : 0), u = [v.x, .45 * Math.max(0, v.z), v.z], ut = u[0] * to[0] + u[1] * to[1] + u[2] * to[2], g = unit(u.map((q, j) => q - to[j] * ut)), B = o[0] * g[0] + o[1] * g[1] + o[2] * g[2], c = o[0] ** 2 + o[1] ** 2 + o[2] ** 2 - R * R; if (c >= 0) continue
+        const o = d.map((q, j) => q - to[j] * t), R = lerp(r[0], r[1], clamp(t / l, 0, 1)) + .1 + (deg > 1 ? .18 * Math.min(1, Math.abs(o[0]) / (Math.hypot(...o) + .01)) : 0), u = [v.x, .45 * Math.max(0, v.z), v.z], ut = u[0] * to[0] + u[1] * to[1] + u[2] * to[2], g0 = unit(u.map((q, j) => q - to[j] * ut)), B0 = o[0] * g0[0] + o[1] * g0[1] + o[2] * g0[2], near = deg > 1 && B0 < 0, r0 = Math.hypot(...o) + 1e-6, g = near ? o.map(q => q / r0) : g0, B = near ? r0 : B0, c = o[0] ** 2 + o[1] ** 2 + o[2] ** 2 - R * R; if (c >= 0) continue
         const q = (Math.sqrt(B * B - c) - B) * .84 * w; v.x += g[0] * q; v.y += g[1] * q; v.z += g[2] * q
         const more = Math.min(1, q / .3) * .7; if (more > .05 && Array.isArray(N?.[0])) { const e = unit([0, 1, 2].map(j => [v.x, v.y, v.z][j] - at[j] - to[j] * t)); N[i] = unit(N[i].map((z, j) => lerp(z, e[j], more))) } moved = 1
       }
