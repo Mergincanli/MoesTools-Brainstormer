@@ -1,0 +1,398 @@
+{
+  "file_written": "data/units/coh1.json",
+  "units": [
+    "coh1.us.jeep",
+    "coh1.us.m3-halftrack",
+    "coh1.us.m8-armored-car",
+    "coh1.us.t17-armored-car",
+    "coh1.us.m1-57mm-anti-tank-gun",
+    "coh1.us.m2-105mm-howitzer",
+    "coh1.british.staghound-armored-car"
+  ],
+  "validator_result": "OK",
+  "copy_check_result": "Exit 0, no shared runs: all 16 cited wiki pages checked from cache, plus my notes. The cited base manual PDF has no text layer (pdftotext returns nothing), so I compared my wording with the rendered page images by eye and found no copied run.",
+  "hesitations": [
+    {
+      "unit": "coh1.us.jeep",
+      "path": "lineage",
+      "chosen": "left out",
+      "alternatives": ["jeep"],
+      "reason": "The lineage rule asks for the same or nearly the same name, or a source saying it is the same unit. The CoH3 twin is called 1/4-ton 4x4 Truck (data/realism.json links the two); I found no page presenting them as one."
+    },
+    {
+      "unit": "coh1.us.jeep",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, raider",
+      "alternatives": ["raider only"],
+      "reason": "The machine-gun rule gives anti-infantry mechanically, but the wiki says the gun is weak even against most infantry. No official line calls infantry a weak point, so the drop rule does not apply."
+    },
+    {
+      "unit": "coh1.us.jeep",
+      "path": "body/size",
+      "chosen": "medium",
+      "alternatives": ["small"],
+      "reason": "Size examples leave a jeep open; open-mount requires medium."
+    },
+    {
+      "unit": "coh1.us.jeep",
+      "path": "armament/0/range",
+      "chosen": "medium (family default)",
+      "alternatives": ["short"],
+      "reason": "No page gives a reach for the gun."
+    },
+    {
+      "unit": "coh1.us.jeep",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle, structure",
+      "alternatives": ["infantry, ground-vehicle"],
+      "reason": "can_target step 4 lists every ground kind the family allows; no page speaks of buildings."
+    },
+    {
+      "unit": "coh1.us.jeep",
+      "path": "crew/model",
+      "chosen": "solo",
+      "alternatives": ["driver-gunner"],
+      "reason": "The source has a driver and a gunner, but the proposal rule needs two weapons on separate mounts."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "armament/0",
+      "chosen": "primary with seat passenger-module, linking passenger-sets-weapon",
+      "alternatives": ["slot passenger with a when link", "secondary"],
+      "reason": "The gun is the car own stock gun but works only with a rider. The passenger slot needs a rider unit or role in when, and any infantry squad will do."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "crew/passengers/kind",
+      "chosen": "passenger-module",
+      "alternatives": ["passenger-cargo"],
+      "reason": "Riders are protected and cannot fire, except one who mans the roof gun; only one kind can be written. It decides passenger-sets-weapon against carry-passengers."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "mobility/base",
+      "chosen": "wheels (steer)",
+      "alternatives": ["tracks with handling steer"],
+      "reason": "No rule or registry line covers a half-track."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "body/plan",
+      "chosen": "box-carrier",
+      "alternatives": ["open-mount"],
+      "reason": "The body tie-break sends protected riders to box-carrier, but the gunner is exposed and the hull is only canvas-topped, not enclosed."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, anti-air",
+      "alternatives": ["anti-infantry only"],
+      "reason": "Anti-air comes only from the acquired quad gun, on the wiki infobox label, while the same page doubts its effect on the one enemy plane."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "armament/0/traits",
+      "chosen": "none",
+      "alternatives": ["suppress"],
+      "reason": "The unit page says the stock gun suppresses very weakly; the registry names suppress only for the quad."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "armament/1/can_target",
+      "chosen": "infantry, ground-vehicle, low-air, high-air",
+      "alternatives": ["add structure"],
+      "reason": "The label anti-infantry, anti-vehicle, anti-aircraft takes can_target step 3, and no page says the quad damages buildings."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "abilities/1/kind",
+      "chosen": "passive",
+      "alternatives": ["active"],
+      "reason": "The player orders each refill from the receiving squad menu; the pattern mobile-source variant uses passive."
+    },
+    {
+      "unit": "coh1.us.m8-armored-car",
+      "path": "roles/secondary",
+      "chosen": "raider, area-denial",
+      "alternatives": ["raider, anti-armour"],
+      "reason": "Step order puts the Mine Drop button (step 2) before the gun label (step 3), so anti-armour falls off although the registry note says the manual label supports it."
+    },
+    {
+      "unit": "coh1.us.m8-armored-car",
+      "path": "armament/0/can_target",
+      "chosen": "infantry, ground-vehicle",
+      "alternatives": ["add structure"],
+      "reason": "The manual labels the gun antitank, so step 3 applies and no page says it damages buildings. The same M6 gun on T17 and Staghound is unlabelled and lists structure."
+    },
+    {
+      "unit": "coh1.us.m8-armored-car",
+      "path": "lineage",
+      "chosen": "m8-armored-car",
+      "alternatives": ["none"],
+      "reason": "The CoH2 twin is named M8 Greyhound; taken as nearly the same name, and the coh1 page uses Greyhound too."
+    },
+    {
+      "unit": "coh1.us.m8-armored-car",
+      "path": "armament/2/seat",
+      "chosen": "none",
+      "alternatives": ["gunner"],
+      "reason": "The bought roof gun has its own gunner in the source, but a bought gun does not make the unit driver-gunner, so there is no gunner seat."
+    },
+    {
+      "unit": "coh1.us.t17-armored-car",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider", "scout"],
+      "reason": "No role line. Step 5 makes raider only with light or no armour; armoured cars are medium by kind although the infobox says Light."
+    },
+    {
+      "unit": "coh1.us.t17-armored-car",
+      "path": "roles/secondary",
+      "chosen": "disabler, anti-infantry",
+      "alternatives": ["disabler, anti-armour"],
+      "reason": "The wiki calls it a good light-vehicle killer, but words about what it is good against are no label, and the M8 label does not carry over to a copy with other stats."
+    },
+    {
+      "unit": "coh1.us.t17-armored-car",
+      "path": "abilities/0/patterns",
+      "chosen": "disable-machine",
+      "alternatives": ["snare-in-area", "sap-enemy-fire", "a new pattern for a blinding smoke shot"],
+      "reason": "The pattern text speaks of electric effects; the shot stops and blinds one vehicle, which is the same interaction. Smoke here does not block sight for others, so no lay-smoke."
+    },
+    {
+      "unit": "coh1.us.t17-armored-car",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": ["limited-arc"],
+      "reason": "The page only says hull-mounted. Aim tie-break step 3 makes a hull gun shown covering part of a circle limited-arc, while its last lines call a front hull gun fixed and step 6 gives a non-driver seat free-aim."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": ["empty"],
+      "reason": "The small-arms rule gives anti-infantry from a single crew carbine, while the wiki calls that rifle no real threat and the gun hopeless against infantry."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": ["limited-arc"],
+      "reason": "A squad weapons take the leader mount, but in a weapon team it is unclear who leads and whether the gun mount counts."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "armament/1/range",
+      "chosen": "medium (family default)",
+      "alternatives": ["short"],
+      "reason": "The page gives the distance where the carbine does best (short band), not its longest reach."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "abilities/1",
+      "chosen": "recorded, source commander-power, drop-in-from-above",
+      "alternatives": ["left out and told in tier/basis only"],
+      "reason": "It is a commander call that creates the unit, not a button on it; side-wide powers are left out, yet it is tied to this unit."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "abilities/0/patterns",
+      "chosen": "overclock-self",
+      "alternatives": ["fire-power-shot"],
+      "reason": "A timed boost of penetration and damage, not one charged shot."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "armour/models",
+      "chosen": "directional",
+      "alternatives": ["flat-pool"],
+      "reason": "The unit page names no shield; the Weapon_Team page says larger towed cannons have one, and the registry table lists the 57mm as directional."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "flavour_affinity",
+      "chosen": "allied, soviet",
+      "alternatives": ["allied"],
+      "reason": "Computed by the scoring rule: anti-armour and cannon give soviet two points."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "armament/0",
+      "chosen": "one primary weapon linking bombard-area, no ability",
+      "alternatives": [
+        "ability 105mm Howitzer Barrage (bombard-area) with the carbine as only weapon",
+        "weapon plus ability for the same shot"
+      ],
+      "reason": "Weapons vs abilities says a shot from its own button is an ability; the registry note says the gun is the primary weapon, and a right-click order fires it too."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "armament/0/traits",
+      "chosen": "splash, min-range, friendly-fire",
+      "alternatives": ["add suppress"],
+      "reason": "The blast suppresses as a side effect of a bombardment; no page treats it as the gun own suppression."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "armour/models",
+      "chosen": "flat-pool",
+      "alternatives": ["directional"],
+      "reason": "The page says no real protection from flanks, rear or above, which implies a front shield, but names none."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": ["anti-infantry, anti-armour"],
+      "reason": "It pierces most armour, but there is no bonus, strong-against text or label."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "body/count",
+      "chosen": "3",
+      "alternatives": ["2 when recaptured"],
+      "reason": "Unit page and patch 2.602 disagree; the patch note is followed."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "roles/primary",
+      "chosen": "assault",
+      "alternatives": ["raider"],
+      "reason": "No role line; medium armour by kind keeps raider out. A 2.600 patch note mentions new help text that I did not see."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "armament/1",
+      "chosen": "recorded .30 hull gun, so driver-gunner",
+      "alternatives": ["leave it out, solo"],
+      "reason": "The infobox lists no second gun; only the page remark that the weapons match the T17 carries it."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "armament/1/mount",
+      "chosen": "free-aim",
+      "alternatives": ["limited-arc"],
+      "reason": "Same as the T17 hull gun."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "armament/2/seat",
+      "chosen": "gunner",
+      "alternatives": ["none"],
+      "reason": "Once the unit is driver-gunner, a bought gun on its own mount goes to the gunner; the rule text speaks of stock weapons."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "armament/2/traits",
+      "chosen": "none",
+      "alternatives": ["suppress"],
+      "reason": "Pages disagree about the single .50, and the registry note says to leave it off with a sources_disagree entry."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "abilities/0/source",
+      "chosen": "commander-power",
+      "alternatives": ["upgrade"],
+      "reason": "The infobox calls it an upgrade, but it is a command upgrade of a Royal Support tree."
+    },
+    {
+      "unit": "coh1.british.staghound-armored-car",
+      "path": "mobility/traits",
+      "chosen": "deploy-anchor",
+      "alternatives": ["none"],
+      "reason": "The button must first be unlocked by a command upgrade; Stock values says to list such a movement trait."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "mobility/base",
+      "used": "wheels",
+      "wanted": "half-track",
+      "note": "Front wheels steer and rear tracks drive."
+    },
+    {
+      "unit": "coh1.us.m3-halftrack",
+      "path": "roles",
+      "used": "transport, anti-infantry, anti-air",
+      "wanted": "support",
+      "note": "Reinforcing others is a resupply job, but support needs a repair tool or a repair or resupply pattern, not reinforce-squad."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "mobility",
+      "used": "foot, no deploy mode",
+      "wanted": "automatic set-up and pack-up",
+      "note": "No button, so no mode or trait."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "mobility/speed",
+      "used": "very-slow, no speed_raw",
+      "wanted": "does not move",
+      "note": "Needs an atypical entry."
+    },
+    {
+      "unit": "coh1.us.m2-105mm-howitzer",
+      "path": "mobility",
+      "used": "no deploy mode",
+      "wanted": "built in place",
+      "note": "Set-up is part of construction."
+    },
+    {
+      "unit": "coh1.us.m1-57mm-anti-tank-gun",
+      "path": "on_death/outcomes",
+      "used": "wreck",
+      "wanted": "gun abandoned for others to crew",
+      "note": "wreck is barred for infantry and organic units, so each weapon team needs two atypical entries."
+    },
+    {
+      "unit": "coh1.us.t17-armored-car",
+      "path": "abilities/0/cooldown",
+      "used": "left out",
+      "wanted": "a sourced wait",
+      "note": "No page gives one; this is a source gap, not a word-list gap."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Weapon-team on_death",
+      "note": "The registry note says wreck, but the on-death word list excludes classes infantry and nature organic, so every weapon team and fixed gun carries two atypical entries."
+    },
+    {
+      "topic": "Button-fired only attack",
+      "note": "fields.md (Weapons vs abilities) makes a shot from its own button an ability; the CoH1 registry note makes a gun-team gun the primary weapon. Say which wins for the M2 105mm, and for similar barrage-only guns."
+    },
+    {
+      "topic": "Vehicle gun that needs a rider",
+      "note": "M3 roof gun and similar: primary with a passenger seat, or a passenger entry. The passenger slot cannot name any infantry."
+    },
+    {
+      "topic": "Weapon-team side arm mount",
+      "note": "The leader-mount sentence of the Aim tie-break does not say who leads a gun team."
+    },
+    {
+      "topic": "Hull machine gun with no arc given",
+      "note": "Aim tie-break step 3 and its closing sentences on front-of-hull guns can give limited-arc or (through step 6) free-aim. A registry ruling would keep Sherman, T17, Staghound and Cromwell alike."
+    },
+    {
+      "topic": "Half-track mobility",
+      "note": "No rule chooses between wheels and tracks; one registry ruling would cover M3, SdKfz 251 and 250."
+    },
+    {
+      "topic": "Call-in that parachutes a named unit",
+      "note": "Whether the Airborne 57mm drop is an ability on the unit or only a way of getting it."
+    },
+    {
+      "topic": "Same gun, different labels",
+      "note": "The manual labels the M8 37mm antitank but nothing labels the T17 and Staghound copy, so their target lists differ."
+    }
+  ],
+  "new_mechanics": [],
+  "pages_read_not_cited": ["https://companyofheroes.fandom.com/wiki/Vehicle"],
+  "source_problems": "Wiki mixes patches in places. The T17 and Staghound have no manual (Tales of Valor), so both rest on the wiki alone (confidence medium). The Staghound page has no infobox second gun. The M2 105mm page and patch 2.602 disagree on the crew of a recaptured gun. The T17 and M8 pages give no reach for the T17 cannon or either hull gun, and the Jeep and M3 pages none for their stock guns, so family defaults are used.",
+  "tool_problems": [
+    "companyofheroes.fandom.com API: list=search (intitle queries) answered with an internal UnifiedSearch error; list=allpages was used instead.",
+    "pdftotext: the base manual PDF pages are pictures, so no text came out and no OCR tool is installed."
+  ]
+}

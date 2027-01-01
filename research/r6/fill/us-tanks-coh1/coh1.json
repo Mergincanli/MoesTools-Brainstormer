@@ -1,0 +1,2029 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.us.m4-sherman",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M4 Sherman",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry", "anti-armour"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tank Depot",
+        "basis": "Built at the Tank Depot, the US army's last and dearest production building."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 690,
+        "basis": "One of the three standard medium tanks the game's price anchor is built on, so it sits in the middle band. Upgrades bought for it are not counted."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.83,
+        "notes": "The standard US tank, nearly twice as quick as rifle infantry; veterancy makes it quicker still. With the mine flail running it moves at half its pace. It breaks smaller obstacles, but tank traps and thick hedges stop it."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A tracked hull with the cannon in a turret. A heavy machine gun sits on the turret roof from the start but stays idle until a gunner is bought."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "A battle tank, so heavy by the kind (armour-class step 4); the wiki's infobox uses a coarser word. Front armour is thick; hits from the rear half pierce far more easily and hurt the engine more often. Critical hits can damage the engine, knock out the main gun or kill the bought roof gunner until repairs bring them back."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight. The cannon reaches a little further than the tank sees."
+      },
+      "armament": [
+        {
+          "name": "75 mm gun M3",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "General-purpose turret gun. Its explosive shells burst where they land, so one shot can wipe out a weapon team or hurt several soldiers. It pierces light and medium vehicles well, has a hard time with the front of enemy medium tanks and tank destroyers and worse with heavy tanks, and nearly always goes through from behind."
+        },
+        {
+          "name": "M1919A4 .30 cal (coaxial)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A light machine gun beside the cannon that fires at whatever the turret points at. Long bursts, very inaccurate past point-blank range and weak per hit, with almost no suppression: mostly a deterrent to infantry."
+        },
+        {
+          "name": "M1919A4 .30 cal (hull)",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "The same light machine gun in the front of the hull, firing at what is ahead of the tank whatever the turret is doing."
+        },
+        {
+          "name": ".50 cal M2HB Browning",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Heavy machine gun on the turret roof that turns all the way round, so it can shoot soldiers while the cannon fights a tank. It has a bonus against some kinds of infantry, does much less to vehicles, nothing worth counting to tanks, and suppresses very weakly. The gunner can be killed and returns when the tank is repaired.",
+          "condition": "Bought on the tank with munitions (the M2HB .50 cal upgrade): a gunner is added to man the roof gun.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "name": "76 mm gun M1A1C",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["splash"],
+          "summary": "Armour-piercing replacement for the turret gun, about twice as likely to get through tank armour, so it can trade with medium tanks head on. Its blast is a touch wider but much weaker at the rim, it reloads more slowly (much more slowly on the move) and the turret turns faster.",
+          "condition": "Tank Depot global upgrade (M1A1C 76mm Gun): replaces the 75 mm gun on every Sherman, those already in the field included.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Proposal: the driver drives and fires the cannon and its coaxial gun, the gunner works the hull machine gun and, once bought, the roof gun. A lone player keeps the turret guns; the other guns wait for a teammate."
+      },
+      "abilities": [
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "patterns": ["lay-smoke", "upgrade-in-field"],
+          "summary": "Needs the Defensive Smoke Screen upgrade from the Tank Depot, which reaches every Sherman; each use draws on the team's munitions. A grenade fired straight up bursts into a cloud that settles round the tank and makes anything in or behind it much harder to hit. The cloud lasts well through a short fight."
+        },
+        {
+          "name": "Toggle Mineclearing",
+          "kind": "toggle",
+          "cooldown": "medium",
+          "source": "upgrade",
+          "patterns": ["upgrade-in-field"],
+          "summary": "Needs the Crab Mine Flail, bought on the tank with munitions; switching it is free. A spinning chain drum is lowered ahead of the hull: it sets off mines without harming the tank (friends nearby can still be caught) and shreds loose infantry in front, though not crews of set-up weapons. The tank moves at half speed while it spins."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick front armour lets it lead an assault and soak fire that lighter vehicles could not take."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its shells burst on impact, so it kills weapon teams and bunched soldiers as well as fighting vehicles."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "One tank can be fitted for the fight at hand: a roof gunner against infantry, a flail against mines, a better gun against armour."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "With the smoke upgrade it can hide itself to get away, or to work round an enemy tank."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "Sides and rear are much thinner than the front; whatever gets behind it pierces far more often."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its guns reach only the usual tank-fight distance, so long anti-tank guns get shots in before it can close."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The stock machine guns hardly hurt infantry and do not suppress, so squads with anti-tank weapons die slowly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Dedicated anti-tank guns pierce its front from long range, and anti-tank infantry that get round it hit the thin rear."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.pak-38-50mm-anti-tank-gun",
+          "why": "The anti-tank gun the wiki names, with the 88, as one it has little answer to at long range."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tigers and King Tigers make short work of even large groups of Shermans."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shell blast kills weapon teams and picks off soldiers, more so with the roof gun manned."
+        },
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Gets through light and medium vehicles (armoured cars, half-tracks, flak tanks) with little trouble."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "M10s swing round the flanks while the Sherman holds the enemy's attention in front."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank hunters on the flanks finish the tanks the Sherman pins from the front."
+        },
+        {
+          "ref": "unit:coh1.us.m4-crocodile-sherman",
+          "why": "A Crocodile burns away the squads and gun crews that hunt Shermans."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A Crocodile or a light anti-infantry vehicle beside them kills the anti-tank squads and weapon teams that threaten Shermans."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry with anti-tank weapons kill armour while the Sherman takes the fire and deals with threats to them."
+        },
+        {
+          "ref": "role:support",
+          "why": "Engineers repair it behind cover, especially after it has backed out under smoke."
+        }
+      ],
+      "memorable": "The all-round US tank that can be fitted out in the field with a roof gunner, a mine flail, a tank-killing gun and smoke.",
+      "as_player": "You drive and fire the turret cannon, and once it is researched you drop smoke to slip away or round a flank. A second player works the hull machine gun and, after the upgrade, the roof heavy gun. Buy the gunner, the flail or the longer gun to suit the fight.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M4_Sherman",
+          "title": "M4 Sherman, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, the weapon, ability, upgrade, tactics and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), Allied Vehicles, printed page 16",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Role line Basic Tank Support: its one role word, support, does not fit a gun tank. Lists the upgrades and abilities and says heavier Axis armour outclasses it. The pages are pictures; read by eye.",
+          "supports": ["roles", "armament/0", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
+          "title": "Tank Depot, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The two global upgrades, and the two machine guns named as extra anti-infantry firepower.",
+          "supports": ["tier", "cost_band", "armament/1", "armament/4", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour", "armament/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Critical damage to parts such as the engine, repairs, and the wreck a destroyed vehicle leaves.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the shell blast and the machine guns. Anti-armour rests only on the 76 mm upgrade, which the wiki calls an armour-piercing, anti-armour gun; the manual's remark that heavier Axis armour outclasses the Sherman is read as a limit against heavy tanks only."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Infantry follows the Tank Depot page's anti-infantry wording. Ground vehicles rest on the Sherman Calliope and Sherman Firefly pages of the Company of Heroes Wiki (not cited here), which have the same light machine gun discourage very light vehicles and damage light ones. The same holds for the hull copy."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No cited page gives the reach of the tank's light machine guns; medium is the family default and matches the batch note on tank machine guns. The same holds for the hull copy."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The wiki has the hull gun fire at what is ahead of the tank, apart from the turret; read as a front arc (limited arc) rather than a gun fixed to the hull."
+        },
+        {
+          "path": "armament/4/range",
+          "note": "No page read gives this gun's reach. Medium is the cannon family's default and the band of the stock gun it replaces."
+        },
+        {
+          "path": "armament/4/can_target",
+          "note": "Structures are left out because the upgraded gun is labelled an anti-armour gun and no page read says this version damages buildings."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The wiki gives a longer wait after switching the flail on than after switching it off; banded by the longer one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "m4-sherman",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "a mine-clearing pattern",
+          "note": "The flail sets off mines in the vehicle's path and cuts down infantry just ahead while the vehicle crawls; no registry pattern covers clearing mines."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.sherman-calliope",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Sherman Calliope",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The third and last unlock of its branch in the Armor Company command tree, then called onto the map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 650,
+        "basis": "Called in for manpower alone, at about the weighted price of a standard medium tank. No more than two may be on the field."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "The rocket rack makes it slower than the standard Sherman, though still a little faster than rifle infantry. Veterancy adds speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A Sherman with a raft of rocket tubes on arms above its turret. Since patch 1.5 the turret cannon is a dummy barrel."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "A Sherman hull, so heavy as a battle tank (armour-class step 4). Good front armour, weaker rear; small arms and machine guns cannot harm it. Critical hits can damage the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight. The barrage cannot be aimed closer than about that distance."
+      },
+      "armament": [
+        {
+          "name": "M1919A4 .30 cal (turret and hull)",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Two copies of one light machine gun: one set in the turret face, swinging with it to any side, the other fixed in the front of the hull, firing only at what is ahead. Long, inaccurate bursts that only keep infantry and very light vehicles off."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Proposal: one player drives, fires both machine guns and orders the barrage. The guns are two copies of one gun, so they count as one weapon, and the barrage and the smoke are buttons; nothing is left for a gunner."
+      },
+      "abilities": [
+        {
+          "name": "Calliope Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["bombard-area"],
+          "summary": "Pick a ground point beyond a minimum distance; the tank moves into reach, raises the rack and ripples off thirty rockets over several seconds, far further than any tank gun shoots. They pierce any armour, do full damage to buildings and scatter more widely the further they fly. Free to use, with a long wait that veterancy shortens. It never fires on its own."
+        },
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "patterns": ["lay-smoke", "upgrade-in-field"],
+          "summary": "Needs the Defensive Smoke Screen upgrade from the Tank Depot; each use draws on the team's munitions. A grenade bursts overhead and wraps the tank in smoke that makes it much harder to hit."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A salvo from close range can destroy even a heavy tank; from further off it wipes out infantry and flattens buildings."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Sherman armour lets it ride with the tanks, go in close and survive."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "With the smoke upgrade it can hide once enemy guns find it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The barrage is its one real weapon: it cannot be aimed close by, then needs a long wait."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Between barrages it has only two weak machine guns to defend itself with."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "The heavy rack leaves it slower than other Shermans."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only two may be on the field, so each one is a prize for the enemy to hunt."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Counter-battery fire: after a barrage the enemy shells the spot, so it has to move."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry or other flankers that close inside its minimum distance can surround and destroy it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry and weapon teams in the target area have little chance of getting away."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Rockets do full damage to buildings; a tight salvo easily brings down a base building."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its rockets always pierce: a close salvo can destroy a Panther or Tiger, and the wiki counts it a top US answer to the heaviest German tanks."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Barraged from a distance before an assault, dug-in anti-tank guns such as the Pak 38 and the 88 are wiped out."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "It rides behind the assault and fires just ahead of it, so the attackers roll over what is left."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "In a tank battlegroup the other vehicles pin the enemy down as it closes for an accurate salvo."
+        },
+        {
+          "ref": "unit:coh1.us.sniper",
+          "why": "A Sniper scouts a safe way in and keeps watch on enemy patrols."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A hidden scout with a sniper rifle shows it where to go and what to hit."
+        }
+      ],
+      "memorable": "A Sherman wearing a raft of rocket tubes that can erase a patch of the map, tanks and buildings included.",
+      "as_player": "You drive a Sherman with only its two machine guns to fire between salvos. Pick a spot not too close, loose the rockets and move before the enemy shells you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sherman_Calliope",
+          "title": "Sherman Calliope, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, weapons, abilities, veterancy, tactics and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "armour",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), Allied Vehicles, printed page 17",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Role line Basic Tank Support: its one role word, support, does not fit. Describes the rocket array and, as first released, a 75 mm gun as well. The pages are pictures; read by eye.",
+          "supports": ["roles", "body"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Armor_Company",
+          "title": "Armor Company, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Command tree: the Calliope is the third unlock of its branch.",
+          "supports": ["tier", "cost_band", "strengths"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Copies the official patch notes: patch 1.5 removed the cannon, made the barrage free and capped the unit; later patches changed the wait.",
+          "supports": ["armament", "abilities/0", "availability"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament",
+          "note": "The manual lists a 75 mm gun beside the rockets; the patch 1.5 notes on the Changelog page and the unit page say the gun was removed, so it is not recorded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The official line's one role word, support, does not fit. Siege comes at step 2: the unit's job is its barrage button, not its guns."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the wiki calling the rocket barrage an anti-tank weapon. Buffer from the upgrade smoke would rank third and is left out."
+        },
+        {
+          "path": "body/plan",
+          "note": "Hull with turret, as a Sherman that keeps its turret; launcher rack is the other reading, since the exposed tubes are the point of the unit."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "One entry covers two copies on two mounts, one in the turret face and one in the front of the hull. Neither mount has more of them, so the turret is taken and the summary names the hull copy."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No cited page gives the reach of these guns; medium is the family default and matches the batch note on tank machine guns."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ground vehicles rests on the unit page's words that these guns are meant to put off very light vehicles as well as infantry."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page sets the minimum barrage distance just past its sight; the general sight figure is the games registry's."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The Changelog page's copy of the patch 1.5 notes gives a lower price, which would fall in the low band. The unit page, which also carries values from later patches, and the Armor Company page both give the higher one; no patch note read shows the rise."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page says nothing about this vehicle's own rear; directional rests on the Penetration page's rule for every vehicle."
+        },
+        {
+          "path": "on_death",
+          "note": "No cited page says that this tank leaves a wreck. It rests on the Vehicle and Wrecks pages of the Company of Heroes Wiki (not cited here), which have destroyed vehicles leave one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "sherman-calliope",
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Its long-range area attack is a button, the rocket barrage, and its only weapons are machine guns."
+        },
+        {
+          "path": "roles/secondary",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "Only the barrage pierces armour, and it is a button, not a weapon entry."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.m4-crocodile-sherman",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M4 'Crocodile' Sherman",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tank Depot",
+        "basis": "Built at the Tank Depot, the US army's last and dearest production building."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 650,
+        "basis": "Less manpower but more fuel than a Sherman; weighted, it comes close to the medium-tank anchor. The blade upgrade is not counted."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.83,
+        "notes": "The same pace as the Sherman; with the bulldozer blade lowered it moves at half speed. The blade takes it through tank traps and thick hedges that medium tanks cannot cross; buildings, boulders and road blocks still stop it."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "Looks almost like a Sherman: the dead cannon barrel stays on to fool the enemy and the flame nozzle sits beside it. The roof machine gun is for show and cannot be manned."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "A Sherman hull, so heavy as a battle tank (armour-class step 4). Rear hits pierce far more easily and hurt the engine more often. The bulldozer blade adds a little health, not armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight."
+      },
+      "armament": [
+        {
+          "name": "Tank Flamethrower",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A turret flame jet thrown in long gushes with very short breaks. It hurts everything around where it lands, so it wipes out weapon teams, hits soldiers behind cover even more easily and burns buildings down (German bunkers hold out better). Light vehicles take some damage, most armoured ones none. It reaches well short of the tank guns."
+        },
+        {
+          "name": "M1919A4 .30 cal (hull)",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Light machine gun set low in the bow, shooting whatever lies ahead. Inaccurate and weak, only there to discourage infantry."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Proposal: the driver drives and fires the flamethrower, the gunner works the hull machine gun. A lone player keeps the flame."
+      },
+      "abilities": [
+        {
+          "name": "Lower/Raise the Bulldozer",
+          "kind": "toggle",
+          "cooldown": "spam",
+          "source": "upgrade",
+          "patterns": ["upgrade-in-field"],
+          "summary": "Needs the Bulldozer upgrade, bought on the tank with munitions; switching it is free. The lowered blade ploughs through tank traps, hedges and other heavy obstacles, opening a way for the rest of the army, at half speed."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Burns squads and weapon teams within moments and is even better against soldiers behind cover."
+        },
+        {
+          "ref": "damage:fire",
+          "why": "Fire takes down bunkers and base buildings quickly, with the men inside."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "As tough as any Sherman, so it can drive into the enemy and draw their fire."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "With the blade bought, it opens routes through obstacles the enemy took to be closed."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The flame does nothing to tanks, and it has no gun at all to fight them."
+        },
+        {
+          "ref": "range:medium",
+          "why": "It has to come much closer than a tank gun would, into the reach of infantry anti-tank weapons."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its rear is far easier to pierce than its front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tanks are immune to the flame, and it has nothing else to shoot them with."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and anti-tank infantry hit it while it closes to flame range."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Kills squads and weapon teams fast, whether in the open or dug in."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Burns down bunkers, base buildings and whoever is garrisoned in them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry and guns kill the tanks it cannot, while it handles their enemy infantry."
+        },
+        {
+          "ref": "unit:coh1.us.ranger-squad",
+          "why": "The wiki rates Rangers as perhaps the best anti-tank partner for it."
+        },
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "In an armoured group M10s supply the anti-tank fire while it supplies the anti-infantry side."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "In an armoured group the tanks take on enemy armour while it clears the anti-tank squads and weapon teams that threaten them."
+        },
+        {
+          "ref": "unit:coh1.us.m4-sherman",
+          "why": "It drives behind the Shermans, ready to rush forward against weapon teams and anti-tank infantry."
+        }
+      ],
+      "memorable": "A Sherman whose dummy cannon hides a flamethrower, with a bulldozer blade for making new roads into the enemy base.",
+      "as_player": "You drive into the enemy and sweep the flame over soldiers, weapon crews and bunkers; buy the blade and you can punch a new path through traps and hedges. A second player works the hull gun. Keep friends with anti-tank weapons near, because you cannot hurt tanks.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M4_'Crocodile'_Sherman",
+          "title": "M4 'Crocodile' Sherman, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, weapons, ability, upgrade, veterancy and tactics sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), Allied Vehicles, printed page 16",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Role line Basic Tank Support: its one role word, support, does not fit. The flamethrower is most effective against buildings, bunkers and weapon emplacements, and the blade smashes through hedgerows and tank obstacles. The pages are pictures; read by eye.",
+          "supports": ["roles", "armament/0", "abilities", "strengths", "counters"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
+          "title": "Tank Depot, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Price, the flamethrower's job and the blade.",
+          "supports": ["tier", "cost_band", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Copies the official patch notes: patch 2.602 lengthened the flame's reach and retuned its damage.",
+          "supports": ["armament/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/can_target",
+          "note": "The Tank Depot page denies it any way of harming vehicles, in a passage about tank fights; the unit page says most armoured ones are immune but lighter ones take damage. Ground vehicles are listed on the unit page's detail."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Banded from the reach on the unit page, set after patch 2.602, against the rifle reference: it falls just above the edge of short."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No cited page gives the reach of the hull gun; medium is the family default and matches the batch note on tank machine guns."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ground vehicles rests on the Sherman Calliope page of the Company of Heroes Wiki (not cited here), which has the same gun discourage very light vehicles."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page on the unit states its sight; the general figure is the games registry's."
+        },
+        {
+          "path": "on_death",
+          "note": "No cited page says that this tank leaves a wreck. It rests on the Vehicle and Wrecks pages of the Company of Heroes Wiki (not cited here), which have destroyed vehicles leave one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "an obstacle-breaching pattern",
+          "note": "The lowered blade lets the vehicle smash through traps and hedges, opening a path for others, at the cost of speed; no registry pattern covers breaking through terrain."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.m26-pershing",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M26 Pershing",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The third and last unlock of its branch in the Armor Company command tree, then called onto the map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "Called in for manpower alone and no fuel, so its weighted price stays in the middle band, below the Wehrmacht Panther's. One at a time."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "A heavy tank that is still well quicker than rifle infantry, a little slower than a Sherman. It drives through almost any obstacle, tank traps included. Veterancy adds speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "Noticeably bigger than a Sherman, with a massive turret that turns slowly."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "A battle tank, so heavy (armour-class step 4). Far more health than a Sherman and front armour that the wiki puts above every German tank but the King Tiger and Jagdpanther. Sides and rear are much weaker; critical hits can damage the engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight. The cannon reaches a little beyond it."
+      },
+      "armament": [
+        {
+          "name": "M3 90mm Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A big general-purpose gun that reloads about as fast as a Sherman's while hitting much harder. It gets through medium tanks almost surely and heavy ones less often, and is surprisingly accurate against soldiers and weapon teams. Once the 76 mm Sherman upgrade is researched it loads high-velocity shells that pierce far better and suit infantry less."
+        },
+        {
+          "name": "M1919A4 .30 cal (coaxial)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Light machine gun beside the cannon, firing where the turret points; weak and inaccurate beyond point-blank."
+        },
+        {
+          "name": "M1919A4 .30 cal (hull)",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "The same gun in the front of the hull, firing at what is ahead of the tank."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Proposal: the driver drives and fires the cannon and coaxial gun, the gunner works the hull machine gun. A lone player keeps the turret guns."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick front armour and great health let it hold the front and shrug off medium guns."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its large gun kills enemy tanks and is a match for Panthers and Tigers."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its accurate, bursting shells also catch soldiers and weapon teams."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:slow-turret",
+          "why": "The turret swings slowly, so quick enemies can get round it."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Sides and rear are far easier to pierce than the front, even for a heavy armoured car."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one may be on the field, and losing it costs the army its centrepiece."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry squads and groups of tanks that surround it cut through its flanks and rear."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.king-tiger",
+          "why": "Usually destroys it head on. The link stands alone because no wider one is true: it beats the other tanks."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.jagdpanther",
+          "why": "The other vehicle that usually wins a head-on duel; again no wider link holds."
+        },
+        {
+          "ref": "role:siege",
+          "why": "A tempting target: whenever it halts to shoot, artillery and air strikes are aimed at it."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Mines that wreck its engine leave it a sitting target."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Wins one-on-one against the other German tanks, Panthers and Tigers among them; the King Tiger and Jagdpanther are the exceptions."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Picks off soldiers and weapon teams accurately, though too slowly to clear a whole squad at once."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "An infantry escort guards its sides and rear against flankers."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank destroyers flank the enemy while it holds them in front."
+        },
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "The wiki's first choice, with Crocodiles and M8s, for those flank attacks."
+        },
+        {
+          "ref": "role:support",
+          "why": "Engineers repairing it during the fight keep it holding its ground."
+        }
+      ],
+      "memorable": "The one US heavy tank, allowed singly, that anchors an assault and drives through the traps that stop other tanks.",
+      "as_player": "A heavy tank with a slow turret: face your thick front to the threat, line up the big gun early and roll through obstacles. A second player works the hull machine gun. You are the only one on the field, so keep friends on your flanks.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M26_Pershing",
+          "title": "M26 Pershing, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, weapons, veterancy, tactics and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "armour",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), Allied Vehicles, printed page 17",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Role line Tank Killer; calls the gun an antitank gun and says the tank matches Panthers and Tigers well. The pages are pictures; read by eye.",
+          "supports": ["roles", "armament/0", "strengths"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Armor_Company",
+          "title": "Armor Company, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Command tree: the Pershing is the third unlock of its branch, and one may be fielded.",
+          "supports": ["tier", "cost_band"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
+          "title": "Tank Depot, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The 76 mm upgrade also changes the Pershing's shells.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The line Tank Killer is not one of the listed aliases but plainly names a tank hunter; step 4 gives anti-armour too, from the manual naming enemy tanks it matches. The same paragraph adds that the gun falls short of the toughest Axis armour; that is read as a limit against the heaviest tanks, not as a weak point against tanks as a whole."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault at step 4 although the wiki stresses that it needs escorts; it is also described as leading the armoured group."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures rest on the wiki calling the gun general-purpose and able to damage whatever engages it; no page read says outright that it damages buildings."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No cited page gives the reach of the machine guns; medium is the family default and matches the batch note. The same holds for the hull copy."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ground vehicles rests on the Sherman Calliope and Sherman Firefly pages of the Company of Heroes Wiki (not cited here), which have the same light gun affect light vehicles."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The ratio to the rifle squad makes it fast, though the wiki's page on vehicles calls heavy tanks as a group slow."
+        },
+        {
+          "path": "on_death",
+          "note": "No cited page says that this tank leaves a wreck. It rests on the Vehicle and Wrecks pages of the Company of Heroes Wiki (not cited here), which have destroyed vehicles leave one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "m26-pershing"
+    },
+    {
+      "id": "coh1.us.m10-tank-destroyer",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M10 Tank Destroyer",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tank Depot",
+        "basis": "Built at the Tank Depot, the US army's last and dearest production building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 465,
+        "basis": "About two thirds of a Sherman's weighted price, below the medium tanks of the cost anchor."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "fast",
+        "speed_raw": 2.27,
+        "notes": "Clearly quicker than a Sherman and more than twice as fast as rifle infantry; veterancy adds more. Its tight turning lets it run soldiers over more reliably than the Hellcat can."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "Built on the Sherman chassis; its turret is bigger and has no roof."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "The class list names no tank destroyer, so it is compared with the anchor tanks (step 5): about two thirds of their health, armour that stops rifles and machine guns, medium. The wiki says it is about twice as open to anti-tank fire as a Sherman, that the open top does not let flames in, and that mortars do little. Rear hits pierce far more easily and hurt the engine more often."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight."
+      },
+      "armament": [
+        {
+          "name": "M7 3-inch Anti-Tank Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A long armour-piercing gun that fires quickly and accurately from a turret that turns fast. It does about a quarter more damage to most tanks and is sure to pierce from behind. Hardly any blast, so it is poor at hitting soldiers. A bug can sometimes stop it firing."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One gun and nothing else to man."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its gun does extra damage to most tanks and always gets through their rear armour."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to get round a tank, chase one that runs and pull out when things go wrong."
+        },
+        {
+          "ref": "cost:low",
+          "why": "A tank killer that costs much less than the tanks it hunts."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thinner armour and less health than a tank: a few anti-tank hits destroy it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its one gun hardly ever hits infantry, and it carries nothing else against them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank squads and guns wreck it quickly, and it has no answer to the men among them."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.pak-38-50mm-anti-tank-gun",
+          "why": "The anti-tank gun the wiki says needs only a handful of hits to finish it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Head on, one M10 loses to an enemy tank; it has to get round or bring a partner."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "The manual names artillery and mortars as threats to it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Two M10s getting behind a tank that is busy elsewhere usually destroy it quickly."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "On its own it can only hunt smaller vehicles than itself, and it can run down ones that flee."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh1.us.m4-sherman",
+          "why": "The Sherman fights from the front and soaks up fire while the M10 gets behind the enemy."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A tougher tank holding the enemy's attention gives it the flank it needs."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry and machine-gun emplacements keep anti-tank squads off it."
+        }
+      ],
+      "memorable": "A quick, cheap tank hunter with an open turret: helpless against infantry, deadly from behind.",
+      "as_player": "You have one armour-piercing gun and speed: circle round enemy tanks and hit the rear while a teammate holds their attention. Leave as soon as anti-tank squads show up, because you cannot shoot them off.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M10_Tank_Destroyer",
+          "title": "M10 Tank Destroyer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, weapon, veterancy, tactics, comparison with the Hellcat and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), Allied Vehicles, printed page 17",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Role line Tank Killer; built to destroy Axis tanks with an antitank gun, and exposed to artillery and mortars. The pages are pictures; read by eye.",
+          "supports": ["roles", "armament/0", "weaknesses", "countered_by/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
+          "title": "Tank Depot, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The gun's bonus of about a quarter against most tanks, its lack of blast and the thin armour.",
+          "supports": ["tier", "cost_band", "roles/primary", "armour/class", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Copies the official patch notes, among them a cut to its damage against buildings and a longer reach in patch 2.400.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "countered_by/3",
+          "note": "The manual counts artillery and mortars among its dangers; the unit page says mortar bombs trouble it little. The official text is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "None: it has no second weapon or button, it needs other tanks to take the front, so not assault, and medium armour rules out raider."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Slow turret by the rule for the main turret of a large unit on the ground, although the wiki says this turret turns quickly."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The Tank Depot page gives a shorter reach than the unit page, which matches the patch 2.400 increase; both are medium."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crush rests on the unit page's comparison, which says it crushes infantry more reliably than the Hellcat."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page on the unit states its sight; the general figure is the games registry's."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page says nothing about this vehicle's own rear; directional rests on the Penetration page's rule for every vehicle."
+        },
+        {
+          "path": "on_death",
+          "note": "No cited page says that this tank leaves a wreck. It rests on the Vehicle and Wrecks pages of the Company of Heroes Wiki (not cited here), which have destroyed vehicles leave one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "m10-tank-destroyer"
+    },
+    {
+      "id": "coh1.us.m18-hellcat",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "us",
+      "name": "M18 Hellcat",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["assault", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Tank Depot",
+        "basis": "A Tales of Valor reward unit, built at the Tank Depot in place of the M10."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 465,
+        "basis": "The same price as the M10 it replaces, well under the medium tanks of the cost anchor."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Far quicker than a Sherman and faster than the M10, at well over twice the pace of rifle infantry; veterancy adds more. Ambush Lockdown holds it in place."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A turreted, open-topped tank destroyer, a little bulkier to hit than the M10."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Same health and armour as the M10, so medium by the same comparison with the anchor tanks (step 5). It deflects small arms and machine guns. Rear hits pierce far more easily and hurt the engine more often. A critical hit can also kill the bought roof gunner until the tank is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight."
+      },
+      "armament": [
+        {
+          "name": "M1 76mm tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Armour-piercing turret gun with about a quarter extra damage against most tanks, but lighter shots and less penetration than the M10's, so it wants to hit from the side or rear. No blast, so it is poor against soldiers. The first shot from ambush hits much harder."
+        },
+        {
+          "name": "M2HB .50 caliber machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A pintle-mounted heavy machine gun on the turret that gives the tank a real answer to infantry.",
+          "condition": "Bought on the tank with munitions: a gunner is added to man the roof gun.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The stock tank fires one gun; the bought roof gun does not add a seat."
+      },
+      "abilities": [
+        {
+          "name": "Ambush Lockdown",
+          "kind": "deploy",
+          "source": "innate",
+          "patterns": ["cloak", "deploy-siege-mode"],
+          "summary": "Standing still and out of negative cover, the tank camouflages itself; its opening shot then does and pierces about half as much again. It cannot move while hidden. No wait between uses."
+        },
+        {
+          "name": "Hold Fire",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Shown only while in ambush: the crew shoot only when ordered, so the surprise shot is kept for the right target; switch back to let them fire at will."
+        }
+      ],
+      "modes": [
+        {
+          "id": "ambush",
+          "name": "Ambush Lockdown",
+          "via": "deploy-siege-mode",
+          "summary": "Camouflaged and unable to move, with a much stronger first shot."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Fast enough to flank, run down vehicles that flee and reposition at will."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Can vanish where it stands and open with a far harder shot."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its gun does extra damage against most tanks."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The one US tank destroyer that can buy a machine gun against infantry."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin armour and low health for a tank, and a bulkier shape than the M10 that is easier to hit."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "As bought it can do very little to infantry."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While hidden it cannot move at all."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns are a standing danger to it, as to other tanks."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Rocket launchers are among the threats the wiki names."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Mines are among the dangers the wiki names for it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Artillery is one more danger the wiki lists."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "From ambush or from behind, its bonus damage lets it kill enemy tanks."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Chases down and destroys vehicles that try to get away."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh1.us.m4-sherman",
+          "why": "With Shermans it forms a spearhead against tanks and infantry, or hides at the back of their push."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A tough tank in front takes the fire it cannot."
+        },
+        {
+          "ref": "role:support",
+          "why": "Engineers escorting it repair it in the field."
+        }
+      ],
+      "memorable": "A very quick tank destroyer that can disappear where it stands and open with a shot half as strong again.",
+      "as_player": "Race round the flank with your armour-piercing gun, or stop, hide, hold fire and wait for the right tank. Buy the roof gun when infantry start to press you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M18_Hellcat",
+          "title": "M18 Hellcat, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, overview, veterancy, tactics, comparison with the M10 and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "modes",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Depot",
+          "title": "Tank Depot, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The M18 section: the same bonus of about a quarter against most tanks as the M10, no blast, the reach, the camouflage and the machine gun.",
+          "supports": ["tier", "cost_band", "roles/primary", "armament/0", "armour", "mobility", "body"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Copies the official patch notes: patch 2.602 raised its speed, gave its gun the M10's target table and set the ambush bonus.",
+          "supports": ["armament/0", "mobility", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Critical damage to parts such as the engine, repairs, and the wreck a destroyed vehicle leaves.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No official line: anti-armour rests on the Tank Depot page's bonus against most tanks, which meets the threshold of a quarter."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault at step 4: the unit page has it partly fill the Sherman's front-line role, though it also says the tank must be supported."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures rest on patch 2.602 giving this gun the M10's target table (Changelog), the M10's gun being one that damages buildings."
+        },
+        {
+          "path": "armament/0/name",
+          "note": "The infobox calls the gun M1, the unit page's prose M1A1C and the Tank Depot page M1A2."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ground vehicles rests on the M4 Sherman page of the Company of Heroes Wiki (not cited here), where the same heavy gun does reduced damage to vehicles."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No cited page gives the roof gun's reach; medium is the family default."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "No crush: only the M10 page's comparison implies that the Hellcat runs soldiers over."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Hold Fire may be shared by every camouflaged unit of the game; recorded here because it is not on the game-wide list."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page on the unit states its sight; the general figure is the games registry's."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page says nothing about this vehicle's own rear; directional rests on the Penetration page's rule for every vehicle."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "m18-hellcat",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "a hold-fire pattern",
+          "note": "A switch that stops the unit shooting by itself so that it stays hidden until ordered; no registry pattern covers it."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.sherman-firefly",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Sherman Firefly",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "siege"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "Built at the Armor Command Truck, the last British truck, and only after a Cromwell Command Tank has been built."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 750,
+        "basis": "Somewhat dearer than the medium tanks of the cost anchor, though still short of the high band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "A little slower than a US Sherman, still well quicker than rifle infantry. Hull Down, unlocked in the Royal Engineers command tree, lets it anchor."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A Sherman with its cannon swapped for the much longer 17-pounder."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "A Sherman tank, so heavy as a battle tank (armour-class step 4). The same armour as a US Sherman; rear hits pierce far more easily and hurt the engine more often. Hull Down toughens it while it stays put."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as rifle infantry, the game's usual sight. The Tank Crew Commander upgrade lets it see somewhat further, and a Cromwell Command Tank nearby adds more, until it sees about as far as it shoots."
+      },
+      "armament": [
+        {
+          "name": "OQF 17 Pounder",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "A long anti-tank gun that gets through almost any vehicle armour and out-reaches every other tank gun in the game, well past its own sight, so it is best with someone spotting. Slow to reload, more so at close range. Its small blast kills soldiers only with well-placed shots."
+        },
+        {
+          "name": "M1919A4 .30 cal (coaxial)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Light machine gun beside the big gun, firing where the turret points, at infantry and light vehicles."
+        },
+        {
+          "name": "M2 Browning .50 cal (hull)",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "Heavy machine gun in the front of the hull, firing where the hull faces, against soldiers and light vehicles."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Proposal: the driver drives and fires the 17-pounder and coaxial gun, the gunner works the hull heavy machine gun. A lone player keeps the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "source": "commander-power",
+          "patterns": ["deploy-siege-mode"],
+          "summary": "Unlocked by Hull Down in the Royal Engineers command tree; free to use. Over several seconds sandbags rise around the tank: it cannot move until released, but it is better armoured, takes less damage and keeps firing. Releasing it is immediate."
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: cannot move, has tougher armour and takes less damage, still fires."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Every destroyed vehicle in this game leaves a wreck on the field, which some armies can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its 17-pounder can get through even a King Tiger's front and destroys tanks in few shots."
+        },
+        {
+          "ref": "range:long",
+          "why": "Out-reaches the other tank guns, so it can hit armour that cannot answer."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Sherman armour lets it hold the centre of an attack and take fire."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Hull Down turns it into a tough anti-tank emplacement wherever it is needed."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "Sides and rear are much thinner than the front."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its slow reload and small blast leave the big gun poor against infantry."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "As bought it sees less far than it shoots and needs others to spot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:rockets",
+          "why": "Panzerschreck squads, the wiki's biggest threat to it: its gun can hardly hurt them and a few hits kill it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns pierce its front without much trouble."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Sitting still to snipe, above all hulled down, invites artillery."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its gun pierces nearly any German tank; the wiki has two Fireflies that keep their distance beating any mix of them."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Destroys almost anything with armour that comes into reach, often before it can reply."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Shells emplacements from far off when it has a spotter."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "A Cromwell Command Tank nearby speeds its reload and lengthens its reach and sight."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-command-tank",
+          "why": "The unit that gives that aura, and that has to be built before any Firefly."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-tank",
+          "why": "Cromwells sweep round the flanks while the Firefly holds the middle from a little way back."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast tanks flank what the Firefly keeps busy."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry or a Churchill Crocodile keeps enemy infantry off it."
+        },
+        {
+          "ref": "unit:coh1.british.churchill-crocodile",
+          "why": "Named by the wiki to guard the ground where the Firefly fights."
+        }
+      ],
+      "memorable": "A Sherman carrying a huge anti-tank gun that can pick off German armour from beyond its reach.",
+      "as_player": "You drive and snipe with the long gun, leaning on teammates to spot, and dig in hull down to hold a line. A second player works the hull heavy machine gun. Reloading is slow, so make each shell count.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sherman_Firefly",
+          "title": "Sherman Firefly, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Infobox, weapons, ability, upgrade, Cromwell Command Tank support, tactics and weakness sections.",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "sensors",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam), British units, printed page 11",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Opposing Fronts manual",
+          "note": "Role line Anti-tank; lists the 17-pounder and the Tank Crew Commander upgrade. The pages are pictures; read by eye.",
+          "supports": ["roles/primary", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The Hull Down unlock: a toggle for British tanks that trades movement for protection.",
+          "supports": ["abilities/0", "modes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "The rule for every vehicle: shots from the rear half get a multiplier to pierce, and shots that fail to pierce bounce or do little.",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "version": "Version 2.700",
+          "note": "Critical damage to parts such as the engine, repairs, and the wreck a destroyed vehicle leaves.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Siege because the wiki has it bombard distant targets that spotters show it; the manual's line is anti-tank only. Anti-infantry comes from the hull heavy machine gun, which does half as much again to basic infantry in the table on the Infantry Type page of the Company of Heroes Wiki (not cited here)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Long, not off-screen: it is a gun fired straight at its target, as the batch note treats anti-tank guns, although the wiki describes it firing beyond its sight with spotters."
+        },
+        {
+          "path": "armament/2/name",
+          "note": "The unit page's infobox and introduction of the weapons give a .50 calibre gun on the hull, while its machine-gun section describes two of the lighter guns.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "Suppress is left off this gun and the coaxial one: this page says the machine guns suppress, while the wiki's M4 Sherman and M8 pages call the same guns very weak at it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "No page read says the machine guns damage buildings; the unit page names infantry and light vehicles."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No cited page gives the reach of the machine guns; medium is the family default and matches the batch note. The same holds for the hull gun."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wiki's cooldown matches the time the sandbags take to go up; banded as given."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures rest on the unit page having it shell emplacements; no page read gives its effect on base buildings."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-tanks",
+      "lineage": "sherman-firefly"
+    }
+  ]
+}

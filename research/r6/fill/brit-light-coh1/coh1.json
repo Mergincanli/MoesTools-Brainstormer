@@ -1,0 +1,2065 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.british.headquarters-command-truck",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Headquarters Command Truck",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["logistics"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Headquarters Command Truck",
+        "basis": "The army starts each match with one. It is the headquarters itself, so no tech step comes before it."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "The first one is free. A replacement, called through a Company Commander button, costs manpower only, about two thirds of the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Drives at the pace of rifle infantry, a little over half as fast as a Sherman, and cannot move while set up. It breaks through low walls and hedges but cannot run people over. The Speed Governors upgrade makes it much more than twice as quick, and the Royal Engineers power Improved Command Vehicles adds more speed."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A British army lorry with a short, blunt nose and a tall closed box body for the command post."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Light by the kind rule, though the wiki puts its armour near that of a heavy tank and its health well above a medium tank. Hits can damage the engine, and rear hits get through more easily. It is tougher set up than on the road, and the Improved Command Vehicles power lowers the damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No page gives the truck its own sight figure; it is taken to see as far as most units. A patch gave the British trucks a small radius for spotting camouflaged enemies."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, sets up and orders the units. No riders."
+      },
+      "abilities": [
+        {
+          "name": "Set Up / Become Mobile",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Parks in friendly territory and digs in, which takes several seconds and costs nothing. Its sector becomes the British headquarters territory, the truck can train and refill, takes less damage and raises the sector output, and retreating squads head for it. Packing up takes as long; on the road the army has no headquarters territory, so captured points stop paying until it digs in again. While it is dug in, the enemy cannot capture its sector. The Secured Resourcing upgrade raises the sector bonus on one truck at a time.",
+          "patterns": ["unpack-into-base", "deploy-siege-mode", "generate-income"]
+        },
+        {
+          "name": "Unit production",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Only while set up: buys Infantry Sections, Lieutenants and Bren Carriers, calls in the Field Support Truck once a Lieutenant is fielded and the Armor Command Truck once a Captain is. Each is paid from the team resources and takes a while to arrive.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Reinforce Squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While set up, nearby infantry squads can buy back fallen members, for a price and wait set by the squad. It replaces the dead and does not heal the wounded.",
+          "patterns": ["reinforce-squad"]
+        },
+        {
+          "name": "Improved Command Vehicles",
+          "kind": "passive",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers unlock of this name, the truck brings in a small, steady amount of munitions for as long as it lives, even on the road, and raises the population cap of its army. The same unlock makes it quicker, harder to hurt and faster at its work.",
+          "patterns": ["earn-while-active", "raise-team-cap"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "set-up",
+          "name": "Set Up",
+          "via": "deploy-siege-mode",
+          "target": "structure",
+          "summary": "Dug in and treated as a building: it cannot move, takes less damage, earns extra resources in its sector, trains units and refills squads."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Only one can be on the field. If it is lost, another can be called in for a price through a Company Commander button."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "The headquarters drives: dig it in near the fighting and squads and carriers come out right there."
+        },
+        {
+          "ref": "pattern:generate-income",
+          "why": "Set up in a sector with a resource point, it raises what that sector earns."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Squads next to it refill their ranks without a long walk home."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in, it is a hard building to knock down."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:vehicle",
+          "why": "It has no weapon of any kind, so it cannot answer whatever reaches it."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While mobile it is far easier to hurt, cannot train or refill, and leaves the army without income from captured points."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Once dug in it stays put, so artillery can shell it; players are told to set it up where shells cannot reach."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A patch raised the penetration of German assault guns against the British trucks, and piercing fire is what gets through."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads retreat to it and refill beside it, so a line built around it stays manned."
+        }
+      ],
+      "memorable": "A lorry that is the whole headquarters: the British base is wherever it digs in.",
+      "as_player": "Dig in behind your line and buy squads and carriers there for the team. Pack up early once the enemy finds you: you cannot shoot, so your teammates are your guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Headquarters_Command_Truck",
+          "title": "Headquarters Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "abilities",
+            "modes",
+            "on_death/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 8: a short description under the mobile trucks. The pages are pictures and were read by eye.",
+          "supports": ["roles/primary", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. Patch 2.201 camouflage radius; patch 2.300 no refilling while mobile; assault guns tuned against British trucks.",
+          "supports": ["sensors/notes", "countered_by", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Command_Truck",
+          "title": "Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Short overview of the three trucks; its trivia compares them with Chevrolet gun tractors.",
+          "supports": ["body/plan", "mobility/base", "armour/notes", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "General vehicle rules: wrecks and damaged engines.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual describes the truck but gives it no Role line, so the steps start with the unarmed rule: its main button turns it into a building that trains soldiers, which is engineer."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional and penetration-check follow the registry table for the British trucks; their pages say nothing about a weaker rear. The rear multiplier every weapon has is described on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Generate-income stands for the extra resources a set-up truck brings in, although it does so by raising what its sector pays, and the point in that sector decides which resource."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The effects of the Improved Command Vehicles power are from https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support and the health of a medium tank from https://companyofheroes.fandom.com/wiki/M4_Sherman (both read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The artillery advice is about keeping the set-up truck safe. The assault guns come from a patch note that raised their penetration against British emplacements and trucks."
+        },
+        {
+          "path": "tier/band",
+          "note": "Read as the first band because it is the headquarters and free at the start."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price is what a replacement costs; the starting truck costs nothing."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read states in words that it rolls on wheels; this rests on the lorry pictures and on the comparison with a wheeled gun tractor."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The band rests on the sight most units share (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited); no figure is given for this truck."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The patch note on a small camouflage radius is read as ordinary close-range spotting rather than the detector trait; the registry list of detectors leaves the trucks out."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support, and for the munitions also on https://companyofheroes.fandom.com/wiki/Resources (both read, not cited)."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page describes the body in words; it rests on the picture in the manual and on the wiki pictures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "atypical": [
+        {
+          "path": "armour/models",
+          "rule": "armour-models:penetration-check allowed.armour-classes light",
+          "note": "The truck is light by the kind rule, but the game resolves hits on it by penetration like any other vehicle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "box-bodied lorry",
+          "note": "A lorry with an office body carries no riders and no turret; the troop carrier is only the nearest closed shape."
+        },
+        {
+          "path": "armour/class",
+          "used": "light",
+          "note": "Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "logistics",
+          "wanted": "support",
+          "note": "It refills squads, which reads as support, but the refill pattern does not meet what support requires."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.field-support-truck",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Field Support Truck",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["logistics"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Called from the headquarters truck once a Lieutenant is in the field: one step past the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 275,
+        "basis": "Manpower and a little fuel, under half the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Drives at the pace of rifle infantry, a little over half as fast as a Sherman, and cannot move while set up. It breaks through low walls and hedges but cannot run people over. The Speed Governors upgrade makes it much more than twice as quick, and the Royal Engineers power Improved Command Vehicles adds more speed."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A British army lorry with a tall closed box body."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Light by the kind rule, though the wiki puts its armour near that of a heavy tank; its health is above a medium tank but below the headquarters truck. Hits can damage the engine, and rear hits get through more easily. It is tougher set up than on the road, and the Improved Command Vehicles power lowers the damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A patch tuned the sight radius of this truck without giving the value. The British trucks also got a small radius for spotting camouflaged enemies."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, sets up and orders the units. No riders."
+      },
+      "abilities": [
+        {
+          "name": "Set Up / Become Mobile",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Parks in friendly territory and digs in, which takes several seconds and costs nothing. It can then train and refill, takes less damage and raises what its sector earns. Packing up takes as long, and nothing is trained or refilled on the road. While it is dug in, the enemy cannot capture its sector. The Secured Resourcing upgrade raises the sector bonus on one truck at a time.",
+          "patterns": ["unpack-into-base", "deploy-siege-mode", "generate-income"]
+        },
+        {
+          "name": "Unit production",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Only while set up: trains Sappers and the Captain, and once a Captain is fielded, the Stuart Light Tank. Each is paid from the team resources and takes a while to arrive.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Reinforce Squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While set up, nearby infantry squads can buy back fallen members, for a price and wait set by the squad. It replaces the dead and does not heal the wounded.",
+          "patterns": ["reinforce-squad"]
+        },
+        {
+          "name": "Improved Command Vehicles",
+          "kind": "passive",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers unlock of this name, the truck brings in a small, steady amount of munitions for as long as it lives, even on the road, and raises the population cap of its army. The same unlock makes it quicker, harder to hurt and faster at its work.",
+          "patterns": ["earn-while-active", "raise-team-cap"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "set-up",
+          "name": "Set Up",
+          "via": "deploy-siege-mode",
+          "target": "structure",
+          "summary": "Dug in and treated as a building: it cannot move, takes less damage, earns extra resources in its sector, trains units and refills squads."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Only one can be on the field. If it is lost, the headquarters truck can call in another."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "Sappers, the Captain and the Stuart come out wherever it is set up."
+        },
+        {
+          "ref": "pattern:generate-income",
+          "why": "Set up in a sector with a resource point, it raises what that sector earns."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "It refills squads near it, so it doubles as a forward rally point."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in, it takes a lot of punishment for a support vehicle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:vehicle",
+          "why": "It has no weapon of any kind and relies on others for protection."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While mobile it is far easier to hurt and can neither train nor refill."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Once dug in it stays put, so artillery can shell it; players are told to set it up where shells cannot reach."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A patch raised the penetration of German assault guns against the British trucks, and piercing fire is what gets through."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads near the front refill beside it instead of walking back."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "A Captain standing in its sector toughens whatever units and works are there."
+        }
+      ],
+      "memorable": "The support lorry that the Sappers, the Captain and the first British tank come from.",
+      "as_player": "Dig in near the line and send out Sappers to fortify it; once a Captain is out, buy a Stuart. Move up with the front and keep friends close, since you cannot shoot.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Field_Support_Truck",
+          "title": "Field Support Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "abilities",
+            "modes",
+            "on_death/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 8: a short description under the mobile trucks. The pages are pictures and were read by eye.",
+          "supports": ["roles/primary", "tier", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. Patch 2.201 sight radius and camouflage radius; patch 2.300 no refilling while mobile; assault guns tuned against British trucks.",
+          "supports": ["sensors/notes", "countered_by", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Headquarters_Command_Truck",
+          "title": "Headquarters Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its production list gives the price and the Lieutenant requirement of this truck.",
+          "supports": ["tier", "cost_band", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "General vehicle rules: wrecks and damaged engines.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual describes the truck but gives it no Role line, so the steps start with the unarmed rule: its main button turns it into a building that trains soldiers, which is engineer."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional and penetration-check follow the registry table for the British trucks; their pages say nothing about a weaker rear. The rear multiplier every weapon has is described on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Generate-income stands for the extra resources a set-up truck brings in, although it does so by raising what its sector pays, and the point in that sector decides which resource."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The effects of the Improved Command Vehicles power are from https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support and the health of a medium tank from https://companyofheroes.fandom.com/wiki/M4_Sherman (both read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The artillery advice is about keeping the set-up truck safe. The assault guns come from a patch note that raised their penetration against British emplacements and trucks."
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read states in words that it rolls on wheels; this rests on the lorry pictures and on the comparison with a wheeled gun tractor at https://companyofheroes.fandom.com/wiki/Command_Truck (read, not cited)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "A patch changed its sight radius and no page gives the new value; most units share one sight (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited), and that is taken."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The small camouflage radius is read as ordinary close-range spotting rather than the detector trait."
+        },
+        {
+          "path": "combos",
+          "note": "The Captain aura is described for units and emplacements in his sector; applying it to the truck is reasoned."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support, and for the munitions also on https://companyofheroes.fandom.com/wiki/Resources (both read, not cited)."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That the enemy cannot capture the sector of a set-up truck is on https://companyofheroes.fandom.com/wiki/Command_Truck (read, not cited)."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page describes the body in words; it rests on the picture in the manual and on the wiki pictures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "atypical": [
+        {
+          "path": "armour/models",
+          "rule": "armour-models:penetration-check allowed.armour-classes light",
+          "note": "The truck is light by the kind rule, but the game resolves hits on it by penetration like any other vehicle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "box-bodied lorry",
+          "note": "A lorry with an office body carries no riders and no turret; the troop carrier is only the nearest closed shape."
+        },
+        {
+          "path": "armour/class",
+          "used": "light",
+          "note": "Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "logistics",
+          "wanted": "support",
+          "note": "It refills squads, which reads as support, but the refill pattern does not meet what support requires."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.armor-command-truck",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Armor Command Truck",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["logistics"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "Needs a Captain in the field, who comes from the support truck that itself needs a Lieutenant. It is the last and top production vehicle of the army."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Manpower and a fair amount of fuel, about two thirds of the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Drives at the pace of rifle infantry, a little over half as fast as a Sherman, and cannot move while set up. It breaks through low walls and hedges but cannot run people over. The Speed Governors upgrade makes it much more than twice as quick, and the Royal Engineers power Improved Command Vehicles adds more speed."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A British army lorry with a tall closed box body; the wiki says its model differs from the other two trucks."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Light by the kind rule, though the wiki puts its armour near that of a heavy tank; its health is above a medium tank but below the headquarters truck. Hits can damage the engine, and rear hits get through more easily. It is tougher set up than on the road, and the Improved Command Vehicles power lowers the damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A patch tuned the sight radius of this truck without giving the value. The British trucks also got a small radius for spotting camouflaged enemies."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, sets up and orders the units. No riders."
+      },
+      "abilities": [
+        {
+          "name": "Set Up / Become Mobile",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Parks in friendly territory and digs in, which takes several seconds and costs nothing. It can then build and refill, takes less damage and raises what its sector earns. Packing up takes as long, and nothing is built or refilled on the road. While it is dug in, the enemy cannot capture its sector. The Secured Resourcing upgrade raises the sector bonus on one truck at a time.",
+          "patterns": ["unpack-into-base", "deploy-siege-mode", "generate-income"]
+        },
+        {
+          "name": "Unit production",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Only while set up: builds the Cromwell and the Cromwell Command Tank, and once a Command Tank is out, the Sherman Firefly. With Tales of Valor picks, the Staghound replaces the Command Tank and the Kangaroo replaces the Cromwell.",
+          "patterns": ["produce-unit-in-field"]
+        },
+        {
+          "name": "Reinforce Squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While set up, nearby infantry squads can buy back fallen members, for a price and wait set by the squad. It replaces the dead and does not heal the wounded.",
+          "patterns": ["reinforce-squad"]
+        },
+        {
+          "name": "Improved Command Vehicles",
+          "kind": "passive",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers unlock of this name, the truck brings in a small, steady amount of munitions for as long as it lives, even on the road, and raises the population cap of its army. The same unlock makes it quicker, harder to hurt and faster at its work.",
+          "patterns": ["earn-while-active", "raise-team-cap"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "set-up",
+          "name": "Set Up",
+          "via": "deploy-siege-mode",
+          "target": "structure",
+          "summary": "Dug in and treated as a building: it cannot move, takes less damage, earns extra resources in its sector, trains units and refills squads."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Only one can be on the field. If it is lost, the headquarters truck can call in another."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:produce-unit-in-field",
+          "why": "The army tanks roll out wherever it is set up, even close behind the front."
+        },
+        {
+          "ref": "pattern:generate-income",
+          "why": "Set up in a sector with a resource point, it raises what that sector earns."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "It refills squads near it, so it doubles as a forward rally point."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in, it takes a lot of punishment for a support vehicle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:vehicle",
+          "why": "It has no weapon of any kind; without tanks around it, it is helpless."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While mobile it is far easier to hurt and can neither build nor refill."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Once dug in it stays put, so artillery can shell it; players are told to set it up where shells cannot reach."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A patch raised the penetration of German assault guns against the British trucks, and piercing fire is what gets through."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads near the front refill beside it instead of walking back."
+        }
+      ],
+      "memorable": "The truck the British tanks come from, parked wherever the player wants the armour to start.",
+      "as_player": "Dig in a little behind the front and build tanks there for the team. Keep someone between you and the enemy, and drive off when shells find you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Armor_Command_Truck",
+          "title": "Armor Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "abilities",
+            "modes",
+            "on_death/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 8: a short description under the mobile trucks. The pages are pictures and were read by eye.",
+          "supports": ["roles/primary", "tier", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. Patch 2.201 sight radius and camouflage radius; patch 2.300 no refilling while mobile; assault guns tuned against British trucks.",
+          "supports": ["sensors/notes", "countered_by", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Headquarters_Command_Truck",
+          "title": "Headquarters Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its production list gives the price and the Captain requirement of this truck.",
+          "supports": ["tier", "cost_band"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "General vehicle rules: wrecks and damaged engines.",
+          "supports": ["armour/models", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual describes the truck but gives it no Role line, so the steps start with the unarmed rule: its main button turns it into a building that trains soldiers, which is engineer."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional and penetration-check follow the registry table for the British trucks; their pages say nothing about a weaker rear. The rear multiplier every weapon has is described on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Generate-income stands for the extra resources a set-up truck brings in, although it does so by raising what its sector pays, and the point in that sector decides which resource."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The effects of the Improved Command Vehicles power are from https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support and the health of a medium tank from https://companyofheroes.fandom.com/wiki/M4_Sherman (both read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The artillery advice is about keeping the set-up truck safe. The assault guns come from a patch note that raised their penetration against British emplacements and trucks."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The overview text of the truck page gives a lower fuel price than its infobox and the headquarters truck page. The higher figure is used; the band is the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "No page read states in words that it rolls on wheels; this rests on the lorry picture."
+        },
+        {
+          "path": "body/notes",
+          "note": "The remark that its model differs from the other trucks is on https://companyofheroes.fandom.com/wiki/Command_Truck (read, not cited)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "A patch changed its sight radius and no page gives the new value; most units share one sight (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited), and that is taken."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The small camouflage radius is read as ordinary close-range spotting rather than the detector trait."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support, and for the munitions also on https://companyofheroes.fandom.com/wiki/Resources (both read, not cited)."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "That the enemy cannot capture the sector of a set-up truck is on https://companyofheroes.fandom.com/wiki/Command_Truck (read, not cited)."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page describes the body in words; it rests on the picture in the manual and on the wiki pictures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "atypical": [
+        {
+          "path": "armour/models",
+          "rule": "armour-models:penetration-check allowed.armour-classes light",
+          "note": "The truck is light by the kind rule, but the game resolves hits on it by penetration like any other vehicle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "box-bodied lorry",
+          "note": "A lorry with an office body carries no riders and no turret; the troop carrier is only the nearest closed shape."
+        },
+        {
+          "path": "armour/class",
+          "used": "light",
+          "note": "Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "logistics",
+          "wanted": "support",
+          "note": "It refills squads, which reads as support, but the refill pattern does not meet what support requires."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.bren-carrier",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Bren Carrier",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Headquarters Command Truck",
+        "basis": "Built at the headquarters truck from the start, with nothing required."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 310,
+        "basis": "Manpower and a little fuel, about half the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Far quicker than infantry and about a quarter faster than a Sherman. While it repairs itself it crawls at around a third of that pace."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A small open-topped tracked box with the gun in the front plate and the riders in the back."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["crew-casualties", "penetration-check", "zonal"],
+        "notes": "Medium by the kind rule, although the wiki labels it light and says small arms damage it; its health is about a third of a medium tank. Rear hits get through more easily (directional is left off at the limit of three models). Hits can damage the engine, and riders can be hurt while it still drives. The MMG upgrade adds a little health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "Mk.II Bren light machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A magazine-fed light machine gun set in the front of the hull, firing only where the carrier points. It kills infantry and can finish small unarmoured vehicles. The MMG upgrade moves it to a pintle on top, where it swings wider but aims worse."
+        },
+        {
+          "name": "Vickers medium machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["suppress"],
+          "patterns": ["upgrade-in-field"],
+          "condition": "Once the MMG Carrier upgrade is bought with munitions.",
+          "summary": "A heavier gun that takes the front mounting from the Bren, with a narrow forward arc. It pins infantry and can harm thin-skinned vehicles such as scout cars."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "The driver fires the front gun. The one seat takes a squad or an officer of up to six men; four of them show in the back and shoot. From inside they cannot use most of their own abilities, but a squad with Bren guns can still button a vehicle, and officers keep their command bonus. The MMG upgrade removes the seat for good."
+      },
+      "abilities": [
+        {
+          "name": "Transport infantry",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Carries one squad or officer, who fire their own weapons from the open back, cannot be suppressed and are harder to hurt. The MMG upgrade ends this.",
+          "patterns": ["passenger-sets-weapon"]
+        },
+        {
+          "name": "Bren Carrier Self Repair",
+          "kind": "active",
+          "source": "innate",
+          "summary": "For munitions it mends most of its health over a short while. It crawls and holds fire meanwhile, works only when empty, lets nobody board and cannot be called off.",
+          "patterns": ["heal-self"]
+        },
+        {
+          "name": "Button Enemy Vehicle",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "For munitions, a Bren volley at one enemy vehicle forces its crew under the hatches: it barely moves and cannot shoot for a while. Lost with the MMG upgrade.",
+          "patterns": ["disable-machine"]
+        },
+        {
+          "name": "Armor Piercing Burst",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "upgrade",
+          "summary": "Only on the MMG Carrier: for a while the Vickers fires rounds that get through light and medium vehicle armour, though they do modest harm. Paid with munitions.",
+          "patterns": ["overclock-self", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck", "bail-out"],
+        "basis": "in-game",
+        "notes": "About three in four of the riders climb out of the wreck; the others die with the carrier. A lone officer aboard is easily lost."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to rush a squad or an officer to a weak spot, or round behind the enemy."
+        },
+        {
+          "ref": "passengers:1",
+          "why": "A squad aboard keeps shooting while the carrier drives, adding a lot of fire."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Buttoning stops an enemy vehicle from moving or shooting, to hold it for friends or to get away."
+        },
+        {
+          "ref": "pattern:heal-self",
+          "why": "It can mend itself far from any Sapper."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "It can be on the field in the first minutes."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plates are thin and its health low: even rifle fire hurts it, and anti-tank fire kills it fast."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "Riders in the open back can be hit, and some die if it is destroyed."
+        },
+        {
+          "ref": "mount:body-aim",
+          "why": "The front gun only fires ahead, so the carrier has to turn toward its target."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-vehicle teams and emplacements destroy it very quickly."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Unlike a tank it takes damage from ordinary infantry fire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine gun fights off small infantry units, best from the side or rear."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "It can finish small unarmoured vehicles, and buttoning stops them running."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "A Lieutenant or Captain riding aboard keeps giving a bonus, and the carrier takes it where the line needs it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads aboard reach a flank fast and shoot on the way."
+        }
+      ],
+      "memorable": "A little open carrier that races a squad around the field while they shoot from the back, and can swap the seat for a heavy machine gun.",
+      "as_player": "Drive fast, take a squad aboard and pick on soft targets from the side; button a vehicle to hold it for your team. Repair out of sight, or buy the heavy gun and give up the seat.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Bren_Carrier",
+          "title": "Bren Carrier, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 10: Role Transport, the Bren gun, the MMG upgrade and the piercing burst.",
+          "supports": ["roles/primary", "armament/0", "abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Section",
+          "title": "Infantry Section, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The same Bren gun and the same button on the Infantry Section.",
+          "supports": ["armament/0/traits", "uncertain"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. Button added with the MMG burst taking its place; no repair while loaded and no boarding during repair (patch 2.602).",
+          "supports": ["abilities/1", "abilities/2", "abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry",
+          "title": "Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle transports: riders can survive a destroyed transport and fight on foot.",
+          "supports": ["on_death/outcomes", "crew/passengers"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual Role line says Transport, which a one-seat carrier cannot be. No later step names a job before the generalist one, and medium armour makes that assault rather than raider."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler comes from the button. Anti-infantry rests on reading the Bren as doing little to vehicles, since the wiki says the Vickers is much better against them. The piercing burst would give anti-armour but ranks third."
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional would be a fourth model and is left out. The rear rule is on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "The pages call the gun magazine-fed but not that it reloads every few bursts, so it is taken as a machine gun."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The carrier page says the Bren is good at suppressing infantry; the Infantry Section page says it is not very good at it. Suppress is left off.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "Disable-machine is described as an electric or EMP effect; buttoning gives the same play, a stopped vehicle that cannot fire, so it is linked."
+        },
+        {
+          "path": "abilities/3/cooldown",
+          "note": "The infobox gives the burst a cooldown, while the section on the ability says it has none. The infobox is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3/patterns",
+          "note": "A timed special ammunition is read as a boost of the gun; it could also be read as a swap to another weapon."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The Vickers is said to outreach the sight of the carrier a little; the band rests on the sight most units share (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited)."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general vehicle rule (https://companyofheroes.fandom.com/wiki/Vehicle, read, not cited)."
+        },
+        {
+          "path": "counters",
+          "note": "The line on small vehicles joins the Bren page saying it can destroy small vehicles with its advice to use the button against light ones that try to escape."
+        },
+        {
+          "path": "crew/notes",
+          "sources_disagree": true,
+          "note": "The carrier page says riders cannot use their abilities, with buttoning as an exception that the Infantry Section page confirms; https://companyofheroes.fandom.com/wiki/Headquarters_Command_Truck (read, not cited) says they can use whatever they have. The carrier page is followed."
+        },
+        {
+          "path": "tier/band",
+          "sources_disagree": true,
+          "note": "The carrier page and the headquarters truck page ask for nothing first; one section of https://companyofheroes.fandom.com/wiki/British (read, not cited) says a Lieutenant is needed, while another has the carrier ready at the start. No requirement is taken."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:open-mount allowed.aim-models body-aim",
+          "note": "An open tracked carrier whose main gun is fixed in the hull front, so the whole vehicle turns to aim it."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "transport",
+          "note": "The game and the manual treat it as a troop carrier, but it has only one seat."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "disable-machine",
+          "wanted": "pin a vehicle with gunfire",
+          "note": "No pattern is for gunfire that forces a crew to shut their hatches."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.kangaroo-carrier",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "british",
+      "name": "Kangaroo Carrier",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "A Tales of Valor reward picked before the match in place of the Cromwell, and built at the same truck."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 435,
+        "basis": "Manpower and fuel, about two thirds of the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 1.95,
+        "notes": "A touch faster than a Sherman. With the Royal Engineers unlock Hull Down it can dig in and then cannot move until released."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "large",
+        "notes": "A tank hull without a turret, with an open-topped troop compartment and one machine gun at the front."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by the kind rule. Infantry small arms cannot get through, nor can the guns of a few light vehicles, and it has nearly the health of a medium tank. Rear hits get through more easily and hits can damage the engine. Hull Down adds armour and lowers damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": ".30 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A single machine gun in the front of the hull, the only weapon the carrier has of its own."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 4,
+          "kind": "passenger-firing"
+        },
+        "notes": "The driver fires the front gun. Four squad places hold up to fifteen men, and only six of them can fire from the top."
+      },
+      "abilities": [
+        {
+          "name": "Transport infantry",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Carries up to four squads; up to six of the men shoot their own weapons over the open top while the rest ride along.",
+          "patterns": ["passenger-sets-weapon"]
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers unlock Hull Down: sandbags and extra plates go up round the hull over several seconds; it stands still with more armour and takes less damage until released, which is instant. Free to use.",
+          "patterns": ["deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down",
+          "via": "deploy-siege-mode",
+          "summary": "Dug into sandbags: immobile, better armoured and hurt less."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck", "bail-out"],
+        "basis": "in-game",
+        "notes": "Riders can survive the wreck and get out; no page gives the odds for this carrier."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:4",
+          "why": "It hauls four squads, more than any other infantry carrier in the game."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Small arms and a few light vehicle guns cannot hurt it, unlike other carriers."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It keeps up with the medium tanks and then some."
+        },
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Its riders shoot from the top, so what they carry decides what it can hurt."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "One front machine gun is all it has of its own, so empty it does little harm."
+        },
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Only six riders can shoot, so a full load does not add all its guns."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its plating stops only small arms and lesser vehicle guns, so anti-tank weapons are the answer."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tank guns are built to go through far thicker armour than this."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its front machine gun cuts down soldiers in its way."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "PIAT squads aboard give it anti-tank fire from the top."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It brings up to four squads to the front under armour, to fire from inside or get out and fight."
+        }
+      ],
+      "memorable": "A turretless tank that hauls four squads and lets six of the riders shoot from the open top.",
+      "as_player": "Load your friends and drive them into the fight while they shoot over the sides and you point the front gun. Dig in where a strongpoint is wanted, and stay away from anti-tank guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Kangaroo_Carrier",
+          "title": "Kangaroo Carrier, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Armor_Command_Truck",
+          "title": "Armor Command Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Lists the Kangaroo as an open-topped carrier that replaces the Cromwell.",
+          "supports": ["tier", "cost_band", "body"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. Patch 2.602 raised its price and build time and lowered its health and speed to the figures used.",
+          "supports": ["cost_band", "mobility/speed"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The Hull Down unlock.",
+          "supports": ["abilities/1", "modes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry",
+          "title": "Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle transports: riders can survive a destroyed transport and fight on foot.",
+          "supports": ["on_death/outcomes"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No manual covers Tales of Valor, so there is no Role line; every description gives its job as carrying infantry, which is read as transport."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on reading the gun as the usual vehicle .30 cal, which https://companyofheroes.fandom.com/wiki/M4_Sherman (read, not cited) says can reliably damage only infantry. Assault comes from the medium armour and medium reach."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No reach is given for this gun; the family default is taken."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page says whether this gun suppresses, so the trait is left off."
+        },
+        {
+          "path": "armour/models",
+          "note": "The page says nothing about its rear; directional follows the registry table, with the rear rule on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No figure for the carrier; most units share one sight (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited)."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The Royal Engineers page speaks of British tanks; the carrier page itself lists Hull Down."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The figure is labelled a cooldown, though it matches the time the digging takes."
+        },
+        {
+          "path": "lineage",
+          "note": "A later game of the series has a Priest Kangaroo Carrier for another army; the name and the job are nearly the same, so one shared id is used."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "Bail-out follows the general rule for destroyed transports; the wreck rests on https://companyofheroes.fandom.com/wiki/Vehicle (read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from what the page says its armour can resist."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the front machine gun; the riders do their own harm."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "lineage": "kangaroo-carrier",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "note": "The compartment is open on top and some riders lean out to fire, which sits between a closed troop carrier and an open mount."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.stuart-light-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Stuart Light Tank",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["anti-infantry", "anti-armour"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Built at the Field Support Truck once a Captain is in the field."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 415,
+        "basis": "Manpower and fuel, nearly two thirds of the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Quick for a tank, nearly a fifth faster than a Sherman, though slower than the Tetrarch. With the Hull Down unlock it can dig in and stay put."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A light tank with its gun in a turret and a machine gun in the front plate."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium as a light tank, although the wiki labels it light. Small arms and even heavy machine guns do next to nothing. The rear is thinner and open to light autocannons. Hits can damage the engine or knock out the gun. Hull Down adds armour and lowers damage."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The Tank Crew Commander upgrade lets it see further than most units."
+      },
+      "armament": [
+        {
+          "name": "M6 37mm Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["splash"],
+          "summary": "A light anti-tank gun in the turret. It wrecks half-tracks and other light vehicles and can get through the rear of a tank, not the front of a medium one. Its shell bursts over a small circle and does little to soldiers."
+        },
+        {
+          "name": "M1919A4 coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Fires beside the main gun at whatever the turret points at; meant for infantry."
+        },
+        {
+          "name": "Besa 7.92mm hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A second machine gun in the front of the hull that fires only ahead of the tank."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver moves and fires the turret gun with its coaxial machine gun; the gunner works the hull gun. Alone, the player keeps the turret weapons."
+      },
+      "abilities": [
+        {
+          "name": "Fire Canister Round",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "For munitions the main gun fires a shell of pellets at an enemy squad, from somewhat closer than its normal reach. Soldiers near the aim point die at once, even inside buildings; light vehicles are scratched, armour and buildings are untouched.",
+          "patterns": ["fire-power-shot"]
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers unlock Hull Down: sandbags go up round the tank over several seconds. It cannot move but can keep firing, with more armour and less damage taken, until released, which is instant. Free to use.",
+          "patterns": ["deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down",
+          "via": "deploy-siege-mode",
+          "summary": "Dug into sandbags: immobile, better armoured and hurt less, still firing; the hull gun covers only straight ahead."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "It can dash along the line to a threatened sector, or slip in behind the enemy."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "The canister shell wipes out a bunched squad or a weapon crew in an instant."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its gun makes short work of half-tracks and other light vehicles."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Rifle and machine-gun fire barely marks it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The little gun cannot get through the front of a medium or heavy tank."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its thinner rear can be hurt even by light autocannons."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Many German anti-tank weapons destroy it almost at once, even through its front plate."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tanks damage it badly while its gun cannot pierce their fronts."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "A rapid-firing light cannon can hurt it from behind."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Canister and machine guns kill soldiers, garrisons and weapon crews among them."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its shells finish off a half-track or an armoured car very fast."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its speed lets it hunt the mortars and rocket half-tracks that shell the line."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:engineer",
+          "why": "It holds off vehicles while the Sappers are still building the defences."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "A partner laying smoke, such as the Tetrarch, screens it in a raid."
+        },
+        {
+          "ref": "unit:coh1.british.tetrarch-tank",
+          "why": "The Tetrarch can screen it with smoke while the two raid together."
+        }
+      ],
+      "memorable": "A quick little tank that scouts ahead and then clears out a squad with one canister shell.",
+      "as_player": "Roam ahead, spot, kill light vehicles and squads, and leave before anti-tank fire answers. A second player works the hull machine gun.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Stuart_Light_Tank",
+          "title": "Stuart Light Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 11: Role Recon, the 37mm gun, the crew commander upgrade and the canister round.",
+          "supports": ["roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M4_Sherman",
+          "title": "M4 Sherman, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its section on the M1919A4 says that gun barely suppresses.",
+          "supports": ["armament/1/traits", "armament/2/traits", "uncertain"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The Hull Down unlock.",
+          "supports": ["abilities/1", "modes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Field_Support_Truck",
+          "title": "Field Support Truck, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The truck that builds it, with the Captain requirement.",
+          "supports": ["tier", "cost_band", "uncertain"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "tier/band",
+          "note": "It also needs a Captain on top of the support truck; it is kept at the band of the truck."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The body text of the support truck page gives a lower manpower price than the infoboxes. The infobox price is used; the band is the same.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the canister round and anti-armour from the wiki calling the gun an anti-tank cannon."
+        },
+        {
+          "path": "abilities",
+          "note": "The support truck page says the Stuart can also speed up for a while; its own page and the manual list no such button, so none is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The anti-tank label narrows the list to vehicles plus the soldiers the shell is said to harm; no page says the gun damages buildings."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The page gives the shell a blast radius, which counts as splash by the rule; it also stresses how short that radius is and calls the gun poor against infantry."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The Stuart page says these machine guns are good at suppressing; the Sherman page says the M1919A4 has almost no such effect.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The same disagreement as for the coaxial gun.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No reach is given for either machine gun; the family default is taken."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "This gun is set low in the nose plate and shoots only forward; on a gunner seat the mount rule turns such a fixed gun into free aim."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The figure is labelled a cooldown, though it matches the time the digging takes."
+        },
+        {
+          "path": "combos",
+          "note": "The smoke pairing comes from the section comparing the two tanks on https://companyofheroes.fandom.com/wiki/Tetrarch_Tank (read, not cited)."
+        },
+        {
+          "path": "armour/models",
+          "note": "The page itself says the rear is thinner. Damage to the engine is a general rule of https://companyofheroes.fandom.com/wiki/Vehicle, and a main gun knocked out is mentioned for tanks on https://companyofheroes.fandom.com/wiki/Tetrarch_Tank (both read, not cited)."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The wreck rests on the general vehicle rule (https://companyofheroes.fandom.com/wiki/Vehicle, read, not cited)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "lineage": "stuart-light-tank",
+      "fit_notes": [
+        {
+          "path": "armament/2/mount",
+          "used": "free-aim",
+          "note": "The hull gun covers only what is ahead, but the rules give a fixed gun on a gunner seat free aim."
+        }
+      ]
+    },
+    {
+      "id": "coh1.british.tetrarch-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Tetrarch Tank",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["buffer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "The second of three unlocks in its Royal Commandos branch. The tank arrives with a landed Tetrarch Glider, which can build more."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 375,
+        "basis": "Manpower and a little fuel for each further tank from the glider, a bit over half the price of a standard medium tank. The first comes with the glider."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "very-fast",
+        "speed_raw": 2.67,
+        "notes": "Nothing else that drives in this game is quicker; it moves nearly half again as fast as a Sherman."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A little light tank with its gun in a turret."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium as a light tank, although the wiki labels it light. Its armour matches the M8 Greyhound but it has about twice the health of that car. Small arms do little; anti-tank weapons kill it in a few hits. Hits can damage the engine or knock out the gun."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "It is the one British tank that cannot take a Tank Crew Commander."
+      },
+      "armament": [
+        {
+          "name": "OQF 2-Pounder",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A small turret gun that destroys light vehicles and picks off soldiers one at a time. The Littlejohn Adapter upgrade, bought with munitions, multiplies its penetration so that even heavy tanks may sometimes be pierced from behind."
+        },
+        {
+          "name": "Coaxial machine gun (Besa or M1919A4)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A turret machine gun beside the main gun for infantry close ahead; it rarely kills on its own."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives and fires; the machine gun turns with the main gun."
+      },
+      "abilities": [
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "For munitions, throws two smoke canisters at a spot nearby. The clouds block sight and aim for a while, to cover its own escape or a friend, or to blind an enemy gun.",
+          "patterns": ["lay-smoke"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Nothing on the ground keeps up, so it can circle slow turrets and get away again."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke blinds enemy gunners and covers its retreat or a friend on the move."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its gun kills light vehicles, and with the adapter it threatens much heavier tanks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very few anti-tank hits are needed to destroy it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Without the adapter the small gun cannot get through the front of most medium and heavy tanks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns kill it in a few shots, and anti-tank infantry is hard for its gun to remove."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Rapid-firing medium-calibre guns are a danger to any light tank."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "It gets through the armour of armoured cars, half-tracks and light tanks."
+        },
+        {
+          "ref": "role:siege",
+          "why": "It can race behind the lines and hunt down artillery pieces."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It escorts Commando raids, killing the vehicles they cannot and covering them with smoke."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A partner that sees further, such as a Stuart with its crew commander, finds targets for it."
+        },
+        {
+          "ref": "unit:coh1.british.stuart-light-tank",
+          "why": "The Stuart sees further with its crew commander and finds targets for it."
+        }
+      ],
+      "memorable": "A tiny glider-borne tank, the fastest thing on the ground, that vanishes into its own smoke.",
+      "as_player": "Land behind the lines, hunt guns and light vehicles, throw smoke and run. Do not trade shots with anything built to kill tanks.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tetrarch_Tank",
+          "title": "Tetrarch Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, Steam copy",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 12: Role Light Tank, the 2-pounder, the Littlejohn adapter and the smoke.",
+          "supports": ["roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Commandos_Support",
+          "title": "Royal Commandos Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The unlock order and the glider that brings the tank.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Light tanks and the medium-calibre guns that threaten them; wrecks and damaged engines.",
+          "supports": ["weaknesses", "countered_by", "on_death", "armour/models"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes. A smaller blast for the main gun and more penetration for the adapter in patch 2.400.",
+          "supports": ["armament/0"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual Role line names no job. Raider suits it, but that step asks for light or no armour and light tanks are medium here, so assault is left."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from smoke that hides friends; anti-infantry from the coaxial gun, read as doing little to vehicles. The wiki calls the unit, not the gun, anti-vehicle, so anti-armour comes only with the adapter and ranks third."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The glider costs more and brings the first tank free; the price of a further tank is used."
+        },
+        {
+          "path": "armament/1",
+          "note": "The infobox names an M1919A4 and the text a Besa; the page treats them as the same in play.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "This page says the job of the gun is to suppress; https://companyofheroes.fandom.com/wiki/M4_Sherman (read, not cited) says the identical M1919A4 barely does.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Each shell has a tiny burst and at most one soldier falls to it, as the page reports, so splash is left off."
+        },
+        {
+          "path": "armour/models",
+          "note": "The page says nothing of its own rear; directional follows the registry table and the rear rule on https://companyofheroes.fandom.com/wiki/Penetration (read, not cited)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No figure for the tank; the text puts its sight a little short of the gun reach, as for most units (https://companyofheroes.fandom.com/wiki/Jeep, read, not cited)."
+        },
+        {
+          "path": "abilities",
+          "note": "The page also describes a creeping smoke barrage that a normal match cannot give it, and the glider landing is the call-in itself; neither is coded."
+        },
+        {
+          "path": "combos",
+          "note": "The Stuart pairing is from the Tetrarch page; the longer sight needs the crew commander upgrade on the Stuart."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-light",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "A very fast tank that hits and runs, which our armour class for light tanks keeps out of the raider step."
+        },
+        {
+          "path": "abilities",
+          "used": "none",
+          "wanted": "arrives by glider",
+          "note": "Its landing by glider anywhere on the map is how it is called in, not a button of the tank, so no drop-in ability is recorded."
+        }
+      ]
+    }
+  ]
+}

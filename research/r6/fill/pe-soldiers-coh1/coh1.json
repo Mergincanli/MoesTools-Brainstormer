@@ -1,0 +1,2108 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.panzer-elite.panzer-grenadiers",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Panzer Grenadiers",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support", "engineer"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Panzer Elite Headquarters",
+        "basis": "Built from the Panzer Elite Headquarters, which asks for no prerequisite (infobox); the tier map puts that gate at t1. The Gewehr 43 is open at once, the other weapon packages need later buildings or upgrades."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 255,
+        "basis": "Manpower only (infobox), a little under the reference rifle squad and below the low threshold. Reinforcing lost men and population are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the reference rifle squad (infobox). The speed burst, Sprint, has a button only once the six infantry-related global upgrades of the base buildings are bought. Retreat is game-wide and gives no trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three soldiers, four once the Increase Squad Sizes upgrade is bought at the Logistik Kompanie."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: the infobox infantry type is Soldier, which the registry armour map puts at light. Each man has his own health and dies alone, so the squad loses fire as it shrinks; no directions, bounces or parts. Veterancy, the Veteran Sergeant upgrade (less suppression) and the Group Zeal aura toughen them without changing the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers the squad: most units in the game see equally far, and no page gives this squad a figure of its own. The Field Craft upgrade lets a squad that stands still for a moment find mines close by; it needs the upgrade, so no sensor trait is listed."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Three bolt-action rifles, slow to cycle but accurate, reaching as far as the reference rifle. They are a fair long-range squad weapon against infantry and next to useless against armour and buildings."
+        },
+        {
+          "name": "Gewehr 43 (scoped)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "option_group": "weapon-package",
+          "patterns": ["upgrade-in-field"],
+          "condition": "The Gewehr 43 Package, bought with munitions on the squad from the start of a match; the squad can hold only one of its three weapon packages.",
+          "summary": "Two scoped semi-automatic rifles replace two of the Kar98k. A little more accurate and slower than the plain rifle, they make the squad a long-range fire team and unlock Suppressive Volley Fire."
+        },
+        {
+          "name": "MP44 Sturmgewehr",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "option_group": "weapon-package",
+          "patterns": ["upgrade-in-field"],
+          "condition": "The MP44 package, bought with munitions on the squad once a Panzer-Jäger Kommand stands.",
+          "summary": "Assault rifles for every man, firing quick bursts that stay accurate on the move and are deadliest up close. They turn the squad into a charging anti-infantry team."
+        },
+        {
+          "name": "RPzB 54 Panzerschreck",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "option_group": "weapon-package",
+          "patterns": ["upgrade-in-field"],
+          "condition": "The Panzerschreck package, bought with munitions on the squad after the Kampfgruppe Kompanie Upgrade; the doctrine unlock called Double Infantry AT Efforts makes it two launchers.",
+          "summary": "A shoulder-fired anti-tank rocket in place of one rifle: accurate at close to middle distance, slow to reload, deadly to light and medium vehicles and often able to pierce even a tank from the front."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad: the men move and fight as one unit under one order, and lost men are bought back by game-wide reinforcing. No passenger seats; the squad itself can ride in halftracks."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["repair-allies"],
+          "summary": "The squad stands by a damaged friendly vehicle or building and mends it until it is whole, the job is broken off or the two drift apart. Stock repair is very slow, about the slowest in the game; the men take far more damage while at it, and the work trims the manpower income a little. The Advanced Repair upgrade from the Kampfgruppe Kompanie makes it about three times as quick."
+        },
+        {
+          "name": "Base buildings (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["build-structure"],
+          "summary": "Puts up the side's four base buildings inside headquarters territory: the Kampfgruppe Kompanie, Panzer-Jäger Kommand, Logistik Kompanie and Panzer-Support Kommand. Both Kommandos need one of the two Kompanies already standing. Only these squads can raise them."
+        },
+        {
+          "name": "Throw Incendiary Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["leave-hazard-zone", "upgrade-in-field"],
+          "summary": "Unlocked for all squads by an upgrade at the headquarters. The squad closes to well inside rifle reach and lobs one grenade that hardly hurts on impact but leaves a small patch of fire burning for a short while, which kills soldiers who stay in it. Best against gun crews and men inside buildings, who are slow to get out; weak against vehicles and structures. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Throw Anti Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "summary": "Unlocked by an upgrade at the Logistik Kompanie. The squad closes to well inside rifle reach and lobs a grenade that always pierces armour and hits hard in a small spot, so it is for vehicles and seldom for buildings or men in the open. The Tank Destroyer doctrine unlock, Double Infantry AT Efforts, makes it two grenades in a row, which needs a target that stays put. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Suppressive Volley Fire",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["suppress-with-fire", "upgrade-in-field"],
+          "exclusive_group": "weapon-package",
+          "summary": "Comes with the Gewehr 43 package. The squad moves to rifle reach of one enemy infantry unit and pours rapid, weakened fire into it: the target is suppressed at once and slowed hard for a few seconds, while friends flank it. Open-ground targets suffer most; men in cover or buildings are protected. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "For a short while the men run flat out whatever the ground, shrug off half of all suppression and do not dive away from big blasts. Used to charge or slip past a machine gun, or to pull out without retreating. Appears once the six infantry-related global upgrades are bought; it is free and has a long wait."
+        },
+        {
+          "name": "Booby Traps",
+          "kind": "active",
+          "source": "commander-power",
+          "cooldown": "short",
+          "patterns": ["lay-mines"],
+          "summary": "With the Scorched Earth command upgrades, the squad rigs a neutral building with a hidden charge that goes off when enemy infantry move in, likely killing a man or two. The later form also wires a friendly or neutral strategic point, which blows up as enemy troops move to capture it; that form has a longer wait. Free."
+        },
+        {
+          "name": "Teller Mines (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["lay-mines"],
+          "summary": "With the Tank Destroyer command upgrade, the squad plants hidden heavy mines, one at a time and each paid in munitions, which only an enemy vehicle rolling over them sets off."
+        },
+        {
+          "name": "Road Blocks and Barbed Wire (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["build-cover"],
+          "summary": "With the Scorched Earth command upgrade Roadblocks, the squad builds free lines of obstacles: road blocks that only direct fire can break and that keep vehicles out, and light wire that stops infantry."
+        },
+        {
+          "name": "Scorched Earth",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [],
+          "summary": "With its command upgrade, the squad blows up a friendly or neutral strategic point, so that its sector feeds nobody until an engineering unit of either side spends a long while repairing it and it is captured again. Free and with no wait. Used to deny ground while falling back."
+        },
+        {
+          "name": "Group Zeal",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["rally-allies", "upgrade-in-field"],
+          "summary": "A global upgrade from the Panzer-Jäger Kommand. Each man of a grenadier squad gives a short-ranged aura that makes the infantry around him a little tougher and slowly heals them; the small bonuses of many men add up, with slightly less from each as they pile on. Other friendly infantry nearby gain from it too."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last man falls. Single weapons a squad carries can drop for others to pick up, which is game-wide."
+      },
+      "strengths": [
+        {
+          "ref": "role:engineer",
+          "why": "The only squads that put up the side's base buildings, so the whole army grows through them."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Bought packages and global upgrades turn one squad into a rifle fire team, an assault team or a tank hunter, with many buttons late in a match."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "They mend the side's vehicles and buildings in the field, far faster after the Advanced Repair upgrade."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "The cheapest Panzer Elite foot squad to buy, and available from the start."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Only three lightly protected men, so the stock squad melts quickly and each loss takes a third of its fire."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its stock rifles cannot hurt armour, so it needs a bought launcher or grenade before it can fight vehicles."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "They take strategic points more slowly than most infantry until the Field Craft upgrade."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Weapons made to kill soldiers wipe out so small a squad quickly."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Suppressing machine guns pin the men before they can close."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Blasts from artillery, mortars and the like catch several of the few men at once."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With assault rifles and high upgrades they overrun other infantry squads by closing the distance."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "With Panzerschreck or anti-tank grenades they can destroy vehicles, especially from several sides."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "A rifle squad pins the enemy with its volley while an assault squad moves in to finish it."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.assault-grenadier-heavy-infantry",
+          "why": "The pairing the page names for its fire-and-move tactic: pin with the volley, then charge with assault rifles."
+        },
+        {
+          "ref": "pattern:resupply-allies",
+          "why": "A Munitions Halftrack beside the squad cuts the very long waits of its grenades and volley to a few seconds."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "An Infantry Halftrack replaces lost men in the middle of a fight, which so small a squad needs badly, and carries it as well."
+        }
+      ],
+      "memorable": "The three-man squad that is the whole Panzer Elite toolbox: it raises the base, repairs, buys one of three weapon packages and ends a match with a long row of buttons.",
+      "as_player": "A small all-round squad that starts weak and grows. Your build keys raise base buildings and, by doctrine, mines, road blocks and traps; hold repair beside a damaged ally. Pick one weapon package to decide your job: scoped rifles to pin, assault rifles to charge, or a launcher to hunt tanks. Keep in cover and do not trade fire with bigger squads early.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_Grenadiers",
+          "title": "Panzer Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: squad size, price, building, health, infantry type, weapon, speed, build list, abilities and upgrades. Prose: what each upgrade and button does, their waits and costs, and the fire-and-move use.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 13 (PDF page 15), the Panzer Grenadiers entry: role line Basic Infantry, the Kar98 rifle, three upgrade weapons and the two grenades, the volley and Sprint.",
+          "supports": ["name", "roles/primary", "armament", "abilities/2", "abilities/3", "abilities/4", "abilities/5"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copy of the official patch notes. Patch 2.602 makes the Gewehr 43 volley suppress and cuts its slow to a much shorter one.",
+          "supports": ["abilities/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite paragraphs: the Gewehr 43 as a very accurate long-range rifle, the MP44 as their close and middle weapon, their Panzerschreck as more accurate than the Wehrmacht one.",
+          "supports": ["armament/0", "armament/1", "armament/2", "armament/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of Panzer Elite units: Panzer Grenadiers are of the Soldier type.",
+          "supports": ["armour/class"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Support (the repair every squad has) and engineer (base buildings) rank first at step 2 in the order of the roles list; anti-infantry from the rifles and anti-armour, which only upgrades or a grenade bring, are cut by the cap of two."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Two pages call the scoped rifle long-ranged without a figure, and use the same word of the ordinary rifle. The registry note on reach puts rifles at the reference rifle's distance, and the squad closes to that same distance to fire its volley, so the band is medium."
+        },
+        {
+          "path": "abilities/6/cooldown",
+          "note": "For the basic trap the infobox gives no wait while the page text gives a short one; the text is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/4",
+          "note": "The ability box gives a much longer duration than the page text and patch 2.602; the summary follows the newer short slow.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/9/patterns",
+          "used": "none (empty list)",
+          "wanted": "scorch-resource-point",
+          "note": "Destroying a resource point so that neither side earns from it until it is repaired: no registry pattern covers it."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.assault-grenadier-heavy-infantry",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Assault Grenadier Heavy Infantry",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["support", "engineer"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Panzer-Jäger Kommand",
+        "basis": "Built at the Panzer-Jäger Kommand (its page), which needs a Logistik or Kampfgruppe Kompanie first; the tier map puts it at t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower only (its page), about a third above the reference rifle squad and just past the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the reference rifle squad (infobox). The speed burst, Sprint, has a button only once the six infantry-related global upgrades of the base buildings are bought. Retreat is game-wide and gives no trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three soldiers, four once the Increase Squad Sizes upgrade is bought; the fourth carries an assault rifle too."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: the infobox infantry type is Soldier, which the registry armour map puts at light. Each man has his own health and dies alone, so the squad loses fire as it shrinks; no directions, bounces or parts. Veterancy, global upgrades and Sprint make a charge survivable without changing the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers the squad: most units in the game see equally far, and no page gives this squad a figure of its own."
+      },
+      "armament": [
+        {
+          "name": "MP44 Sturmgewehr",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Every man has an assault rifle that fires quick bursts, stays accurate while moving and tears infantry apart at close range. It cannot fight armour."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad: three men moving and fighting as one unit, refilled by game-wide reinforcing. A spare weapon slot can take a picked-up gun, to little use. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["repair-allies"],
+          "summary": "The squad stands by a damaged friendly vehicle or building and mends it until it is whole, the job is broken off or the two drift apart. Stock repair is very slow, about the slowest in the game; the men take far more damage while at it, and the work trims the manpower income a little. The Advanced Repair upgrade from the Kampfgruppe Kompanie makes it about three times as quick."
+        },
+        {
+          "name": "Base buildings (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["build-structure"],
+          "summary": "Puts up the side's four base buildings inside headquarters territory: the Kampfgruppe Kompanie, Panzer-Jäger Kommand, Logistik Kompanie and Panzer-Support Kommand. Both Kommandos need one of the two Kompanies already standing. Only these squads can raise them."
+        },
+        {
+          "name": "Throw Incendiary Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["leave-hazard-zone", "upgrade-in-field"],
+          "summary": "Unlocked for all squads by an upgrade at the headquarters. The squad closes to well inside rifle reach and lobs one grenade that hardly hurts on impact but leaves a small patch of fire burning for a short while, which kills soldiers who stay in it. Best against gun crews and men inside buildings, who are slow to get out; weak against vehicles and structures. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Throw Anti Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "summary": "Unlocked by an upgrade at the Logistik Kompanie. The squad closes to well inside rifle reach and lobs a grenade that always pierces armour and hits hard in a small spot, so it is for vehicles and seldom for buildings or men in the open. The Tank Destroyer doctrine unlock, Double Infantry AT Efforts, makes it two grenades in a row, which needs a target that stays put. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "For a short while the men run flat out whatever the ground, shrug off half of all suppression and do not dive away from big blasts. Used to charge or slip past a machine gun, or to pull out without retreating. Appears once the six infantry-related global upgrades are bought; it is free and has a long wait."
+        },
+        {
+          "name": "Booby Traps",
+          "kind": "active",
+          "source": "commander-power",
+          "cooldown": "short",
+          "patterns": ["lay-mines"],
+          "summary": "With the Scorched Earth command upgrades, the squad rigs a neutral building with a hidden charge that goes off when enemy infantry move in, likely killing a man or two. The later form also wires a friendly or neutral strategic point, which blows up as enemy troops move to capture it; that form has a longer wait. Free."
+        },
+        {
+          "name": "Teller Mines (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["lay-mines"],
+          "summary": "With the Tank Destroyer command upgrade, the squad plants hidden heavy mines, one at a time and each paid in munitions, which only an enemy vehicle rolling over them sets off."
+        },
+        {
+          "name": "Road Blocks and Barbed Wire (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["build-cover"],
+          "summary": "With the Scorched Earth command upgrade Roadblocks, the squad builds free lines of obstacles: road blocks that only direct fire can break and that keep vehicles out, and light wire that stops infantry."
+        },
+        {
+          "name": "Scorched Earth",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [],
+          "summary": "With its command upgrade, the squad blows up a friendly or neutral strategic point, so that its sector feeds nobody until an engineering unit of either side spends a long while repairing it and it is captured again. Free and with no wait. Used to deny ground while falling back."
+        },
+        {
+          "name": "Group Zeal",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["rally-allies", "upgrade-in-field"],
+          "summary": "A global upgrade from the Panzer-Jäger Kommand. Each man of a grenadier squad gives a short-ranged aura that makes the infantry around him a little tougher and slowly heals them; the small bonuses of many men add up, with slightly less from each as they pile on. Other friendly infantry nearby gain from it too."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last man falls. Single weapons a squad carries can drop for others to pick up, which is game-wide."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Assault rifles from the moment they arrive make them among the best close fighters against infantry."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "They raise the base buildings like the basic squad."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "They can also mend friendly vehicles and buildings."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Once upgraded, anti-tank grenades give them some answer to vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Three lightly protected men are too few to survive a head-on charge without help early in a match."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Their only gun cannot hurt armoured vehicles."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Armoured vehicles shrug off their rifles, leaving only grenades."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "A machine gun that is not itself pinned down stops the charge before they close."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "With so few men, soldier-killing weapons destroy them quickly on the way in."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Once within close range they usually wipe out an enemy infantry squad in moments."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "A squad that suppresses the enemy lets them reach close range unhurt."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "The page names the scoped-rifle squad as the covering fire they need."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Attack vehicles handle enemy armour while the grenadiers keep anti-tank infantry off them."
+        }
+      ],
+      "memorable": "The grenadiers that step out of their building already holding assault rifles, made to rush pinned infantry.",
+      "as_player": "Your close-combat squad. Let someone else pin the enemy, then sprint in from the side and finish with assault rifles and grenades. You still build and repair, but stay away from armour and unsuppressed machine guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Assault_Grenadier_Heavy_Infantry",
+          "title": "Assault Grenadier Heavy Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Price, building, squad size, the MP44, what it shares with Panzer Grenadiers, weakness to armour and how to use the squad.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_Grenadiers",
+          "title": "Panzer Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The abilities, build list and upgrade effects the variant shares, with their costs and waits.",
+          "supports": ["mobility", "armament", "abilities"]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 13 (PDF page 15), the Assault Grenadier entry: role line Assault, the MP44, no upgrades, the two grenades and Sprint.",
+          "supports": ["name", "roles/primary", "armament", "abilities/2", "abilities/3", "abilities/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of Panzer Elite units: this squad is of the Soldier type.",
+          "supports": ["armour/class"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "As for the basic squad, support and engineer rank at step 2 ahead of anti-infantry from the rifles at step 3, which the cap of two drops although killing infantry is what the squad is bought for."
+        },
+        {
+          "path": "abilities",
+          "note": "The shared buttons rest on the variant page saying it has all the basic squad's abilities and building; the volley is left out because it needs the scoped rifles, which this squad cannot take."
+        },
+        {
+          "path": "abilities/5/cooldown",
+          "note": "For the basic trap the Panzer Grenadiers infobox gives no wait while its text gives a short one.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from facts the unit and weapon pages give, not a matchup those pages name outright."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "variant_of": "coh1.panzer-elite.panzer-grenadiers",
+      "fit_notes": [
+        {
+          "path": "abilities/8/patterns",
+          "used": "none (empty list)",
+          "wanted": "scorch-resource-point",
+          "note": "Destroying a resource point so that neither side earns from it until it is repaired: no registry pattern covers it."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "support, engineer",
+          "wanted": "anti-infantry",
+          "note": "The squad is bought to kill infantry, but the role steps and the cap of two leave that role out."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.tank-buster-heavy-infantry",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Tank Buster Heavy Infantry",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "support"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Kampfgruppe Kompanie Upgrade",
+        "basis": "Built at the Kampfgruppe Kompanie once its upgrade is bought (its page); the tier map puts that upgrade at t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower only (its page, and patch 2.201), about a third above the reference rifle squad and just past the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the reference rifle squad (infobox). The speed burst, Sprint, has a button only once the six infantry-related global upgrades of the base buildings are bought. Retreat is game-wide and gives no trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three soldiers, four once the Increase Squad Sizes upgrade is bought; the fourth brings another rifle."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: the infobox infantry type is Soldier, which the registry armour map puts at light. Each man has his own health and dies alone, so the squad loses fire as it shrinks; no directions, bounces or parts. Veterancy and global upgrades toughen them without changing the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers the squad: most units in the game see equally far, and no page gives this squad a figure of its own."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two bolt-action rifles that guard the launcher: accurate, reaching as far as the reference rifle, and useless against armour."
+        },
+        {
+          "name": "RPzB 54 Panzerschreck",
+          "slot": "secondary",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One shoulder-fired anti-tank rocket, two once the side has unlocked Double Infantry AT Efforts. Fairly accurate close in, slow to reload and very damaging; it always pierces light and medium vehicles and usually a medium tank from the front. A fallen carrier sometimes drops it."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad: the men move and fight as one unit, refilled by game-wide reinforcing. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["repair-allies"],
+          "summary": "The squad stands by a damaged friendly vehicle or building and mends it until it is whole, the job is broken off or the two drift apart. Stock repair is very slow, about the slowest in the game; the men take far more damage while at it, and the work trims the manpower income a little. The Advanced Repair upgrade from the Kampfgruppe Kompanie makes it about three times as quick."
+        },
+        {
+          "name": "Base buildings (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["build-structure"],
+          "summary": "Puts up the side's four base buildings inside headquarters territory: the Kampfgruppe Kompanie, Panzer-Jäger Kommand, Logistik Kompanie and Panzer-Support Kommand. Both Kommandos need one of the two Kompanies already standing. Only these squads can raise them."
+        },
+        {
+          "name": "Throw Incendiary Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["leave-hazard-zone", "upgrade-in-field"],
+          "summary": "Unlocked for all squads by an upgrade at the headquarters. The squad closes to well inside rifle reach and lobs one grenade that hardly hurts on impact but leaves a small patch of fire burning for a short while, which kills soldiers who stay in it. Best against gun crews and men inside buildings, who are slow to get out; weak against vehicles and structures. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Throw Anti Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "summary": "Unlocked by an upgrade at the Logistik Kompanie. The squad closes to well inside rifle reach and lobs a grenade that always pierces armour and hits hard in a small spot, so it is for vehicles and seldom for buildings or men in the open. The Tank Destroyer doctrine unlock, Double Infantry AT Efforts, makes it two grenades in a row, which needs a target that stays put. Costs munitions and has a very long wait."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "For a short while the men run flat out whatever the ground, shrug off half of all suppression and do not dive away from big blasts. Used to charge or slip past a machine gun, or to pull out without retreating. Appears once the six infantry-related global upgrades are bought; it is free and has a long wait."
+        },
+        {
+          "name": "Booby Traps",
+          "kind": "active",
+          "source": "commander-power",
+          "cooldown": "short",
+          "patterns": ["lay-mines"],
+          "summary": "With the Scorched Earth command upgrades, the squad rigs a neutral building with a hidden charge that goes off when enemy infantry move in, likely killing a man or two. The later form also wires a friendly or neutral strategic point, which blows up as enemy troops move to capture it; that form has a longer wait. Free."
+        },
+        {
+          "name": "Teller Mines (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["lay-mines"],
+          "summary": "With the Tank Destroyer command upgrade, the squad plants hidden heavy mines, one at a time and each paid in munitions, which only an enemy vehicle rolling over them sets off."
+        },
+        {
+          "name": "Road Blocks and Barbed Wire (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": ["build-cover"],
+          "summary": "With the Scorched Earth command upgrade Roadblocks, the squad builds free lines of obstacles: road blocks that only direct fire can break and that keep vehicles out, and light wire that stops infantry."
+        },
+        {
+          "name": "Scorched Earth",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [],
+          "summary": "With its command upgrade, the squad blows up a friendly or neutral strategic point, so that its sector feeds nobody until an engineering unit of either side spends a long while repairing it and it is captured again. Free and with no wait. Used to deny ground while falling back."
+        },
+        {
+          "name": "Group Zeal",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": ["rally-allies", "upgrade-in-field"],
+          "summary": "A global upgrade from the Panzer-Jäger Kommand. Each man of a grenadier squad gives a short-ranged aura that makes the infantry around him a little tougher and slowly heals them; the small bonuses of many men add up, with slightly less from each as they pile on. Other friendly infantry nearby gain from it too."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last man falls. Single weapons a squad carries can drop for others to pick up, which is game-wide."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "They arrive with a launcher that wrecks light and medium vehicles and often gets through a tank's front."
+        },
+        {
+          "ref": "pattern:build-structure",
+          "why": "They raise the base buildings like the basic squad."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "They can mend friendly vehicles and buildings between fights."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Three lightly protected men are too few to stand in the open and trade fire."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "One slow-loading launcher in the stock squad, so a missed shot costs a long while."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Apart from the launcher they have only two bolt rifles, weak against other infantry."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry with automatic weapons, Rangers for one, beat them quickly."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Suppressing fire keeps so small a squad from working round to a vehicle's flank."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "They flank vehicles and tanks and put rockets into the weaker sides and rear."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-iv-infantry-support-tank",
+          "why": "The page names this tank as a partner: it draws fire while they flank and kills the infantry they cannot."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A tank takes the enemy vehicle's fire and attention while the squad works round it."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Friends that clear infantry cover their main gap."
+        }
+      ],
+      "memorable": "Grenadiers that come out of the building with a Panzerschreck already on a shoulder: a ready-made flanking tank hunter.",
+      "as_player": "A tank-hunting squad. Stay in cover while friends draw fire, then slip to the side or rear of a vehicle and fire your rocket from close in. Your two rifles will not win a fight with other soldiers.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Buster_Heavy_Infantry",
+          "title": "Tank Buster Heavy Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Price, building and upgrade, squad size, one launcher and two rifles, what it shares with Panzer Grenadiers, weaknesses and partners.",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_Grenadiers",
+          "title": "Panzer Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The abilities, build list and upgrade effects the variant shares, with their costs and waits.",
+          "supports": ["mobility", "abilities"]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 13 (PDF page 15), the Tank Buster entry: role line Basic Infantry, the Panzerschreck as its weapon, and none under upgrades and abilities.",
+          "supports": ["name", "roles/primary", "armament/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copy of the official patch notes; patch 2.201 lowers the price to the current one.",
+          "supports": ["cost_band"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of Panzer Elite units: this squad is of the Soldier type.",
+          "supports": ["armour/class"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities",
+          "note": "The manual lists no abilities for this squad, while its wiki page gives it every ability of the Panzer Grenadiers. The wiki, which describes the researched version, is followed; the volley is left out because the squad cannot take the scoped rifles.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "The manual lists only the launcher; the wiki page arms two men with Kar98k, and the rifle is primary as the weapon most members carry.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour as second role follows the registry note on this squad. By the general ranking, the repair and building buttons at step 2 would come before the launcher at step 3."
+        },
+        {
+          "path": "abilities/5/cooldown",
+          "note": "For the basic trap the Panzer Grenadiers infobox gives no wait while its text gives a short one.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from facts the unit and weapon pages give, not a matchup those pages name outright."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "variant_of": "coh1.panzer-elite.panzer-grenadiers",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "anti-armour",
+          "note": "The squad is a tank hunter, but no role step gives anti-armour as primary: the manual line says basic infantry."
+        },
+        {
+          "path": "abilities/8/patterns",
+          "used": "none (empty list)",
+          "wanted": "scorch-resource-point",
+          "note": "Destroying a resource point so that neither side earns from it until it is repaired: no registry pattern covers it."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.fallschirmjaeger-squad",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Fallschirmjäger Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-armour", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A call-in unlocked by Fallschirmjager Infiltration, the first upgrade on the air-power branch of the Luftwaffe Tactics command tree (its page, Luftwaffe Tactics page); the registry counts it as an early call-in."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 420,
+        "basis": "The manpower price of the call-in, which also needs command points to unlock; a little over half as much again as the reference rifle squad, still in the low band. The page calls them very expensive."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the reference rifle squad's pace (infobox). Sprint has a button only after the six infantry-related global upgrades. The call-in can place them in a neutral or friendly building with room for four anywhere on the map, even behind the enemy; aimed elsewhere, they walk in from the side's map entry."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four paratroopers who are not dropped but step out of a building already behind the lines."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: infantry type Soldier in the infobox, light by the armour map. Each man has his own health. Their page says elite training also protects them against several weapons; the Soldier type gains that only against some guns, so it gives no evasive model. Veterancy adds more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers the squad: most units in the game see equally far, and no page gives this squad a figure of its own. Patch 2.101 let them find nearby mines after standing still for a moment; their own page says nothing of it, so no sensor trait is listed."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Three bolt-action rifles and the leader's MP44, which behaves like one more such rifle with a longer pause. Accurate at middle and long rifle distance, with some suppression, and useless against armour and buildings."
+        },
+        {
+          "name": "FG42",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "patterns": ["upgrade-in-field"],
+          "condition": "The FG42 upgrade, bought with munitions on the squad.",
+          "summary": "Four automatic rifles replace the stock guns. They fire short bursts with brief pauses and beat infantry at any normal infantry distance, most of all up close."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad of four moving as one unit, refilled by game-wide reinforcing. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": ["cloak"],
+          "summary": "A man who stands still behind any cover turns invisible by himself. The first shots from hiding are stronger and more accurate; after a few shots, or when an enemy comes close, he is seen again."
+        },
+        {
+          "name": "Fire Panzerfaust",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": ["fire-power-shot"],
+          "summary": "Against a chosen enemy vehicle only: the squad moves to a little inside rifle reach and fires one disposable rocket that never misses and pierces any armour, with extra damage against armour and more still from hiding. It seldom kills a healthy tank alone. Costs munitions, with a middling wait."
+        },
+        {
+          "name": "Anti Building Incendiary Device",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "patterns": ["leave-hazard-zone"],
+          "summary": "The squad runs close and lobs a fire bomb. The blast itself barely hurts, but burning fuel covers a patch of ground for a very long time, killing infantry who stay in it and heavily damaging buildings and gun emplacements. It also shuts a doorway, road or point to the enemy. Costs munitions, with a very long wait."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "For a short while the men run flat out whatever the ground, shrug off half of all suppression and do not dive away from big blasts. Used to charge or slip past a machine gun, or to pull out without retreating. Appears once the six infantry-related global upgrades are bought; it is free and has a long wait."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last man falls. Single weapons a squad carries can drop for others to pick up, which is game-wide."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "They hide on their own when still in cover, so they can wait in ambush or slip away behind the lines."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Among the best rifle squads, deadly to infantry at every distance once they take the FG42."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "A sure-hit disposable rocket lets them hurt vehicles without giving up their rifles."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Their fire bomb clears buildings and emplacements and bars ground for a long while."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Still foot soldiers: one blast or stream of fire can take much of a four-man squad that is dear to call in."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "They stay hidden only while still behind cover, and are seen when enemies come close or after some shooting."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Their answer to vehicles is a single paid shot with a wait between, and it cannot be aimed at anything else."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:explosive",
+          "why": "Artillery and other explosives hurt them badly."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flamethrowers are named among their weak spots."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine guns pin and cut them down."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Armoured cars and tanks outfight them once the rocket is spent."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With automatic rifles and ambush they destroy enemy infantry squads, weapon teams included."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The fire bomb does heavy damage to buildings and gun emplacements and roasts their garrisons."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "From the flank or from hiding their rocket hurts a vehicle badly, and two squads can finish a light tank."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Their rocket counts most as a second blow, from another side, on a tank that an anti-tank friend is already shooting."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A Kettenkrad with its doctrine camouflage looks ahead, so the squad can slip from cover to cover back behind enemy lines."
+        }
+      ],
+      "memorable": "Elite paratroopers who never jump: they walk out of a house behind your lines, vanish in cover, then use a disposable rocket or a fire bomb.",
+      "as_player": "A costly infiltrator squad. Choose the building you appear from, stand still in cover to vanish and open with a surprise volley. Keep your rocket for vehicles that look the other way and your fire bomb for garrisons and gun positions. Do not stand in the open against blasts or machine guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Fallschirmj%C3%A4ger_Squad",
+          "title": "Fallschirmjäger Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: squad, price, unlock, health, infantry type, weapons, speed, abilities and the FG42 upgrade. Prose: arrival from buildings, camouflage, rocket and fire bomb, weaknesses.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 14 (PDF page 16), the Fallschirmjäger entry: role line Infiltration, the Kar98 rifle, the FG42 upgrade, the incendiary device and the Panzerfaust.",
+          "supports": ["name", "armament", "abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copy of the official patch notes: patch 2.400 changes how many shots end the camouflage; patch 2.101 restores passive mine detection.",
+          "supports": ["abilities/0", "sensors"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Luftwaffe_Tactics",
+          "title": "Luftwaffe Tactics, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Command tree: the infiltration unlock opens the air-power branch, with its command point price.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of Panzer Elite units: this squad is of the Soldier type.",
+          "supports": ["armour/class"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "countered_by",
+          "note": "The page also lists anti-aircraft guns among their weak spots; no link is given, since the anti-air role covers many units that cannot hit ground troops."
+        },
+        {
+          "path": "armour",
+          "note": "The page calls the squad elite infantry with its own protection against several weapons, while infobox and Infantry Type table give the Soldier type; the type decides."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The page and patch 2.400 differ on how many shots are fired before a man shows, so no number is given.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3",
+          "note": "The manual does not list Sprint for this squad, though it does for the grenadiers; the wiki, which describes the researched version, gives it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour (rocket button) and area denial (fire bomb) rank at step 2; anti-infantry from the rifles at step 3 is cut by the cap."
+        },
+        {
+          "path": "sensors",
+          "note": "Mine detection after standing still rests on patch 2.101 alone; whether it is stock or comes with the Field Craft upgrade, as on the Panzer Grenadiers page, is not said for this squad."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned from facts the unit and weapon pages give, not a matchup those pages name outright."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "atypical": [
+        {
+          "path": "roles/secondary",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "Anti-armour comes from the Panzerfaust button, a piercing rocket fired as an ability; the validator reads requires only from weapon entries and patterns, and the squad's weapons are rifles."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "infiltrator",
+          "note": "The manual calls the role Infiltration and the squad appears from a building behind the lines, but it spies, steals and plants nothing."
+        },
+        {
+          "path": "abilities",
+          "used": "not listed",
+          "wanted": "infiltrate-via-building",
+          "note": "Arriving out of any neutral or friendly building is done by the call-in, not by a button of the squad, so it has no ability entry; no registry pattern covers it."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "anti-armour, area-denial",
+          "wanted": "anti-infantry",
+          "note": "Killing infantry is its main work with the FG42, but the cap of two drops that role."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.luftwaffe-ground-force",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Luftwaffe Ground Force",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "area-denial",
+        "secondary": ["support", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A call-in unlocked by the first upgrade on the air-defence branch of the Luftwaffe Tactics command tree (its page, Luftwaffe Tactics page); the registry counts it as an early call-in."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "The manpower price of the call-in, about that of the reference rifle squad and below the low threshold. The guns it builds are paid separately."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the reference rifle squad (infobox). The speed burst, Sprint, has a button only once the six infantry-related global upgrades of the base buildings are bought. Retreat is game-wide and gives no trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five soldiers of the air force ground branch."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class steps: infantry type Infantry in the infobox, unarmoured by the armour map. Each man has his own health; the five together outlast the three-man grenadiers only a little."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers the squad: most units in the game see equally far, and no page gives this squad a figure of its own."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Four bolt-action rifles and a sergeant's MP44 that works like a slightly better one of them. Decent at rifle distance against soldiers, not meant for hard fights and useless against armour."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "In-game squad of five moving as one unit, refilled by game-wide reinforcing. Each flak gun it builds is served by its own small crew. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Advanced Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": ["repair-allies"],
+          "summary": "Mends a damaged friendly vehicle or building much faster than most engineers, without needing any upgrade. The men take far more damage while at it and the work trims the manpower income a little."
+        },
+        {
+          "name": "Sand Bags and Barbed Wire (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["build-cover"],
+          "summary": "Builds free sandbag lines that give infantry heavy cover, and barbed wire that infantry cannot pass."
+        },
+        {
+          "name": "Flakvierling 38 and Flak 36 (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "patterns": ["deploy-turret"],
+          "summary": "Builds fixed flak guns that are served by a small crew. The four-barrelled 20mm gun turns all round and chews up infantry, light vehicles and planes. The 88mm gun, which needs a further command upgrade, kills tanks and most else at very long reach, and also aircraft. Each costs manpower and fuel."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": ["dash", "upgrade-in-field"],
+          "summary": "For a short while the men run flat out whatever the ground, shrug off half of all suppression and do not dive away from big blasts. Used to charge or slip past a machine gun, or to pull out without retreating. Appears once the six infantry-related global upgrades are bought; it is free and has a long wait."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last man falls. Single weapons a squad carries can drop for others to pick up, which is game-wide."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:deploy-turret",
+          "why": "The only Panzer Elite infantry that builds gun emplacements, so they can hold a sector without a mobile force."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Fast repair from the moment they arrive."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Sandbags and wire shape the ground around their guns."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A large squad for little manpower, with cheap replacements."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Ordinary soldiers with no special protection, a soft target for nearly anything."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Mostly bolt rifles: not a fighting squad, and close-up it loses to automatic weapons."
+        },
+        {
+          "ref": "role:area-denial",
+          "why": "Their strength stays where they build it: the guns cannot move, and the doctrine suits defence more than the side's usual attacks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:explosive",
+          "why": "Artillery and mortar shells are their worst danger."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Machine-gun fire suppresses them."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "At close range submachine guns and other automatic weapons cut them to pieces."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Their 20mm flak gun quickly kills infantry that try to take a sector."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The guns they build destroy light vehicles, and the 88mm one tanks as well."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Both of their gun types shoot down planes."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "Joined to a grenadier group, the big squad draws fire and suppresses from cover while the others flank."
+        },
+        {
+          "ref": "role:assault",
+          "why": "While they hold the enemy's attention, assault and tank-hunting squads go round and kill."
+        }
+      ],
+      "memorable": "The five airmen in soldier's kit whose real weapon is the flak gun they build.",
+      "as_player": "A support and building squad. Put a quad flak gun where it covers two points, ring it with wire and sandbags, and mend your vehicles behind it. Your rifles are for emergencies; keep away from shells and automatic fire.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Luftwaffe_Ground_Force",
+          "title": "Luftwaffe Ground Force, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: squad, price, unlock, health, infantry type, weapons, speed, build list and abilities. Prose and tactics: building role, the two guns, weaknesses and pairing with grenadiers.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 14 (PDF page 16), the Luftwaffe Ground Forces entry: role line Basic Infantry, the Kar98 rifle, none under upgrades and abilities.",
+          "supports": ["name", "armament"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Luftwaffe_Tactics",
+          "title": "Luftwaffe Tactics, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Command tree: the squad opens the air-defence branch and the 88mm gun comes later on it.",
+          "supports": ["tier", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of Panzer Elite units: this squad is of the Infantry type.",
+          "supports": ["armour/class"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/88mm_Flak_36_AT/AA_(Panzer_Elite)",
+          "title": "88mm Flak 36 AT/AA (Panzer Elite), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The second gun the squad can build: its three-man crew, the command upgrade it needs, and its use against tanks and planes.",
+          "supports": ["abilities/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Step 2: they are brought to build flak guns, sandbags and wire, which the tie-break between engineer and area denial counts as area denial. The wiki infobox calls them a construction and repair squad."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The manual lists no abilities for this squad, so not Sprint either; the wiki, which describes the researched version, gives it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0",
+          "note": "The sergeant's MP44 is folded into the rifle entry because the page says it behaves as a rifle."
+        },
+        {
+          "path": "counters",
+          "note": "These rest on what the pages say the flak guns it builds can kill, not on its own rifles."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers"
+    },
+    {
+      "id": "coh1.panzer-elite.scout-car",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Scout Car",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["anti-infantry", "disabler"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Logistik Kompanie",
+        "basis": "Built at the Logistik Kompanie (its page), a first building of the side; the tier map puts it at t1. Securing a sector needs a further upgrade, bought on the car itself."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 220,
+        "basis": "Manpower only (infobox; patch notes cut it to this), under the reference rifle squad and well below the low threshold."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "Two and a half times the reference squad's pace (infobox). Secure Sector, a set-up mode, needs the Logistik Upgrade first. It can take strategic points itself without any upgrade, as fast as a normal squad."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "count": 1,
+        "notes": "A small four-wheeled armoured car (SdKfz 221) with one machine gun on a pintle in an open-topped turret."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Armoured cars are medium by kind (registry), although the infobox says Light. It has little health; its thin plates stop most small-arms fire but not much else. A hit from the rear half pierces far more easily than one from the front and is more likely to hurt the engine; a shot that fails to pierce does nothing if it is from small arms and only a part of its damage if from a cannon; damage can cripple or stop the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers it: most units in the game see equally far, and its page gives no longer sight. Patch 2.602 widened the radius in which it uncovers hidden units; earlier patches say it finds snipers from half as far as the Jeep does."
+      },
+      "armament": [
+        {
+          "name": "MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A light machine gun that swings all the way round and reaches as far as a rifle, firing long bursts. It suppresses weakly and is useful only against lightly protected infantry, unless the car is secured."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives and fires, since the car has a single gun on a single mount."
+      },
+      "abilities": [
+        {
+          "name": "Secure Sector",
+          "kind": "deploy",
+          "source": "upgrade",
+          "cooldown": "short",
+          "patterns": ["deploy-siege-mode", "generate-income", "suppress-with-fire", "upgrade-in-field"],
+          "summary": "After the Logistik Upgrade: parked in a friendly sector, the car takes a few seconds to dig in (less to pack up) and cannot move. While set up it has much more health, its gun suppresses far more strongly, the sector yields more munitions, fuel or manpower, and the enemy cannot capture its point."
+        }
+      ],
+      "modes": [
+        {
+          "id": "secured",
+          "name": "Secure Sector",
+          "via": "deploy-siege-mode",
+          "summary": "Stationary: the car cannot move, its turret still turns, it has half again as much health, the machine gun pins infantry and the sector earns more and cannot be taken."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A destroyed vehicle leaves a wreck that gives cover, can be cleared or salvaged, and that some armies can restore (game-wide)."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Fast enough to grab points early, scout and get away."
+        },
+        {
+          "ref": "pattern:generate-income",
+          "why": "Secured sectors pay more and cannot be captured, so several cars lift the economy and hold a front."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "It uncovers hidden enemies near it."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Early on, its machine gun kills and drives off enemy infantry that have no answer to armour."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very thin for a vehicle: almost everything but small arms damages it, and it cannot hide."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A light machine gun is its only weapon, so it cannot fight vehicles or kill rocket squads fast enough."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While set up it is a fixed target that needs a few seconds to move again."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Medium vehicles, such as a halftrack with a heavy gun or an M8, can run it down and have the guns to kill it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Anti-tank guns and tank cannons can destroy it, sometimes with one shot."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Anti-tank infantry get their rockets off before its gun can kill them."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine usually destroys or cripples it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shelling, often aimed at the point it guards, destroys or cripples it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It harasses and kills early infantry and stops them taking back sectors."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that link the captured ground to the supply lines turn its early grabs into income."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "The page names grenadiers, or motorcycle-halftracks, to connect what it takes."
+        }
+      ],
+      "memorable": "A little machine-gun car that parks in your sector and turns into a tough nest that earns more resources and cannot be captured out.",
+      "as_player": "A quick scout and point taker. Race ahead early, grab ground and shoot foot soldiers, then run when anything heavier shows up. Later, park out of sight in a rich sector and secure it for extra income.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Scout_Car",
+          "title": "Scout Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: price, building, health, armour word, speed, the gun, Secure Sector and the upgrade. Prose and tactics: capture, resource bonus, weaknesses.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 14 (PDF page 16), the Scout Car entry: role line Recon, the MG42, the Logistik Upgrade and Secure Territory.",
+          "supports": ["name", "roles/primary", "armament", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copy of the official patch notes: patch 2.602 widens the detection radius; earlier notes set the price and the upgrade cost.",
+          "supports": ["sensors", "cost_band"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The penetration check, the rear multiplier, deflection by light and heavy shots and engine damage, as rules for all vehicles.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rules for all vehicles: most leave a wreck when destroyed, which gives cover and which some factions can restore.",
+          "supports": ["on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry (the gun) and disabler (the strong suppression of the secured mode) are both kept; logistics from the income of the same mode ranks after them in the roles-list order. Whether suppression from an upgrade-only mode should count for disabler is open."
+        },
+        {
+          "path": "armour",
+          "note": "The unit page says nothing about weaker rear armour; directional rests on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration), which applies rear multipliers to vehicles in general. Patch 2.300 also ended a rear damage type special to this car, without saying what that changed."
+        },
+        {
+          "path": "armour/class",
+          "note": "The infobox word Light is not our class; the registry sets armoured cars to medium by kind."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The page calls the short set-up and pack-up times cooldowns; no separate wait is given."
+        },
+        {
+          "path": "body/plan",
+          "note": "Open mount because the turret is open-topped and the crew exposed; hull with turret would also describe it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "deploy-siege-mode, generate-income, suppress-with-fire, upgrade-in-field",
+          "wanted": "lock-resource-point",
+          "note": "While the car stays set up, enemies are locked out of taking the sector: no registry pattern covers that part of the button."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.armored-car",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Armored Car",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Panzer-Jäger Kommand",
+        "basis": "Built at the Panzer-Jäger Kommand (its page), which needs a Logistik or Kampfgruppe Kompanie first; the tier map puts it at t2."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 330,
+        "basis": "Manpower and fuel weighted by the registry rule (manpower plus three times the fuel): about the price of the reference rifle squad in manpower, plus a little fuel, which lifts it just into the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["boost"],
+        "speed": "fast",
+        "speed_raw": 2.5,
+        "notes": "Two and a half times the reference squad's pace (infobox). Overdrive adds a temporary burst with much quicker starting and braking."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "count": 1,
+        "notes": "A four-wheeled armoured car (SdKfz 222) with a small closed turret holding an autocannon and a machine gun side by side."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Armoured cars are medium by kind (registry), although the infobox says Light. It is fragile for its speed and firepower: only the lightest bullets bounce, and heavy machine guns upward hurt it. A hit from the rear half pierces far more easily than one from the front and is more likely to hurt the engine; a shot that fails to pierce does nothing if it is from small arms and only a part of its damage if from a cannon; damage can cripple or stop the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry sight reference covers it: most units in the game see equally far, and its page gives no longer sight. Patch 2.602 took away its detection of hidden units."
+      },
+      "armament": [
+        {
+          "name": "2cm KwK 30 autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "A turret cannon firing short, accurate bursts with pauses between, at rifle reach. Excellent against infantry in the open and against light vehicles, but it misses men inside buildings far more often; it rarely pierces a tank, even from behind. Fires at enemy planes on its own."
+        },
+        {
+          "name": "MG42 (co-axial)",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A machine gun beside the cannon, turning with it, that adds fire on infantry. It suppresses very little, so it tends to kill before it pins."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives and fires, as both guns share one turret."
+      },
+      "abilities": [
+        {
+          "name": "Overdrive",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "patterns": ["overclock-self"],
+          "summary": "For a while the car moves half again as fast and speeds up and stops far better, to get behind a slow turret or to flee. It costs munitions, cuts the fuel income while running, has a long wait and will not start with a damaged engine."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A destroyed vehicle leaves a wreck that gives cover, can be cleared or salvaged, and that some armies can restore (game-wide)."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Fast wheels let it hit flanks, cover several sectors and leave before heavier units arrive."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its accurate cannon shreds infantry squads, weapon teams and light vehicles."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "It shoots at planes by itself and is an early answer to them."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "The speed burst outruns nearly every ground vehicle and even a tank's turret."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Weak plate and low health for a vehicle: heavy machine guns, tank shells and rockets ruin it quickly."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "The cannon cannot get through the front of a tank."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "The burst costs munitions and fuel income and then waits a long while."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tank shells wreck it in a few hits, and even a tank's machine guns hurt it badly."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "A few bazooka-type hits kill it if they land."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine guns get through its plates."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Artillery wrecks it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry without anti-tank launchers fall quickly to its cannon and machine gun, weapon teams above all."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Jeeps and other light vehicles are wrecked unless they flee at once."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It fires at enemy planes without being told."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "While a sturdier friend holds the front and draws fire, the car races round to the rear."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Cars backing up infantry overwhelm an enemy force quickly."
+        }
+      ],
+      "memorable": "A fast four-wheeler with a quick 20mm cannon and a burst of overdrive: it flanks, shreds infantry and runs.",
+      "as_player": "A hit-and-run gun car. Sweep round the side, chew up soldiers and light vehicles with your cannon, and use overdrive to get behind a turning turret or to get out. Never trade shots with a tank.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Armored_Car",
+          "title": "Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Price, building, health, armour word, speed, both guns, Overdrive and the tactics and weaknesses sections.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (UK), Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Manual of the 2007 expansion as sold on Steam",
+          "note": "Printed page 14 (PDF page 16), the Armored Car entry: role line Raid, a rapid-fire 20mm cannon and Overdrive.",
+          "supports": ["name", "roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copy of the official patch notes: patch 2.602 removes its detection; patch 2.400 makes Overdrive need an unhurt engine and doubles its fuel cut; patch 2.602 also shows how badly the cannon aims at men in buildings.",
+          "supports": ["sensors", "abilities/0", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The penetration check, the rear multiplier, deflection by light and heavy shots and engine damage, as rules for all vehicles.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rules for all vehicles: most leave a wreck when destroyed, which gives cover and which some factions can restore.",
+          "supports": ["on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/damage",
+          "note": "No damage category is given, so the autocannon family default stands; its page says it was made against aircraft, which also points to explosive."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "High and low air follow the page's word that it fires at enemy planes; the game has no helicopters or other low fliers to check low air against."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry and anti-air rank by step 3 from the cannon. Anti-armour is left out because the car's own page ties the gun to light and medium vehicles only as good prey. The unit box on the Panzer-Jäger Kommand page (https://companyofheroes.fandom.com/wiki/Panzer-J%C3%A4ger_Kommand) gives work against vehicles as a job next to infantry; read as a label on the cannon, that would bring anti-armour in."
+        },
+        {
+          "path": "armour",
+          "note": "The unit page speaks of attacking enemy rears, not of its own; directional rests on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration). Patch 2.300 also ended a rear damage type special to this car, without saying what that changed."
+        },
+        {
+          "path": "armour/class",
+          "note": "The infobox word Light is not our class; the registry sets armoured cars to medium by kind."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent pe-soldiers",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "anti-infantry, anti-air",
+          "wanted": "anti-armour",
+          "note": "Players also buy it against light vehicles, and other pages call it an anti-vehicle platform, but the cap and the labels leave anti-armour out."
+        }
+      ]
+    }
+  ]
+}

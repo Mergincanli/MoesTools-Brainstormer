@@ -1,0 +1,2053 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.us.engineer-squad",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Engineer Squad",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["support", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Headquarters",
+        "basis": "Built at the American Headquarters from the start of the match, and the Forward Barracks can also build it. The Headquarters is a first-tier gate in the tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 140,
+        "basis": "The manpower price in the unit infobox, with no fuel: the lowest band. Refilling lost men costs about half of buying a new squad. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the same pace as the reference rifle squad (infobox)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three soldiers, each with his own health."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The infobox infantry type is the basic Infantry type, which the armour map reads as unarmoured. Each man has his own health, and the squad loses fire as men fall."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The Minesweeper upgrade lets the squad spot mines within a short radius, also while moving. That is bought, so it is not a stock sensor trait. The squad has room for this or the flamethrower, never both."
+      },
+      "armament": [
+        {
+          "name": ".45 M3 Grease Gun",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "All three men carry short-reach submachine guns that are inaccurate and hit weakly. Armoured vehicles shrug the bullets off."
+        },
+        {
+          "name": "M2 Flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["damage-over-time"],
+          "summary": "One man swaps his submachine gun for a stream of burning fuel that reaches as far as the gun did and seldom misses there. It burns infantry quickly, does even better against soldiers in heavy cover or inside buildings, and is one of the better tools against buildings. What it sets alight burns on for a moment. It does nothing to tanks and most medium vehicles. The squad also gets pinned more easily once it carries it.",
+          "condition": "Bought for the squad with munitions; replaces one M3.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three soldiers who move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Pointed at a damaged vehicle or building of its own side or an ally, the squad walks up and mends it until full. It has no wait, and it costs a little manpower income while it runs. Work breaks off when the target drives away.",
+          "patterns": ["repair-allies"]
+        },
+        {
+          "name": "Barbed Wire Cutters",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The squad walks up to a picked stretch of barbed wire, its own side's or the foe's, and snips it apart in a few seconds so that infantry can pass. It is free and has no wait.",
+          "patterns": []
+        },
+        {
+          "name": "Demolition Charges",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "short",
+          "summary": "Needs the Demolitions research at the Headquarters and costs munitions each time. The squad rigs a bridge, or a building its side does not own, with a large charge, backs off, and the player sets it off when ready. The blast kills soldiers inside and around, breaks bridges, hurts base buildings and emplacements especially badly and damages vehicles. Enemy engineers can defuse an unexploded charge, and it can be shot at.",
+          "patterns": ["throw-explosive", "upgrade-in-field"]
+        },
+        {
+          "name": "Mine Defusing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Once mines have been found, by a minesweeper squad for instance, engineers close by clear them on their own if they have no other order.",
+          "patterns": []
+        },
+        {
+          "name": "Base buildings, Observation Post and Medic Station (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Build menu items that serve the whole side: the base buildings for infantry, gun teams and vehicles, a supply yard and a triage center for healing, an Observation Post on a captured point that raises its income and must be destroyed before the enemy can take it, and a Medic Station whose two medics drag back badly wounded soldiers until they add up to a free Riflemen Squad. Each is paid for from team resources and built while the squad works.",
+          "patterns": ["build-structure"]
+        },
+        {
+          "name": "Barbed Wire, Sand Bags and Tank Traps (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Free obstacles and cover: wire that infantry cannot cross, sandbags that give heavy cover, and traps that stop light and medium vehicles.",
+          "patterns": ["build-cover"]
+        },
+        {
+          "name": "Mines (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Plants a buried mine for munitions. Any enemy that steps or drives on it sets off a wide blast; friendly units pass safely. It usually wipes out most of a squad and damages a vehicle's engine.",
+          "patterns": ["lay-mines"]
+        },
+        {
+          "name": "Machine Gun Emplacement (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds a fixed sandbagged machine-gun nest that fires on its own across a wide front arc and pins infantry. Men can garrison it to cover its sides and rear. It costs manpower and a little fuel.",
+          "patterns": ["deploy-turret"]
+        },
+        {
+          "name": "M2 105mm Howitzer (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Unlocked in the Infantry Company doctrine. The squad builds a long-range howitzer that stays where it is put, fires only when ordered, and can be taken by the enemy if its crew dies.",
+          "patterns": ["produce-unit-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when the squad dies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "It is the only American unit that mends vehicles and buildings, and it can mend allies' too."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "It raises the base, outposts and other works the whole side depends on."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Its hidden mines catch infantry and vehicles alike while leaving friends alone."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap to buy and to refill, so losing a squad hurts little."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three basic soldiers, among the weakest infantry in the game, who cannot win a head-on fight."
+        },
+        {
+          "ref": "range:short",
+          "why": "Its short guns mean it must get close, and the manual warns that fire from farther off leaves it exposed."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "The stock submachine guns are inaccurate and weak, so it is not a fighting squad."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "By the wiki, every kind of enemy infantry squad beats it in a straight fight."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "Riflemen and others that reach farther than its short guns can shoot it safely (manual)."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With the flamethrower it burns out soldiers hiding in buildings or behind heavy cover."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Demolition charges and the flamethrower break buildings, emplacements and bridges."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Its mines damage engines and can wreck vehicles that drive over them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Other infantry should escort it on the way forward, since it cannot fight well alone."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "While another squad pins the enemy, engineers with a flamethrower close in and finish them."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Mortar smoke can cover the approach to plant a charge and pull back."
+        }
+      ],
+      "memorable": "The three-man work crew that raises the whole American base, mines the roads and burns dug-in enemies out of cover.",
+      "as_player": "A fragile builder. Raise base buildings, outposts, gun nests, wire and sandbags, plant mines and repair vehicles. Buy a flamethrower to clear buildings and cover, or a detector to find mines. Stay behind the riflemen, since you lose straight gunfights.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed pages 12 and 13: the Engineers' role line (Building And Support), weapon, upgrades, abilities and a short description of their support work.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "roles/secondary",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Engineer_Squad",
+          "title": "Engineer Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Production, Abilities, Upgrades and Tactics sections: price, squad size, speed, weapons, build menu, repair, charges and weaknesses.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Sub-machine gun and flamethrower sections: the M3's poor hitting power and the flamethrower's effect on soldiers and buildings.",
+          "supports": ["armament/0", "armament/1", "weaknesses"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mines",
+          "title": "Mines, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Detection and Defusion section: which engineers detect mines, and how found mines are defused.",
+          "supports": ["abilities/3", "abilities/6"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.602: flamethrower squads are suppressed more easily, demolition charges can be targeted and engineers' suppression limits were raised.",
+          "supports": ["armament/1", "abilities/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives no sight figure. The band rests on the Sniper (American) page of the Company of Heroes Wiki, not cited here, which says the sniper sees only the standard rifle's distance, like all infantry units."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The Infantry Weapons page says the flame can also set things near the target alight, but no source says the stream hurts several soldiers at once, so splash is left off, although players may expect it."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Recorded as a passive ability because the Mines page describes defusing as its own behaviour; it could also be read as part of the minesweeper."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The wiki mentions reloading after several bursts in passing, so no magazine trait."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "cut-obstacle",
+          "note": "Removing a chosen piece of barbed wire has no pattern."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "defuse-mines",
+          "note": "Clearing found mines has no pattern; lay-mines is the opposite action and detector only finds them."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.riflemen-squad",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Riflemen Squad",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "riflemen",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["engineer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Trained at the American Barracks, a first-tier gate, and also at a Forward Barracks once the Barracks stands."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "The manpower price in the unit infobox, with no fuel: the lowest band. Refills are cheap. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "This squad's pace is the game's speed reference."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Five riflemen and a sergeant, each with his own health."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic Infantry type in the infobox, which the armour map reads as unarmoured."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No scanning or detecting gear."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand and M1 Carbine",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Five semi-automatic M1 Garands and the sergeant's carbine. Slow steady fire that does better as the squad closes in and poorly at long reach against Axis rifles."
+        },
+        {
+          "name": "Browning Automatic Rifle",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["magazine"],
+          "summary": "Two men swap to automatic rifles that fire short bursts and must reload every few of them. They make the squad much deadlier to infantry at any infantry distance and stay in use while at least two men live. They now and then pin a near enemy by themselves.",
+          "condition": "Barracks research that equips squads already in the field and later ones.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Six soldiers move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Throw Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "Needs the grenade research at the Barracks and costs munitions. A man throws a fragmentation grenade a short way. It clears soldiers behind cover or in buildings and is especially good against set-up weapon teams, but it does next to nothing to vehicles.",
+          "patterns": ["throw-explosive", "upgrade-in-field"]
+        },
+        {
+          "name": "Throw Sticky Bomb",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "Needs its own research at the Barracks and costs munitions. A man throws a bomb that clings to an enemy vehicle close by and blows after a short fuse, damaging or disabling the engine and sometimes destroying light vehicles. Higher veterancy lets it be thrown farther.",
+          "patterns": ["throw-explosive", "upgrade-in-field"]
+        },
+        {
+          "name": "Suppression Fire",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "Needs the automatic rifles and costs munitions. For a while the squad fires fast, inaccurate bursts that pin and suppress enemy infantry far more strongly.",
+          "patterns": ["suppress-with-fire", "upgrade-in-field"]
+        },
+        {
+          "name": "Observation Post",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds an Observation Post on a captured strategic point, which raises its income and must be destroyed before the enemy can take the point.",
+          "patterns": ["build-structure"]
+        },
+        {
+          "name": "Defensive fortifications (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With the Infantry Company's Defensive Operations unlock the squad builds barbed wire, sandbags and tank traps.",
+          "patterns": ["build-cover"]
+        },
+        {
+          "name": "Mines (build menu)",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With the Infantry Company's Defensive Operations unlock the squad plants buried mines that cost munitions and hurt any enemy, on foot or in a vehicle.",
+          "patterns": ["lay-mines"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when the squad dies. An automatic rifle can sometimes be left behind for another squad to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "cost:very-low",
+          "why": "Plenty of cheap men and cheap refills, so the squad can be spent freely."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Grenades flush out cover and weapon teams, and sticky bombs cripple vehicles."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Research adds grenades, bombs and automatic rifles to squads already out."
+        },
+        {
+          "ref": "role:assault",
+          "why": "The core line squad. It takes ground much faster than engineers or gun crews."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Its soldiers are among the weakest in the game and fall to almost any weapon."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its slower fire at distance loses long duels with Axis bolt-action rifles."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Rifles barely mark vehicles, so without sticky bombs armour is safe from it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns and other suppressing fire pin and cut down the squad."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortars catch it even when it shelters behind cover."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flamethrowers burn it out of cover."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Automatic rifles and two squads flanking together beat most enemy infantry."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Sticky bombs damage engines and can finish light vehicles."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Grenades are a good way to remove set-up gun teams that cannot get away."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A heavy machine gun team pins the enemy so the riflemen can flank."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "A mortar team shells pinned or garrisoned enemies and screens the riflemen with smoke."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Later in the match riflemen screen the tanks, finding the enemy and clearing anti-tank crews first."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "An M3 Halftrack carries the squad and refills its losses near the front."
+        }
+      ],
+      "memorable": "The cheap, plentiful six-man backbone of the American army that grows teeth with rifles, grenades and sticky bombs.",
+      "as_player": "Your everyday line squad. Fight from cover and flank in pairs. Buy automatic rifles to pin and shred infantry, grenades for gun crews and sticky bombs against vehicles. It is cheap to refill, but its men are fragile.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 13: the Riflemen's role line (Basic Infantry), weapons, upgrades, abilities and description.",
+          "supports": ["name", "roles/primary", "armament/0", "armament/1", "abilities/0", "abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Riflemen_Squad",
+          "title": "Riflemen Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Production, Abilities and Tactics sections: price, size, speed, rifles, bombs, building and weaknesses.",
+          "supports": [
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rifle and light machine gun sections: the automatic rifle must reload every few bursts, and these guns cannot damage heavy vehicles.",
+          "supports": ["armament/1/traits", "weaknesses"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infantry bullets that fail to get through armour usually do no damage.",
+          "supports": ["roles/secondary", "weaknesses"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Riflemen belong to the basic Infantry type, which gets no special protection.",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on the Observation Post button that every squad has. Anti-armour from the sticky bombs ranks lower because the bombs are bought."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The unit page gives no reach for the automatic rifle; it calls it deadly at any infantry distance, so the small-arms default, medium, is used."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives no sight figure. The band rests on the Sniper (American) page of the Company of Heroes Wiki, not cited here, which says the sniper sees only the standard rifle's distance, like all infantry units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers"
+    },
+    {
+      "id": "coh1.us.ranger-squad",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Ranger Squad",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "ranger",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Only available through the Infantry Company doctrine's Rangers unlock, an early call-in, which the registry places in the second tier."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "The manpower call-in price in the infobox, with no fuel. Refills are far dearer than the price suggests, among the highest of any infantry. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the reference pace. Fire-Up gives a burst of speed."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six soldiers, each with his own health, tougher than ordinary riflemen."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["evasive"],
+        "notes": "The infobox gives the Elite infantry type, which the armour map reads as light. Most small arms hit Elite troops noticeably less often, but sniper rifles and flamethrowers hurt them more."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees exactly as far as its bazookas reach. No scanning or detecting gear."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand and M1 Carbine",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Three Garands and a carbine carried by the four men without launchers. Modest against infantry until the Thompson upgrade."
+        },
+        {
+          "name": "M9 Bazooka",
+          "slot": "secondary",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two shoulder-fired launchers with a slow reload after each rocket. Poor accuracy and weak against front armour, so they are best fired close to the side or rear of a vehicle. They can damage buildings but rarely hit infantry."
+        },
+        {
+          "name": "M1A1 Thompson",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["magazine"],
+          "summary": "Up to four submachine guns replace the rifles. They reach as far as the rifles but are only deadly close in, where their bursts wipe out squads, and they reload after every few bursts.",
+          "condition": "Bought for the squad with munitions; takes a while to fit.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Six soldiers move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Throw Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "Needs the grenade research at the Barracks and costs munitions. A man throws a fragmentation grenade a short way, mainly to clear cover, buildings and set-up weapon teams.",
+          "patterns": ["throw-explosive", "upgrade-in-field"]
+        },
+        {
+          "name": "Fire-Up",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Free. For a short while the squad shakes off suppression, cannot be pinned and runs faster, then is exhausted for a spell, moving slowly and firing less often.",
+          "patterns": ["heal-self", "dash"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when the squad dies. A bazooka can sometimes be left behind for another squad to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:evasive",
+          "why": "Elite troops are harder for most small arms to hit, so the squad lasts longer than riflemen."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "It arrives with two bazookas that can destroy vehicles from the side or rear."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "With Thompsons it wipes out infantry and gun crews at close range."
+        },
+        {
+          "ref": "pattern:heal-self",
+          "why": "Fire-Up ends suppression so it can charge a machine gun."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Takes strategic points faster than most infantry, though not as fast as Riflemen."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:low",
+          "why": "Cheap enough to call in, but each replacement soldier is among the dearest infantry refills."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Its bazookas miss often at range and seldom pierce front armour."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "After Fire-Up the squad is slow and shoots less, easy to punish."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Sniper rifles hit Elite soldiers far more easily than ordinary ones, even in retreat."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flame does extra harm to Elite infantry."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortars and artillery are among the gravest threats to a bunched, costly squad."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine can take out several of these costly men at once."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Flanking squads bring down light vehicles quickly and even heavy tanks in numbers."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Thompson-armed Rangers shred enemy squads once they close in."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Fire-Up charges and grenades clear set-up machine-gun teams."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks draw fire from the front while the Rangers work round to the rear."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Riflemen with automatic rifles can pin the enemy while Rangers flank."
+        },
+        {
+          "ref": "role:transport",
+          "why": "An M3 Halftrack can rush them into a flanking position."
+        }
+      ],
+      "memorable": "The elite Infantry Company squad that brings two bazookas and can trade rifles for Thompsons to become a close-range killer.",
+      "as_player": "A tough, costly strike squad. Flank armour and fire bazookas into its rear. Buy Thompsons to tear apart infantry up close, and use Fire-Up to charge through suppression. Protect your men, since refills cost a lot.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 13: the Rangers' role line (Heavy Assault), weapons, upgrades, abilities and description of them as an assault force.",
+          "supports": ["name", "roles/primary", "armament", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Ranger_Squad",
+          "title": "Ranger Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Abilities, Upgrades and Tactics sections: price, size, speed, bazookas, Thompsons, Fire-Up and weaknesses.",
+          "supports": [
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Weapon tables for the Elite type: how sniper rifles and flamethrowers hurt it more.",
+          "supports": ["armour", "countered_by"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: Fire-Up leaves the squad exhausted, its wait was lengthened in patch 2.400, and bazooka damage against base buildings was lowered.",
+          "supports": ["abilities/1", "armament/1/can_target"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Anti-tank launcher and submachine gun sections: what the bazooka and the Thompson are good against.",
+          "supports": ["armament/1", "armament/2"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The unit page and the 2.400 patch note give different waits; both fall in the long band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Structures rest on an older patch note that lowered bazooka damage to base buildings."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The page gives the Thompson the rifle's maximum reach but calls it nearly useless there; the longest reach sets the band."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers"
+    },
+    {
+      "id": "coh1.us.airborne-squad",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Airborne Squad",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["engineer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Only available through the Airborne Company doctrine's Paratroopers unlock, an early call-in, which the registry places in the second tier."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 375,
+        "basis": "The manpower call-in price in the infobox, with no fuel. Replacing lost men is among the dearest infantry refills. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": ["boost"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the reference pace. Fire-Up gives a burst of speed. It enters the map by parachute."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six paratroopers, each with his own health, tougher than most infantry."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["evasive"],
+        "notes": "The infobox gives the Airborne infantry type, which the armour map reads as light. They are harder to hit while moving and suffer less suppression, but light anti-aircraft guns hurt them badly."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No scanning or detecting gear."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbine",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Six semi-automatic carbines, a solid short to middle range rifle that loses little aim while the squad is moving. Weak against vehicles."
+        },
+        {
+          "name": "M18 57mm Recoilless Rifle",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Usually two launchers, which replace as many carbines. Each fires one shell and then reloads slowly. The shell goes through almost any tank armour and bursts in a small area that can kill men beside the impact, but it seldom hits infantry squarely.",
+          "condition": "Bought for the squad with munitions; takes a while to fit.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Six paratroopers move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Paradrop arrival",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "The Airborne Company calls the squad down by parachute onto any point the side can see. A flare marks the spot, the descent takes several seconds, and anti-aircraft guns can kill the men before they land.",
+          "patterns": ["drop-in-from-above"]
+        },
+        {
+          "name": "Reinforce anywhere",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Lost paratroopers can be replaced wherever the squad stands, without going back to a base, for manpower.",
+          "patterns": ["reinforce-squad"]
+        },
+        {
+          "name": "Throw Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "medium",
+          "summary": "Needs the grenade research at the Barracks and costs munitions. A man throws a fragmentation grenade a short way, mainly to clear set-up weapon teams, cover and buildings.",
+          "patterns": ["throw-explosive", "upgrade-in-field"]
+        },
+        {
+          "name": "Throw Satchel Charge",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Costs munitions. A paratrooper throws a large pack of explosives at a visible spot; after a short fuse it bursts hard enough to kill infantry, break through vehicles and wreck emplacements and buildings, bunkers most of all. The throwing squad takes no harm from it.",
+          "patterns": ["throw-explosive"]
+        },
+        {
+          "name": "Fire-Up",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Free. For a short while the squad shakes off suppression, cannot be pinned and runs faster, then is exhausted for a spell, moving slowly and firing less often.",
+          "patterns": ["heal-self", "dash"]
+        },
+        {
+          "name": "Observation Post",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds an Observation Post on a captured strategic point, which raises its income and must be destroyed before the enemy can take the point. It cannot go on points cut off from the side's territory, so deep drops seldom use it.",
+          "patterns": ["build-structure"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when the squad dies. A recoilless rifle can sometimes be left behind for another squad to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "It can land anywhere the side can see, including behind the enemy."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "It can refill its losses anywhere, so it stays in enemy land for a long time."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "A tough squad that is hard to hit on the move and resists suppression."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Satchel charges destroy emplacements and buildings, and grenades break gun teams."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Takes strategic points faster than most infantry, which helps it grab ground right after a drop."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "Helpless while it floats down; anti-aircraft guns can wipe it out in the air."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its carbines are weak weapons until it gets something better."
+        },
+        {
+          "ref": "cost:low",
+          "why": "Cheap enough to call in, but its men are some of the dearest to replace."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Light anti-aircraft guns hit paratroopers especially hard and can kill them during the drop."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns are among the greatest dangers to the squad."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Sniper rifles are among the greatest dangers to the squad."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortars are among the greatest dangers to the squad."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flamethrowers are among the greatest dangers to the squad."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Satchel charges demolish bunkers, outposts and base buildings."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Grenades and charges knock out set-up anti-tank guns and machine-gun teams."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Recoilless rifles go through nearly any armour and bring down vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A camouflaged sniper scouts ahead and gives sight of the drop zone."
+        },
+        {
+          "ref": "unit:coh1.us.sniper",
+          "why": "The wiki's harassment tactics send the American Sniper along as the paratroopers' eyes."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns dropped with them help hold a sector behind enemy lines."
+        }
+      ],
+      "memorable": "Paratroopers who fall out of the sky anywhere, refill in enemy land and blow up bases with satchel charges.",
+      "as_player": "Pick where you land, then raid. Refill wherever you are, throw satchel charges at bases and grenades at gun teams, and use Fire-Up to break free of suppression. Buy recoilless rifles to kill armour.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 13: the Airborne's role line (Raiding And Containment), weapon, upgrade, abilities and description of their job behind the enemy.",
+          "supports": ["name", "roles/primary", "armament", "abilities/0", "abilities/2", "abilities/3", "abilities/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Airborne_Squad",
+          "title": "Airborne Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Production, Abilities, Upgrades and Tactics sections: price, size, speed, carbines, recoilless rifles, drop, charges and weaknesses.",
+          "supports": [
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Weapon tables for the Airborne type: harder to hit while moving, with light anti-aircraft guns as the exception.",
+          "supports": ["armour", "countered_by/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Anti-tank launcher section: the recoilless rifle fires an artillery-style shell and is inaccurate but powerful.",
+          "supports": ["armament/1/family", "armament/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: recoilless rifles can be bought in enemy or neutral land, are less accurate against infantry, and belong to the infantry anti-tank weapons that hurt observation posts.",
+          "supports": ["armament/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0",
+          "note": "Recorded on the unit because the drop is how this call-in squad enters; it is part of a doctrine power rather than a button on the squad."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer rests on the Observation Post button that every squad has, which the wiki calls seldom useful. Anti-armour from the recoilless rifles ranks lower because they are bought."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Structures rest on patch notes: 2.300 lowered what infantry anti-tank weapons do to observation posts and gun emplacements, and 2.400 counts recoilless rifles among those weapons. The unit page names no buildings."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "The page calls it an anti-tank launcher; it is coded a cannon because it fires one heavy shell, as the Infantry Weapons page says."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives no sight figure. The band rests on the Sniper (American) page of the Company of Heroes Wiki, not cited here, which says the sniper sees only the standard rifle's distance, like all infantry units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers"
+    },
+    {
+      "id": "coh1.us.sniper",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Sniper",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "sniper",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Weapons Support Center",
+        "basis": "Trained at the American Weapons Support Center, a first-tier gate."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "The manpower price in the infobox, with no fuel. A single man, so it costs a lot for one body and cannot be refilled."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "Somewhat faster than the reference squad when visible, noticeably slower while camouflaged until high veterancy."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "A lone marksman."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The Sniper infantry type in the infobox, which the armour map reads as unarmoured."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees only as far as ordinary infantry until the first rank raises it, so his rifle outreaches his own eyes."
+      },
+      "armament": [
+        {
+          "name": "Scoped Springfield M1903A4",
+          "slot": "primary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A bolt-action scoped rifle that reaches clearly farther than ordinary rifles, fires slowly and almost never misses at distance, though less surely very close. One shot usually kills a soldier. Against vehicles it does almost nothing, though it can kill a tank's exposed gunner or damage an engine."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One man."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Turns the sniper invisible. Firing or being inside a building gives him away, enemies spot him when very close and some units from farther, and he moves more slowly and cannot capture points.",
+          "patterns": ["cloak"]
+        },
+        {
+          "name": "Hold Fire",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Free, and only while camouflaged. The sniper stops picking targets by himself and shoots only at one the player names, so he does not give himself away. It ends when the camouflage does.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "No source shows anything special when he dies."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Camouflage lets him wait unseen and strike from where he pleases."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Each shot usually kills a soldier outright from long distance."
+        },
+        {
+          "ref": "range:medium",
+          "why": "His rifle reaches farther than standard rifles, so with a spotter he fires from safety."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:solo",
+          "why": "A single man who cannot be refilled; losing him means buying a new one."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Slow shots make him a poor choice against a rush and open him to flanking."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Any small arms fire that reaches him kills him quickly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Suppressing machine-gun fire is especially dangerous to him."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar and artillery shelling kills him."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "An enemy sniper can pick him off."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Units that see through camouflage, such as some motorcycle scouts, find him from farther off."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Picks off enemy soldiers and small squads from hiding."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "He can shoot the crew of an anti-tank gun so that it is left for his side to take."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A second sniper spots while the first shoots from beyond its own sight."
+        },
+        {
+          "ref": "unit:coh1.us.sniper",
+          "why": "The wiki describes sniper and spotter pairs as a strong way to use him."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Gives sight for field howitzers and off-map strikes."
+        },
+        {
+          "ref": "unit:coh1.us.airborne-squad",
+          "why": "Acts as eyes and scouts for paratroopers raiding behind the lines."
+        }
+      ],
+      "memorable": "A lone, nearly invisible marksman who kills one soldier with each careful shot and spots for the rest of the army.",
+      "as_player": "Stay camouflaged, pick off soldiers one at a time and move after a couple of shots. Scout and spot for your team. One mistake ends you, so keep away from machine guns, mortars and close fights.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 14: the Snipers' role line (Sharpshooter), rifle, abilities and the description of shooting from hidden places.",
+          "supports": ["name", "roles/primary", "armament/0", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sniper_(American)",
+          "title": "Sniper (American), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Abilities, Veterancy and Tactics sections: price, speed, sight, rifle, camouflage and weaknesses.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "roles/secondary",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Weapon tables: the sniper rifle's much better hit chance against Elite troops.",
+          "supports": ["armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.602: snipers became fully accurate against garrisoned troops and no longer seek cover by themselves.",
+          "supports": ["armament/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "combos/3",
+          "note": "Rests on the Airborne Squad page of the Company of Heroes Wiki, not cited here, which sends the sniper with paratroopers to see and scout for them."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The infobox speed and the figure in the page text differ; the text figure, which matches the Wehrmacht sniper's, is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout and anti-infantry were kept. Infiltrator also has a case, since the page has him shoot gun crews from hiding so others can take the gun."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual calls him a sharpshooter, but his rifle does not reach the long band that marksman needs; a camouflaged unarmoured unit becomes raider."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "raider",
+          "wanted": "marksman",
+          "note": "Official text calls him a sharpshooter and he plays as one, but marksman needs long reach."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold-fire",
+          "note": "A button that stops a unit shooting on its own has no pattern. The registry does not list it among this game's basic orders, so the merge pass can decide whether it stays."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.mortar-team",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Mortar Team",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["buffer", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Weapons Support Center",
+        "basis": "Trained at the American Weapons Support Center, a first-tier gate."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "The manpower price in the infobox, with no fuel: the lowest band. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the reference pace. The mortar sets itself up to fire and packs up by itself to move."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Two men work the mortar and one carries a carbine."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic Infantry type in the infobox. The mortar itself has its own health, and if it is destroyed the whole crew dies."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No scanning or detecting gear. Its own shells reach well past what it can see."
+      },
+      "armament": [
+        {
+          "name": "M2 60mm Mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "summary": "A light mortar that lobs shells in a high, slow arc to about twice the rifle's distance and more, with a dead zone close in. Each shell bursts over a small area and does double harm to infantry; it hurts vehicles far less and can knock out their engine or side gun, and it wrecks bunkers. Shells can also hit friends. Turning more than a little means packing up and setting up again."
+        },
+        {
+          "name": "M1 Carbine",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One man guards the mortar with a carbine that rarely saves the team."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "60mm Mortar Bombardment",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Free. The player picks a spot beyond the dead zone and within reach, and the team drops four shells on it much faster than usual, giving the target little time to get away.",
+          "patterns": ["bombard-area"]
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Free. The team fires six smoke shells at a chosen spot. They make a large cloud that lasts a while, blocks sight and makes fire through it much less accurate.",
+          "patterns": ["lay-smoke"]
+        },
+        {
+          "name": "Disable Free-Fire",
+          "kind": "toggle",
+          "source": "innate",
+          "cooldown": "spam",
+          "summary": "Free. The team stops choosing targets by itself and fires only when ordered. This spares friends in a close fight and keeps the mortar hidden, since its hits show the enemy where it stands for a moment.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "If two of the three crew die, the last one dies too and a set-up mortar is left behind, which any infantry squad can crew. If the mortar itself is destroyed, the whole team dies and nothing is left."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells fly over cover from well beyond the range of small arms."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each blast hits men bunched in cover and can set off enemy minefields."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Its smoke screens protect retreats and blind enemy guns."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap way to get artillery early in a match."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Anyone who gets close is safe from the mortar, and one carbine cannot stop them."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Slow shells with a long flight miss moving targets."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A frail crew of three with almost no way to fight back; few units are as helpless."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "The manual says it is ineffective against fast enemies, which leave before the shells land."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Enemy light vehicles can hunt it down."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers can pick off the gunners one by one."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Enemy mortars and artillery firing back are its worst danger."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "A favourite tool against bunkers and fixed defences."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Pinned or garrisoned soldiers take heavy losses from its shells."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Shelling sets off enemy minefields and clears a path."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "A heavy machine gun pins the enemy so the shells can land."
+        },
+        {
+          "ref": "unit:coh1.us.heavy-machine-gun-team",
+          "why": "Its heavy machine gun is the partner the wiki names for pinning a target under the shells."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Riflemen hold the enemy in place and then advance under its smoke."
+        }
+      ],
+      "memorable": "A cheap three-man mortar that drops shells on dug-in enemies from far off and throws up smoke screens.",
+      "as_player": "Set up behind your lines and shell anyone who stops moving, in cover or in buildings. Use the quick barrage before they leave and smoke to cover your team. Never let enemies get close, and relocate when artillery answers.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 14: the Mortar Team's role line (Indirect Fire), weapon, abilities and its weakness against fast units.",
+          "supports": ["name", "roles/primary", "armament/0", "abilities/0", "abilities/1", "countered_by/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mortar_Team",
+          "title": "Mortar Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Overview, Weapons, Abilities and Tactics sections: price, speed, reach, blast, barrage, smoke, crew loss and weaknesses.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Weapon tables: the light mortar does double damage to basic infantry.",
+          "supports": ["armament/0", "roles/secondary"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Abandoning and recapturing team weapons, and cover for small gun teams.",
+          "supports": ["on_death"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.602: tighter barrage scatter and quicker set-up and pack-up.",
+          "supports": ["abilities/0"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the smoke barrage, which makes allies under it harder to hit."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Friendly fire rests on the page's advice to hold fire so as not to hit friendly troops."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "A soldier carries the carbine, so free aim; the rule that a squad's weapons take the leader's mount could point to limited arc."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives no sight figure. The band rests on the Sniper (American) page of the Company of Heroes Wiki, not cited here, which says the sniper sees only the standard rifle's distance, like all infantry units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers",
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "deploy-anchor",
+          "note": "The mortar must be set up and packed, but does so by itself with no button or mode."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "hold-fire",
+          "note": "A button that stops a unit shooting on its own has no pattern. The registry does not list it among this game's basic orders, so the merge pass can decide whether it stays."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "A weapon team's gun is left behind for infantry to crew again."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "What stays is the gun, not the men."
+        }
+      ]
+    },
+    {
+      "id": "coh1.us.heavy-machine-gun-team",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Heavy Machine Gun Team",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["anti-armour"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Weapons Support Center",
+        "basis": "Trained at the American Weapons Support Center, a first-tier gate."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 240,
+        "basis": "The manpower price in the infobox, with no fuel: the lowest band. Upgrades and reinforcing are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the reference pace. The gun sets itself up to fire and packs up by itself to move."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "One gunner and two men with carbines."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic Infantry type in the infobox. No page read gives this gun a shield. The gun has its own health, and if it is destroyed the crew dies."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No scanning or detecting gear."
+      },
+      "armament": [
+        {
+          "name": "M1917 Browning .30 Heavy Machine Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["suppress"],
+          "summary": "A water-cooled, belt-fed gun that fires long bursts, pins and mows down infantry and grows more accurate against a crowd. It covers a wide front arc from where it was set up; turning farther means packing and setting up again. Against armour it does very little."
+        },
+        {
+          "name": "M1 Carbine",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two men guard the flanks with carbines, too few to be much of a danger."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men move and take orders as one squad. No passenger seats."
+      },
+      "abilities": [
+        {
+          "name": "Armor Piercing Burst",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "summary": "Costs munitions. For a short while the gun fires armour-piercing rounds that get through light and medium vehicle armour and can hurt Wehrmacht bunkers, though tanks are still barely scratched.",
+          "patterns": ["overclock-self"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "If all three men die while the gun is set up, it stays behind and any infantry squad with two or more men can crew it. If the gun itself is destroyed, the whole team dies."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "It pins enemy infantry and stops them moving or firing back."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A full squad can be wiped out in seconds from a good position."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Armour-piercing rounds let it hurt light vehicles and bunkers."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap and early source of heavy firepower."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "It covers only its front, so flankers can take it out while it turns."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Only three fragile men; losing them loses the gun."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "Ordinary rounds barely hurt vehicles, and even the special rounds fail against tanks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Two enemy squads working together can flank it."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A grenade thrown from close by can destroy the whole team."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Mortars and artillery punish a gun that sits still."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers pick off its small crew."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks ignore it, and infantry support tanks with explosive shells are a great danger."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It destroys enemy infantry, especially early in a match before they have grenades."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "With armour-piercing rounds it can hurt light vehicles that enter its arc."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Riflemen draw the enemy's fire and guard the flanks while the gun cuts them down."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar teams add firepower against pinned enemies."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Jeeps and snipers spot enemies early so the gun can be set up in time."
+        }
+      ],
+      "memorable": "A cheap three-man machine gun that pins infantry in its arc and can switch to armour-piercing rounds for a short while.",
+      "as_player": "Set up facing the enemy's path and hold it while others guard your flanks. Pin and kill infantry, and use the armour-piercing burst on light vehicles. Relocate before grenades and mortars find you.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual, Steam copy (UK English)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual, before the later patches",
+          "note": "Printed page 14: the Heavy Machine Gun Team's role line (Mass Infantry Engagement), weapon, ability and set-up rule.",
+          "supports": ["name", "roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Heavy_Machine_Gun_Team",
+          "title": "Heavy Machine Gun Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, Weapons, Abilities and Tactics sections: price, speed, gun arc, carbines, burst and weaknesses.",
+          "supports": [
+            "roles/secondary",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Weapons",
+          "title": "Infantry Weapons, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Heavy machine gun section: anti-infantry gun that suppresses and fights at medium and long infantry distance.",
+          "supports": ["armament/0/range", "armament/0/traits"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Bullets that fail to get through armour do no damage.",
+          "supports": ["armament/0/can_target", "weaknesses/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Abandoning and recapturing team weapons; the frontal shield plate belongs to the larger towed guns.",
+          "supports": ["on_death", "armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "The unit page gives no reach; the Infantry Weapons page puts heavy machine guns at medium and long infantry distances, which falls in the medium band against the rifle reference."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Coded as a timed boost. It could instead be an alternate armour-piercing weapon swapped in by a switch-weapon-mode button."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the armour-piercing burst alone."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "Soldiers carry the carbines, so free aim; the rule that a squad's weapons take the leader's mount could point to limited arc."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives no sight figure. The band rests on the Sniper (American) page of the Company of Heroes Wiki, not cited here, which says the sniper sees only the standard rifle's distance, like all infantry units."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-soldiers",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-armour",
+          "wanted": "disabler",
+          "note": "Its suppressing fire pins enemies, but the suppress trait does not meet disabler's requirement."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "deploy-anchor",
+          "note": "The gun must be set up and packed, but does so by itself with no button or mode."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The armour-piercing burst button gives the anti-armour job; the validator reads requires only from weapons and patterns."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "A weapon team's gun is left behind for infantry to crew again."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "What stays is the gun, not the men."
+        }
+      ]
+    }
+  ]
+}

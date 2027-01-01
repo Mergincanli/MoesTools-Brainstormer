@@ -1,0 +1,1776 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.wehrmacht.gr-34-8cm-mortar-team",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Gr. 34 8cm Mortar Team",
+      "lineage": "gr-34-8cm-mortar-team",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Krieg Barracks",
+        "basis": "Trained at the Krieg Barracks, which the first escalation upgrade opens."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Manpower only, under the low threshold. Replacing lost men is not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks as fast as basic rifle infantry. The tube is set up before firing and packed away before the team leaves, both quickly."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Two men serve the tube and a third leads them."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the basic infantry type of all three men. Each has a health bar of their own, and no source names a shield on the mortar. Bought veterancy makes them take less harm and later turns them into the elite infantry type; that is rank and does not lift the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees no further than most units, far short of what the tube can reach."
+      },
+      "armament": [
+        {
+          "name": "GR 34 81mm Mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range"],
+          "summary": "Lobs high-explosive shells whose blast fades towards its edge. It does extra harm to most buildings and little to armoured vehicles, although a direct hit can damage a light vehicle's engine. Bunkers and slit trenches hardly feel it. It cannot reach targets right beside it, and it covers only a narrow cone unless the team turns."
+        },
+        {
+          "name": "MP40 Sub-Machine Gun",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The leader's side arm: weak, short and too light to pin anyone. It only discourages enemies who get close."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team. Two must live for the mortar to keep working."
+      },
+      "abilities": [
+        {
+          "name": "81mm Mortar Bombardment",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": ["bombard-area"],
+          "summary": "A quick salvo of six shells on a chosen spot, which may lie in the fog. It is free, the team does no other shooting meanwhile, and the order can be broken off."
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": ["lay-smoke"],
+          "summary": "Lobs smoke shells onto a chosen spot; anyone shooting through the cloud becomes far less accurate. Free to use."
+        },
+        {
+          "name": "Disable Free-Fire",
+          "kind": "toggle",
+          "cooldown": "spam",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Stops the team choosing targets by itself, so it shoots only what the player orders, until switched back."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "With too few men left, the mortar stays behind unmanned and a squad from any army can take it over. If the weapon itself is destroyed, the whole team dies with it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells enemies the crew cannot see from well behind the front, as long as something spots for it."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One blast can catch a bunched squad or the men around a set-up weapon."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "The high arc passes over walls, and ordinary cover does not soften the shells."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Enemies who get inside the dead zone cannot be shelled at all."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shells do little to armoured vehicles and are easily outrun by fast ones."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three men without any protection, who fall quickly once something reaches them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Even a jeep or a light carrier that drives in under the minimum reach kills the crew quickly."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers take the crew one at a time from beyond its sight."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Enemy mortars and artillery fire back at the spot it shoots from."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The barrage is at its best against massed troops, and shells force set-up weapon teams to move."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Buildings and emplacements take extra damage and cannot dodge."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A friendly machine gun pins enemies so the slow shells land, and the mortar shells whatever threatens the gun."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Recon units or hidden troops find targets past the crew's own sight."
+        }
+      ],
+      "memorable": "The patient tube behind the lines that turns a pinned squad or a crowded house into craters.",
+      "as_player": "You stay back and drop shells where friends can see. Spend the barrage on packed troops and buildings, the smoke to cover a push, and move before return fire or a jeep finds you.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. Wehrmacht building list (page 20) and the Mortar Team entry (pages 22-23): role line, weapon, both abilities and the text on the barrage against massed troops.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary",
+            "tier",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Gr._34_8cm_Mortar_Team",
+          "title": "Gr. 34 8cm Mortar Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (men, price, building, infantry type, weapons, speed, buttons and their waits) and the sections on the weapon, crew, strengths, weaknesses and tactics.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "crew", "mobility"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "lineage",
+          "note": "The same mortar team returns in the sequels: the wiki has a page GrW 34 Mortar Team for Company of Heroes 2, and the German roster on coh3stats.com (explorer/races/german) lists mortar teams. Only their existence was checked."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: no page pairs a scout with this mortar. It rests on the reach passing the crew's own sight, on the mortar firing at targets shown to it in the fog (its page, weapon section) and on the same pairing named for the Nebelwerfer (150mm Nebelwerfer Rocket Battery page of the same wiki, Tips, read, not cited)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "none",
+          "wanted": "set-up before firing",
+          "note": "The team sets up and packs away by itself in moments; there is no button, so no deploy mode."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "hold fire",
+          "note": "A stance that stops automatic targeting. No pattern covers it, and this game's list of basic orders does not name it."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.wehrmacht.mg42-heavy-machine-gun-team",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "MG42 Heavy Machine Gun Team",
+      "lineage": "mg42-heavy-machine-gun-team",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Wehrmacht Quarters",
+        "basis": "Trained at the Wehrmacht Quarters, the first infantry building, with no escalation needed."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Manpower only, under the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Moves as fast as rifle infantry, but has to set up facing one way before it fires and pack up to leave."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Gunner, spotter and leader."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the basic infantry type of all three men. Each has a health bar of their own, and no source names a shield on the gun. The second bought veterancy level turns them into the elite infantry type; that is rank and does not lift the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees less far than the gun shoots. The third bought veterancy level lets the team see clearly further."
+      },
+      "armament": [
+        {
+          "name": "MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["suppress", "magazine"],
+          "summary": "A belt-fed gun on a tripod that fires in bursts and pauses to reload after several of them. Its fire slows and pins infantry in the arc it faces and is far more accurate close in. It can hurt very light vehicles but does little to armour or buildings."
+        },
+        {
+          "name": "MP40 Sub-Machine Gun",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Carried by the two other men as light cover for the gun's flanks; it adds little damage."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team. Like other machine-gun teams it can move into a building and fire from the windows."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The gun fires until the last man falls. It then stays behind for another squad, friend or foe, but only when it was set up and not inside a building; a team that dies packed up leaves nothing to man. If the gun itself is destroyed, the team dies with it."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Cuts down infantry that walk into its arc, most of all at close range."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Pins whole squads and leaves them easy prey for friends."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap early strongpoint from the very first barracks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Covers only the side it faces; a squad coming round the flank gets free shots while it turns."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its bullets hardly get through armour or walls, so vehicles and buildings are safe from it."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three unprotected men who die easily to snipers and shells."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Armoured cars, half-tracks and tanks shrug off its bullets and can drive straight up and kill the crew."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar and artillery shells land on a set-up gun that is slow to get away."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers outreach it and kill the gunners one by one."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads that circle outside its arc can rush it or throw grenades from the side."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its whole purpose: slows, pins and kills squads that cross in front of it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar teams drop easy shells on the men it pins and answer threats to the gun."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "An anti-tank gun handles the vehicles it cannot hurt, while it keeps infantry off that gun."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Recon vehicles warn of flankers and let it shoot at full reach."
+        }
+      ],
+      "memorable": "The buzzing tripod gun that freezes a squad in the open, as long as nobody walks round it.",
+      "as_player": "Choose a lane, plant the gun and hold it: whoever walks in slows, hugs the dirt and dies. Guard your sides, shift when mortars find you, and leave armour to your friends.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. Wehrmacht Quarters list (page 19) and the MG42 entry (page 23): role line, weapon, no abilities, and its openness to flanking and shellfire.",
+          "supports": ["roles/primary", "tier", "armament/0", "abilities", "countered_by"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/MG42_Heavy_Machine_Gun_Team",
+          "title": "MG42 Heavy Machine Gun Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (men, price, building, infantry type, weapons, speed, buttons) and the sections on the gun, its arc, bursts and reload, its weak penetration, the side arms and tactics.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "crew", "mobility"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "lineage",
+          "note": "The sequels field the same team: the wiki has an MG42 page for the second game and the German roster on coh3stats.com (explorer/races/german) lists machine-gun teams. Only their existence was checked."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "none",
+          "wanted": "set-up before firing",
+          "note": "The gun is set up facing a direction and packed up before moving; this happens by order or by itself, with no mode button."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "disabler",
+          "note": "Players also bring it to pin enemies, but disabler requires a slow, root, stun or similar term, and suppression does not count."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.wehrmacht.150mm-nebelwerfer-rocket-battery",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "150mm Nebelwerfer Rocket Battery",
+      "lineage": "150mm-nebelwerfer-rocket-battery",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["area-denial", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Sturm Armory",
+        "basis": "Built at the Sturm Armory, which the second escalation upgrade opens."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Manpower only. It sits exactly on the low threshold, so it takes the higher of the two bands."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "slow",
+        "speed_raw": 0.92,
+        "notes": "The crew haul the launcher a little more slowly than rifle infantry walk; setting it up and packing it away are quick."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Two men load and aim; an under-officer with a pistol takes the place of either if one falls."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the crew's basic infantry type. The launcher has health of its own, and no source names a shield on it. Bought veterancy adds a little health at the second level."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees much less far than the rockets fly."
+      },
+      "armament": [
+        {
+          "name": "Luger P08 9mm Pistol",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The only gun that answers an attack order: one pistol in the leader's hand, which will not frighten off any attacker."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team. Two must live for the launcher to keep working."
+      },
+      "abilities": [
+        {
+          "name": "Nebelwerfer Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": ["bombard-area", "leave-hazard-zone"],
+          "summary": "Its real weapon, fired only from this button: aim at an area, seen or not, and six incendiary rockets leave one after another, climb and drop on it. They hit soldiers and most buildings hard, garrisons included, and leave the ground burning. Vehicles are rarely hit and barely harmed, and the rockets and fire hurt friends too. The launcher swings widely but not all the way round. The smoke trails and howl give the launch away. It is free, and the long reload keeps running while the team moves."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "With too few men left, the launcher stands abandoned until a squad of two or more takes it over. If the launcher itself is destroyed, the crew die with it."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Strikes far behind the front, including ground it cannot see."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A full volley wrecks packed squads, weapon teams and emplacements."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "The fire it leaves punishes anyone who stays put or comes to repair."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The volley takes time to land and scatters, so movers step out and armour ignores it."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Stray rockets and burning ground hurt its own side as well."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A frail crew that cannot defend itself once found."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Too slow to get clear after the launch has shown where it stands."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Counter-battery fire catches the slow, exposed team after it has fired."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper can wipe out the crew with very few shots."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It has no answer to armour, and a vehicle that reaches it kills the crew."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Buildings and fixed guns cannot move out of the way and burn under the volley."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Heavy losses for infantry, indoors too, and weapon teams are forced to pull out."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Recon vehicles or hidden snipers find real targets and make the rockets more accurate."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "A rocket half-track nearby refills the crew and adds to the volley."
+        }
+      ],
+      "memorable": "The Screaming Mimi: six howling rockets that set a whole patch of the map alight.",
+      "as_player": "You wait for a target that cannot run and spend one long volley on it: bunkers, houses and dug-in guns burn. Keep your own men out of the circle and move once the rockets are away.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. Sturm Armory list (page 20) and the Nebelwerfer entry (page 23): weapon, the barrage ability, long reach, slow pace, exposed crew and counter-fire.",
+          "supports": ["tier", "abilities/0", "weaknesses", "countered_by/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/150mm_Nebelwerfer_Rocket_Battery",
+          "title": "150mm Nebelwerfer Rocket Battery, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (men, price, building, infantry type, weapons, speeds, the barrage) and the overview, strategy, tips and weaknesses sections.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "roles",
+            "body",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "crew"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "armament",
+          "note": "The rockets leave only on the barrage button, so they are coded as an ability and the pistol is the one weapon (Conventions, Weapons vs abilities). The registry note says a weapon team's gun is its primary weapon, and lists this launcher under the friendly-fire trait, which only a weapon can carry; read that way, the launcher would be a rockets entry: explosive, lobbed, off-screen, with splash, zone and friendly fire."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The unit box gives the launcher a slightly lower pace than the crew on foot; the launcher's pace is used."
+        },
+        {
+          "path": "lineage",
+          "note": "The third game has a Nebelwerfer 42 rocket launcher (the German roster on coh3stats.com, explorer/races/german), taken here as the same design. Only its existence was checked."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual's role line, Assault, names no role of ours. Step 2 gives siege: the sources give its job through the barrage button and not through a gun, and that button hits an area, buildings included, at a reach the manual calls long. No page gives a figure for the reach."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial ranks at step 2, from the burning ground the button leaves. A blast from a button gives no anti role at that step, so anti-infantry rests on step 3 by the letter: a pistol is small arms, and the page says the unit has no power against vehicles. What clears soldiers is the barrage."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "none",
+          "wanted": "set-up before firing",
+          "note": "The launcher is set down before firing and picked up to move, with no mode button."
+        },
+        {
+          "path": "armament",
+          "used": "none for the rockets",
+          "wanted": "weapon traits (friendly fire, lingering zone) and a family for a volley fired only from a button",
+          "note": "The unit's whole purpose is a six-rocket volley on its own button, which the rules make an ability; its family, damage, reach and traits have no field there."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Siege comes from the barrage button, which hits an area at long reach; the validator reads only weapons, and the one weapon here is a pistol."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.wehrmacht.pak-38-50mm-anti-tank-gun",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Pak 38 50mm Anti Tank Gun",
+      "lineage": "pak-38-50mm-anti-tank-gun",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Krieg Barracks",
+        "basis": "Trained at the Krieg Barracks, which the first escalation upgrade opens."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower only, under the low threshold, at the price the last balance patch set."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.17,
+        "notes": "The unit box has the gun rolling a little faster than rifle infantry walk, while the page text says it can hardly keep up with them."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Gunner, loader and spotter."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the crew's basic infantry type. A small shield helps a little against fire from straight ahead; from the sides and rear nothing covers the crew. The gun has health of its own. Bought vehicle veterancy cuts the damage taken a little and then adds a little health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees much less far than the gun reaches."
+      },
+      "armament": [
+        {
+          "name": "Pak 38 50mm Anti Tank Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A light towed gun with a fast shell and a brisk rate of fire. It is very accurate against vehicles and buildings and close to useless against infantry. It covers a narrow cone and is slow to swing round."
+        },
+        {
+          "name": "Luger P08 9mm Pistol",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The spotter's pistol, no real protection."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "toggle",
+          "cooldown": "short",
+          "source": "innate",
+          "patterns": ["cloak"],
+          "summary": "Hides the gun so it can lie in wait, with a bonus on the first shot fired from hiding. Enemies who come close see through it, and the crew move more slowly while hidden. Free to use."
+        },
+        {
+          "name": "Hold Fire",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Only while camouflaged: stops the gun shooting on its own, so the player chooses the moment to spring the ambush."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "With too few men left, the gun is abandoned and a squad from any army can take it over. If the gun itself is destroyed, the crew die with it."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Fast shells that get through Allied armour well and scrap light vehicles."
+        },
+        {
+          "ref": "range:long",
+          "why": "Opens fire before most of the vehicles it hunts can answer."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Can wait unseen and land the first blow from ambush."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "A narrow cone and a slow swing: whatever gets round the side fires freely."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Single shells do next to nothing against men on foot."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "An exposed crew that rifle squads and snipers kill quickly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads walk up from the side and shoot the gunners."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers pick off the crew from a distance."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar fire comes down on a gun that cannot leave quickly."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Kills light vehicles fast and gets through most medium tanks; the heaviest need a shot from ambush."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine-gun team keeps soldiers away while the gun deals with vehicles."
+        }
+      ],
+      "memorable": "The little gun in the hedge, silent until the tank is exactly where you want it.",
+      "as_player": "Set the trap: face the road, hide, hold fire and open up on the first vehicle that shows its flank. Keep riflemen or a machine gun beside you, for you turn slowly and cannot fight men on foot.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. Krieg Barracks list (page 20) and the Pak 38 entry (page 23): role line, both abilities, the fast shell against Allied armour and the surprise from camouflage.",
+          "supports": ["roles/primary", "tier", "armament/0", "abilities/0", "abilities/1", "strengths", "counters"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Pak_38_50mm_Anti_Tank_Gun",
+          "title": "Pak 38 50mm Anti Tank Gun, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (men, price, building, infantry type, weapons, speeds, buttons) and the text on the shield, cone, accuracy, camouflage and weaknesses.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "body",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Official patch notes copied up to the last one: fewer ambush shots from hiding, anti-tank guns made less accurate against infantry, and the price cut.",
+          "supports": ["cost_band", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "crew", "armour/models"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure in the unit box puts the gun above rifle infantry, but the page text calls it very slow. The figure is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The spotter's pistol is small arms that does little to vehicles, which by the weapon rule would give anti-infantry. It is left off because one side arm does not clear soldiers and the gun itself is poor against them."
+        },
+        {
+          "path": "combos",
+          "note": "The pairing comes from the wiki's MG42 Heavy Machine Gun Team page, tactics section (companyofheroes.fandom.com/wiki/MG42_Heavy_Machine_Gun_Team), which is not among the sources here."
+        },
+        {
+          "path": "lineage",
+          "note": "The third game gives the Afrika Korps a Pak 38 gun team (the roster on coh3stats.com, explorer/races/dak). Only its existence was checked."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "none",
+          "wanted": "set-up before firing",
+          "note": "The gun is swung into place before it fires and hauled off to move, with no mode button."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold fire",
+          "note": "A stance that stops automatic targeting for an ambush. No pattern covers it, and this game's list of basic orders does not name it."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.wehrmacht.88mm-flak-36-at-aa",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "88mm Flak 36 AT/AA",
+      "lineage": "88mm-flak-36-at-aa",
+      "flavour_affinity": ["soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-air", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The last unlock on one branch of the Defensive Doctrine; after that Pioneers can build it."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 625,
+        "basis": "Manpower plus three times the fuel."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot by Pioneers and never moved again; the crew can only swing the gun round."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Loader, trainer and gunner."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the crew's basic infantry type. The crew man it like an anti-tank gun: well covered from the front and open to fire from behind. The gun has health of its own. Bought vehicle veterancy cuts the damage taken a little, then adds a little health, and at last makes the gun harder to pierce."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees no further than most units, a small part of what it can reach."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm Flak 36 Anti-Aircraft Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "A heavy shell at a time with the longest reach of any direct-fire gun in the game, able to pierce the heaviest Allied tank. The blast kills infantry and knocks down buildings, though patches made the gun miss soldiers far more often. It engages aircraft by itself. It fires and swings slowly, and needs spotters for its full reach."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team. Losing one slows the gun's fire, and it is abandoned once two of them are dead."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The men can be shot off the gun, which then stands abandoned for any squad to take over. If the gun itself is destroyed, the crew die with it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "With spotters it hits targets a long way past its own sight."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Nothing on wheels or tracks is safe from its shells."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Also shoots down planes without being told to."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "A shell that lands can kill a whole squad, and its blast still hurts men behind cover."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Stuck where it was built: it cannot escape anything."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "Without others to see for it, most of its reach is wasted."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew can be shot off the gun, above all from behind."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper outside the gun's facing kills the crew before it can swing round."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flame clears the crew off the gun quickly."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke dropped on the gun blinds it while attackers close in."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Satchel charges and the like, best used from behind, take out the men."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Destroys vehicles that come into view anywhere within its very long reach."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Engages aircraft on its own."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A single shell can finish a whole squad, although the gun seldom hits men on foot."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Most buildings fall quickly under it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Anything scouting ahead lets it fire at its full reach."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A hidden sniper at the far end of a choke point spots for it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry around it deal with whatever slips through to the crew."
+        }
+      ],
+      "memorable": "The long gun everyone fears: if anyone can see your tank, it can already hit it.",
+      "as_player": "You choose the ground once. Watch a road, send something forward to see for you and keep men close: tanks and planes die far away, but you cannot move, turn fast or protect your own back.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Base game manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. The 88 entry (page 24): role line, gun, no abilities, armour penetration from extreme distance, its anti-aircraft origin and support-option status.",
+          "supports": ["roles/primary", "roles/secondary", "armament/0", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/88mm_Flak_36_AT/AA",
+          "title": "88mm Flak 36 AT/AA, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (men, price, doctrine, gun) and the sections on the crew, direct fire, spotting, anti-aircraft fire and how to kill it.",
+          "supports": [
+            "roles",
+            "cost_band",
+            "body",
+            "armour/models",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "crew",
+            "sensors/sight"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "mobility", "crew"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "List giving every unit its infantry type.",
+          "supports": ["armour/class"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Defensive_Doctrine",
+          "title": "Defensive Doctrine, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the unlocks on each branch, and the gun's full circle of traverse.",
+          "supports": ["tier"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed, and the gun cannot be moved at all. Very-slow is only the nearest band."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual calls the 88 a famous artillery piece and the wiki page has spotters feed it, which by siege's coding rule would give siege at step 3. The same page says the gun lost its artillery use in this game, so siege is left out and the manual's armour praise decides at step 4.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the page says forward spotters are needed to use the reach. The registry note lists the 88s as long and says anti-tank guns fire straight and are not off-screen."
+        },
+        {
+          "path": "armour/models",
+          "note": "This page speaks of exposure from behind but names no shield; the Panzer Elite page on the same gun names its front shield."
+        },
+        {
+          "path": "lineage",
+          "note": "The third game gives the Afrika Korps a towed Flak 36 gun team (the roster on coh3stats.com, explorer/races/dak). Only its existence was checked."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the blast (step 3, a splash weapon whose page names soldiers as victims). The same page says the chance to hit them was cut in two patches, so in play the gun is weak at it."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place that never moves again; the lowest speed band stands in for standing still."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "The gun never moves once built; the foot mobility and the lowest speed band stand in for that."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.panzer-elite.88mm-flak-36-at-aa",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "88mm Flak 36 AT/AA",
+      "lineage": "88mm-flak-36-at-aa",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The last unlock of the air defence branch of Luftwaffe Tactics; Luftwaffe Ground Force squads then build it."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 625,
+        "basis": "Manpower plus three times the fuel."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot by Luftwaffe Ground Force troops and never moved again; the crew can only swing the gun round."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "A three-man gun crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the crew's basic infantry type, unlike the squads of this army. The men sit behind the main gun shield, open at the sides and back. The gun itself is not sturdy. A defensive pick at a rank makes gun and crew a little harder to hit and tougher."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees no further than most units, a small part of what it can reach."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm Flak 36 Anti-Aircraft Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["splash", "anti-air"],
+          "summary": "Heavy shells at very long reach that bring down aircraft and pierce the heaviest Allied tank. The blast still hurts infantry, though the gun often misses them. It swivels all the way round and needs spotters for its full reach."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team. The gun is abandoned once two of them are dead."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "The men can be shot off the gun, which then stands abandoned for enemy or friendly infantry to take over. If the gun itself is destroyed, the crew die with it."
+      },
+      "strengths": [
+        {
+          "ref": "hits:high-air",
+          "why": "Brings down aircraft accurately, without being told to."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Pierces the thickest Allied front armour."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "With spotters it covers a huge stretch of the map."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "Fixed in place, so artillery can find it and stay on it."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Few, exposed crewmen behind a single shield."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Often misses soldiers, so other units have to stop them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Artillery and mortars kill the crew or break the gun soon after it shows itself."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers pick the men off."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers who get close can clear the crew and take the gun for themselves."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "Official text has it destroy planes."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Kills heavy tanks that come into view."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Can shell defensive buildings it has a clear line to."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Camouflaged Kettenkrads at the enemy lines feed it targets."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A Wirbelwind or an infantry tank nearby keeps soldiers away from the crew."
+        }
+      ],
+      "memorable": "One gun that clears the sky and the road, and can be lost to a handful of men behind it.",
+      "as_player": "A short, loud life: place it where it sees several roads, scout ahead with a Kettenkrad and guard it against soldiers. It deletes tanks and planes until the enemy brings shells or gets round the shield.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Opposing Fronts manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. The fixed-gun sentence on the Flak 36 (page 13): it can destroy aircraft and heavy armour and comes only with Luftwaffe Tactics.",
+          "supports": ["roles/primary", "roles/secondary", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/88mm_Flak_36_AT/AA_(Panzer_Elite)",
+          "title": "88mm Flak 36 AT/AA (Panzer Elite), Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (price, doctrine, builder, gun, health lines) and the text on the shield, swivel, spotting, accuracy against infantry and ways to lose it.",
+          "supports": [
+            "roles/secondary",
+            "cost_band",
+            "body",
+            "armour/models",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "crew",
+            "sensors/sight"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Luftwaffe_Tactics",
+          "title": "Luftwaffe Tactics, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the unlocks on each branch.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "List giving every unit its infantry type.",
+          "supports": ["armour/class"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "mobility", "crew"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed, and the gun cannot be moved at all. Very-slow is only the nearest band."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Step 4 has two targets here, and no page gives a bonus figure for either; the manual sentence names aircraft before heavy armour, so anti-air. In play it is first of all a tank killer: its own page calls it an anti-tank emplacement, and the Luftwaffe Tactics page rates it higher against tanks than against planes. Siege is left out as on the Wehrmacht gun, although spotters feed this one too."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the page says forward spotters are needed to use the reach. The registry note lists the 88s as long and says anti-tank guns fire straight and are not off-screen."
+        },
+        {
+          "path": "lineage",
+          "note": "The third game gives the Afrika Korps a towed Flak 36 gun team (the roster on coh3stats.com, explorer/races/dak). Only its existence was checked."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the blast (step 3, a splash weapon that the page says kills soldiers it catches). The same page calls poor accuracy against infantry the gun's one drawback and wants other units to guard it, so in play it is weak at this."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place that never moves again; the lowest speed band stands in for standing still."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "The gun never moves once built; the foot mobility and the lowest speed band stand in for that."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    },
+    {
+      "id": "coh1.panzer-elite.flakvierling-38-20mm-aa",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Flakvierling 38 20mm AA",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-air",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Comes with the first unlock of the air defence branch of Luftwaffe Tactics, the Luftwaffe Ground Force squad that builds it."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 390,
+        "basis": "Manpower plus three times the fuel."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot by Luftwaffe Ground Force troops and never moved again; the crew can only swing the gun round."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "A three-man gun crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Unarmoured by step 1: the armour map in the registry, which gives this class to the crew's basic infantry type, unlike the squads of this army. A large plate covers the crew from the front only. The unit box calls the armour heavy, but the men are what gets killed. A defensive pick at a rank makes gun and crew a little harder to hit and tougher."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The guns reach just past what the crew see."
+      },
+      "armament": [
+        {
+          "name": "2 cm Flak 38 cannons (quadruple mount)",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure", "low-air", "high-air"],
+          "traits": ["magazine", "anti-air"],
+          "summary": "Four light cannons on one swivel that fire long bursts and reload after a few. They engage aircraft, gliders and paratroopers by themselves, cut up foot soldiers and lightly built vehicles, even holing armoured cars, but struggle against tanks."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men ordered as one team."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "If the whole crew is killed the gun is left for infantry of either side to man. If the gun itself is destroyed, the crew die with it."
+      },
+      "strengths": [
+        {
+          "ref": "hits:high-air",
+          "why": "Takes on planes, gliders and falling paratroopers without orders."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Its streams of shells kill squads in moments."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Tears apart light vehicles that drive up to it."
+        },
+        {
+          "ref": "mount:free-aim",
+          "why": "Swivels all the way round, so no side is out of its fire."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "damage:explosive",
+          "why": "Its small shells cannot do much to a tank."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Sides and back of the crew are bare."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Anything that reaches farther can kill it without being shot back."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "It can never move out of the way of artillery."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers outreach it and empty the gun of its crew."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery and mortar strikes land on a target that cannot leave."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Tank fire destroys the gun itself."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "The job it is built for."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Cuts down foot troops that come for the territory it guards."
+        },
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Light vehicles and armoured cars are cut to pieces."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A Marder III or an 88 behind it stops the tanks it cannot."
+        }
+      ],
+      "memorable": "Four barrels on a swivel that chew up planes, paratroopers and anything soft that wanders past.",
+      "as_player": "Put it on ground you must keep. It guards every direction against infantry, light cars and aircraft on its own; bring anti-tank help, and expect snipers and artillery to hunt your exposed crew.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (PDF on Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "Opposing Fronts manual",
+          "note": "Pages are pictures, read by eye; printed page numbers. The fixed-gun sentence on the quadruple Flak (page 13): base defence against air and ground, only through Luftwaffe Tactics.",
+          "supports": ["roles/primary", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Flakvierling_38_20mm_AA",
+          "title": "Flakvierling 38 20mm AA, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit box (price, doctrine, builder, guns, armour word) and the text on the mount, bursts and reload, targets, reach, the front plate and support.",
+          "supports": [
+            "roles/secondary",
+            "cost_band",
+            "body",
+            "armour/models",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "crew",
+            "sensors/sight"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Luftwaffe_Tactics",
+          "title": "Luftwaffe Tactics, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the unlocks on each branch.",
+          "supports": ["tier"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "List giving every unit its infantry type, Luftwaffe Ground Force included.",
+          "supports": ["armour/class"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How gun and crew die apart from each other, who can take over an abandoned gun, setting up, and the front plate on larger guns.",
+          "supports": ["on_death", "mobility", "crew"]
+        }
+      ],
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed, and the gun cannot be moved at all. Very-slow is only the nearest band."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The page calls it an anti-vehicle weapon too, which could mean armour-piercing. The gun is built mainly against aircraft and nothing calls it anti-tank, so the explosive default is kept."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures are listed because the page says the gun also engages targets on the ground; no source says outright that it damages buildings."
+        },
+        {
+          "path": "introduced_in",
+          "note": "The gun stands in some base-game campaign missions; the version a player can build came with Opposing Fronts."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place that never moves again; the lowest speed band stands in for standing still."
+        },
+        {
+          "path": "roles",
+          "used": "anti-air, anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The page rates it strongly against vehicles, but anti-armour requires an armour-piercing or similar damage type and this gun is coded explosive."
+        }
+      ],
+      "confidence": "high",
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "The gun never moves once built; the foot mobility and the lowest speed band stand in for that."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        },
+        {
+          "path": "on_death/outcomes/0",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The gun outlives its crew and can be manned again, so the unit leaves a usable piece behind although it is a squad of soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-guns"
+    }
+  ]
+}

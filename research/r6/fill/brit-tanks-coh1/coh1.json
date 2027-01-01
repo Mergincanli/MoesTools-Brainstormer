@@ -1,0 +1,1524 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.british.cromwell-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Cromwell Tank",
+      "lineage": "cromwell-tank",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "Built at the Armor Command Truck, the last British command truck, which needs a Captain on the field."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 610,
+        "basis": "Manpower plus three times fuel, the registry formula. It is one of the three medium tanks the cost anchor averages, a little under that average and only just above the medium threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["boost", "deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 1.83,
+        "notes": "As fast as the Sherman, the standard American tank, by the infobox. Flank Speed lifts it to about a motorcycle's pace for a while. It drives through fences and light obstacles. The Kangaroo carrier can replace it as a reward unit. Digging in needs the Hull Down power from the Royal Engineers command tree."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy as one of the cost-anchor battle tanks (step three of the armour-class order); the infobox word Medium is not our class. Its armour stops small arms, flame and light cannon but is the thinnest among its peers. The protection is fairly even all round, so the rear is less soft than on most tanks, though hits there still pierce more easily and hurt the engine more often. Anti-tank guns hit it a little less often than other medium tanks, an edge that patch 2.602 took away against the Pak 38. Hits can damage the engine or knock out the main gun until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. The Tank Crew Commander, a cheap upgrade bought on the tank, puts a man in the top hatch and extends its sight by a little over a quarter."
+      },
+      "armament": [
+        {
+          "name": "ROQF 75mm Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "General-purpose turret gun. It wrecks armoured cars and light vehicles, gets through the front of medium tanks only some of the time and rarely through a heavy tank's, and does much better from behind. Its shell bursts over a small area that catches bunched soldiers. Less accurate on the move. It reaches a little further than a rifle."
+        },
+        {
+          "name": "M1919A4 coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret machine gun beside the main gun, firing at whatever the turret points at; in practice it only hurts soldiers and soft targets. Its reach is noticeably shorter than a rifle's."
+        },
+        {
+          "name": "7.92mm Besa hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Bow-mounted gun. It works apart from the turret and covers only what lies ahead of the tank. Reach: noticeably shorter than a rifle's."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A commanded tank with a bow gun beside its turret gun: the buyer drives, fires the main gun and coaxial gun and uses the buttons; a second player takes the bow gun. Alone, the buyer keeps the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Flank Speed",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Top speed rises by half, with sharper pick-up and braking, for a good stretch of a fight, then a wait about twice as long as the boost. Each use costs the team's munitions and trims its fuel income while it runs. It does not work with a damaged engine (patch 2.400) or while dug in (patch 2.300).",
+          "patterns": ["overclock-self"],
+          "source": "innate"
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "summary": "A Royal Engineers command tree power. The crew spends several seconds piling sandbags round the tank, firing as they work and unable to stop half-way. It then cannot move, is noticeably harder to pierce and takes noticeably less damage. The same button frees it at once, after a short wait.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "commander-power"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: the tank cannot move, keeps firing, and is tougher to pierce and to damage."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that enemy Pioneers can salvage. The crew never get out."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick for a battle tank, enough to get round slower enemies and hit them from behind."
+        },
+        {
+          "ref": "mobility-trait:boost",
+          "why": "Flank Speed lets it run past an enemy tank and circle it, or break off a losing fight."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "A general-purpose gun that serves against soldiers, light vehicles and medium tanks alike."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Two machine guns add fire against soldiers and other soft targets."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "Somewhat cheaper than comparable tanks and lighter on the population cap than the other British medium tanks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its armour is the weakest among its peers: anti-tank guns go through the front and it does not last face to face with tanks or tank destroyers."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The gun seldom gets through the front armour of heavy tanks such as the Panther."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Engine damage takes away Flank Speed, its way out and its way round."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns, tank destroyers and soldiers with anti-tank weapons that get round it pierce it and do heavy damage."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Head on, a heavy tank shrugs off most of its shells and wins the exchange."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Bursting shells and two machine guns kill soldiers, bunched squads above all."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its gun easily damages armoured cars and other thinly armoured fighting vehicles."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Light vehicles fall quickly to its shells."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Several Cromwells using Flank Speed can get behind a tank and pierce its rear while it can face only one of them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:buffer",
+          "why": "A Command Tank just behind makes it see and shoot further and reload faster."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-command-tank",
+          "why": "A Command Tank just behind makes it see and shoot further and reload faster."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Sherman Fireflies mixed into the group supply the tank-killing punch it lacks head on."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "Sherman Fireflies mixed into the group supply the tank-killing punch it lacks head on."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry-killing support stops anti-tank soldiers from getting round its flanks."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-tank",
+          "why": "They work best in groups of several: one holds the enemy while the others circle."
+        }
+      ],
+      "memorable": "The quick, plain British battle tank that floors it to slip behind better-armoured German tanks.",
+      "as_player": "You drive a nimble battle tank, fire the turret gun and coax, and save Flank Speed to get behind a tank or to get out. A second player works the bow gun against soldiers ahead. Dig in only where you mean to stay.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam PDF)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 11 (the PDF page is two higher). The page is a picture and was read by eye: it gives the unit's role line, weapons, upgrades and abilities.",
+          "supports": ["roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Cromwell_Tank",
+          "title": "Cromwell Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear-half hits pierce more often and damage the engine more often; its worked example gives the Cromwell gun its reach.",
+          "supports": ["armour/models", "armament/0/range"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.300 (no Flank Speed while dug in, higher price) and patch 2.400 (engine must be undamaged, heavier fuel drain).",
+          "supports": ["abilities/0"],
+          "version": "Patch notes up to 2.700"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Hull Down is bought in this command tree and reaches the British tanks except the Tetrarch and Priest.",
+          "supports": ["abilities/1"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The infobox speed is used; the ability section of the same page quotes a slightly lower base pace. Both fall in the fast band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page only praises its protection all round. The Cromwell Command Tank page (https://companyofheroes.fandom.com/wiki/Cromwell_Command_Tank) says of every Cromwell that its back is a much smaller soft spot than usual; directional rests on the rule for every tank on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration)."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The cannon family default is kept. No source labels this gun alone anti-tank, and its shell also has a blast radius, so explosive could be argued under the second exception; the manual calls the tank anti-tank and the gun is its tool for that."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The unit page gives no reach; it comes from the worked example on the Penetration page."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The unit page gives no reach for its two machine guns. That they fall short of a rifle comes from the Churchill Tank page (https://companyofheroes.fandom.com/wiki/Churchill_Tank), which gives the Besa's reach and rates it equal to the M1919A4. The band is medium by the family default as well. The same holds for the bow gun."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The Cromwell page praises both guns for suppressing infantry. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The Cromwell page praises both guns for suppressing infantry. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The unit page says nothing about its death; the wreck comes from the rule for every vehicle on the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle)."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The page lists the wait as a cooldown for switching on and off; it is also the time the sandbags take to go up. Banded as given."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh1.british.cromwell-command-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Cromwell Command Tank",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "buffer",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "Built at the Armor Command Truck, the last British command truck, which needs a Captain on the field."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Manpower plus three times fuel, the registry formula: about three quarters of the Cromwell, above the low threshold and under the medium one."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["boost", "deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "A little slower than the Cromwell and the Sherman by the infobox. Flank Speed lifts it to about a motorcycle's pace for a while. Digging in needs the Hull Down power from the Royal Engineers command tree."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A Cromwell with a dummy barrel and radios in the turret."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy, as a battle tank; the infobox word Medium is not our class. Its page describes unusually even protection, so the back is hardly a soft side, though a hit there still counts for a little more. Hits can damage the engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. The Tank Crew Commander, a cheap upgrade bought on the tank, puts a man in the top hatch and extends its sight by a little over a quarter."
+      },
+      "armament": [
+        {
+          "name": "Besa coaxial machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret machine gun beside the dummy barrel, which itself cannot fire. It only really hurts soldiers, and only if fire is kept on them. Its reach is noticeably shorter than a rifle's."
+        },
+        {
+          "name": "7.92mm Besa hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Bow-mounted gun. It works apart from the turret and covers only what lies ahead of the tank. Reach: noticeably shorter than a rifle's."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Two machine guns on separate mounts: the buyer drives, fires the turret gun and uses the buttons; a second player takes the bow gun. Alone, the buyer keeps the turret gun. The Staghound armoured car can replace it as a reward unit."
+      },
+      "abilities": [
+        {
+          "name": "Command Bonus",
+          "kind": "passive",
+          "summary": "Always on: British vehicles within a distance a little under its own sight see further, fire their main guns further and reload much faster, the Firefly most of all. The bonus grows markedly at its second rank.",
+          "patterns": ["rally-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Veterancy",
+          "kind": "passive",
+          "summary": "Earns experience when friendly tanks or dug-in heavy guns near it kill, and from its own kills. Only the second rank changes anything, by strengthening the command bonus.",
+          "patterns": ["earn-veterancy"],
+          "source": "innate"
+        },
+        {
+          "name": "Maintain Command Range",
+          "kind": "channel",
+          "summary": "Pick a friendly vehicle: the tank trails it and stays close enough to keep the bonus on it, firing as it goes, until given another order or the vehicle dies. Free and with no wait.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "Flank Speed",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Top speed rises by half for a good stretch of a fight, then a wait about twice as long as the boost. Each use costs the team's munitions and trims its fuel income while it runs.",
+          "patterns": ["overclock-self"],
+          "source": "innate"
+        },
+        {
+          "name": "Creeping Smoke Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Comes with Forward Observation Officers in the Royal Artillery command tree. Pick a centre and a direction on visible ground within about twice the tank's sight; off-map guns lay a long, narrow corridor of smoke that neither side can see into or through for a while. It does no damage, costs munitions and needs a long wait.",
+          "patterns": ["lay-smoke"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "summary": "A Royal Engineers command tree power. The crew spends several seconds piling sandbags round the tank, firing as they work and unable to stop half-way. It then cannot move, is noticeably harder to pierce and takes noticeably less damage. The same button frees it at once, after a short wait.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "commander-power"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: the tank cannot move, keeps firing, and is tougher to pierce and to damage."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that enemy Pioneers can salvage. The crew never get out. Losing it gives the enemy more experience than most units."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Every British vehicle close by sees further, shoots further and reloads much faster."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "With the artillery power it can screen a whole line of advance from enemy eyes."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It keeps up with the tanks it commands and, boosted, gets away from trouble."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It has no main gun, only two machine guns, and cannot really destroy anything."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one may exist at a time, and it is a prize for the enemy to hunt."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Any anti-tank weapon damages it heavily, and it cannot shoot back to any effect."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery can shell it while it sits still behind an attack."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its two machine guns kill soldiers if the fire is kept on them, though slowly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Any British vehicle beside it fights with longer reach and a faster gun."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-tank",
+          "why": "Cromwells with it shoot further and much faster, enough to make a concentrated armoured punch work."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The Firefly gets the largest reload gain, and a Command Tank must exist before Fireflies can be built."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "The Firefly gets the largest reload gain, and a Command Tank must exist before Fireflies can be built."
+        }
+      ],
+      "memorable": "An officer in a tank with a dummy gun: it barely fights, yet the whole armoured column fights better around it.",
+      "as_player": "You drive the column's officer: stay just behind your tanks, trail the one that matters and keep out of anti-tank sights. A second player only has a bow gun; your worth is the aura, the boost and, with the right tree, smoke.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam PDF)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 11 (the PDF page is two higher). The page is a picture and was read by eye: it gives the unit's role line, weapons, upgrades and abilities.",
+          "supports": ["roles/primary", "armament", "abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Cromwell_Command_Tank",
+          "title": "Cromwell Command Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Artillery_Support",
+          "title": "Royal Artillery Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Forward Observation Officers gives the Command Tank its smoke barrage.",
+          "supports": ["abilities/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Hull Down is bought in this command tree.",
+          "supports": ["abilities/5"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.300 raised the experience its ranks need; patch 2.400 ended refunds for a smoke barrage called off after it has begun.",
+          "supports": ["abilities/1", "abilities/4"],
+          "version": "Patch notes up to 2.700"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/name",
+          "note": "The manual calls both of this tank's machine guns Besa; the wiki page calls the coaxial one an M1919A4. The manual's name is used; family and codes are the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "crew/model",
+          "note": "Driver and gunner because the two machine guns sit on separate mounts, as the page says. They could also be read as copies of one gun, which would make it solo."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The unit page gives no reach for its two machine guns. That they fall short of a rifle comes from the Churchill Tank page (https://companyofheroes.fandom.com/wiki/Churchill_Tank), which gives the Besa's reach. The band is medium by the family default as well. The same holds for the bow gun."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The unit page says both guns are good for suppressing infantry. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The unit page says both guns are good for suppressing infantry. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page shows only that its rear is a little weaker. Penetration checks and damaged parts come from the rules for every tank on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration) and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle)."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The unit page says nothing about a wreck; it comes from the rule for every vehicle on the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle)."
+        },
+        {
+          "path": "counters",
+          "note": "The page says the machine guns will kill infantry under sustained fire but are of little use as offensive weapons, so this matchup is a weak one."
+        },
+        {
+          "path": "abilities/5/cooldown",
+          "note": "The page lists the wait as a cooldown for switching on and off; it is also the time the sandbags take to go up. Banded as given."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "no pattern",
+          "wanted": "a follow-ally pattern: the unit keeps itself beside a chosen teammate so that its aura stays on them",
+          "note": "No registered pattern covers an order that makes the unit trail a chosen ally by itself. The aura it serves is the passive coded as rally-allies."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh1.british.churchill-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Churchill Tank",
+      "lineage": "churchill-tank",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in from the Royal Engineers command tree as the first unlock of its tank branch."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "A called-in tank that costs manpower only, so no fuel is added; just above the medium threshold, under the anchor of the standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "About two thirds of the Sherman's pace, among the slowest tanks in the game. It breaks through fences, walls, wire and tank traps. Digging in needs the Hull Down power from the Royal Engineers command tree."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy, as a battle tank; the infobox word is also Heavy. About as thick in front as the Sherman, with nearly the same on the sides and rear, so flanking gains little. Hits can damage the engine or knock out the main gun until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. No sight upgrade is listed for it."
+      },
+      "armament": [
+        {
+          "name": "ROQF 6-pounder Mk III",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Light turret gun with medium-velocity shells. It deals with light vehicles, light tanks, emplacements and buildings, and can kill a soldier or two at a time. It pierces poorly: medium tanks often shrug it off from the front and heavy tanks even from behind. It reaches a little further than a rifle, just past its own sight."
+        },
+        {
+          "name": "7.92mm Besa coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret machine gun beside the main gun, for soldiers ahead of the turret. Its reach is noticeably short of the tank's sight."
+        },
+        {
+          "name": "7.92mm Besa hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Bow-mounted gun. It works apart from the turret and covers only what lies ahead of the tank. Reach: noticeably shorter than a rifle's."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A bow gun beside the turret gun: the buyer drives, fires the turret guns and uses the buttons; a second player takes the bow gun. Alone, the buyer keeps the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Tank Shock",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "For a while every enemy squad close around the tank is suppressed, and squads already suppressed are pinned; men who walk in meanwhile are caught too, and they stay caught until they leave or it ends. It costs nothing and then needs a long wait.",
+          "patterns": ["suppress-with-fire"],
+          "source": "innate"
+        },
+        {
+          "name": "Mine Plow",
+          "kind": "passive",
+          "summary": "An upgrade bought on the tank with munitions, taking a while to fit. From then on it sets off mines it drives onto without being harmed, though others close to the blast still are. It does not work while reversing and costs no speed.",
+          "patterns": ["upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "summary": "A Royal Engineers command tree power. The crew spends several seconds piling sandbags round the tank, firing as they work and unable to stop half-way. It then cannot move, is noticeably harder to pierce and takes noticeably less damage. The same button frees it at once, after a short wait.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "commander-power"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: the tank cannot move, keeps firing, and is tougher to pierce and to damage."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that enemy Pioneers can salvage. The crew never get out."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Very thick armour all round: it can lead an advance and soak up anti-tank fire, even from the side."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Tank Shock drops nearby enemy squads to the ground so that others can finish them."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun handles light vehicles, light tanks, emplacements and buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank, so nimble enemies can get round it and artillery can find it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The 6-pounder often fails to pierce a medium tank head on and can hardly destroy a heavy tank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Powerful anti-tank weapons still wear it down."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks shrug off its shells and their guns go through its armour."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker vehicles can outmanoeuvre it and choose where to fight it."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its slow pace leaves it open to artillery."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Tank Shock, two machine guns and the cannon pin and kill soldiers in front of it."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Its cannon destroys light vehicles quickly."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "It can destroy light tanks and other thinly armoured fighting vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its gun knocks down emplacements and buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It leads the infantry forward and takes the fire meant for them while they clear the threats to it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A Sherman Firefly behind it handles the tanks its own gun cannot."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "A Sherman Firefly behind it handles the tanks its own gun cannot."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Dug in on a captured point, it guards Sappers while they build the defences."
+        },
+        {
+          "ref": "unit:coh1.british.sappers",
+          "why": "Dug in on a captured point, it guards Sappers while they build the defences."
+        }
+      ],
+      "memorable": "The slow British infantry tank that is nearly as hard to kill from behind as from the front.",
+      "as_player": "You drive the shield of the push: go first, take the hits, fire Tank Shock into a knot of soldiers and dig in to hold ground. A second player sweeps the front with the bow gun. You cannot run, so bring a tank killer.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam PDF)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 11 (the PDF page is two higher). The page is a picture and was read by eye: it gives the unit's role line, weapons, upgrades and abilities.",
+          "supports": ["roles/primary", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Churchill_Tank",
+          "title": "Churchill Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the tank branch, and Hull Down.",
+          "supports": ["tier", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.400 made Tank Shock a timed suppression with a longer wait and shrank the gun's blast; patch 2.602 widened the blast again a little.",
+          "supports": ["abilities/0", "armament/0/traits"],
+          "version": "Patch notes up to 2.700"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicles leave wrecks; tank machine guns mostly lack suppression.",
+          "supports": ["armour/models", "armament/1/traits", "armament/2/traits", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/models",
+          "note": "The page rates the flanks and back nearly as tough as the face, so any rear bonus is small; directional rests on the rule for every tank on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration)."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The cannon family default is kept. Its shell bursts over an area, so explosive could be argued under the second exception of the damage steps. The history note on the page calls the real gun a sound anti-tank weapon, which would keep it armour-piercing, but the play text calls it a poor one."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The page calls the blast relatively weak and says it usually kills one man, sometimes two. It is kept as splash because the patch notes treat it as an area with a radius."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The weapons section calls both machine guns forward-facing, while the history note on the same page puts one in the turret and one in the hull, as the Crocodile page and the Royal Engineers page imply. Coded as one turret gun and one bow gun.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "No pattern covers clearing mines; upgrade-in-field only records that the plough is bought on the tank."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The unit page and its infobox give a shorter wait than the patch 2.400 note on the Changelog page, which lengthened it. The patch note wins; both fall in the long band. The page also still describes the older charge at a chosen squad, which it says was replaced.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The Churchill page says its machine guns are there chiefly for suppression. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The Churchill page says its machine guns are there chiefly for suppression. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/cooldown",
+          "note": "The page lists the wait as a cooldown for switching on and off; it is also the time the sandbags take to go up. Banded as given."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "a clear-mines pattern: the unit sets off or removes enemy mines safely",
+          "note": "The Mine Plow's own effect has no registered pattern."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh1.british.churchill-crocodile",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Churchill Crocodile",
+      "lineage": "churchill-crocodile",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Called in from the Royal Engineers command tree as the last unlock of its tank branch."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "A called-in tank that costs manpower only, so no fuel is added: the dearest Churchill, still under the high threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "The same slow pace as the other Churchills, about two thirds of the Sherman's. Digging in needs the Hull Down power from the Royal Engineers command tree."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy, as a battle tank; the infobox word is also Heavy. Far more health than a Sherman, with nearly as much armour on the sides and rear as in front. Hits can damage the engine or knock out the main gun until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. No sight upgrade is listed for it."
+      },
+      "armament": [
+        {
+          "name": "ROQF 6-pounder Mk III",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "The same light turret gun as the basic Churchill: good against light vehicles and buildings, poor at piercing medium and heavy tanks, with a small burst. Since patch 2.400 it, not the flame, answers an order to fire at the ground. It reaches a little further than a rifle."
+        },
+        {
+          "name": "Crocodile Flamethrower",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "damage-over-time"],
+          "summary": "Flame projector in the front of the hull that fires on its own at what lies ahead while the turret works another target. It burns soldiers, the more so when pinned or suppressed, buildings and their garrisons and light vehicles, and does nothing to armour. What it sets alight goes on burning for a moment. Since patch 2.102 it reaches about as far as a rifle."
+        },
+        {
+          "name": "7.92mm Besa coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret machine gun beside the main gun; it tends to pick soldiers in front rather than the gun's target. Its reach is noticeably short of the tank's sight."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The hull flame fires at the same time as the turret gun from its own mount: the buyer drives, fires the turret guns and uses the buttons; a second player works the flame. Alone, the buyer keeps the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Tank Shock",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "For a while every enemy squad close around the tank is suppressed, and squads already suppressed are pinned; men who walk in meanwhile are caught too, and they stay caught until they leave or it ends. It costs nothing and then needs a long wait.",
+          "patterns": ["suppress-with-fire"],
+          "source": "innate"
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "summary": "A Royal Engineers command tree power. The crew spends several seconds piling sandbags round the tank, firing as they work and unable to stop half-way. It then cannot move, is noticeably harder to pierce and takes noticeably less damage. The same button frees it at once, after a short wait.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "commander-power"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: the tank cannot move, keeps firing, and is tougher to pierce and to damage. The hull flame can then only burn what already lies ahead of it."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that enemy Pioneers can salvage. The crew never get out."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Burns out infantry, in the open or inside buildings and bunkers, while the turret gun keeps firing."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick armour all round and more health than the other Churchills: it survives a long while even under anti-tank fire."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Tank Shock pins nearby squads and the flame finishes them."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank, so nimble enemies and artillery can punish it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun pierces poorly and the flame does nothing to armour."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "The flame only covers the front, and dug in the tank cannot turn it to a threat elsewhere."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Powerful anti-tank weapons can destroy it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks ignore the flame and most of its shells."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker vehicles can get round the hull flame and choose the angle."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its slow pace leaves it open to artillery."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Flame, shells and Tank Shock burn down squads, garrisoned ones included, even anti-tank teams that come close."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Flame and cannon destroy buildings and clear bunkers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Light vehicles burn and fall to the cannon."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A Sherman Firefly takes the enemy tanks while the Crocodile burns the infantry."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "A Sherman Firefly takes the enemy tanks while the Crocodile burns the infantry."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "At the head of a column it clears buildings and strongpoints so the infantry can move up."
+        }
+      ],
+      "memorable": "A Churchill that keeps its gun and adds a flame jet in its nose, so it fights two targets at once.",
+      "as_player": "You drive the heavy tank to the front, fire the turret gun at vehicles and call Tank Shock while a second player hoses the flame over whatever the nose points at. Turn the hull for your partner, and do not dig in facing the wrong way.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam PDF)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 12 (the PDF page is two higher). The page is a picture and was read by eye: it gives the unit's role line, weapons, upgrades and abilities.",
+          "supports": ["roles/primary", "armament/0", "armament/1", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Churchill_Crocodile",
+          "title": "Churchill Crocodile, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch 2.102 lengthened the flame and raised its damage against pinned and suppressed men; patch 2.400 changed Tank Shock and the attack-ground order.",
+          "supports": ["armament/0", "armament/1/range", "abilities/0"],
+          "version": "Patch notes up to 2.700"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the tank branch, and Hull Down.",
+          "supports": ["tier", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicles leave wrecks; tank machine guns mostly lack suppression.",
+          "supports": ["armour/models", "armament/2/traits", "on_death"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1/range",
+          "note": "The unit page gives a reach of little more than half a rifle's; the patch 2.102 note on the Changelog page lengthened it to about a rifle's. The patch note is taken, so medium, not short.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The unit page only says the jet burns whatever it touches. Both traits rest on the flamethrower section of the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons): fire can spread to things close by and goes on hurting after the jet stops, and the versions on vehicles work the same way. It does not call the jet an area weapon outright, so splash is the weaker of the two."
+        },
+        {
+          "path": "armour/models",
+          "note": "The page says nearly equal armour all round; directional rests on the rule for every tank on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration)."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "The cannon family default is kept, as on the basic Churchill. The shell bursts over an area and the page calls the gun general-purpose and a poor tank killer, so explosive could be argued under the second exception of the damage steps."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The page calls the blast relatively weak; kept as splash, as on the basic Churchill."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The unit page and its infobox give a shorter wait than the patch 2.400 note on the Changelog page, which lengthened it. The patch note wins; both fall in the long band. The page also still describes the older charge at a chosen squad, which it says was replaced.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The Crocodile page says this gun is there chiefly for suppression. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The page lists the wait as a cooldown for switching on and off; it is also the time the sandbags take to go up. Banded as given."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh1.british.churchill-avre",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Churchill AVRE",
+      "lineage": "churchill-avre",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in from the Royal Engineers command tree as the second unlock of its three-step tank branch."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "A called-in tank that costs manpower only, the same as the basic Churchill; just above the medium threshold. Each mortar shot costs munitions on top."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1.25,
+        "notes": "The same slow pace as the other Churchills, about two thirds of the Sherman's. Digging in needs the Hull Down power from the Royal Engineers command tree."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "The turret carries a short, very wide spigot mortar in place of a gun."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy, as a battle tank; the infobox word is also Heavy. About as thick in front as the Sherman, with nearly the same on the sides and rear. Hits can damage the engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. No sight upgrade is listed for it."
+      },
+      "armament": [
+        {
+          "name": "7.92mm Besa hull machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "The only weapon that fires by itself: a bow machine gun with a narrow cone ahead of the hull, of use against soldiers right in front and little else. Its reach is noticeably short of the tank's sight."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives, aims the mortar with its button and fires the bow gun, the only weapon. The mortar counts as an ability, so no second seat is proposed."
+      },
+      "abilities": [
+        {
+          "name": "Fire Petard Mortar Round",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Click a spot on the ground within the tank's sight but not right beside it. The turret swings round and lobs one huge bomb. Soldiers in the blast die, inside buildings and bunkers too; buildings, emplacements, obstacles and light vehicles are wrecked or badly damaged; armoured cars take somewhat less, tanks much less and heavy tanks very little. Each shot costs munitions and the mortar then needs a while to reload. A shot cancelled while the turret still turns is refunded.",
+          "patterns": ["fire-power-shot"],
+          "source": "innate"
+        },
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "summary": "A Royal Engineers command tree power. The crew spends several seconds piling sandbags round the tank, firing as they work and unable to stop half-way. It then cannot move, is noticeably harder to pierce and takes noticeably less damage. The same button frees it at once, after a short wait.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "commander-power"
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down Position",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in behind sandbags: the tank cannot move, keeps firing, and is tougher to pierce and to damage."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that enemy Pioneers can salvage. The crew never get out."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "One bomb wipes out a whole squad, even in a building, or brings the building down."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick armour all round lets it drive up to its target and take the fire."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Between shots it has only a bow machine gun and can do little, least of all against tanks."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "The bomb never fires by itself, costs munitions each time, must be reloaded and cannot reach enemies right beside it."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank, so it is easy to flank and to shell."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Powerful anti-tank weapons can destroy it, and it cannot answer them well."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The bomb does very little to a heavy tank, so it cannot win that fight."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker vehicles can get round it while its turret is still turning."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its slow pace leaves it open to artillery."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The bomb kills clustered or garrisoned soldiers at a stroke."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It flattens buildings, bunkers, defences and obstacles."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Light vehicles caught in the blast are destroyed."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Sherman Fireflies beside it cover the tanks it cannot hurt."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "Sherman Fireflies beside it cover the tanks it cannot hurt."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It blows a hole in a defended line for others to push through."
+        }
+      ],
+      "memorable": "A heavy tank with no gun that lobs one enormous bomb on command and levels what it lands on.",
+      "as_player": "You crawl up behind armour, line up one spot and let the big bomb go: it ends a strongpoint or a huddle of soldiers, then you wait. The bow gun is all you have in between, so keep friends around you.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam PDF)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Printed page 11 (the PDF page is two higher). The page is a picture and was read by eye: it gives the unit's role line, weapons, upgrades and abilities.",
+          "supports": ["roles/primary", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Churchill_AVRE",
+          "title": "Churchill AVRE, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Order of the tank branch, the mortar's place on the turret, and Hull Down.",
+          "supports": ["tier", "body/notes", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicles leave wrecks; tank machine guns mostly lack suppression.",
+          "supports": ["armour/models", "armament/0/traits", "on_death"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear-half hits pierce more often.",
+          "supports": ["armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual's role line, Obstacle Clearance, names no role. The job is in the mortar button, but no role open to it fits under its rules (siege needs long reach), so the bow gun carries it to the generalist step."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Limited arc because the page speaks of a limited firing cone; a narrow bow cone could also count as fixed."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Read as one heavy special shot on its own key; a strike on a chosen spot after a delay (bombard-area) is the other reading, without the warning that pattern describes."
+        },
+        {
+          "path": "armour/models",
+          "note": "The page says nearly equal armour all round; directional rests on the rule for every tank on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No suppress trait, as the batch note sets: pages disagree about these tank machine guns. The AVRE page says this gun is there chiefly for suppression. The M4 Sherman page of the same wiki (https://companyofheroes.fandom.com/wiki/M4_Sherman) says its M1919A4 hardly suppresses at all, and the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle) says tank machine guns mostly lack suppression.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The page lists the wait as a cooldown for switching on and off; it is also the time the sandbags take to go up. Banded as given."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "wanted": "siege",
+          "note": "Players bring it to break buildings, defences and obstacles with the mortar, but the mortar reaches no further than a rifle and is an ability, so the siege coding rule leaves it out."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    }
+  ]
+}

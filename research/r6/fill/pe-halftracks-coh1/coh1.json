@@ -1,0 +1,1786 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.panzer-elite.infantry-halftrack",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Infantry Halftrack",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["anti-infantry", "anti-armour"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Kampfgruppe Kompanie",
+        "basis": "Built at the Kampfgruppe Kompanie, which the registry's tier map places on the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Manpower plus three times fuel, at the price on the unit page after the patch 2.201 rise; it comes in under the low threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "A half-track with steering wheels in front and driven tracks behind, so it swings round in arcs and cannot spin on the spot. It outpaces the Sherman and Panzer IV tanks and moves more than twice as fast as riflemen."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A small half-track with an armoured, roofless box behind the cab. A gunner sits up at a pintle gun over the cab, and some riders show above the sides."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, as for every half-track, though the unit page shows the game's Light rating. Hits from the rear half pierce far more easily and are likelier to damage the engine. A shot that fails to pierce does little or nothing. Parts that can be knocked out: the engine and the top gunner."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The registry gives most units one shared sight range, and the unit page puts the gun's reach at that same sight."
+      },
+      "armament": [
+        {
+          "name": "7.92mm MG42 Light Machine Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A pintle gun that sweeps only the arc ahead of the vehicle. It mows down soldiers quickly and pins them to a fair degree, though its gunner shoots less accurately than most."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "The source shows a separate man on the machine gun, but one player can drive and fire it. Each passenger seat stands for one infantry squad, eight men at most."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire out (passenger seats)",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Two infantry squads climb in at the back or over the sides. While aboard they cannot be suppressed, gunfire never reaches them and, since patch 2.400, neither does blast damage. Up to three soldiers show in the open rear box and shoot their own weapons at targets of their own.",
+          "patterns": ["passenger-sets-weapon"]
+        },
+        {
+          "name": "Reinforce Squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry squads standing close by, deep in enemy land too, can buy back fallen men from their own menu, for a price that depends on the squad. Riders have to get out first.",
+          "patterns": ["reinforce-squad"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck", "bail-out"],
+        "basis": "in-game",
+        "notes": "Roughly three riders in four get out alive when the vehicle is destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Moves two squads at vehicle pace and shields them from bullets and pinning on the way."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "A rolling place to refill squads, so small ones need not walk home after losses."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Gets troops to a threatened spot, past base defences or round behind an enemy."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin plate: heavy machine guns, tank guns and anti-tank weapons wreck it quickly."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Its own gun covers the front only, so it has to turn to face anything else."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons make short work of its thin plate."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine guns are among the weapons that easily destroy it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shells, mortar bombs included, are a serious danger to it."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines are a named threat to it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine gun kills soldiers fast, and several half-tracks together cut infantry down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Panzer Grenadier squads are tiny, and it carries them and replaces their losses near the fighting."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "Their few men are soon gone, so a half-track nearby to carry and refill them keeps them in action."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank Busters riding in it can get round a tank and fire their launchers into its rear."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.tank-buster-heavy-infantry",
+          "why": "Their Panzerschrecks fired from the moving half-track can take a tank from behind."
+        }
+      ],
+      "memorable": "A roofless carrier that brings two squads forward, lets them shoot over the sides and patches them up where they are.",
+      "as_player": "You drive and work the machine gun, which only points ahead. Teammates ride as squads, fire their own weapons and jump out where they like. Park near a fight so allied squads can refill, and leave before anti-tank guns find you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Halftrack",
+          "title": "Infantry Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, weapon, ability, tactics and weaknesses sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "armament/0",
+            "crew/passengers",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 14 (PDF page 16): role line and weapon.",
+          "supports": ["name", "roles", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies official patch notes: 2.201 price rise, 2.400 fix to blast damage on riders.",
+          "supports": ["cost_band", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle Damage section: most destroyed vehicles leave a wreck that some armies can restore, and single parts can fail.",
+          "supports": ["on_death", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0",
+          "note": "The unit page still says riders take part of the damage from nearby blasts; the patch 2.400 note copied in the Changelog stops area damage reaching them, and the patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ground vehicles and structures are filled in from the family default; the unit page speaks of infantry only."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Steering front wheels with rear tracks: it handles like a wheeled vehicle but crosses ground on tracks."
+        },
+        {
+          "path": "roles",
+          "used": "transport",
+          "wanted": "support",
+          "note": "The manual's role line says Support, but the support role needs repair, healing or resupply, and refilling squads is none of these in the word list."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The anti-armour job comes from riders: Tank Busters fire their launchers from inside, while the vehicle's own gun is a machine gun."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.mortar-halftrack",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "lineage": "mortar-halftrack",
+      "faction": "panzer-elite",
+      "name": "Mortar Halftrack",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["area-denial", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Kampfgruppe Kompanie",
+        "basis": "Built at the Kampfgruppe Kompanie, which the registry's tier map places on the first tier."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower plus three times fuel from the unit page; it lands between the low and medium thresholds."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Front wheels steer and rear tracks drive, so it turns in arcs. Faster than the Sherman and Panzer IV tanks and more than twice as fast as riflemen, which lets it fire and move off."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A small, narrow half-track with an open box at the back that holds a heavy mortar and its two mortar men."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, though the unit page shows the game's Light rating and says even rifles can hurt it. Hits from the rear half pierce far more easily and are likelier to damage the engine. The engine can be knocked out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "No special sight; it often fires into fog that others have scouted."
+      },
+      "armament": [
+        {
+          "name": "8 cm Granatwerfer 34",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "summary": "A heavy mortar that lobs slow shells well past the vehicle's own sight, each blast covering a wide patch. It cannot hit anything very close, and stray or poorly placed shells can kill friendly soldiers. It does some harm to buildings and vehicles, far more to two American half-track and armoured car types."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Two mortar men ride in the back box in the source; they add no player seat."
+      },
+      "abilities": [
+        {
+          "name": "81mm Mortar Bombardment",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Free. Pick ground in reach, fogged or not; the vehicle drives into range and drops six shells there in quick succession.",
+          "patterns": ["bombard-area"]
+        },
+        {
+          "name": "Incendiary Mortar Round",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Uses team munitions. A single shell does little on impact but scatters fires over a broad patch for several seconds, burning soldiers whether outside or sheltering in a building or trench. Buildings take less harm and vehicles almost none.",
+          "patterns": ["leave-hazard-zone"]
+        },
+        {
+          "name": "Disable Free-Fire",
+          "kind": "toggle",
+          "cooldown": "spam",
+          "source": "innate",
+          "summary": "Free. Stops the mortar choosing its own targets, so it shoots only on a direct order; used to stay unnoticed and to avoid hitting friends.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells positions from behind the lines, including ones it cannot see itself."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Moves up, fires and leaves before the enemy's answer arrives."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Its fire shell flushes soldiers out of buildings and trenches."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Has nothing to defend itself with once enemies are close."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plate does not stop even small arms reliably."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Enemy mortars and guns answer once its shells give its position away; British batteries can lie in wait."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers who get inside the mortar's dead zone can shoot it up, small arms included."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Blasts and fire shells kill soldiers in the open, in buildings and in trenches."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Kettenkrads and Schwimmwagens find emplacements for it to shell."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.kettenkrad",
+          "why": "A preferred scout for marking out what the mortar should bombard."
+        },
+        {
+          "ref": "pattern:resupply-allies",
+          "why": "A Munitions Halftrack beside it makes the fire shell ready again almost at once."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.munitions-halftrack",
+          "why": "Its supply aura lets the fire shell be fired again and again."
+        }
+      ],
+      "memorable": "A fast little mortar carrier that shells, sets the ground alight and drives off.",
+      "as_player": "You drive, aim the mortar by marking ground and spend team munitions on fire shells. Stay well back, use a scout's eyes, move after every volley and switch off free fire when you want to stay hidden.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mortar_Halftrack",
+          "title": "Mortar Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, weapon, ability, tactics and weaknesses sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 14 (PDF page 16): role line, weapon and two abilities.",
+          "supports": ["name", "armament/0", "abilities/0", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Munitions_Halftrack",
+          "title": "Munitions Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Table of abilities its aura speeds up, the fire shell among them.",
+          "supports": ["combos"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle Damage section: most destroyed vehicles leave a wreck that some armies can restore, and single parts can fail.",
+          "supports": ["on_death", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry is taken from the mortar's blast, not from the fire shell, which also burns buildings; if the fire shell counted as an anti-infantry button the two roles would swap places."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Steering front wheels with rear tracks."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "no pattern",
+          "wanted": "hold-fire",
+          "note": "A switch that stops the unit picking its own targets; no pattern covers holding fire to stay hidden."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.light-at-halftrack",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Light AT Halftrack",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "disabler"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Panzer-Support Kommand",
+        "basis": "Built at the Panzer-Support Kommand, which the registry's tier map places on the second tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 305,
+        "basis": "Manpower plus three times fuel from the unit page; it comes in just under the low threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Front wheels steer and rear tracks drive, so it turns in arcs. Faster than the Sherman and Panzer IV tanks and more than twice as fast as riflemen."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A small half-track whose usual machine gun has given way to a light anti-tank gun on top, firing forwards."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, though the unit page shows the game's Light rating; small arms can still wear it down. Hits from the rear half pierce far more easily and are likelier to damage the engine. The engine can be knocked out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Its gun reaches further than it sees, so a teammate's eyes add range."
+      },
+      "armament": [
+        {
+          "name": "3.7 cm PaK 36",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A quick-firing little anti-tank gun, very accurate against vehicles and able to shoot past its own sight. It pierces light vehicles and most rear plates but seldom a tank's front, hits American vehicles harder and rarely hits soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Tread Breaker",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Uses team munitions. The vehicle closes in on a mobile enemy vehicle and fires one shot that always pierces and leaves it stuck, its running gear or engine wrecked, until it is repaired.",
+          "patterns": ["disable-machine"]
+        },
+        {
+          "name": "Focused Firing",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Uses team munitions. For a short spell aim becomes near perfect while reloading and driving slow down a lot; each hit kills a soldier, even one sheltering in a building or trench.",
+          "patterns": ["overclock-self"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Kills light vehicles quickly and accurately, and a pack can bring down a medium tank."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Can strand even the heaviest vehicle for others to finish."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to be bought in numbers and spread along a flank."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Fragile: any weapon can damage it and one or two big anti-tank shells finish it."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Fires only forwards, so it has to turn to meet a threat from the side."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The small calibre rarely gets through a tank's front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Big anti-tank guns kill it in a shot or two, and anti-tank infantry that close in destroy it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It cannot pierce heavy front armour and should not meet such units head on."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Scout vehicles, raiders and other light vehicles fall quickly to its accurate gun."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "With Focused Firing running it picks soldiers off one by one and can clear a building."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:resupply-allies",
+          "why": "A Munitions Halftrack nearby makes both of its munitions abilities ready again in seconds."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.munitions-halftrack",
+          "why": "Its supply aura lets Tread Breaker and Focused Firing be used again and again."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.light-at-halftrack",
+          "why": "Several together can surround a medium tank and hit its weak sides and rear."
+        }
+      ],
+      "memorable": "A toy-sized tank hunter that can shoot the tracks off a monster.",
+      "as_player": "You drive and aim the small forward gun. Hunt light vehicles, save Tread Breaker to strand something big for your team, and switch on Focused Firing to snipe soldiers. Keep away from real anti-tank guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Light_AT_Halftrack",
+          "title": "Light AT Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, weapon, ability, tactics and weaknesses sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 15 (PDF page 17): role line, weapon and two abilities.",
+          "supports": ["name", "roles", "armament/0", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies official patch notes on Tread Breaker and Focused Firing.",
+          "supports": ["abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle Damage section: most destroyed vehicles leave a wreck that some armies can restore, and single parts can fail.",
+          "supports": ["on_death", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "No page read says the gun damages buildings, so structures are left out under the anti-tank label."
+        },
+        {
+          "path": "combos",
+          "note": "The pairing with more of itself rests on the page's remark that packs can surround a medium tank."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Steering front wheels with rear tracks."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.funkwagen-vampire-halftrack",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Funkwagen 'Vampire' Halftrack",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "logistics",
+        "secondary": ["scout", "infiltrator"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Logistik Kompanie",
+        "basis": "Built at the Logistik Kompanie, which the registry's tier map places on the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 220,
+        "basis": "Manpower only, from the unit page; well under the low threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Front wheels steer and rear tracks drive. Faster than the Sherman and Panzer IV tanks and more than twice as fast as riflemen; it cannot move while set up."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A short, narrow half-track with a small open rear bed and a large frame aerial on top."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, though the unit page shows the game's Light rating. Hits from the rear half pierce far more easily and are likelier to damage the engine. The engine can be knocked out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "While set up it also uncovers camouflaged enemies within a wide circle and marks enemy infantry on the map at twice its normal sight, fog included."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "modes": [
+        {
+          "id": "diverting",
+          "name": "Diverting supplies",
+          "via": "deploy-siege-mode",
+          "summary": "Parked for as long as wanted, it takes enemy income, hides and watches for intruders; it needs a moment to pack up."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Divert Supplies",
+          "kind": "deploy",
+          "cooldown": "spam",
+          "source": "innate",
+          "summary": "Free. Sets up until switched off. Placed inside an enemy sector, it sends that sector's whole yield to its own side and trims what sectors taken after it pay the enemy. The enemy's population limit also drops and its own side's rises a little. While set up it gains health, is camouflaged and watches for hidden units and approaching infantry.",
+          "patterns": ["deploy-siege-mode", "generate-income", "cloak", "reveal-area"]
+        },
+        {
+          "name": "Goliath Drop",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Uses team munitions. The vehicle drives to a chosen spot and spends a few seconds setting down a tracked remote bomb, which the player steers into the enemy and sets off; it also blows up if shot. The blast kills soldiers and badly damages vehicles and emplacements.",
+          "patterns": ["steer-delayed-blast"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:generate-income",
+          "why": "Starves the enemy of resources while feeding its own side, without a shot fired."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Hidden once set up, so it can sit unnoticed in an out-of-the-way corner."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "Warns of infantry and hidden units coming near."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Slips into enemy land early and runs when found."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:launcher-rack",
+          "why": "Carries an aerial and no gun, so only a paid-for Goliath can fight back."
+        },
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Sits still and helpless while it steals."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin plate that a few heavy shells tear apart."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:cannon",
+          "why": "A few tank shells destroy it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons finish it in a few hits."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "A barrage on its hiding place destroys it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Even soldiers who stumble on it are a threat, as it cannot shoot back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Its Goliath is driven into emplacements and key buildings and blown up."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A Goliath among a group of soldiers wipes out or badly hurts the whole bunch."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Set up, it exposes camouflaged enemies close by."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:resupply-allies",
+          "why": "A Munitions Halftrack parked beside it makes Goliaths ready again far sooner."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.munitions-halftrack",
+          "why": "Its supply aura lets Goliath follow Goliath while the munitions last."
+        }
+      ],
+      "memorable": "An unarmed radio truck that drinks the enemy's income and coughs up walking bombs.",
+      "as_player": "You drive into enemy land, set up somewhere hidden and earn for your whole team while your aerial watches for company. Spend team munitions on a Goliath and steer it yourself. You have no gun, so flee early.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Funkwagen_'Vampire'_Halftrack",
+          "title": "Funkwagen 'Vampire' Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, ability, tactics and weaknesses sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "sensors/notes",
+            "modes",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 15 (PDF page 17): role line, no weapons, resource stealing.",
+          "supports": ["name", "roles", "armament", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies official patch notes: 2.201 full steal, 2.300 Goliath Drop moved here, 2.602 camouflage.",
+          "supports": ["abilities", "strengths"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Goliath_Tracked_Mine",
+          "title": "Goliath Tracked Mine (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The bomb the drop produces.",
+          "supports": ["abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0",
+          "note": "The unit page says about half of the sector's yield is taken; the later patch 2.201 note copied in the Changelog raises it to all of it, and the patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "modes/0",
+          "note": "One part of the unit page has it move at once after switching off, another gives a short pack-up; the pack-up is taken, so a mode is recorded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "The launch manual lists the Goliath Drop under the Munitions Halftrack; patch 2.300 moved it to this unit, and the patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator is our judgement: the unit steals the enemy's income from inside their land, but enters no building or unit."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "No cited page says what this vehicle leaves behind. The Vehicle page of the same wiki (https://companyofheroes.fandom.com/wiki/Vehicle) says most destroyed vehicles turn into wrecks and that some armies can bring one back into service; the outcome rests on that."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The manual's Support line gives no role here, since the unit neither repairs, heals nor resupplies. Logistics is taken because its main button earns income for its side; infiltrator, for the theft, was the close second."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Steering front wheels with rear tracks."
+        },
+        {
+          "path": "abilities/0",
+          "used": "generate-income",
+          "wanted": "siphon-enemy-income",
+          "note": "The income is taken from the enemy's sector, which generate-income does not cover."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.munitions-halftrack",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Munitions Halftrack",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": ["area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Logistik Kompanie",
+        "basis": "Built at the Logistik Kompanie, which the registry's tier map places on the first tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Manpower only, fuel having been dropped in patch 2.602; well under the low threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Front wheels steer and rear tracks drive. Faster than the Sherman and Panzer IV tanks and more than twice as fast as riflemen."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A long armoured half-track whose open rear bed is loaded with crates of ammunition under a cloth cover."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, though the unit page shows the game's Light rating. It turns most bullets but not all. Hits from the rear half pierce far more easily and are likelier to damage the engine. The engine can be knocked out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A machine gun is mounted at the back, but there is no room for anyone to man it, so it never fires."
+      },
+      "abilities": [
+        {
+          "name": "Supply Bonus",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "An aura round the vehicle. Friendly units that pass close get their munitions-paid abilities ready again almost at once, and keep that even if they then leave; the Goliath Drop gains less, and this vehicle's own mine button nothing.",
+          "patterns": ["resupply-allies"]
+        },
+        {
+          "name": "Maintain Support Range",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Free. Pick a Panzer Elite unit and the vehicle tags along a few paces behind it, keeping it inside the aura until a new order comes or that unit dies.",
+          "patterns": []
+        },
+        {
+          "name": "Munitions Halftrack Mine Drop",
+          "kind": "active",
+          "cooldown": "short",
+          "source": "innate",
+          "summary": "Uses team munitions. Drives to a chosen spot and spends a few seconds burying a hidden set of mines that goes off under the first enemy to reach it, killing at least the man who trips it and often crippling a vehicle.",
+          "patterns": ["lay-mines"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:resupply-allies",
+          "why": "Lets teammates fire grenades, rockets and special shots far more often."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Can guard points and roads, or discourage a chaser."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Keeps up with any push and backs out quickly."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:box-carrier",
+          "why": "Hauls crates and has no working gun."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Proof against most rifle fire only; anything heavier is a serious threat."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Artillery and mortar fire are a grave danger to it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Tank guns destroy it easily."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons wreck it, so it must stay well behind the attack."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its mines kill soldiers who come to take a point."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A vehicle that drives over its mines is badly hurt and often loses its engine."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Large bodies of grenadiers gain the most, throwing grenades again and again."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "Their long grenade waits shrink to a few seconds inside the aura."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Light AT Halftracks can use their tread-breaking and aimed shots far more often."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.light-at-halftrack",
+          "why": "Both its abilities are paid in munitions, so both come back almost at once."
+        },
+        {
+          "ref": "pattern:steer-delayed-blast",
+          "why": "A Funkwagen beside it can send out Goliaths much more often."
+        }
+      ],
+      "memorable": "The ammo truck that turns once-in-a-while grenades into a hail of them.",
+      "as_player": "You carry the team's punch: stay just behind teammates so their munitions abilities recharge, follow one with a single order, and seed mines on roads and points. You cannot shoot, so never lead.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Munitions_Halftrack",
+          "title": "Munitions Halftrack (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, supply area, ability, tactics and weaknesses sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "crew",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 15 (PDF page 17): role line and no weapons.",
+          "supports": ["name", "roles", "armament"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies official patch notes: 2.300 added the mine drop, 2.602 cut the price.",
+          "supports": ["cost_band", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mines",
+          "title": "Mines (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "What the mines do and who sets them off.",
+          "supports": ["abilities/2", "counters"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities/2/cooldown",
+          "note": "The unit page's infobox and its ability section give different waits for the mine drop, on either side of the short and medium boundary; the section's figure is used, as the page also says the wait is only a little longer than the laying.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "The launch manual lists a Goliath Drop for this vehicle and no aura; patch 2.300 moved the drop to the Funkwagen.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "No cited page says what this vehicle leaves behind. The Vehicle page of the same wiki (https://companyofheroes.fandom.com/wiki/Vehicle) says most destroyed vehicles turn into wrecks and that some armies can bring one back into service; the outcome rests on that."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Steering front wheels with rear tracks."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "follow-ally",
+          "note": "An order that makes the unit trail a chosen ally to keep its aura on them; no pattern covers it."
+        },
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "supply truck",
+          "note": "A cargo half-track with no passenger space."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.hotchkiss-light-tank",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "panzer-elite",
+      "name": "Hotchkiss Light Tank",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "siege"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Support Kommand Upgrade",
+        "basis": "A Tales of Valor reward that swaps in for the infantry support version of the Panzer IV, built at the Panzer-Support Kommand once the Support Kommand Upgrade is bought."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 415,
+        "basis": "Manpower plus three times fuel from the unit page; it lands between the low and medium thresholds."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Quicker than the Sherman and than the Panzer IV support tank it replaces, and more than twice as fast as riflemen."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A very small French light tank in German service, with a single turret."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium by kind, as a light tank; the unit page shows the game's Light rating and says rifle fire does nothing to it. Hits from the rear half pierce far more easily and are likelier to damage the engine. The engine and main gun can be knocked out."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": "37 mm Puteaux SA 18",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A short, light tank gun. It harries soldiers, weapon teams and machine gun emplacements, and against heavier tanks it relies on getting round to the flank or rear."
+        },
+        {
+          "name": "37 mm SA38",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "Swapped in by the Long-barreled 37mm Cannon upgrade, bought on the tank with munitions.",
+          "summary": "A longer gun that fires faster and further and reliably pierces vehicles, tank fronts among them, at the cost of accuracy against soldiers and on the move and of a slower turret.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Rocket Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "summary": "Needs the Walking Stuka upgrade, bought with munitions; each use is then free. Four rockets rain over a wide area from far off, pinning soldiers and damaging buildings and vehicles, though so few rockets often miss a small target.",
+          "patterns": ["bombard-area", "upgrade-in-field"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Flanks, raids undefended spots and gets away from trouble."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Rifles cannot hurt it, so it can bully soldiers and weapon teams."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Can grow into a tank hunter, a rocket carrier or both."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Survives no more than a couple of anti-tank gun hits."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The little gun cannot kill a heavy vehicle outright, even upgraded."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and tank-hunting squads kill it quickly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It stands no chance against heavy armour."
+        },
+        {
+          "ref": "role:siege",
+          "why": "After a rocket volley, British counter-battery fire can catch it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Harasses infantry and machine gun teams that cannot hurt it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Can knock out machine gun emplacements, and its rockets damage buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Fights far better alongside heavy vehicles such as Panthers."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panther",
+          "why": "Heavy company that takes on what the small tank cannot."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank Busters as escorts deal with the armour that would kill it."
+        },
+        {
+          "ref": "role:support",
+          "why": "A Bergetiger on hand repairs it and helps it survive."
+        }
+      ],
+      "memorable": "A tiny captured French tank that can sprout rocket racks.",
+      "as_player": "You drive a nimble light tank, aim its slow turret and harry soldiers from the flanks. Buy the long gun to hunt vehicles or the rocket racks to shell from afar. Run from anything heavy.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Hotchkiss_Light_Tank",
+          "title": "Hotchkiss Light Tank (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, upgrades, tactics and weaknesses sections.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour/class",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies official patch notes on the tank and its rocket upgrade.",
+          "supports": ["abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle Damage section: most destroyed vehicles leave a wreck that some armies can restore, and single parts can fail.",
+          "supports": ["on_death", "armour/models"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No page gives a reach figure for either gun; the cannon family's usual band is used."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The upgrade is said to add reach without a figure, so the band is left at medium."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The unit page says nothing about its own rear; the general rear rule comes from the Penetration page."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official role line was found. Assault is the generalist default for a medium-armoured vehicle, though the page advises hit-and-run play."
+        },
+        {
+          "path": "body/size",
+          "note": "Sized as a tank, although the wiki calls it diminutive."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "atypical": [
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Siege comes from the Walking Stuka rocket button, which hits an area at long range, buildings included; the guns themselves reach medium."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.hetzer",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Hetzer",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called onto the field after the Hetzer Tank unlock, the second step of the tank-hunter branch in Tank Destroyer Tactics, so an early unlock."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "The call-in price is manpower only, which the registry notes makes call-ins read low; it sits just above the medium threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.07,
+        "notes": "Faster than the Sherman and Panzer IV tanks and about twice as fast as riflemen, but it turns slowly. It cannot move while locked down."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A small, low tank destroyer with sloped plate, its big gun fixed in the hull and a remote machine gun on the roof."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Medium: tank destroyers with about two thirds of a battle tank's health take this class, and the page agrees. The front resists as well as a Sherman's or better, the low shape is a little harder to hit, and the rear is far weaker. The engine and main gun can be knocked out; the gunner inside cannot be shot."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The Spotting Scope upgrade, bought with munitions, lengthens both its sight and its gun's reach."
+      },
+      "armament": [
+        {
+          "name": "7.5 cm PaK 39",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A quick-firing anti-tank gun fixed in the hull, covering a narrow cone ahead. It hurts tanks reliably, though heavier fronts can turn a shell, and it must hit a soldier squarely to kill him."
+        },
+        {
+          "name": "MG42 Light Machine Gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A remote-worked gun on the roof that turns full circle. It picks at exposed infantry, mainly to keep them off the weak rear, and hardly suppresses."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A lone player drives and fires the main gun; the roof gun is the second seat's job."
+      },
+      "modes": [
+        {
+          "id": "ambush",
+          "name": "Ambush Lock-Down",
+          "via": "deploy-siege-mode",
+          "summary": "Stationary and unseen, waiting to land a far harder first shot."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Ambush Lock-Down",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Free, only when stopped and off open roads. The tank turns invisible to all but enemies very near and cannot move or turn. Its first shot gains much more piercing, damage and accuracy and gives it away.",
+          "patterns": ["deploy-siege-mode", "cloak"]
+        },
+        {
+          "name": "Cease Fire",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A button that shows while locked down and stops the tank shooting on its own, so the surprise shot is saved for the right target.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Lies in wait and opens with a shot that goes through almost any plate."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "A sloped, low front that shrugs off many weaker anti-tank weapons."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Gets to a flank quickly and can drive out of shelling."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "The rear is many times weaker than the front; almost anything heavier than a machine gun gets in."
+        },
+        {
+          "ref": "mount:body-aim",
+          "why": "The main gun only points ahead and the hull turns slowly, so flankers get free shots."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry flank it, and the M10, M18, Firefly and 17-pounder can reliably pierce even the front."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine that stops it leaves it unable to turn its gun on flankers."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shelling hurts its modest health, although it can often drive out."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Ambushes and flanking shots into the rear destroy enemy vehicles, tanks included."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Panzer IV support tanks clear soldiers while the Hetzers handle armour."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-iv-infantry-support-tank",
+          "why": "The two split the targets between them and shield each other."
+        },
+        {
+          "ref": "range:>=long",
+          "why": "Hidden, it spots for longer-reaching tank destroyers behind."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.marder-iii-tank-hunter",
+          "why": "The Marder shoots from far back at what the hidden Hetzer sees."
+        },
+        {
+          "ref": "role:support",
+          "why": "A Bergetiger keeps a tank force repaired and can even bring wrecks back."
+        }
+      ],
+      "memorable": "A squat, sloped hunter that vanishes and then deletes a tank with one shot.",
+      "as_player": "You drive and aim the hull gun by turning the whole tank; a teammate can work the roof machine gun. Lock down to vanish, wait for a tank to show its side, fire, then unlock and turn. Never let anyone behind you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Hetzer",
+          "title": "Hetzer (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, weapons, ability, upgrade, tactics and weaknesses sections.",
+          "supports": [
+            "availability",
+            "roles",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "modes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Panzer Elite vehicle list, printed page 16 (PDF page 18): role line, main gun, upgrade and ability.",
+          "supports": ["name", "roles", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Destroyer_Tactics",
+          "title": "Tank Destroyer Tactics (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unlock order and limit of the call-in.",
+          "supports": ["tier", "availability"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rear armour and engine damage rules.",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle Damage section: most destroyed vehicles leave a wreck that some armies can restore, and single parts can fail.",
+          "supports": ["on_death", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/can_target",
+          "note": "No page read says the main gun damages buildings, so structures are left out under the anti-tank label."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Ground vehicles and structures are filled in from the machine gun family's default."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout was weighed: the page suggests spotting from camouflage, but only as one tactic."
+        }
+      ],
+      "researched_by": "batch r6, agent pe-halftracks",
+      "review": {
+        "status": "unchecked"
+      },
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "hold-fire",
+          "note": "A switch that stops the unit firing by itself so it stays hidden; no pattern covers holding fire."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "The main gun is fixed in the hull, but the second gun is a remote roof mount that turns full circle."
+        }
+      ]
+    }
+  ]
+}

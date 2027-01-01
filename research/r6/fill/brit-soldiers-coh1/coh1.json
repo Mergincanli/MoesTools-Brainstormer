@@ -1,0 +1,2288 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.british.infantry-section",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Infantry Section",
+      "lineage": "infantry-section",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Headquarters Command Truck",
+        "basis": "Sold by the Headquarters Command Truck, which the registry treats as the first British tier; no earlier building is needed."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 450,
+        "basis": "Manpower only: about two thirds of a standard medium tank, inside the low band. Kits bought later with munitions are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on friendly ground and about two thirds of it elsewhere. A nearby Lieutenant or the Recon Element kit lifts the slowdown."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type. Each man has plenty of health, and the trenches the squad digs add strong cover."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do. The Recon Element kit adds almost half again and helps find camouflaged enemies, so the squad counts as a detector only once it has been bought."
+      },
+      "armament": [
+        {
+          "name": "Lee-Enfield No. 4",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Bolt-action rifles for all five men. Fire comes slowly but stays useful at distance; armoured vehicles shrug it off."
+        },
+        {
+          "name": "Scoped Lee-Enfield No. 4",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A scope on one man's rifle. Its ordinary fire matches the others; it matters because it carries the paid marksman shot.",
+          "condition": "Comes with the Recon Element kit, the cheapest of the three, bought with munitions in place of the other two.",
+          "patterns": ["upgrade-in-field"],
+          "option_group": "weapon-upgrade"
+        },
+        {
+          "name": "Bren Light Machine Gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two light machine guns for steadier fire on soldiers and thin-skinned vehicles. They also unlock the button that pins a vehicle.",
+          "condition": "Comes with a kit bought with munitions; a section may carry only one of its three kits.",
+          "patterns": ["upgrade-in-field"],
+          "option_group": "weapon-upgrade"
+        },
+        {
+          "name": "Lee-Enfield Rifle Grenade Launcher",
+          "slot": "acquired",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "lobbed",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Two rifles fitted to lob small bombs in an arc that burst across a few metres, good against men in cover or buildings. Armour and walls take little or nothing, and aim is poor without an officer.",
+          "condition": "Comes with a kit bought with munitions in place of the other two.",
+          "patterns": ["upgrade-in-field"],
+          "option_group": "weapon-upgrade"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Deploy Marksman",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the Recon Element kit. Spends munitions so the scoped rifle drops one picked foot soldier outright, even one in a building; quick elites, snipers and fleeing men can be missed.",
+          "patterns": ["execute-target", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "weapon-upgrade"
+        },
+        {
+          "name": "Button Enemy Vehicle",
+          "kind": "channel",
+          "cooldown": "medium",
+          "summary": "With the Bren kit. Costs munitions. Fire on one vehicle leaves it crawling, blind and soon unable to shoot for about half the wait until the next use, unless the squad is given something else to do.",
+          "patterns": ["disable-machine", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "weapon-upgrade"
+        },
+        {
+          "name": "Rifle Smoke Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the Rifle Grenades kit. Costs munitions. Two smoke bombs raise a cloud that blocks the view from both sides for most of the wait until the next use.",
+          "patterns": ["lay-smoke", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "weapon-upgrade"
+        },
+        {
+          "name": "Build Slit Trench",
+          "kind": "active",
+          "summary": "Digs a free trench where foot soldiers fight well protected. The button is lost if the section takes the Recon Element.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        },
+        {
+          "name": "Build emplacements",
+          "kind": "active",
+          "summary": "Puts up a Vickers machine-gun pit or a 3-inch mortar pit that fire by themselves. The same build list holds the Casualty Clearing Station, a healing post that also forms a fresh section from rescued wounded.",
+          "patterns": ["deploy-turret"],
+          "source": "innate"
+        },
+        {
+          "name": "Detector for Radio Triangulation",
+          "kind": "active",
+          "summary": "Needs the Royal Commandos unlock. Plants a free hidden marker; three of them form a triangle, and enemies moving inside it show on the team's maps.",
+          "patterns": ["reveal-area"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Special weapons may be left on the ground when their carriers fall, for any squad to take up."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:light",
+          "why": "Each man has about as much health as American heavy infantry, so the section is hard to shift from cover."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Its own trenches let it hold a point against far bigger numbers and stop it being pinned."
+        },
+        {
+          "ref": "pattern:deploy-turret",
+          "why": "Machine-gun and mortar pits let one squad turn a captured point into a strongpoint."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "One of three kits turns it into a scout, a vehicle-pinning team or a squad that digs enemies out of buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its rifles cannot hurt armour; even the Bren button only holds a vehicle still for a moment."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "It crawls outside friendly ground unless a Lieutenant or the recon kit is with it."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Bolt-action rifles lose close fights against squads with automatic guns."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:buffer",
+          "why": "A nearby officer removes the slow walk and sharpens the squad's shooting."
+        },
+        {
+          "ref": "unit:coh1.british.lieutenant",
+          "why": "The Lieutenant's ring removes the slow walk and sharpens the squad's shooting."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The squad can pin a vehicle for a partner that is able to destroy it."
+        },
+        {
+          "ref": "unit:coh1.british.sappers",
+          "why": "PIAT-armed Sappers can finish a vehicle that the section has buttoned."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Behind tanks the riflemen can clear garrisons without facing enemy armour alone."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flame clears men out of trenches and gun pits."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A tank or armoured car is something the section can delay but hardly destroy."
+        },
+        {
+          "ref": "weapon:explosives",
+          "why": "Grenades thrown into a trench undo much of its protection."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Dug-in rifles, machine guns and rifle grenades hold back and dig out enemy squads."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Bren fire chips at light vehicles and the button freezes one for allies to finish."
+        }
+      ],
+      "memorable": "A costly, slow rifle squad that digs in, pins tanks and grows into whatever the front needs.",
+      "as_player": "Hold ground with it: dig a trench, add a gun pit, then pick one kit for good. It walks slowly away from home, so stay near your own land or take a Lieutenant along.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Section",
+          "title": "Infantry Section (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, building, speed, kits, weapons, abilities, build list and weak points.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 9 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 11. Entry gives role, rifle, kits and three abilities.",
+          "supports": ["roles", "armament/0", "abilities/0", "abilities/1", "abilities/2", "name"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Type of each squad and the damage table used for armour and matchups.",
+          "supports": ["armour/class", "armour/models"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Detector_for_Radio_Triangulation",
+          "title": "Detector for Radio Triangulation (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Which squads may plant the marker and how three of them work.",
+          "supports": ["abilities/5"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/2/traits",
+          "note": "The Bren Carrier page (https://companyofheroes.fandom.com/wiki/Bren_Carrier) says the Bren helps suppress, while the Infantry Section page says the Bren is weak at it, so the trait is left off.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/3/range",
+          "note": "No reach figure for the rifle grenade was found; the explosives family default is used."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "The unit page says in one place that the bombs leave most buildings unhurt and in another that they do a little damage to buildings and emplacements. Even a little counts, so structures are listed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "The page says the scoped rifle has exactly the stock rifle's properties; it is still listed because the kit swaps it in as a weapon the unit does not always have."
+        },
+        {
+          "path": "armament/0/name",
+          "note": "The manual and part of the unit page call the rifle a No. 4; the page's weapons section calls it a Mk III.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer was weighed for the Casualty Clearing Station, which the registry lists among healing buildings left off units; area denial and anti-infantry are kept."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the sourced weapons, the pin button and the trenches."
+        },
+        {
+          "path": "countered_by",
+          "note": "The tank entry is reasoned from the page's point that the section cannot destroy vehicles."
+        },
+        {
+          "path": "combos",
+          "note": "The officer pairing is stated by the pages; the tank-killing and tank-escort pairings follow the unit page's tactics notes."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.sappers",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Sappers",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["support", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Sold by the Field Support Truck, the second British truck on the registry's tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 320,
+        "basis": "Manpower only: just under half of a standard medium tank and just under the line where the low band starts. Munitions kits are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on friendly ground and about two thirds of it elsewhere. A nearby Lieutenant or the mine-detector kit lifts the slowdown."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type. They are twice as easy to hurt while repairing."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do. The Disposal and Detection kit lets them spot and lift mines from a little under half that distance."
+      },
+      "armament": [
+        {
+          "name": "Lee-Enfield No. 4",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Bolt-action rifles, fairly accurate over distance but with too few of them to win a firefight."
+        },
+        {
+          "name": "PIAT",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "lobbed",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two spring-fired launchers that drop a heavy bomb in an arc, even over obstacles. They hurt vehicles and buildings but shoot slowly and wildly, and the squad's guns lose some reach once fitted.",
+          "condition": "Comes with a kit bought with munitions; only one of the three kits can ever be fitted.",
+          "patterns": ["upgrade-in-field"],
+          "option_group": "sapper-upgrade"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "summary": "Mends a friendly vehicle or building while the squad stays on the job, at some cost to safety and manpower income. Free. The Expert Engineers kit puts Over Repair in its place.",
+          "patterns": ["repair-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Barbed Wire Cutters",
+          "kind": "active",
+          "summary": "Snips through wire at once. Buying the PIAT kit swaps this button for the ambush.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "PIAT Ambush",
+          "kind": "channel",
+          "summary": "With the PIAT kit. Standing still in cover, the squad goes unseen and may send up to three bombs before it shows. Any new order ends it. Free.",
+          "patterns": ["cloak", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "sapper-upgrade"
+        },
+        {
+          "name": "Demolition Charges",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "With the Disposal and Detection kit. Costs munitions. The squad rigs a charge on a building that is not yours, which takes a few seconds, and the player fires it from a safe distance.",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "sapper-upgrade"
+        },
+        {
+          "name": "Build field defences",
+          "kind": "active",
+          "summary": "Free slit trenches, sandbags and barbed wire.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        },
+        {
+          "name": "Lay mines",
+          "kind": "active",
+          "summary": "Buries mines that go off under any enemy, on foot or on wheels, and often wreck an engine. Each set costs munitions.",
+          "patterns": ["lay-mines"],
+          "source": "innate"
+        },
+        {
+          "name": "Build gun emplacements",
+          "kind": "active",
+          "summary": "Builds a 17-pounder gun against tanks, a Bofors anti-aircraft gun or a 25-pounder howitzer for manpower and fuel.",
+          "patterns": ["deploy-turret"],
+          "source": "innate"
+        },
+        {
+          "name": "Detector for Radio Triangulation",
+          "kind": "active",
+          "summary": "Needs the Royal Commandos unlock. Plants a free hidden marker, one corner of a three-point zone that shows enemy movement inside it.",
+          "patterns": ["reveal-area"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Over Repair",
+          "kind": "channel",
+          "summary": "With the Expert Engineers kit, in place of Repair. Works twice as quickly, also takes targets that are not damaged, and can push health past full; the surplus drains away slowly afterwards. Free.",
+          "patterns": ["repair-allies", "upgrade-in-field"],
+          "source": "upgrade",
+          "exclusive_group": "sapper-upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A launcher from the PIAT kit may drop for either side to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Free repairs keep tanks and gun pits in the fight, and expert training lifts them past full health."
+        },
+        {
+          "ref": "pattern:deploy-turret",
+          "why": "They alone raise the heavy guns that anchor a British line."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Buried mines punish attackers and can leave a vehicle limping."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "A chosen kit makes them tank hunters, building breakers or faster menders."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Four men who die easily, above all while their hands are busy repairing or building."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "A handful of rifles does little against a proper infantry squad."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "They creep outside friendly ground unless an officer or the detector kit is with them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "An escort that kills soldiers covers the squad's weakest point while it works."
+        },
+        {
+          "ref": "unit:coh1.british.infantry-section",
+          "why": "Rifle sections screen them while they build and mend."
+        },
+        {
+          "ref": "role:buffer",
+          "why": "An officer restores their walking pace and improves their fire."
+        },
+        {
+          "ref": "unit:coh1.british.lieutenant",
+          "why": "The Lieutenant restores their walking pace and improves their fire."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Repairs, above all Over Repair, keep British tanks fighting longer."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Ordinary rifle and gun squads outshoot four engineers, especially mid-repair."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Shells and grenades wipe them out, trench or no trench."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "PIAT shots and mines cripple or destroy enemy vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Demolition charges and PIAT bombs break buildings and emplacements."
+        }
+      ],
+      "memorable": "Engineers who raise the big guns, keep tanks alive and can retrain as tank hunters or demolition men.",
+      "as_player": "Build, mend and mine, then commit to one kit that cannot be changed. Keep a rifle squad nearby: Sappers win few firefights and are easiest to kill while busy.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sappers",
+          "title": "Sappers (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, speed, build list, abilities, the one-kit rule and tactics.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 9 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 11. Entry gives the Building and Support role, rifle, kits and abilities.",
+          "supports": ["roles", "armament/0", "abilities/0", "abilities/2", "abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: wire cutters given to the squad (2.602) and PIAT changes.",
+          "supports": ["abilities/1", "armament/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Type of each squad, used for armour.",
+          "supports": ["armour/class", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/name",
+          "note": "The unit page calls the rifle a Mk III, the manual a No. 4 Mk.1.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/family",
+          "note": "A spring-thrown bomb could also be read as explosives; it is coded as a cannon, one heavy round at a time to break armour."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Splash is left off because the page calls the blast quite small, too small to kill a squad."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No reach figure found; the cannon family default is used."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour was also possible from the PIAT kit, but it ranks below what every squad has."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the PIAT, mines and demolition charges."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the page's notes on small-arms and explosive weakness."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the page's weak points; the officer pairing follows its command bonus notes."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "no pattern",
+          "wanted": "clear-obstacle",
+          "note": "Removing barbed wire at a stroke has no word-list mechanic; other armies' engineers can do the like, so a merge pass may treat it as shared."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/family",
+          "rule": "weapon-families:cannon allowed.weapon-delivery lobbed",
+          "note": "PIAT: The PIAT throws its bomb from a spring in a high arc while acting as a tank-killing gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.lieutenant",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Lieutenant",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "buffer",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Headquarters Command Truck",
+        "basis": "Sold by the Headquarters Command Truck from the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 295,
+        "basis": "Manpower plus three times fuel comes to a little under half of a standard medium tank, below the line where the low band starts."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace. His own page gives him no slowdown away from home, though the British page says that all the infantry of the army has one."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "light",
+        "models": ["evasive"],
+        "notes": "Heroic type: most small arms hit him a little less often and suppression builds at half speed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do. Patch 2.201 slightly improved officers at noticing camouflage, without making a detector."
+      },
+      "armament": [
+        {
+          "name": "Mk.II Sten",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A submachine gun that oddly reaches past his own sight, with longer pauses between bursts. It chips at soldiers from behind the line."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Command Bonus",
+          "kind": "passive",
+          "summary": "British infantry in a ring a little narrower than a rifle's reach aim and hit better, and sections and sappers lose their slow walk in enemy land. Ranks strengthen it and several officers partly add up.",
+          "patterns": ["rally-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Veterancy",
+          "kind": "passive",
+          "summary": "Climbs ranks from his own kills and from those of infantry around him, gaining toughness; the top rank also raises the side's population limit.",
+          "patterns": ["earn-veterancy"],
+          "source": "innate"
+        },
+        {
+          "name": "Maintain Command Range",
+          "kind": "active",
+          "summary": "He shadows a chosen friendly squad so it stays inside his ring until he gets another order. Free.",
+          "patterns": ["rally-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Heroic Charge",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Earned at the first rank. Infantry close by shake off suppression and for a short while shoot far faster, move quicker and take less damage, then suffer a slump that lasts just as long. Free.",
+          "patterns": ["rally-allies", "earn-veterancy"],
+          "source": "veterancy"
+        },
+        {
+          "name": "25 Pounder Artillery Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the Royal Artillery unlock. Calls eight off-map shells onto visible ground close to him, paid in munitions.",
+          "patterns": ["bombard-area"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "His ranks are lost with him; a fresh officer can be bought while fewer than three are alive."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Squads near him shoot, hit and move better, the reason British infantry travels with him."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "His officer type makes him a bit harder to hit and much slower to pin."
+        },
+        {
+          "ref": "range:long",
+          "why": "His gun carries more than half again as far as a rifle, further than he can see, so he can help from the rear."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "He ranks up from the kills of nearby squads without risking himself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "A single man with no squad to soak hits for him."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "Every rank is lost if he dies, so a late death is expensive."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Any British squad inside his ring fights better."
+        },
+        {
+          "ref": "unit:coh1.british.infantry-section",
+          "why": "Sections inside his ring fight better and lose their slow walk."
+        },
+        {
+          "ref": "unit:coh1.british.sappers",
+          "why": "Sappers inside his ring fight better and lose their slow walk."
+        },
+        {
+          "ref": "passengers:>=1",
+          "why": "A carrier can rush him to whichever squad needs him."
+        },
+        {
+          "ref": "unit:coh1.british.bren-carrier",
+          "why": "The Bren Carrier can rush him to whichever squad needs him."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar and artillery fire on the bunched squads around him catches him too."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A lone, valuable man is the obvious mark for a sharpshooter."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "His long-reaching gun and artillery calls wear down soldiers, though his worth is mostly in others."
+        }
+      ],
+      "memorable": "One officer with a submachine gun who makes plain squads fight like veterans.",
+      "as_player": "Stand just behind your infantry and let the ring work. Save the charge to break a line, and never let him be the one drawing fire.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Lieutenant",
+          "title": "Lieutenant (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, cap, gun, aura, ranks, abilities and tactics.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Command role, the gun and the follow ability.",
+          "supports": ["roles", "armament/0", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: aura reach (2.602), charge duration (2.300) and officer camouflage spotting (2.201).",
+          "supports": ["abilities/0", "abilities/3", "sensors"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Heroic type: accuracy and suppression against it.",
+          "supports": ["armour/class", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "Coded long, not off-screen: the page says the gun outreaches his sight and will fire past it, but the batch keeps straight-firing guns that do so at long. The reach the page gives is also far above that of other submachine guns."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from his weapon and the doctrine barrage."
+        },
+        {
+          "path": "countered_by",
+          "note": "The sniper entry is reasoned; the mortar and artillery one comes from the page's tactics."
+        },
+        {
+          "path": "combos",
+          "note": "The carrier and squad pairings follow the unit page's tactics notes."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Pages disagree on whether Commandos gain from him: the text under the bonus table on his own page says they get nothing, while its overview and the British Veterancy page (https://companyofheroes.fandom.com/wiki/British_Veterancy) count them among the squads he helps.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.captain",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Captain",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "buffer",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Sold by the Field Support Truck, the second British truck."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 405,
+        "basis": "Manpower plus three times fuel comes to a little over three fifths of a standard medium tank, in the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace. His own page gives him no slowdown away from home, though the British page says that all the infantry of the army has one."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "light",
+        "models": ["evasive"],
+        "notes": "Heroic type: most small arms hit him a little less often and suppression builds at half speed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do. Patch 2.201 slightly improved officers at noticing camouflage, without making a detector."
+      },
+      "armament": [
+        {
+          "name": "Webley revolver",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A sidearm for self-defence: weak, inaccurate and slow to shoot."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Command Bonus",
+          "kind": "passive",
+          "summary": "In a friendly sector linked to headquarters, British infantry there take less damage and suppression and slowly heal, and gun emplacements gain a large chunk of health.",
+          "patterns": ["rally-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Veterancy",
+          "kind": "passive",
+          "summary": "Climbs ranks from kills around him, which strengthen the sector bonus; the top rank also raises the income of the point he holds.",
+          "patterns": ["earn-veterancy"],
+          "source": "innate"
+        },
+        {
+          "name": "Retreat point",
+          "kind": "passive",
+          "summary": "Once he is on the field, British squads and teams can be told to fall back to him instead of to the headquarters truck. Nothing is bought or spawned at him.",
+          "patterns": ["host-spawn-point"],
+          "source": "innate"
+        },
+        {
+          "name": "Maintain Command Range",
+          "kind": "active",
+          "summary": "He shadows a chosen friendly squad until he gets another order. Free.",
+          "patterns": ["rally-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Victor Target",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Needs a 25-pounder or Priest on the field. Every ready gun shells one spot near him, and mortar pits in reach join in. Free but long to return.",
+          "patterns": ["spot-for-artillery"],
+          "source": "innate"
+        },
+        {
+          "name": "25 Pounder Artillery Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the Royal Artillery unlock. Calls eight off-map shells onto visible ground close to him, paid in munitions.",
+          "patterns": ["bombard-area"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Only one may be alive, so the side goes without his bonuses until a new one is bought."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "His sector-wide bonus hardens infantry and gun pits alike."
+        },
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "He gives fleeing squads a forward place to regroup."
+        },
+        {
+          "ref": "pattern:spot-for-artillery",
+          "why": "He can turn every waiting gun onto one spot for nothing."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "His officer type makes him a bit harder to hit and much slower to pin."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "A single frail man who has to stay far from the fighting."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "His revolver is no real weapon; he depends on others for defence."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "Only one may stand, so just one sector gets the bonus at a time."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:area-denial",
+          "why": "Gun emplacements in his sector gain a great deal of health."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Howitzers and self-propelled guns answer his call on a single spot."
+        },
+        {
+          "ref": "unit:coh1.british.25-pounder-gun-howitzer",
+          "why": "The 25-pounder fires wherever he points with Victor Target."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads in his sector are far harder to kill and pin."
+        },
+        {
+          "ref": "unit:coh1.british.infantry-section",
+          "why": "Sections dug into his sector become very hard to remove."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Sharpshooters pick him out first."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shelling the rear of a sector finds a man who cannot take a hit."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Flame burns him and the positions around him."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Victor Target and the doctrine barrage can break an infantry attack."
+        }
+      ],
+      "memorable": "A single officer whose mere presence turns a British sector into a fortress.",
+      "as_player": "Park him at the back of the sector under attack and move him as the fight moves. Call the guns when an assault bunches up.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Captain",
+          "title": "Captain (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, building, revolver, sector bonus, ranks, abilities and tactics.",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Command role, revolver and Victor Target.",
+          "supports": ["roles", "armament/0", "abilities/4"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: Victor Target tied to ground near him and a smaller emplacement bonus (2.400).",
+          "supports": ["abilities/4", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Heroic type: accuracy and suppression against it.",
+          "supports": ["armour/class", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No reach figure for the revolver; the small-arms default is used."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The unit page allows any visible ground; the 2.400 patch note allows only ground a little further from him than he can see. The note wins.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "The registry treats the squads' second retreat button as the shared retreat; being its destination is coded here as his own, which a merge pass may change."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. Siege was weighed for Victor Target and rejected: the guns it fires are other units and he must stand close to the spot. Anti-infantry was rejected too: pistols can give it by the letter of the rules, but the page says that his revolver is not there for fighting."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the two artillery calls."
+        },
+        {
+          "path": "countered_by",
+          "note": "Sniper and artillery entries follow the page; the flame entry is reasoned from its list of weak points."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from what the sector bonus and Victor Target act on."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "host-spawn-point",
+          "wanted": "retreat-point",
+          "note": "Squads run back to him but nobody appears there, so the spawn-point pattern only half fits."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.commandos",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Commandos",
+      "lineage": "commandos",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["infiltrator", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Arrive by glider through the Royal Commandos call-in, the first unlock of its branch, which the registry counts as an early call-in."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 510,
+        "basis": "Manpower for a further squad at a landed glider: a little over three quarters of a standard medium tank. The first squad comes with the glider call, which costs about a tenth more. Both fall in the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on the unit page. The British faction page says their infantry crawls outside captured land, which this page does not repeat."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do."
+      },
+      "armament": [
+        {
+          "name": "Silenced Mk.II Sten",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Suppressed submachine guns, accurate only close up, that fire in short bursts and pause to reload."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Throw Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "A short lob that clears a knot of soldiers; anything much bigger than a motorbike shrugs it off. Costs munitions.",
+          "patterns": ["throw-explosive"],
+          "source": "innate"
+        },
+        {
+          "name": "Commando Demolition Charges",
+          "kind": "active",
+          "summary": "Plants a heavy charge on the ground or against a building and fires it on command, so it can also wait as a trap; buildings take two or three times the damage. Costs munitions.",
+          "patterns": ["throw-explosive"],
+          "source": "innate"
+        },
+        {
+          "name": "Concealing Smoke",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "A smoke bomb at their feet: suppression ends, the men go unseen for a few seconds and the cloud hangs about three times as long. Free, and shares its wait with the grenade.",
+          "patterns": ["heal-self", "lay-smoke", "cloak"],
+          "source": "innate"
+        },
+        {
+          "name": "Build Slit Trench",
+          "kind": "active",
+          "summary": "Digs a free trench that protects foot soldiers well.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        },
+        {
+          "name": "Detector for Radio Triangulation",
+          "kind": "active",
+          "summary": "Needs the Royal Commandos unlock. Plants a free hidden marker, useful far behind enemy lines; three of them reveal movement between them.",
+          "patterns": ["reveal-area"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "Lost men are costly to replace behind enemy lines, where only a glider or truck can refill the squad."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Smoke hides them for a moment and clears suppression, letting them slip away or around a flank."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Grenades and timed-by-hand charges wreck soldiers and buildings."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Silenced submachine guns are deadly in a close fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:medium",
+          "why": "Their guns lose accuracy quickly beyond a few paces."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "They are still foot soldiers, and sustained fire or shells soon wear them down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A tank-killing partner covers the vehicles that the squad cannot hurt."
+        },
+        {
+          "ref": "unit:coh1.british.piat-commandos",
+          "why": "PIAT Commandos bring the anti-tank fire this squad lacks."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine-gun team can pin defenders while they close in."
+        },
+        {
+          "ref": "unit:coh1.british.hmg-commandos",
+          "why": "HMG Commandos often go along on raids and pin the enemy."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine gun on the flank pins them before they can close."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shellfire kills a bunched squad quickly."
+        },
+        {
+          "ref": "armour-class:>=medium",
+          "why": "Medium and heavy vehicles are more than their grenades can handle."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Up close, silenced guns and grenades cut down enemy squads and weapon crews."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Their charges do heavy damage to buildings."
+        }
+      ],
+      "memorable": "Glider-landed raiders who melt into their own smoke and leave charges behind them.",
+      "as_player": "Land where the enemy is thin, hit hard, drop smoke and move. Leave charges on points they will retake, and never trade shots at long range.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Commandos",
+          "title": "Commandos (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, glider, gun, grenade, charges, smoke and weak points.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armour/class",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Assault role, gun and three abilities.",
+          "supports": ["roles", "armament/0", "abilities/0", "abilities/1", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Commando_Glider",
+          "title": "Commando Glider (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Glider price and further squads built at it.",
+          "supports": ["cost_band", "tier"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: smoke and grenade share a wait (2.300); smoke starts recharging on arrival (2.400).",
+          "supports": ["abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/HMG_Commandos",
+          "title": "HMG Commandos (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Says the gun team often goes on raids with this squad.",
+          "supports": ["combos"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The first squad is paid for inside the slightly dearer glider call; the price coded is that of each further squad."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator rests on the charges, which the unit page advises planting under cover of the smoke so that the enemy cannot see the work. Anti-infantry from the guns ranks a step lower than area denial and was left out, although the squad mostly fights soldiers."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Magazine is left off although the page mentions bursts and reloads, as for other submachine guns."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the guns, grenade and charges."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-tank pairing follows the PIAT Commandos page; the machine-gun one the HMG Commandos page."
+        },
+        {
+          "path": "countered_by",
+          "note": "The artillery and machine-gun entries follow the page's list of weak points."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.piat-commandos",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "PIAT Commandos",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["infiltrator", "area-denial"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Built at the Headquarters Glider, which the Royal Commandos branch unlocks late."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Manpower only: half of a standard medium tank since patch 2.400, exactly on the line where the low band starts."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on the unit page. The British page says that all the infantry of the army walks slower outside captured land."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do."
+      },
+      "armament": [
+        {
+          "name": "PIAT",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "lobbed",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "Two spring-fired launchers throwing a heavy bomb in an arc. They damage vehicles and buildings but are very inaccurate with long pauses, so single soldiers are hard to hit."
+        },
+        {
+          "name": "Silenced Mk.II Sten",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One suppressed submachine gun for close defence."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "active",
+          "summary": "The manual lists a button that hides the team from view; the wiki page does not list one.",
+          "patterns": ["cloak"],
+          "source": "innate"
+        },
+        {
+          "name": "Commando Demolition Charges",
+          "kind": "active",
+          "summary": "Plants a large charge on open ground or against a structure and fires it on command, so it also serves as a mine. Costs munitions.",
+          "patterns": ["throw-explosive"],
+          "source": "innate"
+        },
+        {
+          "name": "Concealing Smoke",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "A smoke bomb at their feet: suppression ends, the men go unseen for a few seconds and the cloud hangs about three times as long. Free.",
+          "patterns": ["heal-self", "lay-smoke", "cloak"],
+          "source": "innate"
+        },
+        {
+          "name": "Build Slit Trench",
+          "kind": "active",
+          "summary": "Digs a free trench for protection.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        },
+        {
+          "name": "Detector for Radio Triangulation",
+          "kind": "active",
+          "summary": "Needs the Royal Commandos unlock. Plants a free hidden marker; three of them reveal movement between them.",
+          "patterns": ["reveal-area"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A launcher may be left behind for others to use."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Two launchers give a small team real force against vehicles."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Smoke lets them slip round to a flank or rear unseen."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Placed charges can flatten a structure or trap a road."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Slow and wayward bombs often miss, most of all against men."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Three foot soldiers who cannot stand up to much."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "A partner that kills soldiers protects the team while it fires at vehicles."
+        },
+        {
+          "ref": "unit:coh1.british.commandos",
+          "why": "Commandos fend off infantry while the PIATs deal with armour."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Rifle and gun squads cut down three men who barely shoot back."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Sustained fire pins them in the open."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shelling kills the small team quickly."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Sharpshooters can thin three men fast."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Flanking shots and mined approaches hurt vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Bombs and charges damage buildings."
+        }
+      ],
+      "memorable": "A three-man tank-hunting team that slips up in smoke with two spring-fired launchers.",
+      "as_player": "Hunt vehicles from the side: smoke, shoot, move. Mine the road with charges and never fight infantry without an escort.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/PIAT_Commandos",
+          "title": "PIAT Commandos (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, weapons, abilities and tactics.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armament",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Anti-tank role, a launcher and rifle, smoke and camouflage.",
+          "supports": ["roles", "armament/0", "abilities/0", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Patch notes: a higher price and tighter PIAT scatter (2.400).",
+          "supports": ["cost_band", "armament/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Type of each squad, used for armour.",
+          "supports": ["armour/class", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1",
+          "note": "The manual gives the third man a Lee-Enfield, the wiki a silenced Sten; the wiki's later loadout is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "Only the manual lists a camouflage button; the wiki shows only the hiding that comes with smoke.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "Only the wiki lists demolition charges for this team; the manual's entry does not.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/family",
+          "note": "A spring-thrown bomb could also be read as explosives; it is coded as a cannon, one heavy round at a time to break armour."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No reach figure found; the cannon family default is used."
+        },
+        {
+          "path": "cost_band",
+          "note": "The Commando Glider page still shows the older, lower price, which the 2.400 patch note overrides.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator rests on the charges set under smoke, the same two buttons as the Commandos; only the Commandos page (https://companyofheroes.fandom.com/wiki/Commandos) gives that advice in so many words. Raider, from the smoke, was weighed and ranks below the two button roles."
+        },
+        {
+          "path": "countered_by",
+          "note": "The sniper and artillery entries follow the page's list of weak points."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the launchers and charges."
+        },
+        {
+          "path": "combos",
+          "note": "The page says they support the Commandos, who are mainly anti-infantry."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/0/family",
+          "rule": "weapon-families:cannon allowed.weapon-delivery lobbed",
+          "note": "PIAT: The PIAT throws its bomb from a spring in a high arc while acting as a tank-killing gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.hmg-commandos",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "HMG Commandos",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Built at the Headquarters Glider, which the Royal Commandos branch unlocks late."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 255,
+        "basis": "Manpower only: about two fifths of a standard medium tank, in the lowest band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on the unit page. The British page says that all the infantry of the army walks slower outside captured land. The gun must be packed away before they can move, which takes a moment."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three men crew one gun."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do."
+      },
+      "armament": [
+        {
+          "name": "Vickers Heavy Machine Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["suppress"],
+          "summary": "A belt-fed gun with a short setup, a field of fire of about a third of a circle and the power to pin squads caught there. It hurts light vehicles only slowly."
+        },
+        {
+          "name": "Silenced Mk.II Sten",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "The other two crewmen carry suppressed submachine guns for close work."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Concealing Smoke",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Once the gun is packed, a smoke bomb ends suppression, hides the men for a few seconds and leaves a cloud. Free.",
+          "patterns": ["heal-self", "lay-smoke", "cloak"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "If the crew die the gun stays behind, and any side's squad with two or more men can man it."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Pins whole squads across a wide arc."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Smoke lets the team relocate without being seen."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Flankers get in behind it, and turning or moving means packing up first."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Three foot soldiers around a heavy gun."
+        },
+        {
+          "ref": "damage:kinetic",
+          "why": "Ordinary bullets cannot break armoured vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:artillery",
+          "why": "While the gun pins them, mortar bombs finish them off."
+        },
+        {
+          "ref": "unit:coh1.british.mortar-commandos",
+          "why": "Mortar Commandos can shell squads the gun has pinned."
+        },
+        {
+          "ref": "role:raider",
+          "why": "The gun team covers a raiding party behind enemy lines."
+        },
+        {
+          "ref": "unit:coh1.british.commandos",
+          "why": "It often goes along with Commandos on raids."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Shells drop on a team that is slow to shift."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "An armoured car's cannon or a tank beats a gun with no armour-piercing round."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Sharpshooters pick off the crew."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Suppresses and kills soldiers who walk into its arc."
+        }
+      ],
+      "memorable": "A glider-borne Vickers crew that can pack up and vanish into smoke.",
+      "as_player": "Face it where they will come from and pin them, then slip away in smoke before the shells arrive. Bring a partner for flanks and armour.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/HMG_Commandos",
+          "title": "HMG Commandos (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, weapons, arc, set-up times, smoke, pairings and weak points.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Suppression role, the Vickers and smoke.",
+          "supports": ["roles", "armament/0", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How crewed guns lose men and can be left behind and retaken.",
+          "supports": ["on_death", "crew"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Type of each squad, used for armour.",
+          "supports": ["armour/class", "armour/models"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1/mount",
+          "note": "The side arms are given their own free aim although the squad moves as one body."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the gun's pinning fire."
+        },
+        {
+          "path": "countered_by",
+          "note": "The sniper, artillery and armour entries follow the page's list of weak points."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "anti-infantry",
+          "note": "Smoke that hides for a few seconds makes it a raider by the rules, though players buy it to pin infantry."
+        },
+        {
+          "path": "modes",
+          "used": "no mode",
+          "wanted": "set-up",
+          "note": "The gun sets up and packs up by itself, which has no mode."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "A crewed gun is left behind when the crew die, and others can take it up."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The unit is soldiers, yet the weapon itself stays on the field to be manned again."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    },
+    {
+      "id": "coh1.british.mortar-commandos",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Mortar Commandos",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry", "raider"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Built at the Headquarters Glider, which the Royal Commandos branch unlocks late."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 255,
+        "basis": "Manpower only: about two fifths of a standard medium tank, in the lowest band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The normal infantry pace on the unit page. The British page says that all the infantry of the army walks slower outside captured land. The mortar must be packed away before they can move."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three men crew one mortar."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "Soldier infantry type."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units do; the barrage can be aimed into unexplored ground."
+      },
+      "armament": [
+        {
+          "name": "OML 3-inch Mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "summary": "Lobs bombs out to a little over twice a rifle's reach, with a dead zone close in. They burst over several metres, clearing soldiers even inside buildings, scratching vehicles and hurting friends who fight nearby. Aim worsens with distance."
+        },
+        {
+          "name": "Silenced Mk.II Sten",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One suppressed submachine gun for close defence."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "3\" Mortar Bombardment",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Fires six bombs onto a chosen spot much faster than normal, even into fog. Free, and ready again about as soon as the salvo is over.",
+          "patterns": ["bombard-area"],
+          "source": "innate"
+        },
+        {
+          "name": "Concealing Smoke",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "A smoke bomb ends suppression, hides the men for a few seconds and leaves a cloud. Free.",
+          "patterns": ["heal-self", "lay-smoke", "cloak"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "When too few crew are left the mortar is abandoned where it stands, and another squad can take it over."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Reaches far past its own sight and lands bombs over walls."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Bursting bombs wear down bunched soldiers and garrisons."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The fast salvo punishes a target that cannot move."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Cannot fire at anything very close."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Three men who are slow to set up and quick to die."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine gun pins targets so the bombs can fall on them."
+        },
+        {
+          "ref": "unit:coh1.british.hmg-commandos",
+          "why": "HMG Commandos hold squads still for the mortar."
+        },
+        {
+          "ref": "role:raider",
+          "why": "It gives a raiding party artillery cover far behind the lines."
+        },
+        {
+          "ref": "unit:coh1.british.commandos",
+          "why": "It gives Commandos artillery support on raids."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Return fire finds a team that is slow to redeploy."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Armoured vehicles rush in and kill the crew."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Sharpshooters pick off the crew."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Any direct attack overruns a crew with one small gun."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Shells kill men behind cover and inside buildings."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It can harass enemy positions and garrisoned buildings."
+        }
+      ],
+      "memorable": "The only British mortar that walks, shelling from behind enemy lines and hiding in smoke.",
+      "as_player": "Set up out of sight, shell clumps and garrisons, then move before the reply. Never let anything get close without an escort.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mortar_Commandos",
+          "title": "Mortar Commandos (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, mortar reach and burst, barrage, smoke and weak points.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body/count",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, printed page 10 (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "Picture page read by eye, PDF page 12. Entry gives the Long Range role, the mortar and both abilities.",
+          "supports": ["roles", "armament/0", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Type of each squad and the mortar's bonus against basic infantry.",
+          "supports": ["armour/class", "armour/models", "roles/secondary"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "How crewed weapons are abandoned and retaken.",
+          "supports": ["on_death", "crew"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/traits",
+          "note": "Suppress is left off: the unit page first calls suppression a main use, then only possibly so, and the registry's list of suppressing weapons names no mortar.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen: the mortar is long by the reach its page gives, about twice as far as the crew can see, and it lobs its bombs."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider comes from the smoke alone and sits below anti-infantry."
+        },
+        {
+          "path": "countered_by",
+          "note": "Follows the page's list of weak points."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the mortar's effect on men and buildings."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "modes",
+          "used": "no mode",
+          "wanted": "set-up",
+          "note": "The mortar sets up and packs up by itself, which has no mode."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "A crewed gun is left behind when the crew die, and others can take it up."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The unit is soldiers, yet the weapon itself stays on the field to be manned again."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-soldiers"
+    }
+  ]
+}

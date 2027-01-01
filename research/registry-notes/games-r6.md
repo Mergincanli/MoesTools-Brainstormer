@@ -38,7 +38,7 @@ Batch R6 is Company of Heroes (`coh1`), Company of Heroes 2 (`coh2`), Company of
 - **CoH weighting.** One price = manpower + 3 × fuel. This is our convention, the same weight r3 chose for Iron Harvest (iron + 3 × oil), so the r4 and r3 resource-weighted games stay comparable.
   - The CoH2 wiki's income figures point to fuel being even scarcer: +300 manpower per minute, against fuel at +3 base, +3 per standard point and +7 per fuel point.
   - A higher weight would push every infantry squad and light vehicle into "very low".
-  - The weight mostly moves basic infantry between "very low" and "low". Panthers stay "high" and Tigers "very high" for any weight from 2 to 4.
+  - The weight mostly moves basic infantry between "very low" and "low". The Wehrmacht Panther stays "high" for any weight from 2 to 4, and the Tigers of the later games "very high". The first game's Tiger and Pershing cost no fuel, so only the thresholds move: medium at 3 and 4, "high" at 2.
   - Munitions are rarely part of a unit price; count them like fuel.
 - **CoH1** (anchor about 650; thresholds 325, 585, 910, 1,300):
   - Very low: Riflemen 270.
@@ -81,9 +81,9 @@ Written in batch R6 preparation, before any unit of this batch is coded, for ski
 
 **Left off every unit**
 
-- **Basic orders:** move, attack, attack-move, attack a patch of ground, stop, facing. No pattern.
+- **Basic orders:** move, attack, attack-move, attack a patch of ground, stop, facing, hold fire, taking down your own gun or building. No pattern. Hold fire has several names (Cease Fire, Disable Free-Fire) and shows on camouflaged units and on mortars; some boxes print it as a button, but it is a stance.
 - **Retreat** (retreat-to-base): every infantry squad, one-man unit, machine-gun team and mortar team (Infantry page, section Retreating; Weapon_Team page). Anti-tank guns, other wheeled guns, fixed guns and vehicles cannot.
-  - British squads and teams have a second button that sends them to the Captain once he is on the field (Captain page). It is the same mechanic: leave it off too.
+  - British squads and teams have a second button that sends them to the Captain once he is on the field (Captain page). It is the same mechanic: leave it off too. The Captain himself gets host-spawn-point with a fit_note, wanted: retreat-point.
 - **Reinforce** (reinforce-squad): squads and most weapon teams buy back lost men near a base building, a forward barracks or a reinforcing vehicle. One-man units and vehicles cannot. For a fixed gun read its own page: Weapon_Team says some immobile teams may not be refilled.
   - Record it on a unit that refills others: M3, SdKfz 251, Infantry Halftrack, the British command trucks. Also record it on the Airborne Squad, which may refill anywhere.
 - **Veterancy** (earn-veterancy): see its own part below.
@@ -108,13 +108,22 @@ Written in batch R6 preparation, before any unit of this batch is coded, for ski
   - Yes, on the acquired weapon: quad .50 of the M3, Vickers of the Bren Carrier, roof MG42 on the Infantry Support version of the Panzer IV.
   - No: Jeep, Motorcycle, Panzer Elite Armored Car, Infantry Halftrack, and the machine guns of the Sherman and of the Wehrmacht tanks.
   - Pages disagree about one and the same gun, so leave it off and add an uncertain entry marked sources_disagree: the Bren (Bren Carrier page against Infantry Section page); the .30 and Besa guns of the Stuart, Cromwell and Churchill, and the single .50 of the Priest, Firefly and Staghound (their pages praise them, the Sherman and M8 pages call the same guns weak at it).
-- **A button that suppresses** links suppress-with-fire and leaves the trait off the weapon: the Riflemen's BAR burst (upgrade), the Panzer Grenadiers' Suppressive Volley Fire, the Churchill's Tank Shock.
+- **A button that suppresses** links suppress-with-fire and leaves the trait off the weapon: the Riflemen's BAR burst (upgrade), the Panzer Grenadiers' Suppressive Volley Fire, the Churchill's Tank Shock. A barrage or rocket volley whose blasts also pin does not link it: pinning is its side effect.
 - **A button that ends the unit's own suppression** links heal-self, because it ends a disabled state of the unit itself (docs/fields.md, Pattern links). Add what else it does:
-  - Fire Up (Rangers, Airborne): also dash. After about fifteen seconds the squad is slow and weak for ten more; that is its weakness.
-  - Assault (Volksgrenadiers, Grenadiers, Stormtroopers, Knight's Cross Holders): also throw-explosive. It comes with the first Blitzkrieg unlock, so its source is commander-power.
+  - Fire Up (Rangers, Airborne): also overclock-self, not dash, because it has a price: after about fifteen seconds the squad is slow and weak for ten more. That is its weakness.
+  - Assault (Volksgrenadiers, Grenadiers, Stormtroopers, Knight's Cross Holders): also throw-explosive. It comes with the first Blitzkrieg unlock, so its source is commander-power. The Knight's Cross Holders have their own from the start: innate.
   - Concealing Smoke (all Commandos): also lay-smoke and cloak.
   - Not this rule: Sprint (Panzer Grenadier squads, Fallschirmjäger) only halves suppression and is a dash; the Lieutenant's Heroic Charge works on the squads around him and is rally-allies.
 - **Cover** (no pattern, never evasive, never an armour model): name it in armour.notes only where it decides how the unit is played. Buttons that build it are the unit's own (build-cover, lay-mines).
+
+**Links in matchups**
+
+- **Light vehicles:** pages use the words loosely. Where a page counts armoured cars or half-tracks among them, or says light and medium, link `armour-class:<=medium`. Where it means jeeps, motorcycles and the like, or the unit cannot hurt armoured cars, link `armour-class:light`.
+- **Artillery or shelling** in general: `role:siege`. Mortars alone: `weapon:artillery`. High explosives as a kind of harm: `damage:explosive`.
+- **Mines:** `pattern:lay-mines`. **Grenades, sticky bombs, satchel charges:** `pattern:throw-explosive`. They are buttons, so `weapon:explosives` misses them.
+- **A machine-gun team that pins:** `weapon:machine-gun`. **A button that pins:** `pattern:suppress-with-fire`.
+- **A repair squad as a partner:** `role:support` or `pattern:repair-allies`, not `role:engineer`. **An officer or the Command Tank as a partner:** `role:buffer`.
+- **Fixed guns as partners:** `speed:very-slow`, because `target:structure` is not open in combos.
 
 **Veterancy**
 
@@ -132,7 +141,9 @@ Bands always describe the stock unit. Record a rank's gift only if it adds a but
 
 **Weapon teams and fixed guns**
 
-- **A weapon team is a squad:** class infantry, body humanoid, size small, on foot; body.count is the crew. The gun is the primary weapon with a `limited-arc` mount. The crew's side arm is the secondary weapon, as its page gives it (carbine, MP40 or Luger). Setting up runs by itself: no deploy mode, but a fit_note.
+- **A weapon team is a squad:** class infantry, body humanoid, size small, on foot; body.count is the crew. The gun is the primary weapon with a `limited-arc` mount. The crew's side arm is the secondary weapon, as its page gives it (carbine, MP40 or Luger). Setting up runs by itself: no deploy mode, but a fit_note. The fit_note stands at path modes, wanted: set-up before firing.
+- **Guns that fire only on order.** The gun is a weapon when an attack order on the ground also fires it (M2 105mm) or when several buttons or modes share it (25 Pounder, Priest, Hummel); each button is an ability as well, and each one that calls a volley carries bombard-area and the wait. A launcher with one volley button and nothing else is an ability only (Nebelwerfer, Calliope, the Walking Stuka launchers of the SdKfz 251 and the Hotchkiss).
+- **Guns that a squad builds:** deploy-turret when the gun picks its own targets, produce-unit-in-field when it fires only on order (M2 105mm, 25 Pounder).
 - **When it dies:** on_death wreck, basis in-game, with a note that anyone can crew the gun. No bail-out.
 - **Guns that can never move again** (M2 105mm, both 88s, Flakvierling, 17 Pounder, 25 Pounder, Bofors). All take the same values:
   - class, body, size and crew as for a weapon team; `mobility.base` foot.
@@ -148,7 +159,7 @@ Bands always describe the stock unit. Record a rank's gift only if it adds a but
 | Vehicle | Squads (= passenger seats) | Do riders shoot? | Riders who live when it dies |
 |---|---|---|---|
 | M3 Halftrack | 3 | No, but one mans its roof gun | nine in ten |
-| SdKfz 251 | 4 | No, but it is unarmed until it carries men | one in four |
+| SdKfz 251 | 3 (patch 1.3; its page still says 4) | No, but it is unarmed until it carries men | one in four |
 | Infantry Halftrack | 2 | Yes | three in four |
 | Kangaroo | 4 | Yes, six men at most | no share given |
 | Bren Carrier | 1: no transport role | Yes | three in four |
@@ -183,22 +194,34 @@ Bands always describe the stock unit. Record a rank's gift only if it adds a but
 - **Vehicles:** the infobox words (None, Light, Medium, Heavy) are not our classes.
   - Light, by kind: Jeep, Motorcycle, Kettenkrad, both Schwimmwagens, Goliath, and the three British command trucks. Trucks are light in our list and the kind decides, however tough; say in armour.notes that their pages put them near a heavy tank.
   - Medium, by kind: armoured cars, half-tracks, Bren Carrier, Kangaroo, and the light tanks (Stuart, Tetrarch, Hotchkiss).
-  - Heavy, by kind: every battle tank, the Cromwell Command Tank, Calliope, Crocodiles, AVRE, King Tiger and Panzer IV Infantry Support Tank included.
+  - Heavy, by kind: every battle tank, the Cromwell Command Tank, Calliope, Crocodiles, AVRE, King Tiger and the Panzer IV for infantry support included.
   - Our list names no tank destroyers, assault guns or self-propelled guns, so step 5 compares them with the anchor tanks (600 to 636 health). Medium, with about two thirds of that health and armour that stops rifles or nearly so: M10, M18, Marder III, Hetzer, StuG IV, StuH 42, Geschutzwagen, Priest, Hummel, Ostwind, Wirbelwind. The Priest's page gives no health: add an uncertain entry. Heavy, with far more health than a Sherman: Jagdpanther, Bergetiger.
+
+**Vehicle weapons and hulls**
+
+- **Bow machine guns** shoot only where the hull points. They count as fixed: `free-aim` on a gunner's seat, `body-aim` when the driver fires them. The Churchill Crocodile's flame too. A very narrow cone still counts as fixed (Panther, Panzer IV); the AVRE's page speaks of a limited firing cone, so `limited-arc`.
+- **Side arms of a gun crew:** `free-aim`. Only the gun on its stand has the limited arc.
+- **Targets of machine guns.** A page that says what a gun is for, or what it shoots at, labels it: infantry, plus ground vehicles, because small arms hurt light ones (Vehicle page), and no structures. The Vehicle page says so for the guns of medium and heavy tanks. Praise alone is no label: then all three ground kinds.
+- **`magazine`:** an automatic gun whose page has it fire bursts or a run of rounds and then stop for a reload of its own (Panther, Panzer IV, Tiger, StuG IV, Geschutzwagen among them). Only a fixed burst repeated at the normal rate of fire is no magazine.
+- **Flame weapons:** `splash` and `damage-over-time` on all five (Infantry_Weapons and M4 Crocodile pages).
+- **Half-tracks:** `tracks` with `steer`, and a fit_note at mobility/base, wanted: half-track.
+- **Guns that riders work** (M3, SdKfz 251): primary, seat `passenger-module`, with passenger-sets-weapon.
 
 **Buttons to look for on named units**
 
 - **Camouflage** (cloak). Enemies who come close see through it.
   - By button: both Snipers, Stormtroopers, Pak 38, PIAT Commandos (manual, page 10).
   - Hetzer and M18: they cannot move while hidden, and the first shot is much stronger: a deploy mode as well.
-  - By itself, when still in cover: Goliath, Fallschirmjäger (about four shots before it shows).
+  - By itself, when still in cover: Goliath, Fallschirmjäger (three shots before it shows since patch 2.400; its page still says four).
   - From something else: Sappers' PIAT Ambush (upgrade; three shots), Kettenkrad (Luftwaffe Tactics), Vampire while it diverts supplies, the Commandos' smoke.
 - **Sensor `detector`:** Jeep, Motorcycle, Schwimmwagen 166, Kettenkrad, Scout Car, Officer; Vampire while set up; Infantry Section with its recon upgrade. Patch 2.602 took it from the Panzer Elite Armored Car and the medics.
 - **Repair** (repair-allies): Engineers, Pioneers, Sappers, the three Panzer Grenadier squads (slowly), Luftwaffe Ground Force, Bergetiger, and the Kettenkrad (Tank Destroyer Tactics). It also mends criticals and brings a dead top gunner back. The Bren Carrier only repairs itself, for munitions and when empty: heal-self.
+- **Clearing the way** (clear-obstacles): Engineers, Pioneers and Sappers cut wire on a button and disarm found mines by themselves; both are innate. Their bought mine detector only lets them find the mines: say so in the summary. Also the Churchill's Mine Plow, the Sherman's flail and the Crocodile Sherman's blade (upgrade).
 - **Doctrine buttons on a named unit** (source commander-power): the British Hull Down (tanks, but not the Tetrarch or Priest), artillery calls of the Lieutenant and Captain, barrages of the 25 Pounder and Priest, the Kettenkrad's three buttons (one per doctrine), what Riflemen build with Defensive Operations, the Panzer Grenadiers' booby traps, Teller mines, road blocks and scorched earth.
+- **Arrival by a doctrine call** (drop-in-from-above, source commander-power): only when the unit itself comes down, so the Airborne Squad and the dropped 57mm. A glider is a building that lands and makes units: no entry on the Tetrarch or the Commandos. The Fallschirmjäger step out of a building: a fit_note.
 - **Wrecks** (on_death wreck, basis in-game): every destroyed vehicle. Pioneers salvage them (gather-resources), the Bergetiger brings Axis ones back (recover-wreck). The Goliath goes off when shot: death-blast.
-- **Trait friendly-fire:** only where a source says so. Look for it on every area weapon; it is stated for the M2 105mm (manual), StuH 42, Nebelwerfer, Goliath and the Henschel's strike.
-- **Trait crush:** only where the unit's own page has it kill men by running them over (King Tiger). Breaking fences and walls goes in mobility.notes: the bigger the vehicle, the more it breaks (Vehicle page).
+- **Trait friendly-fire:** only where a source says so. Look for it on every area weapon; it is stated for the M2 105mm (manual), StuH 42, Nebelwerfer, Goliath and the Henschel's strike. The Nebelwerfer and the Goliath have no weapon that could carry the trait: say it in the ability's summary.
+- **Trait crush:** only where the unit's own page has it kill men by running them over (King Tiger, M10). Breaking fences and walls goes in mobility.notes: the bigger the vehicle, the more it breaks (Vehicle page).
 
 **Doctrine unlocks: early or late.** Every command tree has two branches of three unlocks, bought in a fixed order (Command_Trees page and the tree pages, section Command Upgrades). The last unlock of a branch is late, the first two are early. The Doctrines page is about Company of Heroes 2.
 
@@ -246,7 +269,7 @@ Written in the batch R6 preparation (31 December 2026), before any `coh2` unit i
 - **Forward retreat points:** an ability of the unit that makes one: `host-spawn-point`, with a fit_note that squads run back to it and none is bought there. The US Major is the unit; the airborne Vanguard glider and Headquarters Glider, the Soviet Airborne Rally Point, the British Forward Assembly and the OKW Battlegroup Headquarters have one too (pages 6 and 7).
   - *What they need first:* a Mechanized or Schwerer truck set up (Battlegroup Headquarters), the Company Command Post (Forward Assembly, Vanguard glider), the Mechanized Armor Kampaneya (Rally Point). The Headquarters Glider only needs its upgrade.
 - **Munitions upgrades** bought on the unit: record the weapon or the ability they add (source upgrade), never the purchase. Name two upgrades that shut each other out.
-- **Transports:** `passenger-sets-weapon` alone when riders shoot out: M3A1, Soviet M5, 250, WC51 and US M3. Otherwise `carry-passengers`. Machine-gun teams, mortar teams and snipers can ride in M5 and M3 half-tracks since June 2021, but their weapons stay silent (page 8).
+- **Transports:** `passenger-sets-weapon` alone when riders shoot out: M3A1, Soviet M5, 250, WC51 and US M3. Otherwise `carry-passengers`. Since June 2021 the crews of machine guns and mortars, and snipers too, ride in M5 and M3 half-tracks, but their weapons stay silent (page 8).
 - **Limit of one** (availability limited): Tiger, Tiger Ace, Elefant, Jagdtiger, Sturmtiger, IS-2, ISU-152, KV-2 (page 3, June 2015), King Tiger (page 6, Sturmtiger entry, December 2018) and the Jaeger Command Squad (page 6). For any other heavy tank write it only when a page says so.
   - After a loss, the OKW heavies share one waiting time (page 8, February 2021).
   - The Sturmtiger and the King Tiger may stand together again since April 2020 (page 7). The King Tiger shut out the Jagdtiger (page 4) and the Command Panther (page 5), and no later note lifts that: add an uncertain entry.
@@ -309,16 +332,16 @@ Wiki pages named here stand at https://companyofheroes.fandom.com/wiki/<Title>.
   - Mods: Jagdtiger, IS-3, Tiger Ace (Eastern Front), Sherman Jumbo.
   - Right ones that are hard to find: Panther (the Wehrmacht one) and Panther (Panzer Elite); Armored Car (the Panzer Elite one); Sdkfz 234 Armored Car (the Puma); 88mm Flak 36 AT/AA, and the same name with (Panzer Elite); Goliath, and Goliath Tracked Mine (Panzer Elite).
   - No page exists for Cover, Camouflage, Healing or Upkeep: read Infantry, Suppression, Vehicle and Resources.
-- **Last balance patch: 2.602** (July 2011). The 2.700 notes are network and lobby work. Some unit pages still give older figures; the patch note wins.
+- **Last balance patch: 2.602** (July 2011). The 2.700 notes are network and lobby work. Some unit pages still give older figures; the patch note wins, for the kind of a button as well as for a number. A page is older when it gives the value that the note calls the old one.
 - **Squads.** crew.model `squad`, crew.basis `in-game`, one seat (the leader). body.count is the number of men bought (Riflemen 6, Engineers 3, Pioneers 2, Panzer Grenadiers 3). Each man has his own health and dies alone, so the squad loses fire as it shrinks: never write of one shared health bar.
   - Snipers, Lieutenant, Captain and Officer: `solo`, basis `proposal`. Vehicles: `solo` or `driver-gunner`, basis `proposal`; a stock hull machine gun beside a turret gun makes `driver-gunner` (Sherman, Panzer IV, Tiger), a roof gun that is bought or comes with a rank does not.
 - **Reach** (reference 35 m: long is over 52.5 m, short under 24.5 m).
-  - Long: M1 57mm, Pak 38, Marder III and Geschutzwagen (60), Firefly (55), 17 Pounder (64), the 88s (100), mortars (70 to 85) and artillery. Lobbed and rocket weapons that are long also outrange their own sight, so they are off-screen; the anti-tank guns fire straight and are not.
-  - Medium: rifles and bazookas (35), tank guns (40), M10 and King Tiger (45), Panther (47.5, patch 2.300), machine-gun teams (40 to 45), Snipers (50), Panzer IV Infantry Support Tank (30), tank machine guns and the Crocodile Sherman's flame (25).
+  - Long: M1 57mm, Pak 38, Marder III and Geschutzwagen (60), Firefly (55), 17 Pounder (64), mortars (70 to 85) and artillery. Lobbed and rocket weapons that are long also outrange their own sight, so they are off-screen; the anti-tank guns fire straight and are not. The two 88s (100) are the exception: their pages say spotters are needed, so they are off-screen.
+  - Medium: rifles, scoped and bought ones too, and bazookas (35), tank guns (40), M10 and King Tiger (45), Panther (47.5, patch 2.300), machine-gun teams (40 to 45), Snipers (50), Panzer IV Infantry Support Tank (30), tank machine guns and the Crocodile Sherman's flame (25).
   - Short: submachine guns of Engineers and Pioneers, infantry flamethrowers (20).
-  - Churchill Crocodile: 35 by patch 2.101, about 20 on its page. Take the patch note (medium) and add an uncertain entry marked sources_disagree.
+  - Churchill Crocodile: 35 by patch 2.102, about 20 on its page. Take the patch note (medium) and add an uncertain entry marked sources_disagree.
 - **Sight.** Nearly every unit sees 35 m. Long: Jeep, and since 2.602 the Kettenkrad and Schwimmwagen 128 (55). The Motorcycle, Schwimmwagen 166 and Officer are called far-sighted without a figure: add an uncertain entry. Tank commanders and ranks are not stock.
-- **Speed.** Use the infobox. The American Sniper's infobox says 5 m/s and its text about 4, the figure of the Wehrmacht Sniper: take 4 (medium) and add an uncertain entry. British squads: 3 m/s, their pace in friendly land. British command trucks: 3 m/s (medium).
+- **Speed.** Use the infobox. Where it gives one pace for a gun and one for its crew (Pak 38, Nebelwerfer), take the gun's. The American Sniper's infobox says 5 m/s and its text about 4, the figure of the Wehrmacht Sniper: take 4 (medium) and add an uncertain entry. British squads: 3 m/s, their pace in friendly land. British command trucks: 3 m/s (medium).
 - **Prices of called-in units.** One price is still manpower + 3 × fuel.
   - King Tiger and Jagdpanther cost 500 manpower and then five minutes of lost income: count about 1000 and 1050 (high). The Jagdpanther page gives the sum, the Changelog (2.101, 2.201, 2.501) the history.
   - Panzer Elite Panthers come only as a pair for 1000: one is 500 (low).
@@ -418,10 +441,13 @@ Written in batch R6 preparation, before any unit of this game is coded, and chec
 
 - **Snipers.** The rifle reaches 50 m (American page), 1.4 times the 35 m of a standard rifle: medium, so marksman fails at steps 1 and 3.
   - Step 4 gives nothing: the rifle does plain full damage to the basic infantry type (Infantry_Type page, weapon tables), and no manual line names soldiers as its prey.
-  - Step 5 gives **raider**: no armour, and a camouflage button in every copy. Second role anti-infantry, because the rifle does next to nothing to vehicles (American page). Add a fit_note, wanted: marksman.
+  - Step 5 gives **raider**: no armour, and a camouflage button in every copy. Second roles scout, from the camouflage button and because the wiki calls both of them scouts, then anti-infantry, because the rifle does next to nothing to vehicles (American page). Add a fit_note, wanted: marksman.
   - The Wehrmacht page gives no reach. Take 50 m from the American page and add an uncertain entry.
 - **Other squads that step 5 makes raider by their cloak:** Stormtroopers (button), Fallschirmjäger (automatic in cover), Commandos and HMG Commandos (the smoke hides them for five seconds). For the HMG Commandos add a fit_note, wanted: anti-infantry.
-- **Tank Busters:** the line says Basic Infantry and the name is no alias of ours. Step 5 gives assault; the Panzerschreck gives anti-armour as the second role. Add a fit_note, wanted: anti-armour.
+- **Tank Busters:** the line says Basic Infantry and the name is no alias of ours. Step 5 gives assault. The repair button and the base buildings give support and engineer at step 2, before the Panzerschreck at step 3. Add a fit_note, wanted: anti-armour.
+- **Officer:** no step before the generalist one gives him a role, because no pattern covers Force Retreat and a primary disabler has to meet its requires. Step 5 gives assault; disabler (Force Retreat) and scout (detector) are the second roles. Add a fit_note, wanted: disabler.
+- **Side arms:** a pistol, carbine or lone machine gun gives anti-infantry only when a page has the unit clear soldiers. Not the M1 57mm, Pak 38, Captain, Officer or Bergetiger.
+- **Smoke that hides friends is buffer** (both mortar teams, Tetrarch). Smoke that hides only the squad itself is not (Commandos).
 
 **Strong against (step 4).** The manuals have no fixed list, but these lines, paragraphs and sentences name a target:
 
