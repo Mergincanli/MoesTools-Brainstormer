@@ -1,0 +1,2329 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.british.royal-engineers",
+      "game": "coh2",
+      "faction": "british",
+      "name": "Royal Engineers",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": [
+          "support",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Field Headquarters",
+        "basis": "Trained at the starting headquarters since the February 2021 balance patch. Before that they came from the Platoon Command Post, which some older pages still name."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 210,
+        "basis": "Manpower only: about a third of the weighted price of a standard medium tank, under the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at an ordinary soldier's pace. The heavy engineer upgrade slows the squad badly, above all in a fight."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four sappers; the army-wide Bolster upgrade adds a fifth."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour as bought; the heavy engineer upgrade gives real armour. Their target size is a little larger than the British Infantry Section's, so they are no harder to hit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "A bought Hazard Removal Package swaps one Sten for a sweeper that finds mines near the squad."
+      },
+      "armament": [
+        {
+          "name": "Sten submachine guns",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "The squad's stock guns. They do their work against soldiers at close quarters."
+        },
+        {
+          "name": "Vickers K light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "One sapper carries it once the squad is upgraded to heavy engineers, and it does not use up a weapon slot.",
+          "condition": "Bought Heavy Engineer upgrade, which needs Anvil Tactics.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Bren light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A light machine gun picked up from a weapon rack, said to be at its best far from the target.",
+          "condition": "The side has bought weapon racks and the squad collects one.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash",
+            "homing"
+          ],
+          "summary": "A hand-held launcher from a weapon rack, firing one heavy anti-tank bomb at a time. The bomb turns toward its target when the way is clear. It does far less to soldiers, and its blast radius is only 0.25 in the data table.",
+          "condition": "The side has bought weapon racks and the squad collects one.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Mends a damaged friendly vehicle or emplacement; the squad holds its fire while it works. Repairing a vehicle also readies the Hammer speed boost again.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "HEAT Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Throws an anti-tank grenade to snare an enemy vehicle by hurting its engine. Needs the Platoon Command Post.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Destroy Cover",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Sets a small timed charge that removes cover, wire or hedges. It does no harm to soldiers or vehicles. Needs the Platoon Command Post.",
+          "patterns": []
+        },
+        {
+          "name": "Emplacements (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds the side's fixed guns in the field: the 3-inch mortar, the Bofors anti-aircraft gun once its requisition upgrade is bought, and the 17-pounder anti-tank gun.",
+          "patterns": [
+            "deploy-turret"
+          ]
+        },
+        {
+          "name": "Forward Assembly and caches (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Puts up a Forward Assembly, where squads fall back, refill and take weapons from racks (this one needs the Platoon Command Post), and caches that add fuel or munitions income.",
+          "patterns": [
+            "build-structure"
+          ]
+        },
+        {
+          "name": "Barbed wire (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Strings barbed wire.",
+          "patterns": [
+            "build-cover"
+          ]
+        },
+        {
+          "name": "Modified M6 mines (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Buries a mine that waits for an enemy to reach it.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Deconstruct Emplacement",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Takes down one of the side's own emplacements over a short while. Its guns stop meanwhile, and some manpower comes back at the end.",
+          "patterns": []
+        },
+        {
+          "name": "Sandbags and trenches (Defensive Operations)",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With a commander that has Defensive Operations, the squad can also raise sandbags and dig trenches.",
+          "patterns": [
+            "build-cover"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A very good repair squad that keeps friendly vehicles and gun positions working."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Puts up the side's fixed guns, forward point, wire and mines."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Takes ground faster than most foot squads."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap and ready from the first headquarters."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Soft for a fighting squad: they fall fast when pitted against proper combat troops."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "The Stens lose most of their bite with distance, so the squad often has to leave cover to use them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Squads carrying light machine guns cut them down quickly."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Elite combat squads beat them head on, so they should fall back when one appears."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Their submachine guns are effective on soldiers at close range."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The HEAT grenade can snare a vehicle that strays close."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Field repairs keep friendly vehicles in the fight."
+        },
+        {
+          "ref": "role:transport",
+          "why": "As heavy engineers they can ride an open half-track and shoot from it without crawling."
+        }
+      ],
+      "memorable": "A cheap sapper squad that keeps the tanks running and turns open ground into a defended line.",
+      "as_player": "You lead a small sapper team: mend friendly armour, lay wire, mines and gun positions, and stay out of straight firefights. Your Stens only bite up close, and your grenade can stall a vehicle that wanders near.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers",
+          "title": "Royal Engineers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "name",
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "mobility/notes",
+            "body/count",
+            "body/notes",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "armour",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "lineage"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "roles",
+            "abilities/0",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "sensors/notes",
+            "body/notes",
+            "mobility/notes",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "tier",
+            "abilities/1",
+            "abilities/1/cooldown",
+            "abilities/2",
+            "abilities/4",
+            "abilities/8",
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog, page 7, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of June 2019 to January 2021.",
+          "supports": [
+            "abilities/1",
+            "abilities/7"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "One player's guide, updated April 2022.",
+          "supports": [
+            "abilities/1",
+            "abilities/6",
+            "armament/1",
+            "counters"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's description names a repair unit and a frontline constructor, and neither job has a target. Engineer is taken as the job they are brought for, as the batch notes rule for the first game's sappers; the description names repair first, which would give support."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Mines and emplacements would also support area denial, and the grenade a disabler; only two places exist, and support and anti-armour rank higher."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives the Sten the same longest reach as a rifle, so the band is medium. Its damage falls off steeply with distance, and a September 2021 note says the squad often has to leave cover, so the guns do their work up close."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives this gun and the Bren a rifle's reach. The table is older than the June 2021 retune of the weapon-rack Vickers K towards shorter ranges, and no page says whether the sappers' own gun changed too."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "The guide calls the PIAT rather short-ranged; the weapon table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) gives it a reach equal to a rifle's, which this entry follows.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "Target sizes come from a community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077) filled before February 2021."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "That the grenade is for vehicles rests on the Steam guide and on the coh2stats commander page https://coh2stats.com/commanders/british/450286, which calls the same grenade anti-vehicle."
+        },
+        {
+          "path": "abilities/8/summary",
+          "note": "Sandbags and trenches come from the Defensive Operations commander (patch notes; coh2stats https://coh2stats.com/commanders/british/450553 speaks of extra defences)."
+        },
+        {
+          "path": "armament/3",
+          "note": "Splash rests on the radius in the blast table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570). The homing bomb, and the cut in what it does to soldiers, are in the 2016 patch notes (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "lineage": "sappers",
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "empty list",
+          "wanted": "clear-obstacles",
+          "note": "A planted charge whose only job is clearing cover, wire and hedges. It hurts no unit, so the thrown-explosive pattern does not fit."
+        },
+        {
+          "path": "abilities/7/patterns",
+          "used": "empty list",
+          "wanted": "dismantle-own-structure",
+          "note": "Taking down one's own building to free its population slot and recover part of the price has no pattern."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.royal-engineer-recovery-squad",
+      "game": "coh2",
+      "faction": "british",
+      "name": "Royal Engineer Recovery Squad",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "logistics",
+        "secondary": [
+          "engineer",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A commander call-in that costs no command points on either commander that brings it. Since June 2021 it can be called from the start of a match."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Manpower only, from the June 2021 notes: under two fifths of the weighted price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "Moves like other sappers, at an ordinary soldier's pace. The heavy engineer upgrade slows the squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five sappers; the Bolster upgrade does not apply to them."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour as bought; the heavy engineer upgrade adds it. No harder to hit than the British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "A bought minesweeper lets them find nearby mines; a squad with one cannot take the flamethrower."
+      },
+      "armament": [
+        {
+          "name": "Sten submachine guns",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "The squad's stock guns. They do their work against soldiers at close quarters."
+        },
+        {
+          "name": "Flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A bought flame weapon for burning soldiers out up close.",
+          "condition": "Bought flamethrower upgrade. It locks out the smoke grenade and cannot be held with the minesweeper.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Vickers K light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "One sapper carries it once the squad is upgraded to heavy engineers, and it does not use up a weapon slot.",
+          "condition": "Bought Heavy Engineer upgrade, which needs Anvil Tactics.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Bren light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A light machine gun picked up from a weapon rack, said to be at its best far from the target.",
+          "condition": "The side has bought weapon racks and the squad collects one.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash",
+            "homing"
+          ],
+          "summary": "A hand-held launcher from a weapon rack, firing one heavy anti-tank bomb at a time. The bomb turns toward its target when the way is clear. It does far less to soldiers, and its blast radius is only 0.25 in the data table.",
+          "condition": "The side has bought weapon racks and the squad collects one.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Salvage",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Strips a wrecked vehicle for resources that go to the side, such as munitions and fuel. It is free and takes a while; what it yields depends on the wreck.",
+          "patterns": [
+            "gather-resources"
+          ]
+        },
+        {
+          "name": "Smoke Grenade",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Throws smoke to cover an approach, paid in munitions each time. Needs the Platoon Command Post, and the flamethrower takes it away.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Mends damaged friendly vehicles and emplacements, as other sappers do.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "HEAT Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Throws an anti-tank grenade to snare a vehicle by hurting its engine.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Destroy Cover",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Sets a small charge that removes cover, wire or hedges without harming soldiers or vehicles.",
+          "patterns": []
+        },
+        {
+          "name": "Emplacements (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds the same fixed guns in the field as the ordinary sappers do.",
+          "patterns": [
+            "deploy-turret"
+          ]
+        },
+        {
+          "name": "Forward Assembly and caches (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Puts up the forward point and the resource caches.",
+          "patterns": [
+            "build-structure"
+          ]
+        },
+        {
+          "name": "Barbed wire (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Strings barbed wire.",
+          "patterns": [
+            "build-cover"
+          ]
+        },
+        {
+          "name": "Modified M6 mines (build menu)",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Buries a mine that waits for an enemy to reach it.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Deconstruct Emplacement",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Takes down one of the side's own emplacements and gets some manpower back.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:gather-resources",
+          "why": "Turns wrecked vehicles into supplies for the whole side."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Its smoke lets it close the gap under cover."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Also repairs quickly, so it keeps vehicles running while it salvages."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "The Stens lose most of their bite with distance, so the squad often has to leave cover to use them."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "As soft as any unarmoured squad until upgraded."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Like other sappers they drop quickly under light machine-gun fire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "The HEAT grenade can snare a vehicle that comes close."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Up close, with flames or Stens, they clear soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Repairs friendly vehicles."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank killers on the team leave wrecks for this squad to strip."
+        }
+      ],
+      "memorable": "Sappers who creep up under their own smoke and strip the battlefield's wrecks for supplies.",
+      "as_player": "You run a sapper team that lives off the battlefield: throw smoke, reach a wreck, strip it for your side, and patch up friendly tanks on the way. Choose the flamethrower or the sweeper, not both.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/450075",
+          "title": "Royal Engineer Regiment, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own ability text, from files of September 2021.",
+          "supports": [
+            "name",
+            "tier",
+            "abilities/0",
+            "roles/primary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body/count",
+            "body/notes",
+            "sensors/notes",
+            "armament/1",
+            "abilities/1",
+            "abilities/3/cooldown"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of August 2017 to May 2019.",
+          "supports": [
+            "armament/2",
+            "armour/notes",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/5",
+            "abilities/6",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "One player's guide, updated April 2022.",
+          "supports": [
+            "body/count",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "abilities/0",
+            "abilities/4",
+            "armament/0",
+            "armament/2",
+            "armament/3",
+            "armament/4",
+            "sensors/notes"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's ability text mentions salvage only as something the squad can do, so the role comes from its own main button, salvage. The name carries the word Engineer, which could be read as putting engineer first."
+        },
+        {
+          "path": "tier/band",
+          "note": "Called in without command points and usable from the start, so a case could be made for t1; the call-in rule gives early unlocks t2. The second commander that brings it is on https://coh2stats.com/commanders/british/450554."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure of their own. The Royal Engineers page (https://companyofheroes.fandom.com/wiki/Royal_Engineers) gives the ordinary sappers an infantry pace."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives the sappers' Sten the same longest reach as a rifle, so the band is medium. Its damage falls off steeply with distance, so the guns do their work up close."
+        },
+        {
+          "path": "armament/3",
+          "note": "The weapon racks are named for Royal Engineers; that the salvage variant can use them is inferred from its being a sapper squad."
+        },
+        {
+          "path": "armament/4",
+          "note": "Same as the Bren: the racks are not named for this variant."
+        },
+        {
+          "path": "armament/4/range",
+          "note": "The guide calls the PIAT rather short-ranged; the weapon table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) gives it a rifle's reach, which this entry follows.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "Repair is inherited from the sapper squad; the May 2019 note gives its repair speed (https://www.coh2.org/topic/4307/coh2-changelog/page/6)."
+        },
+        {
+          "path": "abilities/4",
+          "note": "No page names this button for the salvage squad; it is inferred from the guide listing it with salvage in the Royal Engineers entry."
+        },
+        {
+          "path": "abilities/8",
+          "note": "The notes say the squad builds like ordinary sappers; mines are not named for it."
+        },
+        {
+          "path": "abilities/9",
+          "note": "The notes give this button to Royal Engineers and do not name the salvage squad."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the Royal Engineers page (https://companyofheroes.fandom.com/wiki/Royal_Engineers), which says sappers fall quickly to light machine guns."
+        },
+        {
+          "path": "counters/1",
+          "note": "Reasoned from the close-range Stens and the flamethrower."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned: salvage needs wrecks, which anti-armour teammates make."
+        },
+        {
+          "path": "armour/models",
+          "note": "Target size from a community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077) that counts the salvage squad with the Royal Engineers."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "armament/4",
+          "note": "Splash rests on the radius in the blast table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570). The homing bomb, and the cut in what it does to soldiers, are in the 2016 patch notes (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "variant_of": "coh2.british.royal-engineers",
+      "fit_notes": [
+        {
+          "path": "abilities/4/patterns",
+          "used": "empty list",
+          "wanted": "clear-obstacles",
+          "note": "A charge that only clears cover, wire and hedges has no pattern."
+        },
+        {
+          "path": "abilities/9/patterns",
+          "used": "empty list",
+          "wanted": "dismantle-own-structure",
+          "note": "Taking down one's own building for a partial refund has no pattern."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.british-medic-squad",
+      "game": "coh2",
+      "faction": "british",
+      "name": "British Medic Squad",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Platoon Command Post",
+        "basis": "Built at the Platoon Command Post since February 2021, moved there from the headquarters."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 180,
+        "basis": "Manpower only: under a third of the weighted price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "Taken as an ordinary soldier's pace. The squad stands rooted while its healing runs."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three medics."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. A little easier to hit than the British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Unlike most infantry they cannot take over an abandoned team weapon."
+      },
+      "abilities": [
+        {
+          "name": "Area healing",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "The squad locks itself where it stands and slowly heals every friendly soldier a short way around it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "One stop tops up all the soldiers gathered round them, so squads return to the fight whole."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap to add to a push."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Healing is its only tool: it has no weapon and cannot walk while it heals."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three unprotected people die quickly if caught."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "A squad held in one spot is an easy mark for shelling."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Enemy soldiers who reach it meet no fire in return."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Brings nearby squads back to full health before they go forward again."
+        }
+      ],
+      "memorable": "Unarmed medics who plant themselves behind the line and patch up every soldier close by.",
+      "as_player": "You run a three-person medic team: keep behind your riflemen, stop and start healing when they fall back to you, and move off before shells land. You carry no gun.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "tier",
+            "roles",
+            "mobility/notes",
+            "crew/notes",
+            "abilities/0",
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog, page 7, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of June 2019 to January 2021.",
+          "supports": [
+            "cost_band",
+            "abilities/0",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "Unit prices, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "Infantry target size, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "body/count",
+            "armour"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "One player's guide, updated April 2022.",
+          "supports": [
+            "name",
+            "abilities/0"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description was found for this squad, so the role comes from its only button."
+        },
+        {
+          "path": "armament",
+          "note": "Coded as unarmed: no page describes the squad shooting, and the Steam guide likens them to the American ambulance. But the small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) has a row for a British medic's pistol and does not say who carries it."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page says whether starting or stopping the healing takes time, so it is coded as a deploy with no set-up: no mode and no anchor trait."
+        },
+        {
+          "path": "body/count",
+          "note": "The squad size is from a data tab older than February 2021; that patch lowered the population but no page read changes the head count."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure for the medics was found; taken as ordinary infantry pace."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the squad being unarmed and locked in place while healing."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "Reasoned from their lack of armour."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support"
+    },
+    {
+      "id": "coh2.british.55-cal-armor-piercing-sniper",
+      "game": "coh2",
+      "faction": "british",
+      "name": ".55 cal Armor-Piercing Sniper",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour",
+          "raider"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Platoon Command Post",
+        "basis": "Trained at the Platoon Command Post."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, after the February 2021 price cut for all snipers: about half the weighted price of a standard medium tank. Older pages show a little more."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "Rough ground does not slow them. Since September 2021 a shot slows snipers for a moment."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "One unarmoured man, with a target a little larger than the British Infantry Section's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Since February 2021 all snipers see only a little further than an ordinary squad; the second rank adds more."
+      },
+      "armament": [
+        {
+          "name": "Boys .55 anti-tank rifle",
+          "slot": "primary",
+          "family": "sniper",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [],
+          "summary": "A heavy single-shot rifle used for sniping. One round fells a soldier and it can get through light armour, but it fires slowly."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Stays hidden while it keeps to cover.",
+          "patterns": [
+            "cloak"
+          ]
+        },
+        {
+          "name": "Coordinated Fire",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Throws a smoke flare that has the base howitzers shell the spot, for a munitions price. It throws further than the rifle section's version.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Critical Shot",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank: one round at a vehicle's weak spot, paid in munitions. It damages a light vehicle's engine, jams the turret of a turreted one and stuns an assault gun; a stun now takes the guns and nearly all the speed for a moment. Like other snares it only works once the target has already been worn down.",
+          "patterns": [
+            "disable-machine"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Kills any lone soldier with one shot from a distance, and wears down squads that linger."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The anti-tank rifle also hurts light vehicles, and with rank can cripple a vehicle for a moment."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Stays out of sight while it keeps to cover."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A single man who dies quickly once found."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "The rifle fires slowly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "An enemy sniper can hunt it down."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Indirect fire, such as the light German infantry gun, can pick at it in cover."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its rifle does little to heavy tanks."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Effective on soldiers and team-weapon crews from far off."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Gets good penetration on lightly armoured vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A crippled vehicle is set up for friendly anti-tank guns to finish."
+        }
+      ],
+      "memorable": "A British sniper with an anti-tank rifle who drops soldiers one by one and can hobble a vehicle.",
+      "as_player": "You creep from cover to cover, pick off soldiers and gun crews, and save the special round to cripple a vehicle for your team. You are one man, so stay hidden.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/.55_cal_Armor-Piercing_Sniper",
+          "title": ".55 cal Armor-Piercing Sniper, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "name",
+            "tier",
+            "body",
+            "armament/0",
+            "abilities/1",
+            "abilities/2",
+            "counters",
+            "combos",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/notes",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "cost_band",
+            "sensors",
+            "mobility/notes",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Weapon ranges and penetration, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "armament/0/range"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "One player's guide, updated April 2022.",
+          "supports": [
+            "name",
+            "armament/0",
+            "abilities/1",
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "The description and the wiki speak of long range, but the weapon table gives a figure under one and a half times a rifle squad's, which makes it medium and so rules out marksman. The reference figure is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad).",
+          "sources_disagree": true
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki and the guide still give the earlier, higher price.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The description names soldiers, team weapons and vehicles together; soldiers come first, so anti-infantry leads and anti-armour follows."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider comes from a cloak on a lightly protected unit; the camouflage works only in cover, so scout was not claimed."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure for the sniper was found; taken as ordinary infantry pace."
+        },
+        {
+          "path": "armour/models",
+          "note": "Target size from a community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077)."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "Reasoned from it being a single unarmoured man."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the rifle's penetration being good against light armour only."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sniper's figure is in the patch note; the rifle squad's reference figure is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "marksman",
+          "note": "A sniper by name and job, but the rifle's reach bands as medium and marksman needs long reach."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.vickers-heavy-machine-gun-team",
+      "game": "coh2",
+      "faction": "british",
+      "name": "Vickers Heavy Machine Gun Team",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Field Headquarters",
+        "basis": "Trained at the starting headquarters. The unit's own wiki page names the Platoon Command Post instead."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "Manpower only: two fifths of the weighted price of a standard medium tank. Some pages give a slightly higher, older price."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "Walks at an infantry pace and sets itself up before it fires, as machine-gun teams do."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "One gun and a four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour; the crew are a little easier to hit than the British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "Vickers .303 heavy machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "suppress"
+          ],
+          "summary": "The set-up gun: long bursts that pin soldiers, and some bite against light vehicles."
+        },
+        {
+          "name": "SMLE No. 4 rifles",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "The rifles the rest of the crew carry."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Take Aim!",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank: for a while the gun shoots truer, gets through armour better and reaches further, for a munitions price. It works from inside buildings too.",
+          "patterns": [
+            "overclock-self"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The gun is left for other infantry to take over."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Cuts down soldiers, above all when they bunch up."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Very good at pinning squads."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap way to hold a lane from early on."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Covers only the side it was set up to face and must pack up to move."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are ordinary soldiers with no protection of their own."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Enemy machine guns can duel it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shelling can catch a gun team that has set up."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Bullets do nothing useful against heavy tanks."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Effective against massed soldiers when well placed."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Can damage light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly squads finish off what the gun pins and guard it."
+        }
+      ],
+      "memorable": "A stout British machine gun that pins whole squads and can take careful aim to reach further once the crew has rank.",
+      "as_player": "You set the gun down facing the enemy's path and pin whatever crosses it, with your crew's rifles for stragglers. Move early when flanked, and let friendly soldiers guard your sides.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vickers_Heavy_Machine_Gun_Team",
+          "title": "Vickers Heavy Machine Gun Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "name",
+            "body/count",
+            "armament/0",
+            "armament/1",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "roles",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "abilities/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "Unit prices, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "cost_band",
+            "tier"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Weapon ranges and penetration, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier/gate",
+          "note": "The unit's wiki page says Platoon Command Post; the price tab, the official manual (https://support.feralinteractive.com/docs/en/companyofheroes2britishforces/latest/steam/manual/) and the British Forces page (https://companyofheroes.fandom.com/wiki/British_Forces) put it at the headquarters.",
+          "sources_disagree": true
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki and guide give a higher price than the price tab and the May 2019 patch note.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The wiki page lists Rapid Maneuvers, which belongs to the anti-tank gun; the patch note gives this gun Take Aim.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "Only the unit's wiki page names the crew rifles."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the weapon table: above a rifle squad's but under half as much again, so medium, although the Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546) speaks of it as a long-range gun."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "Setting up is the usual behaviour of team weapons; the pages read do not describe it for this gun."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The patch note gives Take Aim a munitions price; the Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546) calls it free.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure for this team was found; taken as infantry pace."
+        },
+        {
+          "path": "armour/models",
+          "note": "Target size from a community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the gun needing to be set up and the crew having no armour."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the gun being set up in one place."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the gun's worth against armour stopping at light vehicles."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "empty list",
+          "wanted": "deploy-anchor",
+          "note": "The team sets up before firing and packs up to move, with no key, so no anchor trait is given."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "anti-armour",
+          "note": "The description says it works against light armour, but anti-armour needs an armour-piercing or similar weapon and these are plain bullets."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "disabler",
+          "note": "The gun's own fire pins squads, but the role needs a stun, root, silence or slow trait and suppress is not among them."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.ordnance-qf-6-pounder-anti-tank-gun",
+      "game": "coh2",
+      "faction": "british",
+      "name": "Ordnance QF 6-Pounder Anti-Tank Gun",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Platoon Command Post",
+        "basis": "Trained at the Platoon Command Post."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 320,
+        "basis": "Manpower only: about half the weighted price of a standard medium tank, just under the low threshold."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [
+          "boost"
+        ],
+        "speed": "medium",
+        "notes": "The crew walk the gun and set it up by themselves. At the first rank a button lets them hurry it for a while."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "One gun and a four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. Since February 2021 anti-tank gun crews are somewhat easier to hit with rifles and machine guns."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 6-pounder gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The towed gun: single armour-piercing shells into a narrow arc in front, with good accuracy and modest penetration. It does little to soldiers, and its blast radius is only 0.25 in the data table."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Rapid Maneuvers",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank: for a while the crew can swing and push the gun much faster. It is free.",
+          "patterns": [
+            "dash"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The gun is left for other infantry to take over."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A main anti-tank gun that is accurate against vehicles."
+        },
+        {
+          "ref": "range:long",
+          "why": "Opens fire from well beyond rifle reach."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap for what it stops."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Covers a fairly narrow arc and has to be swung round to face a flanker."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew have no protection, and a patch made them easier to hit with small arms."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "Unlike other foot squads the crew have no retreat order, so a gun caught out must be walked to safety by hand."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers that catch it out of position can shoot the crew down."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast vehicles can drive round to the side of its arc."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "The crew hold one spot facing their target, so shelling can catch them."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its job is to wreck tanks and any other vehicle."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Also works against dug-in, fortified positions."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly squads screen it from enemy soldiers."
+        }
+      ],
+      "memorable": "A British anti-tank gun whose crew can suddenly hustle it round to face a threat or chase a cripple.",
+      "as_player": "You lead a small crew and their gun: set up facing the tanks, keep them inside your arc, and spend the burst of speed to chase a damaged vehicle or slip away. Stay behind your own soldiers.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Ordnance_QF_6-Pounder_Anti-Tank_Gun",
+          "title": "Ordnance QF 6-Pounder Anti-Tank Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "body/count",
+            "armament/0",
+            "abilities/0",
+            "weaknesses",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "roles",
+            "mobility/traits",
+            "abilities/0",
+            "counters",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/British_Forces",
+          "title": "British Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "armament/0/can_target",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "armour/notes",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Weapon ranges and penetration, community game-data spreadsheet",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "note": "Filled before the patch of 26 February 2021.",
+          "supports": [
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No figure for this gun was found. The wiki gives other armies' team guns an infantry pace or a little better."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "Setting up is the usual behaviour of team weapons; the pages read describe only the narrow arc and the sprint."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) says the boost raises turning and acceleration along with speed, all of them movement, so the sprint pattern is used."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures rest on the British Forces page naming fortified positions. Soldiers rest on a 2016 patch note that cut what anti-tank guns do to them (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        },
+        {
+          "path": "armour/models",
+          "note": "Target size from a community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the narrow firing arc."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "Reasoned from the gun being a set-up team weapon that holds a position; no page read names artillery against it."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the radius in the blast table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570)."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "That anti-tank guns cannot retreat is said in a 2015 patch note about the Raketenwerfer (https://www.coh2.org/topic/4307/coh2-changelog/page/2), not on a page of this gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "boost",
+          "wanted": "deploy-anchor",
+          "note": "The crew also set up and pack up the gun by themselves with no key, which gets no anchor trait."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.qf-17-pounder-at-gun-emplacement",
+      "game": "coh2",
+      "faction": "british",
+      "name": "QF 17-Pounder AT Gun Emplacement",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Royal Engineers build it in the field once the Company Command Post stands."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 625,
+        "basis": "Manpower and fuel weighted together come to just under a standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; only the gun turns."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A fixed gun pit with its crew inside, far bigger than a soldier; coded the way weapon teams are."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "One health bar for the whole emplacement, and the crew cannot be picked off. It has more health than many medium tanks but only thin armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "From the first rank its flares can reveal a spot for the side."
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 17-pounder gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A very powerful anti-tank gun that turns all the way round inside its pit and is effective on any armoured target. It does much less to soldiers, and its blast radius is only 0.25 in the data table."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew cannot be targeted on their own."
+      },
+      "abilities": [
+        {
+          "name": "Brace",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The crew take cover, so the emplacement takes much less damage for a while, and repairs do little meanwhile.",
+          "patterns": [
+            "brace"
+          ],
+          "cooldown": "long"
+        },
+        {
+          "name": "Piercing Shot",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Loads special rounds for a while that pass through buildings and other obstacles, for a munitions price.",
+          "patterns": [
+            "overclock-self"
+          ]
+        },
+        {
+          "name": "Fire Flare",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank: fires a flare that lifts the fog over an area for the side, for a munitions price.",
+          "patterns": [
+            "reveal-area"
+          ]
+        },
+        {
+          "name": "HE barrage",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With the Advanced Emplacement Regiment commander (Improved Fortification), the gun can fire a short spread of high-explosive shells straight at a spot. It costs munitions and cannot hit right beside itself.",
+          "patterns": [
+            "bombard-area"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "British emplacements are never left behind for others to man. Royal Engineers can also take one down for a partial refund."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Reaches far past a rifle squad, so tanks are hit before they come close."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Effective against every kind of armoured target."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It cannot move at all, so it cannot get out from under fire or follow the fight."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "The game's own text calls it weak to artillery, and it cannot step aside."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Built to destroy vehicles that come in range."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Powerful enough to fight heavy tanks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:engineer",
+          "why": "Sappers put it up and can repair it."
+        }
+      ],
+      "memorable": "A dug-in anti-tank gun that never moves and punishes any tank that drives into its reach.",
+      "as_player": "You crew a fixed gun: track the tanks, brace when shells fall, and once you have rank flare the dark to find targets. You cannot move, so your team must guard you and repair you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/QF_17-Pounder_AT_Gun_Emplacement",
+          "title": "QF 17-Pounder AT Gun Emplacement, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "name",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armament/0/mount",
+            "armour",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Quotes the game's own unit descriptions; its prices and some abilities are old.",
+          "supports": [
+            "roles",
+            "abilities/0",
+            "abilities/2",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of February 2021 to June 2022.",
+          "supports": [
+            "abilities/1",
+            "abilities/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Copies the official patch notes of August 2017 to May 2019.",
+          "supports": [
+            "abilities/1",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide, Mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Written in April 2019; later patches changed some costs.",
+          "supports": [
+            "abilities/0",
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "class",
+          "note": "An emplacement is neither a soldier nor a vehicle. It is coded as a weapon team, following how the first game's fixed guns were ruled; no rule was written for this game."
+        },
+        {
+          "path": "armour/class",
+          "note": "Health and armour come from community data tabs (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077). Judged by how it takes fire it sits below a battle tank; read as soldiers with tougher data armour it would be light."
+        },
+        {
+          "path": "body/count",
+          "note": "No page read says how many men serve this gun. Four is borrowed from the British anti-tank gun crew in the size table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077)."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The game does not move it at all; very slow stands in for no movement."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the weapon table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511): more than twice a rifle squad's."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The wiki says the gun turns all the way round, so it is not given a limited arc."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "A timed special-ammunition command; could also be read as a swapped weapon."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "That emplacements are never abandoned is in an older page of the patch notes (https://www.coh2.org/topic/4307/coh2-changelog/page/4); the take-down button is in the next-to-last page (https://www.coh2.org/topic/4307/coh2-changelog/page/7)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit's sight. The only reference figure found is on the Conscript Infantry Squad page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad) and speaks of that squad alone, so medium is a proposal."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Soldiers rest on a 2016 patch note that cut what anti-tank guns do to them (https://www.coh2.org/topic/4307/coh2-changelog/page/5); it does not name the emplacement."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the radius in the blast table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570)."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wait comes from a 2015 patch note (https://www.coh2.org/topic/4307/coh2-changelog/page/3). The later notes read shorten how long Brace lasts and do not give a new wait."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-support",
+      "lineage": "17-pounder-at-gun",
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "The emplacement never moves once built."
+        },
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "emplacement",
+          "note": "A built gun position with its own health and an untargetable crew fits none of the classes well."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A fixed gun crewed on foot that never moves; very slow stands in for no movement."
+        }
+      ]
+    }
+  ]
+}

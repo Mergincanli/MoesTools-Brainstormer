@@ -1,0 +1,2295 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.ostheer.10-5cm-lefh-18-howitzer",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "10.5cm leFH 18 Howitzer",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A doctrine call-in: one of the two dearest abilities in each Ostheer doctrine that brings it. No tech building is needed; Pioneers build it on the spot."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 550,
+        "basis": "The newest patch price in manpower and fuel, weighted as manpower plus three times fuel, falls below the medium threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; the crew can only turn it to face a new direction, faster with rank. There is no deploy button."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four serving a field howitzer in an emplacement."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar. The gun carries separate health and armour, so the enemy may wreck it or just shoot its crew."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as an ordinary squad, far short of its reach."
+      },
+      "armament": [
+        {
+          "name": "105mm Howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range",
+            "friendly-fire"
+          ],
+          "summary": "A light field howitzer that lobs shells onto a chosen spot, many times further than its crew can see, but not onto anything right next to it. It fires through its barrage orders; the wiki counts the barrage as its main attack. Its blasts hurt friendly troops as well."
+        },
+        {
+          "name": "MP40",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two submachine guns carried by the crew."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew is built with the gun and works as one unit."
+      },
+      "abilities": [
+        {
+          "name": "10.5cm Howitzer Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Ordered at a spot on the ground, far beyond what the crew can see, the gun drops a salvo of ten high-explosive shells over the area. It costs nothing but a long wait before the next one. It is the gun’s main way of attacking."
+        },
+        {
+          "name": "Airburst Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "patterns": [
+            "bombard-area",
+            "suppress-with-fire"
+          ],
+          "summary": "From the first rank, a second salvo of shells that burst in the air over a wider area. They do less direct damage and pierce poorly, but suppress infantry and damage the vision of vehicles. It costs nothing and shares its wait with the main barrage. It took the place of an automatic counter-battery barrage in June 2021."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the howitzer stays where it is, and another infantry squad of either side can man it. The gun itself can also be destroyed, and its wreck can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "It reaches far across the map, many times beyond its own sight."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its salvos cover a whole area, so one order can hit a group."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Ranked crews can fire airburst shells that pin infantry over a wide area."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It never moves once built, so it cannot escape counter-fire or a rush."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are unprotected men, and the gun is lost to the enemy if they fall."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot drop shells on enemies who get close to it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Once the enemy sees where it stands, artillery or air strikes can destroy it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that slips up to it can kill the crew and take the gun."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Its shells are good against things that stay put, heavy structures among them."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The airburst rounds are meant to drive off a massed infantry assault."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Its doctrine pairs air reconnaissance with howitzers: spotters show the gun what to destroy."
+        }
+      ],
+      "memorable": "A built-in-place field howitzer that shells positions far across the map and, once ranked, bursts shells in the air to pin whole waves of infantry.",
+      "as_player": "A fixed late-game gun you aim by map click: fire a barrage, wait, fire again, and use spotters to find targets. A first rank adds airburst shells to break up assaults. Guard it: it cannot move, cannot shoot close, and its crew is only four men.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/10.5cm_leFH_18_Howitzer",
+          "title": "10.5cm leFH 18 Howitzer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: cost, doctrines, Pioneer builders, crew weapons, firing reach with a minimum, sight, health of the gun apart from each crewman. Body: a short game description, the barrage, the airburst rounds and the rank bonuses.",
+          "supports": [
+            "name",
+            "cost_band",
+            "body/plan",
+            "crew",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "roles/primary",
+            "roles/secondary",
+            "mobility/notes",
+            "strengths",
+            "counters/0",
+            "weaknesses/2",
+            "tier",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/5930",
+          "title": "Joint Operations Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Files of 10 September 2021",
+          "note": "Prints the game’s own texts from the files of September 2021: the doctrine’s line about reconnaissance finding targets for howitzers, and the howitzer’s ability text at its command point price.",
+          "supports": [
+            "tier",
+            "combos/0",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: part of the howitzer’s price moved into fuel, and shots at unseen ground scatter wider.",
+          "supports": [
+            "cost_band",
+            "armament/0/range"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "4.0.0.24156 and 4.0.0.24250",
+          "note": "Copies the official notes of 16 June 2021: the automatic counter-barrage is removed and airburst shells take its place, with what they do and what they are for, and two off-map barrages are made sure to kill howitzers. The notes of September 2021 cut the extra harm its shells did to friends.",
+          "supports": [
+            "abilities/1",
+            "counters/1",
+            "strengths/2",
+            "roles/secondary",
+            "armament/0/traits",
+            "countered_by/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2573/german-unit-guide",
+          "title": "German Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player’s guide: a static gun built by engineers, to be kept out of enemy sight from artillery and air strikes; if the crew dies, a different squad can man the gun.",
+          "supports": [
+            "countered_by/0",
+            "on_death/notes",
+            "mobility/notes",
+            "armament/0/can_target",
+            "weaknesses/0",
+            "weaknesses/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed: the gun is built in place and never moved. Very-slow stands in, as the lowest band."
+        },
+        {
+          "path": "body/count",
+          "note": "Four crew comes from the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) and page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited), which raised the howitzer crew from three to four."
+        },
+        {
+          "path": "tier",
+          "note": "Late call-in by the rule that the two dearest of a doctrine’s five abilities are late. The Storm and German Mechanized doctrine pages of COH2 Stats (https://coh2stats.com/commanders/wermacht/5929 and https://coh2stats.com/commanders/wermacht/6117, read, not cited) also bring it as one of their two dearest. Page 1 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/1, read, not cited) records early notes removing the building requirement from howitzers."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Ten shells rests on the wiki and on page 3 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited), which raised the salvo from six to ten in July 2015. Page 2 (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited) had cut it from twelve to six the year before."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki’s infobox and the veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide, read, not cited) still list the counter-barrage; the official notes of June 2021 replace it. The wiki’s prose says the airburst stuns vehicles, the notes say it harms their vision: the notes are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, read, not cited) gives this gun, in both armies, a blast several metres wide. Friendly fire rests on the September 2021 notes on page 8 of the patch thread: they cut the extra harm its shells did to the owner’s own troops, and do not say that all harm ended."
+        },
+        {
+          "path": "armament/1",
+          "note": "The crew’s two MP40s are in the wiki’s infobox; no page read shows them firing while the crew serves the gun. Their reach is taken from the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited), which gives the same gun in a squad’s hands."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry from the howitzer’s blast, with the airburst named against infantry. Disabler is left out: the suppression and vehicle effect come from a long-range bombardment."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the crew are men with one health bar each, the gun cannot move away, and a crewless gun can be taken, so infantry that reaches it can kill the crew."
+        },
+        {
+          "path": "on_death",
+          "note": "The guide’s tip on killing the crew and manning the gun again shows that it stays. The gun has health of its own, so enemies can also destroy it, and page 4 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/4, read, not cited) makes its wreck open to salvage. Wreck is not coded, because the list bars it for class infantry and the registry note puts the gun in the notes."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Medium by the longest reach in the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), as the range rule asks. Submachine guns do their work up close: that tab has their accuracy fall steeply with distance, and the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) has the same gun work only at close quarters."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place never moves; the speed list has no band for that."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A crewed gun built in place: the crew are on foot but the unit never moves."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.10-5cm-lefh-18-howitzer",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "10.5cm leFH 18 Howitzer",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A doctrine call-in: among the two dearest abilities in each Oberkommando West doctrine that brings it, level with the Pak 43 in one of them. No tech building is needed; Sturmpioneers build it on the spot."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 550,
+        "basis": "The newest patch price in manpower and fuel, weighted as manpower plus three times fuel, falls below the medium threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; the crew can only turn it to face a new direction, faster with rank. There is no deploy button."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four serving a field howitzer in an emplacement."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar. The gun carries separate health and armour, so the enemy may wreck it or just shoot its crew."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as an ordinary squad, far short of its reach."
+      },
+      "armament": [
+        {
+          "name": "105mm Howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range",
+            "friendly-fire"
+          ],
+          "summary": "A light field howitzer that lobs shells onto a chosen spot, many times further than its crew can see, but not onto anything right next to it. It fires through its barrage orders; the wiki counts the barrage as its main attack. Its blasts hurt friendly troops as well."
+        },
+        {
+          "name": "MP40",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two submachine guns carried by the crew."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew is built with the gun and works as one unit."
+      },
+      "abilities": [
+        {
+          "name": "10.5cm Howitzer Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Ordered at a spot on the ground, far beyond what the crew can see, the gun drops a salvo of ten high-explosive shells over the area. It costs nothing but a long wait before the next one. It is the gun’s main way of attacking."
+        },
+        {
+          "name": "Airburst Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "patterns": [
+            "bombard-area",
+            "suppress-with-fire"
+          ],
+          "summary": "From the first rank, a second salvo of shells that burst in the air over a wider area. They do less direct damage and pierce poorly, but suppress infantry and damage the vision of vehicles. It costs nothing and shares its wait with the main barrage. It took the place of an automatic counter-battery barrage in June 2021."
+        },
+        {
+          "name": "Direct Fire",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "summary": "The fifth rank of the Oberkommando West gun adds one aimed shot fired straight at a target within a modest reach, with little scatter. It hurts vehicles more than usual and slows them for a moment. It costs nothing; no page read gives a wait."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the howitzer stays where it is, and another infantry squad of either side can man it. The gun itself can also be destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "It reaches far across the map, many times beyond its own sight."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its salvos cover a whole area, so one order can hit a group."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Ranked crews can fire airburst shells that pin infantry over a wide area."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "At the top rank it can answer a vehicle that comes close with an aimed direct shot that slows it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It never moves once built, so it cannot escape counter-fire or a rush."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are unprotected men, and the gun is lost to the enemy if they fall."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot drop shells on enemies who get close to it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Once the enemy sees where it stands, artillery or air strikes can destroy it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that slips up to it can kill the crew and take the gun."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Its shells are good against things that stay put, heavy structures among them."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The airburst rounds are meant to drive off a massed infantry assault."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Scouts find targets for a gun that shoots much further than it sees."
+        }
+      ],
+      "memorable": "The Oberkommando West field howitzer: built in place, it shells far positions and, fully ranked, can fire straight at a tank that comes near.",
+      "as_player": "A fixed late-game gun you aim by map click: fire a barrage, wait, fire again, and use spotters to find targets. Ranks add the pinning airburst and at last a direct shot for a vehicle that closes in. Guard it: it cannot move and its crew is only four men.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/10.5cm_leFH_18_Howitzer",
+          "title": "10.5cm leFH 18 Howitzer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The page is written for the Wehrmacht Ostheer gun; its figures and weapons are taken to hold for the Oberkommando West copy. Infobox: cost, crew weapons, firing reach with a minimum, sight, health of the gun apart from each crewman. Body: barrage, airburst and rank bonuses, one of them to turning speed.",
+          "supports": [
+            "name",
+            "cost_band",
+            "body/plan",
+            "crew",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "roles/primary",
+            "roles/secondary",
+            "mobility/notes",
+            "strengths",
+            "counters/0",
+            "weaknesses/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/259929",
+          "title": "Fortifications Doctrine (Oberkommando West), COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Files of 10 September 2021",
+          "note": "Prints the game’s own ability texts from the files of September 2021: the howitzer is one of the two dearest abilities of the doctrine.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: part of the howitzer’s price moved into fuel, shots at unseen ground scatter wider, and the Overwatch doctrine gains the howitzer with a fifth-rank Direct Fire.",
+          "supports": [
+            "cost_band",
+            "armament/0/range",
+            "abilities/2",
+            "strengths/3",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "4.0.0.24156 and 4.0.0.24250",
+          "note": "Copies the official notes of 16 June 2021: the automatic counter-barrage is removed and airburst shells take its place, with what they do and what they are for, and two off-map barrages are made sure to kill howitzers. The notes of September 2021 cut the extra harm its shells did to friends.",
+          "supports": [
+            "abilities/1",
+            "counters/1",
+            "strengths/2",
+            "roles/secondary",
+            "armament/0/traits",
+            "countered_by/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/19068/oberkommando-west-commanders",
+          "title": "Oberkommando West Commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Entry for this army’s own gun in the Fortifications doctrine. The quoted line is the game’s: static artillery of long reach, built by Sturmpioneers, good against emplacements, forward positions, soldiers and buildings. Its price is older than the patch notes.",
+          "supports": [
+            "tier",
+            "roles/primary",
+            "roles/secondary",
+            "armament/0",
+            "mobility/notes",
+            "counters/0",
+            "weaknesses/0"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed: the gun is built in place and never moved. Very-slow stands in, as the lowest band."
+        },
+        {
+          "path": "body/count",
+          "note": "Four crew comes from the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) and page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited), which raised the howitzer crew from three to four."
+        },
+        {
+          "path": "tier",
+          "note": "Late call-in by the rule that the two dearest of a doctrine’s five abilities are late. The Overwatch doctrine page of COH2 Stats (https://coh2stats.com/commanders/wgerman/450495, read, not cited) also brings it as its second dearest. In the Fortifications doctrine it ties with the Pak 43 for second place; ties are early by the general rule, but the registry note gives both guns the late gate. Page 1 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/1, read, not cited) records early notes removing the building requirement from howitzers."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "Ten shells rests on the wiki and on page 3 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited), which raised the salvo from six to ten in July 2015. Page 2 (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited) had cut it from twelve to six the year before."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki’s infobox and the veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide, read, not cited) still list the counter-barrage; the official notes of June 2021 replace it. The wiki’s prose says the airburst stuns vehicles, the notes say it harms their vision: the notes are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, read, not cited) gives this gun, in both armies, a blast several metres wide. Friendly fire rests on the September 2021 notes on page 8 of the patch thread: they cut the extra harm its shells did to the owner’s own troops, and do not say that all harm ended."
+        },
+        {
+          "path": "armament/1",
+          "note": "The crew’s two MP40s are in the wiki’s infobox; no page read shows them firing while the crew serves the gun. Their reach is taken from the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited), which gives the same gun in a squad’s hands. The page is about the Ostheer gun, so the Oberkommando West side arm may differ."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry from the howitzer’s blast, with the airburst named against infantry. Disabler is left out: the suppression and vehicle effect come from a long-range bombardment."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned: the crew are men with one health bar each, the gun cannot move away, and a crewless gun can be taken, so infantry that reaches it can kill the crew."
+        },
+        {
+          "path": "on_death",
+          "note": "The German Unit Guide (https://www.coh2.org/guides/2573/german-unit-guide, read, not cited) tells players to kill the crew of their own Ostheer howitzer and man it with another squad, and page 7 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/7, read, not cited) speaks of these guns being manned again by the Oberkommando West. So the gun stays. It has health of its own, so enemies can also destroy it."
+        },
+        {
+          "path": "cost_band",
+          "note": "No page read gives this army’s own price since December 2017, when the Ostheer gun’s price was partly moved into fuel; the Ostheer price is used. The commander guide’s older price for this copy is the same as the Ostheer gun’s old one, and either price gives the same band."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure is from the wiki page written for the Ostheer gun."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The fifth-rank shot comes from the patch notes and the veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide, read, not cited). No later change was found."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned: no Oberkommando West page names scouts as this gun’s partner, though the Overwatch doctrine page (https://coh2stats.com/commanders/wgerman/450495, read, not cited) brings a reconnaissance squad along with it. The Joint Operations doctrine page (https://coh2stats.com/commanders/wermacht/5930, read, not cited) says reconnaissance finds targets for howitzers, and the gun reaches far past its own sight."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Medium by the longest reach in the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), as the range rule asks. Submachine guns do their work up close: that tab has their accuracy fall steeply with distance, and the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) has the same gun work only at close quarters. The tab does not say which crew rows belong to this gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place never moves; the speed list has no band for that."
+        },
+        {
+          "path": "combos",
+          "used": "none",
+          "wanted": "pairing with a side power",
+          "note": "The doctrine pairs the howitzer with an automatic artillery strike, which is a power of the side and not a teammate."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A crewed gun built in place: the crew are on foot but the unit never moves."
+        }
+      ]
+    },
+    {
+      "id": "coh2.ostheer.pak-43-88mm-at-gun",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Pak 43 88mm AT Gun",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "siege"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A doctrine call-in: among the two dearest abilities in the doctrines that bring it. No tech building is needed; engineers build it on the spot."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 485,
+        "basis": "The newest patch price in manpower and fuel, weighted as manpower plus three times fuel, falls below the medium threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; the crew can only turn it to face a new direction, faster with rank. There is no deploy button."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four around a heavy anti-tank gun set in an emplacement."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar. The gun has a health and armour value of its own, raised in June 2021, so it can be destroyed as well as decrewed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as an ordinary squad, well short of its reach."
+      },
+      "armament": [
+        {
+          "name": "88mm Pak 43",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "pierce",
+            "splash",
+            "min-range"
+          ],
+          "summary": "A very long-reaching, very hard-hitting anti-tank gun whose heavy shells pass through most civilian buildings and obstacles. It goes for vehicles on its own and shoots at soldiers or buildings only when told to. The blast reaches only about a quarter of a metre from the hit, and it cannot fire at anything right in front of the barrel."
+        },
+        {
+          "name": "MP40",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two submachine guns carried by the crew."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew is built with the gun and works as one unit."
+      },
+      "abilities": [
+        {
+          "name": "Target Weak Point",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "veterancy",
+          "patterns": [
+            "fire-power-shot",
+            "disable-machine"
+          ],
+          "summary": "From the first rank, fires a special high-explosive anti-tank round at one vehicle, which stuns its crew at once. Costs munitions and has a wait."
+        },
+        {
+          "name": "Scuttle Pak 43",
+          "kind": "active",
+          "cooldown": "per-life",
+          "source": "innate",
+          "patterns": [],
+          "summary": "The crew disable their own gun; after a delay it is destroyed and its owner gets part of the manpower and fuel back. It cannot be called off once started."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the gun is left behind for infantry to man. The gun itself can also be destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Its very long reach, used with spotters, lets it hit vehicles far off."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its accuracy and penetration can destroy any armoured vehicle."
+        },
+        {
+          "ref": "weapon-trait:pierce",
+          "why": "Buildings and obstacles that would shield a target from other guns do not stop its shells."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It never moves once built, so it cannot escape artillery or a flank attack."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are unprotected men, and the gun falls silent if they die."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Its own description names artillery and mortar fire as its weakness."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that gets round it can kill the crew."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "It destroys any armoured vehicle: mediums, heavies and the big assault guns too."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter lets it shoot from behind cover at targets it cannot see itself."
+        }
+      ],
+      "memorable": "The dug-in eighty-eight: a fixed gun that shoots clean through houses, ends heavy tanks, and can be blown up by its own crew for part of the price.",
+      "as_player": "A fixed tank trap you build late. Hide it behind a shot blocker, give it eyes with a scout, and let its shells go through walls; save the weak point round to stun a tank. It cannot move; scuttle it for a refund when it is about to be lost.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Pak_43_88mm_AT_Gun",
+          "title": "Pak 43 88mm AT Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: cost, crew weapons, firing reach, sight, health of the gun apart from each crewman. Body: the game’s description with its closing lines on targets and on shells passing through civilian structures, the weak point shot, the vehicle priority toggle and the rank bonuses.",
+          "supports": [
+            "name",
+            "cost_band",
+            "body/plan",
+            "crew",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "roles/primary",
+            "strengths/1",
+            "strengths/2",
+            "counters/0",
+            "countered_by/0",
+            "mobility/notes",
+            "memorable",
+            "tier",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/5570",
+          "title": "Festung Armor Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Files of 10 September 2021",
+          "note": "Prints the game’s ability text: Pioneers build the Pak 43, one of the doctrine’s two dearest abilities.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: both versions of the Pak 43 move part of their price into fuel, the gun is set to go for vehicles first at all times, and the Ostheer Defensive Doctrine rework adds the scuttle order with its partial refund.",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "4.0.0.24156",
+          "note": "Copies the official notes of June 2021: the gun gets more health and better penetration, and is said to stay open to losing its crew.",
+          "supports": [
+            "armour/notes",
+            "on_death/notes",
+            "armament/0",
+            "weaknesses/1",
+            "strengths/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2573/german-unit-guide",
+          "title": "German Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player’s guide: a static gun built by engineers that shoots through buildings and hedges, best set behind cover that blocks shots, with other units seeing for it.",
+          "supports": [
+            "armament/0/range",
+            "armament/0/traits",
+            "roles/secondary",
+            "combos/0",
+            "mobility/notes",
+            "weaknesses/0",
+            "strengths/0",
+            "strengths/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed: the gun is built in place and never moved. Very-slow stands in, as the lowest band."
+        },
+        {
+          "path": "body/count",
+          "note": "Four crew comes from the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) and page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited), which raised the Pak 43 crew from three to four."
+        },
+        {
+          "path": "tier",
+          "note": "Late call-in by the rule that the two dearest of a doctrine’s five abilities are late. The Joint Operations and Defensive Doctrine (Community) pages of COH2 Stats (https://coh2stats.com/commanders/wermacht/5930 and https://coh2stats.com/commanders/wermacht/7541, read, not cited) also bring it as one of their two dearest. Page 1 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/1, read, not cited) records early notes removing the building requirement."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Siege by the clause on guns that hit targets others spot: a guide says to hide the gun behind shot blockers and let other units see. It is aimed straight, not lobbed. Anti-infantry is left out. The tiny blast does not give it, because the game’s own text names only tanks. The crew’s submachine guns barely pierce vehicles (weapon tab of the community spreadsheet, https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), but no page shows the crew fighting with them while they serve the gun. Disabler is left out: the stunning shot comes only with rank."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the guide has other units give it line of sight, and its reach is well past its own sight. A straight-firing gun would otherwise be long."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Pierce is read from the shells passing through civilian structures and obstacles to what is behind; no page says one shell hits two units. Splash rests on the blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, read, not cited), which gives the shell a blast of about a quarter of a metre. The dead zone is in its anti-tank gun tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063, read, not cited) and is small."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Infantry and structures rest on the wiki’s vehicle priority toggle, which says it holds fire on them unless ordered. Page 6 of the patch thread makes that toggle permanent."
+        },
+        {
+          "path": "armament/1",
+          "note": "The crew’s two MP40s are in the wiki’s infobox; no page read shows them firing while the crew serves the gun. Their reach is taken from the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited)."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) calls the emplacement vulnerable to infantry and in need of guards. The June 2021 notes say it stays open to losing its crew."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned: the guide asks for other units to give line of sight and names no job; a scout is the unit that does that."
+        },
+        {
+          "path": "on_death",
+          "note": "The Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) says that infantry can man the gun once its crew is dead. The gun has health of its own, so enemies can also destroy it. Wreck is not coded, because the list bars it for class infantry and the registry note puts the gun in the notes."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The note adds the order in the Ostheer Defensive Doctrine rework. No page read says whether guns from other doctrines have it, or lists it on the unit page."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Disable a machine is linked because the shot stuns a vehicle and nothing else; that pattern’s summary speaks of an electric effect, which this is not. The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, read, not cited) has the hit stop the vehicle’s guns and movement for a few seconds."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Medium by the longest reach in the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), as the range rule asks. Submachine guns do their work up close: that tab has their accuracy fall steeply with distance, and the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) has the same gun work only at close quarters."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place never moves; the speed list has no band for that."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "scuttle-for-refund",
+          "note": "The owner dismantles their own emplacement after a delay to get part of the price back and keep it from the enemy."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A crewed gun built in place: the crew are on foot but the unit never moves."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.pak-43-88mm-at-gun",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Pak 43 88mm AT Gun",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "siege"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A doctrine call-in: in the one Oberkommando West doctrine that brings it, it is level with the howitzer as the second dearest ability. No tech building is needed; Sturmpioneers build it on the spot."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 485,
+        "basis": "The newest patch price in manpower and fuel, weighted as manpower plus three times fuel, falls below the medium threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; the crew can only turn it to face a new direction, faster with rank. There is no deploy button."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four around a heavy anti-tank gun set in an emplacement."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar. The gun has a health and armour value of its own, raised in June 2021, so it can be destroyed as well as decrewed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as an ordinary squad, well short of its reach."
+      },
+      "armament": [
+        {
+          "name": "88mm Pak 43",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "pierce",
+            "splash",
+            "min-range"
+          ],
+          "summary": "A very long-reaching, very hard-hitting anti-tank gun whose heavy shells pass through most civilian buildings and obstacles. It goes for vehicles on its own and shoots at soldiers or buildings only when told to. The blast reaches only about a quarter of a metre from the hit, and it cannot fire at anything right in front of the barrel."
+        },
+        {
+          "name": "MP40",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two submachine guns carried by the crew."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew is built with the gun and works as one unit."
+      },
+      "abilities": [
+        {
+          "name": "Target Weak Point",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "veterancy",
+          "patterns": [
+            "fire-power-shot",
+            "disable-machine"
+          ],
+          "summary": "From the first rank, fires a special high-explosive anti-tank round at one vehicle, which stuns its crew at once. Costs munitions and has a wait."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the gun is left behind for infantry to man. The gun itself can also be destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Its very long reach, used with spotters, lets it hit vehicles far off."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its accuracy and penetration can destroy any armoured vehicle."
+        },
+        {
+          "ref": "weapon-trait:pierce",
+          "why": "Buildings and obstacles that would shield a target from other guns do not stop its shells."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It never moves once built, so it cannot escape artillery or a flank attack."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are unprotected men, and the gun falls silent if they die."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Its own description names artillery and mortar fire as its weakness."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that gets round it can kill the crew."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "It destroys any armoured vehicle: mediums, heavies and the big assault guns too."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter lets it shoot from behind cover at targets it cannot see itself."
+        }
+      ],
+      "memorable": "The dug-in eighty-eight of the Oberkommando West: it shoots clean through houses and ends heavy tanks from well beyond its own sight.",
+      "as_player": "A fixed tank trap you build late. Hide it behind a shot blocker, give it eyes with a scout, and let its shells go through walls; save the weak point round to stun a tank. It cannot move, so keep infantry and artillery away.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Pak_43_88mm_AT_Gun",
+          "title": "Pak 43 88mm AT Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox: cost, crew weapons, firing reach, sight, health of the gun apart from each crewman. Body: the game’s description with its closing lines on targets and on shells passing through civilian structures, the weak point shot, the vehicle priority toggle and the rank bonuses. Written for the Ostheer gun.",
+          "supports": [
+            "name",
+            "cost_band",
+            "body/plan",
+            "crew",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "roles/primary",
+            "strengths/1",
+            "strengths/2",
+            "counters/0",
+            "countered_by/0",
+            "mobility/notes",
+            "memorable",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/259929",
+          "title": "Fortifications Doctrine (Oberkommando West), COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Files of 10 September 2021",
+          "note": "Prints the game’s ability text: the Pak 43 as an anti-tank emplacement built by engineers, at the price of the doctrine’s second dearest abilities.",
+          "supports": [
+            "tier",
+            "roles/primary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: both versions of the Pak 43 move part of their price into fuel, and the gun is set to go for vehicles first at all times.",
+          "supports": [
+            "cost_band",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "4.0.0.24156",
+          "note": "Copies the official notes of June 2021: the gun gets more health and better penetration, and is said to stay open to losing its crew.",
+          "supports": [
+            "armour/notes",
+            "on_death/notes",
+            "armament/0",
+            "weaknesses/1",
+            "strengths/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2573/german-unit-guide",
+          "title": "German Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player’s guide: a static gun built by engineers that shoots through buildings and hedges, best set behind cover that blocks shots, with other units seeing for it.",
+          "supports": [
+            "armament/0/range",
+            "armament/0/traits",
+            "roles/secondary",
+            "combos/0",
+            "mobility/notes",
+            "weaknesses/0",
+            "strengths/0",
+            "strengths/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed: the gun is built in place and never moved. Very-slow stands in, as the lowest band."
+        },
+        {
+          "path": "body/count",
+          "note": "Four crew comes from the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) and page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited), which raised the Pak 43 crew from three to four."
+        },
+        {
+          "path": "tier",
+          "note": "Late call-in by the rule that the two dearest of a doctrine’s five abilities are late. In the Fortifications doctrine it ties with the howitzer below the dearest; the registry note gives both armies the late gate. Page 1 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/1, read, not cited) records early notes removing the building requirement."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Siege by the clause on guns that hit targets others spot: a guide says to hide the gun behind shot blockers and let other units see. It is aimed straight, not lobbed. Anti-infantry is left out. The tiny blast does not give it, because the game’s own text names only tanks. The crew’s submachine guns barely pierce vehicles (weapon tab of the community spreadsheet, https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), but no page shows the crew fighting with them while they serve the gun. Disabler is left out: the stunning shot comes only with rank."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen because the guide has other units give it line of sight, and its reach is well past its own sight. A straight-firing gun would otherwise be long."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Pierce is read from the shells passing through civilian structures and obstacles to what is behind; no page says one shell hits two units. Splash rests on the blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, read, not cited), which gives the shell a blast of about a quarter of a metre. The dead zone is in its anti-tank gun tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063, read, not cited) and is small. The Oberkommando West commander guide (https://www.coh2.org/guides/19068/oberkommando-west-commanders, read, not cited) gives this army’s gun the same description as the wiki’s, and has it fire through the building it hides behind."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Infantry and structures rest on the wiki’s vehicle priority toggle, which says it holds fire on them unless ordered. Page 6 of the patch thread makes that toggle permanent."
+        },
+        {
+          "path": "armament/1",
+          "note": "The crew’s two MP40s are in the wiki’s infobox; no page read shows them firing while the crew serves the gun. Their reach is taken from the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited). The page is about the Ostheer gun, so the Oberkommando West side arm may differ."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) calls the emplacement vulnerable to infantry and in need of guards; it speaks of the Ostheer gun. The June 2021 notes say it stays open to losing its crew."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned: the guide asks for other units to give line of sight and names no job; a scout is the unit that does that."
+        },
+        {
+          "path": "on_death",
+          "note": "The Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) says that infantry can man the gun once its crew is dead; it speaks of the Ostheer gun. The gun has health of its own, so enemies can also destroy it. Wreck is not coded, because the list bars it for class infantry and the registry note puts the gun in the notes."
+        },
+        {
+          "path": "abilities",
+          "note": "The scuttle order is left off the Oberkommando West gun: the note that adds it stands under the Ostheer Defensive Doctrine, and no page read gives it to this gun."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure is from the wiki page written for the Ostheer gun."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Disable a machine is linked because the shot stuns a vehicle and nothing else; that pattern’s summary speaks of an electric effect, which this is not. The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, read, not cited) has the hit stop the vehicle’s guns and movement for a few seconds. The Oberkommando West commander guide gives this army’s gun the same button at the same rank."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Medium by the longest reach in the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited), as the range rule asks. Submachine guns do their work up close: that tab has their accuracy fall steeply with distance, and the Pioneer Squad page (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited) has the same gun work only at close quarters. The tab does not say which crew rows belong to this gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "A gun built in place never moves; the speed list has no band for that."
+        },
+        {
+          "path": "combos",
+          "used": "none",
+          "wanted": "pairing with a side power",
+          "note": "The doctrine pairs this gun with an automatic artillery strike, which is a power of the side and not a teammate."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A crewed gun built in place: the crew are on foot but the unit never moves."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.7-5cm-le-ig-18-infantry-support-gun",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "7.5cm le.IG 18 Infantry Support Gun",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Battlegroup Headquarters",
+        "basis": "Comes from the Battlegroup Headquarters truck, which needs no earlier truck, so it is a first-tier building in the registry."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Its manpower price after the December 2017 cut, with no fuel, is under the low threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "A light, mobile gun that guides say should trail just behind the main force."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four with a small infantry gun."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "7.5cm le.IG 18",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "A small high-angle gun that fires on its own at what comes within reach and throws high-explosive shells that burst over an area. It is far more accurate with a clear line to the target than when it has to arc over an obstacle. It cannot hit anything inside a dead zone a little deeper than a rifle’s reach."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew moves and fights as one unit."
+      },
+      "abilities": [
+        {
+          "name": "Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Fires a quick run of shells at a chosen area, further than it shoots on its own. Free, with a wait."
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Drops smoke shells on a chosen spot, to help an attack against support weapons. It has a wait of its own, apart from the explosive barrage; no page read gives its length."
+        },
+        {
+          "name": "Incendiary Barrage",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "bombard-area",
+            "leave-hazard-zone"
+          ],
+          "summary": "With the Feuersturm doctrine, fires a few incendiary rounds that set the target area burning for a while. Costs munitions."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the gun stays behind and infantry can man it again; a guide suggests doing so near the Battlegroup Headquarters."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Its barrage reaches enemy positions from well behind the front."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap, light howitzer that the army can field early and move with its troops."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "It can also lay smoke, which helps an attack against support weapons."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A rapid barrage breaks up infantry groups and set-up defences."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Like other weapon teams it falls to flanking or advancing infantry."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Behind an obstacle it has to lob its shells, and then seldom hits anything that moves."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Its shells cannot land on anyone who gets close to it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that flanks or pushes up can kill the exposed crew."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Heavier artillery and rocket fire late in a match can destroy it from far away."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shells are effective against infantry and break up formations."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It is meant for static positions such as emplacements and defences."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "It is also effective against light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine gun team covers it against a direct attack."
+        },
+        {
+          "ref": "unit:coh2.okw.mg34-heavy-machine-gun-team",
+          "why": "The MG34 team is named as a guard for this gun against direct attack."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Line infantry keeps attackers off the gun."
+        },
+        {
+          "ref": "unit:coh2.okw.volksgrenadiers",
+          "why": "Volksgrenadiers are named as a guard for this gun against direct attack."
+        }
+      ],
+      "memorable": "The little infantry gun of the Oberkommando West: cheap, quick to bark, and able to switch from high explosive to smoke or fire.",
+      "as_player": "A cheap walking artillery piece: set it just behind your line, let it shoot on its own, tap the barrage on clumps and emplacements, and drop smoke before you charge. Keep a squad in front; it cannot fight anyone who reaches it.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line is the game’s own description: a small gun firing high, with a fast barrage, mobile, and suited to fighting soldiers, lightly armoured vehicles and whatever stays put. The writer adds direct fire at close targets and the risk from flanking and advancing infantry.",
+          "supports": [
+            "name",
+            "tier",
+            "armament/0",
+            "abilities/0",
+            "roles/primary",
+            "roles/secondary",
+            "strengths/3",
+            "weaknesses/0",
+            "counters",
+            "countered_by/0",
+            "crew",
+            "memorable",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/7.5cm_le.IG_18_Infantry_Support_Gun",
+          "title": "7.5cm le.IG 18 Infantry Support Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "A short stub: cheap to buy and easy to move, it behaves like a howitzer and has a free barrage; it names soft vehicles, soldiers and buildings as its best targets. Its cooldown figure is older than the patch notes.",
+          "supports": [
+            "abilities/0",
+            "strengths/1",
+            "mobility/notes",
+            "roles/primary",
+            "roles/secondary",
+            "armament/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: cheaper, lower penetration, shorter reach for its own fire, longer barrage wait, a smoke barrage with its own wait, a larger blast radius, and incendiary rounds from the Feuersturm doctrine that scatter wider when aimed at unseen ground.",
+          "supports": [
+            "cost_band",
+            "armament/0/range",
+            "armament/0/traits",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "roles/secondary",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/34482/tip-of-the-week-8-the-pak-howitzer-and-the-leig",
+          "title": "Tip of the Week #8: the Pak Howitzer and the leIG, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A guide to the support guns: keep it just behind the army, it is more accurate firing directly, guard it with named squads and machine guns, watch for late artillery, and re-crew it near the headquarters.",
+          "supports": [
+            "mobility/notes",
+            "armament/0/summary",
+            "weaknesses/1",
+            "countered_by/1",
+            "combos",
+            "on_death/notes"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/450494",
+          "title": "Feuersturm Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Files of 10 September 2021",
+          "note": "Prints the game’s ability text: a doctrine ability that gives the le.IG 18 incendiary rounds.",
+          "supports": [
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No figure found for this gun. Medium is taken from other team weapons, such as the MG42 team at the speed reference’s pace (https://companyofheroes.fandom.com/wiki/MG42_Heavy_Machine_Gun, read, not cited)."
+        },
+        {
+          "path": "body/count",
+          "note": "Four comes from the Oberkommando West rows of the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited), where the mortar crew row is taken to be this gun."
+        },
+        {
+          "path": "mobility",
+          "note": "Retreat is not settled: the same tab says this crew cannot retreat, and no page read says the gun can. It is not listed as a strength or a weakness."
+        },
+        {
+          "path": "cost_band",
+          "note": "Page 8 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/8, read, not cited) says the Battlegroup Headquarters truck offers the gun once set up, now arriving from off the map. That wording could mean a free first gun; the price coded is what a gun is bought for."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wiki gives a shorter wait than the patch notes of December 2017; the notes are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen rests on its long reach and on the patch notes mentioning shots at unseen ground; no sight figure of its own is given."
+        },
+        {
+          "path": "armament/0",
+          "note": "No side arm is listed for the crew on any page read. Page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited) says the gun fires in an arc and no longer straight at targets, while the guide still speaks of direct fire."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the smoke barrage, which hides friends from enemy sight. As a button it ranks above anti-infantry, which the gun itself gives by its blast and by the game’s line on what it is good against. Anti-armour is left out although light vehicles are named: explosive damage does not meet its requirement."
+        },
+        {
+          "path": "on_death",
+          "note": "Page 3 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited) says that a team’s gun cannot be destroyed while it is manned, only once it is abandoned, and a guide says this gun can be re-crewed. So it stays on the field; class infantry leaves no wreck in our list."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The guide names heavy late-game artillery as a threat; it is read as counter-battery fire."
+        },
+        {
+          "path": "lineage",
+          "note": "The DAK army page of coh3stats (https://coh3stats.com/explorer/races/dak, read, not cited) lists a le.IG 18 support gun team in Company of Heroes 3, so the two are linked."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The dead zone is in the artillery tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=258896154, read, not cited), for its own fire and for the barrage. The older unit guide says it can fire straight at targets nearby, without a figure."
+        },
+        {
+          "path": "weaknesses/2",
+          "note": "From the same artillery tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=258896154, read, not cited)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "lineage": "7-5cm-le-ig-18-infantry-support-gun",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "buffer, anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The game calls it effective against light vehicles, but its shells are explosive, so anti-armour fails its requirement."
+        },
+        {
+          "path": "mobility",
+          "used": "no trait",
+          "wanted": "sets up before firing",
+          "note": "The crew sets the gun up by itself before it fires, as all gun teams of this game do; no term records that."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.raketenwerfer-43-at-launcher",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Raketenwerfer 43 Anti-Tank Rocket Launcher",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Command Headquarters",
+        "basis": "Bought at the starting headquarters; the guide rates it as the soonest source of anti-tank fire."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Its manpower price after the September 2019 patch, with no fuel, is under the low threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "A light launcher that its crew moves; the guide says it is more mobile than the other anti-tank guns, and unlike them it can retreat."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "A crew of five with a light rocket launcher."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar. A building it garrisons shelters the crew."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "Raketenwerfer 43",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Fires armour-piercing rockets at vehicles, tanks and player-built structures within a front arc. It hits less hard than the bigger anti-tank guns. The blast reaches only about a quarter of a metre from the hit."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew moves and fights as one unit and can go into most buildings."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "deploy",
+          "source": "veterancy",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "From the first rank, a crew that is standing still can hide the launcher for an ambush. While hidden it cannot move, only turn."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the launcher is left on the ground, where infantry can man it. Only then can it be destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:retreat-to-base",
+          "why": "Unlike other anti-tank guns, the crew can run home when it is in danger."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "Its crew can take it into most buildings and fire from there."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Ranked crews can hide and wait for a vehicle to come close."
+        },
+        {
+          "ref": "immune:suppress-with-fire",
+          "why": "Since a December 2017 patch machine-gun fire can no longer suppress it."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "It can be fielded before any other anti-tank weapon, to stop early vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:rockets",
+          "why": "Its rockets lack the punch and penetration of the larger anti-tank guns."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew are unprotected men, exposed when infantry gets round their flank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry working round its flank is a known danger for it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "It is good against light vehicles, medium tanks and assault guns."
+        }
+      ],
+      "combos": [],
+      "memorable": "A rocket launcher that goes into houses, hides in wait and can run home, unlike other anti-tank guns.",
+      "as_player": "Your early tank answer: buy it from the start, tuck it into a house or hide it on a road once ranked, fire at the flank of a vehicle and retreat before infantry reaches you. It cannot duel heavy tanks.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line is the game’s own description: armour-piercing rockets for vehicles, tanks and built structures, good against light vehicles, medium tanks and assault guns, able to retreat and to garrison most buildings. The writer adds less penetration than larger guns, early arrival and camouflage.",
+          "supports": [
+            "name",
+            "tier",
+            "roles/primary",
+            "armament/0",
+            "abilities/0",
+            "mobility/notes",
+            "strengths/0",
+            "strengths/1",
+            "strengths/2",
+            "strengths/4",
+            "weaknesses/0",
+            "counters/0",
+            "memorable",
+            "armour/notes",
+            "crew/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 Changelog (page 3), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of April to September 2015",
+          "note": "Copies official notes: camouflage arrives as a toggle, weapon teams can no longer be destroyed while manned, and a bug fix says the launcher’s crew fired at vehicles or at infantry and gave away their hiding place.",
+          "supports": [
+            "armament/0/can_target",
+            "on_death/notes",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of April 2016 to April 2017",
+          "note": "Copies official notes: its firing arc widened a little; it had become too open to infantry on its flanks; and crews opening fire by themselves spoiled ambushes from hiding.",
+          "supports": [
+            "armament/0/mount",
+            "countered_by/0",
+            "abilities/0",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: the rocket no longer hits terrain, and the launcher can no longer be suppressed.",
+          "supports": [
+            "strengths/3",
+            "armament/0/delivery"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of September 2019",
+          "note": "Copies official notes of September 2019: dearer, longer reach, a crew of five, camouflage only while still and from the first rank, retreat kept.",
+          "supports": [
+            "cost_band",
+            "armament/0/range",
+            "body/count",
+            "crew",
+            "abilities/0",
+            "strengths/2",
+            "strengths/0"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Empty: the camouflage that might make it a raider or infiltrator comes only with rank, and nothing else read gives a second job."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure found for this launcher. Medium is taken from other team weapons, such as the MG42 team at the speed reference’s pace (https://companyofheroes.fandom.com/wiki/MG42_Heavy_Machine_Gun, read, not cited)."
+        },
+        {
+          "path": "armament/0/family",
+          "note": "Rockets, from the guide’s words and the weapon’s name. It works in play as an anti-tank gun, one heavy round at a time, which would read as a cannon."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Long by the patch figure. Not off-screen: no sight figure of its own is given and nothing says it needs spotters."
+        },
+        {
+          "path": "armament/0",
+          "note": "No side arm is listed for the crew on any page read. The Raketenwerfer page of the wiki (https://companyofheroes.fandom.com/wiki/Raketenwerfer_43_Anti-Tank_Rocket_Launcher, read, not cited) compares it with the Pak 40."
+        },
+        {
+          "path": "strengths/3",
+          "note": "Page 2 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited) had made it able to be suppressed; the later note removes that. The registry note says anti-tank guns other than this one are immune, from the older note."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide, read, not cited) gives a much stronger first shot out of hiding; no official page read states it, so it is not recorded."
+        },
+        {
+          "path": "on_death",
+          "note": "Page 3 has a team’s gun destroyed only once it is abandoned, and page 8 (https://www.coh2.org/topic/4307/coh2-changelog/page/8, read, not cited) makes this launcher easier to destroy when its crew is gone. So it stays on the field; class infantry leaves no wreck in our list."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, read, not cited), which gives the rocket a blast of about a quarter of a metre."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Infantry rests on one bug-fix line of 2015, which has the crew fire at vehicles or infantry. The game’s own text names only vehicles and structures."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Deploy because the crew cannot move at all while hidden. It sets nothing up and no page read makes the stock unit stronger for it, so no mode is recorded."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "no trait",
+          "wanted": "sets up before firing",
+          "note": "The crew sets the gun up by itself before it fires, as all gun teams of this game do; no term records that."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.mg34-heavy-machine-gun-team",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "MG34 Heavy Machine Gun Team",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Battlegroup Headquarters",
+        "basis": "Bought at the starting headquarters once a Battlegroup or a Mechanized Regiment Headquarters is set up; both are first-tier trucks in the registry."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 250,
+        "basis": "Its manpower price after the December 2017 rise, with no fuel, is under the low threshold that is set from the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "The crew must set the gun up before it can fire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A crew of four serving one machine gun."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each crewman has his own health bar."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "MG34",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "suppress"
+          ],
+          "summary": "A set-up machine gun whose fire pins infantry inside its wide arc. It does less damage than other heavy machine guns."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The crew moves and fights as one unit."
+      },
+      "abilities": [
+        {
+          "name": "Fire Incendiary Armor Piercing Rounds",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "From the first rank, the crew changes to special ammunition for a while: after a quick reload its rounds hit much harder and pierce better, enough to fight light vehicles. Costs munitions; no wait is given."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "If the crew are killed the gun can be left on the ground for infantry to man."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Once set up its stream of fire keeps enemy infantry pinned down."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheaper to field than the other heavy machine guns."
+        },
+        {
+          "ref": "tier:t1",
+          "why": "It arrives early, in an army short of other weapons that pin."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its gun is weaker than the other heavy machine guns of the game."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Although wide, its arc is all it covers, and it must set up before it can fire."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that comes from outside its arc can get at the crew."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It is effective against massed infantry inside its firing arc."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "With its special rounds it can even fight light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "The gun pins enemy infantry while assault troops move in and finish them."
+        },
+        {
+          "ref": "unit:coh2.okw.sturmpioneer-squad",
+          "why": "Sturmpioneers are named for closing in on infantry this gun has pinned."
+        }
+      ],
+      "memorable": "The cheap old machine gun of the Oberkommando West, with a wide arc and a burning special round against light vehicles.",
+      "as_player": "Set it up facing the way they will come and pin the rush; your assault squad then walks up and finishes them. Ranked, switch to the burning rounds against light vehicles. Move it early when flanked.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line is the game’s own description: once set up it pins soldiers, this class of gun does well on crowds of them inside the arc it covers, and a tech building must stand first. The writer adds the first-rank incendiary rounds and their use against light vehicles.",
+          "supports": [
+            "name",
+            "tier",
+            "roles/primary",
+            "armament/0",
+            "abilities/0",
+            "strengths/0",
+            "strengths/2",
+            "weaknesses/1",
+            "counters",
+            "crew",
+            "mobility/notes",
+            "countered_by/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/MG34_Heavy_Machine_Gun_Team",
+          "title": "MG34 Heavy Machine Gun Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Suppression against infantry, weaker but cheaper than other heavy machine guns, a wide arc, teamwork with Sturmpioneers, and built at the main headquarters once a second headquarters stands.",
+          "supports": [
+            "tier",
+            "armament/0",
+            "strengths/1",
+            "weaknesses/0",
+            "combos",
+            "memorable",
+            "roles/primary",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of April 2016 to April 2017",
+          "note": "Copies official notes: the gun becomes a standard unit, bought at the headquarters once a Battlegroup or Mechanized headquarters stands.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Official notes of August 2017 to May 2019",
+          "note": "Copies official notes: a dearer and harder-hitting gun; a supply drop can leave an unmanned MG 34 to be crewed.",
+          "supports": [
+            "cost_band",
+            "on_death/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "version": "April 2019",
+          "note": "Length and munitions cost of the incendiary round order, its damage and penetration gain, and the faster reload when it starts.",
+          "supports": [
+            "abilities/0"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour is left out: the special rounds that let it fight light vehicles come only with rank. Disabler fails its requirement, as the fit note says."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure found for this team. Medium is taken from the MG42 team at the speed reference’s pace (https://companyofheroes.fandom.com/wiki/MG42_Heavy_Machine_Gun, read, not cited)."
+        },
+        {
+          "path": "body/count",
+          "note": "Four comes from the Oberkommando West rows of the target size tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach figure comes from the range tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited)."
+        },
+        {
+          "path": "armament/0/delivery",
+          "note": "No page says how the bullets travel; hitscan is the machine gun family’s default."
+        },
+        {
+          "path": "armament/0",
+          "note": "No unit page or guide read lists a side arm for the crew. The weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited) has a row whose name reads as a Kar 98k rifle of the MG34 crew, with figures only, so it is not recorded."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "Reasoned: the pages give the gun an arc that it must be set up to cover, so attackers outside that arc are safe from it."
+        },
+        {
+          "path": "on_death",
+          "note": "The supply drop note shows that an unmanned gun can be crewed, and page 3 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited) has a team’s gun destroyed only once it is abandoned. So it stays on the field; class infantry leaves no wreck in our list."
+        },
+        {
+          "path": "lineage",
+          "note": "The DAK army page of coh3stats (https://coh3stats.com/explorer/races/dak, read, not cited) lists an MG34 machine gun team in Company of Heroes 3, so the two are linked."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent big-german-guns",
+      "lineage": "mg34-heavy-machine-gun-team",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "none",
+          "wanted": "disabler",
+          "note": "Its suppression slows infantry, but no weapon trait in disabler’s requirement is met by suppress."
+        },
+        {
+          "path": "mobility",
+          "used": "no trait",
+          "wanted": "sets up before firing",
+          "note": "The crew must set the gun up after moving; no term records that."
+        }
+      ]
+    }
+  ]
+}

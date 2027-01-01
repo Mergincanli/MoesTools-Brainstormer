@@ -1,0 +1,1445 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.soviet.is-2-heavy-tank",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "IS-2 Heavy Tank",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "A commander call-in that also needs the Soviet top tank building, the last step of the tier map."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1330,
+        "basis": "Manpower plus three times fuel comes to a little over twice the average price of the four standard medium tanks, just past the very-high line. The call-in price on the wiki matches the one set by the 2014 patch notes."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "A little over one and a half times the pace of the rifle squad, about three quarters as fast as a T-34/76. The wiki says it picks up speed more slowly than medium tanks but reverses quickly. It can crush things in its way."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 decided: a battle tank of the game. Rear armour is less than half as strong as the front. Each hit rolls to pierce and can bounce. A badly damaged main gun can be knocked out, and anti-tank snares can damage the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as the ordinary rifle squad. No source gives it a wider circle for finding hidden units."
+      },
+      "armament": [
+        {
+          "name": "122 mm D-25T cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "One very large shell at a time with a long wait between shots and poor accuracy. High penetration against tanks and a wide blast that catches infantry near the impact. Reaches a little further than the rifle squad."
+        },
+        {
+          "name": "DT turret machine guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two light machine guns on the turret, one facing forward and one facing back, so they turn with the main gun. They reach as far as the rifle squad."
+        },
+        {
+          "name": "12.7 mm DShK 38 heavy machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "low-air",
+            "high-air",
+            "structure"
+          ],
+          "traits": [],
+          "condition": "Bought on the tank with munitions as an upgrade.",
+          "summary": "A roof-mounted heavy machine gun that turns all round. It adds fire against infantry and can shoot at aircraft.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Stock, every gun turns with the turret, so one player drives and shoots. The roof gun is an upgrade and does not add a seat."
+      },
+      "abilities": [
+        {
+          "name": "OF-471 Fragmentation Shell",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked at the first rank. A special shell aimed at a spot within gun reach that bursts over a much wider area than a normal shot, hurting infantry and light vehicles. A patch note adds that a vehicle it strikes is stunned very briefly, even when the shell fails to pierce. Each use costs munitions.",
+          "patterns": [
+            "fire-power-shot"
+          ]
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "summary": "Comes with the Armored Assault commander. The crew stop the tank and mend it until it is whole, with the weapons silent. It only works out of combat, and each use costs munitions.",
+          "patterns": [
+            "heal-self"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck of a built vehicle stays on the map and can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Shells from medium tanks bounce off its thick front more often than not, though a later patch thinned it to help anti-tank guns and tank destroyers."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The big shell has a wide blast, so it punishes bunched infantry and gun teams."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its high-penetration shell goes through the front of a medium tank almost every time."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "The back is far weaker than the front, so anything that gets behind it does heavy harm."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun is slow to fire and was tuned to be the least accurate among the heavy tanks."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy even for a tank, it starts more slowly than medium tanks and struggles to escape driving forwards."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "The player can field just one at once."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons are its main danger, above all when they get round to the sides or rear."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Enemy tanks that flank it hurt it even more than lighter weapons do."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Shells from medium tanks mostly bounce off its front, while its own go through theirs almost every time."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The blast, and the fragmentation shell after a rank, tear into squads and gun teams."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "It goes in first and draws anti-tank fire while other tanks follow to pick off key targets."
+        },
+        {
+          "ref": "role:siege",
+          "why": "An artillery barrage can follow it in and finish off the key enemies it has drawn fire from."
+        }
+      ],
+      "memorable": "A limit-one Soviet giant: one slow, huge shell at a time behind a front that shrugs off most fire.",
+      "as_player": "You drive a heavy tank and aim one slow, hard gun with a wide blast, with turret machine guns beside it. Keep your front to the enemy and do not go alone. A rank adds a fragmentation shell, the right commander a repair stop, and munitions a roof gun.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/IS-2_Heavy_Tank",
+          "title": "IS-2 Heavy Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the weapons, abilities, strengths and weaknesses sections.",
+          "supports": [
+            "faction",
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "strengths/0",
+            "strengths/2",
+            "weaknesses/0",
+            "weaknesses/2",
+            "weaknesses/3",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. IS-2 heavy tank section and the change that makes heavy call-ins need the top tech building.",
+          "supports": [
+            "tier",
+            "armament/0/traits",
+            "abilities/0",
+            "strengths/1",
+            "weaknesses/1",
+            "counters/1",
+            "armour",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 Changelog (page 3), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The limit of one heavy vehicle, the vehicle critical hits and the note that wrecks of built vehicles can be salvaged.",
+          "supports": [
+            "availability",
+            "armour/models",
+            "on_death",
+            "weaknesses/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "COH2 Changelog (page 2), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The 2014 IS-2 rework: its developer comment on anti-armour and anti-infantry strength, and the new price.",
+          "supports": [
+            "roles/secondary",
+            "cost_band",
+            "armament/0/damage"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Soviet Vehicle Crew Self Repair entry.",
+          "supports": [
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles",
+          "note": "No copy of the in-game description was found. The commander page on coh2stats (coh2stats.com/commanders/soviet/5580) only says the tank can be deployed."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on a 2014 developer comment in the patch notes that credits the tank with more anti-armour strength, read as a source calling the gun anti-armour. It was not read as official strong-against text, which would have made anti-armour the primary role. No other page labels the gun: the data spreadsheet puts it in a gun table headed AT weapons that also lists machine guns and mortars."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crushing rests on the speed tab of the data spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Coded armour-piercing from the anti-armour comment and the family default. Without that comment the wide blast would point to explosive."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach of the turret machine guns rests on the small arms tab of the data spreadsheet (docs.google.com, gid 705637913), which has it level with the rifle squad; the wiki gives none."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "High air is listed because the wiki says the roof gun shoots at aircraft and the game does not split its fliers by height. The AA tab of the data spreadsheet (docs.google.com, gid 193111409) lists this roof gun among weapons that fire at planes. Read as an anti-aircraft label, that heading would also bring the anti-air trait."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The wiki gives no reach for the roof gun; the armour tab of the data spreadsheet (docs.google.com, gid 1638665511) has it about level with the rifle squad."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The Armored Assault commander page (coh2stats.com/commanders/soviet/5923) gives the repair to vehicle crews in general. It is recorded here because the wiki lists it on this tank and the batch note puts commander repairs on the vehicle."
+        },
+        {
+          "path": "armour/models",
+          "note": "Bouncing and the front and rear halves also rest on the wiki page Penetration (companyofheroes.fandom.com/wiki/Penetration_(coh2)), which says vehicles have no side armour."
+        },
+        {
+          "path": "strengths",
+          "note": "How often shells go through rests on the health, armour and gun tab of the data spreadsheet (docs.google.com, gid 1638665511). It covers counters/0 too. The wiki still says that two hits kill most medium tanks; since the 2014 rework cut the gun's damage it takes about twice as many."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-heavy",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "fire-power-shot",
+          "note": "The shell trades raw damage for a wider area rather than hitting far harder than the normal round."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.kv-1-heavy-tank",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "KV-1 Heavy Tank",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "A commander call-in that is produced with the Soviet top tank building, the last step of the tier map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 855,
+        "basis": "Manpower plus three times fuel comes to about three tenths more than the average price of the four standard medium tanks, inside the medium band. Both parts are from the wiki, since the price tab of the data spreadsheet has no row for this call-in."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "deploy-anchor"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.7,
+        "notes": "About one and seven tenths the pace of the rifle squad and about four fifths as fast as a T-34/76. It can crush things in its way. The Hull Down button needs the first rank."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 decided: a battle tank of the game. Rear armour is about three fifths as strong as the front. Each hit rolls to pierce and can bounce. A badly damaged main gun can be knocked out until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as the ordinary rifle squad. No source gives it a wider circle for finding hidden units."
+      },
+      "armament": [
+        {
+          "name": "76 mm ZiS-5 tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A medium tank's gun, close to what the T-34/76 carries. It serves against all ground targets but hits softly for a heavy tank. Its shell bursts over a small area, and it reaches a little further than the rifle squad."
+        },
+        {
+          "name": "DT coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A light machine gun beside the main gun that turns with the turret and cuts at infantry. It reaches as far as the rifle squad."
+        },
+        {
+          "name": "DT hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A second light machine gun in the hull, against infantry. It reaches as far as the rifle squad. No source says how far it turns."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The hull machine gun sits apart from the turret and fires alongside the main gun, so it goes to a gunner. Alone, the driver still drives and works both turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Hull Down",
+          "kind": "deploy",
+          "source": "veterancy",
+          "summary": "Unlocked at the first rank. The tank digs in where it stands and, after a set-up wait, takes less damage and reloads faster. It cannot move until the player switches it off.",
+          "patterns": [
+            "deploy-siege-mode"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down",
+          "via": "deploy-siege-mode",
+          "summary": "Dug in and unable to move. Hits hurt somewhat less and the guns reload faster once the set-up wait is over. The weapons stay the same."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be broken up by salvaging squads for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "It takes a great deal of punishment and is better at soaking damage than at dealing it."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "It undercuts a good number of other heavies, costing far less than the IS-2 or KV-2."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its hull and coaxial guns match those of the medium tank and threaten infantry that try to slip past."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Once ranked, digging in makes it harder to kill and quicker to fire where a line must hold."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun hits softly for a heavy tank."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "The rear is much thinner than the front, so flankers get through far more often."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in it cannot drive, so it gives up chasing or getting away until it switches back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A Panther wins a head-on gun duel, and two or more Raketenwerfer anti-tank guns firing together are also more than it can take."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Two direct hits from a Sturmtiger finish it off, though landing both is unlikely."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its gun lets it fight German medium tanks with some success."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A patch made its gun and machine guns more of a threat to soldiers on foot."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It stands in front and takes the fire while harder-hitting guns behind it do the killing."
+        }
+      ],
+      "memorable": "A slab of Soviet armour that is there to be shot at while others do the shooting.",
+      "as_player": "You drive a tough, mid-priced heavy and fire a modest gun with a coaxial machine gun. Take the hits for your team and keep your front forward. A gunner works the hull gun. After a rank, dig in to hold a spot, giving up movement while you do.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/KV-1_Heavy_Tank",
+          "title": "KV-1 Heavy Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox, the opening text, weapons, weakness and veterancy sections.",
+          "supports": [
+            "faction",
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "armour",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "strengths/0",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by",
+            "combos",
+            "body",
+            "modes/0",
+            "strengths/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. KV-1 section: a new Hull Down button at the first rank and stronger machine guns.",
+          "supports": [
+            "armament/1",
+            "armament/2",
+            "crew/model",
+            "abilities/0",
+            "strengths/2",
+            "strengths/3",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. KV-1 section of June 2021 (more health, Hull Down wait and bonus) and the main gun critical hit change of February 2021.",
+          "supports": [
+            "armour/models",
+            "abilities/0",
+            "modes/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Soviet Hull Down entry and the Salvage entry.",
+          "supports": [
+            "abilities/0",
+            "modes/0",
+            "on_death",
+            "strengths/3",
+            "weaknesses/2",
+            "mobility/traits"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "COH2 Changelog (page 2), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The 2014 KV-1 changes: a stronger gun against mid-sized tanks and steadier fire on the move against soldiers.",
+          "supports": [
+            "counters"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles",
+          "note": "No copy of the in-game description was found. The commander pages on coh2stats (coh2stats.com/commanders/soviet/5576) only say the tank can be ordered in."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour is left off: the wiki calls its firepower weak for a heavy, and the 2014 patch comment only says it engages medium armour better than before."
+        },
+        {
+          "path": "tier",
+          "note": "The patch note of the rework that added it to commanders (page 6 of the thread) names the required building Support Armor instead of the Mechanized Armor Kampaneya the wiki gives.",
+          "sources_disagree": true
+        },
+        {
+          "path": "cost_band",
+          "note": "The 2014 patch notes (page 2 of the thread) set a lower manpower price. The wiki's infobox carries the health and population of June 2021, and the Soviet unit guide on coh2.org, edited after later patches, gives the same higher price, so that one is used. No patch note read records the rise. The band is medium either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crushing rests on the speed tab of the data spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "strengths/1",
+          "note": "The Company of Heroes Wiki page Soviet Union (CoH 2) also rates it as cheap next to many heavies."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Armour-piercing is the family default. The small burst would also allow explosive; no page calls the gun anti-tank apart from the headings of the data spreadsheet's gun tables."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the data spreadsheet (docs.google.com, gid 1619743570), which gives the shell a burst smaller than the IS-2's. No patch note names one."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach of both machine guns rests on the small arms tab of the data spreadsheet (docs.google.com, gid 705637913): on KV and T-34 alike, the bow and turret guns match a rifle squad for reach."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "Coded as a fixed hull gun on a second seat, which gives free aim. The patch note names a hull gun but not how far it turns; limited arc is the other reading."
+        },
+        {
+          "path": "armour/models",
+          "note": "Bouncing and the front and rear halves rest on the wiki page Penetration (companyofheroes.fandom.com/wiki/Penetration_(coh2)) with the armour figures on the unit page."
+        },
+        {
+          "path": "combos",
+          "note": "The partner is reasoned from the wiki saying it is better at taking damage than at dealing it; no page names a partner."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The page names only the Sturmtiger; the explosive damage type of its shot is our reading."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-heavy"
+    },
+    {
+      "id": "coh2.soviet.kv-2-heavy-assault-tank",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "KV-2 Heavy Assault Tank",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry",
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "A commander call-in that also needs the Soviet top tank building, the last step of the tier map."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1320,
+        "basis": "Manpower plus three times fuel comes to about twice the average price of the four standard medium tanks, just past the very-high line."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "deploy-anchor"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.63,
+        "notes": "A little over one and a half times the pace of the rifle squad and about three quarters as fast as a T-34/76, the slowest of the KV tanks. It can crush things in its way."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A KV hull carrying a massive howitzer turret."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 decided: a battle tank of the game. Rear armour is only two fifths as strong as the front. Each hit rolls to pierce and can bounce. A badly damaged main gun can be knocked out, and anti-tank snares can damage the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as the ordinary rifle squad. No source gives it a wider circle for finding hidden units."
+      },
+      "armament": [
+        {
+          "name": "152 mm M-10T howitzer",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Fired directly while the tank is mobile: one enormous shell with a wide blast and a long reload. It still does part of its damage when it fails to pierce. Reaches a little further than the rifle squad."
+        },
+        {
+          "name": "152 mm M-10T howitzer (Firing Positions)",
+          "slot": "alternate",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "condition": "Only while the tank is set up in Firing Positions.",
+          "summary": "The same howitzer used as artillery: about twice the rifle's reach, past what the tank sees, with quicker reloads and a dead zone close in.",
+          "patterns": [
+            "deploy-siege-mode"
+          ],
+          "mode": "siege"
+        },
+        {
+          "name": "DP-27 machine guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two light machine guns that fire at infantry, reaching as far as the rifle squad. No page about this tank says where they sit."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No page places the machine guns on mounts of their own, so one player drives and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Firing Positions (siege mode)",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "The tank sets up where it stands and cannot move. The howitzer becomes artillery with much longer reach, quicker reloads and a minimum range. Switching again packs it up.",
+          "patterns": [
+            "deploy-siege-mode"
+          ]
+        },
+        {
+          "name": "Inspire Infantry",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked at the first rank. For a short while, infantry near the tank move faster and fire again sooner. Each use costs munitions.",
+          "patterns": [
+            "rally-allies"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "siege",
+          "name": "Firing Positions",
+          "via": "deploy-siege-mode",
+          "summary": "Anchored and unable to move. The direct fire of the howitzer is replaced by long-reaching artillery fire with quicker reloads and a dead zone close to the tank."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck of a built vehicle stays on the map and can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Set up, it can shell things far past what it can see itself."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each shell blasts a wide area, which is deadly to infantry."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick front armour lets it fight at the front as an assault tank when it is not set up."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Anchored, it holds an area or supports an attack on dug-in enemies with longer reach and faster fire."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "While set up it cannot move, so it is a fixed target until it packs up."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Set up, its gun cannot hit enemies that are already close."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "A patch thinned its rear sharply, so shots from behind go through easily."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "The player can field just one at once."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank hunters that get round behind it pierce its thin rear, most easily while it is anchored."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Enemy artillery can drop shells on it while it is set up and cannot step away."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The wide blast is good against soldiers."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Its huge shell still does fair harm to most armour, even when it fails to pierce."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter up front lets the anchored gun use its whole reach."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "After a rank it can speed up nearby infantry, and they can guard the ground it cannot shoot."
+        }
+      ],
+      "memorable": "A heavily armoured hulk with a giant howitzer that plants itself and starts shelling like artillery.",
+      "as_player": "You drive a ponderous assault tank with a huge-blast howitzer. Press the set-up key to become artillery: you cannot move, you gain long reach and quick reloads, and close targets are out of bounds. Pack up before flankers reach your thin back.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/KV-2_Heavy_Assault_Tank",
+          "title": "KV-2 Heavy Assault Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox, the overview and veterancy sections.",
+          "supports": [
+            "faction",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "modes/0",
+            "strengths",
+            "counters",
+            "weaknesses/0",
+            "weaknesses/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. KV-2 rework: blast area, penetration, thinner rear, set-up mode reload and Inspire Infantry.",
+          "supports": [
+            "armament/0",
+            "armament/0/traits",
+            "armament/1/traits",
+            "abilities/1",
+            "strengths/2",
+            "weaknesses/2",
+            "combos/1",
+            "armour",
+            "modes/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 Changelog (page 3), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The limit of one heavy vehicle, the vehicle critical hits and the note that wrecks of built vehicles can be salvaged.",
+          "supports": [
+            "availability",
+            "armour/models",
+            "on_death",
+            "weaknesses/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Firing Positions entry: more maximum and minimum range, and no movement.",
+          "supports": [
+            "abilities/0",
+            "modes/0",
+            "armament/1/range",
+            "armament/1/traits",
+            "abilities/1",
+            "weaknesses/0",
+            "weaknesses/1",
+            "mobility/traits",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, health, armour and gun tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before the patch of February 2021. Its gun table gives the longer reach for this tank.",
+          "supports": [
+            "armour",
+            "armament/0",
+            "armament/1/range",
+            "strengths/0",
+            "counters/1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles",
+          "note": "No copy of the in-game description was found. The commander page on coh2stats (coh2stats.com/commanders/soviet/7247) only says the tank can be ordered in. Siege comes from the set-up mode."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer is not ranked: Inspire Infantry needs a rank and no step of the role rules takes a rank-up button. Anti-armour is left off although the rework notes say it does better against armour."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Explosive because the shell is a wide blast and no page calls the gun anti-tank, though the wiki rates it reasonably good against armour."
+        },
+        {
+          "path": "armament/1",
+          "note": "Coded as a second entry because set-up fire behaves as artillery. The pages present one howitzer with a longer reach, so one entry is the other reading."
+        },
+        {
+          "path": "armament/1/delivery",
+          "note": "Lobbed is read from the wiki calling the set-up tank a heavy artillery unit and from the ballistic tab of the data spreadsheet (docs.google.com, gid 483785063), which names the set-up gun indirect. No page read describes the shell's arc."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The wiki calls the set-up reach medium for artillery; the figures in the data spreadsheet and the ability guide put it far past the tank's sight."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The reach rests on the KV rows of the small arms tab of the data spreadsheet (docs.google.com, gid 705637913); the wiki gives none."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "No page about this tank places the two machine guns, so they take the family default and stay with the driver. The small arms tab of the data spreadsheet (docs.google.com, gid 705637913) names a hull gun and a turret gun for the KV tanks without saying which tanks; a hull gun would argue for a second seat."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crushing rests on the speed tab of the data spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "armour/models",
+          "note": "Bouncing and the front and rear halves rest on the wiki page Penetration (companyofheroes.fandom.com/wiki/Penetration_(coh2)) with the armour figures on the unit page."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the thin rear and the immobile set-up mode; no page names a counter."
+        },
+        {
+          "path": "combos",
+          "note": "The spotter is reasoned from a reach past the tank's own sight, and infantry as a guard from the dead zone close to the set-up gun; no page names a partner."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-heavy"
+    },
+    {
+      "id": "coh2.soviet.kv-8-heavy-flamethrower-tank",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "KV-8 Heavy Flamethrower Tank",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "area-denial",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "A commander call-in ordered from the Soviet top tank building, the last step of the tier map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 825,
+        "basis": "Manpower plus three times fuel comes to about a quarter more than the average price of the four standard medium tanks, inside the medium band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.7,
+        "notes": "About one and seven tenths the pace of the rifle squad and about four fifths as fast as a T-34/76. It can crush things in its way."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 decided: a battle tank of the game. Rear armour is a little over half as strong as the front. Each hit rolls to pierce and can bounce. A badly damaged main gun can be knocked out, and anti-tank snares can damage the engine until it is repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as the ordinary rifle squad. No source gives it a wider circle for finding hidden units."
+      },
+      "armament": [
+        {
+          "name": "45 mm M1932 tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A small tank gun for light vehicles, with a very small blast. It struggles against medium and heavy armour and reaches a little further than the rifle squad."
+        },
+        {
+          "name": "ATO-41 flame projector",
+          "slot": "alternate",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "damage-over-time",
+            "zone"
+          ],
+          "condition": "When the player switches from the gun to the flame projector.",
+          "summary": "Bursts of flame that wash over an area, keep burning and leave patches of fire on the ground. It is for infantry and buildings, and reaches a little short of the rifle squad.",
+          "patterns": [
+            "switch-weapon-mode"
+          ]
+        },
+        {
+          "name": "DT machine guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Light machine guns that fire at infantry, reaching as far as the rifle squad. No page about this tank says where they sit."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The gun and the flame projector take turns, and no page about this tank places the machine guns on a mount of their own, so one player drives and shoots."
+      },
+      "abilities": [
+        {
+          "name": "Use Main Gun / Flame Projector",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "Swaps the main weapon between the 45 mm gun for light vehicles and the flame projector for infantry and buildings. It costs nothing.",
+          "patterns": [
+            "switch-weapon-mode"
+          ]
+        },
+        {
+          "name": "Inspire Infantry",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked at the first rank. For a time, infantry near the tank move faster and fire again sooner. Each use costs munitions.",
+          "patterns": [
+            "rally-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck of a built vehicle stays on the map and can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Its fire is deadly to infantry and keeps burning where it lands."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A very tough tank that soaks up a lot of Axis anti-tank fire."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Its heavy crush lets it drive straight over things in its way."
+        },
+        {
+          "ref": "pattern:switch-weapon-mode",
+          "why": "One key turns it from an infantry burner into a light-vehicle fighter as the fight changes."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The small gun cannot do much against medium and heavy armour."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The flame is a close-range weapon, so the tank has to drive in to use it."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its rear is much thinner than its front, so flankers get through far more often."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Medium and heavy tanks outfight it, as neither of its main weapons hurts them much."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The flame makes squads and gun crews run or burn."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "The small gun is there for the lighter enemy vehicles."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The flame projector burns buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "After a rank it can speed up infantry around it as they push in together."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "A partner that kills tanks covers the heavier enemies it is weak against."
+        }
+      ],
+      "memorable": "A heavy flame tank that swaps its fire for a small gun at the press of a key.",
+      "as_player": "You drive a very tough tank and choose with one key between a flame projector for squads and buildings and a small gun for light vehicles. Push in close with the fire, turn your front to danger and leave real tanks to your team.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/KV-8_Heavy_Flamethrower_Tank",
+          "title": "KV-8 Heavy Flamethrower Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, the short description and veterancy section.",
+          "supports": [
+            "faction",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/speed_raw",
+            "armour",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/1",
+            "strengths/0",
+            "body",
+            "weaknesses/2"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5926",
+          "title": "Anti-Infantry Tactics commander, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Copies the game's own description of the KV-8 call-in.",
+          "supports": [
+            "roles",
+            "tier",
+            "counters/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "KV-8 entry and tips; its prices are older.",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "roles/secondary",
+            "mobility/traits",
+            "strengths/1",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by",
+            "counters/0",
+            "counters/1",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. KV-8 changes: flame reach and burning ground, gun penetration and blast, armour and Inspire Infantry.",
+          "supports": [
+            "roles/secondary",
+            "armour",
+            "armament/0",
+            "armament/0/traits",
+            "armament/1",
+            "armament/1/traits",
+            "abilities/1",
+            "strengths/0",
+            "combos/0",
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 Changelog (page 3), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The flamethrower area damage change, the burning ground all flame weapons leave, the vehicle critical hits and the note that wrecks of built vehicles can be salvaged.",
+          "supports": [
+            "armament/1/traits",
+            "armour/models",
+            "on_death",
+            "roles/secondary"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Area denial comes from the burning ground that the flame projector leaves, by the letter of the role steps; no page says the tank is brought to hold ground, and it pushes assault off the list. Anti-armour rests on the light vehicles the game's description names; the Soviet unit guide rates it poor against medium and heavy armour. Buffer is not ranked: Inspire Infantry needs a rank and no step of the role rules takes a rank-up button."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "No page says which weapon is selected when the tank arrives. The 45 mm gun is primary because the wiki page calls it the main gun and lists it first, and the button in the Soviet unit guide does the same; the name and the description of the unit point to the flame projector."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Buildings are left out because the gun is labelled for light vehicles and no page says it damages buildings. Infantry rests on the patched blast."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on a blast radius figure in the patch notes, although the radius was cut to very little."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Infantry and buildings follow the weapon's labels in the Soviet guide and the Company of Heroes Wiki page Soviet Union (CoH 2). Neither says the flame hurts vehicles."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Splash rests on a general flamethrower change and burning ground on the KV-8 flame patch lines; page 4 of the patch thread also speaks of burning dots left by vehicle flamers."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The reach rests on the KV rows of the small arms tab of the data spreadsheet (docs.google.com, gid 705637913); the wiki gives none."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "No page about this tank places its machine guns. The Soviet guide says it shares the KV-1's chassis, whose patch note names a hull gun, and the small arms tab of the data spreadsheet (docs.google.com, gid 705637913) names a hull gun and a turret gun for the KV tanks, which would argue for a second seat."
+        },
+        {
+          "path": "counters/2",
+          "note": "Rests on the Company of Heroes Wiki page Soviet Union (CoH 2), which has the flame projector burning buildings."
+        },
+        {
+          "path": "tier",
+          "note": "Page 6 of the patch thread names the required building Support Armor, while the wiki and the game's description name the Mechanized Armor Kampaneya.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "Bouncing and the front and rear halves rest on the wiki page Penetration (companyofheroes.fandom.com/wiki/Penetration_(coh2)) with the armour figures on the unit page."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the Soviet guide saying it is weak against medium and heavy armour."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-heavy"
+    }
+  ]
+}

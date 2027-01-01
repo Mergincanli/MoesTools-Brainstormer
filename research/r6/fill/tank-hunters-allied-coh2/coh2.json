@@ -1,0 +1,1929 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.m10-tank-destroyer",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M10 Tank Destroyer",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "raider",
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Battalion Command Post",
+        "basis": "Armor Company's tank destroyer, which a patch moved from a plain call-in into the US top building; that building opens with the Major."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 540,
+        "basis": "Manpower plus three times fuel, from the community price tab, which has the later fuel cut. About four fifths of the four-tank anchor average, so under the medium line."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "A little quicker than the Sherman and level with the Cromwell among the anchor tanks, and it gets up to speed sooner (speed tab). It crushes (speed tab). Flanking Speed (abilities/0) is its boost button."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A tracked hull under a turret, handled as a tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 5 decided: no class names tank destroyers, and it keeps most of the Sherman's health and about three quarters of its front armour. Hits are rolled against armour; the rear is a little under half as thick as the front. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives how far it sees."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "3-inch main gun",
+          "slot": "primary",
+          "mount": "slow-turret",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The turret gun: gets through most armour and reaches a bit further than the anchor tanks' guns, with a slight blast where it lands. The ranked HVAP ability (abilities/1) makes it bite harder for a while."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The game's crew of four can leave the vehicle and work outside (abilities/2); a player version is one driver who also fires."
+      },
+      "abilities": [
+        {
+          "name": "Flanking Speed",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "For munitions, a brief surge: higher speed, sharper pick-up and harder to hit. It once waited for a rank and is now there from the start."
+        },
+        {
+          "name": "HVAP M93 Shells",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "From the first rank: for munitions, a short spell of better shells with clearly more penetration and accuracy."
+        },
+        {
+          "name": "Vehicle Crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "The crew climbs out (a universal key) and mends vehicles or buildings by hand, carrying M3 Grease Guns, with Thompsons added under this commander. While they are out, the empty hull is there for anyone to take."
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "Once the crew has a rank: for munitions, a quick patch that cures one broken part and a little health, with the crew far easier to hurt while they work."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "cost:low",
+          "why": "Cheap for a tank, so it is easy to replace and to field in numbers."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to get around a heavy vehicle and shoot its weaker sides, more so with Flanking Speed."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its gun does real work on tanks and light vehicles, and the ranked shells add to it."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "The crew can get out and mend it, or a neighbour, without engineers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:penetration-check",
+          "why": "Thinly armoured for a tank: the game's text marks anti-tank weapons as its weakness and the wiki finds it very fragile."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its armour is low for a tank, so standing and trading shots goes badly; it has to strike and move off."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and other tank killers bring it down quickly."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A tank that meets it head-on should win the trade, which its player is told to avoid."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks and light vehicles, the targets the game's description names."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks go down to it once it gets round them or arrives in a large group."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Armor Company's Bulldozer Sherman takes on soldiers and can build cover for tank destroyers while they fight armour."
+        },
+        {
+          "ref": "unit:coh2.us.m4a3-105mm-sherman-bulldozer",
+          "why": "The same reason: the commanders guide names the Bulldozer as their support."
+        }
+      ],
+      "memorable": "Armor Company's bargain tank destroyer, bought in numbers and sent round the side of bigger tanks.",
+      "as_player": "You drive a quick turreted gun: get round to the side, shoot, surge clear with Flanking Speed and avoid head-on trades. In a lull your crew hops out to mend it.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/19066/u-s-forces-commanders",
+          "title": "U.S. Forces Commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Under Armor Company it quotes the game's own description of the M10 and adds the writer's tips. Its price is older and is not used.",
+          "supports": [
+            "roles",
+            "strengths/1",
+            "strengths/2",
+            "weaknesses",
+            "countered_by",
+            "counters/0",
+            "counters/1",
+            "combos",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle paragraph: the Armor Company M10 is very fragile, cheap and easy to mass, good against heavy tanks in numbers, and easy prey for anti-tank guns.",
+          "supports": [
+            "strengths/0",
+            "weaknesses/0",
+            "countered_by/0",
+            "counters/1",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. M10 notes: now built at the Battalion Command Post with the Major needed, fuel price lowered, Flanking Speed free of its rank requirement.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities/0",
+            "strengths/0",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists cost and effects of Flanking Speed, HVAP M93 Shells and Repair Critical, and wreck salvage.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Rank unlocks: HVAP M93 Shells for this unit and Repair Critical for the Vehicle Crew.",
+          "supports": [
+            "abilities/1",
+            "abilities/3"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "armour/class",
+          "note": "Health and armour come from the community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited). The Company of Heroes 1 notes code their weaker M10 medium; here it stands close enough to the Sherman to be heavy."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price is from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited), filled before February 2021. The commanders guide prints an older and dearer fuel price."
+        },
+        {
+          "path": "mobility",
+          "note": "Speed and the crushing column come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited)."
+        },
+        {
+          "path": "strengths/3",
+          "note": "Rests on the Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew, not cited)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach comes from the armour and penetration tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited); no later patch note read changes it."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The wiki also speaks of it as mobile anti-tank. Read as the job of the unit, not a label on the gun, so the gun keeps every ground kind."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, not cited), which gives the shell a blast radius, a small part of a mortar shell's."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The crew, its weapons, its repair work and that an emptied vehicle can be taken are on the Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew, not cited); the registry asks for this entry on US vehicles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Raider rests on the game's description as quoted in the commanders guide, which has this tank flank heavy armour on its speed; the newer text on coh2stats (https://coh2stats.com/commanders/usf/186415, not cited) leaves flanking out. Support rests on the crew's repair (abilities/2). Assault is left out because the commanders guide advises against engaging tanks directly. The gun's blast gives no anti-infantry role: official text names tanks and light vehicles as its targets. No machine gun is recorded: the small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) names a roof-gun mount shared with the M36, but no page read offers it on this unit."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from the guide advising against direct fights with tanks and its low armour."
+        },
+        {
+          "path": "tier",
+          "note": "The coh2stats commander page (https://coh2stats.com/commanders/usf/186415, data of September 2021) and the commanders guide still list it as a commander deployment; the patch note on the building is followed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No sight figure or group statement found, so medium by default."
+        }
+      ],
+      "lineage": "m10-tank-destroyer",
+      "atypical": []
+    },
+    {
+      "id": "coh2.us.m36-jackson-tank-destroyer",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M36 'Jackson' Tank Destroyer",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Battalion Command Post",
+        "basis": "Made at the top US building, the Battalion Command Post, which opens with the Major."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 835,
+        "basis": "Manpower plus three times fuel, from the community price tab. About a quarter above the four-tank anchor average and clearly below the high line."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "As quick as the T-34/76 and a touch quicker than the Sherman (speed tab). It crushes (speed tab) and has no speed button."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A tracked hull under a turret, handled as a tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 5 decided: the Sherman's health with clearly thinner front armour, about two thirds as thick. Hits are rolled against armour; the rear is a little over half as thick as the front. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A patch removed its extra sight, leaving it as far-sighted as ordinary troops, so others have to spot for its long shots."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "90mm M3 gun",
+          "slot": "primary",
+          "mount": "slow-turret",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Long-reaching turret gun that penetrates most vehicles, heavy ones included; it does poorly against infantry, and its blast is slight."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The game's crew of four can leave the vehicle and work outside (abilities/1); a player version is one driver who also fires."
+      },
+      "abilities": [
+        {
+          "name": "T30E16 HVAP-T Armor Piercing Rounds",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "From the first rank: for munitions, a spell of better rounds that hit harder, go through more and land more often."
+        },
+        {
+          "name": "Vehicle Crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "The crew climbs out (a universal key) and mends vehicles or buildings by hand, carrying M3 Grease Guns (Armor Company crews add Thompsons). While they are out, the empty hull is there for anyone to take."
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "Once the crew has a rank: for munitions, a quick patch that cures one broken part and a little health, with the crew far easier to hurt while they work."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Gets through nearly any enemy vehicle, heavy tanks included."
+        },
+        {
+          "ref": "range:long",
+          "why": "Reaches well past ordinary tanks, so it can fire from behind them."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Mobile enough to shoot, back off and take a new angle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:penetration-check",
+          "why": "Lightly protected for a tank; anti-tank weapons hurt it badly."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Poor against soldiers, including those carrying anti-tank weapons."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "A dear vehicle beside the Sherman, so losing one costs."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons in general, the weakness the game's description states."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers with anti-tank arms, which it can do little to answer."
+        },
+        {
+          "ref": "body:casemate",
+          "why": "Turretless gun vehicles: the wiki warns about the Jagdpanzer and StuG III, and about the Jagdtiger and Elefant."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks and other vehicles, its stated targets."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Even the heaviest Axis tanks can be challenged, above all from the flank."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Shermans in front take the hits and give it sight for its long shots."
+        },
+        {
+          "ref": "unit:coh2.us.m4a3-sherman",
+          "why": "The same reason: the wiki names the Sherman."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Anyone who spots far ahead lets it use its reach, as the unit guide advises."
+        }
+      ],
+      "memorable": "The long-gunned US tank destroyer that picks at heavy tanks from a distance.",
+      "as_player": "You drive a fast, thinly armoured long gun: stay behind your own tanks, let a teammate find the target, fire and move. Your crew can climb out to mend it.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Battalion Command Post section: the game's own description of the M36 in quotation marks, then the writer's summary and tip. Its price is older.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "strengths",
+            "weaknesses/0",
+            "weaknesses/1",
+            "countered_by/0",
+            "countered_by/1",
+            "counters/0",
+            "combos/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Vehicle and doctrine paragraphs: the M36 is expensive, long-reaching and strong against armour; it should keep its distance and watch for assault guns, Jagdtigers and Elefants; Shermans take hits and see for it.",
+          "supports": [
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/2",
+            "countered_by/2",
+            "counters/1",
+            "combos/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. M36 notes: damage, penetration, reload and health reworked, extra sight removed, long-range figure set.",
+          "supports": [
+            "sensors",
+            "armament/0/range",
+            "armour/notes",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists cost and effects of the T30E16 rounds and Repair Critical, and wreck salvage.",
+          "supports": [
+            "abilities/0",
+            "abilities/2",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Rank unlocks: the T30E16 rounds for the M36 and Repair Critical for the Vehicle Crew.",
+          "supports": [
+            "abilities/0",
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "The armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited) puts it far past the rifle. It could be read as off-screen because the unit guide tells players to use spotters; kept long, as a gun that fires straight at what the team sees."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The wiki praises its anti-tank abilities: words on what it is good at, not a label. The weak-against-infantry sentence shows it still hurts soldiers."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, not cited), which gives the shell a blast radius, a small part of a mortar shell's."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price is from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited). The unit guide prints an older, cheaper one."
+        },
+        {
+          "path": "mobility",
+          "note": "Speed and the crushing column come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited)."
+        },
+        {
+          "path": "armour/class",
+          "note": "Health and armour values from the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited); no class names tank destroyers, so step 5 compares it with the Sherman."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The crew, its weapons and its repair work are on the Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew, not cited); the registry asks for this entry on US vehicles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the crew's repair (abilities/1). Assault is out on reach. The gun's blast gives no anti-infantry role: the description names tanks as its targets. No machine gun is recorded: the small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) names a roof-gun mount shared with the M10, but no page read offers it on this unit."
+        }
+      ],
+      "atypical": []
+    },
+    {
+      "id": "coh2.british.m10-achilles-tank-destroyer",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "M10 'Achilles' Tank Destroyer",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "The Lend Lease Assault Regiment's tank destroyer, which a patch let the Company Command Post build."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 540,
+        "basis": "Manpower plus three times fuel, from the community price tab: the same price as the US M10, about four fifths of the four-tank anchor average, so under the medium line."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Given the US M10's stats, so level with the Cromwell and a little quicker than the Sherman. Flanking Speed (abilities/0) is its boost button. Hammer Tactics' Emergency War Speed does not reach it (patch notes)."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "The same tracked, turreted hull as the US M10."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "As the US M10, whose stats it takes: step 5, close to the Sherman in health with thinner front armour. The rear is a little under half as thick as the front. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found. With Hammer Tactics, vehicles it hits stay in view for a while (patch notes); that comes with an army-wide purchase."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "3-inch main gun",
+          "slot": "primary",
+          "mount": "slow-turret",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The game gives it a 3-inch gun like the US M10's: strong against all but the heaviest armour, with a slight blast at the hit."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No crew climbs out of it; a player version is one driver who also fires."
+      },
+      "abilities": [
+        {
+          "name": "Flanking Speed",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "For munitions, a brief surge: higher speed, sharper pick-up and harder to hit."
+        },
+        {
+          "name": "HVAP M93 Shells",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "From the first rank: for munitions, a short spell of better shells with clearly more penetration and accuracy."
+        },
+        {
+          "name": "Self-Repair",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "heal-self"
+          ],
+          "summary": "For munitions, its own crew patches it up without engineers; no smoke screens it meanwhile."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The commander's text rates its gun good against everything short of the heaviest armour."
+        },
+        {
+          "ref": "cost:low",
+          "why": "Cheap for a tank, as the M10 it copies, so easy to replace."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick, with Flanking Speed on top, to get round heavier vehicles."
+        },
+        {
+          "ref": "pattern:heal-self",
+          "why": "Mends itself in the field with no engineers at hand."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:penetration-check",
+          "why": "Thin-skinned for a tank, so anti-tank fire goes through, as with the M10."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its one gun struggles against the very heaviest armour head-on."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns, which the wiki says pick off the M10 easily."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A tank it has to face head-on wins the exchange against so light a build."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks and vehicles, as the commander's text puts it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks once flanked or swarmed, as the wiki says of the M10."
+        }
+      ],
+      "combos": [],
+      "memorable": "The Lend-Lease M10 in British service, which mends itself instead of sending its crew out.",
+      "as_player": "You drive a cheap, quick turret gun: get to a bigger tank's side, surge out of trouble with Flanking Speed, and spend munitions to mend yourself when it is quiet.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/452455",
+          "title": "Lend Lease Assault Regiment (British commander), COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "The game's own text for the commander's M10 ability, extracted on 10 September 2021.",
+          "supports": [
+            "name",
+            "roles",
+            "armament/0",
+            "strengths/0",
+            "counters/0",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. Adds the Achilles at the Company Command Post with the same stats as the US M10, tracked by Hammer Tactics but without War Speed.",
+          "supports": [
+            "tier",
+            "mobility",
+            "armour",
+            "sensors/notes",
+            "armament/0/range",
+            "abilities/0/source"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. Lend-Lease change: the British M10 gets a munitions self-repair without smoke.",
+          "supports": [
+            "abilities/2",
+            "strengths/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "British vehicle section lists HVAP M93 Shells and Flanking Speed; also wreck salvage.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Achilles entry: the first rank unlocks HVAP M93 Shells.",
+          "supports": [
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "The price is from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited), filled before February 2021; no later note read changes it."
+        },
+        {
+          "path": "mobility",
+          "note": "The speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited) has no Achilles row; the US M10 row, speed and crushing, is used because the patch note gives both the same stats."
+        },
+        {
+          "path": "strengths/1",
+          "note": "Rests on the price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited) and the US Forces wiki's words about the M10 (https://companyofheroes.fandom.com/wiki/US_Forces)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "From the M10 row of the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited), for the same reason."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The ability guide predates later changes to the US button; innate is taken from the patch note giving it the US stats, where the rank requirement was dropped."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault is left empty although the gun is of ordinary reach: the US Forces wiki (https://companyofheroes.fandom.com/wiki/US_Forces) calls the M10 it copies very fragile and easy prey for anti-tank guns, and the commanders guide (https://www.coh2.org/guides/19066/u-s-forces-commanders) advises against trading shots with tanks. The gun's blast gives no anti-infantry role: the commander's text names tanks and vehicles as its targets."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "Rests on the US Forces wiki's words about the M10 (https://companyofheroes.fandom.com/wiki/US_Forces), carried over because the patch note gives the Achilles its stats."
+        },
+        {
+          "path": "countered_by",
+          "note": "The wiki's words are about the US M10 (https://companyofheroes.fandom.com/wiki/US_Forces); the second entry is reasoned from its thin armour."
+        },
+        {
+          "path": "counters/1",
+          "note": "Reasoned from the US Forces wiki on the M10 (https://companyofheroes.fandom.com/wiki/US_Forces)."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No sight figure or group statement found, so medium by default."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the US M10's row in the blast tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, not cited), because the patch note gives both the same stats; the radius is a small part of a mortar shell's."
+        }
+      ],
+      "lineage": "m10-tank-destroyer",
+      "atypical": []
+    },
+    {
+      "id": "coh2.british.sherman-firefly",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Sherman Firefly",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "anti-infantry",
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Made at the Company Command Post, with no need to pick Hammer or Anvil Tactics."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 875,
+        "basis": "Manpower plus three times fuel, from the community price tab. About a third above the four-tank anchor average, just short of the high line. The rockets are bought apart."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.77,
+        "notes": "Clearly slower than every anchor tank (speed tab). It crushes (speed tab). The boost is Emergency War Speed, which needs Hammer Tactics (abilities/1)."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A Sherman with a long gun."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4) with the Sherman's health and front armour; the rear is about three fifths as thick. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found. A bought Tank Commander widens its sight, and with Hammer Tactics the vehicles it hits stay in view for a while."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "17-pounder gun",
+          "slot": "primary",
+          "mount": "slow-turret",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Long-reaching, high-penetration gun that reloads slowly and does badly against infantry; its blast is slight."
+        },
+        {
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "name": "Coaxial machine gun",
+          "slot": "secondary",
+          "mount": "slow-turret",
+          "summary": "The machine gun that turns with the turret; only soft targets mind it."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One driver fires the main gun and the gun beside it; the bought Tank Commander adds no player seat."
+      },
+      "abilities": [
+        {
+          "name": "Tulip Rocket Strike",
+          "kind": "active",
+          "source": "upgrade",
+          "cooldown": "long",
+          "patterns": [
+            "fire-power-shot",
+            "disable-machine",
+            "upgrade-in-field"
+          ],
+          "summary": "Once the 60 lb Tulip rockets are bought: for munitions, two rockets fire in turn. Hits that go through blind a vehicle for a short while and stun it briefly. A long wait follows."
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "summary": "With Hammer Tactics, a Royal Engineer repair arms it: one burst of extra speed and pick-up, harder to hit while moving. It is spent until engineers arm it again."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Very high penetration, a real answer to heavy tanks."
+        },
+        {
+          "ref": "range:long",
+          "why": "Reaches far past ordinary tanks when someone can see the target."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The bought rockets can blind and stun a vehicle at the chosen moment."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Slow to reload, so it wants other guns to cover the gaps."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A tank killer that does badly against soldiers."
+        },
+        {
+          "ref": "armour-model:penetration-check",
+          "why": "Only a Sherman's armour, so anti-tank weapons at close range hurt it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons that get close to it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers with anti-tank arms, whom it can barely fight off."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks kept at a distance, thanks to its penetration."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles in general, the target the guide's description names."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:buffer",
+          "why": "A command vehicle's boost makes up for the slow fire, a tip in the unit guide."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Someone to keep soldiers off it, since it handles them poorly."
+        }
+      ],
+      "memorable": "The British Sherman with a long seventeen-pounder and a pair of blinding, stunning rockets to buy.",
+      "as_player": "You drive a slow-firing long gun: hang back and punish big armour, and spend munitions on Tulip rockets to blind and stun a tank before it can answer.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Firefly section: the game's description with the writers' remarks (slow reload, needs support, good against vehicles), the rocket and Tank Commander upgrades, Emergency War Speed and play tips.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths/0",
+            "weaknesses/0",
+            "counters/1",
+            "combos/0",
+            "sensors/notes"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sherman_Firefly_(COH_2)",
+          "title": "Sherman Firefly (COH 2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Strengths and weaknesses: very long reach and strong against armour, poor against infantry, frail to close anti-tank fire.",
+          "supports": [
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/1",
+            "weaknesses/2",
+            "countered_by",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. Firefly: shorter reload, rocket damage cut and the rockets turned into a blinding stun with a shorter recharge; War Speed weakened.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Gives the rockets as a blinding hit then a stunning hit, the War Speed effects and wreck salvage.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Health, front and rear armour, gun reach and penetration for the Firefly and its rockets; filled before February 2021.",
+          "supports": [
+            "armour",
+            "armament/0/range",
+            "armament/0/damage"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "armament/1",
+          "note": "The coaxial gun rests on the weapon list of the small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, not cited); no page read describes it."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price is from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited). The unit guide prints an older one."
+        },
+        {
+          "path": "mobility",
+          "note": "Speed and the crushing column come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Kept long, not off-screen: the gun fires straight, and the wiki speaks of keeping targets in sight."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, not cited), which gives the shell a blast radius, a small part of a mortar shell's."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "The rockets began as a heavy damage shot and a patch turned them into a snare with half the damage; both patterns are linked."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the coaxial gun, although the wiki calls the tank weak against infantry; no official text says so. Disabler comes from the bought rockets."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from its weakness against infantry."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No sight figure or group statement found, so medium by default."
+        }
+      ],
+      "lineage": "sherman-firefly",
+      "fit_notes": [
+        {
+          "path": "abilities/1",
+          "used": "no cooldown band",
+          "wanted": "a way to say a use returns only after a friendly engineer repairs the unit",
+          "note": "Emergency War Speed is neither timed nor truly once per life."
+        }
+      ],
+      "atypical": []
+    },
+    {
+      "id": "coh2.soviet.m4c-sherman",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "M4C Sherman",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "The Lend Lease commander's tank, built from the Soviet top building."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 755,
+        "basis": "Manpower plus three times fuel; the wiki and the community price tab agree. About a sixth above the four-tank anchor average."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "As quick as the T-34/76 and a touch quicker than the US Sherman. It crushes (speed tab)."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "An American medium tank with a turret."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4) with the US Sherman's health and front armour; the rear is half as thick as the front. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The wiki lists the same sight as an ordinary rifle squad."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "76mm gun (armour-piercing load)",
+          "slot": "primary",
+          "mount": "slow-turret",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The everyday shell: a fair, all-round performer against whatever it meets, with a modest blast."
+        },
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "76mm gun (HVAP load)",
+          "slot": "alternate",
+          "mount": "slow-turret",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "patterns": [
+            "switch-weapon-mode"
+          ],
+          "condition": "While the HVAP load is selected (abilities/0).",
+          "summary": "A hard-cored round meant for heavily armoured targets, with a much smaller blast than the everyday shell."
+        },
+        {
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "name": "Coaxial machine gun",
+          "slot": "secondary",
+          "mount": "slow-turret",
+          "summary": "Turns with the turret and fires at soft targets."
+        },
+        {
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "name": "Hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "mount": "free-aim",
+          "summary": "The bow gun, worked from its own seat against soft targets."
+        },
+        {
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "low-air",
+            "high-air",
+            "structure"
+          ],
+          "traits": [],
+          "name": ".50 cal Browning M2HB",
+          "slot": "acquired",
+          "seat": "gunner",
+          "mount": "free-aim",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "condition": "Bought as an upgrade on the tank.",
+          "summary": "A heavy roof machine gun that improves its work against infantry and can also bring down planes."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver fires the main gun and the gun beside it; the gunner has the hull gun and, once bought, the roof gun."
+      },
+      "abilities": [
+        {
+          "name": "Main Gun: Load HVAP / Load Armor Piercing",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [
+            "switch-weapon-mode"
+          ],
+          "summary": "Swaps the main gun between the everyday armour-piercing shell and the HVAP round for heavy armour."
+        },
+        {
+          "name": "Smoke Screen",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "For munitions, a thrower on the tank fires a handful of smoke rounds to screen it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Excellent against medium armour, with the HVAP load for heavier targets."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Holds its own against soldiers, more so once the roof gun is bought."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Reloads quickly and loses little aim while on the move."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:medium",
+          "why": "Dearer than the other Soviet medium tanks."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its reach is only a tank's ordinary one, and heavy tanks take numbers and flank shots."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its back takes hits far worse than its front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks outfight a single one that meets them head-on."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and tank killers, above all from behind."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Vehicles with medium armour, where the wiki rates it highest."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers, which it handles fairly well."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:logistics",
+          "why": "The same commander's supply trucks raise income, which pays for these tanks."
+        }
+      ],
+      "memorable": "An American 76mm Sherman in Soviet service that switches between two shells and can add a heavy roof gun.",
+      "as_player": "You drive and fire the main gun, picking the shell for the target, while a teammate works the machine guns. Alone you do both, and smoke covers a retreat.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M4C_Sherman",
+          "title": "M4C Sherman, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox with price, building, health, armour, reach, sight, speed, smoke and shell buttons; prose on what it is good against and its roof-gun upgrade.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/4",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/258974",
+          "title": "Lend Lease Tactics (Soviet commander), COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "The game's own commander text: the 76mm M4C Sherman, deployed from the Mechanized Armor Kampaneya, and supply trucks for income.",
+          "supports": [
+            "name",
+            "tier",
+            "combos",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+          "title": "COH2 Changelog (page 4), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. Notes that effects were added for the M4C's hull and coaxial machine guns.",
+          "supports": [
+            "armament/2",
+            "armament/3",
+            "crew"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. The M4C now needs a tech building as well as the commander, and its first rank gives only a capture ability. It shares the abilities of the US 76mm Sherman, whose two shells and their blast are listed.",
+          "supports": [
+            "tier",
+            "armament/0/traits",
+            "armament/1",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Used for wreck salvage.",
+          "supports": [
+            "on_death"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "The wiki's infobox calls the main gun a seventeen-pounder, but the same page's shell buttons and the commander text give a 76mm gun, which is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "Radio Net at the first rank (wiki and veterancy guide) is left out: it only adds numbers, and patch page 6 says that rank now gives only capture, a game-wide matter.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, not cited), which gives the M4C's shell a blast radius about half as wide as a mortar shell's."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The blast tab has no row for this round. Patch page 6 gives the US 76mm Sherman's HVAP round a small blast radius and makes the Soviet tank's abilities the same, so splash is carried over."
+        },
+        {
+          "path": "armament/4/range",
+          "note": "No page gives the M4C's own roof gun a reach. The armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited) gives the same gun on the US Shermans the reach of a rifle, and patch page 8 (https://www.coh2.org/topic/4307/coh2-changelog/page/8, not cited) says the roof guns of all Shermans were made alike."
+        },
+        {
+          "path": "armament/4/can_target",
+          "note": "Aircraft are listed because the anti-air tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409, not cited) has a row for the M4C's roof gun with its chance to bring planes down. The anti-air trait and role are left off: it is a by-job of the gun, and both second roles have stronger support."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official line names a job beyond medium tank and the wiki gives no damage bonus, so the generalist step gives assault."
+        },
+        {
+          "path": "mobility",
+          "note": "Speed matches the wiki; the crushing column and the comparison with the US Sherman come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited)."
+        },
+        {
+          "path": "armour",
+          "note": "The comparison with the US Sherman uses the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited); the M4C's own values match the wiki."
+        },
+        {
+          "path": "tier/gate",
+          "note": "Patch page 6 calls the building Support Armor Kompenya; the name in the commander text and the wiki is followed."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: the first from the wiki's advice to use numbers and flanks against heavy tanks, the second from the thinner rear. No page names what kills it."
+        }
+      ],
+      "atypical": []
+    },
+    {
+      "id": "coh2.british.aec-mk-iii-75mm-armored-car",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "AEC Mk. III 75mm Armored Car",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "disabler",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "basis": "Built at the Platoon Command Post, which needs only the headquarters, once the Requisition AEC purchase is made there. That purchase is one earlier step, so t2; the tier map has no t2 gate for it."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 460,
+        "basis": "Manpower plus three times fuel, from the community price tab; the unlock purchase is left out. About seven tenths of the four-tank anchor average, so under the medium line."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "A little faster than even the Cromwell, the quickest anchor tank. The speed tab lists no crushing. The boost is Emergency War Speed, which needs Hammer Tactics (abilities/2)."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A wheeled armoured car with a turret."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "An armoured car (step 4). The front was thickened by a patch, but the back is under a quarter as thick, and health is well under a Sherman's. Badly damaged, it can lose its gun or engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A patch cut its once long sight to a little past that of rifle troops; its second rank gives the old view back."
+      },
+      "armament": [
+        {
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "delivery": "projectile",
+          "name": "75mm gun",
+          "slot": "primary",
+          "mount": "free-aim",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The turret cannon, made for light and medium vehicles, with a small blast around the hit."
+        },
+        {
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "name": "Coaxial machine gun",
+          "slot": "secondary",
+          "mount": "free-aim",
+          "summary": "A turret machine gun for soft targets, toned down by a patch."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One driver fires both turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Target Tread",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "disable-machine"
+          ],
+          "summary": "For munitions, an aimed shot at a vehicle's tracks that hurts little but slows it. With a rank there is a second shot, which stops it for a while."
+        },
+        {
+          "name": "Smoke Screen",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "For munitions, throws out a smoke pot that blocks enemy sight so it can get away."
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "summary": "With Hammer Tactics, a Royal Engineer repair arms it: one burst of extra speed and pick-up, harder to hit while moving. It is spent until engineers arm it again."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "It leaves a wreck that squads able to salvage can break up for resources; as game-wide, a badly hurt vehicle may instead be left standing for either side to man."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "A good hunter of light and medium vehicles."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Nimble enough to reach a flank and leave again."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "A shot to the tracks slows an enemy vehicle for the team; from the first rank a second one stops it."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Its smoke pot breaks enemy sight when it needs to escape."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Somewhat fragile: a car, not a tank."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Very thin at the back, so being caught from behind is ruinous."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and tanks get through its plating easily."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine-gun fire still bites into its thin back; before a patch thickened the front, it and mines wrecked this car too easily."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Light and medium vehicles, which its description names."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Can threaten tanks when it comes at them from the side."
+        }
+      ],
+      "combos": [],
+      "memorable": "The wheeled British vehicle hunter whose aimed shots at an enemy's tracks slow it, and once ranked stop it.",
+      "as_player": "You steer a quick wheeled gun: pick off lighter vehicles, shoot a bigger one's tracks to slow it, then slip away behind your smoke.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "AEC section: the game's description with the writers' remarks (vehicle hunting, needs the requisition purchase, good against light and medium vehicles), smoke, Target Tread and War Speed.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "abilities",
+            "strengths/0",
+            "strengths/1",
+            "strengths/2",
+            "strengths/3",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/AEC_Mk._III_75mm_Armored_Car",
+          "title": "AEC Mk. III 75mm Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "One paragraph: needs an upgrade at the Platoon Command Post; a fairly fragile harasser with good reach, dangerous to tanks from the flank, with smoke.",
+          "supports": [
+            "tier",
+            "strengths/1",
+            "strengths/3",
+            "weaknesses/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. AEC: thicker front, lighter crushing, shorter smoke recharge, smaller blast, weaker machine gun.",
+          "supports": [
+            "armament/0/traits",
+            "armament/1",
+            "abilities/1",
+            "countered_by/1",
+            "armour/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. AEC: Target Tread available from the start with one slowing shot, the full two-shot form returning at the first rank.",
+          "supports": [
+            "abilities/0",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes. AEC: longer build time and shorter sight, which the second rank restores.",
+          "supports": [
+            "sensors"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent tank-hunters-allied",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "It could be read as t1, the band of its building, if the unlock purchase is not counted; the registry counts an upgrade as a step."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price is from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354, not cited)."
+        },
+        {
+          "path": "mobility",
+          "note": "Speed and the crushing column come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, not cited). Patch page 5 speaks of a light crush; the tab's no is followed, as the registry says for crushing.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour",
+          "note": "Health and armour from the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited)."
+        },
+        {
+          "path": "armament/1",
+          "note": "The coaxial gun also appears in the small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, not cited)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The older unit guide says it needs a rank; the later patch note on page 6 is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The rear value is on the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from its thin armour; patch page 5 names mines and machine-gun teams only for the time before the thicker front."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry note on game-wide death rules; no cited page covers this unit."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2",
+          "used": "no cooldown band",
+          "wanted": "a way to say a use returns only after a friendly engineer repairs the unit",
+          "note": "Emergency War Speed is neither timed nor truly once per life."
+        }
+      ],
+      "atypical": []
+    }
+  ]
+}

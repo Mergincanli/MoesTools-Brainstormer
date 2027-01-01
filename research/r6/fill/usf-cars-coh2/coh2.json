@@ -1,0 +1,2300 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.m8-greyhound",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M8 Greyhound",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "support",
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Arrives through the Recon Support Company, where it is the second dearest of the five abilities in command points, so it counts as a late unlock."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 460,
+        "basis": "Price after the anti-infantry rework in the patch notes; manpower plus three times fuel falls in the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Faster than the standard medium tanks. Runs on wheels and does not crush."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium"
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (armoured cars), though commander text calls it lightly armoured. The rework raised its health and fitted skirts as standard. The rear is about half as tough as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found. A guide praises how far it sees, which is not a figure; ranks lengthen it."
+      },
+      "armament": [
+        {
+          "name": "M6 37 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turret gun for light vehicles, with little penetration against heavier armour. Its shells burst over a small circle.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "Coaxial M1919A4 .30 machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turns with the turret gun and fires along with it."
+        },
+        {
+          "name": "M2HB .50 machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "condition": "Bought on the car with munitions.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "An extra roof gun that takes attack and hold-fire orders; the data spreadsheet counts it among guns that can bring down planes."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A vehicle crew of four in the source that can get out. The roof gun is bought, so it adds no second seat."
+      },
+      "abilities": [
+        {
+          "name": "Canister Shot",
+          "kind": "active",
+          "source": "innate",
+          "summary": "One special round paid with munitions, aimed at a spot. After a brief wind-up it scatters through bunched infantry, best against men who hold still.",
+          "patterns": [
+            "fire-power-shot"
+          ]
+        },
+        {
+          "name": "Vehicle crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew, once outside, mend damaged vehicles and buildings. They carry submachine guns, and anyone can man the empty car meanwhile.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank the crew on foot patch one broken part and a little health for munitions, and are far easier to hurt while doing it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Canister wipes out grouped infantry, gun crews above all."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to choose its moment and leave again."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The turret gun deals with light vehicles such as flak half-tracks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin next to any tank, so anti-vehicle fire of every kind hurts it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The small gun pierces heavier armour poorly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-vehicle weapons, hand-held ones like the Panzerfaust included, and the German Puma."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks beat it; the game's description names them as its weakness."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Canister and the machine guns, most of all against bunched squads."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Light vehicles such as flak half-tracks, though a Puma is a threat to it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A guide has heavy machine guns pin the enemy at their forward base while the car and bazookas finish it."
+        }
+      ],
+      "memorable": "A quick turreted car whose canister round turns a light-vehicle gun into a sudden infantry killer.",
+      "as_player": "Drive fast, hang at the edge of your gun's reach and put canister into bunched infantry and gun crews. Buy the roof gun for more bite against soft targets and planes. Do not duel tanks, and watch for anti-tank weapons.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/254449",
+          "title": "Recon Support Company, coh2stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "tier",
+            "armour",
+            "mobility",
+            "counters"
+          ],
+          "note": "Commander text taken from the game files: calls the car fast, lightly armoured and good against infantry, and lists command-point costs."
+        },
+        {
+          "url": "https://www.coh2.org/guides/21804/knowing-is-half-the-battle-recon-company-strategy",
+          "title": "Knowing is half the battle: Recon company strategy, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "armament/0",
+            "abilities/0",
+            "abilities/2",
+            "sensors",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ],
+          "note": "Quotes the game's description (fast armoured car, canister against grouped infantry, weak to tanks) and gives tactics."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 changelog, page 6, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "cost_band",
+            "roles",
+            "armour",
+            "mobility",
+            "armament/0",
+            "armament/2",
+            "abilities/0"
+          ],
+          "note": "Copies official patch notes. The rework's price, health, skirts and speed, the bought .50 and the canister aimed at a spot."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/0",
+            "strengths",
+            "counters"
+          ],
+          "note": "Faction page: takes out light vehicles and drives off infantry with canister."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "Speeds tab, community spreadsheet of Company of Heroes 2 data",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "mobility"
+          ],
+          "note": "Gives this vehicle's speed and shows that it does not crush."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The older description copied in the recon guide praises it against light vehicles and calls it weak to tanks; the newer commander text praises it against infantry, and the notes of the 2018 rework give killing soldiers as its aim. The newer texts are used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the crew's repair. Assault rests on armour class and tank-gun reach; a guide calls the car fragile and keeps it at range, which could argue against it."
+        },
+        {
+          "path": "armament/1",
+          "note": "The coaxial gun rests on the small-arms tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913)."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Aircraft rest on the anti-aircraft tab of the same spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409), which lists this car's bought .50."
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part. That the crew are easier to hurt meanwhile is from the COH2 Ability Guide Mark 2.0, uncited (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0)."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "lineage",
+          "note": "The first Company of Heroes has this car too (Company of Heroes Wiki page M8 Armored Car, uncited: companyofheroes.fandom.com/wiki/M8_Armored_Car). The slug follows the id that the project's realism list gives that entry."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The circle the shells burst over comes from the blast tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The gun's reach comes from the 37 mm tab of the same spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063). Guides only call it long for such a car."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "That ranks lengthen its sight comes from the veterancy tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800)."
+        }
+      ],
+      "lineage": "m8-armored-car",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.m20-utility-car",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M20 Utility Car",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "support",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "Built once the Platoon Command Post stands."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Wiki price, matched by the data spreadsheet; manpower plus three times fuel stays just under the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "very-fast",
+        "speed_raw": 2.6,
+        "notes": "Among the quickest vehicles in the game, well ahead of the standard medium tanks. Does not crush."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A Greyhound with the turret taken off and a ring-mounted gun in its place."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (armoured cars), but very thin for one, and the rear is half as tough as the front. A bought skirts upgrade adds health and armour, mainly against small arms."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal",
+        "notes": "Patch notes of 2015 widened the circle in which it finds hidden units."
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "summary": "Ring-mounted heavy gun that does well on soldiers and light vehicles; it also downs planes."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A vehicle crew in the source that can get out. Since a 2019 patch it no longer takes a bazooka with it."
+      },
+      "abilities": [
+        {
+          "name": "M6 Anti-Tank Mine",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Plants a mine for munitions that halts any vehicle driving over it and destroys light ones at once.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "M2 Smoke Pots",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Puts smoke around the car, which blocks sight and covers a getaway.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "Vehicle crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew, once outside, mend damaged vehicles and buildings. They carry submachine guns, and anyone can man the empty car meanwhile.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank the crew on foot patch one broken part and a little health for munitions, and are far easier to hurt while doing it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Hard to catch: the patch notes count its high speed among its main assets."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Its mines stop vehicles and wreck light ones."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Cuts down infantry that have no anti-tank weapons, and can hit planes."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Finds hidden units from farther off than most."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very thin for a vehicle; anti-vehicle weapons and tanks beat it."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its one gun can do little to a tank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-vehicle weapons; the game's description names them as its weakness."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks; the game's description names them too."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The .50 shreds infantry before they bring anti-tank weapons."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A Puma or a Luchs that drives over one of its mines is lost."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The roof gun can shoot planes down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "The patch note that took the crew's bazooka names a bazooka-armed Lieutenant as support it can still have."
+        }
+      ],
+      "memorable": "A turretless Greyhound that lays tank mines, ducks into its own smoke and is fast enough to be everywhere.",
+      "as_player": "Your fast scout: gun down lone squads, find hidden enemies and slip away. Leave mines on roads the enemy's vehicles use, pop smoke when things turn, and stay clear of tanks and anti-tank weapons.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "armour",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ],
+          "note": "Copies the game text: a scouting car that uses its .50 on foot soldiers and fears armour. Adds tips on mines and skirts; the bazooka it mentions is outdated."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "counters"
+          ],
+          "note": "Turretless car with a ring-mounted .50 that can also hit planes, lays anti-tank mines; price. Its crew bazooka is outdated."
+        },
+        {
+          "url": "https://support.feralinteractive.com/docs/en/companyofheroes2westernfront/latest/steam/manual/",
+          "title": "Company of Heroes 2 The Western Front Armies manual, Feral Interactive",
+          "kind": "official",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "crew"
+          ],
+          "note": "Lists the car's keys for smoke pots, the mine and getting the crew out."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 changelog, page 3, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "sensors",
+            "roles"
+          ],
+          "note": "Copies official patch notes. The 2015 notes widen its detection circle."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 changelog, page 7, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "crew",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "combos"
+          ],
+          "note": "Copies official patch notes. The 2019 notes remove the crew's bazooka and mention its mines, speed and smoke."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the crew's repair, which pushes anti-infantry out of the second place it would otherwise take."
+        },
+        {
+          "path": "crew/notes",
+          "note": "The unit guide and the wiki still give the crew a bazooka; the 2019 patch notes removed it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Aircraft rest on the wiki's statement; no cited page splits low fliers from high ones in this game."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The official manual gives the key only by name. That the smoke blocks sight follows this game's general rule for smoke."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed rests on the speeds tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325). The tab predates the 2021 patches."
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part. That the crew are easier to hurt meanwhile is from the COH2 Ability Guide Mark 2.0, uncited (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0)."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The gun's reach comes from the small-arms tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.wc51-military-truck",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "WC51 Military Truck",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "raider",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "The Mechanized Company's passive lets the starting building produce it, so it takes that building's gate."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "The rework priced it in manpower alone, far below the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "A bit faster than the standard medium tanks. The burst of speed needs the first rank and costs munitions. Does not crush."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A light truck whose squad rides in the open back."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "crew-casualties",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (trucks and jeeps). Hits are checked against very thin armour, about a third thinner behind. Riders sit exposed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal",
+        "notes": "Patch notes of 2015 widened the circle in which it finds hidden units."
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "condition": "Bought on the truck with munitions.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "A heavy machine gun that covers only part of the circle; the truck arrives with no weapon at all."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "One seat holds a whole infantry squad. Since a 2021 patch the truck's own crew can no longer get out."
+      },
+      "abilities": [
+        {
+          "name": "Squad transport",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Carries one squad, which keeps firing its own weapons from the truck with poorer aim on the move.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Crew Self Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew mend their own truck for munitions.",
+          "patterns": [
+            "heal-self"
+          ]
+        },
+        {
+          "name": "Mark Target",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Sends a recon plane after an enemy vehicle, which loses armour and is easier to hit while marked. Needs the Mechanized commander and munitions.",
+          "patterns": [
+            "mark-target"
+          ]
+        },
+        {
+          "name": "155mm Artillery Barrage",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Calls heavy artillery down on an area. Needs the Mechanized commander, a Major and a lot of munitions.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Step On It",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "A movement boost paid with munitions; an engine knocked badly about ends it.",
+          "patterns": [
+            "overclock-self"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A switch that keeps the truck from swinging round on its own toward enemies; it still drives when ordered.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Riders may be killed with the truck, by chance."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:1",
+          "why": "Takes a squad along and lets it shoot from the back."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick, and one of the few vehicles that can capture ground."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Finds hidden units from farther off than most."
+        },
+        {
+          "ref": "pattern:mark-target",
+          "why": "Softens an enemy vehicle for the whole team and can call artillery."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap enough to buy again late in a match."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Very thin, and the riders are lost easily with it."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Arrives unarmed: its gun is a separate purchase that covers only part of the circle."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers still pick riders out of the open back."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Any anti-vehicle weapon destroys the thin truck quickly."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With the gun bought, a guide has it flank German machine-gun crews."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The same guide sends it around Kubelwagens."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "A squad riding in the back turns it into a moving firing post."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "A guide suggests putting flamethrower engineers aboard."
+        }
+      ],
+      "memorable": "A cheap truck that arrives unarmed, then serves as squad taxi, gun truck and spotter for artillery.",
+      "as_player": "Buy it early and haul a squad around, letting them shoot from the back. Add the heavy gun when munitions allow, grab ground, sniff out hidden units and call your commander's mark or barrage. Avoid anti-tank fire and snipers.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/19066/u-s-forces-commanders",
+          "title": "U.S. Forces Commanders, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "crew",
+            "armament/0",
+            "abilities/0",
+            "counters",
+            "combos"
+          ],
+          "note": "Quotes the game's text for the truck (a light vehicle with a .50 that carries one squad) and gives tips; it predates the rework."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 changelog, page 6, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "strengths",
+            "weaknesses"
+          ],
+          "note": "Copies official patch notes. The rework: arrives unarmed, bought heavy gun, capturing, Mark Target and the barrage; engine damage ends movement boosts."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "armament/0",
+            "abilities/1",
+            "abilities/4",
+            "crew",
+            "mobility",
+            "countered_by",
+            "armour"
+          ],
+          "note": "Copies official patch notes. The 2021 notes: shorter gun reach, price on the speed burst, crew stays aboard, self repair, snipers still target riders."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 changelog, page 3, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "sensors",
+            "roles"
+          ],
+          "note": "Copies official patch notes. The 2015 notes widen its detection circle."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 changelog, page 5, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/5"
+          ],
+          "note": "Copies official patch notes. The 2017 notes give every troop transport the handbrake and then let such vehicles drive on when ordered."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The stock truck is unarmed and the sources give transport as its job, which one squad seat cannot meet. Scout is the closest fit, through its detector and speed."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed rests on the speeds tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325). The tab predates the 2021 patches."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Aircraft rest on the anti-aircraft tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409), which lists this truck's .50 and notes its limited arc."
+        },
+        {
+          "path": "armour/models",
+          "note": "The official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/), calls carried troops protected, while the 2021 patch notes let snipers hit riders. The newer note is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models/2",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/4",
+          "note": "That Step On It comes with the first rank rests on the veterancy tab of the data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800). The COH2 Ability Guide Mark 2.0, uncited (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0), adds that the truck's gun cannot fire meanwhile."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-armour entry is reasoned from the truck's very thin armour."
+        },
+        {
+          "path": "on_death/notes",
+          "note": "Riders dying by chance rests on patch notes copied on page 2 of the coh2.org changelog thread, uncited (https://www.coh2.org/topic/4307/coh2-changelog/page/2)."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The 2017 patch notes give this switch to all troop transports and do not name the truck. No later note read takes it away."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "tier/gate",
+          "note": "The cited patch notes name the building that makes the truck by its older name. That it is the Barracks is what the Mechanized Company page of coh2stats says, uncited (https://coh2stats.com/commanders/usf/260696)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "scout",
+          "wanted": "transport",
+          "note": "A carrier with one squad seat cannot take the transport role, which the sources give this truck."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "used": "",
+          "wanted": "a switch that holds a vehicle still",
+          "note": "May be a basic order that the batch notes do not list, so it is recorded here for the merge pass to settle."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.wc54-3-4-ton-ambulance",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "WC54 3/4 ton Ambulance",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support"
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Ordered from the Barracks from the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Data spreadsheet price; manpower plus three times fuel is below the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 1.8,
+        "notes": "Clearly slower than the standard medium tanks. Does not crush."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "An enclosed truck body that holds the medics; no gun."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (trucks). Very thin, less than half as thick behind; even small arms wreck it quickly."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Crewed by a medic squad that can get out; another squad can man the truck again."
+      },
+      "abilities": [
+        {
+          "name": "Distribute Medical Supplies",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Heals the squads and gun teams around the truck, allies included. It is a switch, and the truck cannot drive while it is on.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "While standing still on friendly ground away from fighting, lets nearby squads buy back lost men, allies included.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Medics Disembark",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Sends the medics out as a squad that does not fight and heals infantry nearby by itself.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Keeps infantry and gun teams healthy at the front, teammates' too."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Lets squads refill beside it instead of walking home."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "So thin that rifle fire alone can wreck it."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Refills squads only when parked on safe, friendly ground."
+        },
+        {
+          "ref": "body:box-carrier",
+          "why": "Carries medics rather than a gun, so it cannot fight back."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Small arms alone can destroy it in a short time."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A direct hit from most armoured vehicles' guns kills it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns finish it at once."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "Parked by the Major's retreat point, it heals and refills the squads that run back."
+        },
+        {
+          "ref": "unit:coh2.us.major",
+          "why": "The guides name the Major's retreat point as its partner."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads that fight near it last longer at the front."
+        }
+      ],
+      "memorable": "A field hospital on wheels: parked behind the fight, it heals squads and lets them refill on the spot.",
+      "as_player": "Park just behind the line on your own ground. Heal with the supplies button, let squads refill beside you, and leave the medics where the truck cannot stay. Let nothing shoot at you.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "tier",
+            "crew",
+            "armour",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "combos"
+          ],
+          "note": "Quotes the game's description (heals with supplies, medic squad, reinforces when still on own ground out of combat) and adds tips."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "armament",
+            "armour",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ],
+          "note": "Faction page: heals and reinforces in friendly quiet sectors, medics can get out, no weapons, very fragile; its price differs a little."
+        },
+        {
+          "url": "https://support.feralinteractive.com/docs/en/companyofheroes2westernfront/latest/steam/manual/",
+          "title": "Company of Heroes 2 The Western Front Armies manual, Feral Interactive",
+          "kind": "official",
+          "accessed": "2027-01-01",
+          "supports": [
+            "tier",
+            "abilities/0",
+            "abilities/2"
+          ],
+          "note": "Lists it at the Barracks with its keys for medical supplies and for the medics getting out."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "Prices tab, community spreadsheet of Company of Heroes 2 data",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "cost_band"
+          ],
+          "note": "Gives the ambulance's manpower and fuel."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 changelog, page 3, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/0"
+          ],
+          "note": "Copies official patch notes. The 2015 notes turn the healing into a switch that holds the truck still."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The wiki asks a little more fuel than the data spreadsheet does; both give the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/1",
+          "note": "A Steam player guide, uncited, says the truck cannot reinforce once its medics are out; the unit guide says a truck manned again still can."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed rests on the speeds tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325). The tab predates the 2021 patches."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page read says how long the switch takes. Patch notes of 2021 on page 8 of the same thread, uncited (https://www.coh2.org/topic/4307/coh2-changelog/page/8), still describe this healing as one that holds its user in place."
+        },
+        {
+          "path": "lineage",
+          "note": "Company of Heroes 3 has a WC54 ambulance in its US army as well, by the project's realism list; its entry was not read."
+        }
+      ],
+      "lineage": "wc54-3-4-ton-ambulance",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.m15a1-aa-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M15A1 AA Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-air",
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Ordered from the Company Command Post; older pages put it one post earlier."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 460,
+        "basis": "Wiki price, matched by the data spreadsheet; manpower plus three times fuel falls in the low band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "A half-track, a little slower than the standard medium tanks. Does not crush."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "The gun mount sits in the open rear bed and faces backwards."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (half-tracks), thin for the class; the rear is about two thirds as tough as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found."
+      },
+      "armament": [
+        {
+          "name": "M1A2 37 mm autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "summary": "Fires from the rear mount at ground targets and aircraft, and its shells burst over a small circle. A toggle turns the mount to aircraft only, all the way round.",
+          "traits": [
+            "splash",
+            "anti-air"
+          ]
+        },
+        {
+          "name": "Twin M2HB .50 machine guns",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "traits": [
+            "suppress",
+            "anti-air"
+          ],
+          "summary": "Twin heavy guns on the same mount that pin infantry and hurt aircraft; a 2021 patch made them more accurate against snipers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A vehicle crew in the source that can get out. All the guns share one mount."
+      },
+      "abilities": [
+        {
+          "name": "Vehicle crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew, once outside, mend damaged vehicles and buildings. They carry submachine guns, and anyone can man the empty half-track meanwhile.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank the crew on foot patch one broken part and a little health for munitions, and are far easier to hurt while doing it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A switch that pins the half-track where it is, so it cannot creep or turn until released.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Pins and shreds infantry that have no support."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Strong cover against planes."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Holds its own against light vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "The guns face back and cover only part of the circle, so it must turn to aim."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin: tanks and anti-tank weapons kill it, and rear hits hurt more."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons, hidden ones above all."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks beat it."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines on its path catch it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Very strong against squads with nothing to protect them."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Its anti-aircraft guns bring planes down."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Challenges light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Foot soldiers ahead of it spot hidden guns and clear mines."
+        }
+      ],
+      "memorable": "An anti-aircraft half-track better known for mowing down infantry, with its guns pointing out the back.",
+      "as_player": "Back into position so the rear guns face the enemy, then pin squads and chew up light vehicles. Switch to air-only fire when planes come. Keep friends ahead of you and stay away from tanks and anti-tank guns.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "body",
+            "armament",
+            "armour",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Copies the game text: an autocannon and twin heavy machine guns for use on planes and foot soldiers, firing backwards. Adds tips."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body",
+            "armament",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ],
+          "note": "Faction page: suppresses infantry, challenges light vehicles, downs planes; the mount faces backwards."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "armament/0",
+            "armament/1"
+          ],
+          "note": "Copies official patch notes. The 2021 notes: aircraft-only toggle with a full circle, sniper bonus for the machine guns."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "Speeds tab, community spreadsheet of Company of Heroes 2 data",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "mobility"
+          ],
+          "note": "Gives this vehicle's speed and shows that it does not crush."
+        },
+        {
+          "url": "https://support.feralinteractive.com/docs/en/companyofheroes2westernfront/latest/steam/manual/",
+          "title": "Company of Heroes 2 The Western Front Armies manual, Feral Interactive",
+          "kind": "official",
+          "accessed": "2027-01-01",
+          "supports": [
+            "crew"
+          ],
+          "note": "Lists the key for getting its vehicle crew out."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game text names planes and infantry as its two jobs and then praises it against infantry, which decides the bonus test. Treating the aircraft wording as an equal claim would put anti-air first. Patch notes of 2017 on page 5 of the coh2.org changelog thread, uncited (https://www.coh2.org/topic/4307/coh2-changelog/page/5), halved the autocannon's damage to soldiers, which speaks for anti-air too."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the crew's repair; without it assault would be the next candidate."
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track, coded as tracks with pivot steering; wheels with steering is the other reading."
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part. That the crew are easier to hurt meanwhile is from the COH2 Ability Guide Mark 2.0, uncited (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That this version stops driving as well as turning rests on 2017 patch notes copied on page 5 of the coh2.org changelog thread, uncited (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The circle its shells burst over comes from the blast tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The autocannon's reach comes from the 37 mm tab of the same spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063)."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The machine guns' reach comes from the small-arms tab of the same spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913)."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The wiki says that the vehicle can suppress infantry and does not say with which gun; giving it to the machine guns is our reading."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "",
+          "wanted": "a switch that holds a vehicle still",
+          "note": "May be a basic order that the batch notes do not list, so it is recorded here for the merge pass to settle."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.m21-mortar-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M21 Mortar Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry",
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Comes from commanders, at a low command-point cost in the two lists read. Commanders differ, so the early gate applies."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower from an older guide and fuel from later patch notes; manpower plus three times fuel stays below the low band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "A half-track, a little slower than the standard medium tanks. Does not crush."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A half-track carrying an 81 mm mortar in its open bed."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (half-tracks), though a guide calls it lightly armoured. The rear is half as tough as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found."
+      },
+      "armament": [
+        {
+          "name": "M1 81 mm mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range",
+            "friendly-fire"
+          ],
+          "summary": "Lobs shells that burst over an area, reaching far past normal sight. It cannot hit close targets and the vehicle turns to aim."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "A vehicle crew in the source that can get out."
+      },
+      "abilities": [
+        {
+          "name": "Mortar barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Shells a chosen spot with high-explosive rounds.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Smoke barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Drops smoke shells at long reach to blind guns or cover a push.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "White Phosphorus barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "summary": "Burning smoke shells for munitions; the cloud goes on hurting whoever stays inside.",
+          "patterns": [
+            "bombard-area",
+            "leave-hazard-zone"
+          ]
+        },
+        {
+          "name": "M56 Delayed Fuse HE Barrage",
+          "kind": "active",
+          "source": "veterancy",
+          "cooldown": "long",
+          "summary": "From the first rank, shells with delayed fuses meant for bringing down fortifications.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Vehicle crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew, once outside, mend damaged vehicles and buildings. They carry submachine guns, and anyone can man the empty half-track meanwhile.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank the crew on foot patch one broken part and a little health for munitions, and are far easier to hurt while doing it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Hits targets it cannot see itself."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Barrages tear into bunched infantry and fixed positions."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Can screen the team's moves with smoke."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "A thin half-track with little protection."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Cannot shell enemies that get close."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:raider",
+          "why": "Fast flankers get inside the mortar's dead zone and kill the thin half-track."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-vehicle fire finishes it quickly once found."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Crowds of infantry and squads that stay put."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Light fixed positions; its delayed-fuse shells are meant for fortifications."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Spotters let it drop shells on what it cannot see."
+        }
+      ],
+      "memorable": "A mortar on a half-track that shells from far off with high explosive, smoke, phosphorus and delayed-fuse rounds.",
+      "as_player": "Stay well back. Turn the whole truck to aim, lob barrages at crowds and bunkers, lay smoke for your side's pushes, and move off before anyone gets inside your mortar's dead zone.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/19066/u-s-forces-commanders",
+          "title": "U.S. Forces Commanders, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "armament/0",
+            "body",
+            "armour",
+            "counters",
+            "strengths",
+            "cost_band",
+            "tier"
+          ],
+          "note": "Quotes the game's text (81 mm mortar on a light half-track, several barrage rounds, good against static targets and massed infantry); source of the manpower price."
+        },
+        {
+          "url": "https://coh2stats.com/commanders/usf/186414",
+          "title": "Infantry Company, coh2stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "tier",
+            "counters"
+          ],
+          "note": "Commander text taken from the game files: mobile artillery that does well against static infantry from afar; early command-point cost."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 changelog, page 6, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "counters"
+          ],
+          "note": "Copies official patch notes. Cheaper fuel, a longer minimum reach, its own smoke cooldown, delayed shells meant for fortifications."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 changelog, page 7, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/2"
+          ],
+          "note": "Copies official patch notes. The 2019 notes make its phosphorus shells do their lasting damage more slowly."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "armament/0",
+            "abilities/1",
+            "abilities/2"
+          ],
+          "note": "Copies official patch notes. The 2021 notes: more smoke shells on a wait of their own, cheaper phosphorus, and a fix to how hard its delayed shells hit friends."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from the barrage tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013). No sight figure for this vehicle was found, so it is compared with the reference infantry's sight; without that step the band would be long."
+        },
+        {
+          "path": "cost_band",
+          "note": "The manpower price appears only on a guide of 2014; the data spreadsheet's price tab has no entry for this vehicle."
+        },
+        {
+          "path": "tier",
+          "note": "The batch notes say commanders differ in how dear it is among their unlocks; the early gate follows their rule."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the crew's repair and pushes out area denial from the phosphorus; smoke would give buffer after that. By the order of the steps the phosphorus also ranks before the mortar's own splash, so anti-infantry is open too."
+        },
+        {
+          "path": "abilities/3",
+          "note": "That the delayed-fuse barrage comes with the first rank rests on the veterancy tab of the data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track, coded as tracks with pivot steering; wheels with steering is the other reading."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from thin armour and the mortar's dead zone."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from a reach that passes its own sight."
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/4",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "abilities/5",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part. That the crew are easier to hurt meanwhile is from the COH2 Ability Guide Mark 2.0, uncited (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0)."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wait comes from the barrage tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013). The tab predates the 2021 patches."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "From the same barrage tab, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013); it lands right at the border of that band. The 2021 notes parted it from the main barrage and name no new wait."
+        },
+        {
+          "path": "abilities/2/cooldown",
+          "note": "From the same barrage tab, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013)."
+        },
+        {
+          "path": "abilities/3/cooldown",
+          "note": "From the same barrage tab, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "That shells hurt friends rests on general lines in the patch notes; the only one that names this vehicle is about its delayed shells."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed rests on the speeds tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325). The tab predates the 2021 patches."
+        },
+        {
+          "path": "abilities/2/source",
+          "note": "That the phosphorus shells need no rank is read from the veterancy tab of the data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800), where the first rank brings only the delayed-fuse barrage."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:launcher-rack allowed.aim-models body-aim",
+          "note": "The arc tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315), lets the mortar swing only a little either side of the nose, so the whole half-track turns to aim it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    },
+    {
+      "id": "coh2.us.m5a1-stuart",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M5A1 Stuart",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "support",
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "Ordered from the Platoon Command Post; older pages put it one post later."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 480,
+        "basis": "Wiki price, matched by the data spreadsheet; manpower plus three times fuel falls in the low band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "A bit faster than the standard medium tanks. Does not crush."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Class step 4 (light tanks). Thin next to medium tanks, and a little under two thirds as tough behind."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No figure found."
+      },
+      "armament": [
+        {
+          "name": "M6 37 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turret gun against infantry and light vehicles, with fair penetration up close. Its shells burst over a small circle.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "Coaxial M1919A4 .30 machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turns with the turret gun."
+        },
+        {
+          "name": "Hull M1919A4 .30 machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A second machine gun set low in the hull."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A vehicle crew in the source that can get out. A second player takes the hull gun; alone, the driver keeps the turret weapons and the hull gun waits."
+      },
+      "abilities": [
+        {
+          "name": "Shell Shock",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A shot paid with munitions that blinds an enemy vehicle and stops it firing for a moment, hurting less than a normal shot.",
+          "patterns": [
+            "disable-machine"
+          ]
+        },
+        {
+          "name": "Point Blank Engine Shot",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A short-range shot paid with munitions that slows an enemy vehicle's driving and turning for a while; usable on the move.",
+          "patterns": []
+        },
+        {
+          "name": "Vehicle crew repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew, once outside, mend damaged vehicles and buildings. They carry submachine guns, and anyone can man the empty tank meanwhile.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank the crew on foot patch one broken part and a little health for munitions, and are far easier to hurt while doing it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game"
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to hunt and to get away."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Can blind a vehicle and silence its guns."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Deals with infantry and light vehicles, and pierces well up close."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin armour, weak against tanks and anti-tank weapons."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank fire of any kind hurts it badly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Battle tanks win a straight fight against it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its gun and two machine guns work well on squads."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Beats light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It cannot trade with heavier tanks without support that can."
+        }
+      ],
+      "memorable": "A nimble light tank that can blind a bigger tank with a shock round or hobble it with a point-blank engine shot.",
+      "as_player": "Hunt squads and light vehicles. Fire the shock round to silence a bigger threat while you pull back, and close in with the engine shot to stop a vehicle getting away. A mate can man the hull gun; alone you drive and fire the turret.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "roles",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "mobility"
+          ],
+          "note": "Copies the game text: a quick tank whose small gun does well on soft targets and thin vehicles but loses to armour. Adds tips."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ],
+          "note": "Faction page: takes on light targets, blinds or shocks heavy vehicles, thin armour."
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/0",
+            "abilities/3"
+          ],
+          "note": "Shell Shock blocks the target's sight and firing for a short time."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 changelog, page 8, coh2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "supports": [
+            "abilities/1"
+          ],
+          "note": "Copies official patch notes. The 2021 notes turn the engine shot from engine damage into a slow, with longer reach and use on the move."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "Speeds tab, community spreadsheet of Company of Heroes 2 data",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "supports": [
+            "mobility"
+          ],
+          "note": "Gives this vehicle's speed and shows that it does not crush."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Patch notes of 2017 on page 5 of the coh2.org changelog thread, uncited (https://www.coh2.org/topic/4307/coh2-changelog/page/5), recast it mainly against light vehicles and cut its harm to infantry. The description, which is weak to tanks, is read as naming infantry only.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the crew's repair and pushes out assault."
+        },
+        {
+          "path": "armament/1",
+          "note": "The coaxial gun rests on the small-arms tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913)."
+        },
+        {
+          "path": "armament/2",
+          "note": "The hull gun rests on the same uncited tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913); no page says how far it turns."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Older guides say the shot damages the engine; the 2021 patch notes make it a slow. The newer note is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "combos",
+          "note": "The wiki says it needs support against heavier armour; that the support is anti-armour is our reading."
+        },
+        {
+          "path": "armour/models",
+          "note": "The weaker rear comes from the armour tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on the Vehicle Crew page of the Company of Heroes Wiki, uncited (companyofheroes.fandom.com/wiki/Vehicle_Crew): a crew of four that can get out, repair vehicles and buildings and, once ranked, fix a broken part."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the official base manual, uncited (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/): a badly damaged vehicle may be left behind for infantry of either side to man. The batch's game-wide rule also lets squads salvage wrecks."
+        },
+        {
+          "path": "lineage",
+          "note": "The first Company of Heroes has a Stuart too (Company of Heroes Wiki page Stuart Light Tank, uncited: companyofheroes.fandom.com/wiki/Stuart_Light_Tank). The slug assumes its entry there keeps that name."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The circle the shells burst over comes from the blast tab of the community data spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570)."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The gun's reach comes from the 37 mm tab of the same spreadsheet, uncited (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "disable-machine",
+          "note": "A shock shell rather than an electric effect; the interaction and counterplay are those of a weapons lock."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "",
+          "wanted": "a special shot that slows a vehicle",
+          "note": "No pattern covers a single shot on a key that hobbles a vehicle's driving and turning."
+        }
+      ],
+      "lineage": "stuart-light-tank",
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-cars"
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "file_written": "data/units/coh2.json",
+  "units": [
+    "coh2.british.land-mattress",
+    "coh2.british.sexton-self-propelled-artillery",
+    "coh2.soviet.bm-13-katyusha-rocket-truck",
+    "coh2.soviet.b-4-203mm-howitzer",
+    "coh2.soviet.ml-20-152mm-gun-howitzer",
+    "coh2.soviet.zis-3-76mm-divisional-field-gun",
+    "coh2.soviet.m-42-45mm-anti-tank-gun"
+  ],
+  "validator_result": "OK (exit 0). Seven ATYPICAL lines concern my units (the siege requirement on the five barrage-only units, and foot with very-slow on B-4 and ML-20); each is recorded in atypical under its rule string. Warnings are the expected out-of-date source_units on linked patterns and one link to the not yet written coh2.british.valentine-tank.",
+  "copy_check_result": "Exit 0: the 20 cited pages were checked, no shared runs (four found on the first run were rewritten). An extra six-word check of the file against every page text I saved, uncited ones included, matched only unit names and ids.",
+  "hesitations": [
+    {
+      "unit": "coh2.british.land-mattress, coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "class, body/plan",
+      "chosen": "infantry, humanoid, small",
+      "alternatives": [
+        "vehicle with launcher-rack (Land Mattress)",
+        "vehicle (built howitzers)"
+      ],
+      "reason": "The weapon-team and fixed-gun rule is written only in the coh1 part of the registry notes; the coh2 part speaks of gun teams without naming a class."
+    },
+    {
+      "unit": "coh2.british.land-mattress, coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "on_death",
+      "chosen": "respawn, basis proposal, gun told in notes",
+      "alternatives": [
+        "wreck, basis in-game (the coh1 wording)"
+      ],
+      "reason": "The coh2 notes keep wreck for non-infantry and the word list forbids wreck on infantry, so the coh1 wording could not be used."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer",
+      "path": "armament/0/slot",
+      "chosen": "secondary, so the unit has no primary weapon",
+      "alternatives": [
+        "primary"
+      ],
+      "reason": "The coh1 weapon-team rule gives the crew side arm the secondary slot, but here the howitzer is only a button; the Conventions would also allow primary for the only weapon."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry counted from the crew rifles",
+      "alternatives": [
+        "leave the slot empty"
+      ],
+      "reason": "Step 3 gives anti-infantry for rifles that do little to vehicles; whether two to four crew rifles on a gun describe the unit is a judgement."
+    },
+    {
+      "unit": "coh2.soviet.zis-3-76mm-divisional-field-gun",
+      "path": "roles/primary",
+      "chosen": "anti-armour (step 5, patch notes calling it an anti-tank gun)",
+      "alternatives": [
+        "siege at step 3",
+        "raider or assault"
+      ],
+      "reason": "No copy of the game description exists; the notes call indirect fire a secondary job, so step 3 was not applied. The registry says official text means the description, while the role step speaks of other official text."
+    },
+    {
+      "unit": "coh2.soviet.zis-3-76mm-divisional-field-gun",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, siege",
+      "alternatives": [
+        "siege, anti-infantry",
+        "siege only"
+      ],
+      "reason": "The rules do not say plainly whether a splash barrage button supports anti-infantry; I ordered both at step 2 by the order of the roles list."
+    },
+    {
+      "unit": "coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, raider",
+      "alternatives": [
+        "anti-infantry only"
+      ],
+      "reason": "Rule is clear in letter (no armour, camouflage button in every copy, as the coh1 sniper example) though a towed gun does not hit and run."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry",
+      "alternatives": [
+        "empty"
+      ],
+      "reason": "Official closing line names massed infantry, but the unit has only buttons, and the button step speaks of extra damage or a single target kind, not of strong-against text."
+    },
+    {
+      "unit": "coh2.soviet.bm-13-katyusha-rocket-truck, coh2.british.sexton-self-propelled-artillery",
+      "path": "roles/secondary",
+      "chosen": "empty",
+      "alternatives": [
+        "anti-infantry"
+      ],
+      "reason": "Only wiki prose (BM-13) or an all-targets line (Sexton) speaks of targets; splash alone was not counted for a button, following the Nakovalnya example."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer",
+      "path": "roles/secondary",
+      "chosen": "no anti-armour",
+      "alternatives": [
+        "anti-armour from Direct Fire"
+      ],
+      "reason": "Direct Fire harms only vehicles but comes with a rank, and no role step lists rank abilities."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "cost_band/band",
+      "chosen": "low, no raw",
+      "alternatives": [
+        "medium"
+      ],
+      "reason": "No current price in patch thread, tabs or wiki. Rests on the Steam guide calling it the cheapest rocket artillery; the rule says to take no figure from guides."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "cost_band/band",
+      "chosen": "medium, no raw",
+      "alternatives": [
+        "low"
+      ],
+      "reason": "Same gap; only an old guide figure and an old forum thread give a price."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "mobility/speed",
+      "chosen": "medium",
+      "alternatives": [
+        "slow"
+      ],
+      "reason": "No figure for the towed launcher anywhere read."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer",
+      "path": "mobility/speed",
+      "chosen": "very-slow with atypical and fit note",
+      "alternatives": [
+        "slow"
+      ],
+      "reason": "Taken from the coh1 fixed-gun rule; the B-4 pages never say outright that it cannot move, it is read from emplacement."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "body/plan",
+      "chosen": "casemate",
+      "alternatives": [
+        "open-mount"
+      ],
+      "reason": "Open-mount fits an open gun hull but is limited to medium size."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "armour/class",
+      "chosen": "medium (step 5)",
+      "alternatives": [
+        "light",
+        "heavy"
+      ],
+      "reason": "Self-propelled guns are named in no class description; compared health and plate with the anchor tanks."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities/2",
+      "chosen": "active, source upgrade, dash plus upgrade-in-field, no cooldown",
+      "alternatives": [
+        "overclock-self",
+        "cooldown per-life"
+      ],
+      "reason": "Use returns only through a repair, which neither the per-life text nor the no-wait text covers squarely."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "armament",
+      "chosen": "none",
+      "alternatives": [
+        "secondary machine gun"
+      ],
+      "reason": "A community data row names a mounted Sexton machine gun; no page read shows it. A machine gun would also add the soviet flavour and could change crew.model."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities",
+      "chosen": "supercharged barrage told in the Barrage summary and combos",
+      "alternatives": [
+        "a fourth ability with source commander-power"
+      ],
+      "reason": "The button is the Valentine tank's, not a side-wide power and not on the Sexton."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities/1/source",
+      "chosen": "innate",
+      "alternatives": [
+        "veterancy"
+      ],
+      "reason": "Sources disagree: veterancy guide, data tab and Steam guide say rank one, December 2018 notes removed the rank; the patch thread wins by the registry note."
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities",
+      "chosen": "no airburst ability",
+      "alternatives": [
+        "an airburst barrage"
+      ],
+      "reason": "The unit list asks for airburst; only a data-sheet damage row and the commander's Concentration Barrage change mention airburst, and neither shows a Sexton button."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "abilities/1/patterns",
+      "chosen": "bombard-area",
+      "alternatives": [
+        "bombard-area plus leave-hazard-zone"
+      ],
+      "reason": "Text says the phosphorus burns slowly but not that ground keeps burning."
+    },
+    {
+      "unit": "coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "armament/1",
+      "chosen": "cannon family, explosive, splash, all ground targets",
+      "alternatives": [
+        "shotgun with kinetic",
+        "cannon armour-piercing",
+        "no structures"
+      ],
+      "reason": "No page gives canister a damage type or says whether it harms buildings."
+    },
+    {
+      "unit": "coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "abilities/1",
+      "chosen": "toggle",
+      "alternatives": [
+        "passive"
+      ],
+      "reason": "Patch note calls it an ability; whether it needs cover or switches itself on is not said."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.bm-13-katyusha-rocket-truck, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "abilities/*/patterns",
+      "chosen": "rank abilities link only what they do",
+      "alternatives": [
+        "also earn-veterancy"
+      ],
+      "reason": "The coh1 notes say rank gifts link earn-veterancy; the coh2 notes do not, and rank is game-wide there."
+    },
+    {
+      "unit": "coh2.soviet.zis-3-76mm-divisional-field-gun",
+      "path": "abilities/1/patterns",
+      "chosen": "reveal-area",
+      "alternatives": [
+        "no pattern with fit note"
+      ],
+      "reason": "Tracking is a self-sight boost plus minimap reveal rather than a scan of a chosen spot."
+    },
+    {
+      "unit": "coh2.soviet.zis-3-76mm-divisional-field-gun",
+      "path": "armament/0/traits",
+      "chosen": "none",
+      "alternatives": [
+        "splash"
+      ],
+      "reason": "A data tab lists ZiS high-explosive shells; no page says the gun fires them outside the barrage."
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer",
+      "path": "abilities/1/patterns",
+      "chosen": "fire-power-shot",
+      "alternatives": [
+        "switch-weapon-mode"
+      ],
+      "reason": "It is one shot on a button that shares the barrage wait."
+    },
+    {
+      "unit": "coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.b-4-203mm-howitzer",
+      "path": "body/count",
+      "chosen": "4",
+      "alternatives": [
+        "3 (ML-20 wiki prose)"
+      ],
+      "reason": "Wiki prose is inconsistent for the ML-20; the data tab gives four."
+    },
+    {
+      "unit": "coh2.soviet.bm-13-katyusha-rocket-truck",
+      "path": "counters/1/ref",
+      "chosen": "speed:<=very-slow",
+      "alternatives": [
+        "crew:squad",
+        "target:structure"
+      ],
+      "reason": "The wiki speaks of static units; no link names set-up weapons."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "counters/1/ref",
+      "chosen": "target:structure",
+      "alternatives": [
+        "speed:<=very-slow"
+      ],
+      "reason": "Description says static targets, which need not be buildings."
+    },
+    {
+      "unit": "coh2.british.land-mattress, coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun, coh2.british.sexton-self-propelled-artillery, coh2.soviet.bm-13-katyusha-rocket-truck",
+      "path": "availability",
+      "chosen": "open",
+      "alternatives": [
+        "limited"
+      ],
+      "reason": "No page read states a cap on any of the seven; rule clear, sources silent."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "body/count",
+      "chosen": "4, from a community data tab",
+      "alternatives": [
+        "a count from a wiki or official page"
+      ],
+      "reason": "Only the target-size tab gives the crew; rule clear, sources thin."
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "lineage",
+      "chosen": "land-mattress",
+      "alternatives": [
+        "none"
+      ],
+      "reason": "Only the unit id coh3.british.land-mattress-team in data/realism.json shows the same design in CoH3; that file is not a source."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "class",
+      "used": "infantry",
+      "note": "Towed launcher with a health pool of its own, served by a squad.",
+      "wanted": "a crewed gun or launcher"
+    },
+    {
+      "unit": "coh2.british.land-mattress",
+      "path": "mobility/traits",
+      "used": "none",
+      "note": "Must set up and pack up.",
+      "wanted": "sets up before firing"
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer",
+      "path": "mobility/speed",
+      "used": "very-slow",
+      "note": "Built in place and never moved.",
+      "wanted": "does not move"
+    },
+    {
+      "unit": "coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer",
+      "path": "class",
+      "used": "infantry",
+      "note": "A built howitzer with its own health, manned by a crew.",
+      "wanted": "gun emplacement"
+    },
+    {
+      "unit": "coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "armament/0/mount",
+      "used": "limited-arc",
+      "note": "Set-up and pack-up time has no term.",
+      "wanted": "a gun that must be set up"
+    },
+    {
+      "unit": "coh2.british.land-mattress, coh2.soviet.b-4-203mm-howitzer, coh2.soviet.ml-20-152mm-gun-howitzer, coh2.soviet.zis-3-76mm-divisional-field-gun, coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "armour/models",
+      "used": "flat-pool",
+      "note": "The gun can survive its crew and be manned again, and some guns have separate health.",
+      "wanted": "crewed gun that outlives its crew"
+    },
+    {
+      "unit": "coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "abilities/2/patterns",
+      "used": "none",
+      "note": "Hit vehicles stay revealed.",
+      "wanted": "reveal on hit"
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities/2",
+      "used": "dash",
+      "note": "Sprint is spent until engineers repair the vehicle.",
+      "wanted": "one-use sprint restored by repair"
+    },
+    {
+      "unit": "coh2.british.sexton-self-propelled-artillery",
+      "path": "abilities/0",
+      "used": "bombard-area",
+      "note": "A teammate's order (Valentine) changes this barrage; no field ties an ability to another unit.",
+      "wanted": "partner-ordered barrage"
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Weapon teams in coh2",
+      "note": "Class, body, slot of the side arm, set-up and fixed-gun values are written only under coh1. Say whether coh2 takes them."
+    },
+    {
+      "topic": "Death of infantry gun teams",
+      "note": "coh1 says wreck in-game, coh2 says notes for infantry, and the checker bars wreck on infantry. Confirm respawn with basis proposal."
+    },
+    {
+      "topic": "Rank abilities and earn-veterancy",
+      "note": "coh1 links it, coh2 is silent; one choice should hold for all coh2 fill agents."
+    },
+    {
+      "topic": "Strong-against text on a button-only unit",
+      "note": "roles.secondary says how official text counts for weapons, not for a unit whose only attack is a button."
+    },
+    {
+      "topic": "Rifle-crew guns",
+      "note": "Crew rifles literally give every gun team anti-infantry, including howitzers and anti-tank guns."
+    },
+    {
+      "topic": "Official text",
+      "note": "The registry defines it as the in-game description; roles step 5 mentions other official text. I counted developer patch notes for the ZiS-3."
+    },
+    {
+      "topic": "No price anywhere",
+      "note": "cost_band needs a band but the notes bar guide figures; say what the band should rest on."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "coh2.soviet.m-42-45mm-anti-tank-gun",
+      "path": "abilities/2",
+      "proposed_id": "reveal-on-hit",
+      "summary": "Any enemy vehicle hit by the unit's shots stays visible to its whole team for a short time, even after it pulls back into the fog. The target can only avoid it by not being hit, staying out of the arc or reach, or killing the gun.",
+      "pages": [
+        "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+        "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+        "https://companyofheroes.fandom.com/wiki/M-42_45mm_Anti-tank_Gun"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://coh2stats.com/commanders/british",
+    "https://coh2stats.com/commanders/british/450073",
+    "https://coh2stats.com/commanders/british/450075",
+    "https://coh2stats.com/commanders/british/450243",
+    "https://coh2stats.com/commanders/british/450268",
+    "https://coh2stats.com/commanders/british/450286",
+    "https://coh2stats.com/commanders/british/450553",
+    "https://coh2stats.com/commanders/british/452455",
+    "https://coh2stats.com/commanders/soviet/186229",
+    "https://coh2stats.com/commanders/soviet/258974",
+    "https://coh2stats.com/commanders/soviet/451588",
+    "https://coh2stats.com/commanders/soviet/452461",
+    "https://coh2stats.com/commanders/soviet/5575",
+    "https://coh2stats.com/commanders/soviet/5576",
+    "https://coh2stats.com/commanders/soviet/5578",
+    "https://coh2stats.com/commanders/soviet/5579",
+    "https://coh2stats.com/commanders/soviet/5580",
+    "https://coh2stats.com/commanders/soviet/5922",
+    "https://coh2stats.com/commanders/soviet/5923",
+    "https://coh2stats.com/commanders/soviet/5924",
+    "https://coh2stats.com/commanders/soviet/5925",
+    "https://coh2stats.com/commanders/soviet/5926",
+    "https://coh2stats.com/commanders/soviet/6119",
+    "https://coh2stats.com/commanders/soviet/6121",
+    "https://coh2stats.com/commanders/soviet/7542",
+    "https://coh2stats.com/commanders/soviet/7543",
+    "https://coh2stats.com/commanders/soviet/7544",
+    "https://coh2stats.com/commanders/soviet/7545",
+    "https://coh2stats.com/commanders/soviet/7546",
+    "https://companyofheroes.fandom.com/wiki/British_Forces",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=106507495",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1412677216",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1644472724",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913",
+    "https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/",
+    "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+    "https://www.coh2.org/guides/39865/the-british-forces-commanders",
+    "https://www.coh2.org/news/109369/summer-2021-balance-patch",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/1",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+    "https://www.coh2.org/topic/46050/title/post/455292",
+    "https://www.coh2.org/topic/50715/title/post/507754"
+  ],
+  "source_problems": "No wiki page for the Sexton (title missing) or the Land Mattress, and no current price for either. The Soviet wiki pages carry old values (ML-20 shell count, ZiS-3 barrage shells, single B-4 shell, wrong B-4 builder). The British unit guide has old prices and jokes inside its quotes. The community data sheet predates February 2021 and its tabs disagree on some reaches. The task's unit list speaks of a B-4 precision shot, removed in 2015 by the patch thread, of Sexton airburst barrages that no page shows as a Sexton button, and of supercharged barrages that are the Valentine's button. In the patch thread, a 120 mm mortar change sits just above a B-4 heading and is easy to misread as the B-4's.",
+  "tool_problems": []
+}

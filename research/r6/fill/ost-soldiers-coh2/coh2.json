@@ -1,0 +1,2752 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.ostheer.pioneers",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Pioneers",
+      "flavour_affinity": [],
+      "lineage": "pioneer-squad",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Kampfgruppe Headquarters",
+        "basis": "Built at the headquarters the army starts with, and every match begins with one squad already on the field."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Manpower only: under a third of the price of the reference medium tank. Reinforcements and upgrades are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. A commander with Ambush Training adds a short burst of speed (see abilities)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four engineers on foot. A commander's veteran squad leader upgrade adds a fifth man."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Plain infantry health with the standard chance of being hit, which makes them easier to hit than the British Infantry Section; nothing extra protects them."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry, which makes the squad a handy spotter. The mine detector from an upgrade finds enemy mines (see abilities)."
+      },
+      "armament": [
+        {
+          "name": "MP 40",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns carried by the whole squad. Their rapid fire only counts for much at very close range; further out they are very inaccurate and lose to rifles."
+        },
+        {
+          "name": "Flammenwerfer 35",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A flame gun that washes an area with fire and does extra harm to soldiers in cover or inside buildings. Its fuel can be set off by explosions, and a squad that dies to gunfire may drop it for anyone to take.",
+          "condition": "Bought with munitions: one man swaps the submachine gun for the flamethrower. It shuts out the Hazard Removal Package.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "pioneer-package"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "Mends damaged vehicles, buildings and bridges for free. Repair is rather slow, so two squads help with a heavy tank."
+        },
+        {
+          "name": "Teller Mines and S-Mine Field",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "Lays hidden mines bought with munitions. The Teller mine is an anti-tank charge set off by vehicles; it can destroy anything lighter than a medium tank at once and also hurts soldiers close by. The S-Mine field is anti-personnel, hardly troubles vehicles and is marked by warning signs."
+        },
+        {
+          "name": "Sandbags and Barbed Wire",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Builds free sandbag cover and wire that stops soldiers, and puts up the empty bunker for manpower. Some commanders add trenches and tank traps."
+        },
+        {
+          "name": "Bunker upgrades and gun emplacements",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "deploy-turret"
+          ],
+          "summary": "A bunker can be bought up into a machine gun post, a medic station or a point where squads get lost men back. Certain commanders add a howitzer or a heavy anti-tank gun as fixed emplacements, and concrete bunkers."
+        },
+        {
+          "name": "Base buildings and caches",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-structure"
+          ],
+          "summary": "Puts up the army's production buildings as the battle phases open them, plus munitions and fuel caches on captured points that raise income."
+        },
+        {
+          "name": "Field First Aid",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "patterns": [
+            "heal-self",
+            "repair-allies"
+          ],
+          "summary": "After the first veterancy level a medkit heals the squad or a neighbouring squad; combat breaks it off."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Ambush Training, from a commander, gives the squad a brief and far quicker dash; no shooting during it."
+        },
+        {
+          "name": "Wire Cutters",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "With the Hazard Removal Package the squad cuts through barbed wire. The same package brings a mine detector that finds and disarms mines and improves its repairs.",
+          "exclusive_group": "pioneer-package"
+        },
+        {
+          "name": "Satchel Charge",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "A commander's Breakthrough Equipment package for the squad adds a thrown charge like the Soviet penal troops use."
+        },
+        {
+          "name": "Destroy Cover",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "The same Breakthrough Equipment package lets the squad knock down cover the enemy could use, and speeds up its repairs."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:engineer",
+          "why": "Raises the base, bunkers, cover and mines that the rest of the army leans on."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "So cheap that losing a squad is a minor setback and a second one is easy to field."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Puts damaged vehicles and buildings back into action for nothing."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "With the upgrade it burns infantry out of buildings and cover."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "The submachine guns are all but useless unless the enemy is very close."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Too frail and weakly armed to stand up to core infantry except up close or in numbers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Ordinary rifle squads beat it in a straight fight."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Once it carries the flamethrower, a grenade, mortar or tank shell can set the fuel off."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "The flamethrower is strong against buildings and whoever hides in them."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "One Teller mine is enough to wreck anything on wheels or tracks below medium tank weight."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Works well beside MG 42 teams, spotting for them with its longer sight."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "An extra squad following the heavy tanks keeps them repaired."
+        }
+      ],
+      "memorable": "The army's handyman, who raises the base, mines the roads, mends the tanks and can turn up with a flamethrower.",
+      "as_player": "You keep your side running: build, repair and lay traps just behind the line. Buy the flame gun to clear a house, or the detector kit to open a mined path, but do not trade shots with rifle squads.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer",
+          "title": "Pioneer Squad (Ostheer), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, building, reach, sight, speed, weapons, build menu, abilities, upgrades) and the Overview, Weapons, Production and Upgrades sections.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/notes",
+            "body/count",
+            "armour/notes",
+            "sensors/sight",
+            "sensors/notes",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the Breakthrough Equipment package for Pioneers.",
+          "supports": [
+            "abilities/8",
+            "abilities/9",
+            "abilities/7"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entry that gave Pioneers sandbags without a commander.",
+          "supports": [
+            "abilities/2",
+            "abilities/5"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the veteran squad leader squad size, Ambush Training and the Defensive Fortifications commander ability.",
+          "supports": [
+            "body/notes",
+            "abilities/2",
+            "abilities/3",
+            "abilities/6"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "CoH2 data spreadsheet, price tab (community)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Row for the Pioneer Squad: same manpower price as the wiki.",
+          "supports": [
+            "cost_band"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of an in-game description for this unit was found, so steps 1 and 4 of the role rules find nothing in words and the later steps decide. Engineer comes from step 2, since the wiki gives building and obstacle work as the squad's main task and calls it poor in direct fights."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour comes from the anti-tank Teller mine and anti-infantry from the S-Mine field, both at step 2; repair (support) and fortifications (area denial) rank below them in the roles list and drop out."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The infobox reach equals a rifle's, while the text says the guns only work up close; the band follows the reach figure."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page read gives a reach for this flamethrower; short is the family default."
+        },
+        {
+          "path": "armament/1/option_group",
+          "note": "The wiki says the squad takes one of the two packages; no patch note read states the rule."
+        },
+        {
+          "path": "abilities/6",
+          "note": "The Ambush Training text on the coh2stats pages (https://coh2stats.com/commanders/wermacht/7540, read, not cited) speaks of infantry in general and does not name Pioneers; the wiki lists Sprint for them as a commander ability."
+        },
+        {
+          "path": "abilities/8",
+          "note": "The squad package is known only from the patch thread; the commanders that carry it were read on coh2stats (https://coh2stats.com/commanders/wermacht/452454, read, not cited). The notes name the satchels in a line of their own, so they may come with the commander ability alone, without the bought package."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) has Pioneers no harder to hit than the British Infantry Section, so no evasive model."
+        },
+        {
+          "path": "counters",
+          "note": "The building entry rests on the flamethrower being good against buildings and the vehicle entry on the Teller mine text; neither names a particular enemy."
+        },
+        {
+          "path": "combos",
+          "note": "The heavy-tank entry rests on the wiki's advice to bring an extra squad to repair heavy tanks."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "anti-armour, anti-infantry",
+          "wanted": "support",
+          "note": "Repair gives support at the same step, but it sits lower in the roles list than both anti roles."
+        },
+        {
+          "path": "abilities/7/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "clear-obstacle",
+          "note": "No pattern covers cutting through wire."
+        },
+        {
+          "path": "abilities/9/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "clear-obstacle",
+          "note": "No pattern covers knocking down the enemy's cover."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The anti-tank Teller mine gives the role, but it is an ability and no weapon of the squad does that damage."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.grenadiers",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Grenadiers",
+      "flavour_affinity": [],
+      "lineage": "grenadier-squad",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Infanterie Kompanie",
+        "basis": "Built at the Infanterie Kompanie, the first infantry building, which needs no battle phase."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 240,
+        "basis": "Manpower only, a little over a third of the price of the reference medium tank. Reinforcements and upgrades are not counted. A German Mechanized commander call-in once brought the same squad riding a 250 half-track at a much higher price; it was swapped for the half-track alone in June 2021. That call-in also cost fuel, about two and a half times the squad's manpower in all."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. A commander with Ambush Training adds a short burst of speed (see abilities)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four riflemen on foot, fewer than the Soviet and US core squads. A commander's veteran squad leader adds a fifth. The old mechanized call-in gave the same squad and gear, only with a half-track beside it."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry health. The wiki calls the squad slightly more fragile than the British core riflemen."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as basic infantry and finds hidden units only when very close."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles: slow to fire but the most accurate among core infantry, best at long range and poor while moving. The mechanized call-in carries the same rifles."
+        },
+        {
+          "name": "MG 42 light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A light machine gun that greatly raises the squad's fire against soldiers at long range. The gunner must lie down, so the squad stays still to use it.",
+          "condition": "Bought with munitions once Battle Phase 1 is done; a squad that takes the veteran squad leader or the Gewehr 43 package cannot have it.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "grenadier-mg-or-leader"
+        },
+        {
+          "name": "Gewehr 43",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Semi-automatic rifles that fire faster than the bolt-action ones and lose much less on the move. The package also makes the squad harder to hit.",
+          "condition": "Jaeger Infantry Package, bought with munitions under the Elite Troops, Jaeger Infantry or Lightning War commanders; it and the MG 42 shut each other out.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "grenadier-mg-or-leader"
+        },
+        {
+          "name": "StG 44",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "An assault rifle carried by the veteran squad leader; it took the place of the leader's earlier semi-automatic rifle in 2021.",
+          "condition": "Veteran Squad Leaders upgrade of the German Infantry commander, which shuts out the MG 42.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "grenadier-mg-or-leader"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Panzerfaust",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "summary": "Fires a short-range anti-tank rocket at a vehicle; a hit that leaves the target damaged enough cripples its engine. It does little to buildings. Available once the Infanterie Kompanie or the light mechanized building stands."
+        },
+        {
+          "name": "Rifle Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Lobs an explosive from a rifle in an arc, further than a hand grenade but weaker, and unable to kill men in heavy cover. Unlocked by Battle Phase 1.",
+          "exclusive_group": "grenadier-grenade"
+        },
+        {
+          "name": "Model 24 Grenade",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "The Jaeger Infantry Package swaps the rifle grenade for a stick grenade thrown by hand.",
+          "exclusive_group": "grenadier-grenade"
+        },
+        {
+          "name": "Model 24 Stun Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "snare-in-area"
+          ],
+          "summary": "Under the Elite Troops commander: a grenade with little blast whose bang and flash stun the enemy soldiers caught in it for a short time."
+        },
+        {
+          "name": "Field First Aid",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "patterns": [
+            "heal-self",
+            "repair-allies"
+          ],
+          "summary": "After the first veterancy level a medkit heals the squad or a neighbouring squad."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Ambush Training, from a commander, gives the squad a brief and far quicker dash; no shooting during it."
+        },
+        {
+          "name": "Ambush Camouflage",
+          "kind": "passive",
+          "source": "commander-power",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ],
+          "summary": "Bought from an Ambush Training commander: in cover the squad hides until it opens fire, and the opening volleys are faster and more accurate. Enemies now spot it from further away than at first."
+        },
+        {
+          "name": "Casualty Interrogation",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "Part of the Jaeger Infantry Package: questioning a fallen but living enemy briefly shows every enemy unit on the minimap.",
+          "exclusive_group": "grenadier-mg-or-leader"
+        },
+        {
+          "name": "Bunker",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover",
+            "deploy-turret"
+          ],
+          "summary": "Builds an empty bunker that gives heavy cover and can be bought up into a machine gun post, a medic station or a point for replacing lost men. The squad can also help Pioneers build one faster."
+        },
+        {
+          "name": "Sandbags, wire and trenches",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Commanders with entrenching or defensive abilities let the squad put up sandbags, barbed wire and trenches in friendly land."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "The most accurate core rifles, with better long-range damage than any core squad but the British Infantry Section."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "A Panzerfaust hit can wreck a vehicle's engine so that others finish it off."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The MG 42 upgrade gives the squad firepower that other core infantry cannot match."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap core squad that stays useful all match with its upgrades and abilities."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Only four men, so every loss hurts and it is a bit more fragile than British riflemen."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The MG 42 stays silent as long as the squad is walking."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Firing bolt-action rifles on the move costs much of their accuracy and rate."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "The bigger five and six man squads of the US and Soviet armies outnumber its four riflemen."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A short-range rocket is all it has against armour, so vehicles that keep their distance can wear it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Accurate rifles and the machine gun win long-range fights against enemy soldiers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "A Panzerfaust that hits can break a vehicle's engine and leave it helpless."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A vehicle crippled by the Panzerfaust can be finished by anti-tank guns or tanks."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "With support weapons and cover behind them the riflemen have freedom to use their reach."
+        }
+      ],
+      "memorable": "Four crack riflemen with a one-shot anti-tank rocket and the option of a machine gun.",
+      "as_player": "You are the backbone rifle squad: dig into cover, pick enemies off from range and save the rocket for a vehicle that strays close. Buy the machine gun if you plan to hold a spot, not if you plan to keep moving.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Grenadiers",
+          "title": "Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, building, reach, sight, speed, weapons, upgrades, abilities, build menu) and the Overview, Weapons, Production, Abilities and Upgrades sections.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/notes",
+            "body/count",
+            "armour/notes",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "abilities/8",
+            "abilities/9",
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the squad leader weapon, the Jaeger Light Infantry package, camouflage detection and the mechanized call-in.",
+          "supports": [
+            "armament/2",
+            "armament/3",
+            "abilities/2",
+            "abilities/6",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the veteran squad leader, the Panzerfaust requirement and fortifications.",
+          "supports": [
+            "armament/1",
+            "armament/3",
+            "body/notes",
+            "abilities/0",
+            "abilities/9",
+            "abilities/3",
+            "abilities/5",
+            "abilities/6"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mechanized_Grenadiers_Group",
+          "title": "Mechanized Grenadiers Group, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Price and contents of the former call-in: one squad in a 250 half-track.",
+          "supports": [
+            "cost_band",
+            "body/notes"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/5573",
+          "title": "Jaeger Infantry Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Ambush Training and Jaeger Light Infantry Upgrade texts.",
+          "supports": [
+            "armament/2",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of an in-game description for this unit was found, so steps 1 and 4 of the role rules find nothing in words and the later steps decide. Assault is the generalist result of step 5."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial comes from the bunker button at step 2 (the empty bunker is cover, its upgrade a machine gun post), which pushes anti-infantry from step 3 out. Engineer could also be argued, as an upgraded bunker replaces lost men."
+        },
+        {
+          "path": "cost_band",
+          "note": "The half-track call-in figures come from the older wiki page; the patch thread says it was replaced in June 2021."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No reach figure for this gun was read; the band follows the squad's own reach."
+        },
+        {
+          "path": "armament/2",
+          "note": "The wiki says the package gives two such rifles, and no later note changes the count for this squad."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No reach figure for this rifle was read; the band follows the family default."
+        },
+        {
+          "path": "armament/3",
+          "note": "The semi-automatic leader rifle was changed to this assault rifle by the February 2021 notes."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Only a June 2021 patch note mentions this grenade swap; no page read gives its recharge."
+        },
+        {
+          "path": "abilities/8",
+          "note": "Only the wiki says this squad can build bunkers."
+        },
+        {
+          "path": "countered_by",
+          "note": "The vehicle entry is reasoned from the Panzerfaust's short reach being the only anti-tank option."
+        },
+        {
+          "path": "counters",
+          "note": "The vehicle entry is reasoned from the Panzerfaust's engine damage."
+        },
+        {
+          "path": "armament/2/option_group",
+          "note": "That the squad takes either the MG 42 or this package comes from an older patch note (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited). No later note lifts it, though the package has needed only one weapon slot since June 2021. The veteran squad leader belongs to another commander, so it never meets this package."
+        },
+        {
+          "path": "abilities/4",
+          "note": "That the medkit also works on the squad itself comes from the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/5, read, not cited); this squad's wiki page only speaks of treating another squad."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The Panzerfaust gives the role, but it is an ability and the rifles do kinetic damage."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.panzergrenadiers",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Panzergrenadiers",
+      "flavour_affinity": [],
+      "lineage": "panzer-grenadiers",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "scout"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Kampfgruppe Headquarters after Battle Phase 1",
+        "basis": "Trained at the starting headquarters once the first battle phase has been bought, since mid 2019."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, about half the price of the reference medium tank. Reinforcements and upgrades are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. A commander with Ambush Training adds a short burst of speed, and after the first veterancy level they move faster near friendly vehicles."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four elite soldiers on foot. The Mechanized Assault commander can also send a squad in riding a 250 half-track."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "Harder to hit than the other armies' basic rifle squads, the British one included. Veterancy and nearby vehicles add to it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as basic infantry and finds hidden units only when very close."
+      },
+      "armament": [
+        {
+          "name": "StG 44",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Assault rifles that fire in bursts, useful at every distance and deadliest from medium range inward."
+        },
+        {
+          "name": "Panzerschreck",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "ground-vehicle",
+            "infantry"
+          ],
+          "summary": "Two shoulder rocket launchers that go through even the heaviest armour, but need the squad to get fairly close. Each takes the place of an assault rifle, and a lost launcher can be bought again.",
+          "condition": "Bought with munitions in friendly territory; it shuts out the Jaeger Infantry Package.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "panzergrenadier-kit"
+        },
+        {
+          "name": "Gewehr 43",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Self-loading rifles that add bite in fights at a distance; the men keep shooting while they walk.",
+          "condition": "Jaeger Infantry Package, under the Elite Troops, Jaeger Infantry or Lightning War commanders; it takes both weapon slots.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "panzergrenadier-kit"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Bundled Model 24 Grenades",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "Throws a bundle of grenades that can wipe out a whole squad; the quick throw can even catch light vehicles."
+        },
+        {
+          "name": "Combined Arms",
+          "kind": "passive",
+          "source": "veterancy",
+          "patterns": [],
+          "summary": "After the first veterancy level the squad moves faster and is harder to hit while friendly vehicles are near."
+        },
+        {
+          "name": "Model 24 Stun Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "snare-in-area"
+          ],
+          "summary": "Under the Elite Troops commander: a grenade with little blast whose bang and flash stun the enemy soldiers in the area, so that for a few moments they cannot move."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Ambush Training, from a commander, gives the squad a brief and far quicker dash; no shooting during it."
+        },
+        {
+          "name": "Ambush Camouflage",
+          "kind": "passive",
+          "source": "commander-power",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ],
+          "summary": "Bought from an Ambush Training commander: in cover the squad stays unseen until it fires and then hits harder for a moment."
+        },
+        {
+          "name": "Rudimentary Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "patterns": [
+            "repair-allies",
+            "upgrade-in-field"
+          ],
+          "summary": "The German Infantry commander's Support Package lets the squad make field repairs on vehicles and buildings."
+        },
+        {
+          "name": "Mark Target",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "mark-target",
+            "upgrade-in-field"
+          ],
+          "summary": "From the Support Package: marked enemy soldiers are easier to hit, but so is the squad while it keeps the mark up."
+        },
+        {
+          "name": "Model 24 Smoke Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "summary": "A smoke charge that hides an area, from the Support Package or a commander's Breakthrough Equipment; with the latter it shares its recharge with the grenade bundle."
+        },
+        {
+          "name": "Casualty Interrogation",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "With the Jaeger Infantry Package, questioning a fallen but living enemy briefly shows every enemy unit on the minimap.",
+          "exclusive_group": "panzergrenadier-kit"
+        },
+        {
+          "name": "Trenches, sandbags and wire",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Commanders with entrenching or defensive abilities let the squad dig trenches and put up sandbags and wire in friendly land."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:evasive",
+          "why": "Harder to hit than ordinary riflemen, which pays off while closing in."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Assault rifles that stay dangerous at every range and are devastating up close."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "With the two launchers it can knock out even heavy tanks."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A grenade bundle that can kill a whole squad and catch light vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:low",
+          "why": "Much dearer to buy and to reinforce than the core squads, so losses sting."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Taking the launchers removes two rifles and much of the fight against soldiers."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "It arrives only after the first battle phase."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Once it carries launchers, squads built to kill soldiers outshoot its thinned rifle fire."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Suppressing fire keeps the squad from closing to the range where it shines."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Panzerschrecks punch through the heaviest tank armour at close range."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Assault rifles and grenade bundles tear through squads up close."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Working alongside friendly vehicles makes a veteran squad faster and harder to hit."
+        }
+      ],
+      "memorable": "Elite soldiers with assault rifles who can trade two of them for tank-killing rocket launchers.",
+      "as_player": "You are the shock squad: move in close with your rifles and throw the bundle into a knot of enemies. Buy launchers when tanks appear, or take the rifles package to stay a soldier hunter.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzergrenadiers",
+          "title": "Panzergrenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, building, reach, sight, speed, weapons, abilities, upgrades) and the Overview, Weapons, Production, Abilities, Upgrades and Veterancy sections.",
+          "supports": [
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/notes",
+            "body/count",
+            "armour/models",
+            "armour/notes",
+            "sensors/sight",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "abilities/8",
+            "abilities/9",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the build location, Combined Arms, the Breakthrough Equipment smoke grenades and the rifle package price.",
+          "supports": [
+            "tier",
+            "abilities/1",
+            "abilities/7",
+            "armament/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the Support Package, the three-rifle Jaeger package and fortifications.",
+          "supports": [
+            "armament/2",
+            "abilities/5",
+            "abilities/6",
+            "abilities/9",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/6905",
+          "title": "Mechanized Assault Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Mechanized Assault Group ability text.",
+          "supports": [
+            "body/notes"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "CoH2 data spreadsheet, price tab (community)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Row for the Panzergrenadiers: a higher manpower price than the wiki and the unit guide give.",
+          "supports": [
+            "cost_band"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of an in-game description for this unit was found, so steps 1 and 4 of the role rules find nothing in words and the later steps decide. Assault is the generalist result of step 5."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout ranks ahead of anti-armour at step 5 because two upgrades give it (the Jaeger package's interrogation and the Support Package's mark) and only one, the launchers, gives anti-armour."
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki infobox and the coh2.org German unit guide (https://www.coh2.org/guides/2573/german-unit-guide, read, not cited) give the figure used; the price tab gives a higher one, which would not change the band. No patch note explaining it was found.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The wiki says the launchers need close range; the reach figure in the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/2, read, not cited) equals a rifle's, so the band is medium."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Infantry is listed because a change that would have stopped hand-held launchers firing at soldiers by themselves (https://www.coh2.org/topic/4307/coh2-changelog/page/8) appears only in the withdrawn June 2021 build."
+        },
+        {
+          "path": "armament/2",
+          "note": "The wiki gives two rifles in the package, the later patch notes three; both take both weapon slots.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "Coded innate: the squad cannot be trained before Battle Phase 1, which also unlocks the bundle."
+        },
+        {
+          "path": "abilities/7",
+          "note": "Two commanders bring it: the German Infantry package and Breakthrough Equipment; one entry covers both. The recharge band comes from the recharge it shares with the grenade bundle."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) shows these soldiers harder to hit than the British Infantry Section, the measure the registry uses."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun entry is reasoned from the squad needing to close in; the anti-infantry entry restates the wiki's warning that the launchers cut its anti-infantry strength."
+        },
+        {
+          "path": "counters",
+          "note": "The soldier entry rests on the wiki's praise of the rifles and bundle, not on a named matchup."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The wiki says the men caught crawl and have less reach; the patch notes, followed here, say they cannot move while stunned.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "buff-near-allies",
+          "note": "No pattern covers a passive boost that only works near friendly vehicles."
+        },
+        {
+          "path": "roles/secondary",
+          "used": "anti-infantry, scout",
+          "wanted": "anti-armour",
+          "note": "The Panzerschreck upgrade gives anti-armour, but two options give scout and only one gives anti-armour."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.assault-grenadiers",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Assault Grenadiers",
+      "flavour_affinity": [],
+      "lineage": "assault-grenadier-heavy-infantry",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "area-denial",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through the Mechanized Assault or Strategic Reserves commander as soon as the commander is picked, costing no command points."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Manpower only, under half the price of the reference medium tank. Reinforcements and upgrades are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [
+          "boost"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. It has its own sprint button (see abilities)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five soldiers, four of them grenadiers led by a stormtrooper. A veteran squad leader can be bought later, once Battle Phase 2 is done."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry health with only a slight bonus to being missed; still easier to hit than the British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was found; taken as basic infantry sight."
+      },
+      "armament": [
+        {
+          "name": "MP 40",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns carried by the whole squad; very effective up close and weak further out."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Model 24 Grenade Assault",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Every man in the squad throws a stick grenade, covering a large area with blasts. Unlocked by Battle Phase 1."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "The squad runs much faster for a short moment, without firing while it runs. Cheaper once Battle Phase 1 is done."
+        },
+        {
+          "name": "Bunker",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover",
+            "deploy-turret"
+          ],
+          "summary": "Builds an empty bunker that gives heavy cover and can be bought up into a machine gun post, a medic station or a point for replacing lost men."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A whole-squad grenade volley breaks weapon teams and clears defensive positions."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Five submachine guns are very strong once the squad gets close."
+        },
+        {
+          "ref": "tier:t2",
+          "why": "Can be on the field early, as no command points are needed to call it in."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap five-man squad for pushing into enemy positions."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "A veteran squad leader bought later speeds up taking ground and makes the squad a bit harder to hit."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Submachine guns do little at long range, so the squad is exposed while it closes in."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour and no anti-tank tool, so it must avoid vehicles and open ground."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Without any anti-tank weapon it can do very little to vehicles and must back off from them."
+        },
+        {
+          "ref": "range:long",
+          "why": "Long-range fire can cut it down before it reaches throwing distance."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Grenades and submachine guns overrun weapon teams and squads dug in or hiding in buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "MG 42 teams keep enemies busy while the squad rushes in."
+        },
+        {
+          "ref": "unit:coh2.ostheer.grenadiers",
+          "why": "Grenadiers cover it from range and bring the anti-tank rocket it lacks."
+        }
+      ],
+      "memorable": "Five submachine gunners who charge in behind a shower of grenades.",
+      "as_player": "You are the early storming squad: run at weapon teams and dug-in squads, throw the volley and finish them close up. Stay clear of vehicles and long open ground.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Assault_Grenadiers_(Ostheer)",
+          "title": "Assault Grenadiers (Ostheer), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, call-in, weapons, build menu, abilities) and the Overview, Production, Abilities and Veterancy sections.",
+          "supports": [
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "mobility/traits",
+            "mobility/notes",
+            "body/count",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on target size, the veteran squad leader and the squad arriving on recharge.",
+          "supports": [
+            "body/notes",
+            "armour/notes",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on the sprint and the Battle Phase it needed for a while.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/6905",
+          "title": "Mechanized Assault Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Assault Grenadiers call-in text and its command point cost.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Wehrmacht_Ostheer",
+          "title": "Wehrmacht Ostheer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit list entry: stormtrooper leader, what the squad is good at and where it needs help.",
+          "supports": [
+            "body/notes",
+            "countered_by",
+            "combos",
+            "weaknesses",
+            "counters",
+            "strengths",
+            "body/count"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of an in-game description for this unit was found, so steps 1 and 4 of the role rules find nothing in words and the later steps decide. The name alone is not read as naming the frontline role; assault is the generalist result of step 5."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial comes from the bunker button at step 2 and ranks ahead of anti-infantry from step 3."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No sight figure on any page read."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No reach figure for this squad was read; the page calls the guns short-range, while the Pioneer infobox (https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer, read, not cited here) gives the same gun a rifle's reach."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The patch thread locked the sprint behind Battle Phase 1 for a while in 2021, then freed it again with a higher cost until then."
+        },
+        {
+          "path": "strengths",
+          "note": "The faster capture and added protection come from the leader upgrade, not from the stock squad, and hold while the leader lives."
+        },
+        {
+          "path": "counters",
+          "note": "Weapon teams and buildings rest on the wiki's wording about grenades and sprint."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the unit list's notes that it lacks an anti-tank weapon and is exposed while closing."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) has it easier to hit than the British Infantry Section, so no evasive model."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.stormtroopers",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Stormtroopers",
+      "flavour_affinity": [],
+      "lineage": "stormtrooper-squad",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": [
+          "area-denial",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through the Encirclement, Elite Troops or German Infantry commander after a couple of command points."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, about half the price of the reference medium tank. Reinforcements and upgrades are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. A commander with Ambush Training adds a short burst of speed. They also strip enemy territory faster than other squads."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four specialists who can appear from any empty civilian building or walk in from the map edge."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "Harder to hit than any other army's basic rifle squad. From the first veterancy level they also heal by themselves out of combat."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as basic infantry and finds hidden units only when very close."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles carried at the start, at their best from a distance."
+        },
+        {
+          "name": "MP 40",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns that make the squad a close fighter and unlock a charging stance.",
+          "condition": "Taken for free anywhere on the map after a short change-over.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Panzerschreck",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "ground-vehicle",
+            "infantry"
+          ],
+          "summary": "One shoulder rocket launcher for use against vehicles.",
+          "condition": "Anti-tank Combat Package, bought with munitions; it shuts out the Jaeger Infantry Package.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "stormtrooper-at-or-g43"
+        },
+        {
+          "name": "Gewehr 43",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Semi-automatic rifles that do well at a distance and, firing faster, much better up close than the bolt-action ones.",
+          "condition": "Jaeger Infantry Package under the Elite Troops commander; it shuts out the launcher and the charging stance.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "stormtrooper-at-or-g43"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "In cover the squad stays hidden unless an enemy comes very close, and the hiding lingers briefly after it leaves the cover."
+        },
+        {
+          "name": "Incendiary Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "A fire grenade that does extra harm to the enemy's resource caches; it must recharge before its first use."
+        },
+        {
+          "name": "Smoke Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Throws a smoke charge that hides the target area."
+        },
+        {
+          "name": "Booby Trap",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "Rigs a territory point with a hidden trap that strikes the enemies who try to capture it."
+        },
+        {
+          "name": "Tactical Assault",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "summary": "With the submachine guns: a timed charge with longer and more accurate bursts, during which the squad moves slower and is easier to hit."
+        },
+        {
+          "name": "Armored Vehicle Detection",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "upgrade",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the launcher: the squad listens out and shows enemy vehicles to the team for a while.",
+          "exclusive_group": "stormtrooper-at-or-g43"
+        },
+        {
+          "name": "Casualty Interrogation",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "With the Jaeger Infantry Package, questioning a fallen but living enemy briefly shows every enemy unit on the minimap.",
+          "exclusive_group": "stormtrooper-at-or-g43"
+        },
+        {
+          "name": "Model 24 Stun Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "snare-in-area"
+          ],
+          "summary": "Under the Elite Troops commander: a grenade with little blast whose bang and flash stun the enemy soldiers in the area, so that for a few moments they cannot move."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Under the Encirclement commander's training: a short burst of speed with no shooting while it lasts."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Lies hidden in cover until the enemy is very close, so it chooses when the fight starts."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "Harder to hit than any other army's basic rifle squad."
+        },
+        {
+          "ref": "role:infiltrator",
+          "why": "Can arrive from an empty building deep behind the lines, strip points from the enemy faster than most squads and wreck caches."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Booby traps punish enemies who try to take back a point."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:low",
+          "why": "Costly to bring in and to keep up to strength."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its combat abilities are nothing special, so a fair fight leaves it little edge."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Units that spot hidden troops from further away spoil its ambushes."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A larger core squad that finds it in the open wins a straight fight."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "With the launcher it can strike vehicles from cover at close range."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The incendiary grenade does extra harm to resource caches behind the lines."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "With it choking off supply from behind, friendly armour and planes can finish surrounding the enemy."
+        }
+      ],
+      "memorable": "Camouflaged raiders who step out of a house behind your lines and cut off your supplies.",
+      "as_player": "You are the saboteur: slip in from a building, hide in cover, rig a point with a trap and burn a cache, then pick up the launcher or submachine guns for the fight you choose.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Stormtroopers",
+          "title": "Stormtroopers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, call-in, weapons, upgrades, abilities) and the Overview, Abilities and Upgrades sections. Its bundled grenade and medkit entries are older than the 2018 rework.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary/1",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "body/count",
+            "body/notes",
+            "sensors/sight",
+            "armament/0",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "abilities/2",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "abilities/8",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. The Stormtroopers rework: free submachine guns, incendiary and smoke grenades, booby traps, camouflage, launcher cost and the three-rifle package.",
+          "supports": [
+            "roles/secondary/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "armour/notes",
+            "mobility/notes",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "strengths",
+            "counters",
+            "abilities/7",
+            "abilities/8"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/7540",
+          "title": "Encirclement Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Stormtroopers ability text (experts at infiltration who attack supply and can come out of buildings), its command point cost and the commander description.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "body/notes",
+            "combos",
+            "abilities/8"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 ability guide, mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Wehrmacht infantry entries for the charge (listed there as Tactical Advance) and for vehicle detection.",
+          "supports": [
+            "abilities/4",
+            "abilities/5"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Wehrmacht_Ostheer",
+          "title": "Wehrmacht Ostheer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit list entry: cost to keep, unremarkable combat abilities, flanking and infiltration use. Its weapon list predates the 2018 rework.",
+          "supports": [
+            "roles/primary",
+            "body/notes",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Infiltrator rests on the call-in's own words, which call the squad infiltration troops against supply lines, backed by its booby traps. Raider through its camouflage would be the step 5 result if that text did not count."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial is the booby trap at step 2, anti-infantry the rifles at step 3; the camouflage would give raider at step 4 and the launcher anti-armour at step 5. The smoke grenade could be read as a buffer button, but no source says it is for covering allies. The Encirclement commander's description also says they can scout ahead, not read here as naming the squad a scout."
+        },
+        {
+          "path": "abilities",
+          "note": "The wiki still lists a bundled grenade and a medkit that the December 2018 rework removed; they are left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "No page read says whether the submachine guns and the launcher can be carried together."
+        },
+        {
+          "path": "armament/3",
+          "note": "The wiki gives two rifles in the package, the rework notes three.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No reach figure was read for this squad's launcher; the band follows the launcher of the Panzergrenadiers."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The patch note compares it with the Volksgrenadiers' grenade and gives no recharge or burning time."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The rework note only says the traps are like the Soviet ones; what the Soviet trap does was read on the Urban Defense commander page (https://coh2stats.com/commanders/soviet/7247, read, not cited)."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The patch notes call it Tactical Assault and give no effects; they are taken from the ability guide's Wehrmacht entry named Tactical Advance, read as the same button."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) shows these men the hardest to hit among the Ostheer squads listed, well past the British Infantry Section."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the squad relying on camouflage and not standing out in a straight fight."
+        },
+        {
+          "path": "counters",
+          "note": "The launcher entry is reasoned from the anti-tank package; the cache entry rests on the grenade's patch note."
+        },
+        {
+          "path": "abilities/7",
+          "note": "The wiki says the men caught crawl and have less reach; the patch notes, followed here, say they cannot move while stunned.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities",
+          "used": "none",
+          "wanted": "emerge-from-building",
+          "note": "No pattern covers arriving on the map out of an empty building; it is told in the body notes."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.jaeger-command-squad",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Jaeger Command Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "raider",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through the Storm or Jaeger Infantry commander after a couple of command points."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Manpower only, under half the price of the reference medium tank. Reinforcements are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Moves at the same pace as Soviet Conscripts, the game's reference squad, and much more slowly than a vehicle. Both commanders that bring it also teach a short sprint."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five picked soldiers: three with semi-automatic rifles and two with bolt-action ones."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry health, a little easier to hit than British riflemen. From the second veterancy level it slowly heals by itself."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees somewhat further than basic infantry and finds hidden units only when very close."
+      },
+      "armament": [
+        {
+          "name": "Gewehr 43 and Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Part self-loaders, part bolt-actions, with a bit more reach than the usual rifle. The semi-automatics hit well up close and on the move and can finish off squads that flee."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "In cover the squad lies unseen until it opens fire, which lets it flank and ambush, and its first shots then hit harder. Since June 2021 enemies can spot it from further away than before."
+        },
+        {
+          "name": "Panzerfaust",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "summary": "Fires a short-range anti-tank rocket at a vehicle."
+        },
+        {
+          "name": "Rifle Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Lobs an explosive from a rifle in an arc. Unlocked by Battle Phase 1."
+        },
+        {
+          "name": "Model 24 Smoke Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Throws a smoke charge that hides the target area."
+        },
+        {
+          "name": "Flare",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "veterancy",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "After the first veterancy level the squad fires a parachute flare that shows an area to the team for a while."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Ambush Training, from a commander, gives the squad a brief and far quicker dash; no shooting during it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Semi-automatic rifles that work up close and on the move and can wipe out fleeing squads."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Camouflage lets it choose the moment and come at the enemy from the side."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A veteran squad lights up an area for the whole team with a flare."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "A smoke grenade can hide a patch of ground when the squad has to move."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "availability:limited",
+          "why": "Only one of these squads can be in play at a time."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour and easier to hit than British riflemen, so it falls quickly if caught in the open."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Units that spot hidden troops from further away spoil its ambushes."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A single short-range rocket is its only answer to armour."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Ambushes and semi-automatic fire cut down soldiers, retreating ones above all."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It is meant to back up the other troops already in the field."
+        }
+      ],
+      "memorable": "A lone elite squad of camouflaged marksmen with flares, smoke and grenades.",
+      "as_player": "You lead the only squad of its kind: stay hidden, pick the flank, light up targets with a flare and strike the soldiers who run.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Jaeger_Command_Squad",
+          "title": "Jaeger Command Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, call-in, weapons, reach, sight, abilities) and the Overview, Abilities and Veterancy sections. Its infobox wrongly describes the flare as a heal.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "body/count",
+            "body/notes",
+            "armour/notes",
+            "sensors/sight",
+            "sensors/notes",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries introducing the squad (limit of one, size, starting weapons, camouflage, grenades, flare) and the Ambush Training sprint.",
+          "supports": [
+            "availability",
+            "cost_band",
+            "body/count",
+            "armour/notes",
+            "mobility/notes",
+            "sensors/sight",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/5573",
+          "title": "Jaeger Infantry Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Ambush Training and Jaeger Command Squad ability texts.",
+          "supports": [
+            "tier",
+            "abilities/5",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entry that let enemies spot the camouflaged squad from further off.",
+          "supports": [
+            "abilities/0",
+            "tier"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The call-in text says it is sent to provide support, but support needs a repair or resupply ability it lacks; raider is the step 5 result for a squad with camouflage in every copy."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour is the Panzerfaust at step 2 and anti-infantry the rifles at step 3. The smoke grenade could be read as a buffer button at step 2, but no source says it is for covering allies; the flare needs veterancy."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page read says which building the Panzerfaust needs for this call-in squad."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The infobox reach figure is a little above a rifle's and stays in the medium band."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The wiki infobox describes the flare as a heal; its ability section and the patch notes show it reveals an area.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the camouflage and the single anti-tank weapon."
+        },
+        {
+          "path": "counters",
+          "note": "The soldier entry is reasoned from the wiki's praise of the rifles against retreating squads."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited) has it easier to hit than the British Infantry Section, so no evasive model."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The patch notes only say that the squad comes with Camouflage; that it needs cover and ends with the first shot is read from the Ambush Camouflage entries for the other Ostheer squads (also https://companyofheroes.fandom.com/wiki/Grenadiers, read, not cited)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "support",
+          "note": "The call-in text names a support job, but no repair, heal or resupply ability backs it."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The Panzerfaust gives the role, but it is an ability and the rifles do kinetic damage."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    },
+    {
+      "id": "coh2.ostheer.osttruppen",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Osttruppen",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Infanterie Kompanie",
+        "basis": "Since February 2021 a commander unlocks them for the Infanterie Kompanie, the first infantry building, rather than calling them in."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "Manpower only, under a third of the price of the reference medium tank. Reinforcements and upgrades are not counted. The Relief Infantry ability instead sends one squad in to make up losses, paid in munitions; it arrives with a machine gun and also speeds up building and reinforcing."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "slow",
+        "speed_raw": 0.93,
+        "notes": "A little slower than Soviet Conscripts, the reference squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six volunteers on foot. The Relief Infantry call brings this same squad as a replacement, already carrying a light machine gun."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry health and far easier to hit than other riflemen, the British Infantry Section included: as easy as a weapon crew. Cover counts for a lot: in it they fight much better."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as basic infantry and finds hidden units only when very close."
+      },
+      "armament": [
+        {
+          "name": "Karabiner 98k",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles that are much more accurate while the squad is in cover; in the open they do poorly."
+        },
+        {
+          "name": "MG 42 light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A light machine gun that gives the squad more fire against soldiers. Relief squads arrive with it.",
+          "condition": "Bought with munitions once Battle Phase 2 is done; squads from Relief Infantry start with it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The men move, fight and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Panzerfaust",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "summary": "Fires a short-range anti-tank rocket at a vehicle; it reaches less far than the one Grenadiers carry. Available once the Infanterie Kompanie or the light mechanized building stands."
+        },
+        {
+          "name": "Field First Aid",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "patterns": [
+            "heal-self",
+            "repair-allies"
+          ],
+          "summary": "After the first veterancy level a medkit heals the squad or a neighbouring squad."
+        },
+        {
+          "name": "Bunker",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover",
+            "deploy-turret"
+          ],
+          "summary": "Builds an empty bunker that gives heavy cover and can be bought up into a machine gun post, a medic station or a point for replacing lost men."
+        },
+        {
+          "name": "Sandbags, wire and trenches",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Osttruppen or Defensive commanders let the squad put up sandbags, wire and trenches. Relief squads can build sandbags without that."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "cost:very-low",
+          "why": "Six men for one of the lowest prices in the game."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Dug into cover they shoot far better than their price suggests."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "A rocket that lets a cheap squad punish a vehicle that strays close."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Easier to hit than other riflemen, so they melt under fire in the open."
+        },
+        {
+          "ref": "speed:slow",
+          "why": "Walks a little more slowly than other infantry."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Out of cover they are weak and lose to most Allied infantry."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Most Allied squads beat them in a fair fight."
+        },
+        {
+          "ref": "damage:explosive",
+          "why": "Grenades and shells drive them out of the cover they depend on."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:light",
+          "why": "A Panzerfaust can break a light vehicle's engine."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Works with support behind it; the Supply Drop can give them a machine gun to man."
+        }
+      ],
+      "memorable": "Six cheap volunteers who fight far better behind sandbags than their price suggests.",
+      "as_player": "You hold ground on the cheap: get into cover first, build more of it, and let better troops and machine guns do the hard killing.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Osttruppen",
+          "title": "Osttruppen, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox (price, squad size, weapons, sight, speed, build menu, abilities) and the Overview, Production, Abilities and Upgrades sections; its call-in line predates February 2021.",
+          "supports": [
+            "roles/secondary/0",
+            "roles/secondary/1",
+            "cost_band",
+            "mobility/speed",
+            "body/count",
+            "sensors/sight",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries of 2021: move to the Infanterie Kompanie, cover accuracy bonus, machine gun upgrade and Relief Infantry.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body/notes",
+            "armament/0",
+            "armament/1",
+            "abilities/3",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Entries on fortifications and on the supply drop.",
+          "supports": [
+            "abilities/3",
+            "abilities/0",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/7249",
+          "title": "Osttruppen Doctrine, commander page, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own commander texts, from the files of September 2021. Osttruppen Squad, Entrenching Tools and Supply Drop texts.",
+          "supports": [
+            "abilities/3",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "CoH2 data spreadsheet, target size tab (community)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Row for Osttruppen: target size and squad size.",
+          "supports": [
+            "armour/notes",
+            "body/count",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "The wiki infobox still calls it a call-in; the later patch notes move it to the Infanterie Kompanie for the commanders that have it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/count",
+          "note": "The research unit list calls it a five-man squad; the wiki, the target size tab and the coh2.org German unit guide (https://www.coh2.org/guides/2573/german-unit-guide, read, not cited) give six."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Only the wiki gives this speed."
+        },
+        {
+          "path": "cost_band",
+          "note": "The Relief Infantry figures come from the patch notes; it costs munitions, not manpower."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The call-in text only calls them weak but numerous infantry, so assault is the generalist result of step 5."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour is the Panzerfaust and area denial the bunker, both at step 2, ahead of anti-infantry from step 3."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki ties the Panzerfaust to the Infanterie Kompanie alone; the patch notes accept either that or the Leichte Mechanized Kompanie. The squad is now built at the first one anyway.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The explosive entry is reasoned from how much the squad depends on cover."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the Panzerfaust, the squad's only anti-vehicle tool."
+        },
+        {
+          "path": "combos",
+          "note": "The wiki says only that the squad needs support; the machine gun crate comes from the Supply Drop text."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities",
+          "used": "none",
+          "wanted": "cover-dependent-bonus",
+          "note": "No pattern covers a passive accuracy bonus that only counts in cover; it is told in the rifle summary."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The Panzerfaust gives the role, but it is an ability and the rifles do kinetic damage."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-soldiers"
+    }
+  ]
+}

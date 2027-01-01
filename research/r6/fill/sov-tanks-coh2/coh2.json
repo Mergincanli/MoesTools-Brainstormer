@@ -1,0 +1,1997 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.soviet.t-70-light-tank",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "T-70 Light Tank",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "scout",
+          "raider"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tankoviy Battalion Command",
+        "basis": "Built at the Tankoviy Battalion Command, the Soviet second-tier building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 470,
+        "basis": "Manpower plus three times fuel stays below the medium threshold, well under what a T-34/76 costs. The price is the one set in March 2017."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2.3,
+        "notes": "More than twice the pace of a Conscript squad and a little quicker than the T-34/76. It cannot run infantry over: a 2013 patch took that away."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A small light tank with a one-man turret. It takes the tank size, since the word lists size tanks of every weight alike."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 of the class order (a light tank). Each hit is rolled against armour; the rear is half as thick as the front. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end. Its page says machine guns do not hurt it and that it holds up against autocannons."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad. Recon Mode raises it by about half while the main gun is off."
+      },
+      "armament": [
+        {
+          "name": "45 mm M1938 (20-K) tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Quick-firing turret gun. Each hit has a small blast that can catch a few soldiers, and it hurts light vehicles, but its shells tend to bounce off the medium plating of German Panzer IVs and StuGs. Since February 2021 it reloads a bit more slowly and one blast hurts fewer soldiers. Recon Mode shuts it off."
+        },
+        {
+          "name": "7.62 mm DT coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turns with the turret and adds anti-soldier fire beside the main gun. Recon Mode silences only the main gun."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "Both guns share one mount, so one player does it all. The unit page adds that the real turret held one man, who had to aim, fire and direct the driver."
+      },
+      "abilities": [
+        {
+          "name": "Recon Mode",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "The commander opens the hatch: the tank sees about half as far again, but the main gun cannot fire. Switching back forces a reload before the gun speaks, since February 2021. From its first veterancy rank the same mode also lets it take territory."
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "cooldown": "long",
+          "patterns": [
+            "heal-self"
+          ],
+          "summary": "Only with a commander that trains crews in repair. For munitions the tank stops, its guns fall silent and the crew mends it until it is whole or the button is pressed again. It works once clear of a fight. Every T-70 had it until March 2017."
+        },
+        {
+          "name": "Tank Hunter Ambush Tactics",
+          "kind": "deploy",
+          "source": "commander-power",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Only with the Tank Hunter Tactics commander. A free switch hides the tank while it stands rooted to the spot; it can still turn its gun. The first shot from hiding is more accurate, gets through more armour and is reloaded sooner."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to chase down a scout car and to swing round a flank."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its shell blast and coaxial gun wear down squads and weapon teams, above all when it gets round their side."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its page rates it safe from machine guns and hard going for autocannons."
+        },
+        {
+          "ref": "role:scout",
+          "why": "In Recon Mode it spots for artillery and long guns while often staying unseen itself."
+        },
+        {
+          "ref": "role:raider",
+          "why": "After its first rank it can seize points without infantry, to harass the enemy's ground."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The small gun is of little use against anything tougher than a half-track."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Real anti-tank weapons kill it in a few hits, and one Panzerfaust cripples its engine."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Its Recon Mode can sight targets for indirect-fire guns and other long-reaching units."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Panzerschrecks kill it quickly, and Grenadiers with Panzerfausts cripple and finish it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Panzer IV and StuG class armour shrugs off its gun and takes over once it arrives."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its guns push back infantry squads and catch weapon teams from the flank."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Gets the better of light German machines, among them the Sd.Kfz. 222 and the Luchs tank, and is quick enough to run them down."
+        }
+      ],
+      "memorable": "The little tank that trades its main gun for a better view: open the hatch, scout, then button up and pounce on the light vehicles.",
+      "as_player": "Drive fast and pick on soldiers and light vehicles with the quick 45 mm gun and coaxial gun. Open the hatch to scout for your team while the big gun sleeps, and leave before anyone with a real anti-tank weapon gets a shot.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/T-70_Light_Tank",
+          "title": "T-70 Light Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The short description block above the article reads like the game's own unit text. Its ability list shows a crew repair that, since March 2017, only some commanders give.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "CoH2 changelog thread, page 2, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (September 2013 to April 2014). Names a recon and hit and run job and ends infantry crushing.",
+          "supports": [
+            "roles",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (March 2017). Removes crew repair, raises price and health, and joins capturing to Recon Mode.",
+          "supports": [
+            "cost_band",
+            "abilities/0",
+            "armament/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February 2021). Slows the reload, caps the blast and sets the main gun knock-out rule.",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "armour"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A community guide from April 2019.",
+          "supports": [
+            "abilities/0",
+            "sensors",
+            "on_death",
+            "abilities/1",
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The short block above the wiki article carries a line on what the tank is effective against, as the game's own texts do, so it is read as a copy of the in-game text; the page does not say that it is one. It names soldiers before light vehicles. Without it, the 2014 patch note (recon, hit and run) would make this a scout."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout and raider rest on one 2014 patch note on its recon role and hit and run use; later notes only trim its fire against soldiers."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Coded as armour-piercing, the cannon default. Its blast against soldiers could also argue for explosive, since no page calls the gun anti-tank."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on patch notes about its area damage and about a cap on how many soldiers one blast hurts; the wiki page does not mention it."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki page says that only the campaign and some commanders give the crew repair, and the March 2017 patch took it off the stock tank; the registry notes still call it stock. The Soviet unit guide (https://www.coh2.org/guides/2574/soviet-unit-guide) says both, doctrinal in its ability list and not doctrinal in the text above it. Coh2stats shows repair training for all vehicle crews in two commanders (https://coh2stats.com/commanders/soviet/5575 and https://coh2stats.com/commanders/soviet/5923).",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "No page says whether the tank is slowed or held still in Recon Mode; it is taken to keep moving, hence a toggle and not a deploy."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "A later patch note on an icon fix (https://www.coh2.org/topic/4307/coh2-changelog/page/6) speaks of the button being on cooldown, but no page gives the wait."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The wait stands on the wiki page beside an older munitions price, from the time when every T-70 had the button. No page gives a wait for the version that commanders bring."
+        },
+        {
+          "path": "abilities/2",
+          "note": "No page about the T-70 itself lists this button. The commander's text on coh2stats (https://coh2stats.com/commanders/soviet/7545) gives it to armoured vehicles in general, and the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) has a row for the T-70 firing from ambush."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "no pattern",
+          "wanted": "sight-mode",
+          "note": "A toggle that gives up firing the main gun to see further, while the unit can still move. Reveal an area is a timed scan of a spot, deploy-siege-mode needs the unit to stand still, and switch-weapon-mode swaps weapons."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks"
+    },
+    {
+      "id": "coh2.soviet.t-34-76",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "T-34/76",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": [
+          "anti-armour",
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "Built at the Mechanized Armor Kampaneya, the Soviet third-tier building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 570,
+        "basis": "Manpower plus three times fuel is just under the medium threshold. It is the cheapest unit of its building."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "The cheap standard Soviet medium: a shade quicker than the Panzer IV and slower than the Cromwell. Runs infantry over. The ram is a short charge at a chosen vehicle."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A medium tank with a turret."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 3 of the class order: one of the tanks the cost anchor averages. The rear is about half as thick as the front, and the unit page calls the armour mediocre. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad."
+      },
+      "armament": [
+        {
+          "name": "76.2 mm F-34 tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "All-round turret gun. Splashes soldiers; struggles to get through German medium armour from the front but does better from the side or back, and is much less accurate on the move."
+        },
+        {
+          "name": "7.62 mm DT coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "summary": "Fires along with the main gun for support against soldiers."
+        },
+        {
+          "name": "7.62 mm DT hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "summary": "A second gun set in the hull, worked by a gunner; together with the coaxial gun it wears down squads."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "solo_fallback": "full-control",
+        "basis": "proposal",
+        "notes": "The hull gun sits on a mount of its own and fires with the main gun, so a second player works it. Alone, the driver drives and fires the main and coaxial guns."
+      },
+      "abilities": [
+        {
+          "name": "Ramming Maneuver",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Order it onto an enemy vehicle and the tank charges flat out by the shortest way it can find. A hit damages the target, slows it heavily and stops its guns for a few seconds, but the charge wrecks the rammer's own engine and main gun. If it cannot reach the target, its engine breaks down for a while. It costs nothing."
+        },
+        {
+          "name": "Tank Hunter Ambush Tactics",
+          "kind": "deploy",
+          "source": "commander-power",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Only with the Tank Hunter Tactics commander. A free switch hides the tank while it stands rooted to the spot; it can still turn its gun. The first shot from hiding is more accurate, gets through more armour and is reloaded sooner."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "cost:low",
+          "why": "Cheap for a medium tank, so a side can field several and overrun with numbers late on."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Mobile enough to flank, where even its modest gun can get through; after a rank it can also grab and hold points."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Shell splash and two machine guns deal steady damage to squads and weapon teams."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "A ram can slow and disarm a dangerous tank for the team to finish."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thin for its class: German anti-tank weapons get through it reliably."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun has trouble with other medium tanks, so it loses a straight duel with a Panzer IV."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "After ramming it sits with a broken engine and main gun until repaired, open to anyone."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Works best side by side with friendly tanks, each making up for the other's weak spots."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Early on it backs up infantry by knocking out enemy machine guns."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and Panzergrenadiers with anti-tank weapons destroy it quickly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A Panzer IV with its dedicated anti-tank gun wins the one-on-one fight."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Splash and machine guns punish squads and machine gun teams."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Helps to destroy light vehicles."
+        }
+      ],
+      "memorable": "The cheap Soviet medium that will ram a far bigger tank, wrecking itself to hold it still.",
+      "as_player": "Drive to the flanks, splash squads with the main gun and spray with the coaxial gun while a second player works the hull gun. When a big tank threatens, ram it and let your team finish the job.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/T-34/76_(CoH2)",
+          "title": "T-34/76 (CoH2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Parts of the page, the ram included, describe the game before February 2021.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/1",
+          "title": "CoH2 changelog thread, page 1, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2013). Calls the tank's role a flanker's hit and run.",
+          "supports": [
+            "roles",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "CoH2 changelog thread, page 2, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2014). Says the Panzer IV usually beats it unless it uses its mobility.",
+          "supports": [
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February 2021). Changes the ram to a heavy slow and weapon lock and sets the main gun knock-out rule.",
+          "supports": [
+            "abilities/0",
+            "armour"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A community guide from April 2019. Its lines on the ram are from before February 2021.",
+          "supports": [
+            "abilities/1",
+            "on_death"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Raider rests on a 2013 patch note that calls the tank's role a flanker's hit and run. It is old, and the wiki calls it a general-purpose tank, which names no role. No copy of the game's own description was found. Without the note it would be frontline assault. The April 2014 note also has it do better than the Panzer IV at fighting soft targets; if that counted as strong-against text, the primary would be anti-infantry, one step earlier."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour and disabler both rest on the ram, which harms only vehicles, slows them and stops their guns. Anti-infantry and assault also fit and lose out by rank."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price is just under the medium threshold, although the T-34/76 is one of the tanks the cost anchor averages."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The wiki page gives a little more front armour than the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511); the rear is about half the front either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki's account of the ram (damage to the rammer, a stunned enemy crew) was written before February 2021, when the patch swapped the full stun for a heavy slow and a weapon lock and dropped the random critical hits on the target. No later note changes what the rammer suffers."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "Coded as a dash, the pattern's charge variant. No pattern is about a ram that disables a vehicle and costs the rammer its engine."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "No page says how far the hull gun turns; it is taken as fixed at the front and, being a gunner's gun, gets free aim. Limited arc is the other reading."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page about the T-34/76 itself lists this button. The commander's text on coh2stats (https://coh2stats.com/commanders/soviet/7545) gives it to armoured vehicles in general, and the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) has a row for this tank firing from ambush."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crush comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325), which marks this tank as crushing. The tab also gives the Panzer IV's speed used in the notes. It is not cited, for want of a place."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The role comes from the ram button, which slows enemy vehicles and stops their guns; no weapon or control pattern carries it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "dash",
+          "wanted": "ram-to-disable",
+          "note": "Dash covers the charge. Nothing covers what follows: the target is slowed and cannot fire for a moment, and the rammer breaks its own engine and gun. Disable-machine is near, but it is about pulses, hacks and beams that cost the user nothing."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.t-34-85",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "T-34/85",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "disabler",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "Unlocked by one of four commanders and then built at the Mechanized Armor Kampaneya."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 770,
+        "basis": "Manpower plus three times fuel is over the medium threshold and under the high one: clearly dearer than the T-34/76."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.1,
+        "notes": "Slightly behind the T-34/76 for speed, and roughly even with the Panzer IV. Runs infantry over. The ram is a short charge at a chosen vehicle."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "The T-34 with a larger turret."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 4 of the class order: a battle tank. Against the T-34/76 it has extra health and no thinner armour; its back armour is half the front figure. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad."
+      },
+      "armament": [
+        {
+          "name": "85 mm ZiS-S-53 tank gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bigger turret gun that gets through armour much better than the 76 mm, so it can fight tanks of the medium and heavy classes. Its blast is as wide as the 76 mm shell's.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "7.62 mm DT hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "summary": "Hull gun worked by a gunner; it helps against soldiers."
+        },
+        {
+          "name": "7.62 mm DT coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "summary": "Turns with the turret and fires along with the main gun for support against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "solo_fallback": "full-control",
+        "basis": "proposal",
+        "notes": "The hull gun sits on a mount of its own and fires with the main gun. Alone, the driver drives and fires the main and coaxial guns."
+      },
+      "abilities": [
+        {
+          "name": "Ramming Maneuver",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "Order it onto an enemy vehicle and the tank charges flat out by the shortest way it can find. A hit damages the target, slows it heavily and stops its guns for a few seconds, but the charge wrecks the rammer's own engine and main gun. If it cannot reach the target, its engine breaks down for a while. It costs nothing."
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "patterns": [
+            "heal-self"
+          ],
+          "summary": "Only with a commander that trains crews in repair. For munitions the tank stands still with silent guns for as long as its crew mends it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The 85 mm gun has far better penetration than the 76 mm, so it can fight other tanks."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Robust, with clearly more health than the T-34/76."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Still mobile for a tank of its toughness; after a rank it can also take points."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "A ram can slow and disarm a dangerous tank for the team to finish."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:medium",
+          "why": "Costs much more manpower, fuel and population than the T-34/76."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "Only comes with a suitable commander and the late tank building."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "After ramming it sits with a broken engine and main gun until repaired, open to anyone."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "The Shock Army commander text has mortars and artillery break the line so that these tanks can push through."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The same text puts Shock Troops in front to open the way."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Armored Assault commander text mixes the IS-2's punch with this tank's mobility."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns, and squads armed to fight tanks, answer it best, above all from the rear."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Soviet guide rates it well against other medium and heavy tanks."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The same guide gives it decent anti-infantry ability."
+        }
+      ],
+      "memorable": "The upgunned T-34 that only some commanders bring: a harder gun, and the old ramming trick.",
+      "as_player": "Play it like a tougher T-34: trade shells with enemy tanks from the flank, let a second player work the hull gun on soldiers, and keep the ram for a tank that must not get away.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/T-34/85_Medium_Tank",
+          "title": "T-34/85 Medium Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its infobox lists only a hull machine gun.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "CoH2 changelog thread, page 2, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2014). Calls its role like the T-34's, with much better anti-tank performance.",
+          "supports": [
+            "roles",
+            "armament/0",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February 2021). Changes the ram to a heavy slow and weapon lock and sets the main gun knock-out rule.",
+          "supports": [
+            "abilities/0",
+            "armour"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 data spreadsheet, speeds tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "mobility/speed",
+            "mobility/traits"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The writers' own descriptions, not the game's; parts are old.",
+          "supports": [
+            "strengths",
+            "counters",
+            "abilities/1",
+            "armament/0"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-armour rests on a 2014 patch note saying this tank gained much better anti-tank performance than the T-34. The short block on its wiki page (robust, good penetration) has no line on what it is good or weak against, so by the registry notes it is not counted as the game's description. Without the note it would be frontline assault, or raider since that note also calls its role like the T-34's."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on the ram alone, anti-infantry on the machine guns and the blast of the shell. Frontline assault also fits and loses out by rank. Raider does not enter here: its armour is heavy and no line calls this tank a flanker by name."
+        },
+        {
+          "path": "armament/2",
+          "note": "The wiki infobox lists only the hull gun. The coaxial one comes from the small-arms tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913), which has a turret machine gun row and a hull row, each shared by both T-34 types. Its target list follows the T-34/76 page (https://companyofheroes.fandom.com/wiki/T-34/76_(CoH2)), which labels the same guns."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives this shell the same blast as the T-34/76's. No page says it in words."
+        },
+        {
+          "path": "abilities/0",
+          "note": "What the ram costs the rammer comes from the T-34/76 wiki page (https://companyofheroes.fandom.com/wiki/T-34/76_(CoH2)), which describes an identically named ability; its page for this tank only says it rams to disable."
+        },
+        {
+          "path": "combos",
+          "note": "The commander lines come from coh2stats, which prints the game's own text: Soviet Shock Army (https://coh2stats.com/commanders/soviet/6119) and Armored Assault Tactics (https://coh2stats.com/commanders/soviet/5923)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned: no page names what beats this tank; anti-tank weapons and its thinner rear are the grounds."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "No page says how far the hull gun turns; it is taken as fixed at the front and, being a gunner's gun, gets free aim."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Only soldiers are listed. The T-34/76 page (https://companyofheroes.fandom.com/wiki/T-34/76_(CoH2)) labels its machine guns as support against soldiers, and the small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) has one hull gun row for both tanks, so the label holds here too."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The Soviet unit guide lists it for this tank as doctrinal, with an older price. Coh2stats shows two commanders that bring both the tank and the repair training (https://coh2stats.com/commanders/soviet/5575 and https://coh2stats.com/commanders/soviet/5923). That it runs until the vehicle is whole comes from the ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0), which does not name the tank. No page gives a wait."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The role comes from the ram button, which slows enemy vehicles and stops their guns; no weapon or control pattern carries it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks",
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "dash",
+          "wanted": "ram-to-disable",
+          "note": "Dash covers the charge. Nothing covers what follows: the target is slowed and cannot fire for a moment, and the rammer breaks its own engine and gun. Disable-machine is near, but it is about pulses, hacks and beams that cost the user nothing."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.su-85",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "SU-85",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "scout"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "Built at the Mechanized Armor Kampaneya, the Soviet third-tier building."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 740,
+        "basis": "Manpower plus three times fuel is over the medium threshold and under the high one, near the T-34/85."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.9,
+        "notes": "Slower than the T-34/76. Focused Sight roughly halves its speed. Runs infantry over."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "Turretless: the gun is fixed in the hull."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 5 of the class order: the T-34/76's health and close to its armour. The rear is half as thick as the front. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad. Focused Sight sees much further ahead, and Tracking, from the first rank, further all round for a while."
+      },
+      "armament": [
+        {
+          "name": "85 mm D-5T gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Long-reaching fixed gun with good penetration against heavy tanks. Poor against soldiers, with a far narrower blast than the T-34/76's shell, and it has no machine gun to help.",
+          "traits": [
+            "splash"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One gun and no other weapon."
+      },
+      "abilities": [
+        {
+          "name": "Focused Sight",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Narrows sight to a forward cone that reaches much further, at the price of sight to the sides and rear and about half the speed. Free to switch; a 2021 patch trimmed how far the cone reaches."
+        },
+        {
+          "name": "Tracking",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "From the first rank, for munitions: for a short while it sees clearly further and shows nearby enemy vehicles and soldiers hidden in the fog on the minimap, well past its normal sight."
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "patterns": [
+            "heal-self"
+          ],
+          "summary": "Only with a commander that trains crews in repair. For munitions the vehicle stops dead and holds its fire while the crew mends it, until it is whole or the button is pressed again."
+        },
+        {
+          "name": "Tank Hunter Ambush Tactics",
+          "kind": "deploy",
+          "source": "commander-power",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Only with the Tank Hunter Tactics commander. A free switch hides the vehicle while it stands rooted to the spot and turns only slowly. The first shot from hiding is more accurate, gets through more armour and is reloaded sooner."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Out-ranges most tanks and can punish heavy ones from a safe distance."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Penetrates well, and gets better still with veterancy."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Carries as much health as a T-34 medium and nearly its armour, sturdy for a long-range gun."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "From its first rank, Tracking uncovers ambushes and flankers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:casemate",
+          "why": "No turret: whatever gets round its side or back strikes thin armour before it can swing the gun across."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "With no machine gun it is all but helpless against infantry."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "Its own sight is only ordinary; to see far ahead it must give up its sides and half its speed."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly infantry keep anti-tank squads and flankers off its sides."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Does well backing main battle tanks from behind."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its long forward sight is strong when paired with artillery, as a 2021 patch note says."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Anti-tank infantry slip round the fixed gun and it has nothing to drive them off."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Agile tanks circle it and hit the rear while the gun cannot follow."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "An Elefant out-ranges it and its armour is too thick for the SU-85; a hull-down Panther can win a duel."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "From beyond the reach of most of them it wears down even the heaviest tanks."
+        }
+      ],
+      "memorable": "The turretless tank hunter that narrows its eyes to see farther, trading its flanks for reach.",
+      "as_player": "Sit back, point the hull at the enemy and pick off tanks from beyond their reach. Open the narrow sight to spot far ahead, but drop it before you need to turn or run, and keep infantry between you and anyone creeping up.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SU-85",
+          "title": "SU-85, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its reload, speed and veterancy lines are older than the current game.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (June 2016). Aims the SU-85 at heavy armour, at some cost against flankers.",
+          "supports": [
+            "roles",
+            "cost_band",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February 2021). Trims Focused Sight, notes its use with artillery and sets the main gun knock-out rule.",
+          "supports": [
+            "roles",
+            "abilities/0",
+            "combos",
+            "armour"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 data spreadsheet, speeds tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "mobility/speed",
+            "mobility/traits"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A community guide from April 2019.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "sensors",
+            "abilities/2",
+            "abilities/3",
+            "on_death"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's own description was found; anti-armour comes from an official June 2016 patch note that sets out to make it stronger against heavy armoured vehicles. A 2014 note says the same (https://www.coh2.org/topic/4307/coh2-changelog/page/2)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests on Focused Sight's long forward view and on a 2021 patch note that speaks of it working with artillery and anti-tank allies. The blast of its shell adds no anti-infantry role: official text names only armour as its target, and the pages that name soldiers call the gun poor against them."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki page gives a higher top speed than the community speed tab, which comes from game data and is used. Both fall in the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "A later patch note on an icon fix (https://www.coh2.org/topic/4307/coh2-changelog/page/6) speaks of the button being on cooldown, but no page gives the wait."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "No page gives a wait for the SU-85's Tracking. The SU-76M wiki page (https://companyofheroes.fandom.com/wiki/SU-76M_Assault_Gun) gives one for that unit's identically named ability; it is not carried over."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the shell a radius, far narrower than the T-34/76's. In words the pages say only that the gun is poor against soldiers."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The wiki page calls it doctrinal and leaves price and length blank. Coh2stats shows repair training for all vehicle crews in two commanders (https://coh2stats.com/commanders/soviet/5575 and https://coh2stats.com/commanders/soviet/5923). No page gives a wait for it on this vehicle."
+        },
+        {
+          "path": "abilities/3",
+          "note": "No page about the SU-85 itself lists this button. The commander's text on coh2stats (https://coh2stats.com/commanders/soviet/7545) gives it to armoured vehicles in general, and the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) has a row for the SU-85 firing from ambush."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "no pattern",
+          "wanted": "sight-mode",
+          "note": "A toggle that trades side and rear sight and speed for a much longer forward view; the unit can still move. Reveal an area is a timed scan and deploy-siege-mode needs the unit to stand still."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks"
+    },
+    {
+      "id": "coh2.soviet.su-76m-assault-gun",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "SU-76M Assault Gun",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "siege",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tankoviy Battalion Command",
+        "basis": "Built at the Tankoviy Battalion Command, the Soviet second-tier building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 505,
+        "basis": "Manpower plus three times fuel is below the medium threshold, so it costs less than the T-34/76."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2.1,
+        "notes": "A little slower than the T-34/76. It has to turn the hull to aim. It cannot run infantry over since February 2021."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A light self-propelled gun with the barrel fixed in the hull and a narrow arc."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 5 of the class order, since the classes name no assault gun: its health and armour equal the T-70's and fall well short of the T-34/76's. The rear is half as thick as the front. Armour stops small arms, little more. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad. The Tracking ability that gave more sight was replaced by camouflage in February 2021."
+      },
+      "armament": [
+        {
+          "name": "ZiS-3 76.2 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Long-reaching fixed gun that hits light vehicles and medium tanks hard for its price. Its blast is far narrower than the T-34/76's. It covers only a narrow arc in front, so the hull must point at the target.",
+          "traits": [
+            "splash"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One gun; the barrage uses the same barrel."
+      },
+      "abilities": [
+        {
+          "name": "Light Artillery Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Pick a spot and the gun lobs six high-explosive shells onto it for munitions. Strong against soldiers and weapon teams, weaker against armour; the arc is very flat and cannot clear buildings."
+        },
+        {
+          "name": "Tank Hunter Camouflage",
+          "kind": "deploy",
+          "source": "veterancy",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "From the first rank, a switch hides it after a short delay. It cannot drive while hidden and turns more slowly. Its first shot from hiding is more accurate and penetrates better. The Tank Hunter Tactics commander gives the same trick without the rank."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Reaches well past most tanks' guns, so it can fire from behind friends or by surprise."
+        },
+        {
+          "ref": "cost:low",
+          "why": "Cheap and easy to replace compared with other units of similar firepower."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its shells are a real threat to light armour and to mid-weight tanks."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The barrage clears dug-in teams and emplacements from far off."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Veteran guns can lie in wait unseen."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Fragile, about like a light tank: a few anti-tank hits destroy it and one Panzerfaust cripples it."
+        },
+        {
+          "ref": "body:casemate",
+          "why": "The narrow arc forces it to turn the whole hull, so it chases badly and must not attack head on."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "With the barrage recharging it has little answer to infantry."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:rockets",
+          "why": "Its shells for small emplacements complement the Katyusha's rockets on big clusters."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Meant to support others: friends in front take the fire it cannot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A few Panzerschreck hits destroy it and Panzerfausts cripple it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Medium tanks finish it in a few shots, and the StuG III and Jagdpanzer match its reach with thicker armour."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry can close in once the barrage is spent."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Answers every German light vehicle, the Puma too if it fires first."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The barrage punishes stationary squads and weapon teams."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The barrage can lay siege to fixed positions."
+        }
+      ],
+      "memorable": "A cheap, frail gun that hides, hunts vehicles and throws its own little artillery barrage.",
+      "as_player": "Stay behind friends, line the hull up and pick off light vehicles and tanks from far away. Call the six-shell barrage onto teams that dig in, and once ranked, hold still to vanish and ambush.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SU-76M_Assault_Gun",
+          "title": "SU-76M Assault Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Still lists the Tracking ability that the February 2021 patch replaced, and an older health figure in its text.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "CoH2 changelog thread, page 2, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2014). Gives it an indirect fire and an anti-tank job.",
+          "supports": [
+            "roles",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2017 to 2019). Matches the barrage to the anti-tank gun's cost, scatter and blast.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February to September 2021). Adds camouflage, ends crushing, and calls its arc narrower than other fixed gun tank destroyers'.",
+          "supports": [
+            "roles",
+            "armament/0",
+            "abilities/1",
+            "armour",
+            "mobility/notes",
+            "sensors"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The writers' own descriptions, not the game's; parts are old.",
+          "supports": [
+            "abilities/0",
+            "strengths",
+            "counters",
+            "armament/0",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-armour comes from official patch notes (anti-tank support in 2014, a fixed gun tank destroyer in 2021). Siege was weighed, since a guide speaks of artillery rounds and the 2014 note of indirect fire; both mean the barrage and not the main gun, so siege comes second, through that button."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Siege rests on the barrage button. Anti-infantry rests on the blast of the shell: official text names only armour as its target, but the wiki page says the gun can take on soldiers too. That blast is narrow, so in practice the barrage does the work."
+        },
+        {
+          "path": "armour/class",
+          "note": "Set with the light tanks because its health and armour match the T-70 as that unit's wiki page gives them (https://companyofheroes.fandom.com/wiki/T-70_Light_Tank)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the anti-tank shell a radius, far narrower than the T-34/76's. No page says it in words."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "From the wiki page, which calls the barrage free and predates the 2018 patch that gave it a munitions cost; that note states no new wait."
+        },
+        {
+          "path": "abilities/1/kind",
+          "note": "The patch note that adds it does not say how it is switched on. The commander's version stops the vehicle while it is on (changelog page 6), and the ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) lists that one as a toggle; a player in a forum thread (https://www.coh2.org/topic/108967/title/post/872647) complains that the ranked one means standing still too. So it is coded deploy. One entry covers both versions; the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) has a row for this gun firing from ambush."
+        },
+        {
+          "path": "combos",
+          "note": "The pairing with infantry is reasoned from the wiki's advice to use it with support; the Katyusha pairing is the wiki's own."
+        },
+        {
+          "path": "countered_by",
+          "note": "The infantry entry is reasoned: the barrage has a long wait and the hull carries no machine gun."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks"
+    },
+    {
+      "id": "coh2.soviet.isu-152",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "ISU-152",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Mechanized Armor Kampaneya",
+        "basis": "A commander call-in that also needs the Mechanized Armor Kampaneya, per a 2019 patch note and the unit page."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1460,
+        "basis": "Manpower plus three times fuel is above the very high threshold: more than twice the price of a T-34/76."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.5,
+        "notes": "Much slower than the T-34/76, exactly on the edge between medium and fast. Runs infantry over."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A very large gun fixed in the front of a heavy hull."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Step 5 of the class order: its health and frontal plating are far above those of a T-34/76. Its back is only about a third as thick as its face, thinner still since February 2021. The main gun can be knocked out once health is at a fifth or less, and the engine can fail near the end."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The same sight as a rifle squad; a 2015 patch removed a long sight ability, saying a gun with its reach should not spot for itself."
+      },
+      "armament": [
+        {
+          "name": "152 mm ML-20S gun-howitzer (armour-piercing)",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Heavy shell that hurts even the strongest tanks. Its blast is far narrower than that of the high-explosive shell and does little to squads, and it cannot hit targets right next to the gun."
+        },
+        {
+          "name": "152 mm ML-20S gun-howitzer (high explosive)",
+          "slot": "alternate",
+          "family": "cannon",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "condition": "Loaded with the shell toggle, in place of the armour-piercing shell.",
+          "summary": "Huge blast that punishes whole bunched squads, though it cannot get through anything tougher than a Panzer IV. It reaches a little less far than the armour-piercing shell since February 2021.",
+          "patterns": [
+            "switch-weapon-mode"
+          ]
+        },
+        {
+          "name": "12.7 mm DShK machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "low-air",
+            "high-air",
+            "structure"
+          ],
+          "condition": "Bought on the tank with munitions.",
+          "summary": "A heavy machine gun on the roof that adds fire against soldiers and light targets, and can also shoot down planes.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "traits": [
+            "anti-air"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The machine gun is an upgrade, so it makes no gunner seat."
+      },
+      "abilities": [
+        {
+          "name": "Shell toggle (high explosive or armour-piercing)",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [
+            "switch-weapon-mode"
+          ],
+          "summary": "Swaps the loaded shell between armour-piercing and high explosive; only one kind fires at a time."
+        },
+        {
+          "name": "G-530 Concrete Piercing Round",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "summary": "For munitions, one aimed heavy shell that passes through obstacles and always gets through armour; since February 2021 its killing radius is smaller."
+        },
+        {
+          "name": "Tracking",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "From the first rank, for munitions: for a short while it sees further and shows nearby enemies hidden in the fog on the minimap."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and can be salvaged for munitions and fuel. A badly damaged vehicle may instead be left standing, for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Shells from extreme range, sheltered behind anti-tank support and mines."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Its high-explosive shell has a huge blast that devastates bunched squads."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Armour-piercing shells hurt even the strongest German tanks."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick front armour and a great deal of health."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "Can reach enemies who hide behind cover that stops ordinary shots."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:casemate",
+          "why": "Slow and turretless: it cannot easily turn on whoever gets close or behind."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The rear armour is far weaker than the front."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "Very expensive, and a side may have only one at a time."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank support screens it while it shells from the back."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines in front of it make it hard to reach."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast attackers that get close or behind hit its thin rear while the fixed gun cannot follow."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery puts pressure on it where it sits far back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "High-explosive shells punish whole squads."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Armour-piercing shells hurt the strongest tanks."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Breaks fortifications and hard targets from a distance."
+        }
+      ],
+      "memorable": "A huge fixed gun that swaps shells: squad-erasing high explosive or tank-cracking rounds from very far off.",
+      "as_player": "Park far behind your line, point the hull at the fight and swap between high explosive for crowds and armour-piercing for tanks. Save the piercing round for hidden targets, and never let anyone get behind you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/ISU-152_Heavy_Assault_Gun",
+          "title": "ISU-152 Heavy Assault Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The unit list's link to plain ISU-152 is about an Eastern Front mod, not this game. Its rear armour is from before February 2021.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/2",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (February 2021). Cuts the high explosive reach and rear armour and reworks the concrete round.",
+          "supports": [
+            "roles",
+            "armour",
+            "armament/1",
+            "abilities/1",
+            "combos",
+            "strengths",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2019 to 2021). Groups it with heavy tank destroyers and requires end tier tech.",
+          "supports": [
+            "roles",
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "CoH2 changelog thread, page 3, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A forum thread that copies the official patch notes (2015). Limits heavy vehicles to one in the field and removes its focus sight.",
+          "supports": [
+            "availability",
+            "sensors",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The writers' own descriptions, not the game's; its price is old.",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "counters",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Siege: the gun reaches long, and official text has it strike from behind others: a 2021 patch note on shelling soldiers from extreme range while sheltering behind anti-tank support and mines, and the Mechanized Support Tactics commander text on coh2stats (https://coh2stats.com/commanders/soviet/5924) on striking fortifications from afar."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour comes from a patch note that groups it with heavy tank destroyers, anti-infantry from the high explosive shell."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) and small-arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) list a DShK on a tank's pintle, without naming the ISU-152. A roof gun that turns is free aim, which breaks the mount rule of this body (see atypical)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives this shell a radius; the Soviet guide says that it has no blast fit to kill soldiers. The dead zone stands in the wiki page's reach figure and, for both shells, in the cannon tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063); no patch note read mentions it."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "Armour-piercing is taken as the shell loaded at the start: the wiki infobox gives its figures alone, and a patch note of early 2015 names a button for loading high explosive (https://www.coh2.org/topic/4307/coh2-changelog/page/2). The cannon tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=483785063) points the other way, since its plain row for this gun holds the high-explosive figures."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The wiki page shows the older, thicker rear; the February 2021 patch thinned it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/traits",
+          "note": "Crush comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325), which marks the ISU-152 as crushing; it is not cited, for want of a place."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Its speed sits exactly on the edge between medium and fast, so the band nearer medium is taken."
+        },
+        {
+          "path": "abilities/2",
+          "note": "This unit's wiki page says only that the first rank unlocks it. The Soviet guide says that it widens sight and marks soldiers on the minimap; the ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) adds vehicles, for the button in general."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are partly reasoned: the thin rear and fixed gun for the first; for the second, a 2021 patch note that takes from the commanders that bring it their means of destroying enemy heavy artillery, so that such guns can put pressure on it."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Aircraft and the anti-air trait rest on the anti-aircraft tab of the community data sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409), which lists a pintle DShK with its chance to bring down a plane. It does not name the ISU-152. No page shows this gun hurting buildings; they are listed as for any gun without a stated target."
+        },
+        {
+          "path": "counters/2",
+          "note": "Rests on the text of the Mechanized Support Tactics commander on coh2stats (https://coh2stats.com/commanders/soviet/5924), which has heavy assault guns break fortifications and hard targets from a distance. That commander's only assault gun is the ISU-152."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-tanks",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "The bought machine gun stands on the roof and turns all the way round, beside a main gun that is fixed in the hull."
+        }
+      ]
+    }
+  ]
+}
