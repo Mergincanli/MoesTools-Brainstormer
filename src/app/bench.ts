@@ -7,7 +7,7 @@ import { termProblem } from '../core/offer.ts'
 import { partsOf } from '../core/render-card.ts'
 import { roll } from '../core/roll.ts'
 import type { Give, Inputs, LockValues, RemixSource, RollRequest } from '../core/types.ts'
-import { fitOut, forge, optionsAt, type Build, type BuiltPart, type Fit, type Kept, type WorkshopRequest } from '../core/workshop.ts'
+import { fitOut, forge, optionsAt, type Build, type BuiltPart, type Fit, type ForgeResult, type Kept, type WorkshopRequest } from '../core/workshop.ts'
 import { LEADER, nameOf, type AppData, type Ref } from './data.ts'
 
 export interface Unit {
@@ -175,9 +175,14 @@ export function rollUnit(app: AppData, b: Bench, seed: string, { fresh = false }
   if (picks.leader && !locks.signature) { const s = leaderOf(app, seed); if (s) locks.signature = s }
   const leads = picks.leader || locks.signature?.pattern === LEADER
   const request: RollRequest = { seed, spice: picks.spice, inputs, locks, ...(remix ? { remix } : {}), ...(leads ? { switches: ['leader'] } : {}) }
-  const r = forge(app.gen, app.shop, request, { ...asked(picks), keep: Object.fromEntries(stay.map(p => [p.at, asKept(p)])) })
+  const make = (s: string): ForgeResult => forge(app.gen, app.shop, { ...request, seed: s }, { ...asked(picks), keep: Object.fromEntries(stay.map(p => [p.at, asKept(p)])) })
+  let used = seed, r = make(seed)
+  // A kept part may not fit the unit that came (mirror skin needs a flying drone): then the dice go again for one it fits.
+  const holds = (build: Build): boolean => stay.every(p => build.parts.some(q => q.at === p.at && q.id === p.id))
+  for (let i = 1; r.ok && !holds(r.build) && i < 10; i++) { used = `${seed}.${i}`; r = make(used) }
   if (!r.ok) return say(b, plainReason(app, r.reason, picks))
-  return { ...put(b, { card: r.card, build: r.build, seed, seen: {} }), kept: stay.map(p => p.at), locked: was ? b.locked : [] }
+  if (!holds(r.build)) return say(b, 'A part you keep did not fit on the new unit. Roll again, or let go of that part.')
+  return { ...put(b, { card: r.card, build: r.build, seed: used, seen: {} }), kept: stay.map(p => p.at), locked: was ? b.locked : [] }
 }
 
 /** Would this choice clash with the others? Then no roll can give a unit, and the screen greys the choice out. */
