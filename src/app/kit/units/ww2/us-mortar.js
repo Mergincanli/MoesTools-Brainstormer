@@ -3,9 +3,10 @@
 import { Euler, Matrix4, Vector3 } from 'three'
 import { rect } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
-import { M, box, brick, pipe, put, real } from './rolling.js'
-import { cuffed, hand, surf } from './people.js'
-import { canteen, fieldFace, fieldJacket41, firstAid, helmetM1, holster, ivy, pistolBelt, pistolPouch, suspenders, woolTrousers } from './us-dress.js'
+import { M, beam, box, brick, pipe, put, real } from './rolling.js'
+import { button, cloth, coats, cuffed, hand, pen, skirt, surf, trousers, trunk } from './people.js'
+import { canteen, elbow, fieldFace, fieldJacket41, firstAid, flat, foldCollar, helmetM1, holster, ivy, openCollar, pistolBelt, pistolPouch, shirtNeck, suspenders, woolTrousers } from './us-dress.js'
+import { buckleBoots } from './us-officers.js'
 import { mortarBomb, mortarTube, openCase, spare } from './de-grw-34.js'
 
 export const models = {}
@@ -155,6 +156,117 @@ models['us-mortar-60mm-m2'] = {
       // the canvas with bombs on it, the wooden box with those still packed
       k.at(-.78, 0, .3, () => { k.plate(rect(.36, .5, .03), .012, { m: 'main', b: .004 }); for (let i = 0; i < 3; i++) k.at(0, .044, -.13 + i * .12, () => k.at(0, 0, 0, () => bomb60(k), [0, 0, PI / 2 - .03]), [0, (i % 2) * .08 - .04, 0]) }, [0, .35, 0])
       k.at(-1.0, 0, -.22, () => openCase(k, .36, .2, .28, { m: 'trim', inner: 'trim', lid: 1.85, lidH: .025, th: .016, inside: (q, y) => { for (const x of [-.11, 0, .11]) for (const z of [-.06, .06]) q.at(x, y, z, () => fibreTube(q, { l: .26 })) } }), [0, .7, 0])
+    }))
+    rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
+    return { tur }
+  },
+}
+
+// ================================================================ the large one
+const EL81 = 62 * PI / 180, BALL = [0, .088, -.44], UP = [0, Math.sin(EL81), Math.cos(EL81)], at81 = (d, off = 0, x = 0) => [x, BALL[1] + UP[1] * d - UP[2] * off, BALL[2] + UP[2] * d + UP[1] * off]
+/** The way down of the elevating screw, from the yoke to the head of the legs. */
+const DOWN = unit([0, -1, .17])
+/** Where things are on the 81 mm mortar: the way of the tube, the muzzle (at 1.257 m), the sight, the crank for the height, the wheel for the side. */
+export const M1 = { way: UP, muzzle: at81(1.257), sight: add(at81(.8, .125), [.165, .03, 0]), crank: add(add(at81(.8, .125), DOWN, .27), [.105, .0, -.03]), wheel: add(at81(.8, .125), [-.175, 0, 0]) }
+/** The sight M4 of the American mortars on its bracket: a block with a short collimator standing on it, two levels, two knurled knobs. Its foot (at the side of the weapon) is at 0, it stands off to +X. */
+export const sightM4 = (k, { m = 'metal' } = {}) => {
+  k.at(.012, 0, 0, () => box(k, .03, .062, .034, { m, b: .004 })); k.at(.045, .008, 0, () => box(k, .05, .046, .046, { m, b: .006 })); k.at(.045, .05, 0, () => k.lathe([[0, -.02], [.021, -.02], [.021, .002], [.015, .008], [0, .008]], { m, n: 12 }))
+  // the collimator: two ears with the glass between them
+  for (const x of [-.011, .011]) k.at(.045 + x, .085, 0, () => box(k, .006, .062, .026, { m, b: .002 })); k.at(.045, .092, 0, () => brick(k, .017, .034, .014, { m: 'ink' })); k.at(.045, .118, 0, () => brick(k, .03, .006, .028, { m }))
+  for (const [p, a, q] of [[[.07, .008, 0], 'x', .015], [[.045, .006, .024], 'z', .013], [[.012, -.03, 0], 'y', .012]]) k.at(...p, () => { const s = a === 'y' ? -1 : 1; k.lathe([[0, 0], [q * .7, 0], [q * .7, s * .006], [q, s * .007], [q, s * .022], [0, s * .024]], { axis: a, m, n: 9 }) })
+  k.at(.045, .032, -.026, () => k.lathe([[0, -.02], [.006, -.02], [.006, .02], [0, .02]], { axis: 'x', m: 'accent', n: 7 }))
+}
+/** A fine chain from a to b that hangs down by sag: small links, each turned to the next. */
+export const chain = (k, a, b, sag, { m = 'metal', n = 26, w = .009 } = {}) => k.one(() => { const at = t => add(mix(a, b, t), [0, -4 * sag * t * (1 - t), 0]); for (let i = 0; i < n; i++) { const p = at(i / n), q = at((i + 1) / n); put(k, mix(p, q, .5), sub(q, p), () => brick(k, i % 2 ? w : .003, Math.hypot(...sub(q, p)) * 1.25, i % 2 ? .003 : w, { m }), [0, 0, 1]) } })
+/**
+ * The 81 mm mortar M1 without its crew: the smooth tube on its ball, the wide pressed plate with a rim and ribs, across the tube the yoke with the screw for the side (its wheel at the right, the sight at the left), below it the screw for the height in its gear case with the crank, two legs on large discs with a chain between them; the left leg has a sleeve on bare steel with a rod to the middle, which levels the sight.
+ * m: its paint, steel: bare metal.
+ */
+export function mortarM1(k, { m = 'rubber', steel = 'metal' } = {}) {
+  // ---- the plate, wider than it is long, leaning back a little: the rim, a raised field in it, ribs at both sides, the middle with its lugs and the socket
+  k.at(0, .034, -.455, () => {
+    const W = .64, L = .46; k.plate(rect(W, L, .05), .012, { m, b: .003 }); const loop = (w, l, c, y) => { const P = []; for (const [sx, sz, a0] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i < 4; i++) { const a = (a0 + i / 3) * PI / 2; P.push([sx * (w / 2 - c) + Math.cos(a) * c, y, sz * (l / 2 - c) + Math.sin(a) * c]) } P.push(P[0]); return P }
+    pipe(k, loop(W - .012, L - .012, .05, .016), .0125, m, 6); pipe(k, loop(W - .09, L - .09, .035, .008), .0075, m, 5)
+    k.at(0, .01, 0, () => k.plate(rect(W - .15, L - .15, .03), .012, { m, b: .004 })); for (const s of [1, -1]) for (let i = 0; i < 3; i++) k.at(s * (.125 + i * .046), .0165, 0, () => box(k, .015, .012, .2 - i * .02, { m, b: .004 }))
+    k.at(0, .016, 0, () => { k.loft([{ y: 0, p: rect(.19, .17) }, { y: .02, p: rect(.15, .13) }], { m }); k.lathe([[.042, .018], [.05, .022], [.046, .04], [.034, .042], [.03, .026], [0, .022]], { m, n: 14 }) })
+    k.one(() => { for (const s of [1, -1]) for (const x of [-.055, 0, .055]) k.at(x, .034, s * .052, () => k.loft([{ y: -.004, p: rect(.03, .024) }, { y: .026, p: rect(.008, .014) }], { m })); for (const x of [-.055, .055]) k.at(x, .034, 0, () => k.lathe([[.026, 0], [.022, .014], [.014, .008], [0, .006]], { m, n: 9 })) })
+    // lugs along the rim, two carrying loops, the spades below
+    k.one(() => { for (const s of [1, -1]) for (const x of [-.2, -.07, .07, .2]) k.at(x, .02, s * (L / 2 - .022), () => brick(k, .03, .012, .014, { m })) }); for (const s of [1, -1]) { pipe(k, [[s * (W / 2 - .006), .014, -.05], [s * (W / 2 + .02), .02, -.045], [s * (W / 2 + .02), .02, .045], [s * (W / 2 - .006), .014, .05]], .006, steel, 5); k.at(s * .2, -.022, -L / 2 + .05, () => k.loft([{ y: -.03, p: rect(.05, .02) }, { y: .02, p: rect(.12, .03) }], { m })) } k.at(0, -.016, .16, () => box(k, .5, .022, .014, { m, b: .002 }))
+  }, [.05, 0, 0])
+  // ---- the tube: the ball, the cap that is screwed on, then smooth up to the muzzle
+  put(k, BALL, UP, () => mortarTube(k, [[-.03, .012], [-.022, .024], [0, .03], [.02, .027], [.032, .036], [.045, .052], [.05, .0545], [.13, .0545], [.136, .0475], [1.257, .0475]], .0407, { m, bare: steel, n: 20 }), [0, 0, 1])
+  // ---- the clamp in two halves around the tube, its bolt with a bar at the right, the two shock absorbers before it
+  put(k, at81(.8), UP, () => {
+    k.lathe([[.048, -.034], [.06, -.032], [.062, -.02], [.058, -.012], [.058, .012], [.062, .02], [.06, .032], [.048, .034]], { m, n: 18, hi: [2, 5] }); for (const s of [1, -1]) { k.at(s * .062, 0, .012, () => box(k, .028, .056, .034, { m, b: .004 })); k.at(s * .052, .0, .062, () => k.lathe([[0, -.062], [.012, -.062], [.012, -.05], [.021, -.048], [.021, .048], [.013, .052], [.013, .066], [0, .068]], { m, n: 11, hi: [3] })) }
+    k.at(-.075, .006, .01, () => { k.lathe([[0, .012], [.011, .012], [.011, -.03], [.007, -.032], [0, -.032]].map(([q, x]) => [q, x]).reverse(), { axis: 'x', m: steel, n: 8 }); pipe(k, [[-.022, -.02, -.03], [-.022, .03, .05]], .0055, steel, 6); for (const p of [[-.022, -.02, -.03], [-.022, .03, .05]]) k.at(...p, () => k.lathe([[0, -.009], [.009, 0], [0, .009]], { m: steel, n: 7 })) })
+  }, [0, 0, 1])
+  // ---- the yoke: a bridge with two large slotted screws, the bare screw for the side below it, its nut in the middle
+  const S = at81(.8, .125); k.at(...S, () => {
+    const lean = PI / 2 - EL81
+    k.at(0, 0, 0, () => {
+      k.at(0, .042, -.012, () => box(k, .15, .03, .052, { m, b: .006 })); for (const s of [1, -1]) { beam(k, [s * .068, .044, -.01], [s * .138, .016, -.006], .046, .024, { m }); k.at(s * .135, .0, -.004, () => box(k, .028, .058, .054, { m, b: .005 })); k.at(s * .034, .046, .014, () => { k.lathe([[.02, 0], [.02, .006], [.017, .009], [0, .009]], { axis: 'z', m, n: 12, hi: [1] }); k.at(0, 0, .0095, () => brick(k, .03, .004, .0015, { m: 'ink' }), [0, 0, s * .5]) }) } k.at(0, .052, -.012, () => box(k, .04, .03, .04, { m, b: .006 }))
+    }, [-lean * .6, 0, 0])
+    k.lathe([[0, -.15], [.0135, -.15], [.0135, .14], [0, .14]], { axis: 'x', m: steel, n: 9 }); k.one(() => { for (let i = 0; i < 15; i++) { const x = -.112 + i * .016; if (Math.abs(x) > .036) k.at(x, 0, 0, () => k.lathe([[.013, -.005], [.0185, 0], [.013, .005]], { axis: 'x', m: steel, n: 9 })) } })
+    k.lathe([[.0135, -.036], [.027, -.034], [.027, .034], [.0135, .036]], { axis: 'x', m, n: 14, hi: [1, 2] }); k.at(-.012, .02, .02, () => k.lathe([[.009, 0], [.009, .01], [0, .012]], { axis: 'z', m: steel, n: 7 }))
+    // the wheel for the side with its grip
+    k.at(-.163, 0, 0, () => { k.lathe([[0, -.012], [.03, -.012], [.039, -.014], [.041, 0], [.039, .012], [.02, .014], [.014, .02], [0, .02]], { axis: 'x', m, n: 18, hi: [2, 4] }); k.at(-.012, .024, .008, () => k.lathe([[0, -.05], [.009, -.05], [.009, -.044], [.006, -.04], [.006, 0], [0, 0]], { axis: 'x', m: steel, n: 8 })) })
+    k.at(.15, .012, 0, () => sightM4(k, { m: steel }))
+  })
+  // ---- the screw for the height, the gear case with its crank at the left, the tube that the screw goes down into
+  const D = t => add(S, DOWN, t); put(k, D(0), DOWN, () => {
+    k.at(0, .044, 0, () => box(k, .036, .034, .036, { m, b: .005 })); k.lathe([[0, .02], [.021, .02], [.021, .05], [.025, .056], [.025, .07], [.017, .074], [0, .074]], { m, n: 12 }); k.lathe([[0, .07], [.013, .07], [.013, .2], [0, .2]], { m: steel, n: 9 }); k.one(() => { for (let i = 0; i < 9; i++) k.at(0, .084 + i * .0135, 0, () => k.lathe([[.0125, -.005], [.0175, 0], [.0125, .005]], { m: steel, n: 9 })) })
+    k.lathe([[.012, .196], [.036, .198], [.039, .204], [.039, .226], [.033, .232], [.031, .29], [.026, .3], [.0235, .305], [.0235, .56], [.019, .566], [0, .566]], { m, n: 14, hi: [2, 3] }); k.lathe([[.0235, .468], [.0295, .47], [.0295, .494], [.0235, .496]], { m, n: 12 })
+  }, [0, 0, 1])
+  k.at(...D(.268), () => { k.lathe([[0, 0], [.022, 0], [.022, .046], [.016, .05], [0, .05]], { axis: 'x', m, n: 11, hi: [2] }); k.lathe([[0, .05], [.008, .05], [.008, .066], [0, .066]], { axis: 'x', m: steel, n: 8 }); pipe(k, [[.06, 0, 0], [.066, -.006, -.014], [.072, .004, -.034], [.078, .012, -.05]], .0065, m, 6); k.at(.078, .012, -.05, () => k.lathe([[0, -.004], [.008, -.004], [.011, .008], [.011, .026], [.007, .03], [0, .03]], { axis: 'x', m: steel, n: 8 })) })
+  // ---- the head and the legs
+  const H = D(.33), foot = s => [s * .3, .026, H[2] + .19], leg = (s, t) => mix(add(H, [s * .036, .0, .002]), foot(s), t)
+  k.at(...H, () => { box(k, .07, .058, .05, { m, b: .008 }); for (const s of [1, -1]) k.at(s * .034, -.004, .0, () => box(k, .034, .046, .044, { m, b: .008 }), [0, 0, s * .5]); k.at(0, .0, .026, () => { k.lathe([[.015, 0], [.015, .01], [.009, .014], [0, .014]], { axis: 'z', m: steel, n: 8 }) }) })
+  for (const s of [1, -1]) {
+    pipe(k, [leg(s, .02), leg(s, s > 0 ? .3 : .93)], s > 0 ? .0145 : .0175, s > 0 ? steel : m, 10); if (s > 0) { pipe(k, [leg(s, .28), leg(s, .62)], .0205, m, 10); pipe(k, [leg(s, .6), leg(s, .94)], .0155, m, 9); for (const [t, q, l, c] of [[.3, .023, .016, m], [.5, .0245, .03, m], [.63, .0225, .012, m], [.7, .0245, .036, m]]) put(k, leg(s, t), sub(foot(s), leg(s, 0)), () => k.lathe([[.015, -l], [q, -l * .85], [q, l * .85], [.015, l]], { m: c, n: 11 })) }
+    put(k, leg(s, .91), sub(foot(s), leg(s, 0)), () => k.lathe([[.014, -.02], [.021, -.016], [.021, .002], [.015, .012]], { m, n: 9 })); k.at(...foot(s), () => k.lathe([[0, -.03], [.007, -.012], [.012, -.004], [.05, -.006], [.052, 0], [.046, .006], [.02, .012], [.017, .04], [0, .042]], { m, n: 16, hi: [4] }), [.12, 0, -s * .1])
+  }
+  pipe(k, [add(D(.482), [.028, 0, 0]), leg(1, .64)], .0075, m, 6); k.at(...add(D(.482), [.03, 0, 0]), () => k.lathe([[0, -.011], [.012, -.011], [.012, .011], [0, .011]], { axis: 'z', m, n: 8 })); chain(k, leg(1, .8), leg(-1, .8), .07)
+}
+/** The high explosive bomb M43 of the 81 mm mortar, 33 cm long: olive with yellow letters around its belly, a pointed fuze of light metal, fins of bare steel. */
+export const bomb81 = (k, { ink = 'glass', nose = 'metal', ...o } = {}) => { mortarBomb(k, { r: .0405, l: .335, belly: .64, fins: 9, m: 'rubber', nose, tail: 'metal', ...o }); k.one(() => { for (const s of [0, PI]) for (const [y, n] of [[.03, 4], [.012, 3], [-.006, 4]]) for (let i = 0; i <= n; i++) { if ((i * 7 + n) % 5 === 3) continue; const a = s + (i - n / 2) * .24, R = .0405 * (y > .02 ? .995 : y > 0 ? .975 : .94); k.at(Math.sin(a) * R, y, Math.cos(a) * R, () => brick(k, .0065, .011, .002, { m: ink }), [0, a, 0]) } }) }
+/** The wool sweater with a high neck of the last winter: a slit with five buttons from the breast to the chin, worn open over the shirt, ribs at the neck, the wrists and the hem. m: the wool, shirt: the collar and shirt below, stud: buttons. A coat for posed() and soldier(). */
+export const woolSweater = ({ m = 'main', shirt = 'panel', stud = 'frame', fat = .04 } = {}) => {
+  const A = coats.feldbluse({ m }), ribs = (k, S, y0, y1, n, w = .014) => k.one(() => { for (let i = 0; i < n; i++) { const v = i / n * 2 * PI + .05; pen(k, S, [[y0, v], [y1, v]], w, { even: true, seg: 1 }) } })
+  return {
+    upper: (k, a, s, bent) => A.upper(k, a, s, bent),
+    fore(k, b, s, bent) { const S = A.fore(k, b, s, bent); elbow(k, S, s, m); ribs(k, S, -b + .3, -b + .1, 12); return S },
+    torso(k) {
+      const S = cloth(k, trunk(fat).map(q => { const y = -q[0], d = y > .1 && y < .7 ? .03 : 0; return [q[0], q[1], q[2] + d, q[3] + d, q[4] + d, q[5]] }), { m, n: 26, seg: 2, id: 65, open: true, folds: [[1.42, 1.3, .8, .55, .045, .11], [1.42, -1.3, .8, -.55, .045, .11], [.66, 1.35, .9, -.35, .05, .11], [.6, -1.35, .9, .35, .05, .11], [.3, .85, .8, -.12, .055, .11, .7], [.28, -.9, .8, .12, .055, .11, .7], [.3, 2.3, .9, -.2, .05, .11, .7]] })
+      shirtNeck(k, S, { m: shirt, stud, low: 1.36, wide: .3 })
+      // the two edges of the slit, the open halves of the neck fallen aside
+      k.mirror(() => { flat(k, S, [[1.3, -.01], [1.6, .13], [1.96, .3], [2.16, .42], [2.1, .56], [1.9, .46], [1.6, .28], [1.26, .13]], { m, h: .05, size: .2 }) }); flat(k, S, [[1.34, -.1], [1.34, .1], [1.0, .1], [1.0, -.1]], { m, h: .055 }); foldCollar(k, S, ...openCollar({ neck: 2.6, start: [2.08, .4], tip: [2.0, .66], fall: .24 }), { m, off: .05, h: .045 })
+      for (const y of [1.24, 1.08]) button(k, S, y, 0, { m: stud, r: .75, d: .06 }); for (const [y, v] of [[1.48, -.17], [1.72, -.29], [1.94, -.4]]) button(k, S, y, v, { m: stud, r: .75, d: .055 }); return S
+    },
+    pelvis(k) { const S = cloth(k, skirt(.56, -.02, fat), { m, n: 24, seg: 2, id: 65 }); pen(k, S, [[-.24, 0], [-.24, PI], [-.24, 2 * PI]], .016, { even: true, seg: 9 }); ribs(k, S, -.27, -.52, 30); return S },
+  }
+}
+/** The colours of a crew in wool sweaters in March 1945. */
+export const YANK45 = { ...YANK, main: '#786b49', panel: '#6a5334', trim: '#a29468', frame: '#613f2a', metal: '#686a66', rubber: '#53583a' }
+
+// The mortar of the heavy weapons company of a battalion, 36th Infantry Division, near Haguenau in Alsace, 9 March 1945: the thick smooth tube as high as a man's breast on a wide ribbed plate, a bridge with a bare screw across it, a second screw below in its case, two legs on large discs with a chain between them. Two men in brown wool sweaters: the gunner sits on the ground at the left with his eye near the sight and a hand at the crank, the loader stands at the right, bowed over the muzzle, and lets the bomb go with both hands. Bombs on the lid of their crate, black tubes round about.
+models['us-mortar-81mm-m1'] = {
+  family: 'us-mortar', real: true, paint: YANK45,
+  build(rig) {
+    const tur = rig.node(null, [0, 0, 0]), W = M1, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => real(k, () => { mortarM1(spare(k)); put(k, B, W.way, () => bomb81(k, { nose: 'trim' })) })), boots = () => trousers({ m: 'panel', fat: .03, to: 1.44, puff: .1, wear: buckleBoots(), boots: buckleBoots().boots })
+    rig.add('turret', tur, k => real(k, () => posed(k, yank({
+      who: 'd', coat: woolSweater(), gun: null, aid: null, at: [.54, .125, -.16], turn: -.62, tip: -.12, lean: .34, twist: -.2, look: -.72, nod: .16,
+      legs: [{ foot: [.82, .3], way: [.25, 1], heel: 0, knee: [.7, 1, .1] }, { foot: [.42, .36], way: [-.1, 1], heel: 0, knee: [.1, 1, .1] }],
+      arms: [{ at: add(W.sight, [.075, .008, 0]), bar: [0, 1, .2], elbow: [.6, -1, 0], r: 1.4 }, { at: W.crank, bar: [1, 0, 0], elbow: [-.2, -1, -.4], r: 1.3 }],
+    }))))
+    rig.add('body', tur, k => real(k, () => {
+      posed(k, yank({
+        who: 'b', coat: woolSweater(), legsOf: boots(), clips: .1, at: [-.52, .885, -.26], turn: .72, tip: .14, lean: .5, twist: 0, look: .1, nod: .5,
+        legs: [{ foot: [-.28, -.2], way: [.7, 1], knee: [.7, .1, 1] }, { foot: [-.62, -.06], way: [.3, 1], knee: [.2, .1, 1] }],
+        arms: [{ at: add(W.muzzle, W.way, -.075), bar: W.way, elbow: [.3, -1, -.6], r: 4.9 }, { at: add(B, W.way, .02), bar: W.way, elbow: [-1, -.8, 0], r: 3.8 }],
+      }))
+      // the crate with the bombs for the next rounds on its lid, tubes on the ground
+      k.at(-1.0, 0, -.62, () => { k.at(0, .13, 0, () => brick(k, .3, .22, .62, { m: 'trim', low: false })); for (const z of [-.24, .24]) k.at(0, .13, z, () => brick(k, .32, .25, .05, { m: 'trim', low: false })); for (let i = 0; i < 3; i++) k.at(-.09 + i * .095, .285, .02 + (i % 2) * .03, () => mortarBomb(k, { fins: 6, m: 'rubber', nose: 'trim', tail: 'metal' }), [PI / 2, 0, 0]) }, [0, .35, 0])
+      for (const [x, z, a] of [[-.93, -.02, 1.35], [-.99, .11, 1.5], [-.62, -.86, .4]]) k.at(x, .05, z, () => fibreTube(k, { r: .048, l: .4 }), [PI / 2, 0, a])
     }))
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
     return { tur }

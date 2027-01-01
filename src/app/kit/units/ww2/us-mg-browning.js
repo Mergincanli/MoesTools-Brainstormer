@@ -1,10 +1,13 @@
 // American machine guns on ground tripods with their crew. In metres, inside real(): +X is the left of the gun, +Z where it points, y = 0 the ground.
 import { rect } from '../../shape.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
-import { M, box, brick, panel, pipe, put, real } from './rolling.js'
-import { ribbon } from './people.js'
+import { M, beam, box, brick, panel, pipe, put, real, rivets } from './rolling.js'
+import { ribbon, surf, trousers } from './people.js'
 import { openCase, spare } from './de-grw-34.js'
+import { fieldJacket41 } from './us-dress.js'
 import { YANK, posed, yank } from './us-mortar.js'
+import { buckleBoots } from './us-officers.js'
+import { jacket43 } from './us-scouts.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t))
@@ -80,6 +83,83 @@ models['us-mg-browning-m1917'] = {
       }))
       k.at(...BOX, () => openCase(k, .275, .165, .1, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.022, .15], [.024, .132]]) q.at(0, y, z, () => foldedBelt(q, .25)) } }), [0, .15, 0]); k.at(.78, 0, .52, () => caliber30Box(k), [0, .9, 0]); k.at(-.62, 0, .02, () => caliber30Box(k), [0, 1.25, 0])
     }))
+    rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
+    return { tur }
+  },
+}
+
+// ================================================================ the heavy one, calibre .50
+/** Where things are on the M2HB on its low tripod: the height of the bore, the two grips behind, the mouth of the feed at the left, the muzzle. */
+export const M2HB = { y: .335, grips: [.054, .33, -.632], feed: [.045, .362, -.075], muzzle: [0, .335, 1.012] }
+/** The Browning M2HB, 1.65 m long, its bore at y = 0, its pivot at z = 0: the long bare barrel that grows thinner, only a short jacket with round holes, the deep riveted receiver, the slide with its handle at the right, two upright grips behind with the trigger between them. m: steel, grip: wood. */
+export function browning50HB(k, { m = 'metal', grip = 'frame', bare = m } = {}) {
+  // the barrel, the jacket with its holes
+  k.lathe([[.03, .268], [.03, .284], [.0245, .29], [.0245, .392], [.021, .4], [.0185, .955], [.0215, .96], [.0215, 1.008], [.0195, 1.012], [.009, 1.012]], { axis: 'z', m: bare, n: 14, hi: [6] }); k.lathe([[.009, 1.012], [0, 1.0]], { axis: 'z', m: 'ink', n: 10 })
+  k.lathe([[.038, .0], [.042, .004], [.042, .026], [.036, .03], [.036, .25], [.039, .253], [.039, .27], [.03, .272]], { axis: 'z', m, n: 18, hi: [2, 6] }); k.one(() => { for (let j = 0; j < 8; j++) for (let i = 0; i < (j % 2 ? 3 : 4); i++) { const a = j / 8 * 2 * PI; put(k, [Math.sin(a) * .0362, Math.cos(a) * .0362, .062 + (i + (j % 2) / 2) * .047], [Math.sin(a), Math.cos(a), 0], () => k.lathe([[.0125, 0], [0, .0006]], { m: 'ink', n: 8 })) } })
+  // the receiver, its cover, the feed in front
+  k.at(0, -.012, -.284, () => box(k, .07, .138, .572, { m, b: .005 })); k.at(0, .064, -.21, () => box(k, .062, .022, .35, { m, b: .006 })); k.at(0, .061, -.46, () => box(k, .066, .012, .16, { m, b: .004 })); k.at(0, .078, -.375, () => { box(k, .026, .012, .03, { m, b: .003 }); k.at(0, .004, .024, () => box(k, .014, .008, .03, { m, b: .002 })) })
+  k.at(.038, .026, -.075, () => { box(k, .016, .042, .115, { m, b: .003 }); k.at(.0085, .003, 0, () => brick(k, .002, .026, .1, { m: 'ink' })); k.at(.012, -.022, 0, () => box(k, .024, .006, .09, { m, b: .001 })) }); k.at(-.037, .026, -.075, () => { box(k, .01, .036, .11, { m, b: .003 }); k.at(-.0055, .002, 0, () => brick(k, .002, .022, .09, { m: 'ink' })); k.at(-.012, .026, -.01, () => brick(k, .014, .006, .07, { m })) })
+  // the two sights
+  k.at(0, .058, -.012, () => { box(k, .036, .024, .036, { m, b: .003 }); for (const x of [-.013, .013]) k.at(x, .026, 0, () => brick(k, .004, .032, .022, { m })); k.at(0, .024, 0, () => brick(k, .003, .026, .008, { m })) }); k.at(0, .07, -.485, () => { box(k, .04, .012, .085, { m, b: .003 }); k.at(0, .012, -.006, () => box(k, .034, .01, .062, { m, b: .002 })); k.at(.024, .01, .02, () => k.lathe([[0, -.004], [.009, -.004], [.009, .01], [0, .01]], { axis: 'x', m, n: 8 })); for (const x of [-.017, .017]) k.at(x, .018, .034, () => brick(k, .005, .018, .016, { m })) })
+  // rivets along the side plates
+  for (const s of [1, -1]) { rivets(k, [s * .035, -.064, -.045], [s * .035, -.064, -.55], 13, [s, 0, 0], .0042, m); rivets(k, [s * .035, .044, -.25], [s * .035, .044, -.55], 8, [s, 0, 0], .0042, m) }
+  // the slide for loading at the right with its handle, a plate at the left
+  k.at(-.038, -.014, -.41, () => { box(k, .01, .058, .3, { m, b: .002 }); k.at(-.0055, .004, 0, () => brick(k, .002, .012, .28, { m: 'ink' })); k.at(-.007, .024, 0, () => box(k, .008, .012, .29, { m, b: .002 })); k.at(-.007, -.02, 0, () => box(k, .008, .012, .29, { m, b: .002 })) }); k.at(-.05, .0, -.275, () => { box(k, .014, .062, .026, { m, b: .004 }); k.at(-.004, .026, 0, () => k.lathe([[0, 0], [.011, 0], [.012, .03], [.0135, .05], [.0135, .064], [.009, .068], [0, .068]].map(([q, x]) => [q, -x]).reverse(), { axis: 'x', m, n: 10 })) }); k.at(.037, -.01, -.4, () => box(k, .006, .05, .2, { m, b: .002 }))
+  // the lug below for the screw of the height, the back plate, the buffer
+  k.at(0, -.092, -.36, () => { for (const x of [-.02, .02]) k.at(x, 0, 0, () => box(k, .01, .036, .034, { m, b: .003 })) }); k.at(0, -.006, -.578, () => box(k, .078, .15, .018, { m, b: .004 })); k.lathe([[0, -.655], [.017, -.653], [.021, -.647], [.021, -.6], [.026, -.596], [.026, -.585]], { axis: 'z', m, n: 12, hi: [1] })
+  for (const s of [1, -1]) { for (const y of [.054, -.064]) { beam(k, [s * .024, y, -.586], [s * .054, y, -.632], .024, .012, { m }); k.at(s * .054, y, -.632, () => k.lathe([[0, -.009], [.017, -.009], [.017, .009], [0, .009]], { m, n: 10 })) } k.at(s * .054, -.005, -.632, () => k.lathe([[.0135, -.05], [.0175, -.03], [.018, .02], [.0155, .05]], { m: grip, n: 10 })) }
+  // the trigger: two wings above the buffer, between the thumbs
+  k.at(0, .03, -.625, () => { for (const s of [1, -1]) k.at(s * .019, .004, 0, () => box(k, .034, .016, .006, { m, b: .002 }), [0, s * .25, s * .3]); k.at(0, .0, .018, () => brick(k, .01, .012, .036, { m })) })
+}
+/** Its low tripod M3, the bore y high: a cast head, one short leg in front, two long ones behind that slide out, a bar between them on which the screw for the height and the side is clamped, shoes with a spade below, small bent levers. m: its paint, steel: bare screws. */
+export function tripodM3(k, { m = 'rubber', steel = 'metal', y = M2HB.y } = {}) {
+  // the pintle that holds the gun, the head
+  const h = y - .145; for (const s of [1, -1]) k.at(s * .042, y - .066, 0, () => box(k, .012, .062, .05, { m: steel, b: .004 })); k.at(0, y - .092, 0, () => box(k, .096, .012, .056, { m: steel, b: .003 })); put(k, [0, y - .066, 0], [1, 0, 0], () => k.lathe([[0, -.062], [.011, -.062], [.011, -.05], [.006, -.05], [.006, .05], [.011, .05], [.011, .062], [0, .062]], { m: steel, n: 6 }))
+  k.lathe([[0, h - .05], [.026, h - .05], [.026, h - .034], [.038, h - .03], [.041, h + .03], [.034, h + .038], [.022, h + .042], [.022, h + .05], [0, h + .05]], { m, n: 14, hi: [4] }); k.at(0, h, -.03, () => box(k, .074, .046, .085, { m, b: .008 }))
+  // the front leg on its hinge with a clamp
+  const A = [0, h - .002, .062], F = [0, .06, .47], tube = (a, b, q, n = 10) => pipe(k, [a, b], q, m, n), band = (a, b, t, q, l) => put(k, mix(a, b, t), sub(b, a), () => k.lathe([[q * .8, -l], [q, -l * .8], [q, l * .8], [q * .8, l]], { m, n: 12, hi: [1] }))
+  k.at(0, h, .045, () => box(k, .05, .042, .05, { m, b: .006 })); put(k, A, [1, 0, 0], () => { k.lathe([[0, -.042], [.022, -.042], [.027, -.036], [.027, .036], [.022, .042], [0, .042]], { m, n: 12, hi: [2] }) }); pipe(k, [[-.046, A[1], A[2]], [-.056, A[1] - .02, A[2] + .004], [-.058, A[1] - .075, A[2] + .012]], .007, steel, 6)
+  tube(A, F, .0205); band(A, F, .16, .027, .03); band(A, F, .8, .0245, .022)
+  const foot = (P, a) => { const d = unit(sub(P, a)), t = Math.atan2(d[0], d[2]); k.at(...P, () => { k.at(0, -.006, .012, () => k.lathe([[0, -.012], [.03, -.014], [.054, -.004], [.056, .003], [.05, .008], [.03, .012], [.022, .034], [0, .036]], { m, n: 14, hi: [3] }), [.28, 0, 0]); k.at(0, -.034, .006, () => k.loft([{ y: -.03, p: rect(.018, .014) }, { y: .024, p: rect(.066, .03) }], { m })) }, [0, t, 0]); const L = add(P, d, -.085), u = unit(cross(cross(d, [0, 1, 0]), d)); pipe(k, [add(L, u, .014), add(add(L, u, .036), d, .008), add(add(L, u, .048), d, .034), add(add(L, u, .044), d, .06)], .0055, steel, 5) }
+  foot(F, A)
+  const B = s => [s * .04, h, -.055], R = s => [s * .4, .055, -.8], T = .4; for (const s of [1, -1]) { tube(B(s), mix(B(s), R(s), T + .02), .0225, 11); tube(mix(B(s), R(s), T), R(s), .0185); band(B(s), R(s), .035, .029, .04); band(B(s), R(s), T, .0275, .034); band(B(s), R(s), .86, .023, .018); foot(R(s), B(s)) }
+  // the bar with its marks, the screw with its wheel, the yoke below the gun
+  const b0 = mix(B(1), R(1), T), z = b0[2], q = b0[1] + .012; beam(k, [-b0[0], q, z], [b0[0], q, z], .014, .03, { m: steel }); k.one(() => { for (let i = 0; i < 15; i++) k.at((i - 7) * .022, q + .004, z - .0078, () => brick(k, .0022, i % 5 === 2 ? .018 : .011, .001, { m: 'trim' })) })
+  k.at(0, 0, z, () => { k.lathe([[0, q - .042], [.017, q - .042], [.0195, q - .036], [.0195, q + .03], [.014, q + .034]], { m, n: 11 }); k.lathe([[.0105, q + .03], [.0105, y - .1]], { m: steel, n: 8 }); k.lathe([[.01, q + .052], [.03, q + .052], [.034, q + .055], [.034, q + .066], [.03, q + .07], [.012, q + .072]], { m: steel, n: 16, hi: [2, 3] }); k.at(0, y - .1, 0, () => { box(k, .066, .016, .026, { m, b: .003 }); for (const s of [1, -1]) k.at(s * .03, .012, 0, () => box(k, .008, .034, .026, { m, b: .002 })) }); k.at(.036, y - .092, 0, () => k.lathe([[0, 0], [.009, 0], [.009, .012], [.017, .014], [.017, .032], [0, .034]], { axis: 'x', m: steel, n: 11 })); pipe(k, [[-.018, q, .0], [-.03, q + .004, -.02], [-.03, q + .016, -.045]], .0055, steel, 5) })
+}
+/** A belt of .50 rounds, as thick as a thumb, held together by black steel links, through points in metres; the bullets look ahead. brass, tip: cases and bullets. */
+export function linkBelt50(k, P, { brass = 'glass', tip = 'frame', link = 'metal', ahead = [0, 0, 1], step = .0262 } = {}) {
+  let l = 0; for (let i = 1; i <= 40; i++) l += Math.hypot(...sub(curve(P, i / 40), curve(P, (i - 1) / 40))); const n = Math.round(l / step), D = i => unit(sub(curve(P, Math.min(1, (i + .4) / n)), curve(P, Math.max(0, (i - .4) / n)))), at = i => { const d = D(i), y = unit(cross(ahead, d)); return { p: curve(P, i / n), z: unit(cross(d, y)), y } }
+  const all = Array.from({ length: n + 1 }, (_, i) => at(i)); k.one(() => { for (const { p, z } of all) put(k, p, z, () => k.lathe([[0, -.07], [.0102, -.07], [.0098, .022], [.0068, .031], [.0066, .042]], { m: brass, n: 6 })) })
+  k.one(() => { for (const { p, z } of all) put(k, p, z, () => k.lathe([[.0066, .04], [.0052, .056], [0, .069]], { m: tip, n: 6 })) }); k.one(() => { for (const { p, z, y } of all) { for (const q of [-.03, .004]) put(k, add(p, z, q), z, () => k.lathe([[.0112, -.008], [.0112, .008]], { m: link, n: 6 })); put(k, add(p, y, .0105), z, () => brick(k, .02, .05, .002, { m: link }), y) } })
+}
+/** The steel chest M2 for a belt of .50 rounds, about 30 x 16 x 19 cm, standing along X: ribs pressed into its long sides, a lid with a rim. open: the lid is off and the belt lies inside. */
+export const caliber50Box = (k, { m = 'rubber', open = false } = {}) => {
+  if (open) { openCase(k, .305, .18, .158, { m, inner: 'metal', lid: 1.95, lidH: .02, th: .006, inside: q => { for (const y of [.128]) q.at(0, y, 0, () => linkBelt50(q, [[-.13, 0, 0], [0, .003, 0], [.13, 0, 0]])) } }) } else k.at(0, .095, 0, () => { box(k, .3, .19, .155, { m, b: .006 }); k.at(0, .088, 0, () => box(k, .312, .024, .167, { m, b: .005 })) })
+  for (const s of [1, -1]) for (const y of [.045, .115]) k.at(0, y, s * .0805, () => box(k, .25, .045, .006, { m, b: .002 })); if (!open) { pipe(k, [[-.06, .198, 0], [-.055, .218, 0], [.055, .218, 0], [.06, .198, 0]], .006, 'metal', 5); k.at(.157, .15, 0, () => box(k, .008, .06, .04, { m: 'metal', b: .002 })) }
+}
+/** The seat of the trousers of a man who lies on his belly, between his thighs: at the hips, turn: as for posed(). */
+export const lyingSeat = (k, at, turn = 0, m = 'panel') => k.at(...at, () => { for (const s of [1, -1]) surf(k, (p, q) => { const a = p * PI, v = q * 2 * PI, r = Math.sin(a); return [s * .073 + Math.cos(v) * r * .1, .015 + Math.sin(v) * r * .09, -.03 - Math.cos(a) * .125] }, { m, ps: 6, qs: 12, id: 63, turn: true }) }, [0, turn, 0])
+
+// The heavy Browning M2HB of the 120th Infantry, 30th Infantry Division, near Malmedy in the Ardennes, 22 December 1944: a gun as long as a man is tall, a long bare barrel, only a short jacket full of holes, a deep riveted box with two upright grips behind, all of it hardly a foot above the ground on the low tripod with one short and two long legs. Gunner and loader lie behind it: the gunner in the dark field jacket of 1943 with both hands on the grips, the loader at its left in the pale one of 1941, propped on his elbow, a hand under the belt of thick rounds that comes out of its steel chest.
+models['us-mg-browning-m2hb'] = {
+  family: 'us-mg-browning', real: true, paint: { ...YANK, main: '#97906a', rubber: '#565b3d', metal: '#45494a', panel: '#69543a', trim: '#a8976a', frame: '#5f3f2b' },
+  build(rig) {
+    const tur = rig.node(null, [0, 0, 0]), W = M2HB, BOX = [.4, 0, -.06], boots = () => trousers({ m: 'panel', fat: .03, to: 1.44, puff: .1, wear: buckleBoots(), boots: buckleBoots().boots })
+    const g = rig.add('main', tur, k => real(k, () => {
+      tripodM3(spare(k)); k.at(0, W.y, 0, () => browning50HB(k)); linkBelt50(k, [W.feed, [.12, .368, -.072], [.2, .352, -.068], [.275, .3, -.064], [.33, .23, -.06], [BOX[0] - .03, .155, BOX[2]]])
+    }))
+    const flat = (at, turn, fn) => k => real(k, () => { posed(k, fn); lyingSeat(k, at, turn) }), H = [.04, .125, -1.36], A = [.66, .125, -1.02]
+    rig.add('turret', tur, flat(H, 0, yank({
+      who: 'd', coat: Object.assign(jacket43({ m: 'rubber', wrap: null, long: .95 }), { cloth: 'rubber' }), legsOf: boots(), clips: null, bottle: null, at: H, turn: 0, tip: 1.42, lean: .84, look: 0, nod: .02,
+      legs: [{ at: [.36, .07, -2.12], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.3, .07, -2.14], knee: [-1, -.1, .1], toe: [-.65, -.12, -1], up: [0, -1, 0] }],
+      arms: [{ at: [W.grips[0], W.grips[1], W.grips[2]], bar: [0, 1, 0], on: [.24, .05, -.86], r: 1.7 }, { at: [-W.grips[0], W.grips[1], W.grips[2]], bar: [0, 1, 0], on: [-.2, .05, -.88], r: 1.7 }],
+    })))
+    rig.add('body', tur, k => { flat(A, -.2, yank({
+      who: 'a', net: 'trim', coat: fieldJacket41(), at: A, turn: -.2, tip: 1.42, lean: .8, look: -.25, nod: .05,
+      legs: [{ at: [1.12, .07, -1.68], knee: [1, -.1, 0], toe: [.8, -.12, -1], up: [0, -1, 0] }, { at: [.72, .07, -1.82], knee: [-1, -.1, .1], toe: [-.5, -.12, -1], up: [0, -1, 0] }],
+      arms: [{ at: [.72, .06, -.36], bar: [-1, .1, .2], elbow: [1, -.4, -.4], r: 1.5 }, { at: [.185, .352, -.142], bar: [1, -.12, .1], on: [.42, .1, -.56], r: 1.7 }],
+    }))(k); real(k, () => { k.at(...BOX, () => caliber50Box(k, { open: true })); k.at(.98, 0, .02, () => caliber50Box(k), [0, .5, 0]) }) })
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
     return { tur }
   },

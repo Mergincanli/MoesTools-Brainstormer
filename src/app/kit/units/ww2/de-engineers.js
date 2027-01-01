@@ -1,6 +1,8 @@
-// German engineers: the pioneer of an assault party with the canvas bags and the pack of 1941. Also their bags, their pack, the long wire cutters and a coil of fuse, for whoever carries them.
+// German engineers: the pioneer of an assault party with the canvas bags and the pack of 1941, and the assault pioneer of 1944 with the StG 44 and an anti-tank mine. Also their bags, their pack, the long wire cutters, a coil of fuse and the mine, for whoever carries them.
 import { soldier, trousers, wraps, helmets, guns, grenades, hang, bag, sack, around, cm, BELT } from './people.js'
-import { SLUNG, carrySling, held, kit, pale, tiredFace, tunic } from './de-dress.js'
+import { SLUNG, carrySling, held, kit, magPouch, overHelmet, pale, rest, tiredFace, tunic } from './de-dress.js'
+import { MARSH } from './de-dress-special.js'
+import { coveredHelmet, smockOverBlouse } from './de-panzergrenadiers.js'
 
 export const models = {}
 const PI = Math.PI
@@ -76,6 +78,45 @@ models['de-inf-pioneer-mp40'] = {
       belt(k, S) { for (const s of [1, -1]) hang(k, S, BELT, around(S, BELT, s * .165), () => pioneerBag(k, { side: s, sticks: s < 0 ? 2 : 0 }), { off: .9 }) },
       chest: (k, S) => carrySling(k, S, { pose: HUNG, gun: BEFORE, bones: UPRIGHT, over: SLUNG.neck, a: [2.6, -1, 27], b: [2.4, 0, -8], w: 2.6 }),
       back: (k, S) => hang(k, S, 1.86, PI, () => { pioneerPack(k); k.at(-3.4, -21, 11.4, () => cableCoil(k), [0, 0, .1]) }, { off: 1.6 }),
+    } }),
+  }),
+}
+
+// ---------------------------------------------------------------- the assault pioneer of 1944
+/** The anti-tank mine of 1942 (Tellermine 42), 32 cm across, 10 high: a flat drum with a rounded shoulder, in its middle the ribbed pressure plate with the screw plug, a wire handle on its edge. In centimetres: the hand holds the handle at 0 (it runs along X), the mine hangs below, its plate looks along +Z. m: its paint, light: in the lighter tone of it, steel: the handle. */
+export const tellerMine = (k, { m = 'trim', steel = m, light = true } = {}) => (light ? pale : (q, f) => f())(k, () => {
+  k.at(0, -23.4, 0, () => {
+    k.lathe([[0, -4.4], [15.3, -4.4], [16.2, -3.9], [16.2, -2.7], [15.6, -2.3], [15.3, .4], [14.2, 2.5], [12.2, 3.7], [9.7, 4.3], [9.1, 4.2], [8.8, 3.3], [0, 3.3]], { axis: 'z', n: 24, m, soft: true, id: 41 })
+    k.lathe([[7.9, 3.2], [7.7, 4.3], [6.9, 4.9], [2.9, 5.3], [0, 5.3]], { axis: 'z', n: 20, m, id: 42 })
+    k.one(() => { for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * PI; k.at(Math.sin(a) * 4.9, Math.cos(a) * 4.9, 5.15, () => k.box(.8, 3.6, .7, { m, b: .2 }), [0, 0, -a]) } })
+    k.lathe([[2.7, 5.2], [2.6, 6.2], [1.5, 6.3], [1.4, 5.8], [0, 5.8]], { axis: 'z', n: 8, m, id: 43 })
+    // the lug of the second fuse on its edge, the eyes of the handle
+    k.at(-15.6, -3.4, -1, () => k.box(1.6, 3, 2.6, { m, b: .3 })); for (const q of [-1, 1]) k.at(q * 5.9, 15.6, -1.6, () => k.box(1.6, 2.4, 2.2, { m, b: .3 }))
+  })
+  k.tube([[-5.9, -7.4, -1.6], [-6.2, -3, -.8], [-5.6, -.5, 0], [-4.4, 0, 0], [4.4, 0, 0], [5.6, -.5, 0], [6.2, -3, -.8], [5.9, -7.4, -1.6]], .42, { m: steel, n: 6, step: 1 })
+})
+
+/** The small loops of cloth that hold leaves, sewn on a helmet cover: for the option more of coveredHelmet(). */
+export const leafLoops = (q, H, { m = 'main' } = {}) => q.one(() => { for (const [t, n, o] of [[.42, 5, .3], [.78, 7, .1]]) for (let i = 0; i < n; i++) { const a = (i + o) / n * 2 * PI, w = 1.5 / (13 * Math.max(.5, Math.sin(t * PI / 2))); overHelmet(q, H, [[a - w, t], [a + w, t]], 1.0, { m, d: .3, h: .35, seg: 1 }) } })
+
+// The assault pioneer of an armoured pioneer battalion, autumn 1944: the camouflage smock in marsh pattern over the field blouse, whose grey collar lies out over it, the cover of the helmet in the same cloth, field grey trousers over canvas gaiters. Three long pouches for the bent magazines in front at the left, the canvas bag of the pioneers with the gas mask and a charge on the right hip, their tall pack behind with the long wire cutters in the loops at its side, the folding spade. He goes forward in a low step: the StG 44 on its sling, the butt between arm and ribs, the right hand on its grip; in the left one an anti-tank mine by its handle.
+const LADEN = { place: [-1.44, .27, .85], rot: [.13, -.07, .06], right: [-.5, -.34, -.8], free: true }, HEAVY = { hip: [.54, 5.05], waist: 5.95, foot: [.72, 1.25, -1.05], bow: .14, chest: .36 }
+const LOW = held(guns.stg44, { bar: [-.01, .95, .31], back: [-.92, .27, .29] })
+models['de-inf-sturmpioneer-stg44'] = {
+  family: 'de-engineers', real: true,
+  paint: { main: '#a39b78', panel: '#4f5f3f', trim: '#94835a', frame: '#70432f', metal: '#37383a', rubber: '#6b7063', glow: '#b9a673', accent: '#d6a47f', ink: '#15120f', glass: '#ffffff' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: LADEN, bones: HEAVY, look: -.1,
+    left: { at: [1.92, -1.1, 1.35], rot: [0, -.25, 0], draw: k => cm(k, () => tellerMine(k)), grip: { at: [0, 0, 0], bar: [-.99, -.02, .12], back: [-.1, .69, .72], pole: [.38, -.19, -.9], thick: 1.2 }, swing: .05 },
+    gun: unslung(LOW), coat: smockOverBlouse({ pat: MARSH, wet: 'panel', lace: 'glow', long: 1.25 }), legs: trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+    head(k) { tiredFace(k, { who: 'b', beard: .9, tired: 1.1, moustache: false }); coveredHelmet(k, { pat: MARSH, more: leafLoops }) },
+    ...kit({ ammo: null, bag: false, bottle: false, tin: false, spade: 'folding', spadeAt: .33, bayonet: false, buckle: 'rubber', canvas: 'trim', lift: .7, extra: {
+      belt(k, S) {
+        rest(k, S, BELT, around(S, BELT, .15), () => magPouch(k, { m: 'trim', web: 'metal', of: 'stg44', s: 1 }), { w: 19, h: 24, off: .6, turn: .24 })
+        hang(k, S, BELT, around(S, BELT, -.24), () => pioneerBag(k, { side: -1, m: 'trim', web: 'glow' }), { off: .9 })
+      },
+      chest: (k, S) => carrySling(k, S, { pose: LADEN, gun: LOW, bones: HEAVY, over: [[1.7, -.95], [2.2, -1.25], [2.1, -2.3], [1.5, -2.5]], a: [2.4, -1, 24], b: [2.2, -2, -27], w: 3 }),
+      back: (k, S) => hang(k, S, 2.0, PI, () => { pioneerPack(k, { m: 'trim', web: 'glow' }); k.at(-14.2, -17, 6, () => wireCutters(k, { grip: 'glow', cap: 'metal' }), [0, 0, PI]); for (const y of [-13, -34]) k.at(-13.6, y, 6, () => k.box(7.6, 2.6, 5, { m: 'glow', b: .4 })) }, { off: 1.6 }),
     } }),
   }),
 }
