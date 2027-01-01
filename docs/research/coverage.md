@@ -6,12 +6,12 @@ What the research covers so far, and where it is thin. Every number is counted f
 
 ## TL;DR
 
-- **Units:** 210 from 18 games of 10 franchises. 13 games on the list have no units yet.
-- **Patterns:** 119, without the 3 that were merged or rejected. 98 of them are known from five or more franchises, and 1 from one only.
-- **Thinnest classes:** Naval (research only) (5 units), Drone / support (7 units) and Hovercraft (13 units).
+- **Units:** 307 from 19 games of 11 franchises. 12 games on the list have no units yet.
+- **Patterns:** 123, without the 3 that were merged or rejected. 100 of them are known from five or more franchises, and 1 from one only.
+- **Thinnest classes:** Naval (research only) (5 units), Drone / support (9 units) and Hovercraft (13 units).
 - **No tier:** 20 units. **No price:** 9 units.
-- **Rule breaks:** 88, on 63 units. These are real units that do something our rules call unusual.
-- **Vocabulary gaps:** 275 notes on 154 units. The most are on roles (72), body plans (34) and mobility types (31). In 211 of them the word lists have no such term; in the other 64 they have it, and the field rules chose another.
+- **Rule breaks:** 149, on 97 units. These are real units that do something our rules call unusual.
+- **Vocabulary gaps:** 354 notes on 205 units. The most are on roles (101), body plans (41) and mobility types (39). In 263 of them the word lists have no such term; in the other 91 they have it, and the field rules chose another.
 
 ## 1. Games by class
 
@@ -29,6 +29,7 @@ How many units of each class were researched in each game.
 | Command & Conquer: Generals | 3 | 3 |  |  | 2 | 1 |  | 9 |
 | Tempest Rising | 3 | 3 |  | 1 | 2 |  |  | 9 |
 | Iron Harvest | 4 | 1 | 4 |  |  |  |  | 9 |
+| Company of Heroes | 39 | 56 |  |  |  | 2 |  | 97 |
 | Supreme Commander |  |  | 4 |  | 2 |  | 4 | 10 |
 | Planetary Annihilation |  | 2 | 4 | 1 | 1 | 1 |  | 9 |
 | StarCraft II | 14 | 3 | 9 | 1 | 19 | 3 |  | 49 |
@@ -37,24 +38,25 @@ How many units of each class were researched in each game.
 | Warhammer 40,000: Dawn of War | 4 | 1 | 2 | 2 | 1 |  |  | 10 |
 | MechWarrior / BattleTech | 1 |  | 8 |  |  |  |  | 9 |
 | Universe at War: Earth Assault | 3 |  | 3 | 1 | 2 |  |  | 9 |
-| **All games** | **61** | **40** | **44** | **13** | **40** | **7** | **5** | **210** |
+| **All games** | **100** | **96** | **44** | **13** | **40** | **9** | **5** | **307** |
 
-No units yet: Command & Conquer: Tiberian Sun, Company of Heroes, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
+No units yet: Command & Conquer: Tiberian Sun, Company of Heroes 2, Company of Heroes 3, World in Conflict, Wargame, Broken Arrow, Warhammer 40,000: Dawn of War II, Battlefield, PlanetSide 2, Foxhole, WARDOGS and ARC Raiders.
 
 ## 2. Units per franchise
 
 | Franchise | Games with units | Units | Share |
 |---|---|---:|---:|
-| Command & Conquer | Command & Conquer: Red Alert, Command & Conquer: Red Alert 2, Command & Conquer: Red Alert 3, Command & Conquer (Tiberian Dawn), Command & Conquer 3: Tiberium Wars, Command & Conquer 4: Tiberian Twilight, Command & Conquer: Renegade and Command & Conquer: Generals | 78 | 37% |
-| StarCraft | StarCraft II | 49 | 23% |
-| Halo | Halo Wars and Halo Wars 2 | 18 | 9% |
-| Supreme Commander | Supreme Commander | 10 | 5% |
-| Warhammer 40,000 | Warhammer 40,000: Dawn of War | 10 | 5% |
-| BattleTech | MechWarrior / BattleTech | 9 | 4% |
-| Iron Harvest | Iron Harvest | 9 | 4% |
-| Planetary Annihilation | Planetary Annihilation | 9 | 4% |
-| Tempest Rising | Tempest Rising | 9 | 4% |
-| Universe at War | Universe at War: Earth Assault | 9 | 4% |
+| Company of Heroes | Company of Heroes | 97 | 32% |
+| Command & Conquer | Command & Conquer: Red Alert, Command & Conquer: Red Alert 2, Command & Conquer: Red Alert 3, Command & Conquer (Tiberian Dawn), Command & Conquer 3: Tiberium Wars, Command & Conquer 4: Tiberian Twilight, Command & Conquer: Renegade and Command & Conquer: Generals | 78 | 25% |
+| StarCraft | StarCraft II | 49 | 16% |
+| Halo | Halo Wars and Halo Wars 2 | 18 | 6% |
+| Supreme Commander | Supreme Commander | 10 | 3% |
+| Warhammer 40,000 | Warhammer 40,000: Dawn of War | 10 | 3% |
+| BattleTech | MechWarrior / BattleTech | 9 | 3% |
+| Iron Harvest | Iron Harvest | 9 | 3% |
+| Planetary Annihilation | Planetary Annihilation | 9 | 3% |
+| Tempest Rising | Tempest Rising | 9 | 3% |
+| Universe at War | Universe at War: Earth Assault | 9 | 3% |
 
 ## 3. Patterns per category
 
@@ -63,18 +65,18 @@ A unit counts once in a category, however many of its patterns it uses.
 
 | Category | Patterns | Also in | Units that use one |
 |---|---:|---:|---:|
-| Support | 22 | 19 | 42 |
-| Weapon behaviour | 16 | 12 | 46 |
-| Control | 14 | 10 | 26 |
-| Defence | 14 | 12 | 28 |
-| Conversion | 8 | 4 | 15 |
-| Mobility | 8 | 9 | 45 |
-| Area | 7 | 9 | 29 |
-| Summon | 7 | 3 | 24 |
-| Stealth and deception | 6 | 2 | 27 |
-| Transport and garrison | 6 | 2 | 26 |
-| Mode change | 4 | 6 | 37 |
-| Progression | 4 | 3 | 43 |
+| Support | 22 | 20 | 67 |
+| Weapon behaviour | 17 | 13 | 69 |
+| Control | 14 | 10 | 35 |
+| Defence | 14 | 12 | 39 |
+| Area | 10 | 10 | 65 |
+| Conversion | 8 | 4 | 16 |
+| Mobility | 8 | 9 | 52 |
+| Summon | 7 | 3 | 36 |
+| Stealth and deception | 6 | 2 | 50 |
+| Transport and garrison | 6 | 2 | 32 |
+| Mode change | 4 | 6 | 65 |
+| Progression | 4 | 3 | 83 |
 | Infiltration | 3 | 2 | 14 |
 
 In the registry without a pattern file: Fire countermeasures (`fire-countermeasures`). No researched unit needs it yet, so it is not counted.
@@ -86,89 +88,92 @@ games that the pattern file names as examples, so it says how far the idea has s
 
 | Franchises | Patterns, researched | Patterns, known |
 |---:|---:|---:|
-| 1 | 56 | 1 |
+| 1 | 51 | 1 |
 | 2 | 24 | 2 |
-| 3 | 14 | 6 |
-| 4 | 9 | 12 |
-| 5 | 11 | 25 |
-| 6 | 3 | 21 |
-| 7 | 1 | 15 |
-| 8 | 1 | 11 |
-| 9 |  | 9 |
-| 10 |  | 7 |
-| 11 |  | 5 |
+| 3 | 19 | 6 |
+| 4 | 8 | 14 |
+| 5 | 8 | 24 |
+| 6 | 8 | 24 |
+| 7 | 4 | 14 |
+| 8 |  | 8 |
+| 9 | 1 | 10 |
+| 10 |  | 9 |
+| 11 |  | 6 |
 | 12 |  | 1 |
-| 13 |  | 1 |
-| 14 |  | 2 |
+| 14 |  | 3 |
 | 17 |  | 1 |
 
-56 patterns rest on units of one franchise. Each pattern, the most widespread first:
+51 patterns rest on units of one franchise. Each pattern, the most widespread first:
 
 | Pattern | Category | Units | Researched | Known |
 |---|---|---:|---:|---:|
-| Deploy a turret (`deploy-turret`) | Summon | 6 | 5 | 17 |
-| Repair and heal allies (`repair-allies`) | Support | 15 | 8 | 14 |
+| Deploy a turret (`deploy-turret`) | Summon | 11 | 6 | 17 |
+| Repair and heal allies (`repair-allies`) | Support | 24 | 9 | 14 |
+| Cloak (`cloak`) | Stealth and deception | 33 | 6 | 14 |
 | Launch drones (`launch-drones`) | Summon | 8 | 4 | 14 |
-| Cloak (`cloak`) | Stealth and deception | 17 | 5 | 13 |
-| Build cover (`build-cover`) | Area | 4 | 4 | 12 |
+| Build cover (`build-cover`) | Area | 17 | 5 | 12 |
+| Fire a power shot (`fire-power-shot`) | Weapon behaviour | 13 | 7 | 11 |
 | Garrison or transport (`carry-passengers`) | Transport and garrison | 12 | 7 | 11 |
-| Dash (`dash`) | Mobility | 7 | 4 | 11 |
+| Dash (`dash`) | Mobility | 12 | 5 | 11 |
+| Heal yourself (`heal-self`) | Defence | 13 | 3 | 11 |
 | Strike back when hit (`retaliate-on-hit`) | Defence | 4 | 3 | 11 |
 | Set up the big hit (`freeze-and-shatter`) | Control | 2 | 2 | 11 |
-| Heal yourself (`heal-self`) | Defence | 2 | 2 | 11 |
-| Fire a power shot (`fire-power-shot`) | Weapon behaviour | 8 | 6 | 10 |
-| Upgrade in the field (`upgrade-in-field`) | Progression | 41 | 5 | 10 |
-| Produce a unit in the field (`produce-unit-in-field`) | Summon | 5 | 5 | 10 |
+| Execute one kind of target (`execute-target`) | Weapon behaviour | 7 | 7 | 10 |
+| Upgrade in the field (`upgrade-in-field`) | Progression | 71 | 6 | 10 |
+| Produce a unit in the field (`produce-unit-in-field`) | Summon | 10 | 6 | 10 |
+| Reinforce a squad (`reinforce-squad`) | Summon | 10 | 4 | 10 |
+| Gather resources (`gather-resources`) | Support | 6 | 4 | 10 |
 | Become invulnerable (`become-invulnerable`) | Defence | 4 | 4 | 10 |
 | Take control (`mind-control`) | Conversion | 4 | 4 | 10 |
+| Resupply allies (`resupply-allies`) | Support | 4 | 3 | 10 |
 | Build linked exits (`build-linked-exits`) | Transport and garrison | 3 | 3 | 10 |
-| Reinforce a squad (`reinforce-squad`) | Summon | 3 | 3 | 10 |
-| Bombard an area (`bombard-area`) | Area | 9 | 6 | 9 |
-| Execute one kind of target (`execute-target`) | Weapon behaviour | 6 | 6 | 9 |
+| Bombard an area (`bombard-area`) | Area | 24 | 7 | 9 |
+| Overclock yourself (`overclock-self`) | Mode change | 19 | 6 | 9 |
+| Rally allies (`rally-allies`) | Support | 16 | 6 | 9 |
+| Disable a machine (`disable-machine`) | Control | 10 | 6 | 9 |
+| Leave a hazard zone (`leave-hazard-zone`) | Area | 14 | 5 | 9 |
 | Leap (`leap`) | Mobility | 13 | 5 | 9 |
-| Rally allies (`rally-allies`) | Support | 10 | 5 | 9 |
-| Leave a hazard zone (`leave-hazard-zone`) | Area | 8 | 4 | 9 |
-| Gather resources (`gather-resources`) | Support | 5 | 3 | 9 |
-| Resupply allies (`resupply-allies`) | Support | 3 | 2 | 9 |
+| Drop in from above (`drop-in-from-above`) | Mobility | 4 | 3 | 9 |
+| Host a spawn point (`host-spawn-point`) | Transport and garrison | 3 | 3 | 9 |
 | Leech the weapon of what you destroy (`leech-weapon-on-kill`) | Conversion | 3 | 1 | 9 |
 | The unit that must not die (`lose-match-on-death`) | Support | 1 | 1 | 9 |
-| Overclock yourself (`overclock-self`) | Mode change | 8 | 5 | 8 |
-| Disable a machine (`disable-machine`) | Control | 6 | 5 | 8 |
+| Lay mines (`lay-mines`) | Area | 19 | 4 | 8 |
 | Burrow or submerge (`burrow`) | Mobility | 12 | 3 | 8 |
-| Lay mines (`lay-mines`) | Area | 8 | 3 | 8 |
+| Earn income while you live (`earn-while-active`) | Support | 6 | 3 | 8 |
 | Shoot down shots aimed at allies (`intercept-for-allies`) | Defence | 4 | 3 | 8 |
 | Jam sensors (`jam-sensors`) | Stealth and deception | 3 | 3 | 8 |
 | Ride on a teammate's unit (`ride-on-ally`) | Transport and garrison | 3 | 3 | 8 |
-| Drop in from above (`drop-in-from-above`) | Mobility | 2 | 2 | 8 |
-| Host a spawn point (`host-spawn-point`) | Transport and garrison | 2 | 2 | 8 |
+| Earn veterancy (`earn-veterancy`) | Progression | 12 | 2 | 8 |
 | Draw fire (`draw-fire`) | Defence | 1 | 1 | 8 |
-| Earn veterancy (`earn-veterancy`) | Progression | 1 | 1 | 8 |
-| Self-destruct (`self-destruct`) | Weapon behaviour | 5 | 5 | 7 |
-| Deploy into siege mode (`deploy-siege-mode`) | Mode change | 14 | 4 | 7 |
-| Throw an explosive (`throw-explosive`) | Weapon behaviour | 6 | 4 | 7 |
+| Self-destruct (`self-destruct`) | Weapon behaviour | 7 | 6 | 7 |
+| Deploy into siege mode (`deploy-siege-mode`) | Mode change | 33 | 5 | 7 |
+| Throw an explosive (`throw-explosive`) | Weapon behaviour | 20 | 5 | 7 |
+| Lay smoke (`lay-smoke`) | Stealth and deception | 13 | 3 | 7 |
+| A weapon that changes with the passenger (`passenger-sets-weapon`) | Transport and garrison | 11 | 3 | 7 |
 | Teleport (`teleport`) | Mobility | 8 | 3 | 7 |
 | Slam the ground (`ground-slam`) | Weapon behaviour | 3 | 3 | 7 |
 | Infest a vehicle (`infest-vehicle`) | Infiltration | 3 | 3 | 7 |
-| A weapon that changes with the passenger (`passenger-sets-weapon`) | Transport and garrison | 6 | 2 | 7 |
-| Earn income while you live (`earn-while-active`) | Support | 3 | 2 | 7 |
 | Depend on a relay (`depend-on-relay`) | Support | 2 | 2 | 7 |
-| Lay smoke (`lay-smoke`) | Stealth and deception | 2 | 2 | 7 |
+| Mark a target (`mark-target`) | Support | 2 | 2 | 7 |
 | Burn energy (`burn-energy`) | Control | 2 | 1 | 7 |
 | Command a companion (`command-companion`) | Summon | 2 | 1 | 7 |
 | Drain health (`drain-health`) | Conversion | 1 | 1 | 7 |
-| Mark a target (`mark-target`) | Support | 1 | 1 | 7 |
 | Prime, then set it off (`prime-and-detonate`) | Area | 1 | 1 | 7 |
 | Transform between two forms (`transform`) | Mode change | 13 | 5 | 6 |
 | Switch weapon mode (`switch-weapon-mode`) | Weapon behaviour | 7 | 5 | 6 |
+| Build a structure (`build-structure`) | Support | 10 | 4 | 6 |
 | Pull a target (`pull-target`) | Control | 5 | 4 | 6 |
+| Reveal an area (`reveal-area`) | Support | 7 | 3 | 6 |
+| Steer a delayed blast (`steer-delayed-blast`) | Weapon behaviour | 3 | 3 | 6 |
+| Raise the team's unit cap (`raise-team-cap`) | Support | 5 | 2 | 6 |
+| Unpack into a base (`unpack-into-base`) | Support | 4 | 2 | 6 |
 | Strip effects (`strip-effects`) | Support | 3 | 2 | 6 |
 | Raise from remains (`raise-from-remains`) | Summon | 2 | 2 | 6 |
 | A shield that absorbs damage (`raise-shield`) | Defence | 2 | 2 | 6 |
-| Reveal an area (`reveal-area`) | Support | 2 | 2 | 6 |
 | Rise again (`rise-again`) | Defence | 2 | 2 | 6 |
+| Spot for artillery (`spot-for-artillery`) | Support | 2 | 2 | 6 |
 | Spread an infection (`spread-infection`) | Weapon behaviour | 2 | 2 | 6 |
-| Steer a delayed blast (`steer-delayed-blast`) | Weapon behaviour | 2 | 2 | 6 |
-| Raise the team's unit cap (`raise-team-cap`) | Support | 2 | 1 | 6 |
+| Clear obstacles (`clear-obstacles`) | Area | 6 | 1 | 6 |
 | Spread favoured ground (`spread-favoured-ground`) | Support | 2 | 1 | 6 |
 | Block abilities (`block-abilities`) | Control | 1 | 1 | 6 |
 | Crush to reload (`crush-to-reload`) | Conversion | 1 | 1 | 6 |
@@ -178,18 +183,17 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Rage when wounded (`rage-when-wounded`) | Weapon behaviour | 1 | 1 | 6 |
 | Shed weapons for speed (`shed-weapons-for-speed`) | Weapon behaviour | 1 | 1 | 6 |
 | Steer a beam from orbit (`steer-orbital-beam`) | Area | 1 | 1 | 6 |
-| Unpack into a base (`unpack-into-base`) | Support | 1 | 1 | 6 |
 | Capture or sabotage a structure (`capture-structure`) | Infiltration | 7 | 3 | 5 |
-| Build a structure (`build-structure`) | Support | 3 | 3 | 5 |
+| Generate income in place (`generate-income`) | Support | 6 | 2 | 5 |
 | Disguise (`disguise`) | Stealth and deception | 3 | 2 | 5 |
+| Recover a wreck (`recover-wreck`) | Conversion | 3 | 2 | 5 |
+| Boost a production building (`boost-production`) | Support | 2 | 2 | 5 |
 | Deal damage as a share of health (`deal-percent-damage`) | Weapon behaviour | 2 | 2 | 5 |
 | Live on a clock (`live-on-a-clock`) | Defence | 2 | 2 | 5 |
 | Lock in stasis (`lock-in-stasis`) | Control | 2 | 2 | 5 |
 | Sap enemy fire (`sap-enemy-fire`) | Control | 2 | 2 | 5 |
 | Convert the fallen (`convert-on-kill`) | Conversion | 2 | 1 | 5 |
-| Recover a wreck (`recover-wreck`) | Conversion | 2 | 1 | 5 |
 | Bond with one partner (`bond-with-partner`) | Support | 1 | 1 | 5 |
-| Boost a production building (`boost-production`) | Support | 1 | 1 | 5 |
 | Borrow enemy sight (`borrow-enemy-sight`) | Support | 1 | 1 | 5 |
 | Brace (`brace`) | Defence | 1 | 1 | 5 |
 | Chain leap (`chain-leap`) | Mobility | 1 | 1 | 5 |
@@ -201,21 +205,22 @@ games that the pattern file names as examples, so it says how far the idea has s
 | Sacrifice for allies (`sacrifice-for-allies`) | Support | 1 | 1 | 5 |
 | Shrug off control (`shrug-off-control`) | Defence | 1 | 1 | 5 |
 | Spawn a decoy (`spawn-decoy`) | Stealth and deception | 1 | 1 | 5 |
-| Spot for artillery (`spot-for-artillery`) | Support | 1 | 1 | 5 |
 | Tether your guns to a target (`tether-to-target`) | Weapon behaviour | 1 | 1 | 5 |
 | Web between allies (`web-between-allies`) | Area | 1 | 1 | 5 |
+| Suppress with fire (`suppress-with-fire`) | Control | 6 | 2 | 4 |
+| Deny an income point (`deny-income-point`) | Area | 3 | 1 | 4 |
+| Cover an area with fire (`cover-area-with-fire`) | Area | 2 | 1 | 4 |
 | Fortify on death (`fortify-on-death`) | Defence | 2 | 1 | 4 |
 | Merge two units into one (`merge-into-unit`) | Mode change | 2 | 1 | 4 |
 | Relay a shot off an ally (`relay-off-ally`) | Weapon behaviour | 2 | 1 | 4 |
+| Return artillery fire (`return-artillery-fire`) | Weapon behaviour | 2 | 1 | 4 |
 | Unleash on death (`unleash-on-death`) | Summon | 2 | 1 | 4 |
 | Confuse enemies (`confuse-enemies`) | Control | 1 | 1 | 4 |
 | Crawl on after death (`crawl-on-after-death`) | Defence | 1 | 1 | 4 |
 | Fire twice and risk a jam (`double-tap-jam`) | Weapon behaviour | 1 | 1 | 4 |
 | Expose the core (`expose-core`) | Defence | 1 | 1 | 4 |
-| Generate income in place (`generate-income`) | Support | 1 | 1 | 4 |
 | Rewind yourself (`rewind-self`) | Defence | 1 | 1 | 4 |
 | Shrink a target (`shrink-target`) | Control | 1 | 1 | 4 |
-| Suppress with fire (`suppress-with-fire`) | Control | 1 | 1 | 4 |
 | Dampen missile fire (`dampen-missile-fire`) | Control | 2 | 2 | 3 |
 | Join an ally's crew (`join-ally-crew`) | Transport and garrison | 2 | 2 | 3 |
 | Call a ceasefire (`call-ceasefire`) | Control | 1 | 1 | 3 |
@@ -243,27 +248,33 @@ many units break may be too strict.
 
 | What the unit has | Units | Which |
 |---|---:|---|
-| Disabler / control (roles) without any of these: weapon-trait "Stun", weapon-trait "Root / pin", weapon-trait "Silence / disarm", weapon-trait "Slow", damage "Cryo", damage "EMP", category "Control", pattern "Take control" | 7 | Talos (Warhammer 40,000: Dawn of War), Harlequin (Warhammer 40,000: Dawn of War), Kroot Carnivores (Warhammer 40,000: Dawn of War), Jerome-092 (Halo Wars 2), Colossus (Halo Wars 2), Sickle (Command & Conquer: Red Alert 3), Mothership (StarCraft II) |
+| Wreck (on death): excluded.classes infantry | 16 | 17 Pounder AT Gun (Company of Heroes), 25 Pounder Gun Howitzer (Company of Heroes), Bofors 40mm Cannon (Company of Heroes), HMG Commandos (Company of Heroes), Mortar Commandos (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Panzer Elite), Flakvierling 38 20mm AA (Company of Heroes), Heavy Machine Gun Team (Company of Heroes), M1 57mm Anti Tank Gun (Company of Heroes), M2 105mm Howitzer (Company of Heroes), Mortar Team (Company of Heroes), 150mm Nebelwerfer Rocket Battery (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Wehrmacht), Gr. 34 8cm Mortar Team (Company of Heroes), MG42 Heavy Machine Gun Team (Company of Heroes), Pak 38 50mm Anti Tank Gun (Company of Heroes) |
+| Wreck (on death): excluded.nature organic | 16 | 17 Pounder AT Gun (Company of Heroes), 25 Pounder Gun Howitzer (Company of Heroes), Bofors 40mm Cannon (Company of Heroes), HMG Commandos (Company of Heroes), Mortar Commandos (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Panzer Elite), Flakvierling 38 20mm AA (Company of Heroes), Heavy Machine Gun Team (Company of Heroes), M1 57mm Anti Tank Gun (Company of Heroes), M2 105mm Howitzer (Company of Heroes), Mortar Team (Company of Heroes), 150mm Nebelwerfer Rocket Battery (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Wehrmacht), Gr. 34 8cm Mortar Team (Company of Heroes), MG42 Heavy Machine Gun Team (Company of Heroes), Pak 38 50mm Anti Tank Gun (Company of Heroes) |
+| On foot (mobility types) with Very slow (speed bands) | 11 | Saboteur (Command & Conquer 3: Tiberium Wars), 17 Pounder AT Gun (Company of Heroes), 25 Pounder Gun Howitzer (Company of Heroes), Bofors 40mm Cannon (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Panzer Elite), Flakvierling 38 20mm AA (Company of Heroes), M2 105mm Howitzer (Company of Heroes), 88mm Flak 36 AT/AA (Company of Heroes, Wehrmacht), William Mason (Iron Harvest), Elemental (MechWarrior / BattleTech), Queen (StarCraft II) |
+| Disabler / control (roles) without any of these: weapon-trait "Stun", weapon-trait "Root / pin", weapon-trait "Silence / disarm", weapon-trait "Slow", damage "Cryo", damage "EMP", category "Control", pattern "Take control" | 9 | Knight's Cross Holders (Company of Heroes), Officer (Company of Heroes), Talos (Warhammer 40,000: Dawn of War), Harlequin (Warhammer 40,000: Dawn of War), Kroot Carnivores (Warhammer 40,000: Dawn of War), Jerome-092 (Halo Wars 2), Colossus (Halo Wars 2), Sickle (Command & Conquer: Red Alert 3), Mothership (StarCraft II) |
+| Anti-armour (roles) without any of these: damage "Armour-piercing", damage "Energy", damage "Electric", damage "EMP", pattern "Infest a vehicle" | 7 | Fallschirmjäger Squad (Company of Heroes), Infantry Halftrack (Company of Heroes), Heavy Machine Gun Team (Company of Heroes), Sherman Calliope (Company of Heroes), Knight's Cross Holders (Company of Heroes), Battle Bus (Command & Conquer: Generals), Engineers (Iron Harvest) |
+| Artillery / siege (roles) without any of these: delivery "Lobbed", delivery "Drop", range "Long" or more | 7 | Hotchkiss Light Tank (Company of Heroes), Sherman Calliope (Company of Heroes), 150mm Nebelwerfer Rocket Battery (Company of Heroes), Sdkfz 251 Halftrack (Company of Heroes), M.A.D. Tank (Command & Conquer: Red Alert), Ravager (StarCraft II), Swarm Host (StarCraft II) |
 | Unique (availability) below T2 | 6 | Jerome-092 (Halo Wars 2), Kinsano's Cyclops (Halo Wars 2), Hunter Captain (Halo Wars 2), Anna Kos (Iron Harvest), Olga Morozova (Iron Harvest), Commander (Planetary Annihilation) |
-| On foot (mobility types) with Very slow (speed bands) | 4 | Saboteur (Command & Conquer 3: Tiberium Wars), William Mason (Iron Harvest), Elemental (MechWarrior / BattleTech), Queen (StarCraft II) |
-| Artillery / siege (roles) without any of these: delivery "Lobbed", delivery "Drop", range "Long" or more | 3 | M.A.D. Tank (Command & Conquer: Red Alert), Ravager (StarCraft II), Swarm Host (StarCraft II) |
+| Fixed-gun hull (body plans) with Free aim (aim / mount) | 4 | Priest Self-Propelled Artillery (Company of Heroes), Hetzer (Company of Heroes), Jagdpanther (Company of Heroes), Flame Tank (Command & Conquer: Renegade) |
 | Cannon (weapon families) with Kinetic (damage types) | 3 | Technical (Command & Conquer: Generals), Hatchetman HCT-3F (MechWarrior / BattleTech), Atlas AS7-D (MechWarrior / BattleTech) |
+| Penetration check (armour models) with Light (armour classes) | 3 | Armor Command Truck (Company of Heroes), Field Support Truck (Company of Heroes), Headquarters Command Truck (Company of Heroes) |
 | Rotorcraft (body plans) with Huge (sizes) | 3 | Battlecruiser (StarCraft II), Tempest (StarCraft II), Carrier (StarCraft II) |
 | Sniper (weapon families) with Structures (target types) | 3 | Jarmen Kell (Command & Conquer: Generals), Anna Kos (Iron Harvest), Havoc (Command & Conquer: Renegade) |
-| Anti-armour (roles) without any of these: damage "Armour-piercing", damage "Energy", damage "Electric", damage "EMP", pattern "Infest a vehicle" | 2 | Battle Bus (Command & Conquer: Generals), Engineers (Iron Harvest) |
+| Cannon (weapon families) with Lobbed (weapon delivery) | 2 | PIAT Commandos (Company of Heroes), Sappers (Company of Heroes) |
 | Creature (body plans) with Hover (mobility types) | 2 | Talos (Warhammer 40,000: Dawn of War), Archon (StarCraft II) |
 | Disc (body plans) with Huge (sizes) | 2 | Mothership (StarCraft II), Vimana (Tempest Rising) |
 | Huge (sizes) below T3 | 2 | Kaiju (Planetary Annihilation), Habitat Walker (Universe at War: Earth Assault) |
 | Humanoid (body plans) with Auto-target (aim / mount) | 2 | Anna Kos (Iron Harvest), Drone Operator (Tempest Rising) |
 | Melee weapon (weapon families) with Kinetic (damage types) | 2 | Buzzers (Command & Conquer 3: Tiberium Wars), Enlightened (Tempest Rising) |
+| Open mount (body plans) with Body aim (aim / mount) | 2 | Bren Carrier (Company of Heroes), Prophet of Regret (Halo Wars) |
 | Stun (weapon traits) below T2 | 2 | Anna Kos (Iron Harvest), Multigunner IFV (Command & Conquer: Red Alert 3) |
 | Torpedoes (weapon families) on the class Walker / mech | 2 | Commander (Planetary Annihilation), Monkeylord (Supreme Commander) |
 | Unarmoured (armour classes) with Medium (sizes) | 2 | Hydralisk (StarCraft II), Mutalisk (StarCraft II) |
+| Zonal damage (armour models): excluded.sizes tiny | 2 | Goliath Tracked Mine (Company of Heroes), Goliath (Company of Heroes) |
 | Anti-air (roles) without any of these: target "High air" | 1 | Viper (StarCraft II) |
 | Creature (body plans) on the class Hovercraft | 1 | Talos (Warhammer 40,000: Dawn of War) |
 | Creature (body plans) with Auto-target (aim / mount) | 1 | Brood Lord (StarCraft II) |
 | Drone launcher (weapon families) with Armour-piercing (damage types) | 1 | Drone Operator (Tempest Rising) |
-| Fixed-gun hull (body plans) with Free aim (aim / mount) | 1 | Flame Tank (Command & Conquer: Renegade) |
 | Heavy (armour classes) with Small (sizes) | 1 | Hunter Captain (Halo Wars 2) |
 | Hover (mobility types) on the class Walker / mech | 1 | Archon (StarCraft II) |
 | Hover (mobility types) with Slow (speed bands) | 1 | Devourer Tank (Command & Conquer 3: Tiberium Wars) |
@@ -285,7 +296,6 @@ many units break may be too strict.
 | Multi-turret giant (body plans) on the class Hovercraft | 1 | Kaiju (Planetary Annihilation) |
 | Multi-turret giant (body plans) with Hover (mobility types) | 1 | Kaiju (Planetary Annihilation) |
 | On foot (mobility types) with Very fast (speed bands) | 1 | Chrono Legionnaire (Command & Conquer: Red Alert 2) |
-| Open mount (body plans) with Body aim (aim / mount) | 1 | Prophet of Regret (Halo Wars) |
 | Pilot eject (on death) on the class Infantry | 1 | William Mason (Iron Harvest) |
 | Raider / flanker (roles) without any of these: speed "Fast" or more, pattern "Cloak", pattern "Teleport", target "Low air", target "High air" | 1 | Zergling (StarCraft II) |
 | Railgun / gauss (weapon families) with Energy (damage types) | 1 | Raveshaw (Command & Conquer: Renegade) |
@@ -309,23 +319,25 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Where | Notes | No such term | Another term won |
 |---|---:|---:|---:|
-| Roles | 72 | 14 | 58 |
-| Body plans | 34 | 34 |  |
-| Mobility types | 31 | 31 |  |
+| Roles | 101 | 16 | 85 |
+| Body plans | 41 | 41 |  |
+| Mobility types | 39 | 39 |  |
 | Damage types | 13 | 9 | 4 |
-| Mechanics without a pattern of their own | 26 | 26 |  |
+| Mechanics without a pattern of their own | 30 | 30 |  |
 | Weapon families | 10 | 10 |  |
-| Weapon traits | 12 | 12 |  |
-| Unit classes | 4 | 4 |  |
+| Weapon traits | 15 | 15 |  |
+| Unit classes | 7 | 7 |  |
 | What happens on death | 6 | 6 |  |
-| Armour models and classes | 7 | 6 | 1 |
-| Everything else | 60 | 59 | 1 |
+| Armour models and classes | 10 | 9 | 1 |
+| Everything else | 82 | 81 | 1 |
 
 ### Roles
 
 | Unit | Got | Wanted |
 |---|---|---|
 | Black Hand (Command & Conquer 4: Tiberian Twilight) | Frontline assault, Anti-infantry, Area denial | an anti-structure (base-breaking) role |
+| Goliath Tracked Mine (Company of Heroes) | Anti-infantry | anti-armour or a suicide-charge role |
+| Goliath (Company of Heroes) | Anti-infantry | anti-armour or a suicide-charge role |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | Frontline assault | a role for a building breaker that fights up close |
 | Scarab (Halo Wars 2) | Anti-infantry, Anti-armour, Anti-air | an anti-structure role |
 | Kinsano's Cyclops (Halo Wars 2) | Anti-infantry, Frontline assault, Area denial | an anti-structure (anti-building) role |
@@ -343,6 +355,33 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Zone Shatterer (Command & Conquer 3: Tiberium Wars) | Anti-infantry | Anti-armour *(another term won)* |
 | Spartan (Command & Conquer 4: Tiberian Twilight) | Anti-armour, Frontline assault | Area denial *(another term won)* |
 | Spider Tank (Command & Conquer 4: Tiberian Twilight) | Anti-armour | Raider / flanker *(another term won)* |
+| Armor Command Truck (Company of Heroes) | Logistics | Support *(another term won)* |
+| Bren Carrier (Company of Heroes) | Frontline assault | Transport *(another term won)* |
+| Churchill AVRE (Company of Heroes) | Frontline assault | Artillery / siege *(another term won)* |
+| Field Support Truck (Company of Heroes) | Logistics | Support *(another term won)* |
+| Headquarters Command Truck (Company of Heroes) | Logistics | Support *(another term won)* |
+| HMG Commandos (Company of Heroes) | Raider / flanker | Anti-infantry *(another term won)* |
+| Tetrarch Tank (Company of Heroes) | Frontline assault | Raider / flanker *(another term won)* |
+| Armored Car (Company of Heroes) | Anti-infantry, Anti-air | Anti-armour *(another term won)* |
+| Assault Grenadier Heavy Infantry (Company of Heroes) | Support, Engineer / builder | Anti-infantry *(another term won)* |
+| Fallschirmjäger Squad (Company of Heroes) | Raider / flanker | Infiltrator / saboteur *(another term won)* |
+| Fallschirmjäger Squad (Company of Heroes) | Anti-armour, Area denial | Anti-infantry *(another term won)* |
+| Flakvierling 38 20mm AA (Company of Heroes) | Anti-air, Anti-infantry | Anti-armour *(another term won)* |
+| Infantry Halftrack (Company of Heroes) | Transport | Support *(another term won)* |
+| Jagdpanther (Company of Heroes) | Frontline assault | Anti-armour *(another term won)* |
+| Panther (Company of Heroes, Panzer Elite) | Frontline assault | Anti-armour *(another term won)* |
+| Tank Buster Heavy Infantry (Company of Heroes) | Frontline assault | Anti-armour *(another term won)* |
+| Tank Buster Heavy Infantry (Company of Heroes) | Support, Engineer / builder | Anti-armour *(another term won)* |
+| Heavy Machine Gun Team (Company of Heroes) | Anti-armour | Disabler / control *(another term won)* |
+| M3 Halftrack (Company of Heroes) | Transport, Anti-infantry, Anti-air | Support *(another term won)* |
+| Sniper (Company of Heroes, United States Army) | Raider / flanker | Marksman / overwatch *(another term won)* |
+| Geschützwagen (Company of Heroes) | Frontline assault | Anti-armour *(another term won)* |
+| MG42 Heavy Machine Gun Team (Company of Heroes) | Anti-infantry | Disabler / control *(another term won)* |
+| Officer (Company of Heroes) | Frontline assault | Artillery / siege *(another term won)* |
+| Officer (Company of Heroes) | Frontline assault | Disabler / control *(another term won)* |
+| Ostwind Flakpanzer (Company of Heroes) | Anti-air | Anti-infantry *(another term won)* |
+| Sniper (Company of Heroes, Wehrmacht) | Raider / flanker | Marksman / overwatch *(another term won)* |
+| Tiger Tank "205" (Company of Heroes) | Frontline assault | Anti-armour *(another term won)* |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | Frontline assault | Anti-armour *(another term won)* |
 | Tomb Spyder (Warhammer 40,000: Dawn of War) | anti-infantry, with anti-air and engineer | Support *(another term won)* |
 | Squiggoth (Warhammer 40,000: Dawn of War) | Transport | Artillery / siege *(another term won)* |
@@ -406,6 +445,13 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | Troop carrier | an enclosed utility or cargo hull with no troop compartment |
 | Buzzers (Command & Conquer 3: Tiberium Wars) | Creature | a swarm body plan |
 | Scorpion Tank (Command & Conquer 4: Tiberian Twilight) | Hull with turret | a tail-mounted gun on a tracked hull with grappling arms |
+| Armor Command Truck (Company of Heroes) | Troop carrier | box-bodied lorry |
+| Field Support Truck (Company of Heroes) | Troop carrier | box-bodied lorry |
+| Headquarters Command Truck (Company of Heroes) | Troop carrier | box-bodied lorry |
+| Kangaroo Carrier (Company of Heroes) | Troop carrier | The compartment is open on top and some riders lean out to fire, which sits between a closed troop carrier and an open mount. |
+| Kettenkrad (Company of Heroes) | Open mount | unarmed motorbike |
+| Munitions Halftrack (Company of Heroes) | Troop carrier | supply truck |
+| Schwimmwagen Type 128 (Company of Heroes) | Open mount | open unarmed car |
 | Talos (Warhammer 40,000: Dawn of War) | Creature | a floating war engine with claws and a tail |
 | Tomb Spyder (Warhammer 40,000: Dawn of War) | Spider frame | a floating construct with hanging limbs |
 | Ghost (Halo Wars) | Fixed-gun hull | open bike frame with fixed guns |
@@ -443,6 +489,14 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 |---|---|---|
 | Buzzers (Command & Conquer 3: Tiberium Wars) | On foot | a low floating swarm that moves like infantry |
 | Zone Shatterer (Command & Conquer 3: Tiberium Wars) | Hover | a hover drive that stays on land |
+| Funkwagen 'Vampire' Halftrack (Company of Heroes) | Tracks | half-track |
+| Infantry Halftrack (Company of Heroes) | Tracks | half-track |
+| Kettenkrad (Company of Heroes) | Tracks | half-track |
+| Light AT Halftrack (Company of Heroes) | Tracks | half-track |
+| Mortar Halftrack (Company of Heroes) | Tracks | half-track |
+| Munitions Halftrack (Company of Heroes) | Tracks | half-track |
+| M3 Halftrack (Company of Heroes) | Tracks | half-track |
+| Sdkfz 251 Halftrack (Company of Heroes) | Tracks | half-track |
 | SHM-68 "Nakovalnya" (Iron Harvest) | Wheels | a wheel-and-leg drive: big wheels shoved along by small legs |
 | Phoenix Hawk LAM PHX-HK2 (MechWarrior / BattleTech) | Hovering flight | low flight in ground effect |
 | Icarus (Planetary Annihilation) | Hovering flight | a single air layer for games that do not split fliers |
@@ -500,6 +554,10 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Devourer Tank (Command & Conquer 3: Tiberium Wars) | overclock-self | charge the weapon from a resource field |
 | Refractor (Command & Conquer 4: Tiberian Twilight) | retaliate-on-hit | a reflect pattern at any range: a held front shield that turns shots back while the unit does not fire |
 | Engineer (Command & Conquer 4: Tiberian Twilight) | no pattern | a clear-mines pattern: find and destroy or defuse enemy mines |
+| Captain (Company of Heroes) | host-spawn-point | retreat-point |
+| Funkwagen 'Vampire' Halftrack (Company of Heroes) | generate-income | siphon-enemy-income |
+| Scout Car (Company of Heroes) | deploy-siege-mode, generate-income, suppress-with-fire, upgrade-in-field | lock-resource-point |
+| Officer (Company of Heroes) | none | force an enemy to retreat |
 | Bloodthirster (Warhammer 40,000: Dawn of War) | empty | arrive-by-sacrifice |
 | Talos (Warhammer 40,000: Dawn of War) | ground-slam | a random burst of blasts all round |
 | Hunter (Halo Wars) | upgrade-in-field | deflect-shots |
@@ -544,6 +602,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | Grenadier (Command & Conquer (Tiberian Dawn)) | Splash | breaks walls |
 | Firehawk (Command & Conquer 4: Tiberian Twilight) | Splash | a trait for a reload that speeds up near a friendly base |
 | Black Hand (Command & Conquer 4: Tiberian Twilight) | Lingering zone | a term for fires that join: two flames on one spot build a much stronger firestorm |
+| Marder III Tank Hunter (Company of Heroes) | summary text | a trait for shots that still do part damage when they fail to pierce |
+| Geschützwagen (Company of Heroes) | summary text | a trait for guns that only fire while standing still |
+| Geschützwagen (Company of Heroes) | summary text | a trait for shots that still do part damage when they fail to pierce |
 | Arbiter (Halo Wars) | Splash | a trait or pattern for healing on a kill |
 | Chrono Legionnaire (Command & Conquer: Red Alert 2) | Root / pin, Silence / disarm | a stasis trait: the target can't act and can't be hurt while held |
 | Boris (Command & Conquer: Red Alert 2) | none | a designator trait: holding the beam calls a strike that lands only while the beam stays on |
@@ -558,6 +619,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 
 | Unit | Got | Wanted |
 |---|---|---|
+| 17 Pounder AT Gun (Company of Heroes) | Infantry | fixed gun emplacement |
+| 25 Pounder Gun Howitzer (Company of Heroes) | Infantry | fixed gun emplacement |
+| Bofors 40mm Cannon (Company of Heroes) | Infantry | fixed gun emplacement |
 | Archon (StarCraft II) | Walker / mech | a floating energy being |
 | Disruptor (StarCraft II) | Hovercraft | a floating robot bigger than a drone |
 | Infestor (StarCraft II) | Infantry | a creature bigger than a soldier |
@@ -580,6 +644,9 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 |---|---|---|
 | Spartan (Command & Conquer 4: Tiberian Twilight) | Directional armour | a second-life armour model: a deadly hit starts another, smaller health bar in a new form |
 | Cyborg Commando (Command & Conquer 4: Tiberian Twilight) | Directional armour, Self-repair | a second-life armour model: a deadly hit starts another health bar in a new form |
+| Armor Command Truck (Company of Heroes) | Light | Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank. |
+| Field Support Truck (Company of Heroes) | Light | Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank. |
+| Headquarters Command Truck (Company of Heroes) | Light | Light by kind as a truck, yet the game makes it far tougher than other light machines, near a heavy tank. |
 | Battle Bus (Command & Conquer: Generals) | Single health bar | a second-life armour model: a lethal hit starts one more, larger health pool in a new form |
 | William Mason (Iron Harvest) | Downed, revivable | an outer shell with its own health over a pilot who fights on when it breaks |
 | Mammoth Tank (Command & Conquer: Red Alert) | Self-repair | self-repair that stops at a health threshold |
@@ -593,10 +660,16 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `abilities` | Beam Cannon (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
 | `abilities` | Saboteur (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
 | `abilities` | Zone Shatterer (Command & Conquer 3: Tiberium Wars) | (none) | a pattern for calling an airlift for yourself |
+| `abilities` | Commandos (Company of Heroes) | none | arrives by glider |
+| `abilities` | Tetrarch Tank (Company of Heroes) | none | arrives by glider |
+| `abilities` | Fallschirmjäger Squad (Company of Heroes) | not listed | infiltrate-via-building |
+| `abilities` | Sdkfz 251 Halftrack (Company of Heroes) | upgrade ability | a field for what an upgrade takes away |
 | `abilities` | Vertigo (Universe at War: Earth Assault) | mind-control | a pattern for spreading an infection that opens targets to later abilities |
 | `abilities/source` | Avatar (Command & Conquer 3: Tiberium Wars) | upgrade | a source for gear taken in play from another unit |
+| `armament` | 150mm Nebelwerfer Rocket Battery (Company of Heroes) | none for the rockets | weapon traits (friendly fire, lingering zone) and a family for a volley fired only from a button |
 | `armament` | Methane Wagon (Halo Wars 2) | no weapon | the wagon's weak plain attack |
 | `armament/can_target` | Bluehawk (Planetary Annihilation) | infantry, ground vehicles, structures, naval | an orbital target kind |
+| `armament/mount` | Stuart Light Tank (Company of Heroes) | Free aim | The hull gun covers only what is ahead, but the rules give a fixed gun on a gunner seat free aim. |
 | `armament/mount` | Atlas AS7-D (MechWarrior / BattleTech) | Limited arc | a way to record a rear-facing mount |
 | `armament/mount` | Firestarter FS9-H (MechWarrior / BattleTech) | Limited arc | rear-facing arc |
 | `armament/mount` | Sickle (Command & Conquer: Red Alert 3) | Limited arc | split arcs: several mounts that together cover the whole circle, with only some able to bear on one target |
@@ -619,6 +692,13 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `mobility/handling` | Salem Class (Supreme Commander) | Steer | a default handling for naval-surface |
 | `mobility/handling` | Uashavoh (Supreme Commander) | Steer | a default handling for naval mobility |
 | `mobility/handling` | Atlantis (Supreme Commander) | Steer | a default handling for the naval mobility types |
+| `mobility/speed` | 17 Pounder AT Gun (Company of Heroes) | Very slow | does not move |
+| `mobility/speed` | 25 Pounder Gun Howitzer (Company of Heroes) | Very slow | does not move |
+| `mobility/speed` | Bofors 40mm Cannon (Company of Heroes) | Very slow | does not move |
+| `mobility/speed` | 88mm Flak 36 AT/AA (Company of Heroes, Panzer Elite) | Very slow | does not move |
+| `mobility/speed` | Flakvierling 38 20mm AA (Company of Heroes) | Very slow | does not move |
+| `mobility/speed` | M2 105mm Howitzer (Company of Heroes) | Very slow | does not move |
+| `mobility/speed` | 88mm Flak 36 AT/AA (Company of Heroes, Wehrmacht) | Very slow | does not move |
 | `mobility/speed` | Queen (StarCraft II) | Very slow | a speed that depends on the ground |
 | `mobility/traits` | SSM Launcher (Command & Conquer (Tiberian Dawn)) | none | automatic set-up delay after halting |
 | `mobility/traits` | Mobile Construction Vehicle (Command & Conquer (Tiberian Dawn)) | none | a one-way unpack that never packs up |
@@ -629,6 +709,15 @@ Places where the term a unit got is not the term its researcher wanted. There ar
 | `mobility/traits` | Atlantis (Supreme Commander) | Burrow / submerge | a mark for a job done only while standing still |
 | `mobility/traits` | Phase Tank (Universe at War: Earth Assault) | none | a trait for passing through walls |
 | `modes` | Spartan (Command & Conquer 4: Tiberian Twilight) | no class or body change | a structure class and body plan for a vehicle's fixed gun form |
+| `modes` | HMG Commandos (Company of Heroes) | none | set-up before firing |
+| `modes` | Mortar Commandos (Company of Heroes) | none | set-up before firing |
+| `modes` | Heavy Machine Gun Team (Company of Heroes) | none | set-up before firing |
+| `modes` | M1 57mm Anti Tank Gun (Company of Heroes) | none | set-up before firing |
+| `modes` | Mortar Team (Company of Heroes) | none | set-up before firing |
+| `modes` | 150mm Nebelwerfer Rocket Battery (Company of Heroes) | none | set-up before firing |
+| `modes` | Gr. 34 8cm Mortar Team (Company of Heroes) | none | set-up before firing |
+| `modes` | MG42 Heavy Machine Gun Team (Company of Heroes) | none | set-up before firing |
+| `modes` | Pak 38 50mm Anti Tank Gun (Company of Heroes) | none | set-up before firing |
 | `modes` | Battle Bus (Command & Conquer: Generals) | no class or body change | a structure class and body plan for a vehicle's static bunker form |
 | `modes` | Skitterer (Halo Wars 2) | (none) | an attached mode |
 | `modes` | Slave Miner (Command & Conquer: Red Alert 2) | no class or body change | a structure class and body for a deployed building form |

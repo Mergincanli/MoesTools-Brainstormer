@@ -12,6 +12,9 @@
 //     other choice is open. The parts of the workshop are left out: they come after the card.
 //   - Real units: data/units, all of them. They were picked for the research because they are interesting, so they are not
 //     an exact picture of the games: heroes and giants are over-represented. They show the direction, not a target.
+//   - The units of the realism section (the games of data/realism.json) are counted apart: the generator makes invented
+//     units, and nearly a hundred soldiers and tanks of one war would pull every share and price towards that war. The page
+//     says in one line how well the points do on them.
 //   - The price of a real unit: the generator's own points (balanceOf in src/core/balance.ts) on the unit's parts, against
 //     the price band the research gave it. A band is worked out inside one game, so bands of two games can be compared.
 //   - Leave one game out: from every table of points in GRID the best one is chosen on all games but one, and then tried on
@@ -74,6 +77,12 @@ export function realUnits(root = REPO_ROOT) {
       },
     }
   })
+}
+
+/** The units that the page compares the cards with, and apart from them the units of the realism section. */
+export function splitUnits(units, root = REPO_ROOT) {
+  const real = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/realism.json'), 'utf8')).games)
+  return { units: units.filter(u => !real.has(u.game)), realism: units.filter(u => real.has(u.game)) }
 }
 
 /** How many per cent of the rows have each value; a row can have several values, and counts once for each. */
@@ -140,7 +149,7 @@ export function leaveOneGameOut(ix, units) {
 }
 
 /** Everything the page shows, worked out from the cards and the real units. */
-export function measure(data, cards, units) {
+export function measure(data, cards, units, realism = []) {
   const ix = indexOf(data)
   const terms = list => data.vocab[list].terms.filter(t => !t.source_only)
   const rankOf = id => data.vocab['cost-bands'].terms.find(t => t.id === id).rank
@@ -151,7 +160,8 @@ export function measure(data, cards, units) {
     const own = data.rules.odds.lists[list]
     return { title, list, own: !!own, rows: terms(list).map(t => ({ label: t.label, number: own?.[t.id] ?? data.rules.odds.usual, cards: all[t.id] ?? 0, real: real[t.id] ?? 0, low: low[t.id] ?? 0, high: high[t.id] ?? 0 })) }
   })
-  const priced = units.filter(u => u.band && u.parts.tier).map(u => ({ game: u.game, tier: u.parts.tier, band: u.band, parts: u.parts, pair: [rankOf(balanceOf(ix, u.parts).cost_band), rankOf(u.band)] }))
+  const pricesOf = list => list.filter(u => u.band && u.parts.tier).map(u => ({ game: u.game, tier: u.parts.tier, band: u.band, parts: u.parts, pair: [rankOf(balanceOf(ix, u.parts).cost_band), rankOf(u.band)] }))
+  const priced = pricesOf(units)
   const out = leaveOneGameOut(ix, priced)
   const by = (rows, key) => Object.fromEntries([...new Set(rows.map(r => r[key]))].sort().map(k => [k, hits(rows.filter(r => r[key] === k).map(r => r.pair))]))
   const cost = {
@@ -172,7 +182,7 @@ export function measure(data, cards, units) {
   const used = rows => shares(rows, r => patternsOf(r.parts))
   const [all, low, high] = [cards, atSpice(1), atSpice(5)].map(used)
   const patterns = live.map(p => ({ id: p.id, name: p.name, number: data.rules.odds.lists.patterns?.[p.id] ?? data.rules.odds.usual, cards: all[p.id] ?? 0, low: low[p.id] ?? 0, high: high[p.id] ?? 0 })).sort((a, b) => b.cards - a.cards || (a.id < b.id ? -1 : 1))
-  return { cards: cards.length, units: units.length, priced: priced.length, lists, cost, heavy, patterns, version: data.dataVersion }
+  return { cards: cards.length, units: units.length, priced: priced.length, realism: { units: realism.length, ...hits(pricesOf(realism).map(r => r.pair)) }, lists, cost, heavy, patterns, version: data.dataVersion }
 }
 
 const pct = n => (n === 0 ? '0' : n < 0.1 ? '< 0.1' : n < 10 ? n.toFixed(1) : String(Math.round(n)))
@@ -199,6 +209,7 @@ export function buildPage(data, m) {
     `- **Cost.** For ${m.priced} real units we know the price. The points give the right band for ${whole(cost.all.exact)} of them, and are at most one band off for ${whole(cost.all.near)}. On a game they have never seen it is ${whole(cost.unseen.exact)} and ${whole(cost.unseen.near)}.`,
     `- **Abilities.** The most common one is on ${pct(patterns[0].cards)}% of the cards, the rarest on ${pct(patterns.at(-1).cards)}%. ${seen('cards')} of ${patterns.length} came up.`,
     `- **Spice.** At spice 1, ${seen('low')} abilities came up; at spice 5, ${seen('high')}.`,
+    ...(m.realism.units ? [`- **Counted apart: the ${m.realism.units} units of the realism section.** The generator makes invented units, so soldiers and tanks of one real war do not count in the tables. The points give the right band for ${whole(m.realism.exact)} of them, and are at most one band off for ${whole(m.realism.near)}.`] : []),
     '- **The real units are a direction, not a target.** They were picked because they are interesting, so heroes and giants come more often than in the games. And odd mixes should stay possible.',
     '',
     'All numbers in the tables are per cent, unless the head says otherwise.',
@@ -257,7 +268,8 @@ function main(argv) {
   }
   const data = loadGeneratorData(root)
   const titles = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(root, 'data/games.json'), 'utf8')).games.map(g => [g.id, g.title]))
-  const page = buildPage({ ...data, titles }, measure(data, rollCards(data, n), realUnits(root)))
+  const real = splitUnits(realUnits(root), root)
+  const page = buildPage({ ...data, titles }, measure(data, rollCards(data, n), real.units, real.realism))
   if (argv.includes('--print')) process.stdout.write(page)
   else {
     fs.mkdirSync(path.dirname(path.join(root, PAGE)), { recursive: true })
