@@ -24,7 +24,7 @@ function camera(view, c, r) {
     cam.lookAt(c.x, 0, c.z)
     return cam
   }
-  const cam = new PerspectiveCamera(24, W / H, 5, 160)
+  const cam = new PerspectiveCamera(24, W / H, 1, 160)
   cam.position.copy(c).add(new Vector3(...FROM[view]).normalize().multiplyScalar(r / Math.sin(12 * Math.PI / 180) * .86 / zoom * Math.max(1, H / W)))
   cam.lookAt(c)
   return cam
