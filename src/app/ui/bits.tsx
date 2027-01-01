@@ -1,10 +1,10 @@
 // Small pieces that more than one screen uses.
-import type { ComponentChildren } from 'preact'
+import type { ComponentChildren, RefObject } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { drawPart } from '../drawing/draw.ts'
 import { drawWhole } from '../drawing/picture.ts'
 import type { DrawnUnit } from '../drawing/types.ts'
-import { nameOf, studio, type What } from '../studio.ts'
+import { isBare, nameOf, studio, withModel, type What } from '../studio.ts'
 
 /** Tells when a box comes near the screen: a long list opens at once. */
 const waiting = new Map<Element, () => void>()
@@ -41,9 +41,11 @@ function flat({ of: u, at }: What, size: number): HTMLCanvasElement {
   else drawPart(c, u, at)
   return c
 }
+/** What stands in for a real thing that cannot be shown: words, never a shape that is not its own. */
+export const Later = ({ hidden = false }: { hidden?: boolean }) => <span class="pic later" aria-hidden={hidden ? 'true' : undefined}>{studio.stage ? 'Model to come' : 'No 3D in this browser'}</span>
 /** A picture of a unit, or of one place on it. Without a label it is decoration. */
 export function Pic({ of, at, size = 144, label }: What & { size?: number; label?: string }) {
-  const box = useRef<HTMLSpanElement>(null)
+  const box = useRef<HTMLSpanElement>(null), [bare, setBare] = useState(false)
   useLayoutEffect(() => {
     const el = box.current, { stage } = studio, what: What = { of, at }
     if (!el) return
@@ -52,19 +54,16 @@ export function Pic({ of, at, size = 144, label }: What & { size?: number; label
     if (stage?.has(what, size)) { put(); return }
     // The picture of the unit before this one goes: it would be wrong.
     el.replaceChildren()
-    const queue = (): void => { line.push(put); void drawLine() }
-    const off = whenNear(el, () => {
-      const wait = stage?.wait(of)
-      // without its own model a unit still has a shape from its class and guns
-      if (wait) void wait.catch((e: unknown) => console.error(e)).then(queue)
-      else queue()
-    })
+    const off = whenNear(el, () => withModel(of, () => {
+      if (isBare(of)) { if (on) setBare(true) } else { line.push(put); void drawLine() }
+    }))
     return () => { on = false; off() }
   }, [nameOf({ of, at }), size])
-  return <span class="pic" ref={box} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })} />
+  if (bare) return <Later hidden={!label} />
+  return <span key="pic" class="pic" ref={box} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })} />
 }
 /** A whole unit. */
-export const UnitPicture = ({ unit, big = false, label }: { unit: DrawnUnit; big?: boolean; label?: string }) => <Pic of={unit} size={big ? 520 : 300} {...(label ? { label } : {})} />
+export const UnitPicture = ({ unit, big = false, label }: { unit: DrawnUnit; big?: boolean; label?: string }) => <Pic key={unit.model} of={unit} size={big ? 520 : 300} {...(label ? { label } : {})} />
 
 const ICONS = {
   grid: 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19', moon: 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z',
@@ -96,6 +95,17 @@ export function focusOn(...places: (string | Element | null | undefined)[]): voi
       if (el instanceof HTMLElement && el.isConnected && el.getClientRects().length && !el.matches(':disabled')) return el.focus({ preventScroll: !el.closest('.columns') })
     }
   })
+}
+
+/** The card that opens beside a list gets the focus. When it closes, the focus goes back to where it was in the list. */
+export function useOpenCard(detail: RefObject<HTMLElement | null>, opened: string | null, active: boolean, ready: boolean): void {
+  const last = useRef<string | null>(null)
+  useEffect(() => {
+    detail.current?.scrollTo(0, 0)
+    if (active && ready && opened) focusOn(detail.current)
+    else if (active && last.current) focusOn(`[data-ref="${CSS.escape(last.current)}"] button`)
+    last.current = opened
+  }, [opened, ready])
 }
 
 /**

@@ -1,0 +1,2220 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.lieutenant",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Lieutenant",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "lieutenant",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "Dispatching the Lieutenant is the step that opens the Platoon Command Post, the tier above the Barracks."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 355,
+        "basis": "Price of the first dispatch in the last build, manpower plus three times fuel. A replacement for a dead squad is paid in manpower alone."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed, so it is coded at ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "The officer and four riflemen."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour. The squad is as easy to hit as a standard one."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the squad's sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand rifles and Thompson SMG",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four semi-automatic rifles and one submachine gun. Strong against soldiers at middle distance and deadlier than plain Riflemen close in; of little use against armour."
+        },
+        {
+          "name": "M9 Bazooka",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "A single shoulder-fired rocket launcher meant for thinly armoured vehicles; bigger tanks need several of them or a flank shot. It still fires at soldiers on its own, where it is poorly suited.",
+          "condition": "Bought for munitions as the squad's own upgrade, or taken from a weapon rack once one is researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "Browning Automatic Rifle",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "An automatic rifle that adds fire against soldiers and can be shot on the move with some loss of accuracy.",
+          "condition": "Taken from a weapon rack for munitions, once one is researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five men move and fight as one unit under one order."
+      },
+      "abilities": [
+        {
+          "name": "Mk 2 Frag Grenade",
+          "kind": "active",
+          "summary": "Throws a fragmentation grenade at a chosen spot, hurting soldiers and gun crews inside a small blast. Needs the Barracks grenade research and costs munitions per throw.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "M23 Smoke Screen Grenade",
+          "kind": "active",
+          "summary": "Fires a rifle grenade that lays a line of smoke toward a chosen spot; a vehicle it strikes is blinded and slowed for a short while. Needs the Barracks grenade research and costs munitions. It shares its waiting time with the frag grenade.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "A wiped-out Lieutenant squad can be bought again by itself."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Four rifles and a submachine gun make it a strong squad against soldiers, at its best up close compared with plain Riflemen."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "It gains ranks from allies fighting near it, besides the fights it wins itself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "As dispatched it carries nothing made to break armour; a bazooka has to be bought first."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Other squads fighting close by also feed the Lieutenant's ranks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "One bazooka cannot handle a medium or heavy tank, which takes massed launchers or a flank."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A heavy machine gun pins foot squads caught in its arc."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The game's text names soldiers at middle distance as what the squad is good against."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "With a bazooka it can stand up to lightly armoured vehicles."
+        }
+      ],
+      "memorable": "The officer squad whose arrival opens the Platoon Command Post: five well-armed men who learn from the fights around them.",
+      "as_player": "Your new tier arrives with a ready-made strong squad. Fight at middle distance beside your Riflemen so it ranks up, add a bazooka when light vehicles show, and keep it alive: a new one costs manpower.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Lieutenant_(COH2)",
+          "title": "Lieutenant (COH2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "body/count",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "roles",
+            "strengths",
+            "combos",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "US Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "on_death",
+            "counters",
+            "countered_by",
+            "combos",
+            "strengths"
+          ],
+          "note": "The first line under each unit, in quotation marks, is the game's own description. Written in 2014, so its prices are old."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier",
+            "availability",
+            "armament/1",
+            "armament/2",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "armament/1/condition"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/1/can_target",
+            "abilities/1"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of February 2021 to June 2022."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Coded unique as one of the army's commander figures; limited is the other reading, since a dead one can be bought again."
+        },
+        {
+          "path": "tier",
+          "note": "In the last build the officer is sent first and the command post upgrade comes after him (page 6 of the patch thread), so a strict reading puts him at t1. Coded t2 because the registry's tier map ties the dispatch to the Platoon Command Post."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The first-dispatch price is read from the US Forces wiki page and page 6 of the patch thread, raised in manpower by page 7. The wiki infobox and the spreadsheet's price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) give a manpower-only replacement price, which would band very-low."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "flat-pool follows the game-wide infantry ruling and the community spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077), which shows the officer squad no harder to hit than a standard one."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Reach comes from the community spreadsheet's armour, range and penetration tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511), which puts the M9 Bazooka level with the reference rifle; the column carries no heading."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "That it still fires at soldiers rests on page 8 of the patch thread: a June 2021 change stopping hand-held anti-tank weapons from doing so belongs to the withdrawn build and is missing from the revised notes."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun entry is reasoned: the US unit guide says the faction's own heavy machine gun quickly suppresses infantry, and no page exempts officer squads. The heavy-tank entry is the wiki's own point about bazookas."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the bazooka being a later purchase rather than stated as a weakness."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the sourced point that the squad learns from nearby allies."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Both come from purchases: anti-armour from the bazooka, buffer from the smoke grenade that the Barracks research opens and that hides friends behind a screen. That the smoke also slows a vehicle it strikes needs a direct hit, so disabler is left out."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The game's text about the squad was copied in 2014, when it still came with a free automatic rifle; page 6 of the patch thread took that away in December 2018. The text still names soldiers, so the role stays."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "splash rests on the blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the rocket a blast radius; it is far smaller than a grenade's, and no page calls it an area weapon."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) puts the automatic rifle level with the reference rifle, and the Garand and the Thompson too; the column carries no heading."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers"
+    },
+    {
+      "id": "coh2.us.captain",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Captain",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "captain",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Dispatching the Captain is the step that opens the Company Command Post, the second post above the Barracks."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 355,
+        "basis": "Price of the first dispatch in the last build, manpower plus three times fuel. A replacement for a dead squad is paid in manpower alone."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed, so it is coded at ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "The officer and four men."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour. The squad is as easy to hit as a standard one."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the squad's sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand rifles and Thompson SMG",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four semi-automatic rifles and one submachine gun. Strong against soldiers at middle distance and better than plain Riflemen up close."
+        },
+        {
+          "name": "Browning Automatic Rifle",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One automatic rifle that adds fire against soldiers and can be shot on the move with some loss of accuracy.",
+          "condition": "Bought for munitions as the squad's own upgrade, or taken from a weapon rack.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "A single shoulder-fired rocket launcher meant for thinly armoured vehicles; bigger tanks need several of them or a flank shot. It still fires at soldiers on its own, where it is poorly suited.",
+          "condition": "Taken from a weapon rack for munitions once one is researched; the squad no longer has a bazooka upgrade of its own.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "traits": [
+            "splash"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five men move and fight as one unit under one order."
+      },
+      "abilities": [
+        {
+          "name": "Supervise",
+          "kind": "channel",
+          "summary": "Aimed at one of your own command post buildings, it shortens the time that building takes to turn out units and research upgrades, more so as the Captain ranks up.",
+          "patterns": [
+            "boost-production"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "On Me!",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "From the first rank, calls one nearby infantry squad back to the Captain, even while it is suppressed, and shakes the suppression off. A long wait follows each call.",
+          "patterns": [
+            "strip-effects"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "M23 Smoke Screen Grenade",
+          "kind": "active",
+          "summary": "Fires a rifle grenade that lays a line of smoke toward a chosen spot; a vehicle it strikes is blinded and slowed for a short while. Needs the Barracks grenade research and costs munitions.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "A wiped-out Captain squad can be bought again by itself."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Four rifles and a submachine gun suit fighting soldiers at middle distance."
+        },
+        {
+          "ref": "pattern:boost-production",
+          "why": "Beside the fighting it can hurry the next units out of a command post."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "It gains ranks from allies fighting near it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its stock guns do little to armour, though its old description still spoke of vehicles from the time it had a free bazooka."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Nearby squads feed its ranks, and once ranked it can pull a suppressed one back to safety."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Without massed bazookas or a flank it cannot hurt a medium or heavy tank enough."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A heavy machine gun pins foot squads caught in its arc."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The game's text names soldiers at middle distance as what the squad is good against."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "With a rack bazooka it can stand up to lightly armoured vehicles."
+        }
+      ],
+      "memorable": "The officer who opens the Company Command Post, then stands by it to hurry the next units out.",
+      "as_player": "A solid squad arrives with your second post. Park him near a command post to rush units out, or lead from the front and, once ranked, pull a suppressed squad back. Grab a rack bazooka if vehicles show up.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Captain_(COH2)",
+          "title": "Captain (COH2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "body/count",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "roles",
+            "strengths",
+            "combos",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "US Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "on_death",
+            "availability",
+            "counters",
+            "countered_by",
+            "combos",
+            "strengths"
+          ],
+          "note": "The first line under each unit, in quotation marks, is the game's own description. Written in 2014, so its prices are old."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier",
+            "availability",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "armament/1/condition",
+            "armament/2/condition",
+            "abilities/1",
+            "abilities/2"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/2/can_target"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of February 2021 to June 2022."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Coded unique as one of the army's commander figures; limited is the other reading, since a dead one can be bought again."
+        },
+        {
+          "path": "tier",
+          "note": "The officer is sent first and the command post upgrade comes after him (page 6 of the patch thread), so a strict reading puts him at t1. The wiki calls the post tier three in its own count. Coded t2 from the registry's tier map."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The first-dispatch price is read from the US Forces wiki page and page 6 of the patch thread, raised in manpower by page 7. The wiki infobox and the spreadsheet's price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) give a manpower-only replacement price, which would band very-low."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The game's text, as the US unit guide copies it, names soldiers and vehicles; the wiki page's copy names soldiers only. Anti-armour fails its requirement on the stock guns, so anti-infantry is primary either way."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "flat-pool follows the game-wide infantry ruling and the community spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077), which shows the Captain squad no harder to hit than a standard one."
+        },
+        {
+          "path": "armament/0/name",
+          "note": "The spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077) counts two of the four followers as Rear Echelon troops, who carry carbines on their own page; the Captain page lists four Garands. Coded the page.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Reach comes from the community spreadsheet's armour, range and penetration tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511), which puts the M9 Bazooka level with the reference rifle; the column carries no heading."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "That it still fires at soldiers rests on page 8 of the patch thread: a June 2021 change stopping hand-held anti-tank weapons from doing so belongs to the withdrawn build and is missing from the revised notes."
+        },
+        {
+          "path": "abilities/0/kind",
+          "note": "Coded as channel; no page read says whether he must stay beside the building while it works."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Page 6 of the patch thread says On Me! stopped giving combat bonuses in December 2017, and page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5) that it breaks suppression. The Captain page and the 2019 ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) still describe damage or accuracy and defence bonuses, and two later notes hint at them: page 7 likens a British charge with such bonuses to it, and page 8 speaks of the Captain's combat buffs in September 2021. Coded the plain patch note, so rally-allies is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun entry is reasoned: the US unit guide says the faction's own heavy machine gun quickly suppresses infantry, and no page exempts officer squads. The heavy-tank entry is the wiki's own point about bazookas."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned: the bazooka is a rack purchase now, and the older description predates that."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the sourced points that it learns from nearby allies and can call a squad back."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Both come from purchases: anti-armour from a bazooka out of the weapon rack, buffer from the smoke grenade that the Barracks research opens. On Me! comes with a rank and gives no second role."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) puts the automatic rifle level with the reference rifle, and the Garand and the Captain's Thompson too; the column carries no heading."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "splash rests on the blast tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the rocket a blast radius; it is far smaller than a grenade's, and no page calls it an area weapon."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers"
+    },
+    {
+      "id": "coh2.us.major",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Major",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Battalion Command Post",
+        "basis": "The Major comes with the Battalion Command Post, the last tier, open once one earlier post is finished or two officers are out."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 550,
+        "basis": "Price of the first dispatch, manpower plus three times fuel. A replacement for a dead squad is paid in manpower alone."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [
+          "deploy-anchor"
+        ],
+        "notes": "A foot squad; no page gives its speed. While serving as a retreat point it has to stay put."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "The Major and two men."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour. The squad is as easy to hit as a standard one."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the squad's sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Light rifles carried by a small command party that is not built to fight."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men under one order. The Major cannot man an abandoned vehicle."
+      },
+      "abilities": [
+        {
+          "name": "Rapid Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Calls a volley of off-map shells onto a chosen spot; it lands after a short delay and can break up packed troops and buildings. Costs munitions and has a long wait.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Recon Flight",
+          "kind": "active",
+          "summary": "Calls planes over a chosen area near him to show what is there. Costs munitions.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Fake Rapid Barrage",
+          "kind": "active",
+          "summary": "Drops only the warning flares of a strike, so the enemy runs from a spot where nothing will land; cheaper than the real barrage.",
+          "patterns": [],
+          "source": "veterancy"
+        },
+        {
+          "name": "Establish Retreat Point",
+          "kind": "deploy",
+          "cooldown": "long",
+          "summary": "He halts and becomes the place your foot squads fall back to in place of headquarters. With an ambulance parked beside him they can also heal and buy back men there. Ending it brings a long wait before it can be used again.",
+          "patterns": [
+            "host-spawn-point",
+            "deploy-siege-mode"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "M23 Smoke Screen Grenade",
+          "kind": "active",
+          "summary": "Fires a rifle grenade that lays a line of smoke toward a chosen spot; a vehicle it strikes is blinded and slowed for a short while. Needs the Barracks grenade research and costs munitions.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "A wiped-out Major squad can be bought again by itself."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "It gives falling-back squads a place to regroup far forward."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its off-map barrage breaks clumps of units and buildings without any artillery of your own."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "It can send planes to show what waits ahead."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "It gains ranks from allies fighting near it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three unarmoured men make a very fragile party."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "It is poorly armed, and the game's own text says fighting is not its job."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Unlike other US foot squads it cannot take over an abandoned vehicle."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "An ambulance parked beside the retreat point lets squads that fall back heal and buy back men."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads fighting nearby feed its ranks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:aircraft",
+          "why": "Air attacks on its retreat point are a named danger."
+        },
+        {
+          "ref": "role:assault",
+          "why": "A ground push onto the retreat point catches the frail party and everyone falling back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "The barrage is meant to help crack clumps of enemy buildings."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The barrage is meant to break up crowded enemy units."
+        }
+      ],
+      "memorable": "A three-man command party that turns a patch of ground into a field headquarters: retreat point, artillery and recon planes.",
+      "as_player": "You rarely shoot. Set him behind the line so hurt squads fall back to him, park an ambulance beside him, spend munitions on recon and barrages, and use the fake strike to chase the enemy off a spot.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "roles/primary",
+            "strengths",
+            "body/count",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "US Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "on_death",
+            "availability",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ],
+          "note": "The first line under each unit, in quotation marks, is the game's own description. Written in 2014, so its prices are old."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "counters",
+            "strengths"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of 2016 and 2017."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities/4",
+            "roles/secondary"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+          "title": "COH2 Changelog (page 2), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "crew/notes",
+            "weaknesses",
+            "abilities/3"
+          ],
+          "note": "A forum thread that copies the official patch notes."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "Coded unique as one of the army's commander figures; limited is the other reading, since a dead one can be bought again."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry from the small arms is left out because the game's own text says the squad is no fighter. Buffer comes from the smoke grenade alone, which the Barracks research opens."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "First-dispatch price from the US Forces page and page 6 of the patch thread; the spreadsheet's price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) also lists a cheaper manpower-only replacement, which would band very-low."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "flat-pool follows the game-wide infantry ruling and the community spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077), which shows the Major squad no harder to hit than a standard one."
+        },
+        {
+          "path": "armament/0",
+          "note": "No page names the guns of the Major's squad. The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077) calls his two men cooks, the joke it also makes about Rear Echelon troops, and the Rear Echelon page (https://companyofheroes.fandom.com/wiki/Rear_Echelon_Troops) arms those with M1 Carbines. The other choice is an empty weapon list."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) puts the Rear Echelon carbine level with the reference rifle, though the column carries no heading; the Rear Echelon page (https://companyofheroes.fandom.com/wiki/Rear_Echelon_Troops) calls these carbines effective at close to middle distance."
+        },
+        {
+          "path": "abilities/2/source",
+          "note": "The official Western Front manual (https://support.feralinteractive.com/docs/en/companyofheroes2westernfront/latest/steam/manual/) marks the fake barrage as a veteran ability, and the US unit guide ties it to a rank; the US Forces page lists it beside the barrage without one. The button names come from that manual; page 8 of the patch thread calls the recon button an overflight."
+        },
+        {
+          "path": "abilities/3/kind",
+          "note": "Coded deploy because he must stay still; no page read gives a set-up or pack-up time, so no separate mode is recorded."
+        },
+        {
+          "path": "countered_by",
+          "note": "The assault entry is reasoned from the guide's warning about ground and air attacks on the retreat point."
+        },
+        {
+          "path": "counters",
+          "note": "The infantry and building entries rest on a 2016 patch note's aim for the barrage."
+        },
+        {
+          "path": "combos",
+          "note": "The rank entry is reasoned from the sourced point that he learns from nearby allies."
+        },
+        {
+          "path": "weaknesses",
+          "note": "That he cannot man vehicles comes from an old patch note (page 2 of the thread); no later note read lifts it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "scout",
+          "note": "The squad also strikes with an off-map barrage, but a strike paid for each use does not count towards siege.",
+          "wanted": "siege"
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "note": "A false strike: only the warning flares appear, to make the enemy run. spawn-decoy copies units and buildings, not attacks.",
+          "wanted": "fake-strike"
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "host-spawn-point",
+          "note": "Squads run back to the point and none is bought there; the pattern is about spawning or buying at the host."
+        }
+      ]
+    },
+    {
+      "id": "coh2.us.i-and-r-pathfinders",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "I&R Pathfinders",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "The Recon Support Company can call them from the start of its commander unlocks, without a command post."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Call-in price in manpower after the February 2019 patch."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed, so it is coded at ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four men, one of them carrying the sniper rifle."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour. The squad is as easy to hit as a standard one."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees clearly further than standard infantry, though short of the long band. No detector is listed."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Light rifles carried by most of the squad. They do a little more against enemy snipers than against others."
+        },
+        {
+          "name": "M1 Garand sniper rifle",
+          "slot": "secondary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "One scoped rifle that helps pick off soldiers, a little better still against enemy snipers."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The four men move and fight as one unit under one order."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "summary": "Hides by itself while the squad is in cover.",
+          "patterns": [
+            "cloak"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Artillery Barrage",
+          "kind": "active",
+          "summary": "Calls heavy off-map shells onto a spot not far from the squad. Warning flares show at once and the shells fall after a short delay. Costs munitions.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Decoy Barrage",
+          "kind": "active",
+          "summary": "Throws down only the red warning flares, with no shells, for a small munitions price.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "Airborne Beacon",
+          "kind": "active",
+          "summary": "Places a beacon where Airborne squads can buy back lost men far from base.",
+          "patterns": [
+            "reinforce-squad"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "It hides on its own in cover, so it can watch from where the enemy walks."
+        },
+        {
+          "ref": "sight:medium",
+          "why": "Its sight reaches well past that of standard infantry."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "It can call a heavy barrage from off the map onto what it sees."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Four unarmoured men break quickly if they are caught in a straight fight."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Its eyes warn of danger early and help the howitzers behind it stay safe."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Airborne squads can buy back men at its beacons."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Enemy units that uncover hidden ones spoil its camouflage."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Once found, a soldier-killing unit quickly clears four unarmoured men."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Its guns are boosted against snipers."
+        },
+        {
+          "ref": "mobility-trait:deploy-anchor",
+          "why": "Dug-in guns cannot move quickly out from under its barrage."
+        }
+      ],
+      "memorable": "A hidden recon squad that can drop a real barrage on you, or only its flares to make you run.",
+      "as_player": "Scout from cover and keep quiet. When the enemy sets up or bunches, call the barrage from nearby, or throw only flares to move them. Keep out of straight fights; four men go down fast.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/254449",
+          "title": "Recon Support Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "abilities/1",
+            "memorable"
+          ],
+          "note": "Prints the game's own ability text, from game files of September 2021."
+        },
+        {
+          "url": "https://www.coh2.org/guides/21804/knowing-is-half-the-battle-recon-company-strategy",
+          "title": "Knowing is Half the Battle: Recon Company Strategy, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "combos",
+            "weaknesses",
+            "sensors",
+            "strengths"
+          ],
+          "note": "A player's commander guide of 2014 that quotes the game's text for the call-in; its figures and timings are old."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "body/count",
+            "armament/1",
+            "abilities/2",
+            "abilities/3",
+            "tier"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "sensors/sight",
+            "abilities/1",
+            "counters",
+            "strengths"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of February 2021 to June 2022."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "flat-pool follows the game-wide infantry ruling and the community spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077), which shows the squad no harder to hit than a standard one."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) puts the Pathfinders' carbine level with the reference rifle; the column carries no heading."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives the Pathfinders' scoped Garand the reach of the reference rifle, so medium, although it grows more accurate with distance; the column carries no heading. The sniper family's default is long, which would add marksman as a second role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "anti-infantry rests on the small arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913), where these guns have the lowest penetration, so they do little to vehicles; no page says it in words. Raider is left out: the squad hides in cover, but no page has it hit and run."
+        },
+        {
+          "path": "abilities/1/source",
+          "note": "A 2014 guide says the barrage unlocked only at a later commander point; the game's 2021 ability text and later notes give it to the squad with no gate."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The beacon rests on the 2014 guide; page 6 of the patch thread later changed Pathfinder beacons for all variants."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The sight figure comes from page 8 of the patch thread for both Pathfinder variants."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the squad's size and lack of armour; the 2014 guide called the earlier three-man squad fragile."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the camouflage and the small unarmoured squad."
+        },
+        {
+          "path": "counters",
+          "note": "The dug-in guns entry is reasoned from the delayed off-map shells."
+        },
+        {
+          "path": "combos",
+          "note": "The howitzer entry comes from the recon guide; the Airborne entry is reasoned from the beacon."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "scout",
+          "note": "The squad also calls an off-map barrage, but a strike paid for each use does not count towards siege.",
+          "wanted": "siege"
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "note": "A false strike: only the warning flares appear, to make the enemy run. spawn-decoy copies units and buildings, not attacks.",
+          "wanted": "fake-strike"
+        }
+      ]
+    },
+    {
+      "id": "coh2.us.cavalry-riflemen",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Cavalry Riflemen",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A cheap early call-in of the Mechanized Company that names no tech building."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Call-in price in manpower."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed. It can ride light vehicles, which are bought separately."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five men."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour. It is very slightly harder to hit than most, though not enough to count as evasive."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the squad's sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M3 Grease Guns",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Five submachine guns made for close fighting."
+        },
+        {
+          "name": "Thompson SMGs",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Two submachine guns that raise the squad's close-range punch; they fill one of its weapon slots.",
+          "condition": "Bought for munitions as the squad's own upgrade.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five men move and fight as one unit under one order."
+      },
+      "abilities": [
+        {
+          "name": "AT Satchel Charge",
+          "kind": "active",
+          "summary": "Throws a short-range charge at a vehicle, like the Soviet Penal troops' anti-tank satchel; it goes through nearly any armour.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Covering Fire",
+          "kind": "active",
+          "summary": "Fires on one enemy squad so its aim suffers badly and it slows to a walk for a short time, while the squad's own shots nearly all miss. Ends early if the squad is told to move. Costs munitions.",
+          "patterns": [
+            "suppress-with-fire"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "M23 Smoke Screen Grenade",
+          "kind": "active",
+          "summary": "Fires a rifle grenade that lays a line of smoke toward a chosen spot; a vehicle it strikes is blinded and slowed for a short while. Needs the Barracks grenade research and costs munitions.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its submachine guns are built for close-quarters fighting."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The satchel gives it an answer to tanks up close."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Covering Fire makes an enemy squad slow and clumsy so friends can close or break away."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its submachine guns reach as far as rifles but only bite up close, so it has to close in first."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "While Covering Fire runs, its own shooting does almost nothing."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:transport",
+          "why": "Riding the commander's light vehicles it reaches close range fast and strikes quickly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine gun fire can pin it down before it closes in."
+        },
+        {
+          "ref": "range:long",
+          "why": "Longer guns keep hitting it while it crosses open ground."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Close up, with Covering Fire on one squad, it beats foot troops."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The satchel is made to wreck vehicles that let it get near."
+        }
+      ],
+      "memorable": "Mechanised riflemen who slow your squad with covering fire while their friends close in, and carry a satchel for your armour.",
+      "as_player": "Ride a light vehicle close, then hop out and fight at short reach. Use Covering Fire to pin one squad while others finish it, keep the satchel for a tank that strays near, and add Thompsons once it survives.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/260696",
+          "title": "Mechanized Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "strengths",
+            "memorable",
+            "armament/0"
+          ],
+          "note": "Prints the game's own ability text, from game files of September 2021."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier",
+            "roles/secondary",
+            "body/count",
+            "armour",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "counters",
+            "strengths"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "combos",
+            "strengths",
+            "abilities/0",
+            "roles/secondary",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour, range and penetration tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "counters"
+          ],
+          "note": "A player-made table of game data, filled before February 2021."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913",
+          "title": "Community spreadsheet of Company of Heroes 2 data, small arms tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0/range",
+            "armament/1/range",
+            "weaknesses"
+          ],
+          "note": "A player-made table of game data, filled before February 2021. Its columns for reach carry no heading."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077) puts the squad's target a touch smaller than standard, the same as US Riflemen; this is not below the British Infantry Section that evasive is measured against."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small arms tab gives these grease guns the reach of the reference rifle, so medium by the range rule, but their damage and accuracy collapse with distance: they do their work up close, as the game's own text about the squad says."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small arms tab has a row for this squad's Thompson with the same reach, so medium by the range rule; it too does its work up close."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "anti-armour comes from the satchel button and disabler from the slow of Covering Fire; neither is a stock gun."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Its behaviour and figures rest on the patch note likening it to the Penal troops' anti-tank satchel and on the data tab's satchel row."
+        },
+        {
+          "path": "tier",
+          "note": "No page read says which building, if any, the call-in needs."
+        },
+        {
+          "path": "weaknesses",
+          "note": "The first entry is reasoned from how fast its guns lose damage with distance in the small arms tab."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the need to close in."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the squad's close-range guns, the satchel and Covering Fire."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers",
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The anti-armour job comes from the satchel charge, a button on every copy; the validator reads only weapons and patterns."
+        }
+      ]
+    },
+    {
+      "id": "coh2.us.medics",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Medics",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "They step out of the WC54 Ambulance, which the Barracks builds."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "basis": "Not bought: they are the Ambulance's own crew, put on foot by order."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed. With auto-heal on they sprint to wounded troops."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three medics."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the medics' sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M1911 pistols",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Weak sidearms the medics carry for self-defence; they do little harm, least of all at a distance."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The medics move as one unit. While they are out, the ambulance stands empty and another squad can man it."
+      },
+      "abilities": [
+        {
+          "name": "Auto-heal",
+          "kind": "toggle",
+          "summary": "While on, the medics go to nearby wounded soldiers and heal them by themselves, but do not run after a squad that is on the move; switched off they stay put.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Area Heal",
+          "kind": "active",
+          "summary": "On a key, heals the squads around the medics for a while.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "They mend wounded squads nearby without any orders."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Three unarmoured men with pistols who are not built to fight."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Wounded foot squads near them heal and can stay in the field."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Any soldier-killing unit can wipe out a party of three that carries only pistols."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Their pistols can hurt a soldier who walks up to them, though they win no real fight."
+        }
+      ],
+      "memorable": "The ambulance's own medics, free on foot wherever it lets them out.",
+      "as_player": "Drop them behind your line and let them patch up squads; they carry only pistols, so hold them where the enemy cannot see. Use the area heal when several squads are hurt at once.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "abilities/0",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "US Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "crew/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by"
+          ],
+          "note": "The first line under each unit, in quotation marks, is the game's own description. Written in 2014, so its prices are old."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1",
+            "mobility/notes"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of June 2019 to January 2021."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of 2016 and 2017."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "Community spreadsheet of Company of Heroes 2 data, target size tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "body/count",
+            "armour",
+            "armament/0"
+          ],
+          "note": "A player-made table of game data, filled before February 2021."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "body/count",
+          "note": "The size of the medic squad rests on the community data tab alone."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armament/0",
+          "note": "The pistol comes from the small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913), which has a row for the US medics' M1911 with the reach of the reference rifle; the target size tab says they are listed because they are armed. The US unit guide calls them a non-combat squad."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No page read gives the area heal's wait or cost for US medics."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the squad being a small non-combat party."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the squad's weak pistols and its small size."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The pistols are small arms that do little to vehicles, which would give anti-infantry; left out because the US unit guide calls the squad non-combat and no page has it clear soldiers."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No copy of a description of the medics themselves was found. Support rests on the game's text about the ambulance, which says its medic squad heals."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the pistols; no page names anything the medics beat."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers",
+      "fit_notes": [
+        {
+          "path": "cost_band/band",
+          "used": "very-low",
+          "note": "A unit that is never bought in a game with costs has no honest price band.",
+          "wanted": "a free value, or null allowed for a unit that is never bought in a game with costs"
+        }
+      ]
+    },
+    {
+      "id": "coh2.us.vehicle-crew",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Vehicle Crew",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "The first standard US vehicles that can put this crew out come from the Platoon Command Post; the ambulance gives medics and the M20 a crew of its own."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "basis": "Not bought: it climbs out of a vehicle you already own."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [],
+        "notes": "A foot squad; no page gives its speed, so it is coded at ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four tankers."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Each man has his own health and no armour; a late rank makes the crew harder to hit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives the crew's sight or any sensor."
+      },
+      "armament": [
+        {
+          "name": "M3 Grease Guns",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four submachine guns for last-ditch self-defence; the crew is a poor fighter."
+        },
+        {
+          "name": "Thompson SMGs",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Two submachine guns that make the crew deadlier at close quarters.",
+          "condition": "Given to every vehicle crew by the Armor Company's elite crew passive."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The four move as one unit. Climbing out or back in is a general key; the empty vehicle can be taken by anyone."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "summary": "Repairs damaged vehicles, buildings and bridges for free, on order or by itself when one is close; broken parts are fixed as a vehicle nears full health. Armor Company crews repair faster.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "summary": "From the first rank and for munitions, quickly fixes one broken part and a little damage on a vehicle; the crew takes far more damage while it works.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "It mends vehicles and buildings for nothing and gets its own vehicle back into the fight."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "The crew keeps the rank and carries it into whichever vehicle it next drives."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Their guns make a poor fight of it, so shooting is a last resort."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "To mend a tank from outside it leaves the vehicle empty for anyone to take."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Any US vehicle it left can be patched up and driven back into action."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Any fighting squad or gun cuts down the crew while it is out in the open."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Up close, above all with the Armor Company's Thompsons, it can still hurt foot soldiers who come for it."
+        }
+      ],
+      "memorable": "Tankers who climb out, patch their own tank under fire and drive off again.",
+      "as_player": "When your vehicle is hurt, get the crew out, mend it and get back in before anyone steals it. They fight badly, so leave shooting to others. Ranks travel with the crew, not the hull.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle_Crew",
+          "title": "Vehicle Crew, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "armour",
+            "combos",
+            "body/count",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "crew/notes",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/usf/186415",
+          "title": "Armor Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/1/condition",
+            "armament/1",
+            "abilities/0"
+          ],
+          "note": "Prints the game's own ability text, from game files of September 2021."
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1"
+          ],
+          "note": "A player-written list of ability effects from 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "armament/1",
+            "abilities/0"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of August 2017 to May 2019."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1"
+          ],
+          "note": "A forum thread that copies the official patch notes, here those of 2016 and 2017."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Grease guns are small arms that do little to vehicles, which would give anti-infantry; left out because the sources call the crew a weak fighter."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives a speed figure for US foot squads; the speed data tab lists vehicles only. Coded medium, the pace of ordinary infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "flat-pool follows the game-wide infantry ruling and the community spreadsheet's target size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077), which shows the crew no harder to hit than a standard squad."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small arms tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives the crew's grease guns the reach of the reference rifle, so medium by the range rule; their damage is next to nothing far out, and the wiki calls the crew close-range fighters: they do their work up close. The column carries no heading."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small arms tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives every US Thompson the reach of the reference rifle, so medium by the range rule; it has no row for the crew's own, and they too do their work up close."
+        },
+        {
+          "path": "tier",
+          "note": "Which US vehicle comes first is reasoned from the building lists and the patch notes."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the repair and re-crew points."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the crew being a weak fighter."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned: the wiki calls the Thompsons a deadlier self-defence, and no page names anything the crew beats."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description of this crew was found, so the official role steps give nothing; support comes from the repair it is brought for."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-officers",
+      "fit_notes": [
+        {
+          "path": "cost_band/band",
+          "used": "very-low",
+          "note": "A unit that is never bought in a game with costs has no honest price band.",
+          "wanted": "a free value, or null allowed for a unit that is never bought in a game with costs"
+        }
+      ]
+    }
+  ]
+}

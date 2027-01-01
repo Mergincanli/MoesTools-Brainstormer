@@ -1,0 +1,2344 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.okw.kuebelwagen",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Kübelwagen",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry",
+          "raider"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Command Headquarters",
+        "basis": "The unit guide puts it among the orders of the Command Headquarters, the building the army starts with, so it needs no tech step."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 210,
+        "basis": "Manpower only, with no fuel: weighted, it comes to under a third of the medium tank anchor, well below the low threshold (community price tab)."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "very-fast",
+        "speed_raw": 2.53,
+        "notes": "Clearly faster than the Panzer IV, the army's standard medium tank, and among the quickest vehicles in the game. It does not run vehicles or men over, but it can break through barbed wire."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A light car carrying one machine gun."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "zonal",
+          "directional"
+        ],
+        "notes": "Light by its kind, a car (step 4). Very weak plating and very little health; the back is only about two thirds as strong as the front, and hits are checked against that thin plating. Near death its engine can fail until repaired. Sturmpioneers can mend it, and from its third rank it slowly mends itself."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal",
+        "notes": "A 2015 patch widened the circle in which it finds hidden enemies. No page read gives how far it sees."
+      },
+      "armament": [
+        {
+          "name": "MG34",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One machine gun that covers only an arc to the front, for harassing soldiers; it can also be turned on vehicles and buildings but does little to plating. Only at the top rank does its fire start to pin squads down."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Detection",
+          "kind": "toggle",
+          "source": "veterancy",
+          "patterns": [
+            "reveal-area",
+            "earn-veterancy"
+          ],
+          "summary": "Unlocked at the first rank. While switched on, the car moves at about half pace, shows enemies on the minimap about twice as far as a rifle squad sees, and picks out camouflaged ones from farther away."
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "While it is on, the car no longer swings round by itself to face enemies; a move order or a direct attack order still turns it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources in the same match."
+      },
+      "strengths": [
+        {
+          "ref": "speed:very-fast",
+          "why": "Gets to unguarded points and slips away before slower troops can answer."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A cheap set of eyes that also takes ground faster than the rest of its army."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Uncovers hidden enemies from farther off than most units do."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "It also learns from fights that friends win near it, so it can gain ranks without going to the front itself."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Barely any health or plating, so it folds as soon as something serious shoots back."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A single machine gun wins few drawn-out fights."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Anything built to pierce armour wrecks so thin a car almost at once."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Small arms get through its plating more often since a later patch, so machine guns, and squads it meets alone, wear it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Chips at soldiers and, beside an advancing squad, drives them out of their cover."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Its gun hits snipers more often than other soldiers, and since February 2021 it can hurt them while it chases them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:engineer",
+          "why": "Engineer squads finish what it flushes from cover and can repair it between fights."
+        }
+      ],
+      "memorable": "A tiny open car that races round the map taking points and sniffing out hidden enemies, and dies to almost anything that catches it.",
+      "as_player": "You buy a quick, fragile scout. Race between points to take them fast, uncover hidden enemies and pick at lone soldiers, then leave before anything armoured arrives. There is nothing else to crew.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/K%C3%BCbelwagen",
+          "title": "Kübelwagen, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "roles/secondary",
+            "armour/class",
+            "armour/notes",
+            "armament/0",
+            "mobility/notes",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The first quoted line under each core unit is the game's own description.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "armour/class",
+            "armour/notes",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0",
+            "counters/0",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "COH2 Changelog (page 3), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "sensors/traits",
+            "sensors/notes",
+            "strengths/2",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists what each rank gives.",
+          "supports": [
+            "abilities/0",
+            "armament/0/summary",
+            "armour/notes"
+          ],
+          "version": "May 2021"
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Gives what Detection does and the salvage of wrecks.",
+          "supports": [
+            "abilities/0",
+            "on_death"
+          ],
+          "version": "April 2019"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "From the price tab of the community spreadsheet (docs.google.com, price tab), read but not cited; it predates February 2021. Page 4 of the patch thread, also read, set the same price in December 2015."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure."
+        },
+        {
+          "path": "armour/models",
+          "note": "The front and rear values come from the spreadsheet's health and armour tab; zonal follows the batch's ruling for every vehicle and the note on page 5 of the patch thread that engines can still fail near the very end."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No cited page gives a reach, so the family default stands. Page 4 of the patch thread (read, not cited) set the reach to about that of a rifle."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The batch's unit list says it suppresses lightly. Page 4 of the patch thread (read, not cited) removed that in December 2015, and the veterancy guide gives suppression back only at the top rank, so no trait is coded."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read describes or shows the body; the open car is taken from the real vehicle it is named after."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the gun being a machine gun that barely pierces vehicle plating (penetration figures on the spreadsheet's armour tab, read but not cited); raider rests on light armour and very high speed."
+        },
+        {
+          "path": "countered_by",
+          "note": "Page 2 of the patch thread names bazookas, PTRS rifles and anti-tank guns as the weapons meant to stop it, and page 6 thinned its plating so that small arms hurt it more; both read, not cited."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Page 5 of the patch thread (coh2.org topic 4307, read but not cited), Handbrake 2.0, gives this car the button; the five source places were taken."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The gun arc tab of the community spreadsheet (docs.google.com, gun arc tab, read but not cited) gives the gun a narrow arc to either side of the front, and page 2 of the patch thread mentions its limited arc."
+        },
+        {
+          "path": "counters/1",
+          "note": "The bonus is on page 3 of the patch thread; the better fire on the move is on page 8 (read, not cited)."
+        },
+        {
+          "path": "strengths/3",
+          "note": "Shared learning is on page 7 of the patch thread (read, not cited)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold the vehicle in place or in its facing",
+          "note": "No pattern covers a switch that only stops a vehicle from turning by itself."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.sd-kfz-221-scout-car",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Sd.Kfz. 221 Scout Car",
+      "lineage": "scout-car",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "support",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Command Headquarters",
+        "basis": "An Elite Armored commander ability that costs no command points; since December 2018 the car is ordered at the Command Headquarters once an sWS truck has been built, so it needs no tech beyond the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 265,
+        "basis": "Manpower plus three times a small fuel price, after the February 2019 change; the radio upgrade costs extra and is left out."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Faster than the Panzer IV, the army's standard medium tank. It does not run things over. Only with the bought radio upgrade can it lock itself down in a sector.",
+        "traits": [
+          "deploy-anchor"
+        ]
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A small armoured car with one machine gun."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium by its kind, an armoured car (step 4). Light plating for a vehicle, about a quarter weaker behind, and little health. The radio upgrade, which makes it the Sd.Kfz. 223, adds both health and armour. A nearly wrecked car can lose its engine until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "With the radio upgrade it also shows armoured vehicles on the minimap without stopping, from more than twice as far as a rifle squad sees."
+      },
+      "armament": [
+        {
+          "name": "MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "summary": "A machine gun meant for soldiers; since June 2021 it can also fire at aircraft. It does little to armour."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Medical Kit",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "Drops one medical crate at a chosen spot for the team's soldiers; each use draws on munitions."
+        },
+        {
+          "name": "Resource Lockdown",
+          "kind": "deploy",
+          "source": "upgrade",
+          "patterns": [
+            "deploy-siege-mode",
+            "generate-income",
+            "upgrade-in-field"
+          ],
+          "summary": "Needs the bought radio upgrade. Locked down in a friendly sector, it raises what that sector yields, for its owner only; it cannot move until it packs up, and the sector can still be taken."
+        },
+        {
+          "name": "Defensive Smoke",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-smoke",
+            "earn-veterancy"
+          ],
+          "summary": "Unlocked at the first rank: smoke that blocks sight, to slip away under."
+        },
+        {
+          "name": "Riegel 43 Anti-Tank Mine",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-mines",
+            "earn-veterancy"
+          ],
+          "summary": "From the fourth rank it can plant anti-tank mines, the same kind the 251 half-track lays."
+        }
+      ],
+      "modes": [
+        {
+          "id": "lockdown",
+          "name": "Resource Lockdown",
+          "via": "deploy-siege-mode",
+          "summary": "Parked and earning extra income for its owner; needs the radio upgrade."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Reaches the fight early and gets out again."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Its medical crates keep nearby squads in the field."
+        },
+        {
+          "ref": "pattern:generate-income",
+          "why": "With the radio bought, a held sector earns its owner more."
+        },
+        {
+          "ref": "pattern:earn-veterancy",
+          "why": "It also learns from fights that friends win near it, so it gains ranks while it supports them."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin plating and little health for a vehicle, so anti-tank fire ends it quickly."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "One machine gun for soldiers does little against armour."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Earning extra income keeps it parked and unable to get away."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Anti-tank guns and tank guns tear through its light body."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A heavier combat vehicle wins any shoot-out with a lone machine gun."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine gun is there to engage soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Goes forward with early squads, shooting for them and dropping medical crates."
+        }
+      ],
+      "memorable": "A scout car that can pay for itself, parking in a held sector to squeeze extra income out of it.",
+      "as_player": "You drive a quick scout car: harass soldiers, drop a medical crate for your squads and, with the radio bought, park in a friendly sector to earn more. Smoke and mines come with rank.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/257800",
+          "title": "Elite Armored Doctrine, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "The ability line is the game's own text, from files of September 2021.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "mobility/speed",
+            "armament/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "abilities/1",
+            "modes/0",
+            "mobility/traits",
+            "combos",
+            "roles/secondary",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities",
+            "modes/0",
+            "mobility/traits",
+            "mobility/notes",
+            "roles/secondary",
+            "armour/notes",
+            "sensors/notes",
+            "strengths/1",
+            "strengths/2",
+            "strengths/3",
+            "weaknesses/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; read the revised June 2021 notes.",
+          "supports": [
+            "armament/0/can_target",
+            "abilities/2",
+            "abilities/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists what each rank gives.",
+          "supports": [
+            "abilities/2",
+            "abilities/3"
+          ],
+          "version": "May 2021"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "tier/band",
+          "note": "The commander unlock alone would count as an early call-in (t2); the patch note says it is ordered at the headquarters, so the building's gate is used."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure."
+        },
+        {
+          "path": "armour/models",
+          "note": "The front and rear values come from the spreadsheet's health and armour tab; zonal follows the batch's ruling for every vehicle and the note on page 5 of the patch thread that engines can still fail near the very end."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No cited page gives the reach. The small-arms tab of the community spreadsheet (docs.google.com, small-arms weapon tab, read but not cited) gives this gun the same reach as an ordinary rifle, so medium."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read shows the body; a small turreted car is taken from the real vehicle. An open mount would also fit."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The veterancy guide calls the first-rank button Defensive Smoke and the patch notes call it Panzer Tactician, whose smoke page 8 says blocks sight; taken as one ability."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the medical crate, which page 6 lists without requiring the radio upgrade. The rank-four mines are not counted for a role, as only ranked cars have them."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its thin plating and single machine gun; no page names a counter."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: the CoH2 ability guide (coh2.org guide 88945, read but not cited) shows squads salvaging vehicle wrecks."
+        },
+        {
+          "path": "armament/0/name",
+          "note": "The wiki page calls the gun an MG42; the small-arms tab of the community spreadsheet (read, not cited), which uses the names of the game files, calls it an MG34.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light"
+    },
+    {
+      "id": "coh2.okw.opel-blitz-truck",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Opel Blitz Truck",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": [
+          "transport",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A Feuersturm commander call-in that needs no tech building and is one of the commander's two dearest abilities, so it counts as a late unlock."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "Manpower plus three times a small fuel price: the first price from 2017 with the fuel cut of 2019. The call-in price is the whole price."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.43,
+        "notes": "Faster than the Panzer IV, the army's standard medium tank. The first patch note found it quick but clumsy to manoeuvre; 2019 made it accelerate and turn better. While it is locked down to heal it cannot drive.",
+        "traits": [
+          "deploy-anchor"
+        ]
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A supply truck that carries squads."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "zonal"
+        ],
+        "notes": "Light by its kind, a truck (step 4). Thin plating, the same front and back and thinner since June 2021, so soldiers and machine guns can hurt it when it is caught out. Near death its engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-cargo"
+        },
+        "notes": "Holds two squads; a June 2021 fix made sure machine gun teams can get in."
+      },
+      "abilities": [
+        {
+          "name": "Troop seats",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "carry-passengers"
+          ],
+          "summary": "Two squads can ride inside and be let out where needed."
+        },
+        {
+          "name": "Reinforce",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "reinforce-squad"
+          ],
+          "summary": "Squads beside the truck can buy back lost members, far from base."
+        },
+        {
+          "name": "Heal",
+          "kind": "deploy",
+          "source": "innate",
+          "patterns": [
+            "deploy-siege-mode",
+            "repair-allies"
+          ],
+          "summary": "Locked down, it patches up soldiers around it with the same healing the US ambulance has; it has to unlock to drive on."
+        },
+        {
+          "name": "Supply aura",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "rally-allies"
+          ],
+          "summary": "Infantry squads close by reload faster and get their abilities back much sooner; gun teams get nothing."
+        }
+      ],
+      "modes": [
+        {
+          "id": "locked-down",
+          "name": "Locked down",
+          "via": "deploy-siege-mode",
+          "summary": "Stays put and heals the soldiers nearby."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Carries two squads to where they are needed."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Squads fill their ranks beside it instead of walking home."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Locked down it serves as a field aid post."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Speeds up the reloading and abilities of the infantry around it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:vehicle",
+          "why": "It has no weapon, so it cannot defend itself."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Thin truck plating that even infantry fire can damage."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns that catch it out of position hurt it; a 2021 patch thinned its plating to make that so."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Attacking soldiers can shoot it up when it is caught without an escort."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Backs a push on foot: squads refill, heal and use their abilities more often at the front."
+        }
+      ],
+      "memorable": "A plain truck that brings the barracks to the front: squads refill, heal and use their tricks far more often beside it.",
+      "as_player": "You drive the team's mobile aid post: bring two squads up, stop behind them, lock down to heal and let them refill, and pull out when anything shoots at you. You have no gun.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/450494",
+          "title": "Feuersturm Doctrine, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "The ability line is the game's own text, from files of September 2021.",
+          "supports": [
+            "roles/primary",
+            "roles/secondary",
+            "tier",
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "roles/primary",
+            "cost_band",
+            "mobility/notes",
+            "armour/class",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "roles/secondary",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "abilities/2",
+            "cost_band",
+            "mobility/notes",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; read the revised June 2021 notes.",
+          "supports": [
+            "armour/class",
+            "armour/models",
+            "armour/notes",
+            "weaknesses/1",
+            "countered_by",
+            "crew/notes"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "modes/0",
+            "mobility/traits",
+            "combos",
+            "weaknesses/0"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "crew/passengers",
+          "note": "Page 6 of the patch thread gives two squads. A December 2020 Steam discussion (steamcommunity.com/app/231430, thread 5367692919523787352; read, not cited) says one. The patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The game's ability line speaks of supplying munitions, and a doctrine paragraph on the wiki page says these trucks produce them; the same Steam discussion calls that line outdated. No patch note on the reworked truck gives it income, so none is coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure. The wiki page calls the truck slow, against the patch note and the tab.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "Directional is left out because page 8 made front and rear equal; the spreadsheet's armour tab (read, not cited) still shows the older uneven values. Zonal follows the batch's ruling and the engine note on page 5 of the patch thread."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read shows the truck; a cargo truck is taken from the real vehicle."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: the CoH2 ability guide (coh2.org guide 88945, read but not cited) shows squads salvaging vehicle wrecks."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Only the wiki page says that it must lock down to heal. Page 7 gives it the healing of the US ambulance, and page 8, under the British Medics, describes healing of that kind as locking the unit in place."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "cargo truck",
+          "note": "A soft-skinned lorry that carries troops is not an enclosed armoured carrier, and no body plan covers it."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.sws-supply-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "sWS Supply Half-track",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": [
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Command Headquarters",
+        "basis": "The December 2015 notes list the truck among what the headquarters orders, so it is there from the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 115,
+        "basis": "Manpower plus three times a small fuel price for the truck; each conversion into a headquarters is paid for on top."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "A half-track, much slower than the Panzer IV and the army's fighting vehicles. It does not crush."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A large supply half-track."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by its kind, a half-track (step 4). Weak plating, about the same front and back, and little health, under half of the Panzer IV's. Near death its engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Convert into headquarters",
+          "kind": "deploy",
+          "source": "innate",
+          "cooldown": "per-life",
+          "patterns": [
+            "unpack-into-base"
+          ],
+          "summary": "On ground the team holds, it turns for good into a Battlegroup, Mechanized Regiment or Schwerer Panzer Headquarters; the last needs one of the other two first. Each conversion costs resources."
+        },
+        {
+          "name": "Reinforce",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": [
+            "reinforce-squad",
+            "upgrade-in-field"
+          ],
+          "summary": "The Battlegroup Headquarters, once upgraded, refills squads that stand near it."
+        },
+        {
+          "name": "Retreat Point",
+          "kind": "toggle",
+          "source": "upgrade",
+          "patterns": [
+            "host-spawn-point",
+            "upgrade-in-field"
+          ],
+          "summary": "Bought at the Battlegroup Headquarters, and only once a Mechanized or Schwerer one stands too. While it is switched on, retreating squads run there instead of to the base, though refilling them takes longer; nobody new is bought there."
+        },
+        {
+          "name": "Medics",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": [
+            "repair-allies",
+            "upgrade-in-field"
+          ],
+          "summary": "A bought upgrade at the Battlegroup Headquarters puts medics around it who heal nearby infantry."
+        },
+        {
+          "name": "Repair Pioneers",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": [
+            "repair-allies",
+            "upgrade-in-field"
+          ],
+          "summary": "Bought at the Mechanized Regiment Headquarters: pioneers who mend damaged vehicles nearby by themselves."
+        }
+      ],
+      "modes": [
+        {
+          "id": "headquarters",
+          "name": "Headquarters",
+          "via": "unpack-into-base",
+          "target": "structure",
+          "summary": "A fixed headquarters building that orders units for the army; it never turns back into a truck. The Schwerer form also carries a flak gun, which works only after a further upgrade there."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays on the field and can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:unpack-into-base",
+          "why": "Puts a headquarters wherever the team holds ground, close to the fight."
+        },
+        {
+          "ref": "pattern:host-spawn-point",
+          "why": "A forward retreat point shortens the walk back into battle."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Its headquarters forms can heal squads or mend vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plating is weak and it is easy to kill before it has set up."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "A slow drive leaves it exposed on the way to its spot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Anti-tank weapons destroy the truck, and can bring down the building it becomes."
+        },
+        {
+          "ref": "role:raider",
+          "why": "A raider that catches it on the road denies the base before it stands."
+        }
+      ],
+      "counters": [],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads escort it out, then use the headquarters to refill, heal and fall back to."
+        }
+      ],
+      "memorable": "The army's base on tracks: an unarmed truck that drives to a spot you choose and becomes one of three headquarters for good.",
+      "as_player": "You drive an unarmed truck to a good spot under escort and turn it into a headquarters the team builds from. Choose well: once it stands, it cannot move.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The first quoted line under each core unit and building is the game's own description.",
+          "supports": [
+            "roles/primary",
+            "abilities",
+            "modes/0",
+            "weaknesses",
+            "countered_by/0",
+            "strengths",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SWS_Supply_Halftrack",
+          "title": "SWS Supply Halftrack, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "modes/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+          "title": "COH2 Changelog (page 4), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "tier",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; February 2021 put reinforcing behind the Battle Group upgrade.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, health, armour and gun tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "From the price tab of the community spreadsheet (docs.google.com, price tab), read but not cited; it predates February 2021. Page 7 of the patch thread (read, not cited) set the same price in 2019."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure. An earlier note on page 2 had lowered it further; the later tab is used."
+        },
+        {
+          "path": "armour/models",
+          "note": "No weaker rear (spreadsheet armour tab); zonal follows the batch's ruling and the engine note on page 5 of the patch thread."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read shows the truck; a cargo half-track is taken from the real vehicle."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit guide says reinforcing needs no upgrade; the later February 2021 note puts it behind the Battle Group upgrade, and the later one is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The buttons after the first belong to the headquarters forms; they go on the truck's record, as nothing else creates them."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the two bought healing and repair crews of the headquarters forms."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from its slow drive and weak plating."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the headquarters' services to infantry."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: page 2 of the patch thread speaks of destroying its wreck, and the CoH2 ability guide (coh2.org guide 88945) shows wrecks being salvaged; both read, not cited."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That it needs a second headquarters, and that refilling is slower while it is on, is on page 6 of the patch thread (read, not cited); the unit guide is older and names neither."
+        },
+        {
+          "path": "modes/0",
+          "note": "That the flak gun of the Schwerer form waits for the Panzer Authorization upgrade is on page 7 of the patch thread (read, not cited). It is told here and not coded as a weapon, since the gun belongs to the building."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "body/plan",
+          "used": "box-carrier",
+          "wanted": "cargo truck",
+          "note": "A soft supply half-track with no troop compartment fits no body plan well."
+        },
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Wheels in front and tracks behind; the list has only one or the other."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "host-spawn-point",
+          "wanted": "forward retreat point",
+          "note": "Squads in retreat run back to it; none is bought or brought in there."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.sdkfz-251-stuka-zu-fuss-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "SdKfz 251 \"Stuka zu Fuß\" Half-track",
+      "lineage": "sdkfz-251-stuka-zu-fuss-half-track",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Mechanized Regiment Headquarters",
+        "basis": "Ordered at the Mechanized Regiment Headquarters, a truck that needs no earlier one."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 690,
+        "basis": "Manpower plus three times its fuel, from the community price tab."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "A half-track, a little slower than the Panzer IV. It does not crush."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A half-track with six heavy rocket frames hung along its sides."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium by its kind, a half-track (step 4). Its plating gives some cover from small arms but is only half as strong behind, and it has very little health for its price, so tanks and anti-tank guns kill it easily. Near death its engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A forward-facing machine gun that gives only slight protection against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Barrage",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Fires all six heavy rockets in a narrow creeping line, in a direction the player picks, far beyond rifle reach. They wreck buildings and packed infantry and hurt light vehicles, and a direct hit pierces armour. Then the frames reload.",
+          "cooldown": "long"
+        },
+        {
+          "name": "Napalm Barrage",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "bombard-area",
+            "leave-hazard-zone",
+            "earn-veterancy"
+          ],
+          "summary": "Unlocked at the first rank: incendiary rockets that set a wide circle of ground alight and suppress squads, for a further munitions price.",
+          "cooldown": "long"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Lays a line of heavy rockets across infantry, buildings and light vehicles from far away."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "With a rank it can set a wide patch of ground on fire."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Can drive up, fire and back out before the answer arrives."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Little health and light plating, so tanks and anti-tank guns kill it easily."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Only a forward machine gun defends it, and it does little."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks that reach it destroy it without trouble."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns kill it just as easily."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "A barrage wreaks havoc on big groups of soldiers."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The rockets demolish buildings."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Light vehicles take heavy damage, and a direct hit can destroy one."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A spotter that reveals far-off enemies gives the rockets something to fall on."
+        },
+        {
+          "ref": "unit:coh2.okw.sdkfz-251-20-infrared-searchlight-half-track",
+          "why": "The infrared half-track finds targets for it in the fog."
+        }
+      ],
+      "memorable": "The walking Stuka: six heavy rockets that stride across the map in a line of explosions, in whatever direction you choose.",
+      "as_player": "You drive a rocket half-track: aim a barrage down a choke point or across buildings, fire and back away while the frames reload. Let spotters find targets; up close you have only one machine gun.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SdKfz_251_%22Stuka_zu_Fu%C3%9F%22_Half-track",
+          "title": "SdKfz 251 \"Stuka zu Fuß\" Half-track, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "body",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "armour/notes",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The first quoted line under each core unit is the game's own description.",
+          "supports": [
+            "roles",
+            "tier",
+            "abilities/0",
+            "combos",
+            "strengths/2",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; February 2021 reworked both kinds of rocket.",
+          "supports": [
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, health, armour and gun tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes",
+            "abilities/0",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354",
+          "title": "Community spreadsheet of Company of Heroes 2 data, price tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before February 2021.",
+          "supports": [
+            "cost_band"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No page gives the reach of this gun on this vehicle. The small-arms tab of the community spreadsheet (docs.google.com, small-arms weapon tab, read but not cited) gives the forward MG42 of the 251 half-track the same reach as a rifle, which fits the family default."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "From the barrage tab of the community spreadsheet (docs.google.com, barrage tab), read but not cited; it predates February 2021, and page 8 of the patch thread lists no change to the wait."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki page unlocks the incendiary rockets at the fourth rank; page 8 of the patch thread lowered that to the first, as the veterancy guide (coh2.org guide 29892, read, not cited) also has it, and the later note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "The front and rear values come from the spreadsheet's health and armour tab; zonal follows the batch's ruling for every vehicle and the note on page 5 of the patch thread that engines can still fail near the very end."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: the CoH2 ability guide (coh2.org guide 88945, read but not cited) shows squads salvaging vehicle wrecks."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "From the same barrage tab, read but not cited; page 6 of the patch thread adds that both kinds of barrage share one wait."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Its siege work is the rocket barrage button, which reaches far beyond rifles; the only weapon entry is a forward machine gun."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The game's description calls it effective against light armour and direct rocket hits pierce, but its damage is explosive, which anti-armour does not accept."
+        },
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Wheels in front and tracks behind; the list has only one or the other."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.sdkfz-251-17-flak-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "SdKfz 251/17 Flak Half-track",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-air"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Battlegroup Headquarters",
+        "basis": "Ordered at the Battlegroup Headquarters, which needs no earlier truck; since February 2021 the headquarters must also buy its Battle Group upgrade."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 420,
+        "basis": "Manpower plus three times its fuel, after the 2019 fuel cut (community price tab)."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "A half-track, a little slower than the Panzer IV. It has to halt before it can shoot and then sets up by itself, which takes a short moment; it can drive off again at once."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A half-track carrying an autocannon that turns all the way round."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium by its kind, a half-track (step 4). Thin plating, only half as strong behind, and little health, so anti-tank weapons destroy it fast. Near death its engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "2cm Flak 38",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "traits": [
+            "suppress",
+            "splash",
+            "anti-air"
+          ],
+          "summary": "A rapid autocannon that turns all round: hard on soldiers, light vehicles and aircraft. Its shells also hurt what stands right beside the target, and its fire pins squads down. It shoots only at a halt."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Defensive Smoke",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Puts up smoke that blocks sight, for a munitions price, so the half-track can get away or move."
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Locks the half-track where it stands, so that it does not roll off by itself and have to set up again."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Fast fire that cuts down soldiers and light vehicles."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "Its gun also reaches aircraft."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Its fire pins squads where they are."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "A smoke cloud covers its escape."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin plating and little health, so anti-tank fire ends it quickly."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its only gun works at a halt, after a short set-up, so it cannot shoot back while it drives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons destroy it quickly."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles that rush it can overrun it while it sits without infantry around."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its autocannon shreds soldiers caught in the open."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Light vehicles cannot stand up to its fire."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "It can shoot down planes that pass within reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Scouts ahead warn it of anti-tank weapons before they get close."
+        }
+      ],
+      "memorable": "A flak half-track that stops, swings its autocannon all round and shreds anything light that comes near, on the ground or in the air.",
+      "as_player": "You drive a flak half-track: park where soldiers must pass, set up and mow down infantry, light cars and planes. Watch for anti-tank fire and use smoke to get out.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sdkfz_251/17_Flak_Half-track",
+          "title": "Sdkfz 251/17 Flak Half-track, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "mobility/notes",
+            "weaknesses",
+            "countered_by/0",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The first quoted line under each core unit is the game's own description.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "body/notes",
+            "counters",
+            "combos",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; this page made the smoke available without a rank.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "mobility/notes",
+            "armament/0/traits",
+            "countered_by/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, health, armour and gun tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "tier/band",
+          "note": "The extra Battle Group upgrade could be read as a tech step (t2); the gate map's building band is kept and the upgrade named."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "From the price tab of the community spreadsheet (docs.google.com, price tab), read but not cited; it predates February 2021. The unit guide shows an older, higher fuel price."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure."
+        },
+        {
+          "path": "armour/models",
+          "note": "The front and rear values come from the spreadsheet's health and armour tab; zonal follows the batch's ruling for every vehicle and the note on page 5 of the patch thread that engines can still fail near the very end."
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read says the gun sits in an open bed; taken from the real vehicle."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: the CoH2 ability guide (coh2.org guide 88945, read but not cited) shows squads salvaging vehicle wrecks."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The unit guide still names a time to pack up; page 2 of the patch thread (read, not cited) removed it in September 2014. That the set-up needs no key rests on page 5 (the handbrake is there to avoid a new set-up) and on the key list of the Western Front manual, which shows none.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (docs.google.com, blast tab, read but not cited), which gives the shells a small radius; page 5 of the patch thread adds that a cut to its outer edge was felt only by soldiers in buildings."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "roles/secondary",
+          "used": "anti-air",
+          "wanted": "anti-armour",
+          "note": "The description calls it effective against light vehicles, but its explosive damage does not meet what anti-armour needs."
+        },
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Wheels in front and tracks behind; the list has only one or the other."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up delay after halting",
+          "note": "It must halt and wait a moment before it can fire. The set-up runs by itself with no key, so it is no deploy-anchor."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold the vehicle in place or in its facing",
+          "note": "No pattern covers a switch that only keeps a vehicle from moving by itself."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.sdkfz-251-20-infrared-searchlight-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "SdKfz 251/20 Infrared Searchlight Half-track",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Battlegroup Headquarters",
+        "basis": "Ordered at the Battlegroup Headquarters, which needs no earlier truck; since February 2021 the headquarters must also buy its Battle Group upgrade."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 230,
+        "basis": "Manpower plus three times a small fuel price, after the April 2020 rework (community price tab)."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "A half-track, a little slower than the Panzer IV. It has to halt before its light works and then sets up by itself."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A half-track carrying a large searchlight."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium by its kind, a half-track (step 4). Thin plating, only half as strong behind, on a fragile vehicle that is not made to fight. Near death its engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal",
+        "notes": "Its plain sight is not given by any page read. Halted and set up, it sees more than twice as far as a rifle squad, but only in a cone ahead. The older trick of marking enemies out in the fog was removed in April 2020. Since February 2021 it also notices camouflaged units from much farther off."
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Detection",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "For a munitions price, marks on the minimap whatever stands near the vehicle for a while, camouflaged enemies too."
+        },
+        {
+          "name": "Reconnaissance Plane",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "Since February 2021 it can call a spotter plane for a munitions price, to see past things that block its own view."
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Locks the half-track where it stands, so that it does not roll off by itself and have to set up again."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck can be salvaged for resources."
+      },
+      "strengths": [
+        {
+          "ref": "sensor:detector",
+          "why": "Notices camouflaged enemies from far off."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "Puts nearby units on the minimap and calls a plane to look where it cannot."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Set up, it watches a long stretch ahead for the whole team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "class:vehicle",
+          "why": "It carries no weapon at all and needs others to protect it."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "A fragile, thinly plated vehicle that belongs behind the line."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:raider",
+          "why": "A fast flanker can come at it from outside its cone, and it cannot shoot back."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Any anti-tank weapon that gets a shot at it wrecks it quickly."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Its detection strips the surprise from camouflaged enemies."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Indirect fire can hit what it reveals from a long way off."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks can open fire on the enemies it finds."
+        },
+        {
+          "ref": "unit:coh2.okw.sdkfz-251-stuka-zu-fuss-half-track",
+          "why": "The rocket half-track drops its barrage on what this one spots."
+        }
+      ],
+      "memorable": "The Uhu: a searchlight half-track with no gun that sits behind the line and finds targets for the whole team.",
+      "as_player": "You drive a gunless spotter: set up behind your front, point the light down a lane, reveal what is nearby when it matters and leave the shooting to teammates.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The first quoted line under each core unit is the game's own description.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "mobility/notes",
+            "armour/notes",
+            "weaknesses",
+            "combos/0",
+            "combos/1",
+            "combos/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; April 2020 reworked the searchlight.",
+          "supports": [
+            "abilities/0",
+            "sensors/notes",
+            "strengths/1",
+            "strengths/2",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "sensors/traits",
+            "sensors/notes",
+            "tier",
+            "strengths/0",
+            "strengths/1",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes; this page brought the handbrake.",
+          "supports": [
+            "abilities/2",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, health, armour and gun tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "From the price tab of the community spreadsheet (docs.google.com, price tab), read but not cited; it predates February 2021. It agrees with the fuel price set on page 7."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "From the speed tab of the community spreadsheet (docs.google.com, speed tab), read but not cited; no cited page gives a speed figure."
+        },
+        {
+          "path": "armour/models",
+          "note": "The front and rear values come from the spreadsheet's health and armour tab; zonal follows the batch's ruling for every vehicle and the note on page 5 of the patch thread that engines can still fail near the very end."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives the sight of the half-track when not set up."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "The unit guide and the wiki page on the army (companyofheroes.fandom.com/wiki/Oberkommando_West, read but not cited) still say the searchlight sees into the fog of war; the April 2020 patch note removed that and is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "body/plan",
+          "note": "No page read shows the body; the searchlight mount is taken from the real vehicle."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its lack of a weapon, its thin plating and the cone it watches."
+        },
+        {
+          "path": "on_death",
+          "note": "Wreck: the CoH2 ability guide (coh2.org guide 88945, read but not cited) shows squads salvaging vehicle wrecks."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "That the set-up needs no key rests on page 5 of the patch thread (the handbrake is there to avoid a new set-up), on the unit guide and on the key list of the Western Front manual (support.feralinteractive.com, read but not cited), which shows no key for this vehicle."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "tracks",
+          "wanted": "half-track",
+          "note": "Wheels in front and tracks behind; the list has only one or the other."
+        },
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up after halting",
+          "note": "Halted, it sets up by itself and then sees much farther in a cone ahead. No key starts it, so it is no deploy-anchor and no mode."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "hold the vehicle in place or in its facing",
+          "note": "No pattern covers a switch that only keeps a vehicle from moving by itself."
+        }
+      ]
+    },
+    {
+      "id": "coh2.okw.goliath",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Goliath",
+      "lineage": "goliath",
+      "flavour_affinity": [],
+      "class": "drone",
+      "nature": "uncrewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Battlegroup Headquarters",
+        "basis": "It comes with the Overwatch commander's Early Warning Systems and is built from any supply half-track that has set up as a headquarters, so the earliest of those decides."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "basis": "No price is in the price tab or the patch notes. It is a one-shot mine paid for in manpower alone, and the only figure seen, in an old commander guide, is far below the low threshold."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "A small tracked mine, much slower than the Panzer IV. It does not crush."
+      },
+      "body": {
+        "plan": "micro-bot",
+        "size": "tiny",
+        "notes": "A small tracked charge."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Light by its kind, a small drone (step 4). No plating to speak of and very little health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal"
+      },
+      "abilities": [
+        {
+          "name": "Detonate",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "per-life",
+          "patterns": [
+            "self-destruct"
+          ],
+          "summary": "Sets off the charge where the mine stands, hurting a wide area with a blast that no armour turns aside; the mine is spent."
+        },
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "In suitable cover, deep snow included, it lies hidden until enemies come close."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "death-blast"
+        ],
+        "basis": "in-game",
+        "notes": "Destroyed early it still explodes, for less damage than a detonation on command."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:self-destruct",
+          "why": "One press can wipe out soldiers or a vehicle it has crept up to."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Waits unseen in cover as a trap."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "It trundles slowly toward its target and can be shot on the way."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "So little health that it often dies before it arrives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector finds it in hiding before it can be set off."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Steady fire stops it on the way, setting it off early."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its blast kills soldiers that let it get close."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It can destroy vehicles too once it is near."
+        },
+        {
+          "ref": "target:structure",
+          "why": "It can blow up fortifications while its owner stays well away."
+        }
+      ],
+      "combos": [],
+      "memorable": "A tiny tracked mine that hides in cover or trundles up to a target and then blows the whole spot apart.",
+      "as_player": "You drive a little tracked bomb: hide in cover and wait, or creep up on a squad, a vehicle or a fortification and blow yourself up. You get one go, so pick it well.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "abilities/1",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses",
+            "counters/0",
+            "counters/1",
+            "armour/notes",
+            "mobility/notes"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/450495",
+          "title": "Overwatch Doctrine, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "The ability line is the game's own text, from files of September 2021.",
+          "supports": [
+            "tier",
+            "counters/2",
+            "roles/primary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/19068/oberkommando-west-commanders",
+          "title": "Oberkommando West Commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "An old commander guide; the cost band leans on its price, the only one seen.",
+          "supports": [
+            "abilities/0",
+            "on_death",
+            "tier",
+            "cost_band/band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+          "title": "COH2 Changelog (page 4), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "The thread copies the official patch notes.",
+          "supports": [
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "Community spreadsheet of Company of Heroes 2 data, speed tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before February 2021.",
+          "supports": [
+            "mobility/speed"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band/band",
+          "note": "No price was found in the price tab, the patch notes or a wiki page on this game; the band is a judgement from an old guide's figure and needs a check. Page 5 of the patch thread (read, not cited) speaks of a big investment.",
+          "sources_disagree": true
+        },
+        {
+          "path": "nature",
+          "note": "The CoH2 pages call it a mine; that it runs by remote control with nobody aboard rests on the first game's page (companyofheroes.fandom.com/wiki/Goliath, read, not cited)."
+        },
+        {
+          "path": "mobility/base",
+          "note": "Tracks rest on the same first-game page, which names it a tracked mine; no CoH2 page read says."
+        },
+        {
+          "path": "body/size",
+          "note": "No page read gives its size; tiny is taken from that tracked mine."
+        },
+        {
+          "path": "armour/models",
+          "note": "One health bar, per the batch's ruling; the spreadsheet's armour tab (read, not cited) shows no armour."
+        },
+        {
+          "path": "tier/band",
+          "note": "The commander unlock alone would be an early call-in (t2); a headquarters truck builds it, so the building's gate is used."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Its camouflage would let raider rank by the armour and cloak step, but a one-use mine does not hit and run, so none is given."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its hiding place being findable and its low health."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-light",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "anti-infantry",
+          "wanted": "area-denial (a mobile mine) or siege (breaking fortifications)",
+          "note": "Neither role's requirement is met by a drive-up bomb, so the closest one left is used."
+        }
+      ]
+    }
+  ]
+}

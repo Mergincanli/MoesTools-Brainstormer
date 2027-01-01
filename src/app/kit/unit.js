@@ -35,7 +35,9 @@ const LOW = { disc: [.66, -1.1, -1.5, .5], 'humanoid-mech': [.42, -2.6, -.6, .6]
 export function makeUnit(u, { paint, plain } = {}) {
   // a researched unit with a model of its own: it brings its own colours, guns and gear
   const own = u.model ? models[u.model] : undefined
-  const rig = new Rig(u.side, paint ?? own?.paint ?? plain ?? u.side); rig.drives = drives
+  const coat = paint ?? (own?.paints?.[u.army] ? { ...own.paint, ...own.paints[u.army] } : own?.paint) ?? plain ?? u.side
+  // glass of a real thing is a calm dark pane: it has no comic stripes
+  const rig = new Rig(u.side, own?.real && typeof coat === 'object' ? { ...coat, calm: true } : coat); rig.drives = drives
   const b = own ? own.build(rig, u) : (bodies[`${u.side} ${u.plan}`] ?? bodies[u.plan] ?? bodies['hull-turret'])(rig, u), S = rig.sockets
   const gun = (tag, name) => { const s = S[tag]; return s && rig.add(tag, s.node, k => (weapons[name] ?? weapons.cannon)(k, u.side), { at: s.at, rot: s.rot, scale: s.scale ?? 1 }) }
   if (u.main && !own) rig.main = gun('main', u.main)
@@ -55,7 +57,7 @@ export function makeUnit(u, { paint, plain } = {}) {
     else other(p.at, rig.add(p.at, s.node, q => make(q, o), { at: p.at === 'inside2' ? [x, y, z + 1.6] : s.at, rot: s.rot ?? (p.at === 'rear' ? [0, Math.PI, 0] : [0, 0, 0]), scale: k }))
   }
   rig.turret = b?.tur
-  rig.group.scale.setScalar(SIZE[u.size] ?? 1)
+  rig.group.scale.setScalar(own?.real ? 1 : SIZE[u.size] ?? 1)
   for (const p of rig.parts.values()) for (const g of p.groups) { g.userData.home = g.position.clone(); g.userData.q = g.quaternion.clone() }
   // what rests on springs: everything of a tank or a truck but its tracks and wheels
   const onlyDrive = c => { let all = true; c.traverse(m => { if (m.userData.tag && m.userData.tag !== 'drive') all = false }); return all }

@@ -1,0 +1,2149 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.81mm-mortar-team",
+      "game": "coh2",
+      "faction": "us",
+      "name": "81mm Mortar Team",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "mortar-team",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Trained at the Barracks, which American players have from the start."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 230,
+        "basis": "Manpower only, no fuel, under the low band's edge. The February 2021 patch trimmed the price a little."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "Carried on foot. The unit guide praises how quickly it moves and packs up, though a 2018 patch later made setting up and packing up slower."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Crew with no armour at all. The crew are clearly easier to hit than a British Infantry Section, the best basic rifle squad."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M1 81mm mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Lobs high-explosive shells over cover on its own once set up. It cannot shell anything very close to it.",
+          "patterns": []
+        },
+        {
+          "name": "M1 Garand rifles (crew)",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The crew's own rifles, fired by the members who are not working the gun.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers under one order."
+      },
+      "abilities": [
+        {
+          "name": "Barrage",
+          "kind": "active",
+          "summary": "Drops a volley of high-explosive shells on a chosen spot.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate",
+          "cooldown": "medium"
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "summary": "Fires smoke shells onto a chosen spot, a screen that blocks sight. It reaches a little further than the normal fire and recharges apart from the other barrage.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate",
+          "cooldown": "medium"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The mortar stays on the ground, and other infantry can man it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells land on squads and buildings the crew cannot see, with walls and cover in between."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke shells blind enemy guns or hide a flanking move."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A small unprotected crew that falls quickly once enemies get close."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot drop shells at its own feet."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "A smaller blast than other armies' mortars, and a slightly shorter reach than the German and Soviet ones."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Shells catch squads at range, cover or not."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Shells buildings and the troops inside them."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Smoke blinds machine guns so that friendly infantry can move up."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:assault",
+          "why": "Fighters who close in overrun the crew, and the mortar cannot answer point-blank."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Smoke screens an advance across ground an enemy gun covers."
+        }
+      ],
+      "memorable": "The early American mortar: shells from behind cover and smoke to blind the guns ahead.",
+      "as_player": "Set up behind your own lines, shell what the team can see for you and drop smoke to open a way forward. Keep enemies away, because you cannot shell your own doorstep. Pack up before they find you.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces unit guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line under each unit is the game's own description; the rest is the writer's advice.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/notes",
+            "armament/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "abilities/0",
+            "abilities/1",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the mortar's changes to reach, minimum reach and set-up.",
+          "supports": [
+            "armament/0/traits",
+            "armament/0/range",
+            "mobility/notes",
+            "abilities/1",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the 2021 smoke and price changes and the crew rifle fix.",
+          "supports": [
+            "cost_band",
+            "abilities/1",
+            "armament/1",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "CoH2 community data sheet, target size and squad size tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before the February 2021 patch.",
+          "supports": [
+            "body/count",
+            "armour"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives this team's pace, so the band is judged. The wiki's pages for other armies' crewed guns and mortars (MG42 Heavy Machine Gun, GrW 34 Mortar Team, PM-41 82mm Mortar Squad, Pak 40, ZiS-3) have them move at rifle-squad pace or a little above it. The unit guide calls this mortar fast and mobile, without a figure."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/1",
+          "note": "The data sheet's small-arms damage tab (gid 705637913) lists a Garand for the mortar crew, with the reach of an ordinary rifle, and a February 2021 bug fix (changelog page 8) names Garands for crew weapons. Neither says how many of the four carry one. The mortar is kept as main weapon although more hands may hold rifles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the smoke button alone: the screen hides friendly troops, but it hides enemies as well and can be thrown on them."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the wiki's warning that mortars are weak in close fighting; no page names who beats this team."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen assumes the team sees as far as the mortar teams of other armies, whose wiki pages (GrW 34 Mortar Team, PM-41 82mm Mortar Squad) give them an ordinary squad's sight; the shells reach about twice that. No page gives this team's own sight."
+        },
+        {
+          "path": "abilities",
+          "note": "The recharge of both barrages comes from the community data sheet's barrage tab (gid 657511013), filled before the February 2021 patch."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up",
+          "note": "The team sets its gun up by itself before firing and packs it up to move. There is no key, so no trait is coded."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.british.m1-81mm-mortar-team",
+      "game": "coh2",
+      "faction": "british",
+      "name": "M1 81mm Mortar Team",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "mortar-team",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A commander ability that costs no command points in Lend Lease Assault and, since 2021, in Mobile Assault. Since the summer 2021 patch the airborne Headquarters Glider can produce the team too."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 240,
+        "basis": "Call-in price in manpower from the June 2019 patch note, under the low band's edge. The 2021 price cut is listed for the American mortar only."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "Carried on foot and set up before it fires. The commander text calls the team highly mobile."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Crew with no armour at all. The crew are somewhat easier to hit than a British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M1 81mm mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "The same mortar as the American team: lobs high-explosive shells over cover and cannot shell anything very close.",
+          "patterns": []
+        },
+        {
+          "name": "Lee Enfield rifles (crew)",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The crew's own rifles, fired by the members who are not working the mortar.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Soldiers under one order. Teams from the glider look like commandos."
+      },
+      "abilities": [
+        {
+          "name": "Barrage",
+          "kind": "active",
+          "summary": "Drops a volley of high-explosive shells on a chosen spot.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate",
+          "cooldown": "medium"
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "summary": "Fires smoke shells onto a chosen spot, a screen that blocks sight, on its own recharge.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate",
+          "cooldown": "medium"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The mortar stays on the ground, and other infantry can man it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Indirect fire that reaches targets far beyond the crew's view."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke shells cut enemy lines of sight."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "A mortar that moves with the army, unlike the dug-in British mortar pit."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A small unprotected crew that falls quickly once enemies get close."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot drop shells at its own feet."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Lobbed explosive shells reach squads behind cover."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:assault",
+          "why": "Fighters who close in overrun the crew, and the mortar cannot answer point-blank."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Smoke screens let friendly infantry close in."
+        }
+      ],
+      "memorable": "British crews borrowing the American mortar, a mobile one to stand beside their dug-in pits.",
+      "as_player": "Follow the push and set up behind it. Shell dug-in squads, lay smoke where your side needs to cross, and move before anyone reaches you.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/452455",
+          "title": "Lend Lease Assault commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own ability text and command point cost, from the files of September 2021.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/notes",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the June 2019 note that added the team and named it the American mortar.",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the June 2021 glider and commander changes and the 2021 smoke change.",
+          "supports": [
+            "tier",
+            "abilities/1",
+            "armament/1",
+            "crew/notes",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the reach and minimum reach of the American mortar.",
+          "supports": [
+            "armament/0/range",
+            "armament/0/traits",
+            "mobility/notes",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "weaknesses",
+            "countered_by"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "Reach, minimum reach and barrages are taken from pages about the American team, on the June 2019 note that it is the same mortar."
+        },
+        {
+          "path": "body/count",
+          "note": "The crew size comes from the British mortar crew row of the community data sheet's target size tab, which may describe the mortar pit; the American mortar team has the same number."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The target size comes from that same tab row and may belong to the pit's crew."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives this team's pace, so the band is judged. The wiki's pages for other armies' crewed guns and mortars (MG42 Heavy Machine Gun, GrW 34 Mortar Team, PM-41 82mm Mortar Squad, Pak 40, ZiS-3) have them move at rifle-squad pace or a little above it. The commander text calls this team highly mobile, without a figure."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/1",
+          "note": "The data sheet's small-arms damage tab (gid 705637913) lists a Lee Enfield for weapon crews, with the reach of an ordinary rifle, and the June 2021 note names it for glider-built teams. Whether the call-in team carries it or the American Garand is not said."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the smoke button alone: the screen hides friendly troops, but it hides enemies as well."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the mortar being an explosive, lobbed weapon; the British pages name no target."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the wiki's warning that mortars are weak in close fighting."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the smoke shells; no page names a partner."
+        },
+        {
+          "path": "strengths",
+          "note": "The commander text calls the team highly mobile; setting that against the fixed mortar pit is our reasoning. The Steam guide 'doctrinal support equipment' section (id 2411613546) only says this mortar comes from the glider and Mobile Assault."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The February 2021 cut is listed under the American mortar. No page says whether the British call-in, priced in June 2019, went down with it; the band stays the same either way."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Off-screen assumes the team sees as far as the mortar teams of other armies, whose wiki pages (GrW 34 Mortar Team, PM-41 82mm Mortar Squad) give them an ordinary squad's sight; the shells reach about twice that."
+        },
+        {
+          "path": "abilities",
+          "note": "The recharge of both barrages is the American mortar's, from the community data sheet's barrage tab (gid 657511013), filled before the February 2021 patch."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up",
+          "note": "The team sets its gun up by itself before firing and packs it up to move. There is no key, so no trait is coded."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.us.m2hb-50-cal-machine-gun-team",
+      "game": "coh2",
+      "faction": "us",
+      "name": "M2HB .50 cal Machine Gun Team",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "m2hb-50-cal-machine-gun-team",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "Unlocked with the Lieutenant and the Platoon Command Post."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Manpower only, no fuel, under the low band's edge."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "Carried on foot, less nimble than the Soviet gun teams. The 2021 patch made it slower to set up and took away its extra speed in retreat."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Crew with no armour at all. The crew are clearly easier to hit than a British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "The unit guide advises a spotter ahead of the gun so that it sees further."
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 cal heavy machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "suppress"
+          ],
+          "summary": "Heavy bursts across a wide arc once set up. Pins infantry and then kills it, and its rounds go through light vehicles.",
+          "patterns": []
+        },
+        {
+          "name": "M1 Garand rifles (crew)",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The crew's own rifles, fired by the members who are not working the gun.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers under one order."
+      },
+      "abilities": [
+        {
+          "name": "Armor Piercing Rounds",
+          "kind": "active",
+          "summary": "For a while the gun fires armour-piercing rounds with more damage and penetration. A quicker-than-usual reload runs first, and each use costs munitions.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The machine gun stays on the ground, and other infantry can man it."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Pins squads in its arc, then cuts them down."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Hits much harder than the Soviet gun teams and covers a wide arc."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Armour-piercing rounds make it a real threat to light vehicles for a short time."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Fires only into the arc it faces, so a squad coming from the side gets through."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "An unprotected crew that small arms can wipe out."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Suppresses and kills massed squads in the open."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Its heavy rounds stop early rushes by light vehicles."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Riflemen who work around the side shoot the crew."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "It is no answer to tanks; the wiki excepts even the Luchs light tank from what it can stop."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter in front lets the gun open fire at its full reach."
+        }
+      ],
+      "memorable": "A heavy .50 calibre team that pins infantry and chews through light vehicles.",
+      "as_player": "Choose the arc, set up behind cover and pin whatever walks into it. Load armour-piercing rounds when a light vehicle rushes you. Have a friend watch your sides.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces unit guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line under each unit is the game's own description; the rest is the writer's advice.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "combos",
+            "sensors/notes"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/notes",
+            "armament/0",
+            "strengths",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 ability guide mark 2.0 (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists each ability button with its effect and cost, without naming the unit beside every entry.",
+          "supports": [
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the 2021 set-up and retreat changes, the note on the gun's special ammunition and the crew rifle fix.",
+          "supports": [
+            "abilities/0",
+            "mobility/notes",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "CoH2 community data sheet, target size and squad size tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before the February 2021 patch.",
+          "supports": [
+            "body/count",
+            "armour"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page gives this team's pace, so the band is judged. The wiki's pages for other armies' crewed guns and mortars (MG42 Heavy Machine Gun, GrW 34 Mortar Team, PM-41 82mm Mortar Squad, Pak 40, ZiS-3) have them move at rifle-squad pace or a little above it."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from the community data sheet's weapon tab (health, armour, range and penetration), which predates the 2021 patch and is not cited."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Coded kinetic as a machine gun's default. The sources say it pierces light vehicles but do not call it an anti-tank gun."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page names this team's side arm. A February 2021 bug fix (changelog page 8) speaks of Garands for crew weapons in general, and the data sheet's small-arms damage tab (gid 705637913) lists one for the American mortar crew only. The gun is kept as main weapon although more hands may hold rifles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the armour-piercing button and on the description naming light vehicles; the button also adds damage against everything."
+        },
+        {
+          "path": "countered_by",
+          "note": "The tank entry is reasoned: the sources give the gun only light vehicles, and the wiki excepts the Luchs."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up",
+          "note": "The team sets its gun up by itself before firing and packs it up to move. There is no key, so no trait is coded."
+        },
+        {
+          "path": "roles",
+          "used": "anti-infantry, anti-armour",
+          "wanted": "disabler",
+          "note": "Pinning squads is half of this gun's job, but the suppress trait is not on the list of things the disabler role requires, so the role is left out."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The machine gun is coded kinetic; the anti-armour role comes from the armour-piercing ammunition button."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.us.m1-57mm-anti-tank-gun",
+      "game": "coh2",
+      "faction": "us",
+      "name": "M1 57mm Anti-tank Gun",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "lineage": "m1-57mm-anti-tank-gun",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour"
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Unlocked with the Captain and the Company Command Post."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Manpower only, no fuel, under the low band's edge."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "Pushed by its crew; light for an anti-tank gun, quicker to move than the German and Soviet ones."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four-man crew."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Crew with no armour at all. The crew are somewhat easier to hit than a British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "57mm Gun M1",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "Accurate armour-piercing shot fired straight at vehicles. It can hit soldiers but does them little harm, and its blast reaches barely past the point of impact.",
+          "patterns": [],
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "M1 Garand rifles (crew)",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The crew's own rifles, fired by the members who are not working the gun.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers under one order."
+      },
+      "abilities": [
+        {
+          "name": "Armor-Piercing Discarding-Sabot Rounds",
+          "kind": "active",
+          "summary": "For a while the crew loads sabot rounds that go through much thicker armour, for use against heavy tanks. Each use costs munitions.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Take Aim",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "For a short while the gun sees much further ahead and reaches further. Each use costs munitions.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The gun stays on the ground, and other infantry, the enemy's included, can man it."
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Good penetration and accuracy against tanks."
+        },
+        {
+          "ref": "range:long",
+          "why": "Fires far past rifle reach at vehicles a spotter finds."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheaper and easier to move than the German and Soviet anti-tank guns."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A soft crew that infantry overrun."
+        },
+        {
+          "ref": "mobility:foot",
+          "why": "The crew has no retreat key, so a gun that is caught is usually lost."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Covers only the front; flankers have time while it turns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Goes through tanks and other vehicles, with sabot rounds for the heavy ones."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads shoot the crew, and then can take the gun."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Spotters reveal tanks right out at the gun's maximum range."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Friendly squads keep enemy infantry off the crew."
+        }
+      ],
+      "memorable": "A light, cheap American anti-tank gun with sabot rounds for the big cats.",
+      "as_player": "Face the road tanks will use and wait for a spotter to show them. Save sabot rounds for heavy armour. Keep friends close: you cannot fight off infantry or run home.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces unit guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line under each unit is the game's own description; the rest is the writer's advice.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/notes",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility/notes",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 ability guide mark 2.0 (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists each ability button with its effect and cost, without naming the unit beside every entry.",
+          "supports": [
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 veterancy guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists what each rank gives, unit by unit.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the note that made Take Aim a timed ability and set its recharge.",
+          "supports": [
+            "abilities/1",
+            "armament/0"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "body/count",
+          "note": "The crew size comes from the community data sheet's target size tab."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The target size comes from the same tab, which predates a further rise for all anti-tank gun crews in February 2021 (changelog page 8)."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives this team's pace, so the band is judged. The wiki's pages for other armies' crewed guns and mortars (MG42 Heavy Machine Gun, GrW 34 Mortar Team, PM-41 82mm Mortar Squad, Pak 40, ZiS-3) have them move at rifle-squad pace or a little above it."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from the community data sheet's weapon tab. The guide's advice to use spotters could be read as off-screen; a straight-firing gun is kept at long."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page names this crew's side arm. A February 2021 bug fix (changelog page 8) speaks of Garands for crew weapons in general, and the data sheet's small-arms damage tab (gid 705637913) lists one for the American mortar crew only. The gun is kept as main weapon although more hands may hold rifles."
+        },
+        {
+          "path": "weaknesses",
+          "note": "That it cannot retreat comes from an early patch note (changelog page 2), which says so of every anti-tank gun but the Raketenwerfer; no page says it of this gun by name. The narrow arc comes from the community data sheet's firing-arc tab (gid 1860169315)."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the community data sheet's blast tab (gid 1619743570), which gives these shells a blast of a small fraction of a metre."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Buildings are left out because no page read says its shells hurt them."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.us.m1-75mm-pack-howitzer",
+      "game": "coh2",
+      "faction": "us",
+      "name": "M1 75mm Pack Howitzer",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "m1-75mm-pack-howitzer",
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Unlocked at the Company Command Post, once the Captain has arrived and the post has been upgraded."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, no fuel, just above the low band's edge."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "Light enough for its crew to move."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six-man crew since the February 2021 patch."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Crew with no armour at all. The crew are clearly easier to hit than a British Infantry Section."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M1A1 75mm pack howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Arcing high-explosive shells at targets within its reach, over cover, but none at anything closer than about a rifle's reach. Hits hard but not very accurately.",
+          "patterns": []
+        },
+        {
+          "name": "M1 Garand rifles (crew)",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The crew's own rifles, fired by the members who are not working the gun.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Six soldiers under one order."
+      },
+      "abilities": [
+        {
+          "name": "High Explosive Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Shells a chosen spot well beyond the gun's normal reach.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "White Phosphorous Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "A barrage of white phosphorus shells on a chosen spot. Vehicles in the smoke cannot fire, and it wears infantry down to a last sliver of health without killing them.",
+          "patterns": [
+            "bombard-area",
+            "leave-hazard-zone"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "HEAT Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "A barrage of anti-tank high-explosive shells on a chosen spot, which go through armour far better.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The howitzer stays on the ground, and other infantry can man it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells from far behind the line."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Breaks up bunched infantry and fixed positions."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its barrage reaches much further than a mortar's and hits harder."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Flankers with small arms kill the crew."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Its shells scatter, so single shots often miss."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot shell what has come within about a rifle's reach, so others must keep squads away."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Made to hit massed squads."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Shells static targets such as buildings."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Squads that get around the side shoot the crew."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Set beside an anti-tank gun, the pair can halt an enemy push that includes tanks."
+        }
+      ],
+      "memorable": "A little howitzer that a gun crew drags along, reaching further than any mortar.",
+      "as_player": "Stay well behind your team. Let it shoot what comes in reach and use barrages on dug-in squads beyond that. Move once the enemy learns where you are.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces unit guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line under each unit is the game's own description; the rest is the writer's advice.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/notes",
+            "armament/0",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "armament/0",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/34482/tip-of-the-week-8-the-pak-howitzer-and-the-leig",
+          "title": "Tip of the Week #8: the Pak Howitzer and the LeIG (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A 2015 article by the site's own writers. Used for what the first two ranks bring and for the gun's need of guards; its advice on direct fire is older than the change to arcing shells.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the recharge of the three barrages. Its note spells the name Pak Howitzer but lists this gun's three shell types.",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the larger crew and the crew rifle fix.",
+          "supports": [
+            "body/count",
+            "armament/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities",
+          "note": "Whether this team can use the game's retreat key is not settled; no page read says, so neither a retreat nor its lack is recorded."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What the phosphorus smoke does comes from a 2015 article. No page about this gun says that the smoke blocks sight, so no smoke-screen pattern is coded."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The cited article has the HEAT shells take the place of the ordinary barrage at the second rank; the veterancy guide on the same site has them as a barrage of their own, and a September 2019 patch note (changelog page 7) lists three barrages.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Long reach rests on the guide's words and on the community data sheet's weapon tabs, which predate the 2021 patch. Off-screen assumes the team sees as far as other armies' gun teams, whose wiki pages give an ordinary squad's sight."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Patch notes from the game's early years added and then removed a light suppression; the wiki page still mentions it. It is not coded.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "The target size comes from the community data sheet's target size tab."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives this team's pace, so the band is judged. The wiki's pages for other armies' crewed guns and mortars (MG42 Heavy Machine Gun, GrW 34 Mortar Team, PM-41 82mm Mortar Squad, Pak 40, ZiS-3) have them move at rifle-squad pace or a little above it."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page names this crew's side arm. A February 2021 bug fix (changelog page 8) speaks of Garands for crew weapons in general, and the data sheet's small-arms damage tab (gid 705637913) lists one for the American mortar crew only. The gun is kept as main weapon although more hands may hold rifles."
+        },
+        {
+          "path": "combos",
+          "note": "The wiki's strategy text suggests it together with a second anti-tank gun; the division of work is our reading."
+        },
+        {
+          "path": "tier/basis",
+          "note": "The upgrade of the post comes from the December 2018 tech changes (changelog page 6), not cited here; the wiki's army page has the Captain alone unlock the gun. The band is the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits/1",
+          "note": "The minimum reach comes from the community data sheet's explosive damage tab (gid 258896154), filled before the February 2021 patch."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/traits",
+          "used": "none",
+          "wanted": "automatic set-up",
+          "note": "The team sets its gun up by itself before firing and packs it up to move. There is no key, so no trait is coded."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.us.m7b1-priest-howitzer",
+      "game": "coh2",
+      "faction": "us",
+      "name": "M7B1 'Priest' Howitzer",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "lineage": "priest-self-propelled-artillery",
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Called in by the Infantry Company commander, where it is the dearest of the five abilities in command points."
+      },
+      "cost_band": {
+        "band": "medium",
+        "basis": "Judged. The data sheet, the patch notes and the wiki give no price; the only figures found are in an old commander guide and would put it in this band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.73,
+        "traits": [
+          "crush"
+        ],
+        "notes": "Quicker than infantry but a little slower than the standard Sherman. Runs infantry over."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A 105mm howitzer mounted on a Sherman tank chassis."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Thin plate, far below a Sherman's, with the rear about half the front. The main gun and engine can be knocked out when badly damaged."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "105mm howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Heavy shells thrown from very far away onto a chosen spot, through its barrage orders.",
+          "patterns": []
+        },
+        {
+          "name": ".50 cal machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "summary": "The vehicle's own heavy machine gun, for shooting straight at threats to protect itself. It harms soldiers, not tanks.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Our proposal: the driver keeps the howitzer and a gunner takes the machine gun. In the source the crew stays inside and cannot be put on the ground."
+      },
+      "abilities": [
+        {
+          "name": "Barrage",
+          "kind": "active",
+          "summary": "Fires a volley of howitzer shells at a chosen spot far away.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate",
+          "cooldown": "long"
+        },
+        {
+          "name": "Creeping Barrage",
+          "kind": "active",
+          "summary": "A second barrage order gained at the first rank, firing the same shells as the ordinary barrage in its own pattern.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "veterancy",
+          "cooldown": "long"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells targets from very far back."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Heavy blasts for bunched infantry and fixed positions."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Can still shoot soldiers who come close."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin armour, thinnest behind: tanks that reach it win."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "The howitzer is for distant spots; against enemies close by it has little but the machine gun."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Effective against massed squads."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Effective against light fixed positions."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anything built to kill tanks cuts through its thin plate if it gets close."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry push forward while the howitzer shells whatever holds them up."
+        }
+      ],
+      "memorable": "The Sherman-based howitzer that buries positions under creeping barrages.",
+      "as_player": "Sit far back and call barrages where the team finds targets. A friend on the machine gun chases off infantry. Never let a tank see you.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/186414",
+          "title": "Infantry Company commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Prints the game's own ability text and command point cost, from the files of September 2021.",
+          "supports": [
+            "roles",
+            "tier",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/19066/u-s-forces-commanders",
+          "title": "U.S. Forces commanders guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Quotes the game's description of the Priest; the tip about its machine gun is the site's own.",
+          "supports": [
+            "roles",
+            "cost_band",
+            "body/notes",
+            "armament/0",
+            "armament/1",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 veterancy guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists what each rank gives, unit by unit.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the note that the Priest's crew can no longer get out and for the creeping barrage change.",
+          "supports": [
+            "abilities/1",
+            "crew/notes"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 community data sheet, speed tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Filled before the February 2021 patch.",
+          "supports": [
+            "mobility/speed",
+            "mobility/speed_raw",
+            "mobility/traits",
+            "mobility/notes"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "No current price was found. The old commander guide's figures are not used as a raw price."
+        },
+        {
+          "path": "armament/1",
+          "note": "The cited source for the machine gun is one tip in the commander guide. The data sheet's small-arms damage tab (gid 705637913) lists the same gun, mounted on the Priest, with the reach of an ordinary rifle."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Infantry only follows that tip's wording; it does not say what the gun does to light vehicles or buildings."
+        },
+        {
+          "path": "crew/model",
+          "note": "Driver and gunner follows from the separate machine gun, which one tip and one tab of the community data sheet give it; without that gun the proposal would be solo."
+        },
+        {
+          "path": "armament/0",
+          "note": "No page read says outright whether the howitzer ever fires by itself. An early patch note (changelog page 2) took away an attack-ground key it had been given by mistake, which fits a gun that fires only its barrages."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Body aim follows from the community data sheet's firing-arc tab (gid 1860169315), where the howitzer turns only a little to each side."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach figure in the community data sheet's weapon tab agrees with the guides' words. No page gives the vehicle's own sight; the reach is about five times an ordinary squad's."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The cited pages do not say how the creeping barrage lays its shells. Two Steam guides (ids 276078179 and 2811252848, the second about a mod) have them fall in a line."
+        },
+        {
+          "path": "armour",
+          "note": "Class and notes are judged from the community data sheet's weapon tab, which gives about half a Sherman's health and much thinner plate. The knocked-out gun and engine are the game-wide rule of February 2021 (changelog page 8)."
+        },
+        {
+          "path": "body/plan",
+          "note": "Coded as a fixed-gun hull because no page gives it a turret."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the game-wide wreck and salvage rule, shown by the Salvage entry of the COH2.ORG ability guide."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its thin armour; no page names what beats it."
+        },
+        {
+          "path": "combos",
+          "note": "The pairing rests on the Infantry Company paragraph of the wiki's US Forces page, which sets field artillery behind infantry; it is not cited here."
+        },
+        {
+          "path": "armament/0/traits/1",
+          "note": "The minimum reach comes from the community data sheet's explosive damage tab (gid 258896154). An early patch note (changelog page 2) also speaks of one for the creeping barrage."
+        },
+        {
+          "path": "abilities",
+          "note": "The recharge of both barrages comes from the community data sheet's barrage tab (gid 657511013), filled before the February 2021 patch."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament/0",
+          "used": "artillery",
+          "note": "The main gun appears to fire only through barrage buttons. It is kept as a weapon, since otherwise the howitzer carriage would have no howitzer, and the buttons are recorded too."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    },
+    {
+      "id": "coh2.us.m8a1-howitzer-motor-carriage",
+      "game": "coh2",
+      "faction": "us",
+      "name": "M8A1 Howitzer Motor Carriage",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "lineage": "m8a1-howitzer-motor-carriage",
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "siege",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Battalion Command Post",
+        "basis": "Unlocked with the Major and the Battalion Command Post."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 485,
+        "basis": "Manpower plus three times the fuel, which falls in the low band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Light and quick, a little faster than the standard Sherman. The February 2021 patch stopped it running infantry over."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Thin plate, far below a Sherman's and somewhat thinner behind. The main gun and engine can be knocked out when badly damaged."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M3 75mm howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "lobbed",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Accurate arcing shells that clear hedges and buildings. Its own fire reaches only somewhat past rifle range and cannot hit what stands right beside it.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One weapon, so one player. The source's four-man crew can get out."
+      },
+      "abilities": [
+        {
+          "name": "HE Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "A longer-reaching barrage of explosive shells on a chosen spot; it can keep shelling while it drives, as long as that spot is in range.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Shells a chosen spot with smoke, on a recharge apart from the explosive barrage.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Concealing Smoke",
+          "kind": "active",
+          "summary": "A smoke canister gained at the first rank that helps the vehicle slip out of danger.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "summary": "While the crew is outside, it mends damaged vehicles and buildings for free until they are whole, on order or, for vehicles close by, unasked. The crew fights poorly with submachine guns, and the empty vehicle can be taken.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "summary": "From the first rank the crew outside can fix one broken part and a little health at once, for munitions.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Shells massed infantry and defences over cover, even while driving."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Gets into a firing position quickly, with no crew to carry a gun there."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke covers friends or its own retreat."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thin armour; tanks and anti-tank guns beat it."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its ordinary fire is short for a howitzer, so it must come forward to use it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Wears down massed squads, behind cover too."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Effective against buildings and what hides behind them."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Can hurt light vehicles."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons go straight through it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks outfight it."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Fires from behind friendly infantry and breaks the defences in their way."
+        }
+      ],
+      "memorable": "A small American self-propelled howitzer that drops shells over hedges and on the move.",
+      "as_player": "Keep behind the line and shell soldiers you can see, then barrage the ones you cannot. Use smoke to get away. Tanks are a signal to leave.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces unit guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "The quoted line under each unit is the game's own description; the rest is the writer's advice.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "abilities/0",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Army page with a paragraph for each unit and the tech order.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "armament/0",
+            "strengths",
+            "counters",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 veterancy guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Lists what each rank gives, unit by unit.",
+          "supports": [
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the recharge of both barrages.",
+          "supports": [
+            "abilities/0",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Forum thread that copies the official patch notes. Used for the 2021 cut to its own reach, the reworked barrage and the end of crushing.",
+          "supports": [
+            "mobility/notes",
+            "armour/notes",
+            "armament/0/range",
+            "abilities/0",
+            "abilities/1",
+            "roles",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The guide calls it an indirect fire platform, but its own fire is no longer long since 2021, so siege is left to the barrage."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Siege rests on the barrage reaching long: the community data sheet's barrage tab (gid 657511013) gives it more than twice a rifle's reach. Buffer rests on the smoke barrage. The repairs its crew does after getting out are not counted as a support role."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed comes from the community data sheet's speed tab, which predates the 2021 patch."
+        },
+        {
+          "path": "armour",
+          "note": "Class and notes are judged from the community data sheet's weapon tab, which gives well under a Sherman's health and plate."
+        },
+        {
+          "path": "body/plan",
+          "note": "The turret comes from the community data sheet's firing-arc tab (gid 1860169315), where the gun turns all the way round."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The patch notes give a smoke barrage while the veterancy guide gives a first-rank smoke; they are read as two buttons. No page about this vehicle says that its smoke blocks sight; the wiki's army page says so of the army's mortar smoke."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Rests on the wiki's Vehicle Crew page, which covers American vehicles in general. The crew also starts repairs by itself, which a passive would fit; the button decides."
+        },
+        {
+          "path": "abilities/4",
+          "note": "Rests on the wiki's Vehicle Crew page."
+        },
+        {
+          "path": "on_death",
+          "note": "Rests on the game-wide wreck and salvage rule, shown by the Salvage entry of the COH2.ORG ability guide."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page gives this unit's own sight, so the medium band is our proposal."
+        },
+        {
+          "path": "armament/0/traits/1",
+          "note": "The minimum reach comes from the community data sheet's explosive damage tab (gid 258896154), filled before the February 2021 patch."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-guns"
+    }
+  ]
+}

@@ -634,7 +634,7 @@ The pattern itself is uncommon, so on a rolled card these variants appear from s
 - Punish the swap: hit infantry while they walk to board or after they leave, before the vehicle's threat changes.
 - Catch deploy-to-fire carriers while they move, and attack fixed firing ports from their blind side.
 
-**Source units in the database:** MARV, Overlord, Battle Bus, Combat Chinook, Multigunner IFV, Stinger
+**Source units in the database:** MARV, Bren Carrier, Kangaroo Carrier, Infantry Halftrack, M3 Halftrack, Sdkfz 251 Halftrack, Overlord, Battle Bus, Combat Chinook, Multigunner IFV, Stinger
 
 **Other examples found (to be entered as source units during the research run)**
 

@@ -1,0 +1,2614 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.british.infantry-section",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Infantry Section",
+      "lineage": "infantry-section",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "area-denial",
+          "engineer"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Field Headquarters",
+        "basis": "Trained at the Field Headquarters, the British starting building, with no tech step."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Well under half the average price of the four standard medium tanks that anchor the bands."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed; it is taken to move like an ordinary rifle squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four men as bought; the army-wide Bolster research adds a fifth."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Plain infantry. In the game data it is the hardest to hit of the five armies' basic rifle squads, which makes it the yardstick for dodging, so it is not coded as evasive. The wiki calls it a little sturdier than average. Cover protects it further."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight. The Pyrotechnics upgrade lets it see somewhat further and uncover hidden enemies from much further away."
+      },
+      "armament": [
+        {
+          "name": "Lee-Enfield rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles carried by every man. In cover the squad works its bolts much faster. They barely scratch vehicles."
+        },
+        {
+          "name": "Bren light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Taken from the weapon racks for munitions; a squad can carry two. It adds steady fire against soldiers but cannot fire on the move.",
+          "condition": "Bought on the squad once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A launcher from the weapon racks that throws heavy anti-tank rounds with a short blast, giving the squad a way to hurt vehicles at the cost of some anti-infantry fire. Soldiers take little from it.",
+          "condition": "Bought on the squad once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Field defences (sandbags and trench)",
+          "kind": "active",
+          "summary": "Builds a line of sandbags that gives heavy cover, or a slit trench for one squad, sniper or machine-gun team. With the Defensive Operations commander it can lay barbed wire too.",
+          "patterns": [
+            "build-cover"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Build caches",
+          "kind": "active",
+          "summary": "Puts up a munitions or fuel cache on a resource point to raise the team's income.",
+          "patterns": [
+            "build-structure"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Mills bomb",
+          "kind": "active",
+          "summary": "A fragmentation grenade against soldiers bunched in cover or buildings. It needs the army's grenade research, and each throw draws on the team's munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "A heavy charge with a slow fuse and a wide blast that can stun vehicles caught in it. It needs Hammer Tactics and costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Distribute Medical Supplies",
+          "kind": "active",
+          "summary": "After buying the medical kit, the squad heals itself and friendly soldiers close by while out of combat. Buying it rules out Pyrotechnics.",
+          "patterns": [
+            "repair-allies",
+            "heal-self",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade",
+          "exclusive_group": "support-kit"
+        },
+        {
+          "name": "Coordinated Fire",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "With Pyrotechnics, throws a smoke marker flare that every available base howitzer then shells. Costs munitions, and the kit rules out medical supplies.",
+          "patterns": [
+            "bombard-area",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade",
+          "exclusive_group": "support-kit"
+        },
+        {
+          "name": "Off-Map Smoke Barrage",
+          "kind": "active",
+          "summary": "Also from Pyrotechnics: calls smoke shells from off the map, after a short delay, to blind a position. All sections and officers share its cooldown, and each call costs munitions.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Lay mines (Defensive Operations)",
+          "kind": "active",
+          "summary": "The Advanced Emplacement commander's Defensive Operations lets sections plant mines.",
+          "patterns": [
+            "lay-mines"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Build emplacements (Defensive Operations)",
+          "kind": "active",
+          "summary": "With the Advanced Emplacement commander the squad raises emplaced weapons that hold their spot and fight on their own.",
+          "patterns": [
+            "deploy-turret"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Repair emplacements (Defensive Operations)",
+          "kind": "channel",
+          "summary": "With the same commander the squad repairs its emplacements, though not vehicles.",
+          "patterns": [
+            "repair-allies"
+          ],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Fighting from cover it fires far faster and is very good against soldiers at long range, more so with two Brens."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "It makes its own cover with sandbags and trenches where the map has none."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Grenades, rack weapons, a fifth man and a medical or artillery kit keep it useful late in a match."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It captures points a little faster than most squads."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its rifles do little to vehicles and it has no light anti-tank weapon unless it buys PIATs, which take away from its anti-infantry fire."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Caught without cover it loses its quick rate of fire and is easier to hit."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Early rushes by scout cars, flame half-tracks and light tanks are dangerous, as the stock section cannot drive them off."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Assault infantry that get in close overpower a section fighting alone."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "From cover it holds off other basic squads at long range, and grenades drive soldiers out of buildings and cover."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Dedicated anti-tank units cover the gap the section has against light vehicles."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A second squad against soldiers backs the section up when assault infantry close in."
+        },
+        {
+          "ref": "unit:coh2.british.infantry-section",
+          "why": "A second section backs the first one up when assault infantry close in."
+        }
+      ],
+      "memorable": "The British line squad that turns a sandbag wall into a firing position and can be kitted to heal or to call in the guns.",
+      "as_player": "Set up behind your own sandbags and trade rifle fire at range, then choose a medical kit or flares to decide what you add to the team. Keep an anti-tank teammate near when enemy cars and half-tracks roam.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Section_(CoH2)",
+          "title": "Infantry Section (CoH2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body/count",
+            "armour",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/4",
+            "abilities/5",
+            "abilities/8",
+            "abilities/9",
+            "weaknesses",
+            "countered_by",
+            "combos",
+            "strengths",
+            "counters",
+            "armament/2"
+          ],
+          "note": "Infobox for price, squad size, building and rifles; text and traits for cover, defences, kits and weak points. Its third-rank scoped rifles were removed by a later patch."
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "armament/1",
+            "armament/2",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "sensors/notes",
+            "counters",
+            "body/notes",
+            "strengths",
+            "weaknesses"
+          ],
+          "note": "Copies the game's unit description inside its own jokes; the plain sentences and closing line are used. The weapon rack and grenade sections are the guide's own."
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/6",
+            "strengths",
+            "abilities/4",
+            "abilities/5",
+            "sensors/notes",
+            "counters"
+          ],
+          "note": "One player's guide: two Brens, sandbags, trenches, caches, the two kits and the capture bonus."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 Changelog, page 8, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "abilities/6",
+            "abilities/7",
+            "sensors/notes",
+            "strengths",
+            "armament/2/can_target"
+          ],
+          "note": "Copies the official patch notes of 2021: the smoke barrage rework and longer detection with Pyrotechnics, and mines and wire from Defensive Operations.",
+          "version": "4.0.0.23887 to 4.0.0.24250"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 Changelog, page 6, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/5/cooldown"
+          ],
+          "note": "Copies the official notes that shortened the wait for the flares calling the base howitzers.",
+          "version": "December 2017"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed; medium is judged as ordinary rifle pace."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on the sandbags and trenches and engineer on the caches. Support from the medical kit and anti-armour from PIATs come only from purchases and rank below them."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed because the small-arms data tab (community spreadsheet, gid 705637913) gives the rifle a token penetration, far below even thin armour; no page says what it does to buildings."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The coh2.org guide calls the Bren best at long range, but the small-arms data tab (gid 705637913) gives it the same maximum reach as the rifle."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The coh2.org guide calls the PIAT short-ranged; the ballistic data tab (community spreadsheet, gid 483785063) gives it the rifle's maximum reach, so medium."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the ballistic data tab (community spreadsheet, gid 483785063) works out its damage to a soldier-sized target, and page 8 of the patch notes only keeps it from picking infantry by itself. No page says it hurts buildings."
+        },
+        {
+          "path": "armament/2/delivery",
+          "note": "Projectile rests on the ballistic data tab (gid 483785063) listing the launcher as a travelling shot. Page 5 of the patch notes adds that the round homes in when nothing is in the way; that page is not cited, so no homing trait is coded."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "note": "Read as a strike called on a spot (bombard-area), since the flare brings the barrage itself; it could also be read as spotting for friendly guns."
+        },
+        {
+          "path": "abilities/8",
+          "note": "Emplacement building, and the repair in the next entry, rest on the wiki's line about the Advanced Emplacement commander; the coh2stats page for that commander (British, 450553) only speaks of extra defences."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The blast data tab (community spreadsheet, gid 1619743570) lists a blast radius for the PIAT, shorter than an arm. A listed radius counts as an area hit, however short."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the target-size data tab (community spreadsheet, gid 1867055077), which makes this the hardest to hit of the five armies' basic rifle squads, and so the yardstick for evasive."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0",
+          "used": "build-cover recorded on the unit",
+          "wanted": "a decision on whether sandbag building is a game-wide mechanic",
+          "note": "The Steam guide says several armies' basic squads build sandbags, but the registry list does not name it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.assault-infantry-section",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Assault Infantry Section",
+      "variant_of": "coh2.british.infantry-section",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "area-denial",
+          "engineer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A Lend-Lease commander call-in that needs no command points; early call-ins count as the middle tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Under half the average price of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed; it is taken to move like an ordinary rifle squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Arrives with five men; the Bolster research does not change it."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Easier to hit than the Infantry Section (its target size is that of a plain basic squad), though a later patch made it a touch harder to hit. Ranks make it harder still to hit."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight."
+      },
+      "armament": [
+        {
+          "name": "Sten submachine gun",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Five submachine guns with the same figures as the US assault engineers' grease guns: strongest close up, weak at the far end of their reach and next to harmless against vehicles."
+        },
+        {
+          "name": "Thompson submachine gun",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Two men swap to Thompsons, which greatly raises the squad's close-range firepower; the purchase also opens the smoke grenade.",
+          "condition": "Bought on the squad for munitions (the Thompson package).",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Field defences (sandbags and trench)",
+          "kind": "active",
+          "summary": "Builds sandbag lines for cover and slit trenches, like the Infantry Section.",
+          "patterns": [
+            "build-cover"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Build caches",
+          "kind": "active",
+          "summary": "Puts up a munitions or fuel cache on a resource point, like the Infantry Section.",
+          "patterns": [
+            "build-structure"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Mills bomb",
+          "kind": "active",
+          "summary": "A fragmentation grenade against soldiers in cover or buildings, after the army's grenade research; costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "The sections' heavy slow-fused charge, after Hammer Tactics; costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "No.77 white phosphorus grenade",
+          "kind": "active",
+          "summary": "From the first veterancy rank, the squad can throw a white phosphorus grenade, which goes on hurting soldiers near where it lands. Costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "leave-hazard-zone"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Smoke grenade",
+          "kind": "active",
+          "summary": "Comes with the Thompson package: a smoke screen to close on a position. It shares its cooldown with the fragmentation grenades and costs munitions.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:assault",
+          "why": "A strong close-quarters squad from early on, and two Thompsons push it a lot further."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The Thompson package adds both firepower and a smoke grenade."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "With the package it can blind a position and walk in."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Submachine guns barely scratch armour and the squad carries no anti-tank weapon."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "It has to walk into reach, and the patch notes say it had trouble closing in late in a match before it got smoke."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:long",
+          "why": "Enemies who keep it at a distance blunt guns that only bite up close."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles are all but safe from its small arms."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It does well against soldiers at close quarters."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A Universal Carrier can drive it round to hit a machine-gun team from the side."
+        },
+        {
+          "ref": "unit:coh2.british.universal-carrier",
+          "why": "The guide names the carrier as the ride that gets this close-range squad round a machine-gun team."
+        }
+      ],
+      "memorable": "A cheap Lend-Lease squad that brings American submachine guns to an early brawl.",
+      "as_player": "Get close through cover, buy the Thompsons and use smoke or phosphorus to open the way in. Stay out of open ground and away from armour.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/452455",
+          "title": "Lend-Lease Assault Regiment, British commander, coh2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier"
+          ],
+          "note": "Prints the game's ability text, which says these are sections with assault packages, and the command point cost."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 Changelog, page 7, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "body/count",
+            "armament/0",
+            "armament/1",
+            "abilities/2",
+            "abilities/4",
+            "armour/notes"
+          ],
+          "note": "Copies the official notes of 2020 that made the squad its own call-in.",
+          "version": "4.0.0.23377"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 Changelog, page 8, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/4",
+            "abilities/5",
+            "armour/notes",
+            "weaknesses",
+            "strengths"
+          ],
+          "note": "Copies the official notes of June 2021: the smoke grenade, the phosphorus grenade moved to the first rank.",
+          "version": "4.0.0.24156"
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "armament/1",
+            "strengths",
+            "counters",
+            "combos",
+            "roles/primary",
+            "armament/0"
+          ],
+          "note": "One player's guide; says the squad keeps the normal section's abilities and names the Universal Carrier as its ride."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "Target size of infantry, community data spreadsheet",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes",
+            "body/count"
+          ],
+          "note": "Game data filled before the patch of February 2021."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial and engineer rest on the guide's statement that the squad keeps the normal section's abilities. Its submachine guns would otherwise give anti-infantry."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page read lists this squad's build menu; sandbags, trenches and caches are inferred from the Steam guide saying it keeps the normal section's abilities."
+        },
+        {
+          "path": "abilities/3",
+          "note": "No page read names the Gammon bomb for this squad; it is inferred from the same statement."
+        },
+        {
+          "path": "abilities",
+          "note": "No page read says whether it can buy the medical or pyrotechnic kit, so neither is listed."
+        },
+        {
+          "path": "armament",
+          "note": "No page read says whether it can take weapons from the racks, so none is listed."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The sources call it a close-quarters squad, but the small-arms data tab (community spreadsheet, gid 705637913) gives the Sten the rifle's full reach with weak fire far out."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed because the small-arms data tab (gid 705637913) gives a token penetration; no page says what these guns do to buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from its short-range guns and its lack of anti-tank weapons; no page names what beats it."
+        },
+        {
+          "path": "abilities/4/patterns",
+          "note": "Page 8 of the patch notes counts this grenade among those that hurt over time, and the small-arms data tab (gid 705637913) lists a lingering part for it. No page says how long the patch lasts."
+        },
+        {
+          "path": "abilities/4/source",
+          "note": "The Steam guide and page 7 of the patch notes tie this grenade to the Thompson package; page 8 later moved it to the first rank, and is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small-arms data tab (gid 705637913) gives the Thompsons of other squads the rifle's full reach, so medium; like the Stens they do their work up close."
+        }
+      ],
+      "fit_notes": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.raid-section",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Raid Section",
+      "variant_of": "coh2.british.infantry-section",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "area-denial",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A Tactical Support commander call-in that needs no command points."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Under half the average price of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "traits": [
+          "boost"
+        ],
+        "notes": "No page read gives a speed. A sprint bought per use with munitions appears once the Platoon Command Post stands."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "A little easier to hit than the Infantry Section. It gets no extra protection from cover as other sections do, but pays no penalty for fighting in the open."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight."
+      },
+      "armament": [
+        {
+          "name": "Lee-Enfield rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Rifles tuned for close and middle distance that keep much of their accuracy on the move. They barely scratch vehicles."
+        },
+        {
+          "name": "Vickers K light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A light machine gun for close and middle range that also shoots while walking. The squad can take two, or one beside another picked weapon.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "summary": "A short burst of speed paid with munitions, usable once the Platoon Command Post stands.",
+          "patterns": [
+            "dash"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Molotov cocktail",
+          "kind": "active",
+          "summary": "A quickly thrown fire bomb that drives soldiers out of cover and buildings and leaves the ground burning. Costs munitions and needs the Platoon Command Post.",
+          "patterns": [
+            "throw-explosive",
+            "leave-hazard-zone"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Modified M6 mine",
+          "kind": "active",
+          "summary": "From the first veterancy rank, the squad plants a standard mine where ordered.",
+          "patterns": [
+            "lay-mines"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "mobility-trait:boost",
+          "why": "A sprint button lets it close in or break away."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Its rifles work well on the move and up to middle range, with no penalty out in the open."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A fast-thrown Molotov empties buildings and strongpoints."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It takes and retakes ground faster than an ordinary section."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "It gets none of the other sections' extra protection from cover."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Rifles and light machine guns barely hurt vehicles and it has no anti-tank weapon of its own."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles can shrug off everything it shoots."
+        },
+        {
+          "ref": "range:long",
+          "why": "Enemies who hold it far away take the edge off rifles built for closer work."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It harries enemy lines, and its Molotov flushes soldiers out of buildings."
+        }
+      ],
+      "combos": [],
+      "memorable": "A sprinting, fire-bombing take on the British section, built to harass rather than to hold.",
+      "as_player": "Sprint round the flank, throw a Molotov where the enemy is dug in and take their ground before they answer. Buy Vickers K guns once the racks are up.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/450268",
+          "title": "Tactical Support Regiment, British commander, coh2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "roles",
+            "memorable"
+          ],
+          "note": "Prints the game's ability text, which calls the squad mobile and good at harassing, and the command point cost."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 Changelog, page 8, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "body/count",
+            "mobility/traits",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses"
+          ],
+          "note": "Copies the official notes of June 2021 that introduced the squad, with its price, rifles, sprint, Molotov, mine and Vickers K.",
+          "version": "4.0.0.24156"
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities",
+            "counters",
+            "armament/1",
+            "strengths"
+          ],
+          "note": "One player's guide: sprint, Molotov against garrisons, the mine and the Vickers K guns."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's line has it harass, which is the raider label, but a raider must be fast, cloaked or able to teleport as bought and the sprint button does not count."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on the Molotov leaving the ground burning; anti-infantry on rifles whose token penetration in the small-arms data tab (community spreadsheet, gid 705637913) does little to vehicles."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "No page read says this squad's Molotov burns on the ground; the wiki's Conscript Infantry Squad page (Company of Heroes Wiki) says the game's Molotov leaves a pool of burning fuel."
+        },
+        {
+          "path": "abilities",
+          "note": "No page read says whether the squad builds sandbags or trenches or throws other grenades, so none is listed."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed on the small-arms data tab's token penetration (gid 705637913); no page says what the rifles do to buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from its weapons; no page names what beats it."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "raider",
+          "note": "The game's own line calls it a harasser, but it is neither fast nor cloaked as bought."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.tank-hunter-infantry-section",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Tank Hunter Infantry Section",
+      "variant_of": "coh2.british.infantry-section",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "scout",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "The Special Weapons commander's cheapest ability in command points, so an early call-in."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Under half the average price of the four standard medium tanks, a little above the Infantry Section."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed; it is taken to move like an ordinary rifle squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Soldiers of the Infantry Section kind, with no dodging edge over that squad."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight. Finding vehicles is an ability."
+      },
+      "armament": [
+        {
+          "name": "Lee-Enfield rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The rifles of the men who do not carry an anti-tank weapon. They barely scratch vehicles."
+        },
+        {
+          "name": "Boys anti-tank rifle",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "Two heavy rifles that hurt light vehicles and still shoot at soldiers. Their shot travels and they do not need cover to work properly."
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Replaces the Boys rifles with launchers that hit vehicles much harder. Their rounds have a short blast and do little to soldiers.",
+          "condition": "Bought on the squad for munitions, in place of the Boys rifles.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Field defences (sandbags and trench)",
+          "kind": "active",
+          "summary": "Builds sandbag lines for cover and slit trenches, like the Infantry Section.",
+          "patterns": [
+            "build-cover"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Build caches",
+          "kind": "active",
+          "summary": "Puts up a munitions or fuel cache on a resource point, like the Infantry Section.",
+          "patterns": [
+            "build-structure"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Mills bomb",
+          "kind": "active",
+          "summary": "A fragmentation grenade against soldiers, after the army's grenade research; costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "The sections' heavy slow-fused charge, after Hammer Tactics; costs munitions.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "HEAT grenade",
+          "kind": "active",
+          "summary": "An anti-tank grenade that damages the engine of a vehicle once it is hurt enough. Costs munitions.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Vehicle detection",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Spends munitions to show enemy vehicles around the squad for a while, even with no line of sight to them.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Two anti-tank rifles hurt light vehicles as the other men go on shooting at infantry."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "It can light up enemy vehicles nearby that nobody can see."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Its HEAT grenade can cripple a vehicle's engine, which among British squads only the engineers can do as well."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It captures points faster than most squads."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Its snare only cripples an engine once the vehicle has already taken enough damage."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "It is as soft as any section, so a close rush can overrun it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Boys rifles' modest penetration and damage count for little against heavy tanks."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Assault infantry that get close beat a section squad fighting alone."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:light",
+          "why": "The Boys rifles are a real threat to light vehicles, and the section is meant to stop their early rushes."
+        }
+      ],
+      "combos": [],
+      "memorable": "The section that swaps some rifle fire for anti-tank rifles to stop early vehicle rushes.",
+      "as_player": "Hold the lane where vehicles must come, use detection to find them and throw the HEAT grenade once they are hurt. Buy PIATs when tanks arrive.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/450286",
+          "title": "Special Weapons Regiment, British commander, coh2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "armament/1",
+            "abilities/4",
+            "abilities/5"
+          ],
+          "note": "Prints the game's ability text, which names the squad, its anti-tank rifles, detection and HEAT grenades, and the command point cost."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Section_(CoH2)",
+          "title": "Infantry Section (CoH2), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "counters",
+            "countered_by",
+            "memorable",
+            "strengths",
+            "armament/1",
+            "abilities/4",
+            "abilities/5"
+          ],
+          "note": "One paragraph of its traits covers this section: like the Infantry Section, a set amount dearer, two anti-tank rifles, a HEAT grenade and detection."
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/3",
+            "abilities/4",
+            "weaknesses"
+          ],
+          "note": "The grenade sections: the Gammon bomb behind Hammer Tactics, and the HEAT grenade kept to this squad and what it does to a vehicle."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 Changelog, page 7, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "body/count",
+            "armament/2"
+          ],
+          "note": "Copies the official notes of 2020: five men and the PIAT swap.",
+          "version": "4.0.0.23377"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 Changelog, page 8, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/1/delivery",
+            "abilities/5/cooldown"
+          ],
+          "note": "Copies the official notes of 2021: anti-tank rifle shots now travel, no cover penalty for them, and a shorter detection cooldown.",
+          "version": "4.0.0.23887 to 4.0.0.24250"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Anti-armour comes from the game's own name for the unit, which means tank hunter, and the anti-tank rifles it carries as bought; its main weapon by headcount is the plain rifle."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout from the detection button and area denial from the sandbags and trenches it is taken to keep; anti-infantry from its rifles ranks lower."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page lists this squad's build menu or common grenades. Sandbags, trenches, caches and both grenades are taken from the wiki saying it matches the Infantry Section in most ways."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Page 5 of the patch notes mentions a heavy Gammon bomb for this squad; no later page read confirms it."
+        },
+        {
+          "path": "abilities",
+          "note": "Page 6 of the patch notes took the medical and pyrotechnic kits away from anti-tank sections, so neither is listed."
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki gives the price as a set amount over the Infantry Section's; no patch note read states a call-in price."
+        },
+        {
+          "path": "armament/0",
+          "note": "No page says outright which weapon the other men carry; the wiki says the squad matches the Infantry Section in most ways."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the wiki says the rifles keep much of the squad's effect on infantry; no page says they hurt buildings."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The ballistic data tab (community spreadsheet, gid 483785063) gives the Boys rifle a reach only a little beyond the Lee-Enfield's."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both are reasoned: heavy tanks from the armour data tab's low penetration for the Boys rifle (community spreadsheet, gid 1638665511), assault troops from the wiki's weakness of the Infantry Section."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed on the small-arms data tab's token penetration (gid 705637913); no page says what the rifles do to buildings."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The wiki's British Forces page (Company of Heroes Wiki) says the detection costs munitions and needs no line of sight to the vehicles."
+        },
+        {
+          "path": "strengths",
+          "note": "Faster capturing rests on the community capture-rate tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=106507495), which lists this section above the usual rate. It predates the June 2021 cut to the Infantry Section, and no later page read says whether that cut reached this squad."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the ballistic data tab (community spreadsheet, gid 483785063) works out its damage to a soldier-sized target, and page 8 of the patch notes only keeps it from picking infantry by itself. No page says it hurts buildings."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The blast data tab (community spreadsheet, gid 1619743570) lists a blast radius for the PIAT, shorter than an arm. A listed radius counts as an area hit, however short."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The ballistic data tab (community spreadsheet, gid 483785063) gives the PIAT the reach of a rifle."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target-size data tab (community spreadsheet, gid 1867055077) has no row for this squad; it is taken to be as hard to hit as the Infantry Section."
+        },
+        {
+          "path": "abilities/5/cooldown",
+          "note": "Page 8 of the patch notes shortens the wait of this squad's ability without naming which one; read as the detection, which page 6 had turned into a button."
+        }
+      ],
+      "fit_notes": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.commandos",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Commandos",
+      "lineage": "commandos",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "infiltrator",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "The Commando Regiment's glider is its cheapest ability in command points, so an early call-in."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 390,
+        "basis": "The glider call-in that brings the first squad costs more than half the average price of the four standard medium tanks, well short of a full one."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed. A higher rank adds a burst of speed when attacking out of camouflage."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "Its target size in the game data is well below the Infantry Section's, the best of the basic squads, so it is harder to hit. Veterancy adds healing out of combat and more protection."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight. Camouflage is an ability."
+      },
+      "armament": [
+        {
+          "name": "Silenced Sten",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Suppressed submachine guns that hit hard from ambush, mainly up close. They do little to armour."
+        },
+        {
+          "name": "Bren light machine gun (Commando)",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A stronger version of the Bren from the weapon racks that the squad can fire while moving.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A launcher from the weapon racks that lets the squad hurt vehicles. Its rounds have a short blast and do little to soldiers.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "summary": "While in cover the squad goes unseen until it acts, ready to spring an ambush.",
+          "patterns": [
+            "cloak"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "A light Gammon bomb with a short fuse, also thrown out of camouflage, that wrecks clumps of soldiers. Costs munitions and shares its cooldown with the smoke grenade.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Plant demolition charge",
+          "kind": "active",
+          "summary": "Plants a large charge that waits for the player to set it off; it is meant mostly for obstacles, and enemies close by can spot it. Costs munitions.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Smoke grenade",
+          "kind": "active",
+          "summary": "Blocks sight and can be thrown without breaking camouflage. Shares its cooldown with the Gammon bomb.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Smoke while retreating",
+          "kind": "triggered",
+          "summary": "From the third veterancy rank the squad drops a smoke screen around itself when it retreats.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Glider insertion",
+          "kind": "passive",
+          "summary": "The squad arrives in a glider that comes down where the player picks; the landed glider then reinforces infantry nearby.",
+          "patterns": [
+            "drop-in-from-above"
+          ],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Strong at short range, it can spring an ambush that wipes out a cluster of infantry."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Hiding in cover lets it pick when the fight starts."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "It is harder to hit than an ordinary section."
+        },
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "A glider can put it down behind the enemy's front line."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Stock, it has only submachine guns and short-fused explosives, which leaves it poorly armed against tanks."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its silenced guns do their work up close and fade further out."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector nearby spoils the ambush it relies on."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks shrug off its submachine guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Ambushes and Gammon bombs kill whole clumps of soldiers."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "The game's description also rates it as good against light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "The landed glider reinforces other infantry squads that fight near it."
+        }
+      ],
+      "memorable": "Glider-borne raiders with silenced guns who vanish into cover and burst out of it in an ambush.",
+      "as_player": "Land behind the line, hide in cover and wait for enemies to bunch up. Open with the Gammon bomb and be gone before help arrives.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "counters",
+            "armament/1",
+            "armament/2"
+          ],
+          "note": "Copies the game's description with its closing line; camouflage, the bombs and the special Bren are from the guide's own notes."
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/4",
+            "strengths",
+            "counters"
+          ],
+          "note": "One player's guide to the three commanders' Commandos."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 Changelog, page 6, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/5",
+            "armour/notes",
+            "mobility/notes",
+            "roles/secondary"
+          ],
+          "note": "Copies the official notes: the glider's price, the shared cooldown, smoke from the start that blocks sight, and the charge.",
+          "version": "December 2017"
+        },
+        {
+          "url": "https://coh2stats.com/commanders/british/450073",
+          "title": "Commando Regiment, British commander, coh2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "abilities/5",
+            "combos",
+            "strengths"
+          ],
+          "note": "Prints the game's text for the glider insertion and the command point cost."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "Target size of infantry, community data spreadsheet",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes",
+            "body/count"
+          ],
+          "note": "Game data filled before the patch of February 2021."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Infiltrator because the squad hides in cover and plants demolition charges, and the wiki's British Forces page credits it with cutting supply lines; no page says a charge can be set unseen. Buffer from smoke thrown on a chosen spot, which the coh2.org ability guide says makes those inside harder to hit. Raider, from camouflage on an unarmoured squad, ranks after both."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The coh2.org unit guide and veterancy guide have the smoke arrive at the first rank, the former as mere light cover; page 6 of the patch notes gives it from the start and blocking sight, and is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/4",
+          "note": "The guides and the veterancy data tab (community spreadsheet, gid 1669398800) describe the retreat smoke; no patch note read removes it for Commandos. Read as going off by itself, since no page names a button."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The glider is a commander call-in; it is recorded on the squad because the landing is how the unit enters play."
+        },
+        {
+          "path": "cost_band",
+          "note": "The call-in price pays for glider and squad together; the older coh2.org guide lists a lower price for a squad."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the ballistic data tab (community spreadsheet, gid 483785063) works out its damage to a soldier-sized target, and page 8 of the patch notes only keeps it from picking infantry by itself. No page says it hurts buildings."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The ballistic data tab (community spreadsheet, gid 483785063) gives the PIAT the reach of a rifle."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed on the small-arms data tab's token penetration (gid 705637913); no page says what the guns do to buildings."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both are reasoned from its camouflage and its light weapons; no page names what beats it."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Both are reasoned from the weapons the guides describe."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The blast data tab (community spreadsheet, gid 1619743570) lists a blast radius for the PIAT, shorter than an arm. A listed radius counts as an area hit, however short."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small-arms data tab (community spreadsheet, gid 705637913) gives the silenced Sten the rifle's full reach, so medium, but it does its work up close and is weak far out."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small-arms data tab (gid 705637913) gives the Commandos' Bren the reach of a rifle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The game's description also names light vehicles, but nothing the stock squad fires is armour-piercing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.infiltration-commandos",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Infiltration Commandos",
+      "variant_of": "coh2.british.commandos",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "infiltrator",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A Mobile Assault commander call-in that is not among that commander's two dearest abilities."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 320,
+        "basis": "Just under half the average price of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed. A higher rank adds a burst of speed when attacking out of camouflage."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Appears with three men and can be reinforced to five."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "Shares the Commandos' small target size, well below the Infantry Section's."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight. Camouflage is an ability."
+      },
+      "armament": [
+        {
+          "name": "Silenced Sten",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Suppressed submachine guns that hit hard from ambush, mainly up close. They do little to armour."
+        },
+        {
+          "name": "Bren light machine gun (Commando)",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "The Commandos' stronger Bren from the weapon racks, fired on the move.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A launcher from the weapon racks that lets the squad hurt vehicles. Its rounds have a short blast and do little to soldiers.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "summary": "While in cover the squad goes unseen until it acts.",
+          "patterns": [
+            "cloak"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "A light Gammon bomb with a short fuse, also thrown out of camouflage. Costs munitions and shares its cooldown with the smoke grenade.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Plant demolition charge",
+          "kind": "active",
+          "summary": "Plants a large charge that the player sets off when ready. It starts on cooldown when the squad appears and costs munitions.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Smoke grenade",
+          "kind": "active",
+          "summary": "Blocks sight and can be thrown without breaking camouflage. Shares its cooldown with the Gammon bomb.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Smoke while retreating",
+          "kind": "triggered",
+          "summary": "From the third veterancy rank the squad drops a smoke screen around itself when it retreats.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Building infiltration",
+          "kind": "passive",
+          "summary": "Instead of landing by glider, the squad steps out of a neutral building or trench of the player's choosing, anywhere on the map.",
+          "patterns": [],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:infiltrator",
+          "why": "It can turn up in a building far behind the front and cut the enemy's supply lines."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Hiding in cover lets it pick when the fight starts."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A Commando squad's close-range bite against soldiers."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "It is harder to hit than an ordinary section."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "It appears short-handed, so a squad caught before it reinforces dies quickly."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its silenced guns do their work up close and fade further out."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "A detector nearby spoils the hidden approach."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks shrug off its submachine guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The game's description rates it as good against soldiers when it gets close."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "The same description also names light vehicles, if the squad gets close."
+        }
+      ],
+      "combos": [],
+      "memorable": "Commandos who walk out of a house behind your lines instead of dropping from the sky.",
+      "as_player": "Pick a building near a lonely enemy outpost, step out hidden and strike what is undefended. Reinforce before you take on anything ready for you.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/450554",
+          "title": "Mobile Assault Regiment, British commander, coh2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "abilities/5",
+            "strengths"
+          ],
+          "note": "Prints the game's ability text: infiltration troops skilled at cutting supply lines who deploy out of neutral buildings."
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/secondary",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "abilities/5",
+            "armament/1",
+            "armament/2",
+            "counters"
+          ],
+          "note": "Copies the game's closing line for the squad; older than the patch that gave it the demolition charge."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 Changelog, page 6, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "body/count",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "mobility/notes",
+            "roles/secondary"
+          ],
+          "note": "Copies the official notes: three men on arrival up to five, the demolition charge, and the changes for all Commandos.",
+          "version": "December 2017"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 Changelog, page 7, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band"
+          ],
+          "note": "Copies the official notes that cut the call-in price.",
+          "version": "2019"
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "abilities/2",
+            "abilities/4",
+            "abilities/5",
+            "abilities/1",
+            "armament/1"
+          ],
+          "note": "One player's guide: now the same as other Commandos except that it appears from buildings or trenches."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Infiltrator comes from the game's ability text calling them infiltration troops; the coh2.org guide's closing line would give anti-infantry."
+        },
+        {
+          "path": "body/count",
+          "note": "The patch notes have it appear with three and fill to five; the Steam guide calls it identical to other Commandos apart from where it appears.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The older coh2.org guide says this variant cannot place charges; page 6 of the patch notes gives it the ability.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3",
+          "note": "The coh2.org guide puts the smoke at the first rank; page 6 of the patch notes gives it from the start to every Commando variant.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the target-size data tab (community spreadsheet, gid 1867055077), which says its Commando row covers this version too."
+        },
+        {
+          "path": "armament/1",
+          "note": "The guides speak of Commandos picking up Brens and PIATs; taken to include this variant."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed on the small-arms data tab's token penetration (community spreadsheet, gid 705637913); no page says what the guns do to buildings."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the ballistic data tab (community spreadsheet, gid 483785063) works out its damage to a soldier-sized target, and page 8 of the patch notes only keeps it from picking infantry by itself. No page says it hurts buildings."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both are reasoned from its camouflage and its light weapons; no page names what beats it."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The blast data tab (community spreadsheet, gid 1619743570) lists a blast radius for the PIAT, shorter than an arm. A listed radius counts as an area hit, however short."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The ballistic data tab (community spreadsheet, gid 483785063) gives the PIAT the reach of a rifle."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer from smoke thrown on a chosen spot, which the coh2.org ability guide says makes those inside harder to hit; anti-infantry from the guns. Raider, from camouflage on an unarmoured squad, ranks after both."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The Steam guide and the veterancy data tab (community spreadsheet, gid 1669398800) give the retreat smoke to Commandos in general; taken to include this variant. Read as going off by itself, since no page names a button."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small-arms data tab (community spreadsheet, gid 705637913) gives the silenced Sten the rifle's full reach, so medium, but it does its work up close and is weak far out."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The small-arms data tab (gid 705637913) gives the Commandos' Bren the reach of a rifle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/5/patterns",
+          "used": "none",
+          "wanted": "emerge-from-building",
+          "note": "No pattern covers a squad being deployed out of any neutral building or trench on the map."
+        },
+        {
+          "path": "roles",
+          "used": "infiltrator, buffer, anti-infantry",
+          "wanted": "anti-armour",
+          "note": "The game's description also names light vehicles, but nothing the stock squad fires is armour-piercing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    },
+    {
+      "id": "coh2.british.assault-officer",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Assault Officer",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "buffer",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Platoon Command Post",
+        "basis": "Trained at the Platoon Command Post, which the registry counts as an early building."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Under half the average price of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "notes": "No page read gives a speed. Heroic Charge makes one chosen squad sprint for a short time."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "An officer and his escort; the second veterancy rank adds a fifth man."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "Its target size in the game data matches the Commandos', well below the Infantry Section's, the best of the basic squads."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No page read gives this squad's sight. The longer sight that page 8 of the patch notes gives an Assault Officer belongs to an Ostheer squad."
+      },
+      "armament": [
+        {
+          "name": "Sten submachine gun",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Stens without silencers, about a match for the Commandos' and a little better at middle range."
+        },
+        {
+          "name": "Vickers K light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A single light machine gun for close and middle range that fires on the move.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Bren light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A Bren from the weapon racks. It adds fire at long range, which suits this close-combat squad badly.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "PIAT anti-tank launcher",
+          "slot": "acquired",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A launcher from the weapon racks that lets the squad hurt vehicles. Its rounds have a short blast and do little to soldiers.",
+          "condition": "Bought on the squad for munitions once the army's weapon racks are researched.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game"
+      },
+      "abilities": [
+        {
+          "name": "Throw Gammon bomb",
+          "kind": "active",
+          "summary": "A light Gammon bomb thrown into clumps of soldiers; costs munitions.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Heroic Charge",
+          "kind": "active",
+          "summary": "For a short time one infantry squad of the player's choice runs faster, shoots better and is harder to hit.",
+          "patterns": [
+            "rally-allies"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Recon Sweep",
+          "kind": "active",
+          "summary": "From the first veterancy rank, calls a reconnaissance plane that uncovers an area; the plane can be shot down. Costs munitions.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Coordinated Barrage",
+          "kind": "active",
+          "summary": "Marks a spot within reach with red warning flares and the base howitzers shell it. It shares its cooldown with the other howitzer strikes and costs munitions.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Off-Map Smoke Barrage",
+          "kind": "active",
+          "summary": "Calls smoke shells from off the map to blind a position, on a cooldown shared with the Infantry Sections. Costs munitions.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "A good close-combat squad that can take some punishment, especially from the second rank."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Heroic Charge makes a chosen squad faster, deadlier and harder to hit just as it goes in."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke and a howitzer strike let it push team weapons off their spot or cover an assault."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It captures faster than most squads and gains experience from fights near it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Flesh and blood all the same: it is fragile until it has earned some rank."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "A player can have just one of these at once."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:long",
+          "why": "A close-combat squad suffers while it crosses long fields of fire."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks shrug off its small arms."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "It is the British answer to strong German close-combat squads."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "The game's description rates it as good against light vehicles up close."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "An infantry squad attacking beside the officer can be given the charge's boost."
+        }
+      ],
+      "memorable": "The officer who leads from the front, sends a squad charging and calls in the guns.",
+      "as_player": "Stay with your team's infantry and push when the enemy is near: call smoke to cover the run, then send a squad charging or throw the Gammon bomb, since one holds up the other.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 Changelog, page 7, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "availability",
+            "body/count",
+            "armament/0",
+            "abilities/1",
+            "abilities/2",
+            "mobility/notes",
+            "strengths",
+            "combos"
+          ],
+          "note": "Copies the official notes that rebuilt the Airlanding Officer into this unit: building, limit of one, escort's guns and charge.",
+          "version": "4.0.0.23377"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 Changelog, page 8, coh2.org forums",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/1",
+            "abilities/3",
+            "abilities/4",
+            "strengths"
+          ],
+          "note": "Copies the official notes of 2021: price, capture rate, Vickers K, barrage and smoke. The June block on an Assault Officer's sight is about an Ostheer squad.",
+          "version": "4.0.0.23887 to 4.0.0.24250"
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "counters",
+            "combos"
+          ],
+          "note": "Copies the old description under the name Landing Officer; the rest of its section predates the rework."
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "A Weeb's guide to UKF, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "body/count",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "armament/2"
+          ],
+          "note": "One player's guide: four men, close-combat strength, light bombs, charge, sweep and shared veterancy."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077",
+          "title": "Target size of infantry, community data spreadsheet",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armour/models",
+            "armour/notes"
+          ],
+          "note": "Game data filled before the patch of February 2021, under the old name."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The only copy of the description read dates from before the 2020 rework that turned the Airlanding Officer into this close-combat unit."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer from Heroic Charge; anti-armour rests only on the PIAT taken from the weapon racks."
+        },
+        {
+          "path": "armament/0",
+          "note": "The patch note names the escort's Stens; no page read says what the officer himself fires."
+        },
+        {
+          "path": "armament/2",
+          "note": "The older coh2.org guide gives the officer the Commandos' Bren that fires on the move. The Steam guide, written after the rework, says the squad does not get that one and advises against buying any, and is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are listed on the small-arms data tab's token penetration (community spreadsheet, gid 705637913); no page says what the guns do to buildings."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "Soldiers are listed beside the anti-tank label because the ballistic data tab (community spreadsheet, gid 483785063) works out its damage to a soldier-sized target, and page 8 of the patch notes only keeps it from picking infantry by itself. No page says it hurts buildings."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "note": "Read as a strike on a chosen spot, since the officer's flares bring the barrage itself."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page read gives the squad's speed."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both are reasoned from its short-range weapons; no page names what beats it."
+        },
+        {
+          "path": "armament/3/traits",
+          "note": "The blast data tab (community spreadsheet, gid 1619743570) lists a blast radius for the PIAT, shorter than an arm. A listed radius counts as an area hit, however short."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "The ballistic data tab (community spreadsheet, gid 483785063) gives the PIAT the reach of a rifle."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Page 7 of the patch notes rebuilt the charge after the US Captain's On Me, which page 6 limits to one chosen squad, and the coh2.org ability guide speaks of a targeted unit. The older unit guide has it lift all infantry around the officer, and is not followed. Page 6 also has it share a cooldown with the Gammon bomb.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The small-arms data tab (gid 705637913) gives the ordinary Bren the reach of a rifle."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The small-arms data tab (gid 705637913) gives the escort's Sten the rifle's full reach, so medium, but it does its work up close and is weak far out."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target-size data tab lists this squad under its old name, from before the escort was changed; no later page gives the rebuilt squad's target size."
+        }
+      ],
+      "fit_notes": [],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-sections"
+    }
+  ]
+}

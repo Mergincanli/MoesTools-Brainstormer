@@ -1,0 +1,2653 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.m3-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M3 Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": [
+          "support",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Platoon Command Post",
+        "basis": "Brought by the Rifle or Mechanized Company commander, yet it also asks for one of the two command posts fully unlocked, or two officers in the field, so it sits in the middle tier."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower plus three times fuel, from the community price tab; no later patch note found changes it."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.27,
+        "notes": "Rear tracks and steered front wheels, coded as wheels. A little faster than the T-34/76 main battle tank. A key earned at the first veterancy rank gives a free sprint but silences the gun while it runs. Veterans also move quicker for good."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped half-track with a machine gun on a pintle over the troop bay."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by kind, as a half-track. Thin for a medium vehicle, and the rear plate is less than half as strong as the front. Every hit has a chance to get through. Riders sit in the open bay."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One heavy machine gun over the troop bay, mainly for soldiers; it does little against armour."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "Two places, one for each squad; riders shoot out of the open bay, with a combat penalty. Since mid-2021 heavy machine gun, mortar and sniper teams may board, but their team weapons stay silent. The US vehicle crew can climb out."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Up to two squads ride and fire their own weapons from the bay, so the riders decide what the half-track can hurt.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads close by can replace lost soldiers from it, away from the base.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Passenger healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry riding inside slowly get their health back while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Medical Crates",
+          "kind": "active",
+          "source": "innate",
+          "summary": "For munitions it drops three first-aid crates that heal the infantry who pick them up, support weapon crews included.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Step On It",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first veterancy rank: a short free burst of top speed and quicker pick-up, during which the mounted gun cannot fire.",
+          "patterns": [
+            "overclock-self"
+          ]
+        },
+        {
+          "name": "Vehicle crew repairs",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew climbs out and mends nearby vehicles and buildings for free, carrying submachine guns. The empty half-track stays where it is and anyone may take it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Once the crew holds a veterancy rank, it can pay munitions to fix one broken part, such as the engine, at once.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "While it is on, the half-track no longer turns by itself to face enemies, so it holds its place as squads board or refill; move and attack orders still work.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged. Riders caught inside may die with it. A badly damaged half-track may instead be left empty for either side to take."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Two squads ride and shoot from the bay, so a firing force can be moved anywhere in a hurry."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Nearby squads refill their losses from it, close to the front."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Riders heal inside it, and its crates patch up squads and gun crews that never board."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Outruns soldiers on foot, and a veteran can sprint out of trouble on a key."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plating is weak for a vehicle, so it needs care and repairs and should not lead an attack."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "The open bay lets snipers kill riders while the half-track still drives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and launchers go through its light plating."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers can pick riders out of the open bay."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The heavy machine gun cuts down soldiers caught in the open."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:rockets",
+          "why": "Two squads with bazookas ride in it and fire from the bay, a fast tank hunting pair that players call the bazooka bus."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry pushing beside it refill losses and heal while they ride."
+        }
+      ],
+      "memorable": "A fast open troop carrier that shoots, heals its riders and refills squads next to the fight.",
+      "as_player": "You drive the troop taxi. Load two squads, let them shoot from the back, and park behind your line to refill it. Drop crates for the hurt, sprint away when anti-tank fire shows, and keep snipers off your riders.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/261335",
+          "title": "Rifle Company commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text of the commander ability, from files of 10 September 2021: calls the half-track in for transport and mobile reinforcement.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: riders heal in the hold, Medical Crates return and Rifle Company gets the half-track, team weapons may board silently.",
+          "supports": [
+            "roles/secondary",
+            "abilities/2",
+            "abilities/3",
+            "crew/notes",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes: the commander call-ins are merged and the half-track needs a command post or two officers.",
+          "supports": [
+            "tier",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0 (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "US section: what Step On It does and costs. Written April 2019.",
+          "supports": [
+            "abilities/4",
+            "mobility/traits"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2404328448",
+          "title": "US Forces guide (Steam Community)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Riders heal, it reinforces, Step On It comes with veterancy, and two squads with bazookas ride it.",
+          "supports": [
+            "crew/passengers",
+            "abilities/0",
+            "abilities/4/source",
+            "strengths",
+            "combos/0",
+            "abilities/1",
+            "abilities/2",
+            "mobility/notes"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325), filled before February 2021."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear armour values come from the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "cost_band",
+          "note": "The price comes from the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354), filled before February 2021."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this half-track a sight figure; medium is our proposal."
+        },
+        {
+          "path": "armament/0",
+          "note": "The gun's name and reach come from the gun list in the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511). Patch page 6 gives the same gun and reach to the older Assault Group version of this half-track; no cited page repeats them for the last version."
+        },
+        {
+          "path": "abilities/3/source",
+          "note": "Coded as the vehicle's own button. Only commanders bring the vehicle, so commander power could also be argued."
+        },
+        {
+          "path": "abilities/5",
+          "note": "No page read shows this half-track's crew getting out. It rests on the wiki's Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew), which has crews leave almost every US vehicle and repair; the patch thread only mentions a US M5 being decrewed."
+        },
+        {
+          "path": "abilities/6",
+          "note": "Repair Critical and its first-rank unlock come from the wiki's Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew)."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles; no page read about this half-track says it in those words. Patch page 2 (https://www.coh2.org/topic/4307/coh2-changelog/page/2) gives riders of the older M3 assault group call-in a chance to die."
+        },
+        {
+          "path": "combos",
+          "note": "The second combo is reasoned from the reinforcement and healing the pages give."
+        },
+        {
+          "path": "weaknesses",
+          "note": "The thin plating is also in the US commander guide (https://www.coh2.org/guides/19066/u-s-forces-commanders), which warns about it for the older Assault Group version; the open bay is reasoned from the sniper note on patch page 8."
+        },
+        {
+          "path": "mobility/notes",
+          "note": "The lasting speed gain for veterans is from the veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the thin armour and the open bay; no page read names a counter for this half-track."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the heavy machine gun; no page read names a matchup for this half-track."
+        },
+        {
+          "path": "lineage",
+          "note": "Same design as the US M3 Halftrack of the first Company of Heroes (wiki page M3_Halftrack, Company of Heroes), which is not coded yet, so the slug is made from that name."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The gun's partial sweep to the front comes from the turning tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315)."
+        },
+        {
+          "path": "abilities/7",
+          "note": "The handbrake is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which gives it to reinforcing half-tracks and other troop transports as a group, not to this one by name."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "lineage": "m3-halftrack",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "Front wheels steer and rear tracks drive; no term covers both."
+        },
+        {
+          "path": "abilities/7/patterns",
+          "used": "no pattern",
+          "wanted": "keep the vehicle from turning by itself",
+          "note": "A switch that only stops the automatic turn. Most coh2 transports have it, so it may belong in the game-wide list."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.m3-supply-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "M3 Supply Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": [
+          "anti-infantry",
+          "transport"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Special Weapons Regiment call-in, not among that commander's two dearest abilities, so it counts as an early call-in."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower plus three times fuel, as given in a 2016 forum comparison of the half-tracks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2,
+        "notes": "Rear tracks and steered front wheels, coded as wheels. The slowest of the three armies' half-tracks here, a touch slower than the T-34/76 main battle tank."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped half-track carrying weapon stores."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by kind, as a half-track. Front plate was strengthened in June 2021 but stays thin for a medium vehicle; the rear is less than half as strong. Every hit has a chance to get through. Riders sit in the open."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "Mounted heavy machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A machine gun on the half-track that hits as hard as the gun of the US M3, mainly for soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "Two places, one for each squad, firing from the open top with the bonus of cover. Heavy machine gun, mortar and sniper teams may board, but their team weapons stay silent."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Two squads ride and fire their own weapons from the open top.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads close by can replace lost soldiers from it, away from the base.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Passenger healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry riding inside slowly get their health back while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Vickers K weapon drop",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spend munitions and a squad of yours standing close gets a Vickers K, a light machine gun. No weapon rack research is needed.",
+          "patterns": []
+        },
+        {
+          "name": "PIAT weapon drop",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Spend munitions and a squad of yours standing close gets a PIAT, which fires at tanks. No weapon rack research is needed.",
+          "patterns": []
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "While it is on, the half-track no longer turns by itself to face enemies, so it holds its place as squads board or refill; move and attack orders still work.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "role:support",
+          "why": "Hands out Vickers K and PIAT weapons where the fight is, with no research needed first."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Squads refill their losses next to it instead of walking home."
+        },
+        {
+          "ref": "passengers:2",
+          "why": "Moves two squads that can keep firing while they ride."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plating is thin for a vehicle, so it should stay behind the fighting."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "The open top lets snipers kill riders while the half-track still drives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons go through its light plating."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers can pick riders out of the open top."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine gun hurts soldiers caught in the open."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Your own squads take a Vickers K or PIAT from it and refill beside it."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "A squad fresh with PIATs can ride it straight to enemy vehicles."
+        }
+      ],
+      "memorable": "A rolling armoury that hands squads machine guns or anti-tank launchers right on the front line.",
+      "as_player": "You drive the supply wagon. Carry and refill two squads, then spend munitions to hand them machine guns or anti-tank launchers. Keep it behind the line; its thin skin will not take a real fight.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/450286",
+          "title": "Special Weapons Regiment commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text from files of 10 September 2021: a resupply half-track that reinforces and deploys weapons; also the command point cost of each ability.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/British_Forces",
+          "title": "British Forces (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Two squads firing from the open top, reinforcement, Vickers and PIAT hand-outs.",
+          "supports": [
+            "roles/secondary",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/3",
+            "abilities/4",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: cheaper command points, better front armour, drops go straight to own squads without weapon racks, riders heal.",
+          "supports": [
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "armour/notes",
+            "crew/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/50569/title/post/505606",
+          "title": "USF Mechanized Company: Assault Group, forum thread (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "A 2016 post compares the US and British half-tracks from a database of the game files: same gun damage as the US M3, and the British price.",
+          "supports": [
+            "armament/0",
+            "cost_band"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "British section: ranks add accuracy and damage, so the half-track fires something itself, and speed and reinforce range.",
+          "supports": [
+            "armament/0"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The same manpower and fuel price also stands in the British commander guide (https://www.coh2.org/guides/39865/the-british-forces-commanders), which is not among the five cited pages."
+        },
+        {
+          "path": "armament/0",
+          "note": "No page read names this gun. It rests on a 2016 forum post giving the same damage figures as the US M3 and on veterancy bonuses to accuracy and damage; the name is ours."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach assumed equal to the US M3 gun in the armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The gun's partial sweep to the front comes from the turning tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315)."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The registry's list of transports whose riders shoot out does not name this one and would give carry-passengers with cargo seats. The wiki page says its squads fire from the open top, so it is coded as firing."
+        },
+        {
+          "path": "tier",
+          "note": "The September 2021 commander data shows four command points, while patch page 8 says the cost fell to three in June 2021. Either way the call-in stays early.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The rear value comes from the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this half-track a sight figure; medium is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles; no page read about this half-track says it in those words."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the thin armour and the open top; no page read names a counter."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the machine gun; no page read names a matchup."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the weapon hand-outs and reinforcement the pages give."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the armour values and the open top; no page read states them as weaknesses of this half-track."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The handbrake is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which gives it to reinforcing half-tracks and other troop transports as a group, not to this one by name."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "Front wheels steer and rear tracks drive; no term covers both."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "no pattern",
+          "wanted": "hand a weapon to a friendly squad",
+          "note": "It gives a squad a new weapon; resupply only gives back what was used up."
+        },
+        {
+          "path": "abilities/4/patterns",
+          "used": "no pattern",
+          "wanted": "hand a weapon to a friendly squad",
+          "note": "Same mechanic as the Vickers K drop."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "used": "no pattern",
+          "wanted": "keep the vehicle from turning by itself",
+          "note": "A switch that only stops the automatic turn. Most coh2 transports have it, so it may belong in the game-wide list."
+        }
+      ]
+    },
+    {
+      "id": "coh2.us.m5-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "M5 Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": [
+          "support",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Tactical Support Company call-in, not among that commander's two dearest abilities, so it counts as an early call-in."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower plus three times fuel, from a 2016 forum comparison that reads the game's own files. An older guide lists a higher price in the same band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Rear tracks and steered front wheels, coded as wheels. A little faster than the T-34/76 main battle tank. A veteran key makes it quicker to pick up speed and brake."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped half-track with a machine gun over the troop bay."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by kind, as a half-track. Much sturdier than the US M3, above all in front; the rear is roughly two thirds as strong as the front. Every hit has a chance to get through. Riders sit in the open bay."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One heavy machine gun over the bay, mainly for soldiers; it does little against armour. It goes when the quad mount is fitted."
+        },
+        {
+          "name": "Quad .50 cal anti-aircraft mount",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "traits": [
+            "suppress",
+            "anti-air"
+          ],
+          "condition": "Anti-aircraft upgrade bought on the half-track with munitions. It replaces the single gun and removes the troop bay and the reinforcement point.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "Four heavy machine guns on a turret that turns all round: they cut down and pin infantry, hurt light vehicles and shoot at aircraft. No pinning while on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "Two places, one for each squad; riders shoot out of the open bay. Heavy machine gun, mortar and sniper teams may board, but their team weapons stay silent. With the quad mount nobody rides. The US vehicle crew can climb out."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Up to two squads ride and fire their own weapons from the bay. Lost with the quad mount.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads close by can replace lost soldiers from it, away from the base. Lost with the quad mount.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Passenger healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry riding inside slowly get their health back while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Overdrive",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first veterancy rank, a short paid boost: it speeds up and brakes faster and is harder to hit.",
+          "patterns": [
+            "overclock-self"
+          ]
+        },
+        {
+          "name": "Vehicle crew repairs",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The crew climbs out and mends nearby vehicles and buildings for free, carrying submachine guns. The empty half-track stays where it is and anyone may take it.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Once the crew holds a veterancy rank, it can pay munitions to fix one broken part, such as the engine, at once.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "While it is on, the half-track no longer turns by itself to face enemies, so it holds its place as squads board or refill; move and attack orders still work.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged. Riders caught inside may be badly hurt or die."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Carries two squads that can shoot while it drives them forward."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Nearby squads refill their losses from it, close to the front."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Tougher than the US M3 half-track, so it survives longer next to a firefight."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "With the quad mount it becomes a mobile guard against aircraft."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "With the quad mount, holding still, it pins whole squads in place."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The quad mount costs many munitions and gives up both the troop bay and the reinforcement point."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "The open bay lets snipers kill riders while the half-track still drives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons go through it, and it draws their fire as a reinforcement point."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "A single Panzerfaust wrecks the engine and leaves it stuck."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Autocannon scout cars and light tanks chase it down and tear it apart."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine guns cut down soldiers, far more so with four barrels."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The quad mount can bring planes down."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "The quad mount can badly damage light vehicles such as scout cars and half-tracks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads ride it forward, fire from the bay and refill beside it."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "A flamethrower squad firing from the bay gets carried right up to its targets."
+        }
+      ],
+      "memorable": "A troop carrier that can trade its passengers for four heavy machine guns that sweep both ground and sky.",
+      "as_player": "You drive the sturdier troop carrier. Ferry and refill two squads, or pay for the quad mount and turn into a gun platform that hunts infantry and swats planes. You cannot do both, so choose before the fight.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/450479",
+          "title": "Tactical Support Company commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text from files of 10 September 2021 and the command point cost of each ability.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "armament/0",
+            "crew/passengers"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/19066/u-s-forces-commanders",
+          "title": "U.S. Forces Commanders guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Describes the M5 in the guide's own words, not the game's: two squads shoot out, it reinforces, best as support, and what the quad mount shoots well: foot troops, thin vehicles, planes.",
+          "supports": [
+            "roles/secondary",
+            "abilities/0",
+            "abilities/1",
+            "armament/1",
+            "crew/passengers/kind",
+            "strengths",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: riders heal in the hold, team weapons may board silently, snipers still target riders, a US M5 crew can leave.",
+          "supports": [
+            "abilities/2",
+            "crew/notes",
+            "armour/models",
+            "abilities/4",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "US section: the M5 gets Overdrive at the first rank.",
+          "supports": [
+            "abilities/3/source"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/50569/title/post/505606",
+          "title": "USF Mechanized Company: Assault Group, forum thread (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "A 2016 post compares health, damage and price of the US and British half-tracks from a database of the game files.",
+          "supports": [
+            "cost_band"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The commander guide lists a higher fuel-and-manpower price than the 2016 post; the post is later, and both fall in the low band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear armour values come from the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this half-track a sight figure; medium is our proposal."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The wide front arc of the single gun is described on the wiki's page for the Soviet M5 (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport), the same vehicle."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach taken from the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport); the same gun."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Pinning comes from the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport); that the quad cannot pin while moving is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5). The 2019 notes on page 7 (https://www.coh2.org/topic/4307/coh2-changelog/page/7) make the anti-aircraft upgrade the same on all M5 half-tracks."
+        },
+        {
+          "path": "abilities/3",
+          "note": "What Overdrive does is taken from the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport); the US button costs a different amount."
+        },
+        {
+          "path": "abilities/4",
+          "note": "Crew repairs rest on the wiki's Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew)."
+        },
+        {
+          "path": "abilities/5",
+          "note": "Repair Critical and its first-rank unlock come from the wiki's Vehicle Crew page (https://companyofheroes.fandom.com/wiki/Vehicle_Crew)."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles. That riders may die is described for the Soviet M5 (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Panzerfaust and autocannon matchups are stated for the Soviet M5 (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport), the same vehicle, not for the US one."
+        },
+        {
+          "path": "counters",
+          "note": "The matchups are stated for the Soviet M5 (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport); the US commander guide gives infantry, light vehicles and aircraft for the quad mount."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: the flamethrower pairing is a tactic the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport) gives for the same vehicle."
+        },
+        {
+          "path": "abilities/6",
+          "note": "The handbrake is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which gives it to reinforcing half-tracks and other troop transports as a group, not to this one by name."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The quad mount's reach comes from the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913), a little more than the single gun's; no cited page gives it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "Front wheels steer and rear tracks drive; no term covers both."
+        },
+        {
+          "path": "abilities/6/patterns",
+          "used": "no pattern",
+          "wanted": "keep the vehicle from turning by itself",
+          "note": "A switch that only stops the automatic turn. Most coh2 transports have it, so it may belong in the game-wide list."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.m5-half-track",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "M5 Half-track",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": [
+          "anti-infantry",
+          "anti-air"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Lend Lease Assault Regiment call-in, one of the two dearest of that commander's abilities in command points, so it counts as late."
+      },
+      "cost_band": {
+        "band": "low",
+        "basis": "No page read gives the British call-in price; the same vehicle costs the Soviet and US armies a price in the low band."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Rear tracks and steered front wheels, coded as wheels. A little faster than the T-34/76 main battle tank. A veteran key makes it quicker to pick up speed and brake."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped half-track with a machine gun over the troop bay."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by kind, as a half-track. Sturdy for a half-track, with the rear roughly two thirds as strong as the front. Every hit has a chance to get through. Riders sit in the open bay."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One heavy machine gun over the bay, mainly for soldiers; it does little against armour. It goes when the quad mount is fitted."
+        },
+        {
+          "name": "M45 Quad .50 cal anti-aircraft mount",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "traits": [
+            "suppress",
+            "anti-air"
+          ],
+          "condition": "Anti-aircraft upgrade bought on the half-track with munitions. It replaces the single gun and takes the troop bay.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "Four heavy machine guns on a turret that turns all round: they cut down and pin infantry, hurt light vehicles and shoot at aircraft. No pinning while on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "Two places, one for each squad; riders shoot out of the open bay. Heavy machine gun, mortar and sniper teams may board, but their team weapons stay silent. With the quad mount nobody rides."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Up to two squads ride and fire their own weapons from the bay. Lost with the quad mount.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads close by can replace lost soldiers from it, away from the base. Lost with the quad mount.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Passenger healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry riding inside slowly get their health back while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Self Repair",
+          "kind": "active",
+          "source": "innate",
+          "summary": "For munitions the crew mends the half-track; its guns stay silent meanwhile, and no smoke screen hides it.",
+          "patterns": [
+            "heal-self"
+          ]
+        },
+        {
+          "name": "Overdrive",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first veterancy rank, a short paid boost: it speeds up and brakes faster and is harder to hit.",
+          "patterns": [
+            "overclock-self"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "While it is on, the half-track no longer turns by itself to face enemies, so it holds its place as squads board or refill; move and attack orders still work.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged. Riders caught inside may be badly hurt or die."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Carries two squads that can shoot while it drives them forward."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Nearby squads refill their losses from it, close to the front."
+        },
+        {
+          "ref": "pattern:heal-self",
+          "why": "Patches itself up in the field without waiting for engineers."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "With the quad mount it becomes a mobile guard against aircraft."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The quad mount costs many munitions and gives up the troop bay."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "The open bay lets snipers kill riders while the half-track still drives."
+        },
+        {
+          "ref": "tier:t3",
+          "why": "It only arrives late, through one commander."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons go through it, and it draws their fire as a reinforcement point."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "A single Panzerfaust wrecks the engine and leaves it stuck."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Autocannon scout cars and light tanks chase it down and tear it apart."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine guns cut down soldiers, far more so with four barrels."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The quad mount can bring planes down."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "The quad mount can badly damage light vehicles such as scout cars and half-tracks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads ride it forward, fire from the bay and refill beside it."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "A flamethrower squad firing from the bay gets carried right up to its targets."
+        }
+      ],
+      "memorable": "The borrowed American half-track that can repair itself, then turn into four machine guns on tracks.",
+      "as_player": "You drive a late troop carrier. Ferry and refill two squads and patch yourself with munitions, or fit the quad mount and hunt infantry and planes instead. Anti-tank fire ends it quickly.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/british/452455",
+          "title": "Lend Lease Assault Regiment commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text from files of 10 September 2021: transport and reinforcement, the M45 quad upgrade, command point costs.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "armament/1",
+            "abilities/1",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3",
+            "weaknesses/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: British M5 gains self-repair, riders heal, team weapons may board silently.",
+          "supports": [
+            "abilities/2",
+            "abilities/3",
+            "crew/notes",
+            "armour/models",
+            "strengths/2",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2019 and 2020: British call-in changes, and one anti-aircraft upgrade for every army's M5.",
+          "supports": [
+            "armament/1/patterns"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "British section: the M5 gets Overdrive at the first rank.",
+          "supports": [
+            "abilities/4/source"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport",
+          "title": "M5 Half-Track Transport (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "The Soviet page for the same vehicle: single gun arc, quad mount, Overdrive, armour and weak points.",
+          "supports": [
+            "roles/secondary",
+            "armament/0",
+            "armament/0/mount",
+            "abilities/0",
+            "abilities/4",
+            "crew/passengers",
+            "weaknesses/0",
+            "armament/1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "No British price was found; the raw figure is left out. The community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) gives only the Soviet M5. Patch page 7 brings in the British M5 and points to its Soviet section for further changes, which include that army's price cut, so the Soviet price may hold here too."
+        },
+        {
+          "path": "armament/0",
+          "note": "The British commander text names only the quad upgrade; the single .50 cal comes from the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport), the same vehicle."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Pinning comes from the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport); that the quad cannot pin while moving is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        },
+        {
+          "path": "crew/passengers",
+          "note": "Two squads rest on the Soviet M5 wiki page (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport) and the US commander guide (https://www.coh2.org/guides/19066/u-s-forces-commanders); the British text only says it carries infantry squads."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The registry's list of transports whose riders shoot out does not name this one and would give carry-passengers with cargo seats. Riders of the other M5 half-tracks fire from the open bay, and the June 2021 note on open-topped M5 half-tracks does not split armies."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure comes from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511) has no British M5 row; the Soviet and US rows agree and are used."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this half-track a sight figure; medium is our proposal."
+        },
+        {
+          "path": "abilities/4",
+          "note": "What Overdrive does is taken from the Soviet M5 wiki page; the British button costs a different amount."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles. That riders may die is described for the Soviet M5 (https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The Panzerfaust, autocannon and anti-tank matchups are stated for the Soviet M5, not for the British one."
+        },
+        {
+          "path": "counters",
+          "note": "The matchups are stated for the Soviet M5, the same vehicle."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: the flamethrower pairing is a tactic the Soviet M5 wiki page gives for the same vehicle."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The handbrake is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which gives it to reinforcing half-tracks and other troop transports as a group, not to this one by name."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "Front wheels steer and rear tracks drive; no term covers both."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "used": "no pattern",
+          "wanted": "keep the vehicle from turning by itself",
+          "note": "A switch that only stops the automatic turn. Most coh2 transports have it, so it may belong in the game-wide list."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.m5-half-track-transport",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "M5 Half-Track Transport",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": [
+          "anti-infantry",
+          "anti-air"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Tankoviy Battalion Command",
+        "basis": "Built at Tankoviy Battalion Command, the Soviet middle building. The old Half-track Assault Group call-in brought this vehicle by another way and is gone from the last build."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 330,
+        "basis": "Manpower plus three times fuel at the reduced price of the 2019 notes. The removed Assault Group call-in, with an Assault Guard squad aboard, cost far more."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Rear tracks and steered front wheels, coded as wheels. A little faster than the T-34/76 main battle tank. A veteran key makes it quicker to pick up speed and brake."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped half-track with a machine gun over the troop bay."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Medium by kind, as a half-track. Sturdy for a half-track, with the rear roughly two thirds as strong as the front; rifles and machine guns mostly fail to get through. Every hit has a chance to get through. Riders sit in the open bay."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "name": ".50 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A single heavy machine gun up top that covers a broad sector forward. It kills soldiers well, hardly marks thin vehicles and does nothing to tanks. It does not pin."
+        },
+        {
+          "name": "Quad .50 cal anti-aircraft mount",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "traits": [
+            "suppress",
+            "anti-air"
+          ],
+          "condition": "Anti-air package bought on the half-track with munitions. It replaces the single gun and removes the troop bay and the reinforcement point.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "Four heavy machine guns on a turret that turns all round: very high damage to infantry with pinning, a real threat to light vehicles, and able to shoot at aircraft. No pinning while on the move."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-firing"
+        },
+        "notes": "Two places, one for each squad; riders shoot out of the open bay. Heavy machine gun, mortar and sniper teams may board, but their team weapons stay silent. With the quad mount nobody rides. The Half-track Assault Group call-in delivered this vehicle full of Assault Guard troops with automatic and self-loading rifles; since June 2021 those troops come on foot and the call-in no longer brings it."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Up to two squads ride and fire their own weapons from the bay. Lost with the quad mount.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads close by can replace lost soldiers from it, away from the base. Lost with the quad mount.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Passenger healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Infantry riding inside slowly get their health back while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Overdrive",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first veterancy rank, a short paid boost: it speeds up and brakes faster and is harder to hit.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "cooldown": "long"
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With the Vehicle Crew Repair Training commander ability, the crew mends its own vehicle for munitions once out of the fight; it stands still and does not fire meanwhile.",
+          "patterns": [
+            "heal-self"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "While it is on, the half-track no longer turns by itself to face enemies, so it holds its place as squads board or refill; move and attack orders still work.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged. Squads inside are badly hurt or die with it."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "Carries two squads that can shoot while it drives them forward."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Nearby squads refill their losses from it, close to the front."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "With the quad mount, holding still, it pins infantry from range."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "With the quad mount it can fire on aircraft."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Fast enough to get away from most threats."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its light plating gives way quickly to anti-tank weapons and autocannons."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "Squads inside are badly hurt or killed when it is destroyed, and snipers can still reach them."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The quad mount costs many munitions and gives up both carrying and reinforcing."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:rockets",
+          "why": "A single Panzerfaust wrecks the engine and seals its fate."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Autocannon scout cars and the Luchs light tank chase it down."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns pick it first because it reinforces the squads around it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The guns cut down soldiers; with the quad mount even gun teams in buildings."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The quad mount can bring planes down."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "The quad mount can seriously threaten light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Combat Engineers with flamethrowers fire from the open bay and can repair the half-track too."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A squad carrying special weapons rides and shoots out, keeping them mobile."
+        }
+      ],
+      "memorable": "The Soviet lend-lease half-track that hauls and refills two squads, or trades them for four roaring machine guns.",
+      "as_player": "You drive the troop carrier. Move squads, let them fire from the back and refill next to you, or buy the quad mount and sit just behind the line as a killing zone for infantry and planes. Watch for Panzerfausts.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M5_Half-Track_Transport",
+          "title": "M5 Half-Track Transport (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-27",
+          "note": "Opens with what reads as the game's own description. Sight, reach, speed, guns, riders firing out, healing, the anti-air package, Overdrive, weaknesses and tactics. Its price is older.",
+          "supports": [
+            "name",
+            "roles",
+            "armament",
+            "sensors",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "mobility/speed",
+            "armour/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: riders heal in the hold, lower chance to down planes, the Assault Group is replaced by standalone Assault Guards.",
+          "supports": [
+            "abilities/2",
+            "crew/notes",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2019 and 2020: price cut, anti-aircraft upgrade made the same on all M5s, Assault Group made cheaper and earlier.",
+          "supports": [
+            "cost_band",
+            "tier/basis"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Built at Tankoviy Battalion Command; riders shoot out; the quad mount takes away holding and reinforcing; shares veterancy. The writers say descriptions are their own.",
+          "supports": [
+            "tier",
+            "crew/passengers/kind",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5575",
+          "title": "Guard Motor Coordination Tactics commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text from files of 10 September 2021: Vehicle Crew Repair Training lets vehicle crews repair damage out of combat.",
+          "supports": [
+            "abilities/4"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The wiki does not say where its opening paragraph in italics comes from. It is taken as the game's description, because one of its sentences also stands in the US M5 call-in text that COH2stats took from the game files (https://coh2stats.com/commanders/usf/450479). It names carrying infantry as the job."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The wiki calls its main task supporting infantry by carrying and reinforcing; only healing riders meets the support role, and no rank step takes a passive, so support is left out."
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki still shows the price before the cut.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure also stands in the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear armour values also stand in the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "The wiki gives pinning; that the quad cannot pin on the move is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5)."
+        },
+        {
+          "path": "abilities/4/kind",
+          "note": "The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) calls it a toggle that stops the vehicle until repaired; the patch thread page 4 (https://www.coh2.org/topic/4307/coh2-changelog/page/4) names this half-track as having it."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles; the wiki only says riders suffer when it is destroyed."
+        },
+        {
+          "path": "combos",
+          "note": "The second combo is the wiki's advice to load a special weapon squad."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The handbrake is on patch page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which gives it to reinforcing half-tracks and other troop transports as a group, not to this one by name."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "Front wheels steer and rear tracks drive; no term covers both."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "used": "no pattern",
+          "wanted": "keep the vehicle from turning by itself",
+          "note": "A switch that only stops the automatic turn. Most coh2 transports have it, so it may belong in the game-wide list."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.m3a1-scout-car",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "M3A1 Scout Car",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Special Rifle Command",
+        "basis": "Built at Special Rifle Command, one of the first Soviet buildings."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 235,
+        "basis": "Manpower plus three times fuel, as on the wiki page and the price tab; no later note changes the price."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "speed": "fast",
+        "speed_raw": 2.43,
+        "notes": "Four-wheel drive. Faster than the T-34/76 main battle tank and than the half-tracks. A veteran key makes it quicker to pick up speed and brake."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "Open-topped wheeled scout car with one gun facing forward and one to the rear."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "An armoured car by kind, yet rifle fire gets through. Since February 2021 it has less armour and more health, with front and rear almost even. Riders sit in the open."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "in-game",
+        "notes": "Sees well beyond a rifle squad and gains more sight at the second rank."
+      },
+      "armament": [
+        {
+          "name": "M2HB .50 cal machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Heavy machine gun facing forward, mainly for soldiers and other soft targets."
+        },
+        {
+          "name": "M1919 .30 cal machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Lighter machine gun facing backwards, covering the rear while the car pulls away."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "One squad of up to six, four of whom can shoot from the open top; no weapon teams. Alone, the player drives and fires the front gun and the rear gun waits for a teammate."
+      },
+      "abilities": [
+        {
+          "name": "Riders fire from the open top",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "One squad rides and fires its own weapons from the open top.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Overdrive",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first veterancy rank, a short paid boost: it speeds up and brakes faster and is harder to hit.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "cooldown": "long"
+        },
+        {
+          "name": "Vehicle Crew Self Repair",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With the Vehicle Crew Repair Training commander ability, the crew mends its own vehicle for munitions once out of the fight; it stands still and does not fire meanwhile.",
+          "patterns": [
+            "heal-self"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged. About half of the riders die when it is destroyed."
+      },
+      "strengths": [
+        {
+          "ref": "role:scout",
+          "why": "Long sight lets it find enemies and feed the team's weapons with targets."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Picks out hidden units from farther off than most."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Very mobile early, quick to raid and to pull back."
+        },
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "A squad aboard fires from it, so its bite depends on who rides; partisans make it deadly."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "From its second rank it takes ground by itself, which few vehicles can, and it also learns from squads fighting nearby."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "For a vehicle it is extremely fragile: even rifle fire goes through."
+        },
+        {
+          "ref": "passengers:1",
+          "why": "Room for one squad only, and no weapon teams."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:rockets",
+          "why": "Panzerfausts and Panzerschrecks destroy it or damage its engine."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks wreck it within seconds."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Concentrated rifle fire penetrates it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its front and rear machine guns, with a squad aboard, maul soft targets."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "It has extra accuracy against snipers and spots hidden ones."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "A rifle or partisan squad rides it into a raid and fires from the top."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Its long sight marks targets so that anti-tank guns behind can hit from the side."
+        }
+      ],
+      "memorable": "A paper-thin early scout car that sees far and carries a squad shooting over the sides.",
+      "as_player": "You drive the early scout car. See first, sniff out snipers, and load a squad to strike weak spots and capture. A second player can take the rear gun. Never trade shots with anything that pierces; a few rifles are enough.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M3A1_Scout_Car",
+          "title": "M3A1 Scout Car (Company of Heroes Wiki)",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Price, guns and their facing, sight, reach, one squad with four firing, Overdrive, tactics and weaknesses. Older than the 2021 notes.",
+          "supports": [
+            "name",
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility/speed",
+            "armament",
+            "armour/notes",
+            "crew/passengers",
+            "sensors",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: less armour and more health, shared veterancy and capture from the second rank.",
+          "supports": [
+            "armour/notes",
+            "strengths/4"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "CoH2 changelog thread, page 3 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2015 and 2016: wider detection of hidden units and a bonus against snipers.",
+          "supports": [
+            "sensors/traits",
+            "counters/1",
+            "strengths/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Riders shoot out, shrug off pinning, fire worse on the move and each has an even chance to die with the car.",
+          "supports": [
+            "crew/passengers/kind",
+            "abilities/0",
+            "on_death",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5575",
+          "title": "Guard Motor Coordination Tactics commander (COH2stats)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text from files of 10 September 2021: Vehicle Crew Repair Training lets vehicle crews repair damage out of combat.",
+          "supports": [
+            "abilities/2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of the in-game description was found for this Soviet unit; scout rests on the unit's own name and on the wiki."
+        },
+        {
+          "path": "crew/model",
+          "note": "Coded as two seats because the wiki puts the second gun on its own mount facing backwards; for a player this is our proposal."
+        },
+        {
+          "path": "armour/class",
+          "note": "The class rules go by kind, which makes an armoured car medium, although rifles hurt it."
+        },
+        {
+          "path": "armour/models",
+          "note": "The base manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) says riders are safe from enemy fire, but the September 2021 notes on patch page 8 still let snipers hit them; the newer note is followed. The Soviet guide also has ordinary gunfire hurting the riders.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed figure also stands in the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price also stands in the community price tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354)."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "One reach figure on the wiki is used for both guns."
+        },
+        {
+          "path": "abilities/2/kind",
+          "note": "The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0) calls it a toggle that stops the vehicle until repaired; patch page 4 (https://www.coh2.org/topic/4307/coh2-changelog/page/4) names this car as having it."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles."
+        },
+        {
+          "path": "combos",
+          "note": "The second combo is reasoned from the wiki's advice to use its sight to help anti-tank guns."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied"
+    },
+    {
+      "id": "coh2.british.universal-carrier",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Universal Carrier",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "scout"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Field Headquarters",
+        "basis": "Built at the starting headquarters with no upgrade."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 275,
+        "basis": "Manpower plus three times fuel: the raised manpower price from the patch notes of 2017 and earlier, plus the small fuel cost added in February 2021."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.93,
+        "notes": "Fully tracked. Somewhat slower than the T-34/76 main battle tank, but it turns much faster than the half-tracks. The boost is a key that Hammer Tactics brings."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "A very small open-topped tracked carrier with a gun in the hull."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium by kind, as an armoured carrier, but very thin: enough small-arms fire destroys it. The rear is roughly two thirds as strong as the front, and fitting the flamethrower thickens the front a little."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal"
+      },
+      "armament": [
+        {
+          "name": "Bren gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A light machine gun in the hull that engages any infantry and shoots well on the move."
+        },
+        {
+          "name": "Vickers K machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure",
+            "low-air",
+            "high-air"
+          ],
+          "option_group": "carrier-upgrade",
+          "condition": "Vickers K upgrade bought with munitions once the Platoon Command Post stands; the carrier can no longer carry troops.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "An added light machine gun worked by a gunner, with extra bite against snipers; it brings the suppressing burst. It also fires at planes, but seldom downs one."
+        },
+        {
+          "name": "Wasp flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "option_group": "carrier-upgrade",
+          "condition": "Wasp upgrade bought with munitions once the Platoon Command Post stands; replaces the hull Bren, and the carrier can no longer carry troops.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "Flame thrower in place of the Bren, deadly against infantry behind cover or inside buildings.",
+          "traits": [
+            "zone"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-cargo"
+        },
+        "notes": "One squad rides; no page read shows it firing from the carrier. The Vickers K or Wasp fit removes the seat."
+      },
+      "abilities": [
+        {
+          "name": "Carry a squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "One squad rides inside until it is unloaded.",
+          "patterns": [
+            "carry-passengers"
+          ]
+        },
+        {
+          "name": "Crew Repair",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The carrier stops and the crew mends it for munitions; a veteran crew can do it on the move.",
+          "patterns": [
+            "heal-self"
+          ]
+        },
+        {
+          "name": "Suppressing Fire",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "With the Vickers K fitted, a paid burst sprays an area and quickly pins the infantry there.",
+          "patterns": [
+            "suppress-with-fire",
+            "upgrade-in-field"
+          ],
+          "exclusive_group": "carrier-upgrade"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "With Hammer Tactics, a free burst of extra speed that also makes it harder to hit; it returns only after Royal Engineers repair the carrier.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "cooldown": "per-life"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick and quick to turn, it gets around the map and out of danger early."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Picks out hidden units from farther off than most."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its gun keeps firing well while it moves, which wears down infantry."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "With the Wasp fitted it burns troops out of cover and buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "So thin that even plenty of rifle and machine gun fire destroys it."
+        },
+        {
+          "ref": "passengers:1",
+          "why": "Room for only one squad, and none once a weapon upgrade is fitted."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons destroy it quickly."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks tear it apart."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Enough rifle fire will bring it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its machine gun chews up any foot squad, and the Wasp burns those in cover."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "It hits snipers more surely than other targets and spots them from farther away."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its suppressing burst helps a Vickers team that is about to be overrun."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Carries a close-combat squad or engineers up quickly."
+        }
+      ],
+      "memorable": "A tiny tracked runabout that ferries one squad early, or swaps the seat for a flamethrower.",
+      "as_player": "You drive the little carrier from the first minutes. Ferry a squad, harass infantry and sniff out snipers, then decide whether to trade the seat for a second machine gun or a flamethrower. Run from anything with anti-tank fire.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Quotes the game's description: carries one squad, engages all infantry, fires well on the move; lists the two weapon upgrades and the abilities.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "armament",
+            "crew/passengers",
+            "abilities",
+            "strengths/2",
+            "strengths/3",
+            "combos/0",
+            "counters/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2021 and 2022: a small fuel cost is added, the suppressing burst costs more and the Vickers K gets a bonus against snipers.",
+          "supports": [
+            "cost_band",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2016 and 2017: self-repair becomes stock and the price rises.",
+          "supports": [
+            "abilities/1",
+            "cost_band",
+            "armament/1/range"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0 (COH2.ORG)",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "British section: Emergency War Speed and Suppressing Fire. Written April 2019.",
+          "supports": [
+            "abilities/2",
+            "abilities/3",
+            "mobility/traits"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "CoH2 changelog thread, page 3 (COH2.ORG)",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies official notes of 2015 and 2016: wider detection of hidden units and a bonus against snipers.",
+          "supports": [
+            "sensors/traits",
+            "strengths/1",
+            "counters/1",
+            "armament/2/range",
+            "armament/2/traits"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The description's closing line says it can engage all infantry; that is read as naming what it is good against."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The wiki page (https://companyofheroes.fandom.com/wiki/Universal_Carrier) also calls it a scout and squad transport; one squad is too few for the transport role."
+        },
+        {
+          "path": "abilities/1/source",
+          "note": "The registry note says the carrier mends itself by rank; patch page 5 says the repair became stock, and the guide lets a high rank use it on the move. Coded innate.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The speed and turning figures come from the community speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "strengths/0",
+          "note": "Quickness and quick turning rest on the same speed tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325)."
+        },
+        {
+          "path": "armour/models",
+          "note": "Front and rear values come from the community armour tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511)."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The turning tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315) lets this hull gun swing only a little to each side, as on the SU-85 tank destroyer, so it counts as fixed."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach comes from the weapon tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913), where the carrier's Bren reaches as far as an ordinary rifle."
+        },
+        {
+          "path": "armament/1/option_group",
+          "note": "That the two upgrades shut each other out is read from the guide offering one or the other."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Wasp reach comes from patch page 6 (https://www.coh2.org/topic/4307/coh2-changelog/page/6), which shortens it to a medium distance by our bands."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The Wasp takes the place of the hull Bren, whose swing is small in the turning tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315); no page gives the flamethrower a figure of its own."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this carrier a sight figure; medium is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "The wreck follows the registry rule for vehicles; no page read about this carrier says it in those words."
+        },
+        {
+          "path": "countered_by",
+          "note": "The wiki page (https://companyofheroes.fandom.com/wiki/Universal_Carrier) names small arms, anti-tank weapons and tanks."
+        },
+        {
+          "path": "weaknesses",
+          "note": "That rifle and machine gun fire can destroy it is from the Universal Carrier wiki page (https://companyofheroes.fandom.com/wiki/Universal_Carrier)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The flamethrower fit thickening the front is on patch page 7 (https://www.coh2.org/topic/4307/coh2-changelog/page/7)."
+        },
+        {
+          "path": "combos",
+          "note": "The second combo follows the Universal Carrier wiki page (https://companyofheroes.fandom.com/wiki/Universal_Carrier), which has it bring infantry and Royal Engineers forward; the close-combat squad is our example."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "That it fires at planes comes from the anti-aircraft tab of the community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409), which gives it a very small chance to bring one down."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent half-tracks-allied",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:open-mount allowed.aim-models body-aim",
+          "note": "The Bren, and the Wasp that replaces it, sit in the hull and turn only a little, so the driver aims them with the whole carrier. The open-mount body lists only free aim and a limited arc."
+        }
+      ]
+    }
+  ]
+}

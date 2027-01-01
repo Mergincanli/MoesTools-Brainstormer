@@ -1,8 +1,11 @@
-// The app is a static site: index.html, the code in src/app and src/core, and two data files made from data/.
+// The app is a static site: index.html, the code in src/app and src/core, and three data files made from data/.
+import { createHash } from 'node:crypto'
 import { defineConfig, type Plugin } from 'vite'
-import { generatorFile, libraryFile } from './scripts/lib/app-data.mjs'
+import { generatorFile, libraryFile, realismFile } from './scripts/lib/app-data.mjs'
 
-const FILES: Record<string, () => unknown> = { 'data/generator.json': generatorFile, 'data/library.json': libraryFile }
+const FILES: Record<string, () => unknown> = { 'data/generator.json': generatorFile, 'data/library.json': libraryFile, 'data/realism.json': realismFile }
+/** Changes with every change of the data. */
+const version = createHash('sha256').update(Object.values(FILES).map(make => JSON.stringify(make())).join('\n')).digest('hex').slice(0, 12)
 
 /** Makes the data files: into the site when it is built, on each request while it is served. */
 function appData(): Plugin {
@@ -27,6 +30,6 @@ export default defineConfig({
   base: './',
   plugins: [appData()],
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
-  define: { __DATA_VERSION__: JSON.stringify(generatorFile().generator.dataVersion.slice(0, 12)) },
+  define: { __DATA_VERSION__: JSON.stringify(version) },
   build: { target: 'es2023', outDir: 'dist', assetsInlineLimit: 0 },
 })

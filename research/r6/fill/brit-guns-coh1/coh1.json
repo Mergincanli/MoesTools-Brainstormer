@@ -1,0 +1,1722 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.british.17-pounder-at-gun",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "17 Pounder AT Gun",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Sappers build it, and Sappers come from the Field Support Truck, one step past the headquarters."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Sappers build it on the spot and it never moves again. A facing order, a basic order in this game, has the crew slowly swing the gun round to a new direction."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "A sandbagged gun pit under netting; gun and crew share one health bar."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "One health bar for gun and crew, and the info box lists no armour. No page gives it a shield or facing values. A builders page says it stands up to tank fire better than to flame and artillery. Step 5 of the armour-class order: a gun that light weapons can still hurt, so light."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance. Its gun reaches well past what it sees."
+      },
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Its crew cannot be targeted on their own. No page read gives how many man this gun; three is taken from the Vickers and Bofors pits."
+      },
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "When the emplacement is nearly wrecked, but not destroyed, its crew die and the gun is left crewless; a squad of any side can then man it. Damage past that point removes it."
+      },
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 355,
+        "basis": "Sappers pay manpower and a little fuel; the weighted price is only just past the bottom of the low band, far under a medium tank."
+      },
+      "armament": [
+        {
+          "name": "OQF 17-Pounder Anti-Tank Cannon",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "A heavy anti-tank shell every few seconds, to nearly twice a rifle's reach, inside a narrow forward cone. Kills most light vehicles in one or two hits and pierces light and medium tanks from the front, heavy ones mainly from behind. The blast is tiny, so it picks off infantry only one man at a time, and it often misses light, quick vehicles."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Armor Piercing Rounds",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "For most of a minute the gun pierces far better, hits half as hard again and aims half as well again, enough to get through any armour. Each use draws on the team's munitions and runs out whether or not it fires; the wait is about as long as the effect.",
+          "patterns": ["overclock-self"],
+          "source": "innate"
+        }
+      ],
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Destroys light vehicles in a shot or two, gets through light and medium tanks, and with its special rounds through the heaviest armour."
+        },
+        {
+          "ref": "range:long",
+          "why": "Reaches far past most units, so with a spotter it hits armour before the armour can answer."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "On a munitions payment it pierces, hurts and aims much better for a while."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "Covers only a narrow cone and never turns by itself; re-facing it takes the player's order and a long swing."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Cannot move, so mortars and artillery can work on it at leisure."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "One slow-to-aim anti-tank gun: poor against infantry and often misses armoured cars, and it has no second weapon."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Mortars and artillery shell the fixed gun from beyond its cone and reach; it cannot move away."
+        },
+        {
+          "ref": "damage:fire",
+          "why": "Flamethrowers and flame grenades burn down the men at the gun, which can then be taken and turned on its owner."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers who get close or come from the side are outside its cone and hard for one heavy gun to stop."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Hurts even the heaviest Axis tanks: from the front with its special rounds, and more so from behind."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Any light or medium armour that drives down its cone is wrecked in a few shots."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A mobile unit spotting ahead lets the gun fire past its own sight."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A machine-gun emplacement or infantry beside it guards the side it cannot cover."
+        },
+        {
+          "ref": "mount:free-aim",
+          "why": "An all-round gun emplacement covers its flanks and front against whatever slips round."
+        },
+        {
+          "ref": "unit:coh1.british.bofors-40mm-cannon",
+          "why": "Named as such a flank guard: it swivels all the way round."
+        }
+      ],
+      "memorable": "A buried tank killer that outranges almost everything, as long as the tanks come from the front.",
+      "as_player": "You buy a dug-in heavy gun: pick a lane, swing to face it and punish armour from very far off. Your own key loads special rounds for a short spell; you cannot walk away, so someone has to watch your sides.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/17_Pounder_AT_Gun",
+          "title": "17 Pounder AT Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "name",
+            "cost_band",
+            "armament/0",
+            "abilities/0",
+            "mobility",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ],
+          "note": "Info box and the sections on the weapon, its two buttons, support and weaknesses."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "armament/0/can_target"],
+          "note": "Printed page 8, British structures: one sentence that calls it an anti-tank gun; fixed guns have no role line. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sappers",
+          "title": "Sappers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "armour", "armament/0/range"],
+          "note": "Says the squad comes from the Field Support Truck and builds this gun; its section on the gun covers its toughness and that it reaches past what it sees."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "crew"],
+          "note": "Section on why British emplacements are not weapon teams: crew cannot be targeted and die when the structure is nearly wrecked."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0", "armament/0"],
+          "note": "Copies the official patch notes: lower accuracy against infantry and the present munitions price of the special rounds.",
+          "version": "2.602"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "The unit page says it can hit well beyond its own sight with spotters, which by the general range rule could read as off-screen. It is coded long, as the batch treats direct-fire anti-tank guns."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Infantry rests on the unit page. No page read says the gun damages buildings, so structures are left out."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "The unit page has flame weapons killing the crew; the Weapon Team page says the crew of a British emplacement cannot be killed apart from the gun.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "No step of the armour-class order names a gun emplacement and its crew have no listed infantry type. Light is our judgement; medium is the other reading."
+        },
+        {
+          "path": "body/count",
+          "note": "No page read says how many men crew this gun. A squad needs a count, so three is our assumption, after the Vickers and Bofors pits; the 25 pounder pit shows two."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No figure for this emplacement; the band rests on the statement about nearly all units."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed figure, because the gun never moves; very slow is the batch convention for fixed guns."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "fixed gun emplacement",
+          "note": "The batch gives a fixed gun the values of a weapon team. The game treats a British emplacement as a structure with one health bar and crew nobody can aim at."
+        },
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "Built on the spot and never moved again. The band list has nothing for standing still."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A gun that never moves is coded as on foot at the lowest speed band."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The crewless gun stays on the field and can be manned again."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "What stays behind is the gun, not the crew."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns",
+      "lineage": "17-pounder-at-gun"
+    },
+    {
+      "id": "coh1.british.25-pounder-gun-howitzer",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "25 Pounder Gun Howitzer",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Sappers build it, and Sappers come from the Field Support Truck, one step past the headquarters."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built by Sappers inside its own ring of sandbags and never moved; to shift it the owner scraps it and builds another. It turns by itself to face the spot it is told to shell."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 2,
+        "notes": "A sandbagged gun pit; the gun and its two visible crewmen share one health bar."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "One health bar for gun and crew; the info box lists no armour and no page gives it a shield or facing values. Step 5 of the armour-class order: light weapons can still hurt it, so light."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance. The unit page mentions a somewhat shorter sight for it, which falls in the same band."
+      },
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "A gallery caption counts two men, a loader and a spotter-gunner. They cannot be targeted apart from the gun."
+      },
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "When the emplacement is nearly wrecked, but not destroyed, its crew die and the gun is left crewless; a squad of any side can then man it. Damage past that point removes it."
+      },
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 675,
+        "basis": "Sappers pay a good sum of manpower and much fuel; the weighted price is about that of a medium tank."
+      },
+      "armament": [
+        {
+          "name": "OQF 25 Pounder",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "summary": "High-explosive howitzer shells lobbed about four times a rifle's reach, with no sight of the target needed. It never fires on its own: a barrage button or a later barrage mode sets it off. The wide blast kills infantry and light vehicles and hurts tanks and buildings less; shells scatter more the further they go, and nothing within a rifle's reach can be shelled."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "25 Pounder Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Free: six shells on a chosen spot, seen or not, after the gun swings round. A Royal Artillery pick, Supercharge Artillery Rounds, replaces it with a version that reaches about half as far again; the Creeping Barrage and Overwatch picks each shorten its wait.",
+          "patterns": ["bombard-area"],
+          "source": "innate"
+        },
+        {
+          "name": "Creeping Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Royal Artillery pick. About fifteen quick shells walk along a long, narrow strip in a chosen direction, centred on ground the side can see. Each use draws on the team's munitions.",
+          "patterns": ["bombard-area"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Overwatch Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Royal Artillery pick. The gun watches a spot the side can see, far out, and fires three air-bursting shells at enemy units moving through it. It does nothing else meanwhile and needs the spot to stay in sight. Free; by the latest patch notes it lasts under a minute and then takes about as long to recharge.",
+          "patterns": [],
+          "source": "commander-power"
+        },
+        {
+          "name": "Counter Battery",
+          "kind": "toggle",
+          "cooldown": "medium",
+          "summary": "Royal Artillery pick. While on, the gun answers any enemy artillery or mortar that fires with a few very accurate shells on its position, seen or not, and does nothing else. Free; switching it off takes a short while.",
+          "patterns": [],
+          "source": "commander-power"
+        }
+      ],
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells ground about half a map away without seeing it, and nearly anywhere with the supercharge pick."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Each blast covers a wide circle: deadly to soldiers, even in buildings, and to light vehicles."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its barrage costs nothing, so it can keep wearing down a position all match."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Cannot shell anything close and has no other weapon at all."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Fixed where built and a prize target for enemy artillery and air strikes."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Fires only when told or set to a barrage mode, then waits a long time between barrages."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Enemy guns and strikes can reach the fixed pit and pound it."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.hummel-self-propelled-artillery",
+          "why": "Picking its moment from far off, this self-propelled howitzer smashes the fixed pit and can then drive off."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Any squad that gets inside its minimum reach is safe from it and can take it apart."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Repeated barrages flatten emplacements and base buildings."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers caught by a blast die, in the open or indoors."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Motorcycles and other light vehicles do not survive a near hit."
+        },
+        {
+          "ref": "role:siege",
+          "why": "With the Counter Battery pick it shoots back at enemy artillery that stays put, mortars included."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.hummel-self-propelled-artillery",
+          "why": "A Hummel that fires while that mode is on is too slow to get clear of the answer."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Eyes far ahead give it targets and keep an overwatch spot in sight."
+        },
+        {
+          "ref": "pattern:spot-for-artillery",
+          "why": "A Captain can order every gun of this kind onto one target seen by the side, at any distance."
+        },
+        {
+          "ref": "unit:coh1.british.captain",
+          "why": "The officer who has that order."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Sappers kept nearby repair it when enemy shells find it."
+        }
+      ],
+      "memorable": "Free shelling from a sandbag pit that can reach the enemy base, and cannot lift a finger against a man at the wall.",
+      "as_player": "You buy a fixed howitzer and pick where the shells fall, mostly off your own screen. Your keys are barrages; anyone close to you is a problem only your team can solve.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/25_Pounder_Gun_Howitzer",
+          "title": "25 Pounder Gun Howitzer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities",
+            "body",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ],
+          "note": "Info box and the sections on the weapon, each barrage, tactics and weaknesses."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0"],
+          "note": "Printed page 9: one sentence on a long-range howitzer; it names no role. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Artillery_Support",
+          "title": "Royal Artillery Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/1", "abilities/2", "abilities/3"],
+          "note": "The command tree whose picks add the three barrage abilities and the supercharge."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0/cooldown", "abilities/2"],
+          "note": "Copies the official patch notes: later barrage waits and the timed overwatch.",
+          "version": "2.602"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sappers",
+          "title": "Sappers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier"],
+          "note": "Says the squad comes from the Field Support Truck and builds this gun."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/2",
+          "note": "The unit page has overwatch run until switched off, with a short wait afterwards; the patch 2.400 notes give it a fixed duration and a longer recharge. The notes win: active, medium.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The unit page gives the supercharged version a shorter wait than the plain one; the patch notes raised both. Either way the band is long.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The gun turns itself to any direction before a barrage. Limited arc follows the batch value for set-up guns; free aim is the other reading."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Friendly fire rests on one tactics line that warns to keep the shells ahead of your own troops."
+        },
+        {
+          "path": "armour/models",
+          "note": "That gun and crew share one health bar, and that nobody can aim at the crew, rests on the Weapon Team page (https://companyofheroes.fandom.com/wiki/Weapon_Team). The patch 2.400 notes raise how often small arms and machine guns pierce British howitzer pits, so some of their shots may bounce; the info box lists no armour, and the batch gives every fixed gun a single health bar."
+        },
+        {
+          "path": "armour/class",
+          "note": "No step of the armour-class order names a gun emplacement and its crew have no listed infantry type. Light is our judgement; medium is the other reading."
+        },
+        {
+          "path": "counters/3",
+          "note": "This entry and the next rest on a command-tree pick, not on the stock gun."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Rests on the Hummel page (https://companyofheroes.fandom.com/wiki/Hummel_Self_Propelled_Artillery), which names defence lines and artillery emplacements as its prey. This gun's page has the opposite case, a counter-battery mode that catches a Hummel, so which wins turns on that mode."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed figure, because the gun never moves; very slow is the batch convention for fixed guns."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "fixed gun emplacement",
+          "note": "The batch gives a fixed gun the values of a weapon team. The game treats a British emplacement as a structure with one health bar and crew nobody can aim at."
+        },
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "Built on the spot and never moved again. The band list has nothing for standing still."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "watch an area and shell what enters it",
+          "note": "A standing fire order on one spot: the shells come when an enemy moves in, so the enemy goes round, rushes through or blinds the spot."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "return fire on enemy artillery",
+          "note": "While switched on, the gun answers by itself any artillery that fires, so the enemy must shoot and move."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A gun that never moves is coded as on foot at the lowest speed band."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The crewless gun stays on the field and can be manned again."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "What stays behind is the gun, not the crew."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns",
+      "lineage": "25-pounder-gun-howitzer"
+    },
+    {
+      "id": "coh1.british.bofors-40mm-cannon",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Bofors 40mm Cannon",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "tier": {
+        "band": "t2",
+        "gate": "Field Support Truck",
+        "basis": "Sappers build it, and Sappers come from the Field Support Truck, one step past the headquarters."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "very-slow",
+        "notes": "Built by Sappers and never moved; the gun itself swivels all the way round without an order."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "A gun pit with three crewmen, one to fire, one to traverse and one to load; all share one health bar."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["flat-pool"],
+        "notes": "One health bar for gun and crew, somewhat larger than that of the other British gun pits; the info box names an emplacement armour type and no page gives it facing values. Step 5 of the armour-class order: light weapons can still hurt it, so light."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance."
+      },
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men, who cannot be targeted apart from the gun."
+      },
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "When the emplacement is nearly wrecked, but not destroyed, its crew die and the gun is left crewless; a squad of any side can then man it. Damage past that point removes it."
+      },
+      "roles": {
+        "primary": "anti-air",
+        "secondary": []
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 325,
+        "basis": "Sappers pay manpower and a little fuel; the weighted price falls exactly on the lower edge of the low band, which takes the higher band."
+      },
+      "armament": [
+        {
+          "name": "Bofors QF 40mm Mk.III Cannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air", "structure"],
+          "traits": ["anti-air"],
+          "summary": "Slow bursts of accurate 40mm shells that fire at passing aircraft by themselves and can be lowered onto ground targets, all round the pit. They wreck light vehicles and kill soldiers in a couple of hits, and can get into a tank only from behind."
+        }
+      ],
+      "abilities": [],
+      "strengths": [
+        {
+          "ref": "hits:high-air",
+          "why": "Fires on passing aircraft without being told, one of very few Allied things that can."
+        },
+        {
+          "ref": "mount:free-aim",
+          "why": "Swivels all the way round, so flanking it gains nothing."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Tears up armoured cars and motorcycles and can kill infantry too."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its shells cannot get through the front of medium or heavy tanks."
+        },
+        {
+          "ref": "speed:very-slow",
+          "why": "Cannot move, so artillery and tanks can take their time over it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "A battle tank shrugs off its shells from the front and soon destroys the pit."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Shelling reaches the fixed gun, and repairs are the only answer it has."
+        },
+        {
+          "ref": "damage:fire",
+          "why": "Flamethrowers on an unguarded pit end up killing the crew and leaving the gun to the enemy."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:aircraft",
+          "why": "The dedicated British answer to low attack planes such as the Henschel."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Armoured cars and other lightly plated vehicles cannot turn its shells and die quickly."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Catches even fast motorcycles with its quick traverse."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Accurate enough to cut down squads that stay in its reach, though runners are hard to hit."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "An anti-tank gun deals with the tanks it cannot, while it swivels to guard that gun."
+        },
+        {
+          "ref": "unit:coh1.british.17-pounder-at-gun",
+          "why": "The named partner for that job."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "A squad in a trench beside it drives off the flamethrowers that would clear the pit."
+        }
+      ],
+      "memorable": "The British defence line's swivelling all-rounder: built against planes, used on anything lighter than a tank.",
+      "as_player": "You buy a gun pit that turns any way you point and chews up aircraft, cars and careless soldiers. Tanks are not your fight: stay near a friend who can kill them.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Bofors_40mm_Cannon",
+          "title": "Bofors 40mm Cannon, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "body",
+            "armour/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ],
+          "note": "Info box and the sections on the weapon, placement and weaknesses; no buttons of its own."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "roles/secondary"],
+          "note": "Printed page 9: one sentence naming what the gun is a danger to and what it does badly against. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Henschel_Hs_129",
+          "title": "Henschel Hs 129, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0/can_target", "counters/0"],
+          "note": "Says this gun can shoot the attack plane down."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sappers",
+          "title": "Sappers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier"],
+          "note": "Says the squad comes from the Field Support Truck and builds this gun."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vickers_Machine_Gun_Emplacement",
+          "title": "Vickers Machine Gun Emplacement, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0/range", "countered_by/2"],
+          "note": "Gives the reach of the lighter emplacement the Bofors page compares this gun with."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No page gives a figure. The unit page praises its reach and ranks it above the Vickers pit, a medium-range gun, without saying much further; long is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The wiki praises it against vehicles and infantry, while the manual calls it weak against heavy armour and fast infantry, so the batch gives it neither role; anti-armour is the other reading.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/3",
+          "note": "The manual says it does badly against fast-moving infantry, the wiki that it destroys infantry. Kept for squads that do not run.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Structures rests on the unit page warning that a captured gun can be used against your own emplacements."
+        },
+        {
+          "path": "armour/models",
+          "note": "That gun and crew share one health bar, and that nobody can aim at the crew, rests on the Weapon Team page (https://companyofheroes.fandom.com/wiki/Weapon_Team)."
+        },
+        {
+          "path": "countered_by/2",
+          "note": "The unit page has flamethrowers killing the crew in the end; the Weapon Team page says the crew of a British emplacement cannot be killed apart from the gun.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/class",
+          "note": "No step of the armour-class order names a gun emplacement and its crew have no listed infantry type. Light is our judgement; medium is the other reading."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No page gives a speed figure, because the gun never moves; very slow is the batch convention for fixed guns."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "class",
+          "used": "infantry",
+          "wanted": "fixed gun emplacement",
+          "note": "The batch gives a fixed gun the values of a weapon team. The game treats a British emplacement as a structure with one health bar and crew nobody can aim at."
+        },
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "wanted": "does not move",
+          "note": "Built on the spot and never moved again. The band list has nothing for standing still."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/speed",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A gun that never moves is coded as on foot at the lowest speed band."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The crewless gun stays on the field and can be manned again."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "What stays behind is the gun, not the crew."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns",
+      "lineage": "bofors-40mm-cannon"
+    },
+    {
+      "id": "coh1.british.priest-self-propelled-artillery",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "british",
+      "name": "Priest Self-Propelled Artillery",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The last unlock of the Barrage branch of Royal Artillery Support."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 625,
+        "basis": "Called in for manpower only, about the weighted price of a medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "Clearly slower than the Sherman and the other medium tanks. A barrage order drives it into reach by itself before it fires."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "Open-topped box on a medium tank chassis, with the howitzer in the front and a round machine-gun pulpit on one front corner."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Self-propelled gun, step 5 of the armour-class order: less protected than the game's medium tanks but proof against rifles. Shots from the rear half pierce far more easily and are likelier to damage the engine. The top machine gunner stands exposed. The unit page gives no health figure."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance."
+      },
+      "armament": [
+        {
+          "name": "105mm M2 Howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range"],
+          "summary": "A hull howitzer that lobs very heavy high-explosive shells about five times a rifle's reach, seen or unseen, only when a barrage button or mode tells it to. Much harder hitting than the 25 pounder: infantry and light vehicles die in the blast, buildings take reduced damage, and nothing within a rifle's reach can be shelled."
+        },
+        {
+          "name": "M2 Browning .50 Heavy Machine Gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A pintle gun on the roof that fires long bursts all round, far harder than a tank's ordinary machine gun. It mows down infantry that get close and can hurt light vehicles."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The source shows a crew of four: driver, howitzer gunner, loader and machine gunner. The driver keeps the howitzer and the barrages; a second player takes the roof gun."
+      },
+      "abilities": [
+        {
+          "name": "Priest 105mm Howitzer Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Free: six heavy shells on a chosen spot, seen or not; the Priest first drives close enough. A Royal Artillery pick, Supercharge Artillery Rounds, replaces it with a longer-reaching version.",
+          "patterns": ["bombard-area"],
+          "source": "innate"
+        },
+        {
+          "name": "Creeping Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "About fifteen quick shells walk along a long, narrow strip in a chosen direction, centred on ground the side can see. The shells are the lighter 25-pounder kind. A Royal Artillery pick that any player able to call a Priest already has; each use draws on the team's munitions.",
+          "patterns": ["bombard-area"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Overwatch Priest Barrage",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Royal Artillery pick. Watches a spot the side can see and fires three air-bursting shells at enemy units moving through it, doing nothing else meanwhile. Free; by the latest patch notes it lasts under a minute and then takes about as long to recharge.",
+          "patterns": [],
+          "source": "commander-power"
+        },
+        {
+          "name": "Counter Battery",
+          "kind": "toggle",
+          "cooldown": "medium",
+          "summary": "Royal Artillery pick. While on, it answers any enemy artillery or mortar that fires with a few very accurate shells, and does nothing else. Free; switching it off takes a short while.",
+          "patterns": [],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck like every destroyed vehicle."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "Among the hardest-hitting shells in the game, over a wide circle."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Barrages ground far across the map without seeing it."
+        },
+        {
+          "ref": "mobility:tracks",
+          "why": "Can fire and drive off, so return fire lands where it was."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "A few anti-tank hits destroy it, sooner into the sides or rear."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Cannot shell anything near; up close only the roof gun answers."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "A side can have only three at once, each costly to replace."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and rocket launchers break it quickly when they reach it."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Counter-fire that finds it where it shot from knocks it out."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.hummel-self-propelled-artillery",
+          "why": "One of its heavy shells on the spot can be enough."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads in the blast or in front of the roof gun die fast, even inside buildings."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Barrages wear down emplacements and base buildings."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "A shell close by destroys most half-tracks and armoured cars."
+        },
+        {
+          "ref": "role:siege",
+          "why": "With Counter Battery it shoots back at artillery that does not move off."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Parked behind anti-tank guns or screened by tanks, it is safe to shell from."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Outside the defence line it needs an escort on foot or in armour."
+        },
+        {
+          "ref": "unit:coh1.british.cromwell-command-tank",
+          "why": "Its aura treats the Priest as a tank: the gun reaches a little further and reloads between shells faster."
+        },
+        {
+          "ref": "role:buffer",
+          "why": "That aura is the reason to keep the command tank near."
+        },
+        {
+          "ref": "unit:coh1.british.captain",
+          "why": "Can order every Priest and 25 pounder onto one seen target at any distance."
+        },
+        {
+          "ref": "pattern:spot-for-artillery",
+          "why": "That officer's order is what brings the guns down on the target."
+        }
+      ],
+      "memorable": "A howitzer on tracks that shells a base and is gone before the answer arrives.",
+      "as_player": "You drive a heavy gun carriage, pick a far spot for your shells and then move before anyone replies. A friend on the roof gun keeps runners off you; alone, you have the barrages and have to keep your distance.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Priest_Self-Propelled_Artillery",
+          "title": "Priest Self-Propelled Artillery, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Info box, weapons, each barrage, weaknesses and the gallery caption on the crew; its pictures show the casemate and roof gun."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0", "roles/primary"],
+          "note": "Printed page 11: role line on mobile fire support, the howitzer, and a note that only Royal Artillery commanders get it. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Artillery_Support",
+          "title": "Royal Artillery Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "availability", "abilities/1", "abilities/2", "abilities/3"],
+          "note": "The order of the unlocks, the cap of three and the barrage picks."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0/cooldown", "abilities/2"],
+          "note": "Copies the official patch notes: barrage waits and the timed overwatch.",
+          "version": "2.602"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["roles/secondary", "armament/1"],
+          "note": "The damage table of the .50 machine gun: more than full damage to the basic infantry type."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities",
+          "note": "The manual, printed at release, lists only the howitzer and no abilities; the wiki and the patch notes give the barrage buttons.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/2",
+          "note": "The unit page has overwatch run until switched off; the patch 2.400 notes give it a fixed duration and a longer recharge. The notes win.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how far the howitzer turns in the hull, so it counts as fixed forward."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page says this gun hurts friends, so friendly fire is left off."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Its own page praises the .50 at suppressing. The Sherman and M8 pages (https://companyofheroes.fandom.com/wiki/M4_Sherman and https://companyofheroes.fandom.com/wiki/M8_Greyhound) give their copies of this gun very little pinning power, so suppress is left off.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No reach is given for this gun; medium, as for other machine guns."
+        },
+        {
+          "path": "armour/class",
+          "note": "No health figure for comparison; medium follows the batch reading of self-propelled guns."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rules for every vehicle that the unit page does not spell out: bounced shots and the weaker rear half are on the Penetration page (https://companyofheroes.fandom.com/wiki/Penetration), lost engines and gunners on the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle)."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The unit page is silent. The Wrecks page (https://companyofheroes.fandom.com/wiki/Wrecks) says every destroyed vehicle leaves a wreck, which Wehrmacht Pioneers can salvage."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "watch an area and shell what enters it",
+          "note": "A standing fire order on one spot: the shells come when an enemy moves in, so the enemy goes round, rushes through or blinds the spot."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "none",
+          "wanted": "return fire on enemy artillery",
+          "note": "While switched on, the gun answers by itself any artillery that fires, so the enemy must shoot and move."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns",
+      "lineage": "priest-self-propelled-artillery",
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "The roof machine gun on its own pintle turns all round above a fixed-gun hull."
+        }
+      ]
+    },
+    {
+      "id": "coh1.panzer-elite.hummel-self-propelled-artillery",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Hummel Self Propelled Artillery",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "The last unlock of the Scorched Earth branch of Scorched Earth Tactics."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 600,
+        "basis": "Called in for manpower only, about the weighted price of a medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["deploy-anchor"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Much slower than the medium tanks, no quicker than infantry. Locked down for rapid fire it cannot move and only turns on the spot; it can drive again as soon as the mode is ended."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A tall open-topped box at the back of a long tank chassis, with a very thick howitzer barrel."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Self-propelled gun, step 5 of the armour-class order: about two thirds of a Sherman's health, and plate that stops only the lightest small arms. Shots from the rear half pierce far more easily and are likelier to damage the engine. Lightly plated for its size: most weapons hurt it, machine guns mostly from behind."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance."
+      },
+      "armament": [
+        {
+          "name": "15 cm sFH 18 Howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range"],
+          "summary": "A very heavy howitzer that fires only on command: four shells with a pause of a few seconds between them, over three times a rifle's reach or far more when locked down. The huge blast wrecks defences, clears infantry even out of buildings and badly hurts heavy tanks on a direct hit; nothing within a rifle's reach can be shelled."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One weapon, so one player. The source crew includes a driver who leaves the seat to help load while the gun is locked down."
+      },
+      "abilities": [
+        {
+          "name": "Hummel 150mm Howitzer Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Free: four heavy shells on a chosen spot, seen or not, after driving into reach. Closer shots land tighter, and each veterancy rank shortens the wait.",
+          "patterns": ["bombard-area"],
+          "source": "innate"
+        },
+        {
+          "name": "Rapid Fire Artillery",
+          "kind": "deploy",
+          "cooldown": "medium",
+          "summary": "Locks the vehicle in place until switched off: the driver helps load, shells follow twice as fast, the barrage reaches much further and the Hummel is a little harder to hit. Free; it must stay down for a few seconds, and there is a longer wait after packing up.",
+          "patterns": ["deploy-siege-mode"],
+          "source": "innate"
+        }
+      ],
+      "modes": [
+        {
+          "id": "rapid-fire",
+          "name": "Rapid Fire Artillery",
+          "via": "deploy-siege-mode",
+          "summary": "Cannot move, only turn. The same howitzer reloads twice as fast and barrages much further, and attackers aim at it a little worse."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck like every destroyed vehicle."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One of the biggest blasts in the game: flattens emplacements and wipes out groups."
+        },
+        {
+          "ref": "range:off-screen",
+          "why": "Shells into the fog of war from behind its own lines."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Planted, it fires twice as fast and reaches far further, giving the target less time to leave."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Thinly armoured for such a big vehicle, so most enemies can damage it."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Has no way to defend itself against anything close and needs an escort."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its shells landing gives it away, and it cannot fire again for a long while."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "Counter-bombardment is its greatest danger once its own shells have given it away."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and tank hunters that reach it make short work of its thin plate."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Even machine guns can wear it down from behind."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Its main job: smashing fortified lines and base buildings, British defences above all."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads in the blast die, garrisoned or in slit trenches too."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Waits for enemy artillery to fire, then drops shells on it; fixed guns cannot get away."
+        },
+        {
+          "ref": "unit:coh1.british.25-pounder-gun-howitzer",
+          "why": "A fixed Allied gun of exactly that kind."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Scouting first shows where the enemy's guns and defences stand."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank destroyers beside it stop the armour that comes to hunt it."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "An infantry escort keeps enemies outside its minimum reach busy."
+        }
+      ],
+      "memorable": "The big German howitzer that knocks down whole British defence lines and can give up its wheels to fire twice as fast.",
+      "as_player": "You drive a huge gun in a box, choose a distant spot and watch it disappear. Plant yourself for faster, longer barrages, then decide when to pack up before the reply lands.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Hummel_Self_Propelled_Artillery",
+          "title": "Hummel Self Propelled Artillery, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "mobility",
+            "armour/notes",
+            "armament/0",
+            "abilities",
+            "modes/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "Info box, weapon, both buttons, tactics and weaknesses; its picture shows the open box and hull gun."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "armament/0", "abilities"],
+          "note": "Printed page 15: role line naming artillery, the howitzer and its two abilities. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Scorched_Earth_Tactics",
+          "title": "Scorched Earth Tactics, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier"],
+          "note": "Command tree: the Hummel is the third and last unlock of its branch."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["cost_band", "abilities/0/cooldown"],
+          "note": "Copies the official patch notes: the lower price and a longer barrage wait.",
+          "version": "2.602"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models"],
+          "note": "How rear hits pierce more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The patch 2.400 notes lengthen the barrage wait without giving the result, and the unit page may predate it. Long either way."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The page gives a short wait after locking down and a longer one after packing up; the longer one is banded."
+        },
+        {
+          "path": "availability",
+          "note": "The cap of three is on the unit page and the batch note; no official text read states it."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "No page says how far the gun traverses in its box, so it counts as fixed forward."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page says its shells hurt friends, so friendly fire is left off."
+        },
+        {
+          "path": "armour/models",
+          "note": "Zonal rests on the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle): a hit on any vehicle can cripple a part such as the engine until it is repaired. The unit page does not speak of it."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "The unit page is silent. The Wrecks page (https://companyofheroes.fandom.com/wiki/Wrecks) says every destroyed vehicle leaves a wreck, and that a Bergetiger can bring German ones back."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns",
+      "lineage": "hummel-self-propelled-artillery"
+    },
+    {
+      "id": "coh1.panzer-elite.bergetiger-repair-and-recovery-vehicle",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Bergetiger Repair and Recovery Vehicle",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Panzer-Support Kommand",
+        "basis": "Built at the Panzer-Support Kommand, which needs one earlier base building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 550,
+        "basis": "Manpower and some fuel; the weighted price is below that of a medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "About the pace of a Sherman, a little under it, and much quicker with ranks. It crushes walls and hedges and can flatten wrecks by driving over them, though not while it is working on one."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A Tiger hull that keeps its turret, gun removed, with a crane jib and winch on top; the only weapon sits fixed in the hull front."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Far more health than a Sherman and armour of the Tiger kind, step 5 of the armour-class order: few units are harder to kill. It takes several times the damage while repairing or recovering. Rear hits pierce far more easily and are likelier to hurt the engine."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Takes the game-wide statement that nearly every unit sees about the same distance."
+      },
+      "armament": [
+        {
+          "name": "7.92mm MG42 Light Machine Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "body-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["magazine"],
+          "summary": "A single hull machine gun that is badly aimed and weak: scattered bursts with long gaps and a slow belt change, at a little under a rifle's reach. It may pin soldiers in the open but kills next to nothing."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One weapon, so one player. In the source an engineer crew works the crane."
+      },
+      "abilities": [
+        {
+          "name": "Advanced Repair",
+          "kind": "channel",
+          "summary": "Mends a damaged friendly vehicle or building to full, about twice as fast as ordinary engineers, until done or stopped. No munitions and no wait, but it drains a little manpower income and the Bergetiger takes far more damage while at it.",
+          "patterns": ["repair-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Recover Wreck",
+          "kind": "channel",
+          "summary": "Winches up a destroyed German vehicle, from either Axis army, and mends it until it drives again for its old owner, well short of full health and often with a damaged part. It drains income and leaves the Bergetiger exposed as repairing does, and a patch doubled that drain; a wreck crushed or destroyed meanwhile is lost.",
+          "patterns": ["recover-wreck"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck; a second Bergetiger can bring it back."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Soaks fire like a Tiger, so it can work near the front and stand in front of damaged friends."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Repairs vehicles and buildings much faster than most engineers."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "Brings destroyed German vehicles back for almost nothing."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its one poor machine gun cannot win a fight with anything."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "While working it is far easier to damage."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns that can pierce its front wear it down over many shots while it has nothing to answer with."
+        },
+        {
+          "ref": "unit:coh1.british.17-pounder-at-gun",
+          "why": "The named example of such a gun, though even it needs many shots."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers caught in the open by its hull gun may be pinned down, though it rarely kills any."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Keeps a whole group of vehicles fighting by repairing and reviving them."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Drives in front of a hurt tank hunter or tank to take the shots, or spots for long guns from the front."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.marder-iii-tank-hunter",
+          "why": "A named partner for spotting and shielding."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.bergetiger-repair-and-recovery-vehicle",
+          "why": "Two can repair each other and recover one that is lost."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "The reason a pair is so hard to get rid of."
+        }
+      ],
+      "memorable": "A Tiger with a crane for a gun, raising the dead tanks of its side.",
+      "as_player": "You drive a near unkillable workshop: patch up friends, winch wrecks back to life and put your hull between them and the guns. Your machine gun is for noise, so fights are for your team.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Bergetiger_Repair_and_Recovery_Vehicle",
+          "title": "Bergetiger Repair and Recovery Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "armour/class",
+            "armament/0",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ],
+          "note": "Info box, weapon, both buttons, tactics and weaknesses; its picture shows the gunless turret with the crane."
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual, on Steam",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "armament/0"],
+          "note": "Printed page 15: role line naming repair and the machine gun; page 13 names the building that produces it. The unit pages of the PDF are pictures, read by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer-Support_Kommand",
+          "title": "Panzer-Support Kommand, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier"],
+          "note": "The building that produces it and what that building needs."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/1"],
+          "note": "Copies the official patch notes: dearer recovery, and revived vehicles returning weaker.",
+          "version": "2.602"
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models"],
+          "note": "How rear hits pierce more often and hurt the engine."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "abilities",
+          "note": "The manual, printed at release, lists no abilities for it, although its role line says repair; the wiki describes the two buttons.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The info box figure makes it fast, while the page text calls it slow until it gains ranks. The figure is used."
+        },
+        {
+          "path": "body/plan",
+          "note": "The turret stays on but holds only the crane; the tie-break on where the main gun sits gives the fixed-gun hull. Hull with turret is the other reading."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty: the unit page says its one machine gun kills next to nothing and that this is no combat vehicle, so it does not clear soldiers. Read by the letter alone, a machine gun that does little to vehicles would give anti-infantry."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page does not speak of its rear armour; directional rests on the Penetration page and the batch note on tank chassis. Zonal rests on the Vehicle page (https://companyofheroes.fandom.com/wiki/Vehicle): a hit on any vehicle can cripple a part such as the engine until it is repaired."
+        },
+        {
+          "path": "counters/0",
+          "note": "Reasoned from the weapon facts: the sources name nothing it beats and call the gun close to useless. Kept because a unit whose weapon can harm may not have an empty list."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-guns"
+    }
+  ]
+}

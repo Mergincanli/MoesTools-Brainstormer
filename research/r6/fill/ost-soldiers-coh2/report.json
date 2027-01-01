@@ -1,0 +1,565 @@
+{
+  "file_written": "data/units/coh2.json",
+  "units": [
+    "coh2.ostheer.pioneers",
+    "coh2.ostheer.grenadiers",
+    "coh2.ostheer.panzergrenadiers",
+    "coh2.ostheer.assault-grenadiers",
+    "coh2.ostheer.stormtroopers",
+    "coh2.ostheer.jaeger-command-squad",
+    "coh2.ostheer.osttruppen"
+  ],
+  "validator_result": "OK",
+  "copy_check_result": "Exit 0: all 20 cited pages checked from cache, no shared runs.",
+  "hesitations": [
+    {
+      "unit": "pioneers, grenadiers, panzergrenadiers, assault-grenadiers, stormtroopers",
+      "path": "lineage",
+      "chosen": "pioneer-squad, grenadier-squad, panzer-grenadiers, assault-grenadier-heavy-infantry, stormtrooper-squad (none for Jaeger Command Squad and Osttruppen)",
+      "alternatives": [
+        "pioneers, grenadiers, panzergrenadiers, assault-grenadiers, stormtroopers"
+      ],
+      "reason": "The rule takes the slug of the earliest game's id. The CoH1 ids exist only in data/realism.json, with no CoH1 unit file yet, and they keep words like Squad, while the rule for a new slug drops them. Check against what the CoH1 batch writes."
+    },
+    {
+      "unit": "all seven units",
+      "path": "mobility/traits",
+      "chosen": "boost only on assault-grenadiers (own sprint)",
+      "alternatives": [
+        "boost also on units whose sprint comes from a commander (Ambush Training)"
+      ],
+      "reason": "The trait rule speaks of research, upgrade or rank bringing the unit's own dash button and does not name commander powers. Commander sprints are coded as abilities and told in mobility.notes."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "roles/primary",
+      "chosen": "engineer",
+      "alternatives": [
+        "support",
+        "area-denial"
+      ],
+      "reason": "No in-game description copy was found and the wiki role field is not official for this game. Step 2 applies because the wiki gives building as the main task; repair and mines are the other candidates."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "roles/secondary",
+      "chosen": "anti-armour, anti-infantry",
+      "alternatives": [
+        "support, area-denial",
+        "anti-armour, support"
+      ],
+      "reason": "Teller mine (labelled anti-tank), S-Mine field (anti-personnel), Repair and fortifications all support a role at step 2, so list order decides. Anti-infantry rests on the field harming almost only soldiers; the anti-tank label rule is written for anti-armour and anti-air."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/3/patterns",
+      "chosen": "deploy-turret for bunker upgrades and gun emplacements; empty bunker told under build-cover",
+      "alternatives": [
+        "build-structure",
+        "build-cover only",
+        "one entry with build-cover and deploy-turret"
+      ],
+      "reason": "Followed the Iron Harvest engineer, where the MG bunker is deploy-turret. The howitzer and Pak 43 are crewed emplacements, so the fit with a turret that fights on its own is loose for the howitzer."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/6/source",
+      "chosen": "commander-power",
+      "alternatives": [
+        "upgrade"
+      ],
+      "reason": "Ambush Training grants the sprint to infantry with no purchase (patch thread page 6); no text names Pioneers."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/8/source",
+      "chosen": "upgrade (same for abilities/9)",
+      "alternatives": [
+        "commander-power"
+      ],
+      "reason": "A commander enables a package that is bought on the squad."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "armament/0/range",
+      "chosen": "medium",
+      "alternatives": [
+        "short"
+      ],
+      "reason": "The infobox reach equals a rifle's while the text says the guns only work very close. The band rule uses longest reach."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "armament/1/range",
+      "chosen": "short",
+      "alternatives": [
+        "medium"
+      ],
+      "reason": "No reach figure read; family default."
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "armament/1/option_group",
+      "chosen": "pioneer-package (one weapon; the other package is the mine kit, coded as an ability with exclusive_group of the same id)",
+      "alternatives": [
+        "no group"
+      ],
+      "reason": "The exclusivity is between a weapon and an ability. Only the wiki says one package of two, no patch note read."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "roles/secondary",
+      "chosen": "anti-armour, area-denial",
+      "alternatives": [
+        "anti-armour, anti-infantry",
+        "anti-armour, engineer"
+      ],
+      "reason": "Read literally, the bunker is an own button every copy has, so it ranks at step 2 and pushes rifle-based anti-infantry (step 3) out. The bunker can also become a reinforcement point, which the engineer rule calls a serving building. This is the choice most worth a second look; it also affects assault-grenadiers and osttruppen."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "abilities/8/patterns",
+      "chosen": "build-cover, deploy-turret",
+      "alternatives": [
+        "build-structure",
+        "build-cover only",
+        "deploy-turret only"
+      ],
+      "reason": "One structure that is plain cover when empty and a gun or aid post once bought up. Same on assault-grenadiers and osttruppen."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "abilities/0/source",
+      "chosen": "innate",
+      "alternatives": [
+        "upgrade"
+      ],
+      "reason": "The rocket only needs a building to stand (patch thread page 6), which the tie-break treats as innate."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "abilities/1/source",
+      "chosen": "upgrade",
+      "alternatives": [
+        "innate"
+      ],
+      "reason": "Battle Phase 1 unlocks it on a squad that can exist before that research."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "abilities/3/patterns",
+      "chosen": "throw-explosive, snare-in-area",
+      "alternatives": [
+        "throw-explosive only"
+      ],
+      "reason": "The Grenadiers page says stun, the Panzergrenadiers and Stormtroopers pages say crawl and shorter reach for a few seconds."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "abilities/7/patterns",
+      "chosen": "reveal-area, upgrade-in-field",
+      "alternatives": [
+        "upgrade-in-field only"
+      ],
+      "reason": "Interrogation shows all enemies on the minimap from a casualty, not a scan of an area."
+    },
+    {
+      "unit": "coh2.ostheer.grenadiers",
+      "path": "armament/3",
+      "chosen": "own acquired StG 44 entry, option_group with the MG 42",
+      "alternatives": [
+        "fold into the rifle entry",
+        "no option_group"
+      ],
+      "reason": "It is the leader's weapon from an upgrade that shuts out the machine gun (patch thread page 6)."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "roles/secondary",
+      "chosen": "anti-infantry, scout",
+      "alternatives": [
+        "anti-infantry, anti-armour",
+        "anti-infantry, area-denial"
+      ],
+      "reason": "Step 5 ranks by number of options: interrogation package and Support Package mark give scout (two), launchers give anti-armour (one), commander fortifications give area denial (two commanders, counted as ranking after scout by list order). What counts as one option is not defined."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "cost_band/raw",
+      "chosen": "340",
+      "alternatives": [
+        "360"
+      ],
+      "reason": "Wiki and unit guide give 340, the community price tab 360; no patch note explains it. Band is low either way."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "armament/1/can_target",
+      "chosen": "ground-vehicle, infantry",
+      "alternatives": [
+        "ground-vehicle",
+        "ground-vehicle, infantry, structure"
+      ],
+      "reason": "The launcher is labelled anti-tank. Infantry rests on the line stopping automatic fire at soldiers being only in the withdrawn June 1 2021 build (patch thread page 8)."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "armament/1/range",
+      "chosen": "medium",
+      "alternatives": [
+        "short"
+      ],
+      "reason": "Patch thread page 2 gives a rifle-like reach; the wiki says the squad must get close."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "abilities/0/source",
+      "chosen": "innate",
+      "alternatives": [
+        "upgrade"
+      ],
+      "reason": "Battle Phase 1 unlocks it, but the squad cannot be trained before that."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "abilities/7/source",
+      "chosen": "upgrade",
+      "alternatives": [
+        "commander-power"
+      ],
+      "reason": "Comes from either of two commander purchases made on the squad."
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "abilities/7/cooldown",
+      "chosen": "medium",
+      "alternatives": [
+        "leave out"
+      ],
+      "reason": "Only the Breakthrough version has a stated shared recharge with the grenade bundle."
+    },
+    {
+      "unit": "coh2.ostheer.assault-grenadiers",
+      "path": "armament/0/range",
+      "chosen": "medium",
+      "alternatives": [
+        "short"
+      ],
+      "reason": "No reach figure for this squad; the page calls the gun short-range, the Pioneer infobox gives the same gun rifle reach."
+    },
+    {
+      "unit": "coh2.ostheer.assault-grenadiers",
+      "path": "abilities/1/source",
+      "chosen": "innate",
+      "alternatives": [
+        "upgrade"
+      ],
+      "reason": "Locked behind Battle Phase 1 for part of 2021, freed again in September 2021 (patch thread page 8)."
+    },
+    {
+      "unit": "coh2.ostheer.assault-grenadiers",
+      "path": "sensors/sight",
+      "chosen": "medium, basis proposal",
+      "alternatives": [
+        "medium, basis in-game"
+      ],
+      "reason": "No sight figure found."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "roles/primary",
+      "chosen": "infiltrator",
+      "alternatives": [
+        "raider"
+      ],
+      "reason": "The commander text calls them infiltration troops against supply lines (step 1) and they have booby traps and cache damage. If that text does not count, step 5 gives raider by the cloak."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "roles/secondary",
+      "chosen": "area-denial, anti-infantry",
+      "alternatives": [
+        "scout, area-denial",
+        "area-denial, buffer"
+      ],
+      "reason": "The Encirclement commander description (not the ability text) says they can scout ahead. The smoke grenade could be a buffer button at step 2, but no source says it covers allies."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "abilities/4/patterns",
+      "chosen": "overclock-self, upgrade-in-field",
+      "alternatives": [
+        "upgrade-in-field only"
+      ],
+      "reason": "Effects come from the ability guide entry named Tactical Advance, read as the button the patch notes call Tactical Assault."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "abilities/1/patterns",
+      "chosen": "throw-explosive",
+      "alternatives": [
+        "throw-explosive, leave-hazard-zone"
+      ],
+      "reason": "No page says the fire stays on the ground; cooldown omitted for lack of a figure."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "armament/1/option_group",
+      "chosen": "none",
+      "alternatives": [
+        "same group as the launcher"
+      ],
+      "reason": "The notes say the G43 package shuts out the launcher and the charge ability; nothing read says whether submachine guns and launcher combine."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "armament/3",
+      "chosen": "no count given in the summary; the doubt is in uncertain",
+      "alternatives": [
+        "state two",
+        "state three"
+      ],
+      "reason": "Wiki says two, rework notes say three."
+    },
+    {
+      "unit": "coh2.ostheer.jaeger-command-squad",
+      "path": "roles/primary",
+      "chosen": "raider",
+      "alternatives": [
+        "support",
+        "assault"
+      ],
+      "reason": "The commander text says it is sent to provide support, but support requires a repair or resupply ability; raider is the step 5 result by the camouflage."
+    },
+    {
+      "unit": "coh2.ostheer.jaeger-command-squad",
+      "path": "roles/secondary",
+      "chosen": "anti-armour, anti-infantry",
+      "alternatives": [
+        "anti-armour, buffer"
+      ],
+      "reason": "The smoke grenade is an own button; the Iron Harvest Mocny takes buffer from a smoke screen that a source says covers friends. Here sources only say it masks an area, so buffer was not given. Same question on Stormtroopers."
+    },
+    {
+      "unit": "coh2.ostheer.jaeger-command-squad",
+      "path": "armament/0",
+      "chosen": "one entry for both rifle types",
+      "alternatives": [
+        "two entries"
+      ],
+      "reason": "One entry per family per seat among fixed weapons."
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "tier",
+      "chosen": "t1, Infanterie Kompanie",
+      "alternatives": [
+        "t2, Call-in, early unlock"
+      ],
+      "reason": "Patch thread page 8 moved them into the building; the wiki still says call-in and a commander is still needed."
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "body/count",
+      "chosen": "6",
+      "alternatives": [
+        "5"
+      ],
+      "reason": "The task list says five-man; wiki, target size tab and unit guide say six."
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "mobility/speed",
+      "chosen": "slow (ratio 0.93)",
+      "alternatives": [
+        "medium"
+      ],
+      "reason": "Only the wiki gives the slower figure."
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "roles/secondary",
+      "chosen": "anti-armour, area-denial",
+      "alternatives": [
+        "anti-armour, anti-infantry"
+      ],
+      "reason": "Same bunker question as on Grenadiers."
+    }
+  ],
+  "gaps": [
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/7/patterns",
+      "used": "upgrade-in-field",
+      "note": "No pattern covers cutting wire.",
+      "wanted": "clear-obstacle"
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/9/patterns",
+      "used": "upgrade-in-field",
+      "note": "No pattern covers knocking down cover.",
+      "wanted": "clear-obstacle"
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "abilities/1/patterns",
+      "used": "none (empty list)",
+      "note": "A passive boost that works only near friendly vehicles.",
+      "wanted": "buff-near-allies"
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "abilities",
+      "used": "none; told in body.notes",
+      "note": "Arriving on the map out of an empty civilian building.",
+      "wanted": "emerge-from-building"
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "abilities",
+      "used": "none; told in rifle summary and armour.notes",
+      "note": "Accuracy bonus that counts only in cover.",
+      "wanted": "cover-dependent-bonus"
+    },
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "roles/secondary",
+      "used": "anti-armour, anti-infantry",
+      "note": "Repair fits support but both slots are filled by higher roles.",
+      "wanted": "support"
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "roles/secondary",
+      "used": "anti-infantry, scout",
+      "note": "The launchers fit anti-armour but rank behind scout.",
+      "wanted": "anti-armour"
+    },
+    {
+      "unit": "coh2.ostheer.jaeger-command-squad",
+      "path": "roles/primary",
+      "used": "raider",
+      "note": "The call-in text names support; its requirement fails.",
+      "wanted": "support"
+    },
+    {
+      "unit": "coh2.ostheer.assault-grenadiers",
+      "path": "sensors/sight",
+      "used": "medium, proposal",
+      "note": "No page read gives a figure."
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "armament/2/range",
+      "used": "medium",
+      "note": "No reach figure for the single launcher; taken from the Panzergrenadiers' launcher."
+    }
+  ],
+  "unclear_rules": [
+    {
+      "topic": "Bunker-building infantry and area-denial",
+      "note": "A squad whose own build button makes a bunker gets area-denial at step 2, ahead of small-arms anti-infantry at step 3. Please confirm this is meant for ordinary rifle squads, and keep it the same across the other army batches (Soviet, British, OKW, US)."
+    },
+    {
+      "topic": "Smoke grenades and buffer",
+      "note": "Buffer covers a timed field that makes allies harder to see. It is open whether a thrown smoke grenade counts when no source says it is for allies. It decides the second role of Jaeger Command Squad and Stormtroopers, and probably of other coh2 squads with smoke."
+    },
+    {
+      "topic": "Commander-power movement buttons and the boost trait",
+      "note": "The rule does not say whether a sprint granted by a commander gives the mobility trait."
+    },
+    {
+      "topic": "Counting options at roles.secondary step 5",
+      "note": "It is not said whether one upgrade offered by three commanders is one option, or whether two commanders with the same build power are two."
+    },
+    {
+      "topic": "One structure, two build patterns",
+      "note": "The build menu rule gives one entry per pattern its items serve; a bunker is cover when empty and a gun or aid post once bought up, so it was linked to both."
+    },
+    {
+      "topic": "Lineage across the Company of Heroes games",
+      "note": "Whether to keep Squad in the slug when the earliest id (only in the realism roster) has it. All coh batches need the same answer."
+    },
+    {
+      "topic": "Source kind of the patch thread",
+      "note": "The coh2.org thread copies official patch notes; it was cited as community, with a note."
+    }
+  ],
+  "new_mechanics": [
+    {
+      "unit": "coh2.ostheer.pioneers",
+      "path": "abilities/7",
+      "proposed_id": "clear-obstacle",
+      "summary": "A unit removes wire, cover or walls on demand so that its side can pass or the enemy loses protection. Counter it by guarding the obstacle with fire, since the worker must stand next to it.",
+      "pages": [
+        "https://companyofheroes.fandom.com/wiki/Pioneer_Squad_Ostheer",
+        "https://www.coh2.org/topic/4307/coh2-changelog/page/7"
+      ]
+    },
+    {
+      "unit": "coh2.ostheer.panzergrenadiers",
+      "path": "abilities/1",
+      "proposed_id": "buff-near-allies",
+      "summary": "A passive that makes the unit faster and harder to hit while friendly vehicles are close. Counter it by splitting the soldiers from their vehicles or destroying the vehicles first.",
+      "pages": [
+        "https://companyofheroes.fandom.com/wiki/Panzergrenadiers",
+        "https://www.coh2.org/topic/4307/coh2-changelog/page/7"
+      ]
+    },
+    {
+      "unit": "coh2.ostheer.stormtroopers",
+      "path": "abilities",
+      "proposed_id": "emerge-from-building",
+      "summary": "A unit enters play out of any empty civilian building, which lets it appear behind the front. Counter it by occupying or watching buildings near your rear points.",
+      "pages": [
+        "https://companyofheroes.fandom.com/wiki/Stormtroopers",
+        "https://companyofheroes.fandom.com/wiki/Wehrmacht_Ostheer"
+      ]
+    },
+    {
+      "unit": "coh2.ostheer.osttruppen",
+      "path": "abilities",
+      "proposed_id": "cover-dependent-bonus",
+      "summary": "A passive accuracy gain that applies only while the unit is in cover, weak in the open. Counter it by flanking or using explosives to force it out.",
+      "pages": [
+        "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+        "https://companyofheroes.fandom.com/wiki/Osttruppen"
+      ]
+    }
+  ],
+  "pages_read_not_cited": [
+    "https://companyofheroes.fandom.com/wiki/Osstruppen_Squad",
+    "https://companyofheroes.fandom.com/wiki/Bunker",
+    "https://companyofheroes.fandom.com/wiki/Mines",
+    "https://companyofheroes.fandom.com/wiki/Teller_Mines",
+    "https://companyofheroes.fandom.com/wiki/S-Mines_Field",
+    "https://companyofheroes.fandom.com/wiki/Sand_Bags",
+    "https://companyofheroes.fandom.com/wiki/Barbed_Wire",
+    "https://companyofheroes.fandom.com/wiki/Sd.Kfz._250",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/1",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/2",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+    "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+    "https://www.coh2.org/guides/2573/german-unit-guide",
+    "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+    "https://coh2stats.com/commanders/wermacht/452454",
+    "https://coh2stats.com/commanders/wermacht/5570",
+    "https://coh2stats.com/commanders/wermacht/5571",
+    "https://coh2stats.com/commanders/wermacht/5572",
+    "https://coh2stats.com/commanders/wermacht/5921",
+    "https://coh2stats.com/commanders/wermacht/5929",
+    "https://coh2stats.com/commanders/wermacht/6117",
+    "https://coh2stats.com/commanders/wermacht/6118",
+    "https://coh2stats.com/commanders/wermacht/7537",
+    "https://coh2stats.com/commanders/wermacht/7541",
+    "https://coh2stats.com/commanders/soviet/7247",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=106507495",
+    "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511"
+  ],
+  "source_problems": "1) The mechanized Grenadiers call-in named in the task was replaced by the half-track alone in the June 2021 update (patch thread page 8); its wiki page still shows it, so it is told as former. 2) The task calls Osttruppen five-man; wiki, unit guide and target size tab give six. The Osstruppen_Squad page named in the task is a stub; the Osttruppen page was used, and it still calls them a call-in although page 8 moved them to the Infanterie Kompanie. 3) The task gives the army page for Stormtroopers; a dedicated Stormtroopers page exists and was used too. That page still lists a bundled grenade and a medkit, and the army page an assault rifle option, all removed by the December 2018 rework (page 6). 4) The Jaeger Command Squad infobox describes its flare as a heal. 5) Panzergrenadier price differs between wiki and price tab. 6) The Teller mine, mine and building pages on the wiki are mostly about the first game or empty, so mine text rests on the Pioneer page.",
+  "tool_problems": [
+    "node scripts/page-text.mjs piped into head: ended with an EPIPE error; rerun writing to a file. No content lost."
+  ]
+}

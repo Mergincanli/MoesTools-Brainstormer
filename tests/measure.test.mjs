@@ -6,12 +6,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { loadGeneratorData, REPO_ROOT } from '../scripts/lib/generator-data.mjs'
-import { PAGE, buildPage, hits, measure, patternsOf, realUnits, requestOf, rollCards, shares } from '../scripts/measure.mjs'
+import { PAGE, buildPage, hits, measure, patternsOf, realUnits, requestOf, rollCards, shares, splitUnits } from '../scripts/measure.mjs'
 
 const data = loadGeneratorData()
-const units = realUnits()
+const all = realUnits()
+const { units, realism } = splitUnits(all)
 const cards = rollCards(data, 15)
-const m = measure(data, cards, units)
+const m = measure(data, cards, units, realism)
 
 describe('measuring the odds and the costs', () => {
   it('a share counts a row once for each value it has', () => {
@@ -29,9 +30,11 @@ describe('measuring the odds and the costs', () => {
 
   it('reads every real unit in the shape of a card', () => {
     const files = fs.readdirSync(path.join(REPO_ROOT, 'data/units')).map(f => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/units', f), 'utf8')).units)
-    assert.equal(units.length, files.flat().length)
+    assert.equal(all.length, files.flat().length)
+    assert.ok(realism.length && realism.every(u => /^(coh[123]|mow2|hll)$/.test(u.game)), 'the realism section is counted apart')
+    assert.equal(units.length + realism.length, all.length)
     const known = new Set(data.patterns.map(p => p.id))
-    for (const u of units) for (const p of patternsOf(u.parts)) assert.ok(known.has(p), `${u.id}: ${p}`)
+    for (const u of all) for (const p of patternsOf(u.parts)) assert.ok(known.has(p), `${u.id}: ${p}`)
   })
 
   it('every table adds up, and has a row for each part that a card can have', () => {

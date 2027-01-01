@@ -1,0 +1,270 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "id": "return-artillery-fire",
+  "status": "proposed",
+  "name": "Return artillery fire",
+  "aliases": ["counter-battery-fire", "counter-battery", "counterfire"],
+  "source_terms": ["Counter Battery", "Counter Battery Fire", "CB Sensor", "Artillery Garrison", "Howitzer Garrison"],
+  "category": "weapon-behaviour",
+  "also_in": ["area"],
+  "summary": "The unit sets its gun to wait for the enemy's artillery: when one of their guns fires, it shells the place the shots came from, even a place nobody can see, and does nothing else while it waits. A gunner who drives off straight after firing gets away, a unit that walks up is ignored, and a cheap mortar can be used to draw the answer.",
+  "counterplay": [
+    "Fire and move at once: the answering shells land where your gun was, not where it has gone.",
+    "Walk up on the waiting gun: it answers artillery and ignores everyone else (Company of Heroes).",
+    "Bait it with a cheap mortar and strike while it is busy answering.",
+    "Shell from outside the answering gun's reach, where it has a limit."
+  ],
+  "source_units": ["coh1.british.25-pounder-gun-howitzer", "coh1.british.priest-self-propelled-artillery"],
+  "other_examples": [
+    {
+      "game": "extra:Warzone 2100",
+      "franchise": "Warzone 2100",
+      "unit": "Counter-battery sensor tower and turret",
+      "note": "A counter-battery sensor, built as a tower or carried by a unit, sends the artillery assigned to it against any enemy artillery attacking its side, even past nearer targets; once the shelling stops the guns turn to other targets. A version for bombers does the same for aircraft.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Warzone2100/warzone2100/master/doc/quickstartguide.asciidoc",
+          "title": "Quick start guide, Warzone 2100 source repository",
+          "kind": "official",
+          "accessed": "2026-12-27",
+          "note": "The CB sensors part of the Artillery and Sensors section."
+        },
+        {
+          "url": "https://betaguide.wz2100.net/sensorguide.html",
+          "title": "Sensor guide, Warzone 2100 community guide",
+          "kind": "guide",
+          "accessed": "2026-12-27",
+          "note": "The CB sensors section."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "game": "extra:Panzer Corps 2",
+      "franchise": "Panzer Corps",
+      "unit": "Counter Battery Fire trait",
+      "note": "A trait some units carry in this turn-based war game: the unit fires back at any enemy artillery that attacks within its reach, with no order given.",
+      "sources": [
+        {
+          "url": "https://panzercorps.fandom.com/wiki/Unit_traits",
+          "title": "Unit traits, Panzer Corps Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "The Counter Battery Fire row of the trait table."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "shooter_analogues": [
+    {
+      "game": "foxhole",
+      "franchise": "Foxhole",
+      "unit": "Artillery (Howitzer) Garrison",
+      "note": "A player-built bunker add-on with a howitzer. While manned by its garrison it answers a high-explosive hit on it or on the bunkers joined to it with its own shells, aimed at the attacker after a couple of seconds and scattering around it. Enemy crews get round it by shelling from beyond its reach.",
+      "sources": [
+        {
+          "url": "https://foxhole.wiki.gg/wiki/Artillery_Garrison",
+          "title": "Artillery Garrison, Foxhole Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "The Garrison part of the Use section, and the Tactics section."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "player_translation": {
+    "summary": "A gun player switches counter-battery on and listens: when an enemy gun or mortar fires, their own gun swings round and answers that spot. Enemy gunners have to fire and move, and the player weighs the watch against doing their own work.",
+    "as_user": [
+      "Switch the watch on when their artillery is hurting your team, and let it punish the next volley.",
+      "While it waits you do nothing else, so turn it off when the enemy guns fall silent.",
+      "You answer the place the shots came from: a gun that drives off right away is already gone.",
+      "No key: enemy artillery fire near you draws your answer on its own, so set yourself where you can reach back."
+    ],
+    "as_target": [
+      "A warning and a whistle tell you your shot is being answered: move before the shells arrive.",
+      "Fire once and relocate, or shell from beyond the answering gun's reach.",
+      "Draw its answers with a cheap mortar, or walk someone up to it while it waits."
+    ],
+    "teammates": [
+      "Guard the answering gun: while it waits for artillery it pays no heed to anyone who rushes it.",
+      "Keep your own artillery moving, and push the enemy's guns while they are forced to run.",
+      "Call out where enemy guns keep setting up, so the answering gun can be placed to reach them."
+    ],
+    "controls": [
+      "Tap Q to switch the watch for enemy artillery on or off. One counted key.",
+      "The always-on form has no key.",
+      "The one-answer form: tap Q to ready a single answer for the next enemy gun that fires."
+    ],
+    "feedback": [
+      "The gun swings sharply with a loud call when it answers, and a marker on its team's map shows where the enemy shot came from.",
+      "The enemy gunner sees a warning on their own position while the answer is on its way.",
+      "An icon over the unit shows it is waiting for enemy guns."
+    ],
+    "changes_from_rts": [
+      "Company of Heroes answers even into the fog with very accurate shells; a player needs a moment to react, so shells should travel, scatter a little and warn the enemy gunner.",
+      "Company of Heroes takes about 20 seconds to stand the gun down; keep a short delay, so that switching is a choice without locking the player out for long.",
+      "Foxhole answers only high-explosive hits on its own bunkers; a player version must say which weapons count as artillery, such as anything that arcs in from far off, and leave hand grenades out.",
+      "Several answering guns in one team can make all enemy artillery useless, so one shot should draw only one of their answers (Foxhole lets each shell set off only one garrison)."
+    ]
+  },
+  "team_play": {
+    "potential": "medium",
+    "hooks": ["counter-pick", "protector"],
+    "notes": "It protects the team from shelling and forces enemy artillery players to fire and move. Teammates keep attackers off the waiting gun."
+  },
+  "build_difficulty": {
+    "level": "medium",
+    "notes": [
+      "The server records where each artillery shot came from and which weapons count as artillery.",
+      "Showing the firing spot to the owner must not give away anything else hidden there.",
+      "Rapid mortar fire needs a reply limit, and a gun already answering needs a rule for the next shot."
+    ]
+  },
+  "risks": {
+    "balance": {
+      "level": "medium",
+      "notes": [
+        "Against a team with artillery it can shut that role down; limit replies and give shells travel time.",
+        "Against a team without artillery it is dead weight, so it should be a rare extra, not the core of a card.",
+        "Perfect shells into unseen ground feel like cheating; let them scatter a little."
+      ]
+    },
+    "readability": {
+      "level": "medium",
+      "notes": [
+        "The enemy gunner must be told the shot will be answered, or the death from nowhere feels random.",
+        "The owner needs to hear and see where the enemy shot came from."
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "answer-every-volley",
+      "name": "Answer every volley",
+      "summary": "Tap Q to switch it on: each time an enemy gun or mortar fires, yours sends a few accurate shells back at that spot, seen or not, and does nothing else until you switch it off.",
+      "min_spice": 1,
+      "seen_in": "Company of Heroes Counter Battery",
+      "overrides": {
+        "kinds": ["toggle"]
+      }
+    },
+    {
+      "id": "answer-on-its-own",
+      "name": "Answer on its own",
+      "summary": "No key: when enemy artillery fire lands on you or close by, your gun sends a couple of shells back at where it came from and then carries on.",
+      "min_spice": 2,
+      "seen_in": "Foxhole Artillery Garrison, which answers hits on its bunkers; Panzer Corps 2 Counter Battery Fire",
+      "overrides": {
+        "kinds": ["passive", "triggered"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:return-artillery-fire",
+            "why": "Answers only fire that lands near it, so enemy guns shelling the rest of its team go unpunished."
+          }
+        ],
+        "countered_by": [
+          {
+            "ref": "speed:>=fast",
+            "why": "Guns that fire and drive off are gone before the answer lands."
+          },
+          {
+            "ref": "role:raider",
+            "why": "A raider does its work with guns this answer never reacts to."
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-ready-answer",
+      "name": "One ready answer",
+      "summary": "Tap Q to load one answer: the next enemy gun that fires is hit back with one heavy shell, which uses the order up.",
+      "min_spice": 2,
+      "overrides": {
+        "kinds": ["active"],
+        "adds_weaknesses": [
+          {
+            "ref": "pattern:return-artillery-fire",
+            "why": "Answers one shot and is spent, so a cheap mortar can use it up."
+          }
+        ]
+      }
+    }
+  ],
+  "generator": {
+    "classes": ["infantry", "vehicle", "walker", "hover", "drone"],
+    "class_rarity": {
+      "hover": "rare",
+      "drone": "rare"
+    },
+    "min_tier": "t2",
+    "kinds": ["toggle", "active", "passive", "triggered"],
+    "slot": "extra",
+    "rarity": "rare",
+    "requires": [["weapon:artillery"]],
+    "adds_strengths": [
+      {
+        "ref": "pattern:return-artillery-fire",
+        "why": "Answers enemy guns where they fire from, even unseen, so artillery duels go its way."
+      }
+    ],
+    "adds_weaknesses": [
+      {
+        "ref": "pattern:return-artillery-fire",
+        "why": "Waits for enemy artillery to fire: against a team without any, it does nothing."
+      }
+    ],
+    "counters": [
+      {
+        "ref": "role:siege",
+        "why": "A long gun that stays put after firing has its spot shelled at once."
+      },
+      {
+        "ref": "mobility-trait:deploy-anchor",
+        "why": "Guns that anchor to fire cannot leave before the answer lands."
+      }
+    ],
+    "countered_by": [
+      {
+        "ref": "speed:>=fast",
+        "why": "Guns that fire and drive off are gone before the answer lands."
+      },
+      {
+        "ref": "role:raider",
+        "why": "A raider walks up and strikes it while it is busy waiting for enemy guns."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "bombard-area",
+      "kind": "counters"
+    },
+    {
+      "id": "cover-area-with-fire",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "retaliate-on-hit",
+      "kind": "often-confused-with"
+    },
+    {
+      "id": "spot-for-artillery",
+      "kind": "often-confused-with"
+    }
+  ],
+  "open_questions": [
+    "Should counter-fire be a switch that stops all other action, or work all the time on artillery units? (Recommended: a switch, with the price of doing nothing else.)"
+  ],
+  "confidence": "high",
+  "review": {
+    "status": "unchecked"
+  },
+  "shooter_fit": {
+    "score": 2,
+    "reason": "Mostly automatic, and it does nothing against a team without artillery. As an optional second ability for a gun player it gives artillery duels a readable answer that forces the other gunner to move."
+  }
+}

@@ -1,0 +1,2906 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.us.riflemen",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Riflemen",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "The US core squad, trained from the start at the Barracks (unit guide and wiki), which the tier map puts at t1."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "The manpower price on the wiki page, with no fuel: under half of the medium-tank anchor, so very low. Refilling lost men and the army-wide unlocks are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire. A commander's sprint button can speed it up for a while (abilities)."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five US soldiers on foot."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. The spreadsheet's target sizes make a Rifleman a bit easier to hit than a British Infantry Section man, the yardstick for evasive, so the squad is a flat pool of soldiers. Cover and rank bonuses are not counted."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure for this squad was read. Flares from a commander light up a chosen area (abilities)."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand rifles",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "All five carry the semi-automatic M1. The game's description rates the squad best against soldiers at middle distance; the unit guide says it still does well far out and hits hard up close, while the wiki finds it less accurate than other armies' rifles at long range. Vehicles are handled with the grenade or rack weapons instead."
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "An automatic rifle bought to give the squad more firepower against soldiers; a squad may carry a second one.",
+          "condition": "Bought with munitions at the base weapon rack once the army has unlocked the rack; the squad has two free weapon slots.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (weapon rack)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A shoulder-fired rocket launcher bought for hurting vehicles; it reaches about as far as the reference rifle.",
+          "condition": "Bought with munitions at the base weapon rack once the army has unlocked the rack; uses one of the two weapon slots.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1919A6 light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A light machine gun that adds sustained fire against soldiers and turns the squad into a sturdier defender.",
+          "condition": "Only with the Infantry Company or Tactical Support commander, which puts it on the weapon rack to be bought.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five soldiers move and take orders as one squad and lose firepower as they fall. Riflemen can also crew abandoned team weapons, a rule shared by all infantry."
+      },
+      "abilities": [
+        {
+          "name": "Mk 2 Frag Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "Once the army has bought the grenade package, the squad throws a fragmentation grenade at a spot for munitions; it kills or hurts soldiers and gun crews caught in the small blast.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9A1 Anti-Tank Rifle Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "A man fires an anti-tank grenade from his rifle at a vehicle for munitions, and it can damage the engine so the target limps. Since a 2021 patch it needs a mechanised command post unlock or both officers instead of a squad rank.",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Incendiary Grenade",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Urban Assault commander: after a Lieutenant or Captain has arrived, the squad also throws a fire grenade that burns over time like a Molotov cocktail but flies faster. It shares its wait with the frag grenade.",
+          "patterns": [
+            "throw-explosive",
+            "leave-hazard-zone"
+          ]
+        },
+        {
+          "name": "Flares",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Rifle Company commander, once a later command post is open: the squad fires a flare that lights up a chosen area for the team for a short while.",
+          "patterns": [
+            "reveal-area"
+          ]
+        },
+        {
+          "name": "Fire Up!",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Rifle Company commander, once a later command post is open: the squad sprints for a short time to close in or get away. A 2019 patch took away the tiredness that used to follow.",
+          "patterns": [
+            "dash"
+          ]
+        },
+        {
+          "name": "Field Defenses: fighting position and sandbags",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Infantry, Rifle and Heavy Cavalry Company commanders: the squad builds sandbag lines for cover and a small fighting position that one infantry squad can occupy.",
+          "patterns": [
+            "build-cover"
+          ]
+        },
+        {
+          "name": "Field Defenses: mines",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "From the same commander package the squad plants a mine that lies hidden until an enemy sets it off; patch notes call it the M6 mine and say it took the place of the small anti-vehicle mine.",
+          "patterns": [
+            "lay-mines"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "The game's own description rates it good against soldiers at middle range, and the unit guide adds that it is good at running down squads that retreat."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Two free weapon slots let it buy automatic rifles or bazookas and change its job during the match (unit guide, wiki)."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Frag grenades hurt soldiers and gun crews in their blast, and the rifle-fired anti-tank grenade can damage a vehicle's engine (wiki)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Plain soldiers who fall one by one; a guide describes an enemy sniper keeping the squad short of men so that it cannot flank."
+        },
+        {
+          "ref": "range:medium",
+          "why": "The wiki finds the M1 weaker in accuracy at distance than most rival rifles, so long-range fire fights go badly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "The guide's Ostheer sniper picks men off from safety and keeps Riflemen squads under strength."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The guide warns that an enemy machine gun pins Riflemen who bunch up, so it has them split and come in from several sides."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The game's description has it fighting infantry, best at middle range."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "The description says a properly equipped squad can also take on light vehicles: rack bazookas and the anti-tank grenade."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:support",
+          "why": "A guide says Rear Echelon Troops backing Riflemen make a strong addition: they repair and pin while the riflemen fight."
+        },
+        {
+          "ref": "unit:coh2.us.rear-echelon-troops",
+          "why": "Named by the unit guide as the backing squad for Riflemen."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A guide has late-game US tank flank attacks carried out with Riflemen supporting them."
+        }
+      ],
+      "memorable": "The flexible core squad: rifles that fight best at middle range, plus rack weapons and grenades that turn it against soldiers or light vehicles.",
+      "as_player": "You are a five-man rifle squad. Trade shots at middle range from cover, throw grenades to clear enemies out, and buy an automatic rifle or a bazooka at the rack to lean toward soldiers or armour. Keep the anti-tank grenade for a vehicle's engine, and watch out for machine guns and snipers.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Quotes the game's own unit descriptions; the sentence about Riflemen is that description. Its own prose gives the range profile, chasing retreats, two weapon slots, the weapon rack and the Barracks.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "strengths/0",
+            "strengths/1",
+            "counters/0",
+            "counters/1",
+            "combos/0",
+            "combos/1",
+            "body",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Riflemen_squad",
+          "title": "Riflemen squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Five men, price, Barracks, two weapon slots, M1 Garands and their long-range accuracy, rack weapons and the commander light machine gun, frag and anti-tank grenades, commander field works and mines. Parts are older than the last build (the rank needed for the anti-tank grenade).",
+          "supports": [
+            "tier",
+            "cost_band",
+            "body",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "abilities/1",
+            "abilities/5",
+            "abilities/6",
+            "roles/secondary",
+            "strengths/2",
+            "weaknesses/1",
+            "strengths/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes, here June 2019 to January 2021: Urban Assault incendiary grenades for Riflemen, Rifle Company gaining field defences with the M6 mine and merging flares into one package, and the sprint losing its exhaustion.",
+          "supports": [
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes, here 2021 and 2022: the anti-tank grenade now waits for command-post tech or both officers, and flares and sprint need a later command post.",
+          "supports": [
+            "abilities/1",
+            "abilities/3",
+            "abilities/4"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/44135/devm-s-usf-without-tears",
+          "title": "DevM's USF Without Tears, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player's US strategy guide: the sniper keeping Riflemen short of men, machine guns pinning squads that bunch up, and tank attacks supported by Riflemen. Partly older than the last build: it still gives Riflemen smoke grenades.",
+          "supports": [
+            "weaknesses/0",
+            "countered_by",
+            "combos/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is a little above the British Infantry Section's."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No range figure for the M1 was read; medium is the family default and matches the description's middle range."
+        },
+        {
+          "path": "armament/0/summary",
+          "note": "The unit guide calls the squad formidable at long range, the wiki less accurate there than other armies' rifle squads; neither changes a code.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Medium from the bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited), equal to the reference rifle's."
+        },
+        {
+          "path": "armament/3/family",
+          "note": "No page read says how it is fed; a light machine gun falls to the machine-gun family when the sources say neither way."
+        },
+        {
+          "path": "armament/3/patterns",
+          "note": "The commander unlocks the gun at the rack and the squad then buys it, so it is read as a bought upgrade, not as a gun handed out by a commander power."
+        },
+        {
+          "path": "abilities/3/source",
+          "note": "That Rifle Company gives flares and the sprint rests on https://coh2stats.com/commanders/usf/261335 (COH2 Stats, database, read, not cited), which lists them in the Advanced Infantry Equipment ability; Heavy Cavalry's field defences are on https://coh2stats.com/commanders/usf/450482 and the Urban Assault kit on https://coh2stats.com/commanders/usf/452456 (both read, not cited)."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "The note only says it works like a Molotov with the same damage over time, so leave-hazard-zone assumes it sets the ground alight as a Molotov does."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "Read as a hand-delivered explosive; a single special shot (fire-power-shot) would also describe a grenade fired from the rifle."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Only the upgrade and commander parts give these: anti-armour (anti-tank grenade and bazooka) ranks before area denial (mines, incendiary grenades and field defences) by the order of the role list; scout from the flares is left out by the cap of two."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both rest on one player's guide."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, https://www.coh2.org/topic/4307/coh2-changelog/page/5, community, read, not cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers",
+      "lineage": "riflemen"
+    },
+    {
+      "id": "coh2.us.rear-echelon-troops",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Rear Echelon Troops",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": [
+          "engineer",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "The starting US squad, trained at the Barracks (official profile, wiki), a t1 gate in the tier map."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 200,
+        "basis": "The manpower price on the wiki page, with no fuel: under a third of the medium-tank anchor. Refills, upgrades and army-wide unlocks are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four support soldiers; a top rank adds a fifth, which is not counted."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. The spreadsheet's target sizes put these men easier to hit than a British Infantry Section man, so a flat pool."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was read. The bought Hazard Removal Package lets the squad find and clear mines near it; that is an upgrade, so it is not a stock trait."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Four light carbines that fire fast but aim poorly, worse still on the move, and do their work at short to middle range; the wiki says they can hurt light armoured vehicles more than you would expect."
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "An automatic rifle from the rack; the wiki says it mainly pays off by making Volley Fire pin much faster.",
+          "condition": "Bought with munitions at the weapon rack once unlocked; the squad has two weapon slots.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (weapon rack)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rocket launcher from the rack that gives the squad a passable answer to light vehicles; it reaches about as far as the reference rifle.",
+          "condition": "Bought with munitions at the weapon rack once unlocked.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1919A6 light machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A light machine gun for sustained fire; like the automatic rifle it mostly serves to speed up pinning with Volley Fire.",
+          "condition": "Only with a commander that puts it on the weapon rack (Infantry Company or Tactical Support).",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M2 Flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A bought flamethrower that makes the squad an anti-garrison unit. A flamethrower squad cannot throw the smoke grenade.",
+          "condition": "Only with the Rifle Company commander; bought with munitions.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Rifle Grenade Launcher",
+          "slot": "acquired",
+          "family": "explosives",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Fires grenades at a distance with a blast that hurts everything around the hit, meant for garrisons and men in cover; it cannot shoot right next to the squad and scatters more when the squad is pinned.",
+          "condition": "Only with the Urban Assault commander; bought with munitions, it shuts out the minesweeper kit and takes a weapon slot.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The four soldiers move and take orders as one squad and lose firepower as they fall. They are good crews for captured or abandoned guns and vehicles, a rule all infantry share."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "The squad mends damaged vehicles, buildings and bridges for nothing while it stays beside them.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Volley Fire",
+          "kind": "active",
+          "source": "innate",
+          "summary": "For munitions the squad pours carbine fire at one enemy squad, which becomes pinned little by little over some seconds. Meanwhile its own men are easier to hurt.",
+          "patterns": [
+            "suppress-with-fire"
+          ]
+        },
+        {
+          "name": "M23 Smoke Screen Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "Once the grenade package is bought, the squad puts down a smoke grenade that gives cover from enemy fire. Not available with the flamethrower.",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M7 Light Anti-Vehicle Mine",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A cheap mine for enemy vehicles: it does some damage and slows the victim and its turning for a while.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Defences: razor wire, tank traps and fighting position",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Free wire that soldiers cannot cross, free tank traps that stop all but the heaviest vehicles and shelter men beside them, and a paid fighting position for one squad that can take a heavy machine gun; Rear Echelons inside it also lob a rifle grenade.",
+          "patterns": [
+            "build-cover"
+          ]
+        },
+        {
+          "name": "Munitions and Fuel Caches",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Buildings put on a territory point the team holds that add a steady trickle of munitions or fuel.",
+          "patterns": [
+            "build-structure"
+          ]
+        },
+        {
+          "name": "Wire Cutters",
+          "kind": "active",
+          "source": "upgrade",
+          "summary": "With the bought Hazard Removal Package, which swaps a carbine for a mine detector, the squad finds and removes mines and cuts through barbed wire.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Free field repairs for vehicles, buildings and bridges (official profile, wiki)."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "The profile praises it for putting up defences: wire, tank traps and fighting positions."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "The cheapest US squad on the wiki's price, cheap to refill too, so losing men costs little."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Only carbines: the official profile calls them less ready for combat than front-line soldiers, and the wiki calls their fire against infantry poor."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "While it fires the volley that pins an enemy, the squad itself takes extra damage (unit guide); a 2019 patch made this milder."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "They are weaker fighters than line infantry, so any squad built to kill soldiers wins the exchange."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "From a fighting position placed near key buildings, its rifle grenade can deny them to enemy machine-gun teams (unit guide)."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Its carbines hurt thinly armoured cars, the German jeep among them, more than one would expect (wiki)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh2.us.riflemen",
+          "why": "The unit guide pairs it with Riflemen as a support squad behind them."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Behind a squad that does the shooting it repairs, pins with Volley Fire and builds."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It repairs damaged vehicles in the field, keeping them in the fight."
+        }
+      ],
+      "memorable": "The cheap support squad of the US army: free repairs, wire and fighting positions, a carbine volley that pins a squad, and small mines and smoke against vehicles.",
+      "as_player": "A cheap four-man support squad with weak carbines. Repair your team's vehicles, lay wire, traps and a fighting position, plant small mines on likely vehicle paths, and pin an enemy squad with Volley Fire while allies close in. Buy a rack weapon or a commander's flamethrower or grenade launcher to hit harder, but stay out of straight fights.",
+      "sources": [
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=231430&count=1000&maxlength=0&format=json",
+          "title": "COH2: The Western Front Armies Unit Profile, Rear Echelon Troop (Steam news feed)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "version": "June 2014",
+          "note": "The publisher's June 2014 profile in the game's news feed: description of the squad, Volley Fire, wire, tank traps, repair, fighting position with its rifle grenade, caches and the hazard removal kit. Older than the last build.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "roles/secondary",
+            "tier",
+            "abilities/0",
+            "abilities/1",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Rear_Echelon_Troops",
+          "title": "Rear Echelon Troops, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Four men, price, Barracks, carbines and their accuracy, rack weapons, smoke, mine, wire, traps, fighting position, caches, repair, volley fire and the hazard package.",
+          "supports": [
+            "cost_band",
+            "body",
+            "tier",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "strengths/2",
+            "weaknesses/0",
+            "counters/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18795/u-s-forces-unit-guide",
+          "title": "U.S. Forces Unit Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide: the flamethrower as an anti-garrison choice, Volley Fire's extra damage taken, fighting positions against machine guns in buildings, and support for Riflemen.",
+          "supports": [
+            "armament/4",
+            "weaknesses/1",
+            "counters/0",
+            "combos/0",
+            "abilities/0",
+            "abilities/1",
+            "abilities/4"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2017 to 2019: Rear Echelons gain the M23 smoke grenade (grenade package, not with flamethrower) and the M7 mine that slows vehicles.",
+          "supports": [
+            "roles/secondary",
+            "abilities/2",
+            "abilities/3",
+            "armament/4"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2019 to 2021: the Urban Assault rifle grenade launcher (blast, minimum range, scatter when pinned, locks out minesweepers) and the milder penalty during Volley Fire.",
+          "supports": [
+            "armament/5",
+            "weaknesses/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The description lists repairs among the jobs the squad is good for, and repair is one of the support role's words; 'constructing defences' is no role word. Read the list as the squad's job, not as a side skill; if it were a side skill the builder role (engineer) would come from the build menu instead."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Engineer comes first because the long part of the official profile says the squad builds structures and works as support; it could be read as a mere description of tasks. Anti-armour rests only on the M7 anti-vehicle mine, which mostly slows. Disabler (pinning Volley Fire, the slowing mine) and area denial (wire, traps, mines) are left out by the cap of two."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is well above the British Infantry Section's."
+        },
+        {
+          "path": "armament/1",
+          "note": "That rack weapons fit Rear Echelons rests on the wiki page's weapons section; no page gives its automatic-rifle numbers."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Medium from the bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited)."
+        },
+        {
+          "path": "armament/4",
+          "note": "Rifle Company granting the flamethrower rests on https://coh2stats.com/commanders/usf/261335 (COH2 Stats, database, read, not cited) and on the cited unit guide."
+        },
+        {
+          "path": "armament/4/traits",
+          "note": "No page read says whether the flame hurts an area, so no splash is coded."
+        },
+        {
+          "path": "armament/5/delivery",
+          "note": "No page read says whether the grenade arcs; projectile is assumed. It is coded as a gun that fires by itself, not as a button."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the official and wiki statements that the squad fights poorly."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from the unit guide's support pairing."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from the squad's vehicle repairs."
+        },
+        {
+          "path": "abilities/1/summary",
+          "note": "The ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, guide, read, not cited) adds that the squad crawls and aims much worse while it fires the volley. The cited pages only say that it takes more damage, and a June 2019 patch made that milder."
+        },
+        {
+          "path": "armament/3/condition",
+          "note": "The two commanders that put the gun on the rack are listed on https://coh2stats.com/commanders/usf/186414 and https://coh2stats.com/commanders/usf/450479 (COH2 Stats, database, read, not cited); the cited wiki page only says that it depends on the commander."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, https://www.coh2.org/topic/4307/coh2-changelog/page/5, community, read, not cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/6/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "clear-obstacle",
+          "note": "Finding and lifting mines and cutting wire has no pattern of its own; only the bought kit is linked."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    },
+    {
+      "id": "coh2.us.assault-engineer-squad",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Assault Engineer Squad",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": [
+          "support",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in by the Armor Company commander with no command points needed, so it is not one of that commander's two dearest abilities."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "basis": "The wiki says they are a little cheaper than the German Sturmpioneers, whose price on the spreadsheet is under half of the medium-tank anchor, so very low. No price from the patch notes or the wiki for this squad itself was found, so none is stored."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire. The wiki adds that mud and deep snow do not slow them."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five men since the late-2018 patch added one."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. The target-size tab has them easier to hit than the British yardstick; a 2018 bonus against being hit was soon moved to the first rank, so it is not stock."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was read."
+      },
+      "armament": [
+        {
+          "name": "M3 Grease Gun submachine guns",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Submachine guns that are deadly to ordinary infantry up close and weak at a distance."
+        },
+        {
+          "name": "M2 Flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A bought flamethrower for burning out soldiers.",
+          "condition": "Bought with munitions on the squad.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack automatic rifle that adds reach the grease guns lack.",
+          "condition": "Bought at the weapon rack once the army has unlocked it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (weapon rack)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack rocket launcher against vehicles.",
+          "condition": "Bought at the weapon rack once the army has unlocked it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five soldiers move and take orders as one squad and lose firepower as they fall. They crew abandoned guns like any infantry."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "summary": "Mends damaged vehicles, buildings and bridges while the squad stays beside them.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Repair Critical",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank, for munitions, a quick fix of one broken part on a vehicle plus a little health; while doing it the squad is very easy to hurt.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Demolition Charge",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The squad plants a strong charge to bring down fortifications and obstacles; enemies who come close can spot it, and it cannot be placed near a capture point.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Destroy Cover",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "From the first rank, plants a small timed charge that knocks down cover and other weak objects.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Mines",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Plants a mine that can blow up soldiers or damage vehicles, in place of the tank traps that other US builders lay.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Defences: barbed wire and fighting position",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Builds wire and a fighting position, as Rear Echelons can; no tank traps.",
+          "patterns": [
+            "build-cover"
+          ]
+        },
+        {
+          "name": "Munitions and Fuel Caches",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Puts caches on held territory points for extra income.",
+          "patterns": [
+            "build-structure"
+          ]
+        },
+        {
+          "name": "Wire Cutters",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Cuts through barbed wire without needing an upgrade kit.",
+          "patterns": []
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "range:short",
+          "why": "Their submachine guns, and the flamethrower if bought, tear into ordinary infantry up close (wiki)."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "They mend vehicles and structures and, once ranked, patch a broken part in a hurry."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Their regular mine can kill soldiers as well as damage vehicles (wiki), where the Rear Echelons' small mine is made for vehicles only."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "Short-reach guns on a squad no faster than others, so it must cross open ground to use them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "range:long",
+          "why": "Anything that shoots from well beyond submachine-gun reach can wear them down before they get close."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The wiki rates them devastating against ordinary foot soldiers up close."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The commander's description has them clearing fortifications with their charges."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "The commander's description has them clearing fortifications so that vehicles can push forward."
+        }
+      ],
+      "memorable": "Call-in engineers with grease guns: deadly close up, able to add a flamethrower, lay mines, blow fortifications and patch vehicles.",
+      "as_player": "A five-man close-quarters engineer squad. Get near enemy soldiers before firing, use walls and smoke, and burn out garrisons once you buy the flamethrower. Between fights, repair your vehicles, mine routes, build wire and positions, and blow up enemy fortifications with demolition charges.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Assault Engineers: doctrine unit, a little cheaper than Sturmpioneers, close-range strength, flamethrower upgrade, mines instead of tank traps, building what Rear Echelons build, wire cutting and terrain.",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "armament/1",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "mobility/notes",
+            "strengths/0",
+            "strengths/2",
+            "counters/0",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/usf/186415",
+          "title": "Armor Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "10 September 2021",
+          "note": "The game's own ability text from the files of September 2021: the called-in engineer squad and its close-range guns, no command points, and clearing fortifications so vehicles can advance.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "armament/0/range",
+            "counters/1",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2017 to 2019: five-man squad, Destroy Cover at the first rank, the demolition charge key and the general changes to demolition charges, quicker mine laying, and the bonus against being hit moved to the first rank.",
+          "supports": [
+            "body",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "armour/notes",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide to ranks: Assault Engineers unlock Repair Critical and Destroy Cover.",
+          "supports": [
+            "abilities/1",
+            "abilities/3",
+            "abilities/0",
+            "strengths/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide to ability effects: Repair Critical fixes one broken part and a little health while the squad takes far more damage.",
+          "supports": [
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The only official line read says an Assault Engineer Squad can be ordered in; the name itself names the builder's job, which is taken at step one. Its fighting work would otherwise make it an assault squad."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support (repair button) and area denial (mines, wire) come from step two; anti-infantry from the guns ranks lower and is left out by the cap."
+        },
+        {
+          "path": "cost_band",
+          "note": "No price for this squad in the patch notes or on the wiki; an old Steam guide gives a figure in the same very-low band (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, read, not cited)."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is above the British Infantry Section's."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "No page read says the flame hurts an area, so no splash is coded."
+        },
+        {
+          "path": "armament/2",
+          "note": "That rack weapons fit this squad rests on the general US rule on the Rear Echelon Troops wiki page (https://companyofheroes.fandom.com/wiki/Rear_Echelon_Troops, read, not cited for this unit)."
+        },
+        {
+          "path": "abilities/2/source",
+          "note": "Read as a stock button; no page says whether a purchase unlocks it in the last build. How it is set off (timer or a second press) was not found."
+        },
+        {
+          "path": "abilities/3/summary",
+          "note": "What the charge does is described on the Royal Engineers page (https://companyofheroes.fandom.com/wiki/Royal_Engineers, Company of Heroes Wiki, read, not cited) for an identically named ability; no page read describes it on this squad. It hurts no units, so the throw-explosive link is a near fit."
+        },
+        {
+          "path": "abilities/5",
+          "note": "Which buildings it shares with Rear Echelons is read from the wiki's line that it builds most of the same things; the exact menu was not found."
+        },
+        {
+          "path": "weaknesses",
+          "note": "Reasoned from the short reach of its guns; no page names this as a weakness."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the short reach of its guns."
+        },
+        {
+          "path": "strengths/1",
+          "note": "Rests on the builder-repair text and veterancy guide."
+        },
+        {
+          "path": "abilities/6",
+          "note": "The cited wiki page only says the squad builds most of what Rear Echelons build. That both caches are among them stands on page 4 of the patch thread (https://www.coh2.org/topic/4307/coh2-changelog/page/4, community copy of the official notes, read, not cited)."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "Medium from the bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited)."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, https://www.coh2.org/topic/4307/coh2-changelog/page/5, community, read, not cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/7/patterns",
+          "used": "none",
+          "wanted": "clear-obstacle",
+          "note": "No pattern covers cutting through wire that blocks soldiers."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    },
+    {
+      "id": "coh2.us.rangers",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Rangers",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in by Heavy Cavalry or Urban Assault at a low command-point step, not among either commander's two dearest abilities."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 350,
+        "basis": "The manpower price set by the 2019 patch, also on the wiki, with no fuel: a little over half of the medium-tank anchor. Refills, upgrades and unlocks are left out."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five elite soldiers."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "evasive"
+        ],
+        "notes": "No armour, but hard to hit: the target-size tab gives Rangers a much smaller target than a British Infantry Section man, so evasive. The 2019 patch took away their old damage reduction. A top rank lets them heal by themselves, which is not stock."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was read."
+      },
+      "armament": [
+        {
+          "name": "M1 Garand rifles",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Since the 2021 patch Rangers start with M1 Garands, which let them fight most infantry at range; before that they carried carbines."
+        },
+        {
+          "name": "Thompson submachine guns",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Four bought submachine guns that make the squad one of the best short-range fighters in the game.",
+          "condition": "Bought with munitions on the squad; a rack weapon can still be added after.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (paratrooper pattern)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Rangers can take the stronger paratrooper bazooka from the rack or from drops, which lets them fight vehicles as well.",
+          "condition": "Bought at the weapon rack or picked up from a drop.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack automatic rifle for more fire against soldiers.",
+          "condition": "Bought at the weapon rack once the army has unlocked it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The five soldiers move and take orders as one squad and lose firepower as they fall. They crew abandoned guns like any infantry."
+      },
+      "abilities": [
+        {
+          "name": "Mk 2 Frag Grenade",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A fragmentation grenade the squad carries from the start, thrown by hand at a spot.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "armour-model:evasive",
+          "why": "The smallest target of the US squads in the tab, so enemy fire misses them more often."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "The game's squad text says they do well against infantry at middle range, and Thompsons make them brutal up close."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Thompsons, bazookas or an automatic rifle shape the squad to the fight."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:low",
+          "why": "The wiki calls them expensive elite infantry: dearer than Riflemen to call in and to keep at strength."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Until a bazooka is taken their rifles do little against vehicles."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The game's squad text names infantry as what they do well against."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "With their weapon choices the wiki calls them effective against tanks as well as infantry."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "The Heavy Cavalry commander's description has its infantry and vehicles attacking together."
+        }
+      ],
+      "memorable": "Elite US riflemen who are hard to hit, outshoot most infantry at range, and switch to Thompsons or a stronger bazooka.",
+      "as_player": "A five-man elite squad that leads the push. You are harder to hit than other US squads: fight at middle range with Garands, buy Thompsons to storm buildings and trenches, or take a bazooka to kill armour. Throw your grenade when enemies bunch up, and do not waste the squad, since it is costly to refill.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/450482",
+          "title": "Heavy Cavalry Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "10 September 2021",
+          "note": "The game's own ability text from the files of September 2021: Rangers are trained elite troops for marksmanship and frontline assault, unlocked early in the commander's list; infantry and vehicles attack together.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/US_Forces",
+          "title": "US Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Rangers: price, Heavy Cavalry, Thompson upgrade and a rack weapon after it, toughness, accuracy, grenades, bazooka bonus, and effect against tanks with the weapon choices (Urban Assault paragraph). Its starting carbines are outdated.",
+          "supports": [
+            "cost_band",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "strengths/2",
+            "weaknesses/0",
+            "counters/1",
+            "armament/3"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes: the squad's short text in the game now says it does well against infantry at middle range and can take Thompsons.",
+          "supports": [
+            "roles/secondary",
+            "strengths/1",
+            "counters/0",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2019 to 2021: cheaper price, a smaller target, the damage reduction removed and access to paratrooper bazookas.",
+          "supports": [
+            "cost_band",
+            "armour",
+            "armament/2",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2021: Rangers' starting weapons become M1 Garands.",
+          "supports": [
+            "armament/0",
+            "armour/notes"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The ability text names two role words, marksmanship and frontline assault. Marksman needs a long-range sniper weapon, which the squad lacks, so only assault is taken."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry from the rifles and the game's squad text, anti-armour from the bazooka choice."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is far below the British Infantry Section's."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No range figure was read. Short from the wiki, which calls the Thompson squad the best short-ranged infantry."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "Medium from the paratrooper bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited)."
+        },
+        {
+          "path": "armament/3",
+          "note": "That a rack automatic rifle fits Rangers rests on the wiki's note that one rack weapon can be added."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the squad having only rifles until it buys a bazooka."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "The cost band link stands for being dearer than the core squad."
+        },
+        {
+          "path": "body/count",
+          "note": "Five men rests on the squad-size column of the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited); the cited wiki page only says the squad is large."
+        },
+        {
+          "path": "tier/basis",
+          "note": "The place of Rangers in the Urban Assault Company's list rests on https://coh2stats.com/commanders/usf/452456 (COH2 Stats, database, read, not cited): the same early step as in the cited Heavy Cavalry list, and two abilities there are dearer."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    },
+    {
+      "id": "coh2.us.paratroopers",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Paratroopers",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in by the Airborne Company at an early command-point step; it only ties for that commander's second-dearest slot, which the rule counts as early."
+      },
+      "cost_band": {
+        "band": "low",
+        "basis": "Player sources give manpower prices a little over half of the medium-tank anchor, which puts the squad in low. No price from the patch notes or the wiki for this squad was found, so none is stored."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six airborne soldiers, one more than most US squads."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. The target-size tab has them slightly easier to hit than the British yardstick, so a flat pool; a rank bonus is not counted."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was read."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Six light carbines as they land."
+        },
+        {
+          "name": "Thompson submachine guns",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Four submachine guns for close fighting, best in built-up areas.",
+          "condition": "Bought with munitions; instead of the machine guns.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1919A6 light machine guns",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two light machine guns that reach out over open ground; weaker up close.",
+          "condition": "Bought with munitions; instead of the submachine guns.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (paratrooper pattern)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A stronger bazooka pair that lets the squad hunt vehicles and, in the upgrade kit, lets it hide in ambush.",
+          "condition": "Bought as the paratrooper bazooka upgrade, or taken from the rack before another upgrade.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack automatic rifle for middle-range fire.",
+          "condition": "Bought at the weapon rack, only while no weapon upgrade has been bought.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The six soldiers move and take orders as one squad and lose firepower as they fall. They can refill near a Pathfinder beacon as well as in the usual places, and can man abandoned guns and vehicles."
+      },
+      "abilities": [
+        {
+          "name": "Paradrop",
+          "kind": "triggered",
+          "source": "commander-power",
+          "cooldown": "per-life",
+          "summary": "The squad arrives by parachute on a spot the player picks. Men can be killed by landing on buildings or trees, or by anti-aircraft fire on the way down, so a safe patch or a beacon helps.",
+          "patterns": [
+            "drop-in-from-above"
+          ]
+        },
+        {
+          "name": "Mk 2 Frag Grenade",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A fragmentation grenade the squad carries without any army unlock.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Timed Explosive Charge",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The squad sets a demolition charge that goes off after a set time; players use it on emplaced guns.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Suppressing Fire",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the machine guns bought, the squad pours out very long bursts that can pin the enemies it shoots at.",
+          "patterns": [
+            "suppress-with-fire",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Tactical Assault",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the Thompsons bought, for a while the men move more slowly and put out far more close-range fire.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Ambush Camouflage",
+          "kind": "passive",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the paratrooper bazookas, the squad hides while keeping still in cover and hits harder with its first shots from hiding.",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "Dropped behind the enemy to take key spots and cause confusion (the commander's description)."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Machine guns for open ground, Thompsons for towns or bazookas against armour, chosen during the match."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Grenades and demolition charges let them wreck positions as well as fight soldiers (wiki)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "A drop can kill men who hit obstacles, and anti-aircraft fire can catch them in the air (wiki)."
+        },
+        {
+          "ref": "cost:low",
+          "why": "Pricey to call in and to refill, so a bad fight costs a lot (player guide)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "The wiki warns that anti-aircraft fire can kill paratroopers while they drop."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A player guide says they are not made to take on tanks and need anti-tank help."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "A player guide calls them among the strongest US infantry against enemy infantry."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Their demolition charges are made for targets that cannot move."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A player guide says they need anti-tank support against heavy armour."
+        },
+        {
+          "ref": "unit:coh2.us.pathfinders",
+          "why": "Pathfinders make their drops safer and their beacon lets them refill nearby."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A scout squad finds the landing spot and keeps the drop safe."
+        }
+      ],
+      "memorable": "Six airborne veterans who fall from the sky, then arm themselves as machine gunners, submachine-gun stormers or ambushing tank hunters.",
+      "as_player": "Pick a spot and drop in, away from roofs, trees and anti-aircraft guns. Buy machine guns to hold open ground and pin, Thompsons for street fights, or bazookas to lie hidden for a tank. Throw grenades, plant charges on emplaced guns and buildings, and ask for anti-tank help against heavy armour.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/186413",
+          "title": "Airborne Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "10 September 2021",
+          "note": "The game's own ability text from the files of September 2021: elite infantry dropped behind the enemy, with its early command-point step, and Pathfinders making drops safer.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "strengths/0",
+            "combos/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog (page 5), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2016 and 2017: a fix to the paratroopers' grenades, among other changes to the squad.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=697446092",
+          "title": "Airborne Company, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide of 2016 and 2017: price, six men, careless drops, the machine-gun and Thompson choices with their pinning and assault buttons, strength against infantry, weakness against armour, and reinforcing at the beacon.",
+          "supports": [
+            "cost_band",
+            "body",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/3",
+            "abilities/4",
+            "weaknesses/1",
+            "countered_by/1",
+            "counters/0",
+            "combos/0",
+            "combos/1",
+            "armament/3",
+            "armament/4",
+            "abilities/2",
+            "roles/secondary",
+            "strengths/1",
+            "weaknesses/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2017 to 2019: the paratrooper bazookas with camouflage and ambush bonus.",
+          "supports": [
+            "armament/3",
+            "abilities/5",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2021: all upgrades are shared by the paratrooper variants, while mines and demolition charges stay with their own variant.",
+          "supports": [
+            "armament/3",
+            "abilities/2",
+            "abilities/5"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game's ability text (coh2stats, cited) names no job and no target, and the squad is not fast, so it is a frontline assault squad. A commander guide on coh2.org (https://www.coh2.org/guides/19066/u-s-forces-commanders, guide, read, not cited) quotes the same sentence and then a longer text that calls the squad good against infantry at middle range. The registry does not list that guide as a copy of the game's text; if it counts, the primary role is anti-infantry, as for Riflemen."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry from the carbines, then anti-armour from the bazooka upgrade and rack; raider (harassing, camouflage) and disabler (pinning) are left out by the cap."
+        },
+        {
+          "path": "cost_band",
+          "note": "Player guides disagree a little on the price (the 2017 guide and a 2019 forum thread, https://www.coh2.org/topic/92672/move-airborne-paratroopers-to-1-cp/post/755684, read, not cited); both sit in the low band. The registry says not to take prices from guides, but no patch or wiki price exists, so the band alone rests on them and no number is stored.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is a little above the British Infantry Section's."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No range figure was read. Short from the cited guide, which says the submachine guns are for close combat only."
+        },
+        {
+          "path": "armament/3",
+          "note": "That the camouflaging bazookas now belong to this squad rests on the 2021 line that upgrades are shared; they were first given to the other paratrooper variant."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The drop is how the call-in delivers the squad, not a button kept afterwards; it is coded because the drop is what sets this squad apart."
+        },
+        {
+          "path": "abilities/2",
+          "note": "That this variant keeps the demolition charge rests on the 2018 and 2021 patch lines that give the other variant mines instead. Page 7 of the patch thread (September 2019, https://www.coh2.org/topic/4307/coh2-changelog/page/7, community, read, not cited) adds that it always destroys abandoned team weapons, and a 2014 Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited) calls it good against targets that stand still."
+        },
+        {
+          "path": "armament/0",
+          "note": "The carbines, the two upgrade choices, the demolitions and the drop hazards are on the US Forces page (https://companyofheroes.fandom.com/wiki/US_Forces, Company of Heroes Wiki, read, not cited) as well as partly in the cited guide."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The anti-aircraft danger during a drop is on the same US Forces wiki page, not on a cited one."
+        },
+        {
+          "path": "counters/1",
+          "note": "Reasoned from the charge being meant for immobile targets."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from the beacon's job."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "No range figure was read; medium is the family's default. The cited guide speaks of a very long reach, but gives no comparison with the reference rifle."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "Medium from the paratrooper bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited)."
+        },
+        {
+          "path": "abilities/1/source",
+          "note": "The cited patch page only shows that the squad has grenades. That they need no army purchase is from a 2014 Steam guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited); no later page says otherwise."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        },
+        {
+          "path": "strengths/2",
+          "note": "The praise for demolition work is on the US Forces wiki page (https://companyofheroes.fandom.com/wiki/US_Forces, Company of Heroes Wiki, read, not cited); the cited patch pages only show that the squad has the grenade and the charge."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    },
+    {
+      "id": "coh2.us.paratrooper-support-squad",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Paratrooper Support Squad",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "area-denial",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Dropped by the Recon Support Company's Airdropped Combat Group at an early command-point step, below that commander's two dearest abilities."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 620,
+        "basis": "The squad is only bought as half of the Airdropped Combat Group, whose manpower price (April 2020 patch) and munitions price (February 2019 patch) are added by the registry's formula. The same drop also brings a pack howitzer without a crew."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six paratroopers, the same make-up as the Airborne squad."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour; the target-size tab gives this variant the same size as the other paratroopers, slightly easier to hit than the British yardstick."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure was read."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Six light carbines; a 2018 patch gave this squad the same stats as ordinary paratroopers."
+        },
+        {
+          "name": "Thompson submachine guns",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Four submachine guns for close fighting.",
+          "condition": "Bought with munitions; one of the squad's weapon kits.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1919A6 light machine guns",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Two light machine guns for open ground.",
+          "condition": "Bought with munitions; one of the squad's weapon kits.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (paratrooper pattern)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A pair of stronger bazookas with an ambush option.",
+          "condition": "Bought with munitions; one of the squad's weapon kits.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack automatic rifle for middle-range fire, as on the other paratroopers.",
+          "condition": "Bought at the weapon rack, only while no weapon upgrade has been bought.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The six soldiers move and take orders as one squad and lose firepower as they fall. They can man the pack howitzer that drops with them and refill near a Pathfinder beacon."
+      },
+      "abilities": [
+        {
+          "name": "Airdropped Combat Group",
+          "kind": "triggered",
+          "source": "commander-power",
+          "cooldown": "per-life",
+          "summary": "The squad parachutes onto a chosen spot together with an uncrewed pack howitzer it can man. Obstacles and anti-aircraft fire can kill men on the way down.",
+          "patterns": [
+            "drop-in-from-above"
+          ]
+        },
+        {
+          "name": "Mines",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Unlike the Airborne squad, this one plants mines and carries no timed demolition charge.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Mk 2 Frag Grenade",
+          "kind": "active",
+          "source": "innate",
+          "summary": "A fragmentation grenade.",
+          "patterns": [
+            "throw-explosive"
+          ]
+        },
+        {
+          "name": "Suppressing Fire",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the machine guns bought, long bursts that can pin enemies.",
+          "patterns": [
+            "suppress-with-fire",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Tactical Assault",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the Thompsons bought, a short close-assault boost, as on the other paratroopers.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "Ambush Camouflage",
+          "kind": "passive",
+          "source": "upgrade",
+          "exclusive_group": "paratrooper-weapon-kit",
+          "summary": "With the bazookas bought, the squad hides when still in cover and hits harder from hiding.",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "Arrives anywhere chosen, bringing a howitzer with it."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "It can mine the ground it holds after landing."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Takes the same weapon kits as the other paratroopers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "Landing on obstacles or meeting anti-aircraft fire can cost men (wiki on paratroopers)."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "The one price for the drop is high, munitions included."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-air",
+          "why": "Anti-aircraft guns can catch the men while they drop."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Carbines do little against armour until a bazooka kit is bought."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Elite paratroopers with upgrades are strong against infantry and good at harassing supply lines."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "The pack howitzer dropped with them shells far targets while they guard it or man it."
+        }
+      ],
+      "memorable": "The Recon Support paratroopers: they drop in beside their own pack howitzer and carry mines instead of demolition charges.",
+      "as_player": "Drop in with a howitzer and set up a strongpoint. Crew the gun if you like, mine the approaches, and buy machine guns to pin, Thompsons to clear close ground or bazookas to wait in ambush. Keep clear of anti-aircraft fire when you land, and pull back before tanks reach you.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/254449",
+          "title": "Recon Support Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "10 September 2021",
+          "note": "The game's own ability text from the files of September 2021: the Airdropped Combat Group brings paratroopers together with a pack howitzer, unlocked early in the list.",
+          "supports": [
+            "name",
+            "tier",
+            "abilities/0",
+            "combos/0",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2017 to 2019: this variant has standard paratrooper stats, plants mines but no timed charges, has its own weapon upgrades with camouflaging bazookas, and the drop's price in manpower and munitions.",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "armament/3",
+            "abilities/1",
+            "abilities/5",
+            "tier",
+            "armament/2",
+            "roles/secondary",
+            "strengths/1",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog (page 7), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2019 to 2021: the drop's manpower price raised, and the target size of both paratrooper squads.",
+          "supports": [
+            "cost_band",
+            "armour",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2021: all paratrooper upgrades are shared, with mines and demolition charges kept by their own variant.",
+          "supports": [
+            "armament/1",
+            "armament/2",
+            "armament/3",
+            "abilities/1",
+            "abilities/3",
+            "abilities/4",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=697446092",
+          "title": "Airborne Company, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide on the Airborne paratroopers, whose stats and kits this variant shares: six men, the pinning and assault buttons of the two gun kits, and the danger of dropping into enemy ground.",
+          "supports": [
+            "body",
+            "armament/1",
+            "armament/2",
+            "abilities/3",
+            "abilities/4",
+            "weaknesses/0",
+            "armament/4"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "name",
+          "note": "The patch notes of 2015 and 2019 name it the Paratrooper Support Squad; the game's ability text only speaks of a paratrooper squad in the drop."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official line names a job; it is read like the other paratroopers, as a frontline assault squad."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial from its mines, then anti-infantry from the carbines; anti-armour from the bazooka kit is left out by the cap."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price buys the squad and the howitzer together and cannot be split; counting only the squad as half would give a lower band."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read states this squad's sight, and the registry's reference figure comes from a Soviet squad's page, not from a statement about US infantry, so medium is our proposal."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): it lists this variant with the same target size as the other paratroopers."
+        },
+        {
+          "path": "armament/1",
+          "note": "Thompsons rest on the 2021 sharing line; a 2018 patch had swapped this variant's Thompsons for bazookas."
+        },
+        {
+          "path": "armament/2",
+          "note": "The machine guns for this variant are in the 2018 notes on support paratrooper upgrades."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The grenade is assumed from the 2018 patch statement that this variant has the ordinary paratrooper stats."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The pinning and assault buttons are read from the Airborne squad through the shared kits; no page says this variant has them by name."
+        },
+        {
+          "path": "armament/0",
+          "note": "The carbines, the Recon drop with its howitzer and the anti-aircraft danger are on the US Forces page (https://companyofheroes.fandom.com/wiki/US_Forces, Company of Heroes Wiki, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the carbines' weakness against armour and the drop hazard."
+        },
+        {
+          "path": "counters/0",
+          "note": "Reasoned from the paratrooper description; no page speaks of this variant alone."
+        },
+        {
+          "path": "combos/0",
+          "note": "The howitzer arrives in the same drop."
+        },
+        {
+          "path": "armament/4",
+          "note": "The rack rifle is read from the Airborne paratroopers in the cited Steam guide, whose stats this variant shares; no page names it for this variant."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "Medium from the paratrooper bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited)."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, https://www.coh2.org/topic/4307/coh2-changelog/page/5, community, read, not cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    },
+    {
+      "id": "coh2.us.pathfinders",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "us",
+      "name": "Pathfinders",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry",
+          "marksman"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in by the Airborne Company with no command points needed (a late-2018 patch)."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "basis": "The manpower price, with no fuel: a February 2019 patch note raised the Recon variant to the same price as the regular Pathfinders. That is under half of the medium-tank anchor, so very low.",
+        "raw": 290
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "notes": "No page read gives a walking speed for US squads (the spreadsheet's speed tab lists vehicles only), so the band is medium, the pace of the registry's reference squad. Like other squads in this game it climbs low walls but not barbed wire."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "A small airborne team of four."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour; the target-size tab gives them an ordinary-sized target, easier to hit than the British yardstick."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The 2021 patch keeps the squad's sight well beyond that of standard infantry, about half as far again as the reference, which stays inside the medium band; each man alone sees a little less. Vet ranks widen it."
+      },
+      "armament": [
+        {
+          "name": "M1 Carbines",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Carbines carried by the men without scopes. Since 2021 they hit snipers harder."
+        },
+        {
+          "name": "M1 Scoped Garands",
+          "slot": "secondary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "traits": [],
+          "summary": "Two scoped rifles that pick men off at long range; a guide says they finish off badly wounded soldiers but struggle against a fresh squad on their own. Since 2021 they also hit snipers harder."
+        },
+        {
+          "name": "M1918 Browning Automatic Rifle (weapon rack)",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack automatic rifle that players often add for more fire.",
+          "condition": "Bought at the weapon rack once the army has unlocked it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        },
+        {
+          "name": "M9 Bazooka (weapon rack)",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A rack rocket launcher against vehicles.",
+          "condition": "Bought at the weapon rack once the army has unlocked it.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The four soldiers move and take orders as one squad and lose firepower as they fall. They refill and man guns like other infantry."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "In cover the squad hides from the enemy. At the top rank it stays hidden for a moment after leaving cover. Retreating drops the camouflage.",
+          "patterns": [
+            "cloak"
+          ]
+        },
+        {
+          "name": "Airborne Beacon",
+          "kind": "active",
+          "source": "innate",
+          "summary": "Plants a beacon that shows enemy movement on the minimap, makes parachute drops nearby safer and lets paratroopers, and the guns they crew, refill there. The squad can blow it up again.",
+          "patterns": [
+            "reveal-area",
+            "reinforce-squad"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Nothing special happens when the last soldier falls; dropped weapons can be picked up by other squads, as for all infantry in this game."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "The game's own description calls them strong at long range."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "They wait unseen in cover and keep their distance."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Their beacon gives paratroopers a place to refill far from base."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A guide says they cannot take hits and need escorts."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "A player guide says they cannot beat a healthy enemy squad by themselves."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Weakened enemy squads fall quickly to their scoped rifles (player guide)."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Since a 2021 patch both their guns are more accurate and hurt snipers more."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "A guide says they should follow behind Riflemen or paratroopers, who soften enemies for the scoped rifles."
+        },
+        {
+          "ref": "unit:coh2.us.paratroopers",
+          "why": "Their beacon makes a drop safer and lets paratroopers refill."
+        },
+        {
+          "ref": "pattern:drop-in-from-above",
+          "why": "Anything that drops from the air lands more safely by their beacon."
+        }
+      ],
+      "memorable": "A small camouflaged airborne team with two scoped rifles, a long view and a beacon that guides and refills paratroopers.",
+      "as_player": "You are the eyes of the airborne. Settle into cover where you stay hidden, watch far ahead and finish wounded soldiers with your two scoped rifles. Plant a beacon where your paratroopers should land, let teammates soak up the first fire, and fall back before a fresh squad closes in.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/usf/186413",
+          "title": "Airborne Company, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "10 September 2021",
+          "note": "The game's own ability text from the files of September 2021: scout infantry, strong at long range, making paradrops safer, with no command points needed.",
+          "supports": [
+            "name",
+            "roles/primary",
+            "tier",
+            "strengths/0"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=697446092",
+          "title": "Airborne Company, Steam Community guide",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide of 2016 and 2017: price, carbines and two scoped rifles, weak alone, automatic rifles, the relay beacon that shows enemies, helps drops and lets airborne squads refill.",
+          "supports": [
+            "cost_band",
+            "armament/1",
+            "armament/2",
+            "abilities/1",
+            "weaknesses/0",
+            "countered_by/0",
+            "counters/0",
+            "combos/0",
+            "combos/1",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog (page 8), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2021: sight kept above standard infantry and bonuses of the carbines and scoped rifles against snipers.",
+          "supports": [
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "counters/1",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog (page 6), COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes of 2017 to 2019: no command points needed since December 2018, a price shared with the Recon variant, and beacons that also refill guns manned by paratroopers.",
+          "supports": [
+            "tier",
+            "cost_band",
+            "abilities/1",
+            "strengths/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 Veterancy Guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Player guide to ranks: Pathfinders gain sight, range and a camouflage that lasts briefly after leaving cover.",
+          "supports": [
+            "abilities/0",
+            "strengths/1",
+            "sensors/notes"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry (carbines) and marksman (scoped rifles) both come from the guns at step three, ordered by the role list; the beacon is not counted as engineer because it only opens a place where others arrive."
+        },
+        {
+          "path": "cost_band",
+          "note": "The patch note prints the price for the Recon variant and says it now matches the regular Pathfinders; no note gives the regular squad's price on its own line. The cited 2016 guide shows the same figure."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "No figure and no comparison was found for this squad's pace; medium is assumed."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The patch line gives the squad's figure; against the reference it sits just under the long edge."
+        },
+        {
+          "path": "armour/models",
+          "note": "Rests on the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited): this squad's target size is above the British Infantry Section's."
+        },
+        {
+          "path": "armament/1/family",
+          "note": "Read as a sniper weapon because the sources call the rifles scoped and speak of long range and sniping; a patch speaks of one sniper rifle for the Recon variant."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "The finishing of badly hurt soldiers is from the 2016 guide only and may have changed; it is not coded as an ability."
+        },
+        {
+          "path": "armament/2",
+          "note": "That rack weapons fit this squad rests on the guide's advice to give them automatic rifles and the general US rule on the Rear Echelon Troops wiki page."
+        },
+        {
+          "path": "abilities/0",
+          "note": "That cover is needed rests on the veterancy guide's line about the camouflage lasting after leaving cover, and that retreating drops it on the patch thread's page 3 (community, read, not cited: https://www.coh2.org/topic/4307/coh2-changelog/page/3)."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "The beacon reveals on the minimap and lets paratroopers refill; no pattern covers making a drop safer."
+        },
+        {
+          "path": "combos/2",
+          "note": "Reasoned from the beacon's job."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No range figure was read. Long rests on the game's ability text (strong at long range), on the US Forces wiki page (https://companyofheroes.fandom.com/wiki/US_Forces, Company of Heroes Wiki, read, not cited: good damage at range) and on the sniper family's default. The size of the rank bonus to range in the veterancy guide hints at a stock reach close to an ordinary rifle's; that would be medium and would take the marksman role away."
+        },
+        {
+          "path": "armament/3/range",
+          "note": "Medium from the bazooka's reach in the data spreadsheet's armour and weapon-range tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, database, read, not cited). That the squad can take one rests on the general US rule on the Rear Echelon Troops wiki page (https://companyofheroes.fandom.com/wiki/Rear_Echelon_Troops, read, not cited)."
+        },
+        {
+          "path": "body/count",
+          "note": "Four men rests on the squad-size column of the data spreadsheet's infantry target-size tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, database, read, not cited)."
+        },
+        {
+          "path": "armament/3/can_target",
+          "note": "All three ground kinds stand by the family's rule. The patch notes (page 5 of the patch thread, https://www.coh2.org/topic/4307/coh2-changelog/page/5, community, read, not cited) group bazookas with the anti-tank weapons and cut their harm to soldiers to a small part. That they hurt buildings is said only in a player guide (https://steamcommunity.com/sharedfiles/filedetails/?id=276078179, guide, read, not cited), so a strict reading of the label rule would drop structures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent usf-soldiers"
+    }
+  ]
+}

@@ -1,0 +1,2715 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.soviet.partisan-troops",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Partisan Troops",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": [
+          "support",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Comes from the Partisan Tactics commander without any production building. Its unlock sits early in that commander's list, far below the two dearest abilities."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 210,
+        "basis": "Manpower only, no fuel, from the unit page: about a third of the price of a medium tank (the anchor). The two upgrade packages are bought later and are not counted."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the pace of the Conscripts, the speed reference. No movement trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four irregulars; the close-range package adds a fifth."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. The squad is a little easier to hit than the best basic rifle squad of the five armies, so no evasive model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees somewhat farther than an ordinary rifle squad since a 2019 patch, still inside the medium band."
+      },
+      "armament": [
+        {
+          "name": "Kar 98k rifles",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Captured German bolt-action rifles, the squad's stock weapon since the June 2021 merge. The patch notes rate them a little below the Guards' Mosins for reloading and firing on the move. They are no answer to armour."
+        },
+        {
+          "name": "PPSh-41 submachine guns",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "condition": "After buying the submachine gun package in the field.",
+          "option_group": "partisan-package",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "Part of the close-range package, which also adds a fifth man, Molotov cocktails and frag grenades. Deadly at close quarters, weak from afar."
+        },
+        {
+          "name": "Panzerschreck",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "ground-vehicle",
+            "infantry"
+          ],
+          "condition": "After buying the anti-tank package in the field.",
+          "option_group": "partisan-package",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "One captured German rocket launcher that comes with the anti-tank package, along with vehicle detection and anti-tank grenades. It is meant for vehicles and can also hit soldiers."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers, five with the close-range package, move and take orders as one."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Stays hidden while in cover, unless an enemy comes very close. Opening fire gives it away."
+        },
+        {
+          "name": "Infiltration deployment",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Enters play out of whichever civilian house stands empty, or walks in from a map edge, so it can start behind the enemy's front."
+        },
+        {
+          "name": "Field Medical Kit",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "repair-allies",
+            "heal-self"
+          ],
+          "summary": "Spends munitions to heal a chosen friendly squad, itself included, like the kit of the German Grenadiers. Added by the June 2021 merge."
+        },
+        {
+          "name": "Razor Wire Fence",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Strings wire that stops soldiers on foot until a vehicle or explosive breaks it. Free to build."
+        },
+        {
+          "name": "TM-35 Mine",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "Buries a mine that goes off under soldiers or vehicles. Each one costs munitions."
+        },
+        {
+          "name": "Concussive Trap",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "From the first rank, a trap planted on a captured territory point. It stuns and hurts an enemy squad that steps into the capture circle and, since the June 2021 patch, also halts its capture for a moment."
+        },
+        {
+          "name": "Vehicle Detection",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "partisan-package",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the anti-tank package. For a short while, and for munitions, it shows enemy vehicles far past the squad's own sight."
+        },
+        {
+          "name": "Anti-Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "partisan-package",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the anti-tank package: a thrown grenade for use against vehicles at close reach."
+        },
+        {
+          "name": "Molotov Cocktail",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "partisan-package",
+          "patterns": [
+            "throw-explosive",
+            "leave-hazard-zone",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the submachine gun package: a thrown bottle that leaves a pool of fire, burning soldiers in it and driving them from cover or buildings."
+        },
+        {
+          "name": "Frag Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "exclusive_group": "partisan-package",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the submachine gun package: a thrown fragmentation grenade for soldiers who bunch up."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:raider",
+          "why": "Can appear from an empty building or a map edge behind the line, harass, and take ground faster than most squads."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Waits hidden in cover and strikes when a weak target passes."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Chooses in the field between an anti-tank kit and close-range guns with grenades and an extra man."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap call-in that costs no fuel."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A small unarmoured squad that does not last in a straight fight."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Until it buys a package it has only bolt-action rifles, a little worse than the Guards' ones."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "The hiding works only in cover and ends the moment it shoots."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "sensor:detector",
+          "why": "Reasoned: scouts that see through camouflage spot the squad before it can strike."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Reasoned: a few unarmoured men fall fast to anything built to clear soldiers."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "With the anti-tank package its captured rocket launcher and grenades threaten vehicles."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "With the submachine gun package it is strong at close range and can burn soldiers out of cover."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "It does especially well shooting out of an open-topped scout car."
+        }
+      ],
+      "memorable": "Irregulars who step out of an empty house behind your lines and choose rockets or submachine guns on the spot.",
+      "as_player": "Slip in from an empty house or the map edge, stay in cover, then buy the kit the moment calls for: a rocket against vehicles, or close-range guns, grenades and fire against soldiers. Heal, mine and leave before the enemy turns.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "June 2021 notes merge the Partisan variants into one squad with Kar 98k rifles, two upgrade paths, a medical kit and a stronger trap. The thread copies the official patch notes.",
+          "supports": [
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/2",
+            "abilities/5",
+            "abilities/6",
+            "abilities/7",
+            "abilities/8",
+            "abilities/9",
+            "body",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/7542",
+          "title": "Partisan Tactics commander, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "Game files of 10 September 2021",
+          "note": "Game text of the commander and of the squad's call-in, and the order of its unlocks.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Partisan_Troops",
+          "title": "Partisan Troops, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "version": "Before the June 2021 merge",
+          "note": "Infobox and veterancy table. The page mixes the older squad variants, so it is read with care.",
+          "supports": [
+            "cost_band",
+            "mobility/speed",
+            "sensors",
+            "armament/0/range",
+            "abilities/0",
+            "abilities/3",
+            "abilities/4",
+            "body",
+            "abilities/5",
+            "abilities/8",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog, patch notes thread, page 7 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2019 notes on the Partisans' role, sight, capture rate, first-rank trap and vet bonuses from stealth. The thread copies the official patch notes.",
+          "supports": [
+            "roles/primary",
+            "abilities/5",
+            "sensors",
+            "strengths",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Soviet_Union_(CoH_2)",
+          "title": "Soviet Union (CoH 2), Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Faction page line on the squad: arrival from buildings or the map edge, close-range weapons and grenades, firing from a scout car.",
+          "supports": [
+            "abilities/1",
+            "armament/1",
+            "abilities/8",
+            "abilities/9",
+            "combos",
+            "counters"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "name",
+          "note": "The unit lists give Partisan Troops and Partisan Tank Hunters as two units. The patch of 16 June 2021 folded all variants into one squad with two upgrade paths, which this entry codes; the older anti-tank squad has its own entry."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description names a role word for the squad itself. The commander text speaks of harassing, and 2019 patch notes of infiltration, harassment and ambush, so raider comes from roles step 5 through the cloak. Infiltrator is skipped, since the squad only slips in unseen."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support from the medical kit ranks before area denial from the wire and mine. Anti-infantry and anti-armour would come later from the weapons and packages and do not fit under the cap of two."
+        },
+        {
+          "path": "armament/0",
+          "note": "The wiki infobox lists Mosin rifles and a Panzerschreck, which is the old anti-tank squad. The June 2021 notes give the merged squad Kar 98k rifles and are followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The community data spreadsheet's small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited) lets the squad's submachine gun reach as far as an ordinary rifle, so the band is medium. The guns do their work up close: the faction page praises them at short distance. The notes do not say whether every man swaps his rifle."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The community data spreadsheet's anti-tank table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited) gives the captured launcher the reach of an ordinary rifle."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "Patch notes that lower anti-tank weapons' damage against infantry (https://www.coh2.org/topic/4307/coh2-changelog/page/5, read, not cited) show it can hit soldiers. No source read says it damages buildings, so structures are left out."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Taken from the unit page, which mixes the old variants. The patch notes read give the merged squad no new speed."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price predates the merge. No patch note read gives the merged squad a new one."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No in-game name was found for this; the name is our description. The Partisan Tank Hunters page (https://companyofheroes.fandom.com/wiki/Partisan_Tank_Hunters, read, not cited) also tells of arriving from empty civilian buildings."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The condition of being in cover comes from the camouflage section of the Partisan Tank Hunters page (https://companyofheroes.fandom.com/wiki/Partisan_Tank_Hunters, read, not cited); the Troops page only names the camouflage in its rank bonuses."
+        },
+        {
+          "path": "abilities/2",
+          "note": "No cooldown or healed amount is given. Linked to both ally and self healing because the partisans may pick themselves as its target."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The June 2021 notes do not mention the wire or the mine for the merged squad; both stand on the older wiki pages. What breaks the wire comes from the Combat Engineers page (https://companyofheroes.fandom.com/wiki/Combat_Engineers, read, not cited)."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The June 2021 notes do not mention this mine. What sets it off comes from the Combat Engineers page (https://companyofheroes.fandom.com/wiki/Combat_Engineers, read, not cited)."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The older Partisan Tank Hunters page (https://companyofheroes.fandom.com/wiki/Partisan_Tank_Hunters) gives a trip-wire flare at the first rank instead; the 2019 notes and the veterancy guide (https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide, read, not cited) give the trap.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/6",
+          "note": "The patch notes only name it. Its effect is read from the same-named ability of other squads in the ability guide (https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, read, not cited)."
+        },
+        {
+          "path": "abilities/7",
+          "note": "The notes only name anti-tank grenades, with no detail of the throw or its damage."
+        },
+        {
+          "path": "abilities/8",
+          "note": "The burning pool is described on the Conscript page (https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad, read, not cited) for the Conscripts' bottle."
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size comparison comes from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are our reasoning from the squad's camouflage and lack of armour, not matchups a page names."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "Reasoned from the small squad and its lack of armour; the faction page only calls it small."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "",
+          "wanted": "arrive through a building or map edge",
+          "note": "No pattern covers a squad that is called into an empty building or marches in at a map border."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.partisan-tank-hunters",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Partisan Tank Hunters",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "raider",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Came from the Partisan Tactics and Reserve Army commanders as an early call-in with no production building, until the June 2021 patch took it out of both."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Manpower only, no fuel, from the unit page: a little over two fifths of the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the pace of the Conscripts, the speed reference. No movement trait."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four irregulars."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. A little easier to hit than the best basic rifle squad of the five armies, so no evasive model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Saw somewhat farther than an ordinary rifle squad after the 2019 Partisan changes, still inside the medium band."
+      },
+      "armament": [
+        {
+          "name": "Mosin-Nagant rifles",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles carried by the men around the launcher. They matter against soldiers and hardly at all against armour."
+        },
+        {
+          "name": "Panzerschreck",
+          "slot": "secondary",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "ground-vehicle",
+            "infantry"
+          ],
+          "summary": "One captured German rocket launcher, the reason the squad is called: a threat to any enemy vehicle in reach."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four soldiers move and take orders as one."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Invisible while in cover unless an enemy comes very close. Firing breaks it."
+        },
+        {
+          "name": "Infiltration deployment",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [],
+          "summary": "Can step out of whatever civilian house stands empty, so it can begin on a flank or behind the enemy."
+        },
+        {
+          "name": "Razor Wire Fence",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Strings wire that gets in the way of soldiers on foot. Free to build."
+        },
+        {
+          "name": "TM-35 Mine",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "Buries a mine for passing enemies, soldiers and vehicles alike. Each one costs munitions."
+        },
+        {
+          "name": "RPG-43 Anti-Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Once the anti-tank grenade research is bought at the headquarters, the squad can throw a grenade at a vehicle. It reaches only a short way and costs munitions."
+        },
+        {
+          "name": "Concussive Trap",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "From the first rank, a trap planted on a captured territory point that stuns an enemy squad stepping into the capture circle."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "damage:armour-piercing",
+          "why": "The captured launcher makes a cheap infantry squad a danger to vehicles."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Can hide in cover and wait for a vehicle to come close."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Can appear from an empty building on a flank, lay mines and wire, and take ground faster than most squads."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap way to get an anti-tank weapon to an odd corner of the map."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Four unarmoured men who do not last in a straight fight."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The anti-tank grenade reaches only a short way, so its target can stay out of reach."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "The hiding works only in cover and breaks with the first shot."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "Being mobile, a vehicle can keep away from the short throw of the grenade."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Reasoned: a few unarmoured men fall fast to anything built to clear soldiers."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Reasoned: scouts that see through camouflage spot the ambush before it fires."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its captured rocket launcher threatens enemy vehicles, backed by the grenade once researched."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "A tip on its page: stand as a cheap shield so that anti-tank shells hit these men and not friendly tanks."
+        }
+      ],
+      "memorable": "Villagers with a stolen German rocket launcher who come out of the house next to your tank.",
+      "as_player": "Pick an empty house near the road, hide in cover and wait. Fire the launcher at the first vehicle that shows its flank, then run before the soldiers arrive. Mine the way out.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Partisan_Tank_Hunters",
+          "title": "Partisan Tank Hunters, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "version": "Before the June 2021 merge",
+          "note": "The squad's own page: price, weapons, mines and wire, grenade, camouflage, arrival from buildings and a player's tactic.",
+          "supports": [
+            "roles/primary",
+            "cost_band",
+            "body",
+            "crew",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "June 2021 notes merging the Partisans and taking this squad out of the Partisan Tactics and Reserve Army commanders. The thread copies the official patch notes.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog, patch notes thread, page 7 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2019 notes on the Partisans: their role, sight, capture rate and the first-rank trap, which also apply to this squad. The thread copies the official patch notes.",
+          "supports": [
+            "roles/secondary",
+            "sensors",
+            "abilities/5",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Partisan_Troops",
+          "title": "Partisan Troops, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "version": "Before the June 2021 merge",
+          "note": "Its overview and weapons describe the anti-tank squad: speed and rifle reach.",
+          "supports": [
+            "mobility/speed",
+            "armament/0/range",
+            "armament/1",
+            "sensors",
+            "abilities/5"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 veterancy guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "Edited May 2021",
+          "note": "Rank bonuses of the Partisans.",
+          "supports": [
+            "abilities/5"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "name",
+          "note": "This squad no longer exists as a call-in of its own in the last build: the patch of 16 June 2021 merged it into Partisan Troops as an upgrade path and replaced it in both commanders. This entry records the last separate version."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description was found. The unit's own name names the job of tank hunting, which is used at roles step 5. The 2019 notes speak of harassment and ambush, which ranks raider second."
+        },
+        {
+          "path": "armament/0",
+          "note": "The page does not say how many of the four carry rifles. The rifles are taken as the weapon most members carry."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The community data spreadsheet's anti-tank table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited) gives the captured launcher the reach of an ordinary rifle."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Patch notes that lower anti-tank weapons' damage against infantry (https://www.coh2.org/topic/4307/coh2-changelog/page/5, read, not cited) show it can hit soldiers. No source read says it damages buildings, so structures are left out."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The squad's own page gives no speed; the figure is from the Partisan Troops page, which describes this squad."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The squad's own page gives no sight. The Partisan Troops page, which describes this squad, gives the longer figure of the 2019 notes, and those notes say the anti-tank squad takes the Partisan changes."
+        },
+        {
+          "path": "abilities/1",
+          "note": "No in-game name was found for this; the name is our description."
+        },
+        {
+          "path": "abilities/3",
+          "note": "What sets the mine off comes from the Combat Engineers page (https://companyofheroes.fandom.com/wiki/Combat_Engineers, read, not cited)."
+        },
+        {
+          "path": "abilities/5",
+          "note": "The squad's page gives a trip-wire flare at the first rank; the 2019 notes and the veterancy guide give the stun trap instead and are later.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/models",
+          "note": "The target size comparison comes from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-infantry and detector entries are our reasoning from the squad's lack of armour and its camouflage."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "Reasoned from the squad of four and its lack of armour."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price stands only on the squad's own short page, which also lists the trip-wire flare that later notes replaced. The Partisan Troops page (https://companyofheroes.fandom.com/wiki/Partisan_Troops) gives a lower price for a squad it describes in the same way. Both prices fall in the very low band."
+        },
+        {
+          "path": "tier",
+          "note": "No page read gives the command points this removed call-in needed. The early gate follows the game's registry note, which names the Partisans among the early call-ins."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "",
+          "wanted": "arrive through a building or map edge",
+          "note": "No pattern covers a squad that is called into an empty building."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.commissar-command-squad",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Commissar Command Squad",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "support",
+        "secondary": [
+          "disabler",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in with no production building through the NKVD Rifle Disruption, Reserve Army or Not One Step Back commander. In no list read is it one of the two dearest abilities."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "Manpower only, no fuel, from the unit page: about two fifths of the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the pace of the Conscripts, the speed reference."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "One officer, a Guards rifle escort of three and one medic. The first rank adds another Guards soldier."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. Harder to hit than most Soviet squads, but no harder than the best basic rifle squad of the five armies, so no evasive model."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as an ordinary rifle squad."
+      },
+      "armament": [
+        {
+          "name": "SVT-40 rifles and Nagant M1895 revolver",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four semi-automatic rifles and the officer's revolver, fired together. They do well against soldiers and have no real answer to armour."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The party moves as one. It cannot man team weapons or take in Conscripts through their merge order."
+      },
+      "abilities": [
+        {
+          "name": "RGD-33 Anti-Personnel Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "Lobs one small high-explosive grenade at a spot, for munitions. The same grenade the Guards use."
+        },
+        {
+          "name": "Fear Propaganda Artillery",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "bombard-area",
+            "sap-enemy-fire"
+          ],
+          "summary": "Calls a short barrage of propaganda shells onto an area, for munitions. The first shell now always slows the soldiers under it and makes them easier to hit; others may do the same, pin them or send them running. Warning smoke marks the spot."
+        },
+        {
+          "name": "Distribute Medical Supplies",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "repair-allies",
+            "heal-self"
+          ],
+          "summary": "Heals the squad and friendly infantry close to it for a time, as long as they stay out of combat. It costs nothing and works even after the medic has fallen."
+        },
+        {
+          "name": "Hold the Line",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "rally-allies"
+          ],
+          "summary": "Orders one friendly squad to dig in: for a while it is harder to hit and takes less damage but moves slowly unless it retreats. Shares its wait with the other order."
+        },
+        {
+          "name": "Not One Step Back",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "rally-allies"
+          ],
+          "summary": "Orders one friendly squad to fight to the last: for a while it aims better and fires much faster, but is also easier to hit. Shares its wait with the defensive order."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Can make a chosen friendly squad much tougher or much deadlier just when it counts."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Patches up itself and the infantry around it between fights."
+        },
+        {
+          "ref": "pattern:sap-enemy-fire",
+          "why": "Propaganda shells slow enemy soldiers and leave them easier to hit, and can pin or rout them."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap squad of trained soldiers that brings orders, healing and artillery."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Rifles, a revolver and a grenade are all it has, so vehicles have little to fear."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Unlike other infantry it cannot take over team weapons, and merging Conscripts cannot refill it."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The officer and the escort wear no armour."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Reasoned: the squad carries nothing made to hurt a vehicle."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Reasoned: five unarmoured soldiers fall to weapons built to clear infantry."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shells slow and expose enemy soldiers, including crews moving a gun, and the rifles and grenade finish the job."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "The orders and the medical kit make the squads fighting beside it tougher, deadlier or whole again."
+        }
+      ],
+      "memorable": "A political officer with a medic and bodyguards who shells the enemy with propaganda and tells friends to hold or charge.",
+      "as_player": "Stay just behind your infantry. Order a squad to dig in or to press, hand out medical supplies between fights, and drop propaganda on the group your team is about to hit. Keep well away from vehicles.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Commissar_Command_Squad",
+          "title": "Commissar Command Squad, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox and veterancy table: price, squad, weapons, reach, sight, speed and the five buttons.",
+          "supports": [
+            "cost_band",
+            "body",
+            "armament/0",
+            "mobility/speed",
+            "sensors",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "armour/notes",
+            "strengths",
+            "tier"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5578",
+          "title": "NKVD Rifle Disruption Tactics commander, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "Game files of 10 September 2021",
+          "note": "Game text of the squad's call-in, which gives its job, and the commander's unlock order.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog, patch notes thread, page 6 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2017 notes that add the squad: its men, weapons, the two shared orders, the barrage and the medical kit. The thread copies the official patch notes.",
+          "supports": [
+            "body",
+            "armament/0",
+            "abilities/0",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "crew",
+            "weaknesses",
+            "combos",
+            "tier",
+            "roles/primary",
+            "roles/secondary",
+            "armour/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes on the propaganda barrage: a sure slow from the first shell and warning smoke. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/1",
+            "roles/secondary",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 Ability Guide Mark 2.0 (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "April 2019",
+          "note": "Effects of the two orders, the medical supplies and the barrage.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "counters"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "Step 1 reads the ability's game text, which sends the Commissar to support and motivate the troops. Support here means helping soldiers, not firepower, and the medical kit meets what the role requires."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler from the barrage's sure slow ranks before buffer from the two orders, by the order of the roles list. Anti-infantry from the rifles would come third."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The ability guide lists each shell's effects as chances and gives another munitions price; the later 2021 notes add the certain slow and shorten the debuff. The later notes are followed."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The 2017 patch notes give the two orders other names (Stand Your Ground for the defensive one); the unit page and the ability guide use Hold the Line and Not One Step Back, which are followed."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The wait between uses is not given. The notes give a duration only."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The comparison of target sizes comes from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are our reasoning from the squad's weapons and lack of armour, not matchups a page names."
+        },
+        {
+          "path": "weaknesses/0",
+          "note": "That the squad has nothing against vehicles is reasoned from its weapon list."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "That Conscripts cannot merge into it comes from the 2017 notes (https://www.coh2.org/topic/4307/coh2-changelog/page/6)."
+        },
+        {
+          "path": "tier",
+          "note": "The Not One Step Back list (https://coh2stats.com/commanders/soviet/7544, read, not cited) calls the unit Commissar Squad and offers it for fewer points than the cited list. Both are early call-ins, so the gate is the same."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support"
+    },
+    {
+      "id": "coh2.soviet.scout-sniper-squad",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Scout Sniper Squad",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "sniper",
+      "roles": {
+        "primary": "raider",
+        "secondary": [
+          "scout",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Special Rifle Command",
+        "basis": "Trained at the Special Rifle Command, a first-tier building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, no fuel, from the unit page and the 2021 price cut: just over half the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks like the Conscripts, the speed reference. Since September 2021 it slows for a moment after each shot."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "notes": "One shooter in multiplayer; the campaign fields two."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour. A lone soldier, a little easier to hit than a rifle squad."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees a little farther than a rifle squad since a 2021 patch cut it back. The second rank widens it."
+      },
+      "armament": [
+        {
+          "name": "Scoped Mosin-Nagant rifle",
+          "slot": "primary",
+          "family": "sniper",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "Each shot that lands kills one soldier. It reaches well past ordinary rifles, though not far enough to count as long. Since early 2021 it no longer picks out vehicles by itself."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One shooter. Since June 2021 it can ride inside M5 and M3 half-tracks but cannot fire from them."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "innate",
+          "patterns": [
+            "cloak"
+          ],
+          "summary": "Behind any cover, or in deep snow, it turns invisible unless an enemy comes close, and stays so while moving along a chain of cover. Shooting or firing a flare uncovers it for a while. A shot from hiding hits a bit harder."
+        },
+        {
+          "name": "Flare",
+          "kind": "active",
+          "source": "veterancy",
+          "cooldown": "medium",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "From the first rank: a slow parachute flare lights up a spot for the team for a while, even behind things that block sight. It costs munitions and breaks the camouflage."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Kills soldiers one at a time from beyond ordinary rifle reach."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Lies unseen in cover and can work deep into enemy ground."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "With a rank it lights up places the team cannot see."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "A single fragile soldier: once found under heavy fire it dies quickly."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "One aimed shot at a time does nothing against armour."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "It slows after every shot, so rushing infantry can catch it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Scout cars and even tanks make easy prey of it."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Massed fire at close enough range brings it down."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "An enemy sniper can pick it off; the change to a single man was made to allow that."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Bleeds enemy squads of men and is good at picking apart the crews of team weapons."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Hidden ahead, it spots for mortars, field guns and rocket trucks."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It supports friendly infantry by draining the enemy's reserves of men while they hold the line."
+        }
+      ],
+      "memorable": "A lone hidden marksman who lights up the next hill with a flare for the guns behind.",
+      "as_player": "Creep from cover to cover, take one safe shot and let yourself fade again. Pick off gun crews, fire a flare so your artillery can see, and never let a scout car find you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Scout_Sniper",
+          "title": "Scout Sniper, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "The unit's page: price, squad, building, rifle, reach, camouflage, flare, weaknesses and how players use it.",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "cost_band",
+            "body",
+            "mobility/speed",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes: lower sight and price, no automatic fire on vehicles, slower after firing, and riding in half-tracks. The thread copies the official patch notes.",
+          "supports": [
+            "cost_band",
+            "sensors",
+            "armament/0",
+            "mobility/notes",
+            "crew",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog, patch notes thread, page 6 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2017 notes cutting the Soviet sniper from two people to one and why. The thread copies the official patch notes.",
+          "supports": [
+            "body",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "2013",
+          "note": "What it kills, the camouflage, the sight bought with munitions and how fragile it is.",
+          "supports": [
+            "counters",
+            "strengths",
+            "weaknesses",
+            "armament/0",
+            "abilities/0",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "The Company of Heroes 2 veterancy guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "Edited May 2021",
+          "note": "The flare arrives with the first rank.",
+          "supports": [
+            "abilities/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description was found. Marksman fails because the reach is medium, and step 4 finds no bonus, so the cloak makes it a raider at step 5. Two other readings stay open. The unit's name holds the word scout, which step 5 could take first; the tie-break between raider and scout puts a unit that deals damage first as a raider. And if the rifle can hurt soldiers only, step 4 would give anti-infantry."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout ranks first from the name and from the flare and camouflage; anti-infantry from a rifle that does next to nothing to vehicles."
+        },
+        {
+          "path": "body/notes",
+          "note": "The list this unit came from calls it a two-person team. Patch notes of 2017 cut it to one person in multiplayer, and the unit page keeps two only for the campaign."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page gives an older, longer figure than the 2021 patch notes; both fall in the medium band. The patch is followed."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The notes only stop it choosing vehicles by itself. The community data spreadsheet's small-arms table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, read, not cited) gives the rifle no ordinary damage at all: it works by killing a soldier outright. That could mean vehicles take nothing from it, but no source read says what a forced shot does to a light vehicle or its crew, so ground vehicles stay listed."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The comparison of target sizes comes from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited)."
+        },
+        {
+          "path": "lineage",
+          "note": "Shared with the snipers of the other Company of Heroes games on the nearly identical name; not checked against their entries."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "raider",
+          "wanted": "marksman",
+          "note": "The unit is a classic marksman in play, but its rifle reaches only the medium band, so marksman's requirement fails."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.dshk-38-heavy-machine-gun",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "DShK 38 Heavy Machine Gun",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "heavy-machine-gun",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in with no production building through the Lend Lease or community Defensive commander. In the first list two abilities cost more; in the second it ties for second place, which still counts as early."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Manpower only, no fuel, from the unit page: a little under half the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.2,
+        "notes": "The crew moves a little faster than the Conscripts, the speed reference. It has to set up before it fires."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six crew around one wheeled gun."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "The crew wear no armour and are easier to hit than a rifle squad. The gun cannot be destroyed while someone mans it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as an ordinary rifle squad."
+      },
+      "armament": [
+        {
+          "name": "DShK 38 heavy machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "suppress"
+          ],
+          "summary": "A very heavy machine gun that pins soldiers and can hurt light vehicles. It covers only a narrow arc and has to be set up before it fires."
+        },
+        {
+          "name": "Mosin-Nagant rifles",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Rifles carried by the rest of the crew."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The team takes orders as one. A gun left behind can be manned by another squad. Since June 2021 it can ride in M5 and M3 half-tracks; the gun cannot fire from inside, though the other crew still shoot."
+      },
+      "abilities": [
+        {
+          "name": "Incendiary Armor Piercing Rounds",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "overclock-self"
+          ],
+          "summary": "For a short while, for munitions, the gun hits harder and pierces armour far better, which makes light vehicles its prey."
+        },
+        {
+          "name": "Sprint",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "dash"
+          ],
+          "summary": "From the first rank: the crew runs faster for a short time, for munitions."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The gun stays behind for another squad to man."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Pins infantry that walk into its arc, most of all when set up to defend."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "Its armour-piercing incendiary rounds let it fight light vehicles."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A call-in that costs no fuel and not much manpower."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "It fires through a narrow arc, so anything that gets round the side is safe."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The crew have no armour and stand easy to hit."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:raider",
+          "why": "Reasoned: fast flankers get round the narrow arc before the team can turn."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Reasoned: grenades and mortar shells reach a set-up crew without crossing its line of fire."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Reasoned: even the special rounds are meant for light armour, so heavier tanks shrug it off."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Effective against massed infantry when it is set up to defend."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Armour-piercing rounds hurt lightly armoured vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A half-track can carry the team to a new spot or out of danger, though the gun cannot fire from inside."
+        }
+      ],
+      "memorable": "The heavy call-in gun that chews through half-tracks once loaded with burning armour-piercing rounds.",
+      "as_player": "Set up where the enemy has to pass and let your arc pin them. Swap in the piercing rounds when a light vehicle shows up, and have a friend watch your sides.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/DShK_38_Heavy_Machine_Gun",
+          "title": "DShK 38 Heavy Machine Gun, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox and veterancy table: price, crew, weapons, reach, sight, speed, the two buttons and the narrow arc.",
+          "supports": [
+            "cost_band",
+            "body",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "mobility/speed",
+            "sensors",
+            "weaknesses",
+            "counters",
+            "tier",
+            "roles/secondary",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/452461",
+          "title": "Airborne Troops Tactics commander, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "Game files of 10 September 2021",
+          "note": "Game text of the paradropped version of the same gun, naming massed infantry.",
+          "supports": [
+            "roles/primary",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/258974",
+          "title": "Lend Lease Tactics commander, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "Game files of 10 September 2021",
+          "note": "The order of the commander's unlocks.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog, patch notes thread, page 6 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2017 notes that tune the gun's suppression, damage, setting up and traverse. The thread copies the official patch notes.",
+          "supports": [
+            "armament/0/traits",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes: half-tracks can carry the gun team, and the piercing rounds get their own visual effect. The thread copies the official patch notes.",
+          "supports": [
+            "combos",
+            "crew",
+            "abilities/0"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The only official wording found that names what the gun is good against is the paradrop version's text, which speaks of massed infantry. It is taken for the squad's gun at step 4."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour comes from the piercing rounds button, which gives extra damage against light armour. The validator reads requirements only from weapons and patterns, so it is listed as atypical."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "By head count the rifle is carried by most of the crew. The crewed gun is taken as the main weapon, following the registry's weapon-team rule for the 2006 game."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The community data spreadsheet's weapon table (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited) puts its reach in line with the other machine guns, within the medium band; the unit page agrees."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Target size from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited). That a manned gun cannot be destroyed comes from the June 2015 notes (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited)."
+        },
+        {
+          "path": "tier",
+          "note": "The unit page also lists the Airborne commander, but the last build gives that commander a paradrop of the gun alone, which is a different ability. The place in the Defensive commander's list comes from its own page (https://coh2stats.com/commanders/soviet/7546, read, not cited)."
+        },
+        {
+          "path": "lineage",
+          "note": "Shared with the heavy machine gun teams of the first and third games on the job and name; not checked against their entries."
+        },
+        {
+          "path": "countered_by",
+          "note": "All three entries are reasoned from the narrow arc, the set-up and the limit of the special rounds."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "foot",
+          "wanted": "set-up weapon that must be emplaced before firing",
+          "note": "Setting up runs by itself with no button, so no deploy trait is coded."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "The armour-piercing damage comes from the timed incendiary rounds button, coded as a self-boost."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.m1910-maxim-heavy-machine-gun",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "M1910 Maxim Heavy Machine Gun",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "heavy-machine-gun",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Support Weapon Kampaneya",
+        "basis": "Built at the Support Weapon Kampaneya, a first-tier building, with no other research."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "Manpower only, no fuel, from the unit page: about two fifths of the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.2,
+        "notes": "The crew pushes the gun a little faster than the Conscripts walk. It has to set up before it fires."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six crew with a gun on a wheeled carriage."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "The crew wear no armour and are easier to hit than a rifle squad. The gun cannot be destroyed while someone mans it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as an ordinary rifle squad."
+      },
+      "armament": [
+        {
+          "name": "M1910 Maxim machine gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "suppress"
+          ],
+          "summary": "Water-cooled machine gun on a little carriage that suppresses infantry squads, even clumps of them. It covers a narrow arc, turns quickly inside it and loses to light vehicles."
+        },
+        {
+          "name": "Mosin-Nagant rifles",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Rifles carried by the five men who are not firing the gun."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The team takes orders as one. A gun left behind can be manned by another squad. Since June 2021 it can ride in M5 and M3 half-tracks; the gun cannot fire from inside, though the other crew still shoot."
+      },
+      "abilities": [
+        {
+          "name": "Sustained Fire",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "long",
+          "patterns": [
+            "suppress-with-fire"
+          ],
+          "summary": "For a while, for munitions: longer bursts, shorter pauses and heavier suppression. It opens with a reload and ends if the team is told to move. From the first rank the reloads during it are quicker."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The gun stays behind for another squad to man."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Suppresses and pins whole enemy squads, so it holds lanes and chokepoints."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "On its key it pours on even more suppression when a crowd pushes."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap gun team available from the first tier."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "The narrow arc lets enemies walk out of the fire or round the side."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its bullets cannot get through armour well enough to fight light vehicles."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:raider",
+          "why": "Flankers can walk out of the narrow arc and come at it from the side."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Scout cars and half-tracks beat it even when it is in cover."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Suppresses and then pins soldiers, above all when they come in bunches."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Infantry close by kill what it pins and stop flankers getting behind it."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A half-track can carry the team to a new spot or out of danger, though the gun cannot fire from inside."
+        }
+      ],
+      "memorable": "The old water-cooled gun on little wheels that the Soviet player spams to pin everything in front.",
+      "as_player": "Put it in a house or behind cover facing the likely approach, keep some riflemen close and save the long burst for the moment a crowd walks into your arc. Turn early when you hear them on the side.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M1910_Maxim_Heavy_Machine_Gun",
+          "title": "M1910 Maxim Heavy Machine Gun, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox, weapons, the sustained fire button, tactics and weaknesses.",
+          "supports": [
+            "cost_band",
+            "tier",
+            "body",
+            "armament/0",
+            "armament/1",
+            "mobility/speed",
+            "sensors",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "COH2 Changelog, patch notes thread, page 7 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2019 to 2020 notes improving the gun against groups of massed infantry. The thread copies the official patch notes.",
+          "supports": [
+            "roles/primary",
+            "counters",
+            "strengths",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes: the sustained fire button needs no rank any more, half-tracks can carry the team. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/0",
+            "combos",
+            "crew"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "COH2 Changelog, patch notes thread, page 5 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2016 notes that add the sustained fire button and widen the gun's arc. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/0",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "2013",
+          "note": "Suppression, durability and the small fire arc.",
+          "supports": [
+            "strengths",
+            "weaknesses"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No copy of the game's description names a role. The patch notes, which are official, speak of improving it against massed infantry, which is taken at step 4."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler comes from the key that adds suppression, which slows and pins. The suppression of the gun itself is a trait and gives no role by itself."
+        },
+        {
+          "path": "armament/0/slot",
+          "note": "By head count the rifle is carried by most of the crew. The crewed gun is taken as the main weapon, following the registry's weapon-team rule for the 2006 game."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The gun reloads belts, and the button forces a reload, but no magazine trait is coded."
+        },
+        {
+          "path": "armament/0",
+          "note": "The wiki's talk of a narrow arc and quick setup describes an older version. The 2016 notes widen the arc and slow the setup to the level of other machine guns.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "Target size from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited). That a manned gun cannot be destroyed comes from the June 2015 notes (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited)."
+        },
+        {
+          "path": "lineage",
+          "note": "Shared with the heavy machine gun teams of the first and third games on the job and name; not checked against their entries."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "foot",
+          "wanted": "set-up weapon that must be emplaced before firing",
+          "note": "Setting up runs by itself with no button, so no deploy trait is coded."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.hm-38-120mm-mortar-squad",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "HM-38 120mm Mortar Squad",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "mortar",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in with no production building through the Guard Motor, Shock Army or community Defensive commander. In the first two lists two abilities cost more; in the third it ties for second place, which still counts as early."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, no fuel, from the unit page: just over half the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1.2,
+        "notes": "The crew moves a little faster than the Conscripts. It takes a while to set up and to pack up."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5,
+        "notes": "Five crew around one wheeled heavy mortar. The last man can keep it firing."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "The crew wear no armour and are easier to hit than a rifle squad. The mortar cannot be destroyed while someone mans it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as an ordinary rifle squad, far short of its own reach."
+      },
+      "armament": [
+        {
+          "name": "HM-38 120mm mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range",
+            "friendly-fire"
+          ],
+          "summary": "A heavy mortar with a big blast that kills bunched soldiers and wrecks emplacements and buildings. It barely scratches tanks, cannot hit anything very close and can hurt friends standing near the target. It fires by itself on what the team sees."
+        },
+        {
+          "name": "Mosin-Nagant rifles",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Rifles carried by the rest of the crew, of little use in a fight."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The team takes orders as one. A gun left behind can be manned by another squad. Since June 2021 it can ride in M5 and M3 half-tracks; the mortar cannot fire from inside, though the other crew still shoot."
+      },
+      "abilities": [
+        {
+          "name": "Mortar Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Drops a quick string of heavy shells on a spot, free of charge. It cannot aim very close to the team, and using it makes the smoke barrage wait too."
+        },
+        {
+          "name": "Fire Smoke Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Lays a few smoke shells over an area, free, to block enemy sight and cover an advance. Using it makes the explosive barrage wait too."
+        },
+        {
+          "name": "Delayed Fuse",
+          "kind": "active",
+          "source": "veterancy",
+          "cooldown": "medium",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "From the first rank: for munitions, shells that go off a moment after landing, always piercing vehicles and hitting what they strike harder. Good against strongpoints, poor against soldiers on the move."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The mortar stays behind for another squad to man."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells ground far beyond what the crew can see."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The big blast catches several soldiers at once."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Its barrages pull down emplacements and buildings that lighter mortars only chip."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Can blind enemy gunners and hide friends with smoke."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "damage:explosive",
+          "why": "High explosive and shrapnel barely mark a tank."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "It cannot fire on anything standing close."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "Its wide blast is a danger to friends fighting near the target."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Once the enemy fields tanks it can do little and loses its worth late on."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Reasoned: fast attackers that get inside its minimum reach meet only a few rifles."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its blast is deadly to soldiers who stay in one place."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Effective against static targets: emplacements, buildings and what hides in them."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It can shell machine gun nests in stone buildings that a lighter mortar struggles with."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Reasoned: its reach outruns its own sight, so a hidden spotter lets it use all of it."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A half-track can carry the team to a new spot or out of danger, though the mortar cannot fire from inside."
+        }
+      ],
+      "memorable": "The oversized mortar that flattens a house full of enemies and sometimes your own men with it.",
+      "as_player": "Set up far behind your own line and let scouts find targets. Barrage anything dug in, use smoke to help the push, and move before they come looking. Keep friends out of the blast circle.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/HM-38_120mm_Mortar_Squad",
+          "title": "HM-38 120mm Mortar Squad, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Price, crew, weapons, reach, sight, speed, the buttons, the blast and the weaknesses.",
+          "supports": [
+            "roles/primary",
+            "cost_band",
+            "body",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "tier",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5575",
+          "title": "Guard Motor Coordination Tactics commander, COH2 Stats",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "Game files of 10 September 2021",
+          "note": "Game text of the call-in, naming what the mortar is good against, and the unlock order.",
+          "supports": [
+            "tier",
+            "roles/secondary",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes: delayed fuse rounds replace the flare, the unprompted fire reaches less far, half-tracks can carry the team. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/2",
+            "armament/0",
+            "combos",
+            "crew"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "2013",
+          "note": "Longer reach and power than the light mortar; the last man stays with the gun.",
+          "supports": [
+            "body",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog, patch notes thread, page 6 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2017 notes that take one man from the crew. The thread copies the official patch notes.",
+          "supports": [
+            "body"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Buffer from the smoke button, which hides friends, ranks at step 2 before anti-infantry from the blast and the game text at step 3."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The unit page gives a long reach; the September 2021 notes cut the reach of its unprompted fire. Both still count as off-screen, being long and past its sight. The community spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited) agrees on the longer figure."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "The unit page says the shells barely scratch tanks, so ground vehicles stay listed as hurt a little."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The veterancy guide and older unit text give a flare at the first rank; the June 2021 notes replaced it with delayed fuse rounds, which the unit page also lists.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armour/notes",
+          "note": "Target size from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited). That a manned gun cannot be destroyed comes from the June 2015 notes (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited)."
+        },
+        {
+          "path": "countered_by",
+          "note": "The raider entry is our reasoning from the minimum reach; the tank entry is the unit page's."
+        },
+        {
+          "path": "combos",
+          "note": "The scout entry is reasoned from the reach that outruns the crew's sight."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The patch notes mention an arc for this mortar, which the limited-arc mount of a set-up weapon follows."
+        },
+        {
+          "path": "lineage",
+          "note": "Shared with the mortar teams of the first and third games on the job and name; not checked against their entries."
+        },
+        {
+          "path": "tier",
+          "note": "The places in the Shock Army and Defensive commanders' lists come from their own pages (https://coh2stats.com/commanders/soviet/6119 and https://coh2stats.com/commanders/soviet/7546, read, not cited)."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "foot",
+          "wanted": "set-up weapon that must be emplaced before firing",
+          "note": "Setting up runs by itself with no button, so no deploy trait is coded."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.pm-41-82mm-mortar-squad",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "PM-41 82mm Mortar Squad",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "lineage": "mortar",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "scout",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Support Weapon Kampaneya",
+        "basis": "Built at the Support Weapon Kampaneya, a first-tier building, with no other research."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 240,
+        "basis": "Manpower only, no fuel, from the unit page: a little over a third of the price of a medium tank (the anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "The crew walks at the pace of the Conscripts, the speed reference. It has to set up before it fires."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six crew with one light mortar."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "The crew wear no armour and are easier to hit than a rifle squad. The mortar cannot be destroyed while someone mans it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as an ordinary rifle squad, well short of its own reach."
+      },
+      "armament": [
+        {
+          "name": "PM-41 82mm mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range",
+            "friendly-fire"
+          ],
+          "summary": "A cheap light mortar lobbing shrapnel shells far across the map. It clears defended positions, holds up captures and slowly brings down houses, and it cannot fire close in."
+        },
+        {
+          "name": "Mosin-Nagant rifles",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Rifles carried by the rest of the crew, nearly useless against even weak infantry."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The team takes orders as one. When only one man is left he abandons the mortar and leaves. Since June 2021 it can ride in M5 and M3 half-tracks; the mortar cannot fire from inside, though the other crew still shoot."
+      },
+      "abilities": [
+        {
+          "name": "Mortar Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "Fires a quick burst of explosive shells onto a spot, free of charge. Needs the target to be a little way off."
+        },
+        {
+          "name": "Fire Smoke Barrage",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "summary": "Covers an area with smoke shells, free, hiding friends and blocking enemy sight."
+        },
+        {
+          "name": "Flare",
+          "kind": "active",
+          "source": "innate",
+          "cooldown": "medium",
+          "patterns": [
+            "reveal-area"
+          ],
+          "summary": "Fires a slowly falling parachute flare that shows an area to the team for a while, for munitions. No rank is needed."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The mortar stays behind for another squad to man."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells positions far beyond what the crew can see."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke screens hide friendly pushes and blind enemy guns."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "A flare finds targets for itself and the team."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap indirect fire from the first tier."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Helpless against anything that gets right up to it."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its rifles do almost nothing, so the crew needs to stay well back."
+        },
+        {
+          "ref": "crew:squad",
+          "why": "Unlike the heavy mortar, the last survivor gives up the gun and leaves."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:siege",
+          "why": "German mortar teams fire a little faster and truer and can shoot back at it in a mortar duel."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Reasoned: light shrapnel shells do little to armoured vehicles, which can drive up to the crew."
+        },
+        {
+          "ref": "role:raider",
+          "why": "Reasoned: fast flankers reaching inside its minimum reach meet only nearly useless rifles."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Clears soldiers from defended positions and stops them capturing."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Steady shelling slowly brings down houses and other static positions."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Camouflaged snipers ahead of the line spot for its shells."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its smoke covers friendly infantry moving up under fire."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "A half-track can carry the team to a new spot or out of danger, though the mortar cannot fire from inside."
+        }
+      ],
+      "memorable": "The cheap little mortar that lights up the fog with flares and drops smoke and shells from out of sight.",
+      "as_player": "Stand well behind your line, flare or ask a scout for targets, and keep shelling what has dug in. Drop smoke when your team pushes, and step back the moment anyone rushes you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/PM-41_82mm_Mortar_Squad",
+          "title": "PM-41 82mm Mortar Squad, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Price, crew, weapons, reach, sight, speed, the buttons and what it is used for.",
+          "supports": [
+            "roles/primary",
+            "cost_band",
+            "tier",
+            "body",
+            "mobility/speed",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "countered_by",
+            "combos",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/2574/soviet-unit-guide",
+          "title": "Soviet Unit Guide (coh2.org)",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "version": "2013",
+          "note": "Long indirect fire, clearing positions and the last man leaving.",
+          "supports": [
+            "counters",
+            "weaknesses",
+            "crew",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "COH2 Changelog, patch notes thread, page 6 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2017 notes that give the flare from the start and shorten the smoke reach. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/2",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "COH2 Changelog, patch notes thread, page 8 (coh2.org)",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "2021 notes: smoke reloads apart from the barrage and half-tracks can carry the team. The thread copies the official patch notes.",
+          "supports": [
+            "abilities/1",
+            "combos",
+            "crew"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Scout_Sniper",
+          "title": "Scout Sniper, Company of Heroes Wiki (Fandom)",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Names mortars among the guns a hidden sniper spots for.",
+          "supports": [
+            "combos"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Scout from the flare button and buffer from the smoke button both rank at step 2, in the order of the roles list. Anti-infantry from the shrapnel at step 3 does not fit under the cap."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Friendly fire rests on the heavy mortar's page (https://companyofheroes.fandom.com/wiki/HM-38_120mm_Mortar_Squad, read, not cited), which calls its bigger blast more dangerous to friends than this mortar's."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, read, not cited) agrees with the unit page's long reach. A smoke range cut of 2017 applies to the smoke button."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Target size from the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1867055077, read, not cited). That a manned gun cannot be destroyed comes from the June 2015 notes (https://www.coh2.org/topic/4307/coh2-changelog/page/3, read, not cited)."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The list this unit came from says flares need a rank. The 2017 notes give them from the start, with the first rank only shortening their wait; the faction page still ties them to the rank.",
+          "sources_disagree": true
+        },
+        {
+          "path": "countered_by",
+          "note": "The vehicle and raider entries are our reasoning from the shrapnel shells, the minimum reach and the weak rifles; the mortar duel is on the unit page."
+        },
+        {
+          "path": "lineage",
+          "note": "Shared with the mortar teams of the first and third games on the job and name; not checked against their entries."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The arc tab of the community data spreadsheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315, read, not cited) lets this mortar turn onto targets all round by shifting its base, while the heavy mortar covers only an arc. Limited arc is kept because the word list names heavy weapons that soldiers carry and set up."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit page still has the smoke and the explosive barrage share one wait and gives another number of smoke shells. The February 2021 notes part the two waits and are followed.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-support",
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "foot",
+          "wanted": "set-up weapon that must be emplaced before firing",
+          "note": "Setting up runs by itself with no button, so no deploy trait is coded."
+        }
+      ]
+    }
+  ]
+}

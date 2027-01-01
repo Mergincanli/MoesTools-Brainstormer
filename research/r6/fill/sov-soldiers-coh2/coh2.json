@@ -1,0 +1,2634 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.soviet.conscripts",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Conscripts",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "area-denial",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Regimental Field Headquarters",
+        "basis": "Trained at the Soviet headquarters, the first building, with no tech needed."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 240,
+        "basis": "Bought with manpower alone, a little over a third of the price of an average standard medium tank (the cost anchor)."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [
+          "boost"
+        ],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Walks at the game's reference pace. The Oorah! button gives a short sprint."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six riflemen. The Mobilize Reserves upgrade adds a seventh man and uses up the squad's weapon slot."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour beyond ordinary infantry, and the men are a little easier to hit than most soldiers."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "This squad sets the game's reference sight."
+      },
+      "armament": [
+        {
+          "name": "Mosin-Nagant rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bolt-action rifles carried by the whole squad. Their damage is average and their aim below average, so assault squads must be held at a distance, from behind cover."
+        },
+        {
+          "name": "PPSh-41",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns that take over four of the rifles for stronger fire up close. Since 2021 the package also fills every weapon slot the squad has.",
+          "condition": "Bought on the squad as the Conscript Assault Package, which only some commanders offer.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "conscript-package"
+        },
+        {
+          "name": "PTRS-41",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Three anti-tank rifles that turn the squad into vehicle hunters. They still hurt soldiers, but the squad gives up strength against infantry and garrisons.",
+          "condition": "Bought on the squad as the PTRS package of the Tank Hunter Tactics commander.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "conscript-package"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Oorah!",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "dash"
+          ],
+          "cooldown": "medium",
+          "summary": "A battle cry that speeds the squad up for a short while, to rush into cover, past a machine gun or up to a vehicle. Each use costs munitions."
+        },
+        {
+          "name": "Sandbag Wall",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Builds a line of sandbags that gives heavy cover from one side. It is free, and vehicles or enemy fire can destroy it."
+        },
+        {
+          "name": "Merge",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "reinforce-squad"
+          ],
+          "summary": "Men of this squad join a friendly squad or weapon team that has lost members and use that squad's weapons. They cannot join a Scout Sniper team or a Commissar squad. Free."
+        },
+        {
+          "name": "Trip Wire Flare",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-mines",
+            "reveal-area"
+          ],
+          "cooldown": "medium",
+          "summary": "From the first rank: plants a hidden flare that goes off when an enemy trips it, lights up a wide area for the team and may catch a single man. Costs munitions."
+        },
+        {
+          "name": "Molotov Cocktail",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "leave-hazard-zone",
+            "upgrade-in-field"
+          ],
+          "cooldown": "medium",
+          "summary": "Once the grenade research is bought at the headquarters, the squad throws a fire bottle at a spot. It leaves burning fuel that hurts infantry who stay and drives them out of cover and buildings; the long wind-up gives alert players time to move. Costs munitions."
+        },
+        {
+          "name": "RPG-43 Anti-Tank Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "cooldown": "medium",
+          "summary": "From the same research: a grenade thrown at an enemy vehicle. It damages it and cripples the engine if the hit leaves the vehicle below three quarters of its health. Costs munitions."
+        },
+        {
+          "name": "Hit the Dirt!",
+          "kind": "deploy",
+          "source": "commander-power",
+          "patterns": [
+            "brace",
+            "upgrade-in-field"
+          ],
+          "cooldown": "spam",
+          "summary": "Comes with the submachine gun package. The squad drops prone, takes less damage and cannot be suppressed, but cannot move and aims worse. Free to switch.",
+          "exclusive_group": "conscript-package"
+        },
+        {
+          "name": "Vehicle Detection",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "reveal-area",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the PTRS package in place of the Molotov: for a while enemy vehicles far off show through the fog. Costs munitions.",
+          "exclusive_group": "conscript-package"
+        },
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "commander-power",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the PTRS package: while the squad stays still it is hidden unless enemies come close, and its first shots out of hiding pierce better.",
+          "exclusive_group": "conscript-package"
+        },
+        {
+          "name": "RPG-40 Anti-Tank Grenade Assault",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the PTRS package in place of the RPG-43: every man throws a grenade at one vehicle, so the damage depends on how many are left. The grenades follow the target once thrown and can cripple its engine. Costs munitions.",
+          "exclusive_group": "conscript-package"
+        },
+        {
+          "name": "Infantry Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "With a commander's repair kit the squad mends damaged vehicles, buildings and bridges."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap, large squad that can keep the front busy until help arrives."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Merge keeps other squads and weapon teams at the front, and can ferry men forward from base."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Researched grenades flush soldiers out of cover and buildings and cripple vehicle engines."
+        },
+        {
+          "ref": "pattern:dash",
+          "why": "Oorah! gets them into cover or up to a vehicle in a hurry."
+        },
+        {
+          "ref": "pattern:build-cover",
+          "why": "Free sandbags give them heavy cover wherever they settle."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Their rifles are only average and aim poorly, so better rifle squads beat them in an even fight."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour, and they are easier to hit than most infantry."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The long Molotov wind-up lets a watchful enemy step out of the way."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Stronger rifle squads such as Grenadiers and Volksgrenadiers win an even fight."
+        },
+        {
+          "ref": "unit:coh2.ostheer.grenadiers",
+          "why": "Wins a straight fight against them."
+        },
+        {
+          "ref": "unit:coh2.okw.volksgrenadiers",
+          "why": "Also wins a straight fight against them."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Close-quarter assault squads overrun rifles that let them get near."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns are what they need to sprint past with Oorah!."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The Molotov drives soldiers from cover and houses and speeds up the killing of weapon teams."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Grenades cripple the engine of a damaged vehicle."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Merge refills damaged friendly squads and weapon teams where they stand."
+        }
+      ],
+      "memorable": "The cheap backbone that throws fire bottles and pours its own men into friendly squads.",
+      "as_player": "You are one cheap rifleman in a big squad: hold cover, burn out dug-in enemies and sprint at vehicles with a grenade.\nWhen a friend's squad runs thin, walk over and give them your men.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Conscript_Infantry_Squad",
+          "title": "Conscript Infantry Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the Traits, Production, Abilities and Upgrades sections. Its package and ability list is partly older than the last patches.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "abilities/9",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of August 2017 to May 2019",
+          "note": "A forum thread that copies the official patch notes. The Conscripts entry (flare wait, Oorah! cost) and the Tank Hunter Tactics entry that lists what the PTRS package grants; the Commissar entry says that squad cannot be merged with.",
+          "supports": [
+            "armament/2",
+            "abilities/2",
+            "abilities/3",
+            "abilities/6",
+            "abilities/7",
+            "abilities/8",
+            "abilities/9",
+            "abilities/0",
+            "abilities/4",
+            "armament/1/range"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of February 2021 to June 2022",
+          "note": "A forum thread that copies the official patch notes. The merged grenade research, the fourth submachine gun, the renamed repair kit and anti-tank rifle shots becoming projectiles.",
+          "supports": [
+            "armament/1",
+            "armament/2",
+            "abilities/4",
+            "abilities/5",
+            "abilities/10"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/186229",
+          "title": "Advanced Warfare Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Conscript Assault Package entry and the Conscript Repair Kit entry.",
+          "supports": [
+            "armament/1",
+            "abilities/6",
+            "abilities/10"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "version": "April 2019",
+          "note": "The Soviet infantry entries: sprint, the prone stance and vehicle detection.",
+          "supports": [
+            "abilities/0",
+            "abilities/6",
+            "abilities/7"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No marked copy of the game's own description of this core unit was found, so the official role steps find no job in words. The italic line at the foot of the wiki infobox names no job, so the generalist step gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on counting the sandbag line as a wall. Anti-armour from the grenades and anti-tank rifles misses out only because two places are full."
+        },
+        {
+          "path": "armament",
+          "note": "The Airborne Troops Tactics weapon crate (https://coh2stats.com/commanders/soviet/452461) hands SVT rifles to infantry that pick it up; it is treated as a pickup and left off."
+        },
+        {
+          "path": "armament/1",
+          "note": "The wiki says three rifles are replaced; the later patch notes and the COH2stats text say four.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The reach comes from the community data tab on armour and anti-tank weapons (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511), which puts it a little past the rifle."
+        },
+        {
+          "path": "abilities/4",
+          "note": "The wiki names a separate Molotov research; the patch notes merge it with the anti-tank grenade into one research.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/6/cooldown",
+          "note": "Only the wiki gives a wait, a very short one; the ability guide treats the stance as a plain switch."
+        },
+        {
+          "path": "abilities/10",
+          "note": "Coded as a channel on how repairing works elsewhere in the game; the cited text does not say the squad must hold to the job."
+        },
+        {
+          "path": "abilities",
+          "note": "Patch page 6 let Conscripts build the PMD-6M mine under Tank Hunter Tactics. The later renaming of that ability speaks of engineers only, so no mine is recorded here."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun entry is reasoned from the wiki naming machine guns as something to sprint past."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The band follows the longest reach. The wiki's Shock Troops page (https://companyofheroes.fandom.com/wiki/Shock_Troops) gives a squad armed only with this gun a rifle's reach, and a damage table on https://www.coh2.org/topic/4307/coh2-changelog/page/6 still shows a trace of damage there; the text of that wiki page says the men hold their fire that far out. In practice the gun only matters up close.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/7/patterns",
+          "used": "reveal-area",
+          "wanted": "detect-vehicles",
+          "note": "Shows only vehicles, over a wide reach around the squad, not everything in a chosen spot."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.combat-engineers",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Combat Engineers",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": [
+          "support",
+          "area-denial"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Regimental Field Headquarters",
+        "basis": "Trained at the Soviet headquarters, the first building, with no tech needed."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 170,
+        "basis": "Bought with manpower alone, about a quarter of the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Same walking pace as the Conscripts."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4,
+        "notes": "Four engineers. The Hazard Removal Package swaps one rifle for a mine detector."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry protection with no armour. The third rank removes the extra damage taken while repairing."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary sight. The Hazard Removal Package adds a mine detector that finds enemy mines."
+      },
+      "armament": [
+        {
+          "name": "Mosin-Nagant rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four bolt-action rifles, the same as the Conscripts carry since a patch. With so few men the squad brings little firepower."
+        },
+        {
+          "name": "ROKS-3 flamethrower",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "short",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "One flamethrower that quickly deals with soldiers and sets buildings alight. Once its carrier is the last man left it can blow up and hurt friends nearby.",
+          "condition": "Bought on the squad; one man carries it.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "engineer-kit"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "source": "innate",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "Mends damaged vehicles, buildings and bridges for free. The men put their rifles aside and are exposed while working. The mine detector upgrade makes the work faster."
+        },
+        {
+          "name": "Razor Wire",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-cover"
+          ],
+          "summary": "Free fences of barbed wire that soldiers cannot cross, though most vehicles drive through. Some commanders add tank traps to the same job."
+        },
+        {
+          "name": "TM-35 Mine",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-mines"
+          ],
+          "summary": "Buries a mine that any enemy sets off, soldier or vehicle, and that spares friends. Shelling or mine detectors can clear it. Some commanders add the PMD-6 mine, or a trap on a held point that goes off when an enemy tries to take it. Costs munitions."
+        },
+        {
+          "name": "Demolition Charge",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "The squad plants a big charge at a spot, steps back, and the player sets it off later. It wrecks vehicles, buildings and cover and kills infantry. Enemies close by can see it, and it cannot go near capture points. Costs munitions."
+        },
+        {
+          "name": "Trip Wire Flare",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "lay-mines",
+            "reveal-area"
+          ],
+          "summary": "From the first rank: plants a hidden flare that lights up a wide area when an enemy trips it. Costs munitions."
+        },
+        {
+          "name": "Build structures",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "build-structure"
+          ],
+          "summary": "Raises the Soviet tech buildings, and fuel or munitions caches on held points. One commander adds a repair station that sends out repair crews."
+        },
+        {
+          "name": "Bunker",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "deploy-turret"
+          ],
+          "summary": "With a fortification commander the squad builds a bunker where munitions buy a heavy machine gun."
+        },
+        {
+          "name": "ML-20 or B-4 howitzer",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "produce-unit-in-field"
+          ],
+          "summary": "With the matching commander the squad builds a heavy howitzer that stays on the field until destroyed."
+        },
+        {
+          "name": "Cut Wire",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "summary": "With the Hazard Removal Package the squad cuts down barbed wire, its own or the enemy's. The same kit lets it find and take up enemy mines.",
+          "exclusive_group": "engineer-kit"
+        },
+        {
+          "name": "Airborne Rally Point",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "host-spawn-point",
+            "reinforce-squad"
+          ],
+          "summary": "With Airborne Troops Tactics the squad builds a forward post, at a price in manpower and fuel, where squads on friendly ground can reinforce. It also shows enemies close by and can call a medical drop; once the last tech building stands, squads can retreat to it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Free repairs keep friendly armour and buildings in the fight."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Their mines catch soldiers and vehicles alike."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The demolition charge wrecks vehicles, buildings and cover in one blast."
+        },
+        {
+          "ref": "pattern:build-structure",
+          "why": "They put up the tech buildings and resource caches the army needs."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "With the flamethrower they burn out infantry and buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Four rifles make a weak gun line, weaker than other engineers usually bring."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Few unarmoured men are soon thinned out."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Easy to hurt while they repair, until the third rank."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Full rifle squads outshoot the four engineers."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Shelling can set off their mines and clear a minefield."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "Engineers carrying a mine detector find and take apart their mines."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Vehicles drive straight through their wire."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Mines and charges wreck vehicles that drive onto them or stand still."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Mines kill soldiers and the flamethrower clears them out."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The charge and the flamethrower bring buildings down."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Tanks stay in the fight longer with engineers behind them to repair."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Their wire funnels infantry into ground that machine guns or mortars cover."
+        }
+      ],
+      "memorable": "Four handymen who mend tanks, bury mines and leave a charge for whoever comes too close.",
+      "as_player": "You are the team's tool kit: lay mines and wire where the enemy must pass and keep friendly tanks alive.\nBuy the flamethrower to fight up close; set off your charge when something parks on it.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Combat_Engineers",
+          "title": "Combat Engineers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the Overview, Production, Abilities, Upgrades and Veterancy sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/7",
+            "abilities/8",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of August 2017 to May 2019",
+          "note": "A forum thread that copies the official patch notes. The Demo Charges entry: enemies can spot the charge and it cannot go by capture points. Also two territory traps that engineers plant.",
+          "supports": [
+            "abilities/3",
+            "abilities/2"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog, page 7, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of June 2019 to January 2021",
+          "note": "A forum thread that copies the official patch notes. Engineer rifles matched to the Conscripts', faster repair with the minesweeper, and the Airborne Rally Point entry.",
+          "supports": [
+            "armament/0",
+            "abilities/0",
+            "abilities/9"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of February 2021 to June 2022",
+          "note": "A forum thread that copies the official patch notes. The dearer flare, the bunker added to Advanced Fortifications and the renamed anti-tank fortifications.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "abilities/4",
+            "abilities/6"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/452461",
+          "title": "Airborne Troops Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Airborne Rally Points entry names engineers as builders.",
+          "supports": [
+            "abilities/9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No marked copy of the game's own description of this core unit was found, so the official role steps find no job in words. The squad is brought for building and repair rather than its rifles, so the not-a-fighter step gives engineer."
+        },
+        {
+          "path": "armament/1",
+          "note": "The wiki's headquarters page (https://companyofheroes.fandom.com/wiki/Regimental_Field_Headquarters) and a unit guide (https://www.coh2.org/guides/2574/soviet-unit-guide) present the flamethrower and the Hazard Removal Package as a choice of one, so they share a group. Neither says outright that buying one locks the other."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The wiki speaks of what the upgrade adds against infantry and buildings; this was not read as a label that rules out vehicles."
+        },
+        {
+          "path": "abilities/2",
+          "note": "COH2stats pages of other commanders, such as https://coh2stats.com/commanders/soviet/5576, call the PMD-6 an anti-personnel mine; the latest patch notes call it a light anti-tank mine.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/3",
+          "note": "No wait is coded: the wiki gives a short one, while patch notes on https://www.coh2.org/topic/4307/coh2-changelog/page/2 removed the recharge.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/6",
+          "note": "The bunker could also be read as a plain building; it is coded as a set-down gun because its machine gun is what the enemy meets."
+        },
+        {
+          "path": "abilities/7",
+          "note": "The B-4 builder line comes from the Tank Hunter Tactics page on COH2stats (https://coh2stats.com/commanders/soviet/7545); the ML-20 is on the wiki page."
+        },
+        {
+          "path": "countered_by",
+          "note": "The infantry and vehicle entries are reasoned from the squad's small numbers and from vehicles rolling through wire."
+        },
+        {
+          "path": "armament/1/summary",
+          "note": "The wiki says the flamethrower can blow up, with no limit; a patch on https://www.coh2.org/topic/4307/coh2-changelog/page/3 ruled that out while the carrier has comrades left.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page gives this flamethrower a reach, so the family's usual band is used."
+        },
+        {
+          "path": "armament",
+          "note": "The Airborne Troops Tactics weapon crate (https://coh2stats.com/commanders/soviet/452461) hands SVT rifles to infantry that pick it up, engineers included (https://www.coh2.org/topic/4307/coh2-changelog/page/7); it is treated as a pickup and left off, as on the Conscripts."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The traps on points are the Scorched Earth Policy (https://coh2stats.com/commanders/soviet/5578) and the Booby Trap (https://coh2stats.com/commanders/soviet/7247). They are told here because all mines of a build menu share one entry; each could also stand as a commander button of its own."
+        },
+        {
+          "path": "abilities/5/summary",
+          "note": "The repair station comes from the Soviet Industry Tactics page on COH2stats (https://coh2stats.com/commanders/soviet/7543). It is told here because it is one more building that the squad raises."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/8/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "clear-obstacle",
+          "note": "Cutting down wire or other obstacles has no pattern; only the purchase that unlocks it is linked."
+        },
+        {
+          "path": "abilities/9/patterns",
+          "used": "host-spawn-point",
+          "wanted": "forward-retreat-point",
+          "note": "Retreating squads run back to it and no unit is bought there."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.penal-battalion",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Penal Battalion",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-armour",
+          "support"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Special Rifle Command",
+        "basis": "Trained at the Special Rifle Command, one of the first two tech buildings."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Bought with manpower alone, under half the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six penal soldiers."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Ordinary infantry protection with no armour."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary infantry sight."
+      },
+      "armament": [
+        {
+          "name": "SVT-40",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Semi-automatic rifles for every man, very good at killing infantry at longer reach."
+        },
+        {
+          "name": "PTRS-41",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Three anti-tank rifles, one of them never dropped. They drive off light vehicles and harm some structures, but do far less to medium and heavy tanks, and the squad shoots infantry less well.",
+          "condition": "Bought on the squad as the PTRS upgrade.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "penal-weapons"
+        },
+        {
+          "name": "PPSh-41",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns for all six, which turn the squad into a close fighter.",
+          "condition": "From the Airborne Troops Tactics commander: the squad picks up its weapon crate and swaps its rifles.",
+          "option_group": "penal-weapons"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Satchel Charge",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "cooldown": "medium",
+          "summary": "The squad lobs a satchel onto a chosen point. The heavy blast can wipe out squads and weapon teams, destroy buildings, bridges and lighter vehicles and cripple heavy ones; a charge that hits a vehicle on the way sticks to it and can stall its engine. Costs munitions."
+        },
+        {
+          "name": "Anti-Vehicle Satchel",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "throw-explosive",
+            "upgrade-in-field"
+          ],
+          "cooldown": "medium",
+          "summary": "With the PTRS upgrade: a charge aimed at one vehicle that homes in, sticks and damages the engine. Costs munitions.",
+          "exclusive_group": "penal-weapons"
+        },
+        {
+          "name": "To the Last Man!",
+          "kind": "passive",
+          "source": "veterancy",
+          "patterns": [
+            "rage-when-wounded"
+          ],
+          "summary": "From the first rank, each lost man makes the others aim better, fire faster and get harder to hit."
+        },
+        {
+          "name": "Infantry Repair",
+          "kind": "channel",
+          "source": "commander-power",
+          "patterns": [
+            "repair-allies"
+          ],
+          "summary": "With a commander's repair kit the squad mends damaged vehicles, buildings and bridges."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The anti-tank rifles can drop for others to pick up, apart from one."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Semi-automatic rifles make them strong infantry killers at longer reach, a match for Grenadiers."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The satchel destroys nearly anything it catches standing still."
+        },
+        {
+          "ref": "pattern:rage-when-wounded",
+          "why": "They grow deadlier as men fall, good for slowing a push."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "With anti-tank rifles and the sticking satchel they drive off early light vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour, so enemies who focus fire soon thin the squad."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The satchel flies only a short way, so they must close under fire."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Buying anti-tank rifles costs them firepower against infantry."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:assault",
+          "why": "Submachine gun assault squads that rush them."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns pin them like any rifle squad."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Armour overwhelms them, above all before the upgrade and against heavier tanks after it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Excellent at killing infantry at longer reach."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Their anti-tank rifles handle thinly armoured vehicles well."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Satchels bring down buildings and bridges."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine that damages an engine slows a vehicle enough to land the satchel."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns from the support building cover what the squad's rifles cannot stop."
+        }
+      ],
+      "memorable": "Condemned soldiers who grow more dangerous the fewer of them are left, with a bag of explosives to finish the job.",
+      "as_player": "You are an aggressive rifle squad: shred infantry from a distance, creep close to throw the satchel and fight harder as your men fall.\nBuy anti-tank rifles when enemy vehicles show up.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penal_Battalion",
+          "title": "Penal Battalion, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the Overview, Abilities, Upgrades, Veterancy, Weaknesses and Tips sections. It still shows some older figures.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog, page 5, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of April 2016 to April 2017",
+          "note": "A forum thread that copies the official patch notes. A developer comment that gives their job as anti-infantry. The later Penals entry: flamethrower and sprint removed, anti-tank rifles added, the satchel sticks to vehicles. The flare gives way to the last-man passive.",
+          "supports": [
+            "armament/1",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "roles"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of August 2017 to May 2019",
+          "note": "A forum thread that copies the official patch notes. The Penal Battalions entry: the aimed satchel now needs the anti-tank upgrade.",
+          "supports": [
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of February 2021 to June 2022",
+          "note": "A forum thread that copies the official patch notes. Lower price, a third anti-tank rifle that never drops, and the renamed repair kit that lets Penals repair.",
+          "supports": [
+            "cost_band",
+            "armament/1",
+            "abilities/3",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/452461",
+          "title": "Airborne Troops Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Weapons Crate Drop entry: Penals get submachine guns from it.",
+          "supports": [
+            "armament/2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No marked copy of the game's own description of this core unit was found. A developer comment on patch page 5 gives anti-infantry as their job, and the generalist step takes such a job first. The comment is older than the anti-tank upgrade, but the stock squad still carries only rifles. Without it the step would give assault."
+        },
+        {
+          "path": "cost_band",
+          "note": "The wiki's Weaknesses section and the price tab still give the higher price from before the 2021 patch; the band is the same either way.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "The flamethrower upgrade in the unit list was taken out of multiplayer by a patch and survives only in the campaign, so it is not recorded."
+        },
+        {
+          "path": "armament/1",
+          "note": "The wiki gives two anti-tank rifles; the 2021 patch notes add a third.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2",
+          "note": "A patch on https://www.coh2.org/topic/4307/coh2-changelog/page/7 stopped submachine gun Penals from also buying the anti-tank upgrade, which is why both share a group."
+        },
+        {
+          "path": "abilities",
+          "note": "Patch page 6 let Penals build the PMD-6M mine under Tank Hunter Tactics. The later renaming of that ability speaks of engineers only, so no mine is recorded here."
+        },
+        {
+          "path": "combos",
+          "note": "The mine pairing comes from the wiki's tips; the anti-tank gun pairing from its Weaknesses section."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Support rests only on the repair kit that some commanders bring; the stock squad cannot repair."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The band follows the longest reach. The wiki's Shock Troops page (https://companyofheroes.fandom.com/wiki/Shock_Troops) gives a squad armed only with this gun a rifle's reach, and a damage table on https://www.coh2.org/topic/4307/coh2-changelog/page/6 still shows a trace of damage there; the text of that wiki page says the men hold their fire that far out. In practice the gun only matters up close.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The anti-tank rifles' reach comes from the community data tab on armour and anti-tank weapons (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511), which puts it a little past the rifle."
+        },
+        {
+          "path": "strengths/0",
+          "note": "The wiki is of two minds: its Overview praises their fire at longer reach, while its tips put them at their best at middle distance."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Coded as a channel on how repairing works elsewhere in the game; the cited text does not say the squad must hold to the job."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers"
+    },
+    {
+      "id": "coh2.soviet.shock-troops",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Shock Troops",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through a commander with no tech building. On the commanders that have them they are among the cheaper unlocks, never one of the two dearest."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Bought with manpower alone, a little over half the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six assault soldiers in body armour."
+      },
+      "armour": {
+        "class": "light",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "Light body armour lets them take more punishment than ordinary infantry. Conscripts who merge in keep their own weaker protection."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary infantry sight."
+      },
+      "armament": [
+        {
+          "name": "PPSh-41",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Submachine guns for every man. Nearly useless far off and deadly at point-blank, they hit harder when the squad is moving."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "RG-42 Anti-Personnel Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "cooldown": "medium",
+          "summary": "A grenade thrown at a spot that hurts soldiers over a wide area even in cover, good against garrisons and weapon teams; it also damages buildings. Costs munitions."
+        },
+        {
+          "name": "RGD-1 Smoke Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "cooldown": "medium",
+          "summary": "A thrown smoke cloud that blocks sight for a while, to screen the squad or friends while they move. Costs munitions."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "At arm's length they cut down German infantry almost at once and beat other assault squads one on one."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Body armour lets them soak up more fire than other infantry."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke lets them close in or slip away, and throw grenades from inside it."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The grenade clears garrisons, cover and weapon teams."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Their guns do next to nothing at rifle distance, so they must get close."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Grenadiers or Obersoldaten with an MG42 wear them down while they keep firing from afar."
+        },
+        {
+          "ref": "unit:coh2.ostheer.grenadiers",
+          "why": "Their upgraded machine gun is a serious threat until the Shocks close in."
+        },
+        {
+          "ref": "unit:coh2.okw.obersoldaten",
+          "why": "Their upgraded machine gun is just as dangerous at a distance."
+        },
+        {
+          "ref": "range:>=medium",
+          "why": "Squads that keep their distance are barely touched by the submachine guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Elite at destroying infantry once close."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Win a close fight against other assault squads one on one."
+        },
+        {
+          "ref": "unit:coh2.ostheer.assault-grenadiers",
+          "why": "Beaten one on one up close."
+        },
+        {
+          "ref": "unit:coh2.ostheer.panzergrenadiers",
+          "why": "Beaten one on one up close."
+        },
+        {
+          "ref": "unit:coh2.okw.sturmpioneers",
+          "why": "Beaten one on one up close."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Their smoke screens friendly squads from one side."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Conscripts can merge in to replace losses, at the price of weaker protection."
+        },
+        {
+          "ref": "unit:coh2.soviet.conscripts",
+          "why": "The squad that can merge its men into them."
+        }
+      ],
+      "memorable": "Armoured submachine gunners who walk out of their own smoke and clear a position at arm's length.",
+      "as_player": "You are the breaching squad: pop smoke, walk up under it, toss a grenade into the house and empty your guns point-blank.\nStay off open ground that a machine gun watches from far away.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Shock_Troops",
+          "title": "Shock Troops, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the Traits, Abilities and Veterancy sections.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5579",
+          "title": "Shock Motor Heavy Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Shock Troops entry and the commander's description of them.",
+          "supports": [
+            "tier",
+            "roles"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog, page 5, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of April 2016 to April 2017",
+          "note": "A forum thread that copies the official patch notes. A fix letting the grenade damage buildings and those inside.",
+          "supports": [
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of August 2017 to May 2019",
+          "note": "A forum thread that copies the official patch notes. Flares removed, the grenade can damage houses, price lowered and the grenade waits changed.",
+          "supports": [
+            "cost_band",
+            "abilities/0",
+            "abilities/1",
+            "armament/0/range"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog, page 7, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of June 2019 to January 2021",
+          "note": "A forum thread that copies the official patch notes. A longer shared wait for the frag and smoke grenades.",
+          "supports": [
+            "abilities/0/cooldown",
+            "abilities/1/cooldown"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game text only says they can be deployed, and the commander's description speaks of breaking lines without naming a role, so the generalist step gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer rests on the smoke grenade hiding friendly squads as well as the Shocks."
+        },
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The wiki says the two grenades do not share a wait; later patch notes say they do. The band is the same.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The Fire Superiority button on the wiki belongs to the campaign, and trip flares were removed by a patch, so neither is recorded."
+        },
+        {
+          "path": "countered_by",
+          "note": "The entry about squads keeping their distance is reasoned from the guns' weak long reach."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The band follows the longest reach. The infobox gives this squad a rifle's reach, and a damage table on patch page 6 still shows a trace of damage there; the Traits section says the men hold their fire that far out. In practice the gun only matters up close.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers"
+    },
+    {
+      "id": "coh2.soviet.guards-rifle-infantry",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Guards Rifle Infantry",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through a commander with no tech building. On the commanders that have them they are among the cheaper unlocks, never one of the two dearest."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Bought with manpower alone, a little over half the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [
+          "deploy-anchor"
+        ],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Ordinary infantry pace. The Firing Positions stance, from the first rank, stops the squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six guardsmen: two carry anti-tank rifles and four carry bolt-action rifles."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour, but a little harder to hit than basic infantry, more so with rank."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary infantry sight."
+      },
+      "armament": [
+        {
+          "name": "Mosin-Nagant rifle",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Four bolt-action rifles in the hands of skilled shots."
+        },
+        {
+          "name": "PTRS-41",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Two anti-tank rifles that the squad arrives with, made for vehicles but able to hurt soldiers and buildings too."
+        },
+        {
+          "name": "DP-28",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Two light machine guns that add fire against infantry and a little suppression; their gunners cannot fire on the move.",
+          "condition": "Bought on the squad as the DP light machine gun upgrade.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "RGD-33 Anti-Personnel Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "A grenade thrown at a spot that hurts soldiers over a wide area even in cover. Costs munitions."
+        },
+        {
+          "name": "Button Vehicle",
+          "kind": "channel",
+          "source": "upgrade",
+          "patterns": [
+            "disable-machine",
+            "upgrade-in-field"
+          ],
+          "summary": "With the machine guns: they shoot at one vehicle's vision slits, slowing it to a crawl, blinding it, stopping its machine gun and hampering its main gun. It ends if the squad is told to move and does no damage itself. Costs munitions."
+        },
+        {
+          "name": "Firing Positions",
+          "kind": "deploy",
+          "source": "veterancy",
+          "patterns": [
+            "deploy-siege-mode"
+          ],
+          "cooldown": "medium",
+          "summary": "From the first rank: after a short delay the squad settles in, fires faster and reaches a little farther, but cannot move. Free, with a wait after standing up before it can be used again."
+        }
+      ],
+      "modes": [
+        {
+          "id": "firing-positions",
+          "name": "Firing Positions",
+          "via": "deploy-siege-mode",
+          "summary": "The squad is planted: it fires faster and a little farther and cannot move until it switches back."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "Anti-tank rifles or machine guns lost with fallen men can be bought again."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "They arrive with anti-tank rifles, a threat to vehicles from the start."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Elite riflemen with better marksmanship than ordinary infantry."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "With machine guns they can cripple even heavy tanks so others can kill them."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The grenade clears bunched infantry, cover and weapon teams."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Their machine gunners cannot fire while walking, so a moving fight wastes them."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The hold on a vehicle does no damage; without other anti-tank fire it survives."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour to speak of."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "The anti-tank rifles make little impression on heavy tanks, which only other weapons finish."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Close assault squads rush a squad built around rifles."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Buttoning slows and blinds vehicles, heavy tanks included."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Anti-tank rifles hurt thin-skinned vehicles."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Grenades and machine guns cut down soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Other anti-tank units close in and destroy a buttoned vehicle."
+        }
+      ],
+      "memorable": "Guardsmen who can blind a tank by peppering its vision slits, then leave the kill to a friend.",
+      "as_player": "You bring anti-tank rifles to the infantry fight: buy machine guns, pin a tank's eyes and let a friend finish it.\nDig in with Firing Positions when the enemy has to come to you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Guards_Rifle_Infantry",
+          "title": "Guards Rifle Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox and the Abilities, Upgrades and Veterancy sections; the article is short.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5575",
+          "title": "Guard Motor Coordination Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Guards Rifle Infantry entry.",
+          "supports": [
+            "tier",
+            "roles",
+            "armament/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog, page 5, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of April 2016 to April 2017",
+          "note": "A forum thread that copies the official patch notes. The Guards entry: price raised, anti-tank rifle damage changed and lost gear can be bought again.",
+          "supports": [
+            "cost_band",
+            "armament/1",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog, page 6, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of August 2017 to May 2019",
+          "note": "A forum thread that copies the official patch notes. Better anti-tank rifle damage against infantry, a fix for damage to buildings, and the stance that replaced trip flares.",
+          "supports": [
+            "armament/1",
+            "abilities/2",
+            "mobility/traits",
+            "modes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "version": "April 2019",
+          "note": "The Soviet infantry entries for Button Vehicle and the Firing Positions stance.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "modes"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game text speaks of the anti-tank rifles they bring but names no job, and the main rifle has no bonus, so the generalist step gives assault."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki says the buttoned vehicle cannot fire at all; the ability guide lists a stopped machine gun and slower reloading only.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1/patterns",
+          "note": "The disable pattern is written for electric effects; it is linked as the nearest match for a held attack that cripples one vehicle."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The stance is coded as a mode because it takes a moment to set up."
+        },
+        {
+          "path": "armament/1",
+          "note": "The anti-tank rifles' reach comes from the community data tab (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511). That their shots are projectiles comes from a 2021 patch on https://www.coh2.org/topic/4307/coh2-changelog/page/8."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned: rifles that barely harm heavy armour, and a rifle squad that can be rushed."
+        },
+        {
+          "path": "counters",
+          "note": "The light vehicle entry is reasoned from the weapon being an anti-tank rifle."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "disable-machine",
+          "wanted": "cripple-vehicle",
+          "note": "A held stream of small-arms fire that slows and blinds a vehicle rather than stopping it with electricity."
+        }
+      ]
+    },
+    {
+      "id": "coh2.soviet.assault-guards-infantry",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Assault Guards Infantry",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through the Lend Lease or Anti-Infantry commander with no tech building, and on both it is one of the cheaper unlocks."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Bought with manpower alone, just over half the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six guardsmen."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour, but a little harder to hit than basic infantry. From the first rank they heal out of combat."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary infantry sight."
+      },
+      "armament": [
+        {
+          "name": "SVT-40",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Semi-automatic rifles for every man."
+        },
+        {
+          "name": "Thompson submachine gun",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Three Lend-Lease submachine guns that strengthen the squad's fire.",
+          "condition": "Bought on the squad; choosing them rules out the bazookas.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "assault-guards-weapons"
+        },
+        {
+          "name": "M9 Bazooka",
+          "slot": "acquired",
+          "family": "rockets",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle"
+          ],
+          "summary": "Two bazookas of a stronger elite version, for hunting vehicles. They can be fired at soldiers but do little to them.",
+          "condition": "Bought on the squad; choosing them rules out the submachine guns.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "assault-guards-weapons"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "Assault Grenade Volley",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "Every member throws a grenade at once, much like the volley of German Assault Grenadiers. Costs munitions."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Every man has a semi-automatic rifle and the squad is harder to hit than basic infantry."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A whole squad's grenades land at once."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Can turn to submachine guns or to bazookas as the battle asks."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "The elite bazookas make them vehicle hunters."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour at all."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The two packages exclude each other, so one squad cannot be at its best against both soldiers and tanks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Without the bazookas nothing they carry is made for fighting tanks."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine guns pin a squad that has to walk up to its targets."
+        },
+        {
+          "ref": "role:assault",
+          "why": "A close assault squad can rush the rifles before the squad has bought submachine guns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rifles and volley clear soldiers, and one commander brings them as part of an anti-infantry kit."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Bazooka squads go after vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Conscripts can merge into them to replace losses."
+        },
+        {
+          "ref": "unit:coh2.soviet.conscripts",
+          "why": "The squad whose men can refill them."
+        }
+      ],
+      "memorable": "Soviet elites with American kit: a whole-squad grenade volley and a choice of Thompsons or bazookas.",
+      "as_player": "You are a flexible elite squad: open with a grenade volley, then take submachine guns to storm or bazookas to hunt tanks.\nYou only get one of the two, so read what the enemy brings.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Assault_Guards_Infantry",
+          "title": "Assault Guards Infantry, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, ability and upgrade lists and the veterancy table.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of February 2021 to June 2022",
+          "note": "A forum thread that copies the official patch notes. The Assault Guards entry of the 2021 commander update (cheaper, on their own, two upgrade paths) and a fix about Conscripts merging into them.",
+          "supports": [
+            "cost_band",
+            "body",
+            "armour",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/5926",
+          "title": "Anti-Infantry Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Assault Guards entry and the commander's description.",
+          "supports": [
+            "tier",
+            "roles",
+            "armament/1",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/258974",
+          "title": "Lend Lease Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The second commander that brings them.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Armour and anti-tank weapon tab, community CoH2 data spreadsheet",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Filled before 26 February 2021",
+          "note": "The list headed as anti-tank weapons includes both M9 bazooka versions.",
+          "supports": [
+            "armament/2/can_target",
+            "armament/2/range",
+            "counters/1"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game text speaks of them supporting against many foes and carrying Lend-Lease weapons, which names no role that the stock squad can fill."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The wiki names the RG-42 as the volley grenade; the patch notes name the RGD-33.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "The wiki also lists a passive that makes their bazookas work better; it only changes numbers and is not recorded."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No page gives the submachine gun a reach, so the family's usual band is used."
+        },
+        {
+          "path": "armament/2/can_target",
+          "note": "The data tab files the bazooka as an anti-tank weapon. Soldiers are listed too because a patch on https://www.coh2.org/topic/4307/coh2-changelog/page/5 cut the bazooka's damage to them without ending it. No page read says it hurts buildings."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun and assault squad entries are reasoned from this being an unarmoured rifle squad."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers"
+    },
+    {
+      "id": "coh2.soviet.guards-airborne-troops",
+      "game": "coh2",
+      "faction": "soviet",
+      "name": "Guards Airborne Troops",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "disabler"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Called in through the Airborne Troops or Terror commander with no tech building; an early unlock on both."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Bought with manpower alone, a little over half the price of an average standard medium tank."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Ordinary infantry pace."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 6,
+        "notes": "Six airborne soldiers. They come in from beyond the map edge, or from a neutral building, never by parachute. Upgrades can be bought away from base, even in enemy ground."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": [
+          "flat-pool"
+        ],
+        "notes": "No armour, but a little harder to hit than basic infantry. From the second rank they heal out of combat."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Ordinary infantry sight."
+      },
+      "armament": [
+        {
+          "name": "SVT-40",
+          "slot": "primary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Semi-automatic rifles for every man."
+        },
+        {
+          "name": "DP-28",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Three light machine guns for stronger fire at longer reach. A patch made them drop much less often.",
+          "condition": "Bought on the squad; rules out the submachine gun package.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "airborne-weapons"
+        },
+        {
+          "name": "PPSh-41",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Every rifle swapped for a submachine gun, turning the squad into close-range ambushers.",
+          "condition": "Bought on the squad for free; rules out the machine guns.",
+          "patterns": [
+            "upgrade-in-field"
+          ],
+          "option_group": "airborne-weapons"
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "The members move and take orders as one squad."
+      },
+      "abilities": [
+        {
+          "name": "RGD-33 Anti-Personnel Grenade",
+          "kind": "active",
+          "source": "innate",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "summary": "A grenade thrown at a spot. It is not ready the moment the squad arrives. Costs munitions."
+        },
+        {
+          "name": "IL-2 Suppression Strafe",
+          "kind": "active",
+          "source": "veterancy",
+          "patterns": [
+            "bombard-area"
+          ],
+          "summary": "From the first rank: calls a plane to strafe a spot close to the squad. It does little damage but pins most soldiers caught in it. Costs munitions."
+        },
+        {
+          "name": "Smoke Grenade",
+          "kind": "active",
+          "source": "upgrade",
+          "patterns": [
+            "lay-smoke",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the submachine guns: a thrown smoke cloud that blocks sight.",
+          "exclusive_group": "airborne-weapons"
+        },
+        {
+          "name": "Fire Superiority",
+          "kind": "channel",
+          "source": "upgrade",
+          "patterns": [
+            "suppress-with-fire",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the submachine guns: long, inaccurate bursts that suppress the enemy it is turned on. It ends if the squad is told to move. Costs munitions.",
+          "exclusive_group": "airborne-weapons"
+        },
+        {
+          "name": "Camouflage",
+          "kind": "passive",
+          "source": "upgrade",
+          "patterns": [
+            "cloak",
+            "upgrade-in-field"
+          ],
+          "summary": "Comes with the submachine guns: the squad hides while standing still and hits harder straight out of hiding.",
+          "exclusive_group": "airborne-weapons"
+        },
+        {
+          "name": "Airborne Rally Point",
+          "kind": "active",
+          "source": "commander-power",
+          "patterns": [
+            "host-spawn-point",
+            "reinforce-squad"
+          ],
+          "summary": "With Airborne Troops Tactics the squad builds a forward post, at a price in manpower and fuel, where squads on friendly ground can reinforce. It also shows enemies close by and can call a medical drop; once the last tech building stands, squads can retreat to it."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "respawn"
+        ],
+        "basis": "proposal",
+        "notes": "The machine guns can drop for others to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "From the first rank they call a strafe that pins soldiers."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "With submachine guns they lie in ambush and strike from hiding."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Three light machine guns make a strong squad at longer reach."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "One squad type can be set up for long or for close fighting."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No armour."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The two packages exclude each other, so one squad cannot be set up for both jobs."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Nothing they carry is made for fighting tanks."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine gun that sees them first pins them before they close in."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Rifles, grenade and strafe are all aimed at soldiers."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank units cover the vehicles this squad cannot stop."
+        }
+      ],
+      "memorable": "Airborne veterans who step out of a house behind the line and call their own strafing run.",
+      "as_player": "You are a flanking elite: appear from a building, take machine guns to hold ground or submachine guns to ambush.\nCall the plane to pin a crowd, then finish it.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Guards_Airborne",
+          "title": "Guards Airborne, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Infobox, ability and upgrade lists, the note on how they arrive and the veterancy table.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/soviet/452461",
+          "title": "Airborne Troops Tactics, Soviet commander page, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "version": "Game files of 10 September 2021",
+          "note": "Prints the game's own ability text. The Airborne Guards Troops and Airborne Rally Points entries.",
+          "supports": [
+            "tier",
+            "roles",
+            "abilities/5",
+            "strengths"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog, page 7, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of June 2019 to January 2021",
+          "note": "A forum thread that copies the official patch notes. The Airborne entries: arrival from buildings, upgrades anywhere, the strafe, both upgrade routes, the rally point, lower price and rarer machine gun drops.",
+          "supports": [
+            "body",
+            "cost_band",
+            "armament/1",
+            "armament/2",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/5",
+            "on_death",
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog, page 8, COH2.ORG forum",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "version": "Patches of February 2021 to June 2022",
+          "note": "A forum thread that copies the official patch notes. The submachine gun package becomes an ambush set with camouflage, and the old assault button is removed.",
+          "supports": [
+            "armament/2",
+            "abilities/3",
+            "abilities/4"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The COH2 Ability Guide Mark 2.0, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "version": "April 2019",
+          "note": "The Fire Superiority entry: the ability stops when the squad is moved.",
+          "supports": [
+            "abilities/3"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The game text says they earlier slipped in by airdrop and can now be called up, which names no job; the generalist step gives assault."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on the suppressing burst of the submachine gun package. The rally point would also give engineer, which misses out for lack of room."
+        },
+        {
+          "path": "tier",
+          "note": "The second commander that brings them is Terror Tactics (https://coh2stats.com/commanders/soviet/5925)."
+        },
+        {
+          "path": "abilities",
+          "note": "Arriving out of a neutral building is part of the call-in, not a button, so it has no entry."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The strafe shares a waiting time with other strikes of its kind; no page gives its length."
+        },
+        {
+          "path": "countered_by",
+          "note": "The machine gun entry is reasoned from the squad being unarmoured infantry."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: an anti-tank escort covers the squad's lack of anti-tank weapons."
+        },
+        {
+          "path": "armament/2/range",
+          "note": "The band follows the longest reach. The wiki's Shock Troops page (https://companyofheroes.fandom.com/wiki/Shock_Troops) gives a squad armed only with this gun a rifle's reach, and a damage table on https://www.coh2.org/topic/4307/coh2-changelog/page/6 still shows a trace of damage there; the text of that wiki page says the men hold their fire that far out. In practice the gun only matters up close.",
+          "sources_disagree": true
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent sov-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities",
+          "used": "none",
+          "wanted": "emerge-from-building",
+          "note": "The squad can be called in straight out of a neutral building near the front."
+        },
+        {
+          "path": "abilities/5/patterns",
+          "used": "host-spawn-point",
+          "wanted": "forward-retreat-point",
+          "note": "Retreating squads run back to it and no unit is bought there."
+        }
+      ]
+    }
+  ]
+}

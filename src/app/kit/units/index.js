@@ -1,9 +1,11 @@
 // Units with a model of their own, by their id in the library: one file for each game or faction. Each model stays close to the real unit:
 // its outline, its main parts and its colours. It is drawn anew with our own pen, never copied piece by piece. docs/drawing-kit.md tells how.
 // A file comes in when the first unit of it is pictured, so the app does not wait for all of them.
+import { FAMILIES } from './ww2/index.js'
 
-/** By the start of an id: a file, or a few. */
+/** By the start of an id: a file, or a few. The real things of World War II go by family: ww2/<family>/<variant>. */
 const FILES = {
+  ...Object.fromEntries(Object.entries(FAMILIES).map(([f, get]) => [`ww2/${f}/`, () => get().then(m => ({ models: Object.fromEntries(Object.entries(m.models).filter(([, x]) => x.family === f).map(([id, x]) => [`ww2/${f}/${id}`, x])) }))])),
   'cnc-td.': () => import('./cnc-td.js'),
   'cnc3.': () => import('./cnc3.js'),
   'cnc4.': () => import('./cnc4.js'),

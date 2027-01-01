@@ -1,0 +1,2727 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.okw.panzer-ii-luchs-light-tank",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Panzer II \"Luchs\" Light Tank",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Mechanized Regiment Headquarters",
+        "basis": "Ordered from the Mechanized Regiment truck headquarters, which needs no earlier building, so it can arrive early."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 445,
+        "basis": "Manpower plus three times fuel at the last prices found: about two thirds of the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.23,
+        "notes": "A little quicker than the Panzer IV, the standard tank. A light tank that does not crush."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A small turreted light tank; our size list counts tanks of every weight as large."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Thin armour: the rear plate is about two thirds of the front one."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "proposal",
+        "notes": "A 2021 patch widened its circle for finding hidden enemies, so it is a detector. The same patch also made a hidden Luchs harder to notice."
+      },
+      "armament": [
+        {
+          "name": "2 cm autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A rapid-firing light cannon for soldiers and light vehicles; it struggles to get through tank armour. Each shell also hurts what stands right beside the hit. At close range it ignores the protection of cover.",
+          "patterns": []
+        },
+        {
+          "name": "7.92 mm MG34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A machine gun beside the cannon that adds fire against soldiers.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives and fires both guns, which turn together."
+      },
+      "abilities": [
+        {
+          "name": "Cautious Movement",
+          "kind": "toggle",
+          "summary": "Unlocked at rank 1. A free switch: the vehicle camouflages itself and creeps at about half speed, and while hidden it takes no damage from fired shots. Enemies close by can still spot it.",
+          "patterns": [
+            "cloak"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Suppressive Fire",
+          "kind": "active",
+          "cooldown": "long",
+          "summary": "Unlocked at rank 5. For a short time and a munitions price the guns pin enemy squads; the cannon does about half its damage while this runs, followed by a long wait.",
+          "patterns": [
+            "suppress-with-fire"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Shreds squads and runs down those that retreat."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to chase squads and to get back where it is needed."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Finds hidden enemies from further off than most units."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Loses to medium tanks and to most other light tanks in a straight fight."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "The small shells rarely get through armour, even on light tanks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and anti-tank infantry wreck it quickly, and snares leave it easy prey."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Medium tanks and most light tanks beat it head on."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its fast guns clear squads and finish off retreating ones."
+        },
+        {
+          "ref": "armour-class:light",
+          "why": "Scout cars and other light vehicles also fall to its quick cannon."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "unit:coh2.okw.kuebelwagen",
+          "why": "The Luchs clears an area and the Kubelwagen, a light car that can capture, takes it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons cover it against light tanks and anything bigger."
+        }
+      ],
+      "memorable": "A nippy early light tank that mows down squads and later serves as eyes that uncover hidden enemies.",
+      "as_player": "You rush soldiers, chase the ones that run and scout ahead, hiding once it has a rank. Keep away from anti-tank weapons and bigger tanks.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West unit guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos"
+          ],
+          "note": "The quoted first line under a unit is the game's own description; its prices are old and are not used."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_II_%22Luchs%22_Light_Tank",
+          "title": "Panzer II \"Luchs\" Light Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "Company of Heroes 2 veterancy guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities"
+          ],
+          "note": "Last edited in May 2021."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "sensors/traits",
+            "sensors/notes",
+            "armament/1",
+            "abilities"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities/1"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "Price from patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5, which lowered both resources; the wiki page of the tank and the price tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354 give the same figures."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511; the class rests on the kind of vehicle, a light tank."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What Suppressive Fire does and its wait come from patch page 5, page 8 adds the machine gun, and the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes it too. Ignoring cover at close range is from page 5 as well."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its row for the machine gun mounted on the Luchs reaches as far as the standard rifle."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the armour tab's gun list https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast figures in patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5 and the blast tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, which cover only a very small area; no page calls it tiny."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and the missing crush come from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, which is not cited here and was filled before the February 2021 patch."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The slow creep and the protection from fired shots while hidden come from the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, which is not cited here; the toggle and the rank are in the cited pages."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.jagdpanzer-iv",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Jagdpanzer IV",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Built from the Schwerer Panzer Headquarters once the Panzer Authorization upgrade has been bought."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 805,
+        "basis": "Manpower plus three times fuel: about a quarter above the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.83,
+        "notes": "Somewhat slower than the Panzer IV and turns slowly, with no turret to make up for it. Runs over infantry. It can reverse away from threats without turning its front."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A low tank destroyer with the gun fixed in the front of the hull."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Very thick in front; the rear is only about a third as strong."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "Its view is aimed forward, so it sees little to the sides."
+      },
+      "armament": [
+        {
+          "name": "75 mm L/70 gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A long high-velocity gun that fires only toward the front, made to kill vehicles and to break defences and buildings. It does poorly against soldiers, as its blast barely reaches past the hit itself. From rank 5 the first shot out of hiding hits harder.",
+          "patterns": []
+        },
+        {
+          "name": "MG42",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A machine gun for soldiers that get close; it does next to nothing to armour.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver moves and aims the main gun by turning the hull; a gunner works the machine gun."
+      },
+      "abilities": [
+        {
+          "name": "Cautious Movement",
+          "kind": "toggle",
+          "summary": "Unlocked at rank 1. A free switch: the vehicle camouflages itself and creeps at about half speed, and while hidden it takes no damage from fired shots. Enemies close by can still spot it.",
+          "patterns": [
+            "cloak"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "HEAT Shells",
+          "kind": "active",
+          "summary": "With the Elite Armored commander the crew pays munitions to load armour-piercing shaped-charge rounds for a short time, hitting harder and getting through armour more often.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A hard-hitting long gun that handles every kind of vehicle."
+        },
+        {
+          "ref": "range:long",
+          "why": "Fires from well beyond the reach of rifles and most tank guns."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A thick front plate shrugs off many frontal hits."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:body-aim",
+          "why": "No turret: only a narrow arc ahead is covered without turning."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Flanking fire meets a far thinner rear."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its main gun does little to soldiers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry that slip round its blind sides hit the weak plates."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Squads that close in are hard to kill and can get behind it."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast attackers can get round before the hull turns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Destroys tanks and lighter vehicles at long reach."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The game text rates it effective against defences and structures."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Spotters let it shoot at full reach despite its narrow view."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Anti-infantry squads keep soldiers off its flanks."
+        }
+      ],
+      "memorable": "The turretless long-gun hunter that dominates a lane from far off and is helpless once someone gets behind it.",
+      "as_player": "You sit back facing the lane, let others spot, and kill tanks; reverse early when something gets to your side. A teammate can work the machine gun against soldiers.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "armament/0",
+            "sensors/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West unit guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "counters"
+          ],
+          "note": "The quoted first line under a unit is the game's own description; its prices are old and are not used."
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "CoH2 ability guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities"
+          ],
+          "note": "Dated April 2019; later patches change some costs."
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/257800",
+          "title": "Elite Armored commander, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1"
+          ],
+          "note": "Prints the game's own ability text, extracted in September 2021."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 game data community spreadsheet, speed tab",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "mobility"
+          ],
+          "note": "Filled before the February 2021 patch."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier/basis",
+          "note": "The Panzer Authorization requirement is on patch page 7 https://www.coh2.org/topic/4307/coh2-changelog/page/7."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "Price from the price tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354; no later note changes it."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the armour tab's gun list https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "armament/1",
+          "note": "The machine gun rests on one row of the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited. The row names this vehicle and gives the reach, but not where the gun sits; no page offers it as an upgrade, so it is taken as stock."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511 lists a HEAT round for this gun, which ties the commander button to this vehicle; the ability guide gives what the rounds do."
+        },
+        {
+          "path": "countered_by",
+          "note": "The flanking entries are reasoned from the narrow forward view, the thin rear and the slow hull turn the pages describe."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-infantry partner follows the guide, which pairs it with infantry-killing support and spotters."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the machine gun alone, by the rule for small arms. The unit guide says in its own words that the vehicle does poorly against soldiers, so the role is weak in play."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, which is not cited; it gives this gun a blast, though a tiny fraction of a step wide, and no page calls it tiny."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The rank that brings the button, and the stronger first shot from rank 5, are in the bonus tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800, which is not cited; page 6 https://www.coh2.org/topic/4307/coh2-changelog/page/6 says how close an enemy must come to see it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.flammpanzer-38-t-hetzer",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Flammpanzer 38(t) 'Hetzer'",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Needs the Firestorm (Feuersturm) commander and the Schwerer Panzer Headquarters. Since February 2021 it no longer needs Panzer Authorization."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 570,
+        "basis": "Manpower plus three times fuel: a little under the mean of the four standard medium tanks, just inside the low band."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.83,
+        "notes": "Somewhat slower than the Panzer IV and poor at manoeuvring, which hurts on tight maps. Runs over infantry."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A small tank destroyer hull with its main gun replaced by a flame projector."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Armour and health about like a medium tank; the rear is a little under half as strong as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No special sensor; a high rank widens its view."
+      },
+      "armament": [
+        {
+          "name": "Koebe flamethrower",
+          "slot": "primary",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A flame stream fired from the hull front in bursts of a few seconds, reaching about as far as a rifle. Burns soldiers and fortifications; it cannot hurt vehicles.",
+          "patterns": []
+        },
+        {
+          "name": "MG34 on the roof",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry"
+          ],
+          "traits": [],
+          "condition": "Bought as an upgrade on the vehicle.",
+          "summary": "An extra machine gun on the roof for more killing power against soldiers.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The driver aims the flame by turning the hull; the roof gun is an optional extra."
+      },
+      "abilities": [
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "summary": "A free switch that stops the vehicle turning by itself to face enemies; it can still shoot.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Its flame burns through squads."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "The flame also works well on fortifications."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:body-aim",
+          "why": "The fixed front mount and clumsy turning make close fights awkward for it."
+        },
+        {
+          "ref": "range:medium",
+          "why": "It must close to about rifle reach to burn anything."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "The flame does nothing to vehicles."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons ward it off easily; before it gains a rank it is a larger target."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Burns squads and clears them from strong points."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Effective against fortifications."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "An anti-tank escort covers the vehicles it cannot touch."
+        }
+      ],
+      "memorable": "A squat flame-thrower on tracks that clears dug-in squads and cannot scratch a tank.",
+      "as_player": "You roll up to soldiers and strong points and burn them; stay behind cover from tanks and keep anti-tank friends close.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "armament",
+            "strengths",
+            "counters"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/guides/19068/oberkommando-west-commanders",
+          "title": "Oberkommando West commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier/basis",
+            "armament/0",
+            "strengths",
+            "counters",
+            "memorable"
+          ],
+          "note": "The quoted lines under an ability are the game's own text; the guide's prices are old and are not used."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "armament/0/range",
+            "weaknesses",
+            "mobility/notes"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0/can_target",
+            "countered_by/0"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles are left out because a note on patch page 7 says the Hetzer cannot harm them; the game text praises it only against infantry and buildings."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No page read says the stream burns over time or hurts an area, so no trait is set."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The handbrake change is on patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5; no later note was found that removes it."
+        },
+        {
+          "path": "armament/1",
+          "note": "Only the army page names the upgrade; no page gives its price or says whether later patches kept it. The small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, not cited, names it as an MG34 on a pintle with a reach a little over the rifle."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The closing line of the game's own description, as the commander guide prints it, rates the vehicle against infantry and buildings. That guide is not on our list of copies of the game text, and the 2021 commander text only says what is left gets cleared."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from the flame doing nothing to vehicles."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing come from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, which is not cited here and was filled before the February 2021 patch."
+        },
+        {
+          "path": "tier/basis",
+          "note": "That Panzer Authorization is no longer needed is on patch page 8 https://www.coh2.org/topic/4307/coh2-changelog/page/8, which is not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "The anti-tank entry is reasoned from the vehicle doing nothing to armour and having to come close; patch page 8 https://www.coh2.org/topic/4307/coh2-changelog/page/8, not cited, also made it an easier target for anti-tank weapons."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The flame tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=518369360, not cited, gives the same reach as patch page 6: that of the standard rifle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "none",
+          "note": "An order to stop automatic hull turning, shared with transports and a few other vehicles; it may be game-wide, so the merge should decide.",
+          "wanted": "a hold-facing order"
+        }
+      ],
+      "atypical": [
+        {
+          "path": "body/plan",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "The gun that an upgrade adds stands on a roof pintle, while the flamethrower is fixed in the hull."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.command-panther",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Command Panther",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "scout",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Needs the Special Operations commander and an operational Schwerer Panzer Headquarters upgraded with Panzer Authorization."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1120,
+        "basis": "Manpower plus three times fuel: about one and seven tenths of the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.2,
+        "notes": "A touch quicker than the Panzer IV. Runs over infantry. A rank brings a paid burst of speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A medium-to-heavy tank with a turret and a hull machine gun."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Strong front, weak rear: about a third as thick."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Since September 2019 it sees like a recon vehicle, a good deal further than rifle infantry. It is not listed as a detector."
+      },
+      "armament": [
+        {
+          "name": "7.5 cm KwK 42 L/70",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A long, fast tank gun, strong against vehicles and weaker against soldiers, with a small blast round the hit.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, beside the gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A turret machine gun for soldiers.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, hull",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A machine gun in the front of the hull that only covers the front.",
+          "patterns": []
+        },
+        {
+          "name": "Pintle MG42",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "low-air"
+          ],
+          "traits": [],
+          "condition": "Bought as an upgrade on the tank.",
+          "summary": "A roof machine gun with its own gunner, which makes the tank somewhat better against soldiers and can fire at aircraft.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver moves and fires the main gun with its turret machine gun; a gunner works the hull machine gun, which waits for a teammate."
+      },
+      "abilities": [
+        {
+          "name": "Command Panther Leadership",
+          "kind": "passive",
+          "summary": "An aura round the tank for the player's own vehicles nearby: they see further, drive faster and pick up speed quicker. Ranks add better aim, reload and reach, and the last one helps infantry too.",
+          "patterns": [
+            "rally-allies"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Mark Target",
+          "kind": "active",
+          "summary": "For munitions, tags an enemy vehicle for a short while: the whole team hits it harder and more often, and it stays visible even in the fog.",
+          "patterns": [
+            "mark-target"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Artillery Flares",
+          "kind": "active",
+          "summary": "For munitions, fires flares that light up a distant area, reaching a little further than the tank sees. Added in June 2021.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Combat Blitz",
+          "kind": "active",
+          "summary": "Unlocked at rank 1. For a short time and a munitions price the tank moves and fires faster, aims better and is harder to hit; most of the bonus applies only while driving.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew. After one heavy tank of this side is lost, all of them wait a while before a new one can be called."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Its long gun is good against every kind of armoured vehicle."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Makes nearby friendly vehicles see further and drive faster."
+        },
+        {
+          "ref": "pattern:mark-target",
+          "why": "A marked tank dies much faster under team fire."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Good eyes and flares find the enemy for the team."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "The gun is weak against soldiers compared with other tanks."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Side and rear shots get through far more easily."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and anti-tank infantry hit its weaker sides and rear."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quick attackers reach the thin rear while the turret turns."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its gun and marks are dangerous to tanks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Friendly vehicles near it gain sight and speed and finish marked targets."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Friends that kill soldiers cover its weak side."
+        }
+      ],
+      "memorable": "The commander tank: a Panther that paints targets, lights up the map and makes nearby armour better.",
+      "as_player": "You drive behind the line, keep vehicles in your aura, mark the biggest threat and drop flares; a teammate can work the hull gun.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/19068/oberkommando-west-commanders",
+          "title": "Oberkommando West commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier/basis",
+            "armament/0",
+            "armament/3",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "memorable"
+          ],
+          "note": "The quoted lines under an ability are the game's own text; the guide's prices are old and are not used."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "weaknesses",
+            "counters",
+            "abilities/0"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "sensors",
+            "tier",
+            "abilities/0"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/2",
+            "on_death/notes"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "Company of Heroes 2 veterancy guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/3",
+            "abilities/0"
+          ],
+          "note": "Last edited in May 2021."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament",
+          "note": "The gun model and two machine guns come from the Panther page https://companyofheroes.fandom.com/wiki/Panther_PzKpfw_V_Medium_Tank, the standard Panther of this army."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5 calls the button Mark Target and says it follows the target through the fog; the commander guide and the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 call it Coordinated Fire. No later note was found that removes it."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on two pages that are not cited: patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5, which cut the blast damage of the main gun, and the blast tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570, whose Panther row gives a blast a fraction of a step wide."
+        },
+        {
+          "path": "abilities/0",
+          "note": "Aura figures and range are in the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0. The commander guide says it serves only the player's own units; patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5 took parts of it from teammates."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "availability",
+          "note": "No page gives it a cap of its own. Patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5 shut it out of the field while a King Tiger stands, and no later note lifts that."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout rests on the flares and the mark, buffer on the aura that every copy has."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the thin rear and the Panther page calling that tank weak to anti-tank infantry."
+        },
+        {
+          "path": "combos",
+          "note": "The anti-infantry partner is reasoned from the gun being weaker against soldiers."
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The army page says the aura speeds up the fire of nearby units from the start; the veterancy guide and the ability guide give reload only at a later rank.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "armament/3",
+          "note": "The commander guide gives this tank the roof gun. What it fires at is taken from the upgrade on the standard Panther, https://companyofheroes.fandom.com/wiki/Panther_PzKpfw_V_Medium_Tank; the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913 gives both copies the same figures. Neither page is cited."
+        },
+        {
+          "path": "roles/primary",
+          "note": "Two copies of the game's text differ: the commander guide prints the full description, which praises the gun against armoured vehicles and adds the aura, while https://coh2stats.com/commanders/wgerman/186417 has one line of 2021 about the aura alone. The full text decides; on the short one alone the job would be buffer."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach of both MG34s rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its rows for a turret and a hull MG34 reach as far as the standard rifle."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The veterancy guide gives the button and its rank. What it does is from two pages not cited here: the official King Tiger profile in the Steam news feed https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=231430&count=1000&maxlength=0&format=json and the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.command-tiger",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Command Tiger",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Needs the Grand Offensive commander and an operational Schwerer Panzer Headquarters, with Panzer Authorization, which the September 2019 notes ask of every heavy tank call-in."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1320,
+        "basis": "Manpower plus three times fuel: about twice the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.73,
+        "notes": "Clearly slower than the Panzer IV but a little nimbler than the King Tiger. Runs over infantry. A rank brings a paid burst of speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A heavy tank with a turret and a hull machine gun."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Thick plate; the rear is a little under half as strong as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sensor is named. A 2020 note took its artillery-calling upgrade away."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A powerful heavy tank gun whose shells hurt a group round the hit; it can take on any enemy.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, beside the gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A turret machine gun for soldiers.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, hull",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A front hull machine gun.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver moves and fires the main gun and its turret machine gun; a gunner works the hull gun."
+      },
+      "abilities": [
+        {
+          "name": "Command Tiger",
+          "kind": "active",
+          "summary": "Unlocked at rank 1. For munitions, nearby friendly vehicles reload faster and are harder to hit for a while; since June 2021 the tank itself loses nothing while it runs, and rank 2 widens it and adds accuracy.",
+          "patterns": [
+            "rally-allies"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Combat Blitz",
+          "kind": "active",
+          "summary": "Unlocked at rank 4. For a short time and a munitions price the tank moves and fires faster, aims better and is harder to hit; most of the bonus applies only while driving.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew. After one heavy tank of this side is lost, all of them wait a while before a new one can be called."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick armour and a large health pool keep it in the fight."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its big gun deals with every kind of target."
+        },
+        {
+          "ref": "pattern:rally-allies",
+          "why": "Its command call sharpens nearby friendly vehicles."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:very-high",
+          "why": "Very dear: losing it sets the side back badly."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Flankers get through the weaker rear."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Massed anti-tank weapons bring it down."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "The big gun beats other tanks."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The blast round its shells thins out squads."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Friendly vehicles near it reload faster and dodge more when the call is on."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry cover keeps anti-tank squads off its flanks."
+        }
+      ],
+      "memorable": "The limited command version of the Tiger, a fighting heavy that can rally the armour around it.",
+      "as_player": "You lead the push with the big gun and call the boost when your vehicles are close; a teammate can take the hull gun.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/452452",
+          "title": "Grand Offensive commander, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier",
+            "armament/0",
+            "memorable",
+            "strengths"
+          ],
+          "note": "Prints the game's own ability text, extracted in September 2021."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0",
+            "strengths",
+            "mobility/notes",
+            "weaknesses"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier",
+            "abilities",
+            "armament/0/traits"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0",
+            "on_death/notes"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/guides/29892/the-company-of-heroes-2-veterancy-guide",
+          "title": "Company of Heroes 2 veterancy guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities"
+          ],
+          "note": "Last edited in May 2021."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "availability",
+          "note": "The June 2015 limit of one on patch page 3 https://www.coh2.org/topic/4307/coh2-changelog/page/3 names the Tiger, and the wiki page of the King Tiger https://companyofheroes.fandom.com/wiki/Tiger_B_'K%C3%B6nigstiger' bars a Tiger beside it; no page read names the Command Tiger itself. The 2021 commander text calls it simply a Tiger."
+        },
+        {
+          "path": "armament/1",
+          "note": "The two machine guns come from the Tiger page https://companyofheroes.fandom.com/wiki/Tiger_PzKpfw_VI, the Ostheer version, which the army page says this tank matches."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the armour tab's gun list https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, on the row it calls Tiger Ace for this army."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325, on the same row."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511, on the same row."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The army page says the command abilities cost some fighting power, which was true until the June 2021 notes. The ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 gives the length of the call.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer is left off because the rallying call needs a rank. Anti-armour is left off: no page about this unit says its gun is built for armour or rates it strong against tanks."
+        },
+        {
+          "path": "countered_by",
+          "note": "Weakness to massed anti-tank weapons is the game text for the Ostheer Tiger on https://companyofheroes.fandom.com/wiki/Tiger_PzKpfw_VI, carried over to this version."
+        },
+        {
+          "path": "combos",
+          "note": "The infantry cover is reasoned from the thinner rear."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "tier/basis",
+          "note": "The June 2019 note and the 2021 commander text name only the headquarters; the upgrade comes from the general September 2019 rule on patch page 7."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach of both MG34s rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its rows for a turret and a hull MG34 reach as far as the standard rifle."
+        },
+        {
+          "path": "armament/0/damage",
+          "note": "Armour-piercing is the usual damage of a cannon. The game's text on the Ostheer Tiger, https://companyofheroes.fandom.com/wiki/Tiger_PzKpfw_VI, says this gun breaks the armour of any tank; its blast could also be read as explosive."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What the burst does is from two pages not cited here: the official King Tiger profile in the Steam news feed https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=231430&count=1000&maxlength=0&format=json and the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.sturmtiger",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Sturmtiger",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Needs the Elite Armored commander and the Schwerer Panzer Headquarters with Panzer Authorization."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1125,
+        "basis": "Manpower plus three times fuel after the September 2021 price rise: about one and seven tenths of the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.57,
+        "notes": "About three quarters of the Panzer IV pace, and much slower while the crew reloads. Runs over infantry."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A boxy heavy assault gun on a Tiger chassis with the launcher in the front plate."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Very tough; the rear is about half as strong as the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sensor."
+      },
+      "armament": [
+        {
+          "name": "38 cm rocket launcher",
+          "slot": "primary",
+          "family": "rockets",
+          "damage": "explosive",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "stun",
+            "suppress",
+            "friendly-fire"
+          ],
+          "summary": "Fires one huge rocket that blasts a wide area, pins soldiers, stuns vehicles and destroys ordinary map buildings, then needs a long reload. It cannot be aimed at a spot close by, can hit its own side and does not open fire by itself.",
+          "patterns": []
+        },
+        {
+          "name": "Hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A front machine gun that since late 2018 no longer picks targets on its own.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver aims the rocket by turning the hull; a gunner handles the front machine gun."
+      },
+      "abilities": [
+        {
+          "name": "NahVW Grenade",
+          "kind": "active",
+          "summary": "Unlocked at rank 1. Switches on a close-defence launcher that lobs grenades at nearby enemies by itself for a while.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Emergency Repairs",
+          "kind": "active",
+          "summary": "With the Elite Armored commander the crew pays munitions to mend a good part of the damage and clear broken parts over several seconds, unable to move or shoot meanwhile. It cannot be used while reloading.",
+          "patterns": [
+            "heal-self"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "summary": "A free switch that stops the vehicle turning by itself to face enemies; it can still shoot.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew. It cannot be abandoned while it reloads. After one heavy tank of this side is lost, all of them wait a while before a new one can be called."
+      },
+      "strengths": [
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One hit can wipe out bunched squads and weapon teams."
+        },
+        {
+          "ref": "weapon-trait:suppress",
+          "why": "Survivors near the blast are pinned for a while."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Hard to kill from the front."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:rockets",
+          "why": "One shot and then a long, slow reload."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Its reach is only about a rifle, so it must get close."
+        },
+        {
+          "ref": "weapon-trait:friendly-fire",
+          "why": "The blast hurts friends that stand in it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank fire catches it while it creeps through a reload."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast units can close in or flank between shots."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The rocket is built to punish packed squads."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Flattens ambient buildings and strong points."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A hit stuns vehicles and can cripple even heavy tanks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "An escort protects it during the reload."
+        },
+        {
+          "ref": "role:assault",
+          "why": "Front-line friends finish the pinned survivors."
+        }
+      ],
+      "memorable": "One enormous rocket that can change a fight, followed by a very long reload.",
+      "as_player": "You creep up, fire your single shot into the thickest part of the enemy, then back off slowly behind friends while reloading.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/257800",
+          "title": "Elite Armored commander, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0",
+            "counters",
+            "abilities/1",
+            "memorable"
+          ],
+          "note": "Prints the game's own ability text, extracted in September 2021."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "weaknesses",
+            "armament/0",
+            "counters"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0/traits",
+            "armament/1",
+            "mobility/notes",
+            "strengths",
+            "cost_band",
+            "availability",
+            "abilities/1"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "armament/0/range",
+            "cost_band",
+            "on_death/notes",
+            "abilities/1"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/2"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0",
+          "note": "Not opening fire by itself is stated in a 2015 note on patch page 3 https://www.coh2.org/topic/4307/coh2-changelog/page/3; no later note says it changed."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Suppression comes from the blast itself and is set because the notes make it part of how the rocket punishes squads. A minimum range in the explosives tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=258896154, not cited, had no room left and is in the summary."
+        },
+        {
+          "path": "abilities/0",
+          "note": "The rank is in the bonus tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800 and the throw in the explosives tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=258896154; patch page 7 https://www.coh2.org/topic/4307/coh2-changelog/page/7 turned the grenade into a timed automatic attack. None of the three is cited."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The handbrake change is on patch page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5; no later note was found that removes it."
+        },
+        {
+          "path": "tier/basis",
+          "note": "The Panzer Authorization requirement is on patch page 7 https://www.coh2.org/topic/4307/coh2-changelog/page/7."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "availability",
+          "note": "The limit of one comes from patch page 3 https://www.coh2.org/topic/4307/coh2-changelog/page/3. Until April 2020 it also shut out the King Tiger, see page 7 https://www.coh2.org/topic/4307/coh2-changelog/page/7."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The 2021 commander text calls it an assault vehicle against massed forces and buildings, which names no role of ours. An older copy of the game's text in the commander guide https://www.coh2.org/guides/19068/oberkommando-west-commanders rates it against all vehicles, but the rocket's explosive damage bars anti-armour."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the slow reload and short reach."
+        },
+        {
+          "path": "combos",
+          "note": "Both partners are reasoned from the reload and the pinning blast."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its row for the hull MG42 of this vehicle reaches as far as the standard rifle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "note": "The game text praises it against buildings, but its rocket is a medium-range direct shot, so it cannot claim the siege role.",
+          "wanted": "siege"
+        },
+        {
+          "path": "abilities/0/patterns",
+          "used": "throw-explosive",
+          "note": "The grenade launcher runs by itself for a while instead of one throw.",
+          "wanted": "a timed extra weapon"
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "note": "An order to stop automatic hull turning, shared with transports and a few other vehicles; it may be game-wide, so the merge should decide.",
+          "wanted": "a hold-facing order"
+        },
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "anti-armour",
+          "note": "The closing line of the game's text, as an OKW commander guide prints it, rates it against all vehicles, but its rocket is explosive, so it fails what the role needs."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.tiger-b-koenigstiger",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Tiger B 'Königstiger'",
+      "lineage": "king-tiger",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-armour",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "No commander needed: all three OKW truck headquarters must have been set up once, and Panzer Authorization bought at the Schwerer Panzer Headquarters."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1530,
+        "basis": "Manpower plus three times fuel: about two and a third of the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.27,
+        "notes": "About three fifths of the Panzer IV pace, with a slow turn. Runs over infantry. A high rank adds a paid burst of speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "A very heavy turreted tank with a hull machine gun."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "The strongest front of any OKW turreted tank; the rear is about two fifths as strong."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "A rank-gained stance adds sight; the stock tank has no sensor."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm KwK 43 L/71",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A long, hard-hitting gun that beats tanks head on and whose blast forces squads off. Its reach is a little more than most tank guns.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, beside the gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A turret machine gun for soldiers.",
+          "patterns": []
+        },
+        {
+          "name": "MG34, hull",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A front hull machine gun.",
+          "patterns": []
+        },
+        {
+          "name": "Pintle MG42",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "low-air"
+          ],
+          "traits": [],
+          "condition": "Bought as an upgrade for munitions; it cannot be had together with the Panzer Commander.",
+          "option_group": "roof-upgrade",
+          "summary": "A roof machine gun with its own gunner for soldiers and aircraft.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver drives and fires the main gun and its turret machine gun; a gunner works the hull gun."
+      },
+      "abilities": [
+        {
+          "name": "Spearhead",
+          "kind": "toggle",
+          "summary": "Unlocked at rank 1. A free stance for head-on attacks: the turret is held to the front quarter but swings faster, sight grows, speed drops and the hull guns pin a little.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Combat Blitz",
+          "kind": "active",
+          "summary": "Unlocked at rank 5. For a short time and a munitions price the tank moves and fires faster, aims better and is harder to hit; most of the bonus applies only while driving.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "HEAT Shells",
+          "kind": "active",
+          "summary": "With the Elite Armored commander the crew pays munitions to load armour-piercing shaped-charge rounds for a short time, hitting harder and getting through armour more often.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Panzer Commander",
+          "kind": "active",
+          "summary": "With the Elite Armored commander a commander can be bought for the tank: it sees further, aims a little better and can call a coordinated artillery strike for munitions.",
+          "patterns": [
+            "bombard-area",
+            "upgrade-in-field"
+          ],
+          "exclusive_group": "roof-upgrade",
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew. An abandoned King Tiger should be destroyed before the enemy takes it. After a heavy of this side is lost, they all wait a while before a new one can be called."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Sloped, thick armour and huge health soak up frontal fire."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Wins against enemy tanks that fight it head on."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Big blasts and machine guns push squads back."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "Slow, so it is easy to circle and hard to pull back."
+        },
+        {
+          "ref": "mount:slow-turret",
+          "why": "The turret turns slowly and flankers can get behind it."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "The rear is much weaker than the front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Massed anti-tank guns and infantry bring it down."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Several medium tanks can circle it and hit its back."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Beats any one enemy tank in a duel."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its shells and guns are effective against squads."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers beside it keep flankers off."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Sturmpioneers keep it in the fight with repairs."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Smaller tanks guard its sides."
+        }
+      ],
+      "memorable": "The one-of-a-kind giant every OKW player can reach: crawls forward and nothing wants to face it.",
+      "as_player": "You advance with friends around you, keeping the front to the enemy; a second player can work the hull gun.",
+      "sources": [
+        {
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=231430&count=1000&maxlength=0&format=json",
+          "title": "Unit profile: Tiger B 'Königstiger' (Relic, June 2014), Steam news feed",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "armament",
+            "abilities/0",
+            "abilities/1",
+            "strengths",
+            "weaknesses",
+            "countered_by"
+          ],
+          "note": "Search the feed for Unit Profile. It is a copy of the maker profile."
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West unit guide, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles",
+            "weaknesses",
+            "armour/notes",
+            "tier/basis"
+          ],
+          "note": "The quoted first line under a unit is the game's own description; its prices are old and are not used."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tiger_B_'K%C3%B6nigstiger'",
+          "title": "Tiger B 'Königstiger', Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier/basis",
+            "availability",
+            "armament",
+            "abilities/2",
+            "abilities/3",
+            "counters",
+            "combos",
+            "countered_by",
+            "on_death/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "abilities/0",
+            "armament/0/traits",
+            "tier/basis"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/1",
+            "armament/3",
+            "on_death/notes"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/3/can_target",
+          "note": "The profile says the roof gun also serves against aircraft; which air height that covers is not stated, so only low air is listed."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from the armour tab's gun list https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "abilities/3",
+          "note": "What the commander upgrade does is on patch page 6 https://www.coh2.org/topic/4307/coh2-changelog/page/6 and the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0; the commander page https://coh2stats.com/commanders/wgerman/257800 names the King Tiger."
+        },
+        {
+          "path": "availability",
+          "note": "Patch page 4 https://www.coh2.org/topic/4307/coh2-changelog/page/4 limited it to one and shut out the Jagdtiger; page 5 https://www.coh2.org/topic/4307/coh2-changelog/page/5 shut out the Command Panther, and no later note lifts either. The April 2020 notes let it stand with a Sturmtiger. The wiki's army page https://companyofheroes.fandom.com/wiki/Oberkommando_West, not cited, also allows only one."
+        },
+        {
+          "path": "tier/basis",
+          "note": "The unit profile says it comes from the Schwerer Panzer Headquarters, an older rule; page 4 https://www.coh2.org/topic/4307/coh2-changelog/page/4 moved it to a call-in."
+        },
+        {
+          "path": "lineage",
+          "note": "Linked to the King Tiger of the first Company of Heroes, whose wiki page is https://companyofheroes.fandom.com/wiki/King_Tiger."
+        },
+        {
+          "path": "combos",
+          "note": "The infantry and small-tank escort follows the wiki strategy text."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach of the machine guns rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its rows for a turret and a hull MG34 and for the roof MG42 of this tank reach as far as the standard rifle."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "overclock-self",
+          "note": "A stance that trades turret arc and speed for sight and pinning hull guns; no pattern is a frontal attack stance.",
+          "wanted": "a front-facing attack stance"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    },
+    {
+      "id": "coh2.okw.jagdtiger",
+      "game": "coh2",
+      "faction": "okw",
+      "name": "Jagdtiger",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "siege",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Schwerer Panzer Headquarters",
+        "basis": "Needs the Breakthrough commander and the Schwerer Panzer Headquarters with Panzer Authorization."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1455,
+        "basis": "Manpower plus three times fuel: a bit over twice the mean of the four standard medium tanks."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.0,
+        "notes": "Less than half the Panzer IV pace and very slow to turn. Runs over infantry. An engine upgrade raises its pace only out of combat."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A huge boxy tank destroyer with the gun in a fixed front casemate."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "The thickest front of any OKW vehicle; the rear is only about a quarter as strong."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sensor."
+      },
+      "armament": [
+        {
+          "name": "12.8 cm PaK 44",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A giant anti-tank gun with immense reach and damage against vehicles. It turns only a few degrees off the nose, and the shell also hurts what stands right beside the hit.",
+          "patterns": []
+        },
+        {
+          "name": "Hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A front machine gun for soldiers that get close.",
+          "patterns": []
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver aims the main gun by turning the hull; a gunner works the front machine gun."
+      },
+      "abilities": [
+        {
+          "name": "12.8 cm Supporting Fire",
+          "kind": "active",
+          "summary": "For munitions, lobs a short barrage of high-explosive shells at a chosen area further than the gun aims directly, without catching on the ground in between; a rank adds shells.",
+          "patterns": [
+            "bombard-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "APCBC-HE Shells",
+          "kind": "active",
+          "summary": "For munitions, loads heavy shells for a while that pass straight through buildings and other objects, at the cost of a slower reload.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "The wreck stays and squads can salvage it. A badly damaged vehicle may also be left standing for either side to crew. After one heavy of this side is lost, they all wait a while before a new one can be called."
+      },
+      "strengths": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Kills any tank, and from further off than most can reply."
+        },
+        {
+          "ref": "range:long",
+          "why": "Outranges nearly every other direct-fire gun."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Its front plate is extremely hard to get through."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:body-aim",
+          "why": "Only a narrow arc ahead: it must turn the whole hull."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Very slow to turn and retreat, so flankers catch it."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "The back is far weaker than the front."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast units get behind it before the hull swings round."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank squads and guns on its flanks or rear hurt it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Pierces enemy armour from immense range."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Can take out buildings from far off."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Spotters let it use its reach."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Friends stop squads from reaching its sides."
+        }
+      ],
+      "memorable": "The heaviest tank hunter: shells through buildings, a barrage on call, and almost no way to hurt it from the front.",
+      "as_player": "You hold a long lane facing the enemy, use the piercing shells and the barrage, and rely on friends to guard your flanks.",
+      "sources": [
+        {
+          "url": "https://coh2stats.com/commanders/wgerman/186419",
+          "title": "Breakthrough commander, COH2stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "armament/0",
+            "tier",
+            "counters"
+          ],
+          "note": "Prints the game's own ability text, extracted in September 2021."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Oberkommando_West",
+          "title": "Oberkommando West, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "armament/0",
+            "abilities/1",
+            "strengths",
+            "counters",
+            "memorable"
+          ],
+          "note": "Unit list entries on the army page."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "tier/basis",
+            "armour",
+            "armament/0/range",
+            "armament/0/traits",
+            "armament/1",
+            "mobility/notes"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, COH2.ORG",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "supports": [
+            "abilities/0"
+          ],
+          "note": "Forum thread that copies the official patch notes."
+        },
+        {
+          "url": "https://www.coh2.org/guides/19068/oberkommando-west-commanders",
+          "title": "Oberkommando West commanders, COH2.ORG",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "supports": [
+            "roles/primary",
+            "tier/basis",
+            "armament/0",
+            "abilities/1",
+            "mobility/notes",
+            "strengths",
+            "weaknesses",
+            "counters"
+          ],
+          "note": "The quoted lines under an ability are the game's own text; the guide's prices are old and are not used."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "The April 2020 notes on patch page 7 set the fuel price. The manpower is from page 3 https://www.coh2.org/topic/4307/coh2-changelog/page/3, and the wiki page of the King Tiger https://companyofheroes.fandom.com/wiki/Tiger_B_'K%C3%B6nigstiger' gives both tanks the same; neither is cited."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "Reach from patch page 7 https://www.coh2.org/topic/4307/coh2-changelog/page/7 and the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "A note gives the gun a blast radius, though a very small one in figures; no page calls it tiny."
+        },
+        {
+          "path": "mobility/speed_raw",
+          "note": "Speed and crushing from the speed tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325."
+        },
+        {
+          "path": "armour/notes",
+          "note": "Front and rear values from the armour tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511."
+        },
+        {
+          "path": "availability",
+          "note": "Limit of one from patch page 3 https://www.coh2.org/topic/4307/coh2-changelog/page/3; page 4 https://www.coh2.org/topic/4307/coh2-changelog/page/4 says it cannot be fielded together with a King Tiger, and no later note lifts that. The wiki's army page says the same."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Siege rests on the supporting barrage button. It costs munitions for each use, and it is open whether that counts as a strike bought each time."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Recorded as a timed boost; it could also be read as a change of ammunition. The slower reload is from the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0, which is not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from the narrow gun arc, slow turning and thin rear."
+        },
+        {
+          "path": "combos",
+          "note": "Both partners are reasoned from the long reach and the weak flanks."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No page read gives this unit a sight figure or grade, so the band is our proposal."
+        },
+        {
+          "path": "on_death",
+          "note": "Leaving a salvageable wreck is a game-wide rule for vehicles; the salvage entry of the ability guide https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0 describes breaking up wrecks."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach rests on the small-arms tab https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913, which is not cited: its row for the hull MG34 of this vehicle reaches as far as the standard rifle. Two more rows name a rear MG42; no page read mentions it, so it is not recorded."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "overclock-self",
+          "note": "The shells let shots pass through buildings; no pattern covers shooting through cover.",
+          "wanted": "shoot through cover"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent okw-tanks"
+    }
+  ]
+}

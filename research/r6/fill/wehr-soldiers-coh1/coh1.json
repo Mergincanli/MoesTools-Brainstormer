@@ -1,0 +1,1882 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.wehrmacht.pioneer-squad",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Pioneer Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "engineer",
+        "secondary": ["support", "area-denial"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Reich Headquarters",
+        "basis": "Trained at the headquarters from the first minute with no escalation phase, and the side starts with one squad."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 120,
+        "basis": "A small manpower price with no fuel, far under the edge of the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Keeps the pace of the reference rifle squad."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 2
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic infantry type. It takes a little more damage for each other Pioneer squad close by, and more while repairing. Bought ranks later give it the elite type and more health, which changes neither class nor model here."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units. The bought mine detector finds mines from further out."
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "short",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "MP 40",
+          "slot": "primary",
+          "summary": "Two submachine guns firing bursts. Weak and wild except at point-blank distance, and all the squad has as bought."
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "damage": "fire",
+          "family": "flamethrower",
+          "range": "short",
+          "can_target": ["infantry", "structure"],
+          "name": "Flammenwerfer 42",
+          "slot": "acquired",
+          "traits": ["splash", "damage-over-time"],
+          "summary": "Jets of burning fuel with a pause between them. It ruins buildings and burns soldiers inside them or behind cover, where it hits harder than in the open.",
+          "condition": "Bought upgrade: one man trades his submachine gun for a flamethrower. The squad must stand on friendly ground, and the price comes from the team's munitions.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Two men moved by one order; each has health of his own, so the first death halves the squad."
+      },
+      "abilities": [
+        {
+          "name": "Construct base buildings",
+          "kind": "active",
+          "summary": "Build menu for the production and research buildings of the home base, and for the Observation Post that holds a point and raises its income. Paid from the team's stock; Pioneers build faster than other squads.",
+          "patterns": ["build-structure"],
+          "source": "innate"
+        },
+        {
+          "name": "Construct field defences",
+          "kind": "active",
+          "summary": "Sandbags, barbed wire, tank traps and a bunker that squads can man. The line pieces are free; the bunker costs manpower and can later be given a machine gun, an aid post or a repair crew.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        },
+        {
+          "name": "Lay mines",
+          "kind": "active",
+          "summary": "Plants hidden mines, each paid from the team's munitions. One suppresses soldiers who step on it and usually cripples a vehicle's drive.",
+          "patterns": ["lay-mines"],
+          "source": "innate"
+        },
+        {
+          "name": "88mm Flak 36",
+          "kind": "active",
+          "summary": "With the final unlock on one branch of the Defensive Doctrine, the squad can build a fixed heavy gun, used above all against tanks. It never moves and costs the team manpower and fuel.",
+          "patterns": ["deploy-turret"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Repair",
+          "kind": "channel",
+          "summary": "Mends vehicles and friendly buildings for as long as the work goes on, at a small running cost in manpower. The men cannot fight and take extra damage meanwhile.",
+          "patterns": ["repair-allies"],
+          "source": "innate"
+        },
+        {
+          "name": "Salvage Wrecks",
+          "kind": "channel",
+          "summary": "Strips a destroyed vehicle for munitions that go to the team, bit by bit until the wreck is used up. Free, with the same exposure as repairing.",
+          "patterns": ["gather-resources"],
+          "source": "innate"
+        },
+        {
+          "name": "Barbed Wire Cutters",
+          "kind": "active",
+          "summary": "Cuts through a wire obstacle at once, free of charge, and so opens a way for infantry.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "Frankfurt 42 Mine Detector",
+          "kind": "passive",
+          "summary": "Bought with munitions on the squad: one man carries a detector that finds mines from further out, and the squad walks up to the ones it has found and disarms them. It fights worse with the tool.",
+          "patterns": ["upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Battlefield Repair",
+          "kind": "channel",
+          "summary": "The third bought rank replaces the repair button with a safer one: the same mending, but the working men take much less extra damage.",
+          "patterns": ["repair-allies", "earn-veterancy"],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:engineer",
+          "why": "Puts up every base structure and the field defences, faster than the side's other squads."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap to buy and one comes free, so construction starts at once."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Keeps friendly armour running close to the front."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "With the bought flamethrower it becomes a very cheap close fighter against garrisons and buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:squad",
+          "why": "Only two men: losing one halves what it does and leaves the other exposed."
+        },
+        {
+          "ref": "range:short",
+          "why": "The submachine guns only bite very close, so a lone squad is nearly defenceless."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "No protection at all, and men busy building or repairing are picked off easily."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper wipes out this tiny squad in very little time."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Almost any fighting squad overruns it when nothing supports it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "With the flamethrower it is well suited to burning down what the enemy has built."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The flamethrower kills soldiers holding buildings and cover, which give them no shelter from it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A vehicle that drives over its mines is usually stopped or badly slowed."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Walking behind tanks and half-tracks, it mends them so they stay in the fight."
+        },
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Riding in a 251 half-track, it keeps that vehicle able to shoot."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.sdkfz-251-halftrack",
+          "why": "Riding in a 251 half-track, it keeps that vehicle able to shoot."
+        }
+      ],
+      "memorable": "A two-man building crew that raises the whole base, then turns into a flame team for one cheap upgrade.",
+      "as_player": "You are a cheap two-man builder: raise structures, wire, bunkers and mines, mend friendly tanks and strip wrecks. Buy the flamethrower to hunt garrisons, and keep a fighting squad between you and open ground.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 20",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 20; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament/0", "armament/1", "abilities/4", "abilities/6"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Pioneer_Squad",
+          "title": "Pioneer Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mines",
+          "title": "Mines, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/2", "abilities/7", "counters"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Defensive_Doctrine",
+          "title": "Defensive Doctrine, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1/traits",
+          "note": "The pages give no word such as area damage for this stream; splash rests on the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons), which says the jet burns whatever its fuel touches and can set nearby things alight."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        },
+        {
+          "path": "abilities/1",
+          "note": "What can be bought on a finished bunker is taken from the Bunker page (https://companyofheroes.fandom.com/wiki/Bunker)."
+        },
+        {
+          "path": "counters",
+          "note": "The vehicle entry is reasoned from the Mines page: a set-off mine usually damages the engine or tracks."
+        },
+        {
+          "path": "abilities/7",
+          "note": "The Mines page has detector squads disarm what they find by themselves; the Engineer Squad page (https://companyofheroes.fandom.com/wiki/Engineer_Squad) says engineers can defuse found mines even without the tool, so only the finding may come with the upgrade."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "lineage": "pioneer",
+      "fit_notes": [
+        {
+          "path": "abilities/6/patterns",
+          "used": "none",
+          "wanted": "cut through obstacles",
+          "note": "No pattern covers removing enemy wire on a button."
+        },
+        {
+          "path": "abilities/7/patterns",
+          "used": "upgrade-in-field",
+          "wanted": "clear mines",
+          "note": "No pattern covers detecting and disarming enemy mines; upgrade-in-field only says it is bought."
+        }
+      ]
+    },
+    {
+      "id": "coh1.wehrmacht.volksgrenadier-squad",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Volksgrenadier Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Wehrmacht Quarters",
+        "basis": "Trained at the Wehrmacht Quarters, which needs no escalation phase."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "Manpower only, under the edge of the low band; replacing a lost man is cheap too."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 5
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic infantry type, with less health per man than the faction's other squads. Bought ranks cut damage taken a little and add health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "The second bought rank sees further."
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "Karabiner 98k and MP44",
+          "slot": "primary",
+          "summary": "Four bolt-action rifles and one assault rifle fired shot by shot. They hold their own in long exchanges, though these rifles are weaker than those of other German troops."
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "MP 40",
+          "slot": "acquired",
+          "summary": "Turns the squad into close assault troops: much stronger up close and weaker far off, with a slightly shorter reach than the rifle. Very inaccurate on the move.",
+          "condition": "Bought upgrade after the Skirmish Phase research, on friendly ground, paid in munitions: all five men swap their guns for submachine guns.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Five men moved by one order, each with health of his own."
+      },
+      "abilities": [
+        {
+          "name": "Fire Panzerfaust",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "After the Skirmish Phase research: one man closes to about rifle distance and fires a one-shot rocket at a chosen vehicle. It does not miss and gets through any armour, yet a single hit rarely kills a tank. Each shot draws on the team's munitions.",
+          "patterns": ["fire-power-shot", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Assault",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the first assault unlock of the Blitzkrieg Doctrine: the squad shakes off suppression and hurls a stream of grenades that stun enemy soldiers. Costs munitions; five men make a thick volley.",
+          "patterns": ["heal-self", "throw-explosive"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Barbed wire and sandbags",
+          "kind": "active",
+          "summary": "A free build menu: wire that stops soldiers from passing and sandbag lines that give heavy cover to whoever crouches behind them.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "crew:squad",
+          "why": "Five men make a large squad that can take losses and man abandoned guns."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap to buy and refill, so it is easy to spend on holding and capturing ground."
+        },
+        {
+          "ref": "range:medium",
+          "why": "In a long exchange it tends to get the better of an unsupported Rifleman squad."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "The Panzerfaust lets a basic squad hurt armour without giving up any of its guns."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Frail, quickly pinned men who stop being much use on their own as the match goes on."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Its guns barely matter to vehicles, so it has to spend munitions to answer them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Riflemen with automatic rifles and British infantry sections beat it in a straight fight."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine-gun fire pins these poorly trained men sooner than it pins better squads."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Panzerfaust hits wear down vehicles, and two squads firing together can destroy a light tank."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "With submachine guns and the grenade volley it can rush a sniper down."
+        },
+        {
+          "ref": "role:engineer",
+          "why": "It can harass engineer squads from well beyond their guns' reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It screens the machine-gun teams and can take over their guns when the crews fall."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Grenadiers win the long-range fight while the submachine-gun squads take whatever comes close."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.grenadier-squad",
+          "why": "Grenadiers win the long-range fight while the submachine-gun squads take whatever comes close."
+        }
+      ],
+      "memorable": "The cheap five-man squad that keeps a Panzerfaust ready for the first Allied vehicle it meets.",
+      "as_player": "A cheap five-man squad for holding ground, capturing and crewing lost guns. Spend a Panzerfaust on vehicles, buy submachine guns to brawl up close, and stay near better squads later on.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 21",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 21; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities/0"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Volksgrenadier_Squad",
+          "title": "Volksgrenadier Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Grenadier_Squad",
+          "title": "Grenadier Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its tips section names the pairing with submachine-gun Volksgrenadiers.",
+          "supports": ["combos"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Assault_Grenadiers",
+          "title": "Assault Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The doctrine unlock that gives infantry the Assault button.",
+          "supports": ["abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The page's info box gives a longer wait than its ability section, on the other side of the band edge; the info box is followed and no patch note settles it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "lineage": "volksgrenadier"
+    },
+    {
+      "id": "coh1.wehrmacht.grenadier-squad",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Grenadier Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["area-denial", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Krieg Barracks",
+        "basis": "The Krieg Barracks opens with the Skirmish Phase research."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 300,
+        "basis": "Manpower only, still just under the edge of the low band, though each replacement man is dear for a regular squad."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic infantry type, with more health than the side's other regular squads. The second bought rank gives the elite type and the third more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "Karabiner 98k and MP44",
+          "slot": "primary",
+          "summary": "Three bolt-action rifles, unusually accurate in these hands, and one assault rifle fired shot by shot."
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "machine-gun",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "name": "MG42 Light Machine Gun",
+          "slot": "acquired",
+          "summary": "A one-man machine gun on a bipod: long bursts that cut down soldiers, with a reload after several of them. It cannot fire on the move and may be left behind for others when its carrier dies.",
+          "condition": "Bought with munitions on friendly ground once the Assault Phase is researched. The squad has room for two bought weapons, alike or mixed.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "damage": "armour-piercing",
+          "family": "rockets",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "RPzB 54 Panzerschreck",
+          "slot": "acquired",
+          "traits": ["splash"],
+          "summary": "A shoulder-fired anti-tank rocket that reloads after every shot. It gets through nearly all Allied armour, though the heaviest tanks turn some hits, and it does little to soldiers in the open.",
+          "condition": "Bought with munitions on friendly ground after the Skirmish Phase research. The squad has room for two bought weapons, alike or mixed.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four men moved by one order, each with health of his own."
+      },
+      "abilities": [
+        {
+          "name": "Throw Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "After the Skirmish Phase research: the nearest man moves into throwing distance and lobs a stick grenade at a chosen spot; it bursts after a short delay, hurting soldiers in buildings most. Best against targets slow to move. Costs munitions.",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Assault",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the first assault unlock of the Blitzkrieg Doctrine: the squad breaks out of suppression and hurls a stream of stunning grenades at enemy soldiers. Costs munitions.",
+          "patterns": ["heal-self", "throw-explosive"],
+          "source": "commander-power"
+        },
+        {
+          "name": "Barbed wire and sandbags",
+          "kind": "active",
+          "summary": "A free build menu: wire that stops soldiers from passing and sandbag lines that give heavy cover to whoever crouches behind them.",
+          "patterns": ["build-cover"],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal",
+        "notes": "A bought weapon may drop when its carrier dies, for another squad to pick up."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "Unusually accurate rifles let it win most early exchanges at range."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Two weapon purchases turn one basic squad into an infantry killer or a tank hunter as the match demands."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A cheap grenade punishes dug-in weapon teams and garrisons."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:squad",
+          "why": "Only four men, so every one shot down takes a quarter of its strength."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Sturdier than most, but flames, snipers and shellfire kill it as they do any soldiers."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "As bought it has no answer to tanks or armoured cars."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper can wear the small squad down to nothing unless it pulls back."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Vehicles built against soldiers, such as a quad-gun half-track or a canister-firing light tank, can kill it before it fires."
+        },
+        {
+          "ref": "damage:fire",
+          "why": "Flame weapons burn it down quickly."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery of any kind takes a heavy toll on it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Accurate rifles, and better still the light machine gun, cut down enemy squads."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "With Panzerschrecks it can take on armoured cars and tanks, even from the front."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:assault",
+          "why": "Volksgrenadiers with submachine guns meet the close threats while Grenadiers shoot from further back."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.volksgrenadier-squad",
+          "why": "Volksgrenadiers with submachine guns meet the close threats while Grenadiers shoot from further back."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "A light scout vehicle makes up the anti-soldier fire lost when both purchases are Panzerschrecks."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.bmw-r75-motorcycle",
+          "why": "A motorcycle makes up the anti-soldier fire lost when both purchases are Panzerschrecks."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "It guards friendly armour against whatever comes for it."
+        }
+      ],
+      "memorable": "Four veterans who two purchases can turn into either a machine-gun squad or a tank-hunting squad.",
+      "as_player": "A four-man rifle squad that trades shots at range and flushes teams out with grenades. Buy machine guns to rule the infantry fight or Panzerschrecks to hunt tanks, and watch for snipers.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 21",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 21; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities/0", "abilities/1", "combos"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Grenadier_Squad",
+          "title": "Grenadier Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Assault_Grenadiers",
+          "title": "Assault Grenadiers, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "The doctrine unlock that gives infantry the Assault button.",
+          "supports": ["abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Bunker",
+          "title": "Bunker, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Its aid station section shows Grenadiers in the field before the Skirmish Phase.",
+          "supports": ["abilities/0/source"]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The page's info box gives a longer wait for the grenade than its ability section, on the other side of the band edge; the info box is followed and no patch note settles it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The page calls the blast radius low, not tiny, so splash is kept."
+        },
+        {
+          "path": "armament",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        },
+        {
+          "path": "abilities/0/source",
+          "note": "The Krieg Barracks needs the same research, so every squad trained there has the grenade at once; only a squad that a bunker's aid station forms can be out before it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "lineage": "grenadier-squad"
+    },
+    {
+      "id": "coh1.wehrmacht.stormtrooper-squad",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Stormtrooper Squad",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["scout", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "The first unlock on its branch of the Blitzkrieg Doctrine; the squad is then called in, with no building needed."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 375,
+        "basis": "The call-in price, manpower only and no fuel, a little above the edge of the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Moves at half its pace while camouflaged."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 4
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The basic infantry type, despite elite training, with more health than the side's regular squads. The second bought rank gives the elite type and the third more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "Karabiner 98k and MP44",
+          "slot": "primary",
+          "summary": "Three bolt-action rifles and one assault rifle fired shot by shot; already dangerous to soldiers."
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "MP44 Sturmgewehr",
+          "slot": "acquired",
+          "summary": "Fast automatic fire that stays fairly accurate on the move: murderous up close and useful out to rifle distance.",
+          "condition": "Bought with munitions on friendly ground once the Assault Phase is researched; each purchase arms two men, and it can be bought twice.",
+          "patterns": ["upgrade-in-field"]
+        },
+        {
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "damage": "armour-piercing",
+          "family": "rockets",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "RPzB 54 Panzerschreck",
+          "slot": "acquired",
+          "traits": ["splash"],
+          "summary": "A shoulder-fired anti-tank rocket that reloads after every shot. It gets through nearly all Allied armour, though the heaviest tanks turn some hits, and it does little to soldiers in the open.",
+          "condition": "Bought with munitions on friendly ground after the Skirmish Phase research; the squad can carry two, or one beside assault rifles.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Four men moved by one order, each with health of his own."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "toggle",
+          "summary": "Free and lasting until switched off: the squad is unseen unless enemies come very close or can sense it. It creeps at half pace, cannot capture points while hidden and drops the cover when it retreats.",
+          "patterns": ["cloak"],
+          "source": "innate"
+        },
+        {
+          "name": "Hold Fire",
+          "kind": "toggle",
+          "summary": "Only while camouflaged: the men stop picking targets by themselves and shoot only what they are ordered to, so they can wait for a worthy one.",
+          "patterns": [],
+          "source": "innate"
+        },
+        {
+          "name": "Throw Bundled Grenade",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "After the Assault Phase research: one man closes in and throws several grenades tied together, a wide, heavy blast that can wipe out a squad in a building or in the open and hits slit trenches especially hard. Costs munitions.",
+          "patterns": ["throw-explosive", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Assault",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "With the first assault unlock of the Blitzkrieg Doctrine: the squad throws off suppression and hurls a stream of stunning grenades. Costs munitions.",
+          "patterns": ["heal-self", "throw-explosive"],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "pattern:cloak",
+          "why": "Camouflage lets it scout behind the lines and open an ambush where it chooses."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "It can be fitted with assault rifles, anti-tank rockets or both."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "The bundled grenade clears groups out of buildings and fortifications."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:squad",
+          "why": "Four costly men who fill much of the army cap and can be swamped by bigger squads."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Still flesh: snipers, fire from the side and artillery kill them, and hiding costs them cover and speed."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Without Panzerschrecks it can do nothing to armour beyond light vehicles."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:infantry",
+          "why": "Large Allied squads such as Riflemen or Rangers can overwhelm its four men."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Units that sense camouflage from further off spoil the ambush."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers pick off the few men."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery fire catches it like any infantry."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With assault rifles it wins nearly any close fight against soldiers."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "With Panzerschrecks it can take on armour, helped by how little incoming fire suppresses it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The bundled grenade hurts fortifications and the men holding buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "Beside friendly armour it drives off the units that hunt tanks."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Fighting beside other soldiers, above all Grenadiers with their many weapon choices, it can overwhelm enemy infantry."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.grenadier-squad",
+          "why": "Fighting beside other soldiers, above all Grenadiers with their many weapon choices, it can overwhelm enemy infantry."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Both can hide, so the squad can cover a sniper and add the firepower the sniper lacks up close."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.sniper",
+          "why": "Both can hide, so the squad can cover a sniper and add the firepower the sniper lacks up close."
+        }
+      ],
+      "memorable": "Camouflaged call-in troops who walk past the front and open up with rockets or assault rifles from inside it.",
+      "as_player": "Creep in unseen, hold fire and wait, then strike with a bundled grenade, assault rifles or Panzerschrecks. Stay clear of scouts that can sense you, and leave quickly once the surprise is spent.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 21",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 21; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Stormtrooper_Squad",
+          "title": "Stormtrooper Squad, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Blitzkrieg_Doctrine",
+          "title": "Blitzkrieg Doctrine, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "cost_band", "abilities/3"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes.",
+          "supports": ["armament/1/condition", "abilities/0", "abilities/2"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "The unit page and the doctrine page give the price used here; an older patch note (version 1.60, on the Changelog page) set it a little lower and no later note records the change back. Both fall in the same band.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        },
+        {
+          "path": "countered_by",
+          "note": "The detector entry is reasoned from the page saying some units can sense camouflaged ones from further away."
+        },
+        {
+          "path": "combos",
+          "note": "The sniper pairing is named on the Wehrmacht Sniper page (https://companyofheroes.fandom.com/wiki/Sniper_(Wehrmacht)), in its doctrine section."
+        },
+        {
+          "path": "abilities/2/source",
+          "note": "Only the call-in's own page (https://companyofheroes.fandom.com/wiki/Infantry_Assault_Team) ties the bundled grenade to the Assault Phase research; the squad's page names a research need at other buttons and none at this one."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "lineage": "stormtrooper",
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold fire",
+          "note": "Choosing not to shoot until ordered has no pattern. It may belong to the basic stance orders, but the list for this game does not name it."
+        }
+      ]
+    },
+    {
+      "id": "coh1.wehrmacht.knights-cross-holders",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Knight's Cross Holders",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": ["disabler", "anti-armour"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Panzer Command",
+        "basis": "Trained at the Panzer Command, the side's last and highest production building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 360,
+        "basis": "Manpower only and no fuel, a little above the edge of the low band; each replacement man is very dear."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3
+      },
+      "armour": {
+        "class": "light",
+        "models": ["evasive", "self-repair"],
+        "notes": "The heroic infantry type: many guns hit it a little less often and suppression builds half as fast. Health grows back without any rank. Bought ranks add more healing, less damage and suppression taken and more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game"
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "MP44 Sturmgewehr",
+          "slot": "primary",
+          "summary": "Three assault rifles that kill soldiers very fast and do even better while the men are moving; they barely mark armour."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Three men moved by one order, each with health of his own."
+      },
+      "abilities": [
+        {
+          "name": "Assault",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "The squad breaks out of suppression and hurls a stream of lightly harmful grenades that stun, to rush weapon teams and soldiers in cover. This squad needs no doctrine unlock for it. Costs munitions.",
+          "patterns": ["heal-self", "throw-explosive"],
+          "source": "innate"
+        },
+        {
+          "name": "Fire Panzerfaust",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "After the first bought rank: one man closes in and fires a one-shot anti-tank rocket at a vehicle. It does not miss, and a couple of hits usually finish a light vehicle. Each shot draws on the team's munitions.",
+          "patterns": ["fire-power-shot", "earn-veterancy"],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "The assault rifles cut down Allied infantry quickly, on the move as well."
+        },
+        {
+          "ref": "armour-model:evasive",
+          "why": "Hard to hit and slow to pin, on top of high health, so it outlasts other squads."
+        },
+        {
+          "ref": "armour-model:self-repair",
+          "why": "Heals by itself between fights."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:squad",
+          "why": "Only three men, each a third of the firepower and expensive to replace."
+        },
+        {
+          "ref": "weapon:small-arms",
+          "why": "Of little use against anything with even light armour until a rank brings the Panzerfaust."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Set-up heavy machine guns stop its frontal attack; the grenade rush or a flank turns the fight."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "Armoured vehicles made to kill soldiers, such as a quad-gun half-track or a flame tank, finish it quickly."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery heavier than mortars removes it without trouble."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Beats almost any regular Allied squad it can reach."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Ranked Panzerfaust shots wear down armoured cars, half-tracks and light tanks that stay in reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "A strong escort for tanks: it keeps soldiers off them, and anti-tank guns cannot threaten it in the same way."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "An anti-tank gun or a Panzerschreck squad covers the armour it cannot hurt."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "A half-track close by refills its losses faster than most things can cause them."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.sdkfz-251-halftrack",
+          "why": "A half-track close by refills its losses faster than most things can cause them."
+        }
+      ],
+      "memorable": "Three decorated soldiers with assault rifles who are hard to hit, heal by themselves and shred whole squads.",
+      "as_player": "A costly three-man shock squad: push beside tanks, shred infantry on the move and use the grenade volley to break out of pins and rush gun teams. Keep away from flame tanks and quad guns.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 22",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 22; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Knight's_Cross_Holders",
+          "title": "Knight's Cross Holders, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Copies the official patch notes: passive healing in version 2.602, the rank that brings the Panzerfaust in 2.300 and both buttons on the panel in 2.103.",
+          "supports": ["armour/models", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/secondary/0",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "The Assault button of every copy stuns enemy soldiers and slows them badly; its patterns are self-recovery and a thrown explosive, not control."
+        },
+        {
+          "path": "roles/secondary/1",
+          "rule": "roles:anti-armour requires damage:armour-piercing|damage:energy|damage:electric|damage:emp|pattern:infest-vehicle",
+          "note": "Anti-armour comes from the Panzerfaust button that the first bought rank brings; it has no weapon entry, so the validator sees no armour-piercing damage."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities/1/cooldown",
+          "note": "The page's info box gives a longer wait than its ability section, on the other side of the band edge; the info box is followed and no patch note settles it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/source",
+          "note": "The unit page says twice that this squad's Assault needs no doctrine unlock, so it is coded innate. The batch note files it with the doctrine's Assault, the unlock's own page speaks of all infantry of one veterancy group, and the manual lists no Assault for this squad at all.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on the grenades of the Assault button stunning and slowing soldiers."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers"
+    },
+    {
+      "id": "coh1.wehrmacht.officer",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Officer",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "unique",
+      "roles": {
+        "primary": "disabler",
+        "secondary": ["anti-infantry", "scout"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Sturm Armory",
+        "basis": "The Sturm Armory opens with the Assault Phase research."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 260,
+        "basis": "Manpower only, under the edge of the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["self-repair"],
+        "notes": "The basic infantry type with far more health than most soldiers, and it grows back without any rank. Bought ranks add more healing, the elite type and more health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": ["detector"],
+        "basis": "proposal",
+        "notes": "Said to see further than most infantry, with no figure given. It senses camouflaged enemies within a short distance."
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "small-arms",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "name": "Luger P08",
+          "slot": "primary",
+          "summary": "A semi-automatic pistol that serves only to fend off: badly inaccurate at full reach and somewhat better close in."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One man. A side can have only one Officer on the field at a time."
+      },
+      "abilities": [
+        {
+          "name": "Supervision",
+          "kind": "channel",
+          "cooldown": "short",
+          "summary": "Free: the Officer takes charge of a friendly production building, which then turns out units and upgrades twice as fast until he is ordered elsewhere.",
+          "patterns": ["boost-production"],
+          "source": "innate"
+        },
+        {
+          "name": "Observed Fire",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "After the Battle Phase research: a tight cluster of mortar bombs falls on a spot in view after a few seconds, hitting soldiers and buildings especially hard. Each call costs a large sum of munitions.",
+          "patterns": ["bombard-area", "upgrade-in-field"],
+          "source": "upgrade"
+        },
+        {
+          "name": "Force Retreat",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Makes one enemy infantry squad that is able to retreat run for home at once, dropping its fight, capture, building or repair. Costs munitions.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "role:disabler",
+          "why": "Can send a key enemy squad running at the moment it matters most."
+        },
+        {
+          "ref": "pattern:boost-production",
+          "why": "Halves the wait at a production building, safely at home if wanted."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Uncovers camouflaged enemies for the whole side."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "Once unlocked, a mortar strike cracks dug-in soldiers and buildings."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Takes strategic points far faster than other soldiers do."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:small-arms",
+          "why": "A pistol is all he has, so nearly any enemy that catches him alone wins."
+        },
+        {
+          "ref": "availability:unique",
+          "why": "There is only one at a time, and the enemy is glad to hunt him."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "High health does not stop machine guns pinning him or flames burning through it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "A sniper kills him outright while he has no rank."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Machine-gun fire easily pins him where he stands."
+        },
+        {
+          "ref": "role:scout",
+          "why": "Scout vehicles are quick enough to stay with him when he runs."
+        },
+        {
+          "ref": "damage:fire",
+          "why": "Flame weapons burn through even his large health very quickly."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Force Retreat pulls squads off their work and the mortar strike cuts down those that stay put."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The mortar strike does extra damage to base buildings and forward barracks."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "His detection exposes hidden snipers, provided they do not shoot him first."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Friendly squads escort him, since he cannot fight, while he uses his buttons."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke from friendly mortars covers him while he calls a strike."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.gr-34-8cm-mortar-team",
+          "why": "Smoke from friendly mortars covers him while he calls a strike."
+        }
+      ],
+      "memorable": "A man with a pistol who matters for everything but shooting: he rushes factories, sends squads home and calls in mortar bombs.",
+      "as_player": "Stay behind your squads. Send an enemy squad running, drop a mortar strike on dug-in troops, and when nobody needs you, stand over a building so it produces faster. Never pick a duel.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 22",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 22; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Officer",
+          "title": "Officer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "availability",
+            "tier",
+            "cost_band",
+            "mobility",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:disabler requires weapon-trait:stun|weapon-trait:root|weapon-trait:silence|weapon-trait:slow|damage:cryo|damage:emp|category:control|pattern:mind-control",
+          "note": "Force Retreat, a button of every copy, takes an enemy squad out of its owner's command; no pattern covers it, so nothing shows the control."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/can_target",
+          "note": "Vehicles stay listed: the Infantry Weapons page (https://companyofheroes.fandom.com/wiki/Infantry_Weapons) says guns like these have some use against unarmoured and lightly armoured vehicles and none against heavier ones; structures, where listed, stay as the family allows."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "The unit page says he sees further than most infantry, likely through his binoculars, and gives no figure, so the band is medium."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No single button is named as the one he is bought for. Disabler rests on Force Retreat, which takes a squad out of its owner's hands; Supervision fits no role and the mortar strike is paid for each time."
+        },
+        {
+          "path": "availability",
+          "note": "One at a time: coded unique as a commander figure; an ordinary capped unit would be limited."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes first only because the role steps count a pistol as small arms that do little to vehicles; the unit page calls him nearly useless in a fight."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "fit_notes": [
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "force an enemy to retreat",
+          "note": "No pattern covers making an enemy squad run back to its base."
+        },
+        {
+          "path": "roles",
+          "used": "disabler",
+          "wanted": "siege",
+          "note": "The manual stresses his artillery calls, but a strike paid for at each use does not count for siege."
+        }
+      ]
+    },
+    {
+      "id": "coh1.wehrmacht.sniper",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Sniper",
+      "flavour_affinity": [],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Wehrmacht Quarters",
+        "basis": "Trained at the Wehrmacht Quarters, which needs no escalation phase."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 340,
+        "basis": "Manpower only, a little above the edge of the low band."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "Somewhat quicker than the rifle squads; clearly slower while camouflaged."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small"
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "The sniper infantry type, which some weapons hit harder. Bought ranks add healing, health and resistance to suppression."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees less far than the rifle shoots, so a teammate further forward extends what he can hit."
+      },
+      "armament": [
+        {
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "damage": "kinetic",
+          "family": "sniper",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "name": "Gewehr 43 Sniper Rifle",
+          "slot": "primary",
+          "summary": "A scoped semi-automatic rifle that drops an ordinary soldier with one careful shot; nearly useless against vehicles and poor when rushed. The third bought rank makes it fire much faster."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One man, with no way to buy back losses."
+      },
+      "abilities": [
+        {
+          "name": "Camouflage",
+          "kind": "toggle",
+          "summary": "Free and lasting until switched off: he is unseen unless enemies come very close or can sense him. He moves more slowly, cannot capture points, and stays exposed longer with each further shot.",
+          "patterns": ["cloak"],
+          "source": "innate"
+        },
+        {
+          "name": "Hold Fire",
+          "kind": "toggle",
+          "summary": "Only while camouflaged: he stops choosing targets himself and shoots only what he is ordered to, saving the shot for a better victim.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": ["respawn"],
+        "basis": "proposal"
+      },
+      "strengths": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Kills with a single shot from far off, ideal against weapon crews."
+        },
+        {
+          "ref": "pattern:cloak",
+          "why": "Camouflage lets him creep into a firing spot and wait unseen."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "crew:solo",
+          "why": "A lone and costly man, so one mistake loses the whole purchase."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Slow single shots lose to squads that close in and do little to anything on wheels or tracks."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Once found he dies quickly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "An enemy sniper can shoot him, most easily after his own shots have given him away."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Allied scouts that sense camouflage, the Jeep above all, find him where he hides."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A Jeep can chase him down, and the rifle can barely answer any vehicle."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar fire is the way to dig him out of a building."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Picks soldiers off one at a time from beyond their reach."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Shoots the crews of set-up machine guns from so far away that they cannot reply."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Staying behind or among a friendly squad shields him from jeeps and rival snipers."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.volksgrenadier-squad",
+          "why": "Staying behind or among a friendly squad shields him from jeeps and rival snipers."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "A motorcycle uncovers a hidden enemy sniper so that he can shoot first."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.bmw-r75-motorcycle",
+          "why": "A motorcycle uncovers a hidden enemy sniper so that he can shoot first."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Grenadiers with Panzerschrecks keep vehicles off him."
+        }
+      ],
+      "memorable": "A lone camouflaged marksman who kills gun crews from beyond their reach and, once ranked, fires far faster than before.",
+      "as_player": "Creep into cover unseen, hold fire until a worthy target shows, drop it with one shot and move before you are found. Let teammates spot beyond your own sight and keep vehicles off you.",
+      "sources": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam), printed page 22",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "note": "The unit's own entry on printed page 22; the page is a picture and was read by eye.",
+          "supports": ["roles", "armament", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sniper_(Wehrmacht)",
+          "title": "Sniper (Wehrmacht), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sniper_(American)",
+          "title": "Sniper (American), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Read for the reach of a sniper rifle and its effect on vehicles.",
+          "supports": ["armament/0/range", "armament/0/can_target", "sensors"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Jeep",
+          "title": "Jeep, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Shows the Jeep sensing hidden snipers from some way off and hunting this one.",
+          "supports": ["countered_by"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No page gives this rifle's own reach. The figure comes from the American sniper page, as the batch note directs, and is under the edge of the long band although the manual speaks of extremely long distances."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Ground vehicles stay listed: the American page says its sniper does virtually no damage to vehicles, not none, and no page says this rifle cannot hurt them."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Scout is left out: only the wiki's info box calls him one, and he sees less far than he shoots; the camouflage button could support it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-soldiers",
+      "lineage": "sniper",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "raider",
+          "wanted": "marksman",
+          "note": "The unit is a sharpshooter, but marksman needs a long-range sniper weapon and this rifle is banded medium."
+        },
+        {
+          "path": "abilities/1/patterns",
+          "used": "none",
+          "wanted": "hold fire",
+          "note": "Choosing not to shoot until ordered has no pattern. It may belong to the basic stance orders, but the list for this game does not name it."
+        }
+      ]
+    }
+  ]
+}

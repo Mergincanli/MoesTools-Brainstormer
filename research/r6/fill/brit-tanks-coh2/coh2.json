@@ -1,0 +1,2362 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.british.cromwell-mk-iv-cruiser-tank",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Cromwell Mk. IV Cruiser Tank",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "raider",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Built at the Company Command Post, the later of the two British command posts."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 670,
+        "basis": "About the price of a standard medium tank: it is one of the four tanks that set the cost anchor."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "A little faster than the standard medium tank (T-34/76). It runs soldiers over. The speed burst needs Hammer Tactics and an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Heavy as one of the anchor medium tanks (step 3). Rear armour is about half the front. Hits are rolled against armour, and a badly damaged tank can lose its main gun."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found. A Tank Commander upgrade adds sight and accuracy; the Hunt ability shows enemy vehicles in the fog for a while."
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 75 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "All-round turret gun, fair against tanks and soldiers alike. Its shell bursts over a small circle.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "M1919A4 coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Machine gun beside the main gun that turns with it and fires on troops."
+        },
+        {
+          "name": "7.92 mm Besa machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bow-mounted machine gun that covers only the ground ahead."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The hull gun sits on its own mount, so a second player can work it while the driver steers and fires the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "summary": "Puts one smoke shell on a chosen spot to block sight, paid from the team's munitions. Every Cromwell has it since April 2017; older pages ask for a first rank.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate",
+          "cooldown": "medium"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Hunt",
+          "kind": "active",
+          "summary": "Unlocked at the first rank: for a while the gun gets through armour more often and is steadier on the move, and enemy vehicles in a wide circle show through the fog. Costs munitions.",
+          "patterns": [
+            "overclock-self",
+            "reveal-area"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Designate Command Vehicle",
+          "kind": "passive",
+          "summary": "A Royal Engineer or Tactical Support commander turns the tank into a command vehicle. Infantry and vehicles around it fight better, while its own gun handles worse.",
+          "patterns": [
+            "rally-allies"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Reconnaissance flight",
+          "kind": "active",
+          "summary": "As a command vehicle it can spend munitions to call a scout plane that uncovers an area for a while.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to swing round bigger tanks or to get out of a losing fight."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "A decent gun that stays useful against most targets."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "It can simply drive over soldiers."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Smoke blocks the enemy's view, letting it slip off or move closer."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thin plating for a battle tank, so long gun duels go badly."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns punish its modest armour."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine takes away its speed and leaves it exposed."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Crushes troops and rakes them with two machine guns."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Circles slower tanks and fires before their turrets come round."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:vehicle",
+          "why": "As a command vehicle it sharpens the tanks fighting close by."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Soldiers around a command Cromwell also get its boost."
+        }
+      ],
+      "lineage": "cromwell-tank",
+      "memorable": "A quick British flanker that can also be made into a rolling command post.",
+      "as_player": "You race round the side, fire into weak armour and drive over anyone caught in the open, then leave under smoke.\nA second player works the hull gun and watches the flank you are turning your back on.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Cromwell_Mk._IV_Cruiser_Tank",
+          "title": "Cromwell Mk. IV Cruiser Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox with production building, weapons and abilities; overview on flanking, thin armour, mines and the command vehicle. Its smoke shell entry still asks for a rank.",
+          "supports": [
+            "tier",
+            "armament",
+            "abilities/0",
+            "abilities/1",
+            "abilities/3",
+            "abilities/4",
+            "armour/notes",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos",
+            "mobility/speed",
+            "mobility/speed_raw"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Calls it a flanker and a frontline tank.",
+          "supports": [
+            "roles",
+            "tier",
+            "mobility/traits",
+            "abilities/0",
+            "abilities/1",
+            "sensors/notes",
+            "strengths",
+            "counters",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "Company of Heroes 2 changelog, page 5, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Forum copy of the official patch notes. June 2016: random engine criticals only near destruction. April 2017: smoke without a rank and a fix for the firing arcs of British coaxial and hull machine guns.",
+          "supports": [
+            "abilities/0",
+            "armament/1",
+            "armament/2",
+            "crew",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: the Hunt ability and the rule for main gun criticals.",
+          "supports": [
+            "abilities/2",
+            "armour/models",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "filled before the February 2021 patch",
+          "note": "Health, front and rear armour and main gun reach of the tank.",
+          "supports": [
+            "armour",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "abilities/0/source",
+          "note": "The wiki page, the guide and the British Forces web manual (support.feralinteractive.com) put the smoke shell behind the first rank; the April 2017 notes give it to every Cromwell and no later note takes it back. Coded from the notes.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The wiki infobox and the speed tab of the community spreadsheet (docs.google.com, gid 254100325) give the same speed; the running-over flag rests on the tab."
+        },
+        {
+          "path": "cost_band",
+          "note": "Price rests on the price tab of the community spreadsheet (docs.google.com, gid 2103932354); the May 2018 fuel cut on page 6 of the changelog agrees with it."
+        },
+        {
+          "path": "countered_by/0",
+          "note": "The wiki's British Forces page (companyofheroes.fandom.com/wiki/British_Forces) names anti-tank guns as its weakness."
+        },
+        {
+          "path": "abilities/3",
+          "note": "The wiki still says the command vehicle loses speed; the December 2017 notes on page 6 of the changelog removed that penalty and kept the accuracy and reload ones.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the smoke shell, which lands on a chosen spot; the wiki's British Forces page (companyofheroes.fandom.com/wiki/British_Forces) says it shields friendly units too. Anti-infantry comes from the machine guns and the gun's blast. Assault, from armour and gun reach, would rank third."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned: the sources say the command vehicle strengthens units around it, without naming a partner."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (docs.google.com, gid 1619743570), which gives this gun a small blast radius."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The wait is the one the April 2017 notes give with the free smoke shell; page 8 of the changelog later removes the shorter wait of the first rank."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities",
+          "used": "Designate Command Vehicle recorded on the Cromwell and the Churchill AVRE only",
+          "note": "The commander ability can go on nearly any British vehicle (not the Universal Carrier), so it is close to a side-wide power. It is recorded on the two tanks that pages name for it: the Cromwell on its wiki page, the AVRE in the December 2017 notes. Vehicle Crew Repairs, a commander ability aimed at any one vehicle, is left off all of them."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh2.british.centaur-aa-mk-ii-cruiser-tank",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Centaur AA Mk. II Cruiser Tank",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "anti-air",
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Company Command Post",
+        "basis": "Built at the Company Command Post, the later of the two British command posts."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 620,
+        "basis": "A little cheaper than a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 1.87,
+        "notes": "The speed data puts it a bit below the standard medium tank (T-34/76), though older texts call it slow outright; February 2021 made it quicker. The speed burst needs Hammer Tactics and an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Heavy by comparison (step 5): the same health and plate as the Cromwell. Rear armour is about half the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found."
+      },
+      "armament": [
+        {
+          "name": "Twin Polsten 20 mm autocannons",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "low-air",
+            "high-air",
+            "structure"
+          ],
+          "traits": [
+            "anti-air",
+            "splash"
+          ],
+          "summary": "Two rapid cannons whose small bursts cut down soldiers, tear light vehicles and bring down planes, but do little to tanks."
+        },
+        {
+          "name": "7.92 mm Besa machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "A single machine gun that adds to the fire on troops."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No page says where the machine gun sits, so it is taken to fire with the cannons from the same mount."
+      },
+      "abilities": [
+        {
+          "name": "20mm Strafing Fire",
+          "kind": "active",
+          "summary": "Unlocked at the first rank: the cannons pour fire along a set line for several seconds, shredding soldiers caught on it. Costs munitions.",
+          "patterns": [
+            "suppress-with-fire"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Streams of small shells clear grouped soldiers and light vehicles."
+        },
+        {
+          "ref": "hits:high-air",
+          "why": "The same guns shoot planes out of the sky."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "From the first rank its strafe stops soldiers caught in the line."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its small shells hardly hurt medium or heavy tanks."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A sluggish hull for a cruiser, so enemy tanks can run it down and work on the plating."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Enemy battle tanks shrug off its fire and shell it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns firing at it from the front kill it in a few hits."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Mows down bunched-up squads."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "Shoots down planes that fly within reach."
+        },
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Rips through thinly armoured vehicles such as half-tracks."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Even an anti-tank gun falls once its fire reaches the crew."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Friendly anti-tank guns behind it handle the tanks it cannot hurt."
+        }
+      ],
+      "memorable": "An anti-aircraft tank just as happy hosing down infantry, with a ranked strafing line.",
+      "as_player": "You park behind your own front and hose whatever walks or flies into reach, keeping an anti-tank friend ahead of you.\nAt the first rank you draw a line of fire across a crowd.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Centaur_AA_Mk._II_Cruiser_Tank",
+          "title": "Centaur AA Mk. II Cruiser Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox with weapons, building and abilities; prose on infantry, aircraft, anti-tank guns, slow pace and reliance on anti-tank guns.",
+          "supports": [
+            "tier",
+            "armament",
+            "abilities",
+            "mobility/notes",
+            "armour/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Its tip calls the armour weak, which the wiki disputes.",
+          "supports": [
+            "roles",
+            "tier",
+            "armament/0/can_target",
+            "abilities",
+            "strengths",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/British_Forces",
+          "title": "British Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Unit list: suppresses infantry, shreds light vehicles, strafing fire, no match for medium and heavy armour.",
+          "supports": [
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: higher speed and acceleration; the rule for main gun criticals.",
+          "supports": [
+            "mobility/speed",
+            "mobility/speed_raw",
+            "armour/models",
+            "roles"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "filled before the February 2021 patch",
+          "note": "Health, front and rear armour and main gun reach of the tank.",
+          "supports": [
+            "armour",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "The figure before February 2021 comes from the speed tab of the community spreadsheet (docs.google.com, gid 254100325), which also flags it as running soldiers over; the raised figure is from page 8. The game's description and the wiki, both older, call it slow.",
+          "sources_disagree": true
+        },
+        {
+          "path": "cost_band",
+          "note": "Price rests on the price tab of the community spreadsheet (docs.google.com, gid 2103932354)."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The guide calls its armour weak and easy to get through; both wiki pages call it well armoured for its size.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "The position of the Besa is not given on any page read; coaxial is assumed, which also decides the solo crew."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "The wiki's British Forces page says the tank suppresses infantry. The suppression tab of the community spreadsheet (docs.google.com, gid 0) lists only its ranked strafe, so the normal fire has no suppress trait. Splash rests on the blast tab (gid 1619743570) and on page 6 of the changelog, which speaks of its area damage.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The closing line names infantry and aircraft, infantry first, so anti-infantry is primary, although the unit is named an anti-aircraft tank. The February 2021 notes also call it a tank made against infantry."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "That the strafe suppresses rests on the suppression tab of the community spreadsheet (docs.google.com, gid 0), which lists it by name; the cited pages only say it mows down infantry."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "anti-infantry, anti-air, assault",
+          "wanted": "anti-armour",
+          "note": "The game's own line has it destroy lightly armoured vehicles with ease, but its small explosive shells do not meet what the anti-armour role requires, and heavier tanks shrug them off."
+        }
+      ]
+    },
+    {
+      "id": "coh2.british.comet-tank",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Comet Tank",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-infantry",
+        "secondary": [
+          "buffer",
+          "anti-armour"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Hammer Tactics or Anvil Tactics",
+        "basis": "Only built after the Hammer Tactics choice, the last British tech step."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1005,
+        "basis": "About one and a half times the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.3,
+        "notes": "A little faster than the standard medium tank (T-34/76) and about as quick as the Cromwell. It runs soldiers over. The speed burst needs an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4). About a quarter more health than a standard medium tank and a far thicker front; the rear is well under half the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found. The Tank Commander upgrade widens sight and sharpens its aim; it no longer helps the tank rank up."
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 77 mm HV gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Strong high-velocity turret gun whose shells also hurt soldiers around the impact."
+        },
+        {
+          "name": "7.92 mm Besa coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Machine gun beside the main gun that turns with it and fires on troops."
+        },
+        {
+          "name": "7.92 mm Besa hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bow-mounted machine gun that covers only the ground ahead."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A second player takes the hull gun; the driver steers and fires the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "summary": "Puts one smoke shell on a chosen spot to block sight, paid from the team's munitions.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "M89 White Phosphorus Shell",
+          "kind": "active",
+          "summary": "Unlocked at the first rank and takes the place of the smoke shell: the burst keeps burning soldiers over time, without finishing them off, and knocks out the main guns of vehicles caught in it. Costs munitions.",
+          "patterns": [
+            "leave-hazard-zone"
+          ],
+          "source": "veterancy"
+        },
+        {
+          "name": "Crew Self-Defense",
+          "kind": "active",
+          "summary": "A crewman lobs a Mills bomb at a nearby spot for munitions; good against weapon teams.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Clearly tougher than the Cromwell without giving up pace."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Breaks through, kills its target and pulls back before help arrives."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "One gun that deals with both armour and soldiers."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "It can roll up to a weapon team and bomb it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "cost:high",
+          "why": "The dearest tank the British build without a commander, so each loss stings."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Assault guns and other tank killers can stop it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The heavy tanks of the enemy outgun it in a straight fight."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Wins against the enemy's ordinary medium tanks, the Panther excepted."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Shells and grenades punish squads and weapon teams."
+        }
+      ],
+      "combos": [],
+      "memorable": "The Cromwell grown up: nearly as quick, far harder hitting, with phosphorus and grenades.",
+      "as_player": "You punch through the line, shoot tanks and crews, toss a bomb at a gun team and race out again.\nA second player runs the hull gun while you drive and aim.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Comet_Tank",
+          "title": "Comet Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox with weapons and abilities; prose on armour, gun, speed, grenades, price and threats. Its price is older than the tab's.",
+          "supports": [
+            "tier",
+            "armament",
+            "abilities",
+            "armour/notes",
+            "sensors/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Names infantry and vehicles as what it is good against.",
+          "supports": [
+            "roles",
+            "tier",
+            "abilities",
+            "strengths",
+            "counters",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "Company of Heroes 2 changelog, page 5, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Forum copy of the official patch notes. June 2016: random engine criticals only near destruction. April 2017: shorter reach of the main gun, phosphorus no longer finishes off soldiers, Tank Commander without the faster ranking; firing arcs of British coaxial and hull machine guns fixed.",
+          "supports": [
+            "abilities/1",
+            "armament/1",
+            "armament/2",
+            "crew",
+            "armour/models",
+            "armament/0/range",
+            "sensors/notes"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: a fix to the gun's blast damage near the impact; the rule for main gun criticals.",
+          "supports": [
+            "armament/0/traits",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "filled before the February 2021 patch",
+          "note": "Health, front and rear armour and main gun reach of the tank.",
+          "supports": [
+            "armour",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "Speed and the running-over flag rest on the speed tab of the community spreadsheet (docs.google.com, gid 254100325); page 7 of the changelog gives it the heavy crush type since September 2019."
+        },
+        {
+          "path": "cost_band",
+          "note": "Price rests on the price tab of the community spreadsheet (docs.google.com, gid 2103932354); page 7 of the changelog gives the 2019 cuts that led to it. The wiki and the guide show the older, dearer price.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/1",
+          "note": "The wiki and the guide say phosphorus knocks out vehicle main guns. The ability guide (coh2.org/guides/88945) says it only blocks sight and leaves guns working. Coded from the two cited pages.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "The closing line names infantry before vehicles, so anti-infantry is primary, although the wiki says the gun is better against vehicles."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The wiki counts two Besa guns without placing them. Coaxial and hull positions come from the page 5 note on British tanks; page 7 of the changelog and the small arms tab of the community spreadsheet (docs.google.com, gid 705637913) name a hull gun and a coaxial gun for the Comet itself."
+        },
+        {
+          "path": "counters/0",
+          "note": "The guide says medium tanks; in our word list those are the battle tanks of class heavy."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the smoke shell, which every copy can put on a chosen spot. Anti-armour comes from the closing line. Assault, from armour and gun reach, would rank third."
+        },
+        {
+          "path": "sensors/notes",
+          "note": "The wiki still says the Tank Commander upgrade speeds up ranking; page 5 of the changelog removed that and kept sight and accuracy.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/1/patterns",
+          "used": "leave-hazard-zone",
+          "wanted": "an area that silences vehicle guns",
+          "note": "A shell that also silences the main guns of vehicles in its cloud has no pattern of its own."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh2.british.valentine-tank",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Valentine Tank",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Unlocked early by the Royal Artillery commander and then built at the headquarters."
+      },
+      "cost_band": {
+        "band": "low",
+        "basis": "Provisional: the only price found is on the unit guide and comes out somewhat below a standard medium tank. No figure is stored."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "boost"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "A little faster than the standard medium tank (T-34/76). The speed tab says it does not run soldiers over. The speed burst needs Hammer Tactics and an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Medium as a light tank (step 4): about a quarter less health than a standard medium tank and thinner plate. The rear is about two thirds of the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found for the ordinary state. Observation Mode widens sight by about half, and the first rank adds a little more."
+      },
+      "armament": [
+        {
+          "name": "Main gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Modest turret gun for self-defence, with a small burst; it falls silent while the tank observes.",
+          "traits": [
+            "splash"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "No second weapon is recorded, so one player does everything."
+      },
+      "abilities": [
+        {
+          "name": "Observation Mode",
+          "kind": "toggle",
+          "summary": "Turns the tank into a lookout: it sees much further for the team but cannot fire its main gun. Since December 2018 it may keep moving while it watches.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Fire Smoke",
+          "kind": "active",
+          "summary": "Lays a smoke screen like the one on the American Sherman, even on the move, for munitions.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Concentrated Sexton Barrage",
+          "kind": "active",
+          "summary": "Marks a spot and every Sexton howitzer that is ready shells it with a stronger barrage, for munitions.",
+          "patterns": [
+            "spot-for-artillery"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self",
+            "upgrade-in-field"
+          ],
+          "source": "upgrade"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:spot-for-artillery",
+          "why": "Turns friendly Sextons into a much harder hitting battery on demand."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "Its lookout mode lets the whole team see further."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Gets to a viewing spot and away again quickly."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Can screen itself or friends when spotted."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Too fragile to trade shots with real tanks."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one may be out at a time."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank fire destroys it quickly."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A battle tank that finds it wins easily."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:<=medium",
+          "why": "Early in a match its gun can stand in for an armoured car against light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:siege",
+          "why": "Sexton howitzers fire their strongest barrage only at its call."
+        }
+      ],
+      "memorable": "A small command tank whose real weapon is other people's artillery.",
+      "as_player": "You creep to a safe vantage point, switch to lookout and call the Sextons down on what you find.\nSmoke and a quick retreat keep you alive; the gun is only for emergencies.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Calls it a recon unit. No page but this one and its sister guide to the commanders shows a price, and its text on the lookout mode predates December 2018.",
+          "supports": [
+            "roles",
+            "cost_band",
+            "abilities",
+            "armour/notes",
+            "strengths",
+            "weaknesses",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2411613546",
+          "title": "Steam community guide to the British in Company of Heroes 2",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Notes the headquarters build, smoke, wider view and the stronger Sexton barrage.",
+          "supports": [
+            "tier",
+            "abilities/1",
+            "abilities/2",
+            "counters",
+            "combos",
+            "sensors/notes",
+            "abilities/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "Company of Heroes 2 changelog, page 6, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "December 2018",
+          "note": "Forum copy of the official patch notes. December 2018: the observation mode now adds sight, frees movement and disables the gun; a limit of one followed.",
+          "supports": [
+            "abilities/0",
+            "availability",
+            "sensors/notes",
+            "armament/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: built at the headquarters after the unlock; the rule for main gun criticals.",
+          "supports": [
+            "tier",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "filled before the February 2021 patch",
+          "note": "Health, front and rear armour and main gun reach of the tank.",
+          "supports": [
+            "armour",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band",
+          "note": "The band leans on two guides of one site that give the same price: the unit guide and the guide to the commanders (coh2.org/guides/39865). British prices on the unit guide are partly out of date. The price tab of the community spreadsheet (docs.google.com, gid 2103932354) has no line for this tank, no patch note gives a price and the wiki has no page for it."
+        },
+        {
+          "path": "tier",
+          "note": "The early side of the call-in rests on the coh2stats page for Royal Artillery Regiment (coh2stats.com/commanders/british/450074), where it is not one of the two dearest abilities, and on the registry ruling."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Speed and the missing running-over flag rest on the speed tab of the community spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "mobility/traits",
+          "note": "The guide says this tank can run infantry over but should not; the speed tab says it cannot. Coded from the tab.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the smoke, which lands away from the tank by the smoke tab of the community spreadsheet (docs.google.com, gid 1666941412); the cited pages do not say whom it is for. Anti-infantry comes only from the blast of its gun, though the guide says to keep it out of fights. For that reason it has no assault role. The barrage is paid for at each use, so it is not counted as siege."
+        },
+        {
+          "path": "armament",
+          "note": "No page read names any machine gun it carries. A patch note on page 5 speaks of coaxial and hull guns on British tanks without naming it."
+        },
+        {
+          "path": "abilities/0/patterns",
+          "note": "The toggle widens the tank's own sight rather than uncovering a distant spot; the generic stat boost would be the other reading."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the Steam guide, which rates it a fair early tank for players who lack the AEC armoured car."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its thin armour and the guide's advice to keep it out of fights."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (docs.google.com, gid 1619743570), which gives this gun a small blast radius."
+        },
+        {
+          "path": "abilities/2/summary",
+          "note": "The guide says a Sexton that has just fired does not join in; page 7 of the changelog (April 2020) gave the stronger barrage a wait of its own, so that limit is left out.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities",
+          "note": "Page 6 of the changelog, under the Valentine, says a creeping barrage of the Sexton no longer needs the first rank. Other pages give that barrage to the Sexton itself, so it is not recorded here."
+        },
+        {
+          "path": "armour/class",
+          "note": "The wiki's British Forces page (companyofheroes.fandom.com/wiki/British_Forces) lists it as a light tank, a kind that is class medium. Page 4 of the changelog also groups it with the light tanks."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities/0/patterns",
+          "used": "reveal-area",
+          "wanted": "trade the gun for wider sight",
+          "note": "A lookout state that trades the main gun for more sight has no pattern of its own."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh2.british.churchill-mk-vii-infantry-tank",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Churchill Mk. VII Infantry Tank",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Hammer Tactics or Anvil Tactics",
+        "basis": "Only built after the Anvil Tactics choice, the last British tech step."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 985,
+        "basis": "About one and a half times the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "Only about three fifths the pace of the standard medium tank (T-34/76), and slow to turn. It runs soldiers over."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4), not super-heavy since it is no bigger than other tanks. It has more than twice a standard medium tank's health. The rear is a bit under two thirds of the front. At the third rank a broken engine mends itself after a while."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found. A Tank Commander upgrade, added in February 2021, widens sight and accuracy."
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 75 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Turret gun that is useful against most things but is no real tank killer. Its shell bursts over a small circle.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "7.92 mm Besa coaxial machine gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Machine gun beside the main gun that turns with it and fires on troops."
+        },
+        {
+          "name": "7.92 mm Besa hull machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Bow-mounted machine gun that covers only the ground ahead."
+        },
+        {
+          "name": "Vickers K pintle machine gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "patterns": [
+            "earn-veterancy"
+          ],
+          "condition": "Gained at the first rank.",
+          "summary": "A crewman on the roof fires a light machine gun that turns with the turret."
+        },
+        {
+          "name": "Side hatch Sten guns",
+          "slot": "acquired",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "auto-target",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "patterns": [
+            "earn-veterancy"
+          ],
+          "condition": "Gained at the first rank.",
+          "summary": "Submachine guns poke out of the side hatches and shoot by themselves at soldiers who come close."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A second player mans the hull gun while the driver steers and fires the turret guns."
+      },
+      "abilities": [
+        {
+          "name": "Infantry Support Smoke",
+          "kind": "active",
+          "summary": "Trails a smoke screen from the back for a short time, to walk troops forward or to cover its own withdrawal. Costs munitions.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Crew Self-Defense",
+          "kind": "active",
+          "summary": "A crewman throws a Mills bomb at a close target such as a gun team. It needs the first rank and costs munitions.",
+          "patterns": [
+            "throw-explosive"
+          ],
+          "source": "veterancy"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Soaks a huge amount of fire while the rest of the army does the killing."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Its smoke trail covers an advance or a way out."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "A thrown bomb clears the crew off a gun it has rolled up to."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank and slow to turn, so its sides and back are easy to reach."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "It takes hits far better than it deals them, so duels with armour drag on."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy enemy tanks get through its plate and hit harder."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank destroyers are among the things it fears most."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker tanks circle it and shoot the thinner rear."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its shells, machine guns and grenades grind down soldiers."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Charges anti-tank gun positions, grenades their crews and withdraws for repairs."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It goes first and spots while a Firefly behind it kills the tanks."
+        }
+      ],
+      "lineage": "churchill-tank",
+      "memorable": "A walking wall of a tank that takes the beating for everyone behind it.",
+      "as_player": "You lead from the front, soak the fire and drag a smoke screen for your troops.\nA second player handles the hull gun; promotion adds a roof gunner and side guns.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Churchill_Mk._VII_Infantry_Tank",
+          "title": "Churchill Mk. VII Infantry Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Infobox with weapons and abilities; prose on soaking fire, turning, flanks, grenades and the first rank's extra guns.",
+          "supports": [
+            "tier",
+            "armament",
+            "abilities",
+            "mobility/notes",
+            "armour/notes",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Calls it a brawler good against all targets.",
+          "supports": [
+            "roles",
+            "tier",
+            "abilities",
+            "strengths",
+            "counters",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "Company of Heroes 2 changelog, page 5, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "note": "Forum copy of the official patch notes. June 2016: random engine criticals only near destruction. April 2017: firing arcs of British coaxial and hull machine guns fixed.",
+          "supports": [
+            "armament/1",
+            "armament/2",
+            "crew",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: roof gun at the first rank, thinner rear, Tank Commander upgrade and the rule for main gun criticals.",
+          "supports": [
+            "armament/3",
+            "armour/notes",
+            "armour/models",
+            "sensors/notes"
+          ]
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511",
+          "title": "Community spreadsheet of Company of Heroes 2 data, armour and penetration tab",
+          "kind": "database",
+          "accessed": "2027-01-01",
+          "version": "filled before the February 2021 patch",
+          "note": "Health, front and rear armour and main gun reach of the tank.",
+          "supports": [
+            "armour",
+            "armament/0/range"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "Speed and the running-over flag rest on the speed tab of the community spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "cost_band",
+          "note": "Price rests on the price tab of the community spreadsheet (docs.google.com, gid 2103932354); page 7 of the changelog shows the 2019 fuel rise that it includes. The wiki and the guide show slightly older fuel."
+        },
+        {
+          "path": "armour/notes",
+          "note": "The tab still has the thicker rear; page 8 thins it."
+        },
+        {
+          "path": "armament/4/range",
+          "note": "The small arms tab of the community spreadsheet (docs.google.com, gid 705637913) gives the side guns the reach of a rifle, which makes them medium. The wiki has them fire at soldiers near the hull, so they do their work up close."
+        },
+        {
+          "path": "armament/4/mount",
+          "note": "Read as close-defence guns that fire by themselves; a player version could instead give them side arcs."
+        },
+        {
+          "path": "abilities/1/source",
+          "note": "The infobox lists the grenade without a rank; the veterancy section of the same page and the June 2019 notes on page 7 of the changelog put it at the first rank.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the support smoke, which every copy has and which hides troops walking up behind the tank. Anti-infantry comes from the machine guns and the gun's blast."
+        },
+        {
+          "path": "weaknesses/1",
+          "note": "The guide's tip calls its gun fairly strong beside other medium guns; the wiki says it withstands fire better than it deals it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/summary",
+          "note": "The wiki and the guide say the tank slows while it smokes; the late 2017 notes on page 6 of the changelog remove that slowdown.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (docs.google.com, gid 1619743570), which gives this gun a small blast radius."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh2.british.churchill-crocodile",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Churchill Crocodile",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "buffer",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Hammer Tactics or Anvil Tactics",
+        "basis": "A commander call-in that also needs Hammer or Anvil Tactics."
+      },
+      "cost_band": {
+        "band": "very-high",
+        "raw": 1330,
+        "basis": "About twice the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.27,
+        "notes": "A little under three fifths the pace of the standard medium tank (T-34/76). It runs soldiers over. The speed burst needs Hammer Tactics and an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "The flame projector is hull-mounted at the bow."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4). Health is well above a standard medium tank but below the plain Churchill; the rear is about three fifths of the front."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found."
+      },
+      "armament": [
+        {
+          "name": "Ordnance QF 75 mm gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Keeps the turret gun of the standard tank and answers attack orders with it. Its shell bursts over a small circle.",
+          "traits": [
+            "splash"
+          ]
+        },
+        {
+          "name": "Hull flame projector",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "zone",
+            "damage-over-time"
+          ],
+          "summary": "A jet of fire from the front of the hull that burns soldiers and buildings and leaves the ground burning for a while. It reaches a little less far than a rifle. The game data also holds a sweeping fire setting for it."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "A second player works the flame projector while the driver steers and fires the turret gun."
+      },
+      "abilities": [
+        {
+          "name": "Fire Smoke Shell",
+          "kind": "active",
+          "summary": "Puts one smoke shell on a chosen spot, paid from the team's munitions. Added in December 2018.",
+          "patterns": [
+            "lay-smoke"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "summary": "While it is on, the hull no longer turns by itself toward enemies, so the front stays where the player left it. Move and attack orders still work.",
+          "patterns": [],
+          "source": "innate"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Burns out packed infantry and buildings in moments."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Takes a great deal of punishment while it closes in."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Still carries a full turret gun for other targets."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "range:medium",
+          "why": "The flames stop short of tank gun reach, so it has to drive right up."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank, so it arrives late and leaves late."
+        },
+        {
+          "ref": "cost:very-high",
+          "why": "The dearest of the British tanks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns shoot it while it crawls into flame reach."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quicker tanks get behind it where the plate is thinner."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Flames wipe out bunched squads and gun crews."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Sets buildings that shelter the enemy on fire."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It draws the fire while a Firefly does the tank killing."
+        }
+      ],
+      "lineage": "churchill-crocodile",
+      "memorable": "The Churchill that trundles up and hoses the enemy line with fire.",
+      "as_player": "You bull forward behind thick armour, burn out the defenders and shell anything that answers.\nA second player aims the flames while you drive and fire the turret.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Calls it a brawler with a flamethrower that is good against all targets. Shows the last price.",
+          "supports": [
+            "roles",
+            "cost_band",
+            "armament/0",
+            "armament/1",
+            "abilities/1",
+            "strengths",
+            "counters",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/4",
+          "title": "Company of Heroes 2 changelog, page 4, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "October to December 2015",
+          "note": "Forum copy of the official patch notes. October 2015: vehicle flamethrowers leave fires that hurt anyone standing in them. December 2015: the price it still has.",
+          "supports": [
+            "cost_band",
+            "armament/1/traits"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "Company of Heroes 2 changelog, page 5, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "June 2016 to April 2017",
+          "note": "Forum copy of the official patch notes. June 2016: random engine criticals only near destruction. April 2017: the handbrake switch for this tank.",
+          "supports": [
+            "abilities/2",
+            "armour/models"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "Company of Heroes 2 changelog, page 6, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "December 2017 and December 2018",
+          "note": "Forum copy of the official patch notes. Late 2017: the turret gun answers attack orders; flame reach, health and armour. December 2018: stronger gun and smoke shells to support others.",
+          "supports": [
+            "abilities/0",
+            "armament/0",
+            "armament/1/range",
+            "armour/notes",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "Company of Heroes 2 changelog, page 7, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "2019",
+          "note": "Forum copy of the official patch notes. 2019: the call-in now depends on a tech specialisation.",
+          "supports": [
+            "tier"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "mobility/speed",
+          "note": "Speed and the running-over flag rest on the speed tab of the community spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "armour/models",
+          "note": "Front and rear values come from the armour and penetration tab of the community spreadsheet (docs.google.com, gid 1638665511). Page 8 of the changelog adds that a nearly dead tank can lose its main gun."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Pages 3 and 4 of the changelog say vehicle flamethrowers leave fires that hurt whoever stands in them; the flame tab of the community spreadsheet (docs.google.com, gid 518369360) has a separate entry for that damage of this tank. Splash is left off: no page says the jet itself hits several targets."
+        },
+        {
+          "path": "armament",
+          "note": "No page read says whether a coaxial machine gun stays beside the turret gun, so none is coded."
+        },
+        {
+          "path": "abilities",
+          "note": "The flame tab of the community spreadsheet (docs.google.com, gid 518369360) holds a sweeping fire setting; no page read names a button for it, so it is not coded as an ability."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The reach figure makes it medium against the rifle, although flamethrowers are usually short."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its short flame reach, slow pace and thinner rear; no page names these matchups."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Buffer comes from the smoke shell, added in December 2018 so the tank can support others. Anti-infantry comes from the flames and the gun's blast. Area denial, from the burning ground the flames leave, would rank third."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on the blast tab of the community spreadsheet (docs.google.com, gid 1619743570), which gives this gun a small blast radius."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "That the flames come from the front of the hull rests on the wiki's British Forces page (companyofheroes.fandom.com/wiki/British_Forces), which also backs the body note and the gunner seat."
+        },
+        {
+          "path": "counters/1",
+          "note": "That the flames destroy buildings rests on the wiki's British Forces page (companyofheroes.fandom.com/wiki/British_Forces)."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price is that of the December 2015 notes on page 4 of the changelog; the guide shows the same and no later note changes it."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "abilities",
+          "used": "no entry for a flame sweep",
+          "note": "A sweeping flame attack appears only as a weapon profile in the game data; how a player triggers it is not shown."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "used": "none",
+          "wanted": "keep the hull facing one way",
+          "note": "A switch that stops the hull from turning toward targets by itself has no pattern."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    },
+    {
+      "id": "coh2.british.churchill-avre",
+      "game": "coh2",
+      "introduced_in": "coh2-british-forces",
+      "faction": "british",
+      "name": "Churchill AVRE",
+      "flavour_affinity": [
+        "allied",
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "anti-infantry",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Hammer Tactics or Anvil Tactics",
+        "basis": "A Royal Engineer commander call-in that also needs Hammer or Anvil Tactics."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1065,
+        "basis": "A little over one and a half times the price of a standard medium tank."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": [
+          "crush",
+          "boost"
+        ],
+        "speed": "medium",
+        "speed_raw": 1.3,
+        "notes": "About three fifths the pace of the standard medium tank (T-34/76). It runs soldiers over. The speed burst needs Hammer Tactics and an engineer repair."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "A battle tank (step 4). Health is well above a standard medium tank, below the plain Churchill. The rear is about two thirds of the front, which was thinned in September 2021."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "proposal",
+        "notes": "No sight figure found."
+      },
+      "armament": [
+        {
+          "name": "Machine guns",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "summary": "Fire at soldiers in reach on their own unless the tank is told to hold fire."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The machine guns count as one weapon, so one player runs the whole tank."
+      },
+      "abilities": [
+        {
+          "name": "Fire Petard Mortar",
+          "kind": "active",
+          "cooldown": "medium",
+          "summary": "Lobs one huge spigot-mortar bomb about a rifle's reach away. It smashes troop clusters and fortifications, always gets through armour and stuns a tank it hits. The tank must show itself to fire and then reloads for a long while.",
+          "patterns": [
+            "fire-power-shot"
+          ],
+          "source": "innate"
+        },
+        {
+          "name": "Emergency War Speed",
+          "kind": "active",
+          "cooldown": "per-life",
+          "summary": "With Hammer Tactics taken, Royal Engineers who repair the tank arm a single burst of speed that also makes it harder to hit. It has to be armed again by another repair.",
+          "patterns": [
+            "overclock-self"
+          ],
+          "source": "upgrade"
+        },
+        {
+          "name": "Designate Command Vehicle",
+          "kind": "passive",
+          "summary": "The Royal Engineer commander that brings the AVRE can also turn it into a command vehicle. Infantry and vehicles around it fight better, while its own mortar reloads more slowly.",
+          "patterns": [
+            "rally-allies"
+          ],
+          "source": "commander-power"
+        },
+        {
+          "name": "Reconnaissance flight",
+          "kind": "active",
+          "summary": "As a command vehicle it can spend munitions to call a scout plane that uncovers an area for a while.",
+          "patterns": [
+            "reveal-area"
+          ],
+          "source": "commander-power"
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "A destroyed tank stays as a wreck that engineers can salvage for resources."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "One bomb can end a bunched group or a strongpoint."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick plate lets it drive into range of its target."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Between mortar shots it has only machine guns and cannot fight tanks."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Slow for a tank, so it is easy to dodge and to outflank."
+        },
+        {
+          "ref": "cost:high",
+          "why": "A costly specialist with one trick."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Tank killers can hammer it while the mortar reloads."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Fast units slip round its sides and back, or leave the blast area in time."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "The blast wipes out crowded squads and gun lines."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Flattens fortifications and the troops holding them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "It takes the hits while a Firefly deals with enemy tanks."
+        }
+      ],
+      "lineage": "churchill-avre",
+      "memorable": "A Churchill with a giant mortar that throws one enormous bomb a short way.",
+      "as_player": "You creep up under heavy armour, pick your moment and drop the big bomb on a crowd or a bunker.\nThen you back away and keep your machine guns busy while it reloads.",
+      "sources": [
+        {
+          "url": "https://www.coh2.org/guides/40402/british-forces-unit-guide",
+          "title": "British Forces Unit Guide, COH2.org",
+          "kind": "guide",
+          "accessed": "2027-01-01",
+          "note": "Prints the game's own unit descriptions with jokes mixed in; only the plain sentences and the closing line are used for roles. Calls it a brawler with a huge mortar that is good against all targets; its price is older.",
+          "supports": [
+            "roles",
+            "abilities",
+            "strengths",
+            "counters",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/British_Forces",
+          "title": "British Forces, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2027-01-01",
+          "note": "Unit list: the petard mortar against strongpoints and troop clusters, and machine guns that keep firing on their own.",
+          "supports": [
+            "armament",
+            "abilities/0",
+            "strengths",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "Company of Heroes 2 changelog, page 6, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "December 2017",
+          "note": "Forum copy of the official patch notes. December 2017: price, health and armour, a longer reload, the need to expose itself and a sure stun on tanks; the command vehicle with its aura and scout plane, whose penalty also slows this tank's mortar.",
+          "supports": [
+            "cost_band",
+            "abilities/0",
+            "armour/notes",
+            "countered_by",
+            "abilities/2",
+            "abilities/3",
+            "roles/secondary"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "Company of Heroes 2 changelog, page 7, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "2019",
+          "note": "Forum copy of the official patch notes. 2019: the call-in now depends on a tech specialisation.",
+          "supports": [
+            "tier"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "Company of Heroes 2 changelog, page 8, COH2.org forum",
+          "kind": "community",
+          "accessed": "2027-01-01",
+          "version": "February 2021 to June 2022",
+          "note": "Forum copy of the official patch notes. February 2021: the rule for main gun criticals. June 2021: turret and machine gun behaviour. September 2021: higher fuel price and thinner front armour.",
+          "supports": [
+            "cost_band",
+            "armour/notes",
+            "armour/models",
+            "armament/0"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament",
+          "note": "The mortar is the tank's main gun but is fired from its own button, so it is coded as an ability and the machine guns are the only weapon entry."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The small arms tab of the community spreadsheet (docs.google.com, gid 705637913) has a coaxial gun for the AVRE turret and one hull gun for the Churchill family. The cited pages only speak of machine guns, so they stay one entry with the turret mount."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "Speed and the running-over flag rest on the speed tab of the community spreadsheet (docs.google.com, gid 254100325)."
+        },
+        {
+          "path": "armour/models",
+          "note": "Front and rear values come from the armour and penetration tab of the community spreadsheet (docs.google.com, gid 1638665511); the September 2021 notes lower the front."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the blast of the mortar and from the machine guns. Buffer comes only from the command vehicle, which a commander brings. Siege is left out because the mortar reaches only about as far as a rifle, even though it breaks defences."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The reload rests on the December 2017 change; ranks shorten it."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from its long reload, slow pace and weak flanks, the last of which the late 2017 notes mention."
+        },
+        {
+          "path": "abilities/2",
+          "note": "Coded on this tank because the December 2017 notes say its mortar suffers the penalty of a command vehicle; the ability can go on nearly any British vehicle."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach rests on the small arms tab of the community spreadsheet (docs.google.com, gid 705637913)."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "armament",
+          "used": "machine guns as the only weapon",
+          "note": "The tank is bought for its mortar, which the weapons rule counts as an ability; the role rules therefore read only the machine guns."
+        },
+        {
+          "path": "roles",
+          "used": "assault, anti-infantry, buffer",
+          "wanted": "siege",
+          "note": "The mortar is there to break defences, which is siege work, but it reaches only medium range and so misses what the role requires."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent brit-tanks"
+    }
+  ]
+}

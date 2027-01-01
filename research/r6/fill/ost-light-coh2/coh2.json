@@ -1,0 +1,2336 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh2",
+  "units": [
+    {
+      "id": "coh2.ostheer.sdkfz-222-scout-car",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "SdKfz 222 Scout Car",
+      "flavour_affinity": [
+        "allied"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": [
+          "anti-infantry",
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Leichte Mechanized Kompanie",
+        "basis": "Built at the Leichte Mechanized Kompanie (unit page), the tech building that the first Battle Phase opens; the registry tier map puts it at t2."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower plus three times fuel, with the manpower price as the May 2018 update lowered it and as the unit page lists it, stays below the low threshold, under half the mean price of the anchor tanks. An older price sheet still shows the dearer figure (see uncertain)."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Wheeled and steering in arcs. A little quicker than the standard medium tanks, and the wiki counts its pace as a main asset for flanking. The speed sheet shows that it crushes nothing. The third rank makes it faster still."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A wheeled armoured car whose autocannon and coaxial machine gun sit in a turret (unit page). No page says that its crew sit exposed, so the turret decides the plan; the real vehicle was open-topped (see uncertain). Medium, the size of armoured cars."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Thin armoured-car plate that turns some small-arms fire but not anti-tank guns or tank shells. The rear is about half as thick as the front. Hits are checked against penetration; as it nears death the gun can be knocked out and the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [
+          "detector"
+        ],
+        "basis": "in-game",
+        "notes": "Sees further than a rifle squad, though not past the long edge. A 2015 patch greatly widened the circle in which it finds camouflaged enemies. The second rank adds sight, and some commanders sell spotting scopes that extend it while the car stands still."
+      },
+      "armament": [
+        {
+          "name": "2 cm KwK 30 autocannon",
+          "slot": "primary",
+          "family": "autocannon",
+          "damage": "explosive",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "low-air",
+            "high-air",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "magazine",
+            "anti-air"
+          ],
+          "summary": "Fires quick bursts, then reloads. Strong against soldiers and light vehicles, also used on aircraft, and poor against medium tanks or anything heavier."
+        },
+        {
+          "name": "7.92 mm MG34 coaxial",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Sits beside the cannon in the turret and usually shoots the same target; it mostly adds a little stopping power against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has no player seats. The driver fires both guns, which share a turret. It carries no one."
+      },
+      "abilities": [
+        {
+          "name": "Infantry Awareness",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank. For a small munitions cost, the crew show enemy infantry in a wide circle around the car on the minimap, through the fog, for a short while.",
+          "patterns": [
+            "reveal-area"
+          ]
+        },
+        {
+          "name": "Panzer Tactician",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Only with certain commanders, and for munitions: the car pours smoke around itself for a few seconds and hides in it, and it can keep driving meanwhile.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to get round weapon teams and drive behind the enemy line after rocket artillery (unit page)."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its rapid cannon cuts down infantry and light vehicles, and the unit page lists aircraft among its prey."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "It is good at sniffing out camouflaged enemies: a patch widened its detection circle a great deal."
+        },
+        {
+          "ref": "pattern:reveal-area",
+          "why": "With a rank it can show infantry hidden by fog on the minimap, to plan a push or guard a flank (unit page)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its light plate falls quickly to anti-tank guns and tanks; the wiki ranks it the weakest of the light tank kind."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "Its small shells do little to medium tanks and heavier, so it has to keep clear of them."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank weapons kill its thin hull fast."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Medium tanks and above shrug off its cannon and wreck it quickly."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "In a straight duel, true light tanks beat it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "weapon:sniper",
+          "why": "It hunts snipers well, and a patch removed the penalty its coaxial gun had against them."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its speed lets it get round weapon teams and cut down soldiers."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Driving round the front, it finds and kills rocket artillery behind the lines."
+        },
+        {
+          "ref": "class:aircraft",
+          "why": "The unit page names aircraft among the things its cannon works on."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Reasoned: an anti-tank gun behind it can stop the tanks that its cannon cannot hurt."
+        }
+      ],
+      "memorable": "The cheap, quick armoured car that hunts snipers and weapon teams, reveals hidden infantry and sniffs out camouflage.",
+      "as_player": "You drive a quick, thin-skinned wheeled car and fire its cannon and machine gun from one turret. Flank soldiers and gun teams, check for hidden enemies, and leave before tanks or anti-tank guns find you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SdKfz_222_Scout_Car",
+          "title": "SdKfz 222 Scout Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, building, weapons, rank ability, armour, sight and tactics.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "abilities/0",
+            "strengths/0",
+            "strengths/1",
+            "strengths/3",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. The May 2018 notes lower the 222 manpower price and lift the coaxial gun's sniper penalty.",
+          "supports": [
+            "cost_band",
+            "counters/0"
+          ],
+          "version": "patches of August 2017 to May 2019"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. A 222 note says its autocannon leaned on area damage and trims it.",
+          "supports": [
+            "armament/0/traits"
+          ],
+          "version": "patches of April 2016 to April 2017"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/3",
+          "title": "CoH2 changelog thread, page 3, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. A note widens the circle in which the 222 finds camouflaged units.",
+          "supports": [
+            "sensors/traits",
+            "strengths/2",
+            "counters/0"
+          ],
+          "version": "patches of 2015 and 2016"
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 vehicle speed sheet (community spreadsheet)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Speed and crush columns, filled before February 2021.",
+          "supports": [
+            "mobility/speed",
+            "mobility/traits"
+          ],
+          "version": "before February 2021"
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "The community price sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) still lists the manpower price from before the May 2018 cut. The patch note and the unit page agree on the lower one, which is used.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/primary",
+          "note": "No copy of the in-game description was found: the unit page intro has no closing line. Scout rests on the unit name, Scout Car, at the generalist step, with its speed and detector meeting the requirement."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Assault comes from medium armour and a medium-range gun; no page says it cannot fight at the front, although the unit page sends it round flanks and warns that anti-tank weapons kill it. Order is anti-infantry first, from the coaxial gun."
+        },
+        {
+          "path": "armament/0/can_target",
+          "note": "Aircraft rests on the tactics text of the unit page and on a community sheet of guns that can shoot down planes, which lists this cannon (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=193111409). No page says which air layer; both are listed."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on a 2016 patch comment about area damage and on a community blast sheet that gives the shell a small burst area (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570). Anti-air follows from listing aircraft."
+        },
+        {
+          "path": "body/plan",
+          "note": "The real car had an open-topped turret, which would point to open-mount; the game pages do not say the crew are exposed, so the turret decides."
+        },
+        {
+          "path": "sensors/traits",
+          "note": "The wider detection circle comes from a 2015 patch note; no later note removes it."
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "Cooldown figure from the unit page only."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned pairing: no page names a partner."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "lineage": "sdkfz-222-scout-car"
+    },
+    {
+      "id": "coh2.ostheer.sd-kfz-234-puma-armored-car",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Sd.Kfz. 234 'Puma' Armored Car",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "assault"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A call-in of the Mobile Defense Doctrine, built at the headquarters since April 2020 with no tech building (patch notes). It is that commander's dearest ability in command points (coh2stats), and a 2021 patch note speaks of its late timing, so it is a late unlock."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 480,
+        "basis": "Manpower plus three times fuel from the unit page lies between the low and medium thresholds, about three quarters of the mean price of the anchor tanks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Eight-wheeled, fast on open ground but poor across rough country (unit page). A little quicker than the standard medium tanks. The third rank adds speed."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "An eight-wheeled armoured car with its gun and coaxial machine gun in a turret. Medium, the size of armoured cars."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Armoured-car plate, thicker than the smaller scout car, with the rear half as thick as the front. Hits are checked against penetration; near death the gun can be knocked out and the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees further than a rifle squad, though not past the long edge. The second rank adds sight. The unit page also lists spotting scopes, but the commanders that sell them do not bring this car."
+      },
+      "armament": [
+        {
+          "name": "5 cm KwK 39 L/60",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "The main turret gun: good damage against vehicles, with a reach well past rifle range. Its shell also hurts what stands right beside the impact."
+        },
+        {
+          "name": "7.92 mm MG42 coaxial",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Fires beside the main gun and adds only a little fire against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has no player seats. The driver fires both guns. It carries no one."
+      },
+      "abilities": [
+        {
+          "name": "Aimed Shot",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank, for munitions: one extremely accurate shot that breaks a light vehicle's engine, stuns a vehicle without a turret and jams a turreted one's turret. Against turretless targets the stun now stops their weapons and slows them sharply for a moment.",
+          "patterns": [
+            "fire-power-shot"
+          ]
+        },
+        {
+          "name": "Panzer Tactician",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Only with certain commanders, the one that brings this car among them, and for munitions: it pours smoke around itself for a few seconds and hides in it, and can keep driving meanwhile.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its gun hurts most vehicles, tanks included, from a good distance (unit page)."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Its speed lets it circle unguarded assault guns and hit side and rear armour."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "With a rank, one precise shot can cripple an engine or lock a turret."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mobility:wheels",
+          "why": "Its game description warns that it copes badly off good ground."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The coaxial gun gives only minor fire against soldiers."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "It is still a light car: even a machine-gun bunker does some damage, so the unit page says to keep watching it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Reasoned: anti-tank guns and tank destroyers punish armoured-car plate."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Reasoned: in a head-on fight a medium or heavy tank outlasts it, so it has to go round."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its official line rates it good against vehicles, and it flanks bigger armour."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "It takes out machine-gun bunkers and fighting positions, taking little damage from them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Reasoned: soldiers beside it deal with the infantry that its minor coaxial gun cannot clear."
+        }
+      ],
+      "memorable": "The commander's fast eight-wheeled tank hunter, with one aimed shot that freezes a turret.",
+      "as_player": "You drive a fast wheeled tank hunter and fire its cannon from the turret. Circle to the weak side of enemy armour, save the aimed shot for the moment a tank turns on you, and stay off broken ground.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Puma",
+          "title": "Sd. Kfz. 234 'Puma', Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "One page for both German armies; its box gives the Ostheer version. Description, price, armour, weapons and tactics.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "strengths/0",
+            "strengths/1",
+            "weaknesses",
+            "counters",
+            "combos",
+            "abilities/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Moves the Ostheer Puma to the headquarters and swaps its old rank ability for Aimed Shot.",
+          "supports": [
+            "tier",
+            "abilities/0"
+          ],
+          "version": "patches of June 2019 to January 2021"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Changes what Aimed Shot does to vehicles without a turret and calls the Puma a late unlock.",
+          "supports": [
+            "tier",
+            "abilities/0",
+            "roles"
+          ],
+          "version": "patches of February 2021 to June 2022"
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/258891",
+          "title": "Mobile Defense Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text and command points of the commander's abilities.",
+          "supports": [
+            "tier",
+            "abilities/1"
+          ],
+          "version": "commander data of 10 September 2021"
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 ability guide mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Effects and munitions cost of Aimed Shot, April 2019.",
+          "supports": [
+            "abilities/0",
+            "strengths/2"
+          ],
+          "version": "April 2019"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier",
+          "note": "Older page 6 notes and the price sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) still place the Puma at the Leichte Mechanized Kompanie after Battle Phase 2; the April 2020 change in page 7 supersedes them. Late follows from the command points."
+        },
+        {
+          "path": "roles/primary",
+          "note": "The unit page's opening text, with its closing line on vehicles, is read as a copy of the game description, although it is not one of the six pages the registry note lists."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry is left out because that description calls the coaxial fire minor. Assault is kept: no page says the Ostheer car cannot fight at the front, though the OKW version is called fragile."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page gives a wait for Aimed Shot, so the cooldown is left out. The unit page gives one only for the older Target Weak Point that it replaced."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "Page 8 lowers the sight of the OKW Puma, in the OKW section. The Ostheer car is taken as unchanged from the unit page figure."
+        },
+        {
+          "path": "countered_by",
+          "note": "Both entries are reasoned from its thin armour; no page names a counter."
+        },
+        {
+          "path": "combos/0",
+          "note": "Reasoned pairing from the description calling the coaxial fire minor."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on a community blast sheet only (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the shell a burst area far smaller than that of artillery. The unit page says nothing about it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "lineage": "sdkfz-234-armored-car"
+    },
+    {
+      "id": "coh2.okw.sd-kfz-234-puma-heavy-armored-car",
+      "game": "coh2",
+      "introduced_in": "coh2-western-front-armies",
+      "faction": "okw",
+      "name": "Sd.Kfz. 234 'Puma' Heavy Armored Car",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Mechanized Regiment Headquarters",
+        "basis": "Built at the Mechanized Regiment Headquarters (OKW unit guide), a truck that needs no earlier building; the registry tier map puts it at t1."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 530,
+        "basis": "Manpower plus three times fuel from the community price sheet lies between the low and medium thresholds, about four fifths of the mean price of the anchor tanks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Eight-wheeled, fast on open ground but poor across rough country (shared unit page). A little quicker than the standard medium tanks."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "An eight-wheeled armoured car with its gun and coaxial machine gun in a turret. Medium, the size of armoured cars."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Armoured-car plate with the rear half as thick as the front. Fragile for an anti-tank vehicle. Hits are checked against penetration; near death the gun can be knocked out and the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A 2021 patch cut its sight to a little more than a rifle squad's; the second rank wins the old reach back. At the fifth and last rank it also reveals enemy vehicles near it, without a button."
+      },
+      "armament": [
+        {
+          "name": "5 cm KwK 39 L/60",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "A hard-hitting turret gun that threatens most armoured vehicles and reaches well past rifle range. Its shell also hurts what stands right beside the impact."
+        },
+        {
+          "name": "7.92 mm MG42 coaxial",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "Fires beside the main gun and helps a little against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has no player seats. The driver fires both guns. It carries no one."
+      },
+      "abilities": [
+        {
+          "name": "Aimed Shot",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank, for munitions: one extremely accurate shot that breaks a light vehicle's engine, stuns a vehicle without a turret and jams a turreted one so it struggles to shoot back. The OKW guide recommends it against medium armour and up.",
+          "patterns": [
+            "fire-power-shot"
+          ]
+        },
+        {
+          "name": "Smoke",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "Stock, with no rank needed: a button that covers the car in smoke.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "HEAT Shells",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "Only with a certain commander, and for munitions: for a while its gun hits harder and goes through armour better.",
+          "patterns": [
+            "overclock-self"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its five-centimetre gun threatens most armoured vehicles and is rated good against light vehicles and light tanks (game description)."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It is quick with good reach, built for hit-and-run and flanking shots at weak rear armour (OKW guide)."
+        },
+        {
+          "ref": "pattern:fire-power-shot",
+          "why": "With a rank, one precise shot jams a turret so the target struggles to answer (OKW guide)."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "It is relatively fragile for an anti-tank vehicle (OKW guide)."
+        },
+        {
+          "ref": "mobility:wheels",
+          "why": "Its pace suffers across rough country (shared unit page)."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "The guide warns to stay out of direct fights with anti-tank weapons."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The guide also warns against meeting tanks head on."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its game description rates it good against light vehicles and light tanks."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Flanking to hit the weak rear plate, it hurts enemy vehicles (OKW guide)."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "The OKW guide suggests it as an addition to your other anti-tank forces."
+        }
+      ],
+      "memorable": "The OKW's fragile but hard-hitting eight-wheeler that darts in, jams a turret and runs.",
+      "as_player": "You drive a fast, fragile anti-tank car with a turret gun. Hit the rear of enemy armour and pull away, and keep the aimed shot for the tanks that can turn on you.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Puma",
+          "title": "Sd. Kfz. 234 'Puma', Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "One page for both German armies; weapons, armour and speed.",
+          "supports": [
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "weaknesses/1"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/guides/18815/oberkommando-west-unit-guide",
+          "title": "Oberkommando West unit guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Quotes the unit's in-game description; building, role and the rank ability.",
+          "supports": [
+            "roles",
+            "tier",
+            "abilities/0",
+            "strengths",
+            "weaknesses/0",
+            "countered_by",
+            "counters",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Gives the wait of the Puma's smoke, shows it using HEAT shells and limits its detection to vehicles.",
+          "supports": [
+            "abilities/1",
+            "abilities/2",
+            "sensors/notes"
+          ],
+          "version": "patches of April 2016 to April 2017"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Cuts the OKW Puma's sight and changes its second rank; changes Aimed Shot against turretless vehicles.",
+          "supports": [
+            "sensors",
+            "abilities/0"
+          ],
+          "version": "patches of February 2021 to June 2022"
+        },
+        {
+          "url": "https://www.coh2.org/guides/88945/the-coh2-ability-guide-mark-2-0",
+          "title": "The CoH2 ability guide mark 2.0, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "Effects and munitions cost of Aimed Shot, April 2019.",
+          "supports": [
+            "abilities/0",
+            "abilities/2"
+          ],
+          "version": "April 2019"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "cost_band/raw",
+          "note": "Price from the community price sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354), which is not in the source list. The OKW unit guide shows the same one, no later patch note changes it, and the unit page box shows only the Ostheer version's price."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry comes from the coaxial gun. Assault is left out because the guide wants it to hit and run and the army page (https://companyofheroes.fandom.com/wiki/Oberkommando_West) calls it a glass cannon."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No page gives a wait for Aimed Shot, so the cooldown is left out. The shared unit page gives one only for Target Weak Point, the shot the Ostheer car had before it took over this one."
+        },
+        {
+          "path": "sensors",
+          "note": "The gift of the fifth rank is read on a community sheet of rank bonuses (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1669398800), which says enemies in general. The page 5 patch note, which limits it to vehicles, is followed. It is always on, so it stands in the notes and not among the abilities.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1",
+          "note": "The shared unit page names the coaxial MG42 without saying it for the OKW version separately; a 2018 patch note also speaks of hull machine guns on both armies' Pumas."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash rests on a community blast sheet only (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1619743570), which gives the shell a burst area far smaller than that of artillery. The unit page says nothing about it."
+        },
+        {
+          "path": "abilities/1",
+          "note": "Smoke rests on an aside in the page 5 patch notes, in the entry of the British AEC, that gives how long the Puma's smoke takes to come back. That it is stock follows from the rank lists, which do not name it, and from a forum thread of December 2014 (https://coh2.org/topic/28816/title/post/261707). No page describes the button, and no later patch note removes it."
+        },
+        {
+          "path": "abilities/2",
+          "note": "The commander page (https://coh2stats.com/commanders/wgerman/257800) gives the shells to tanks in general. A bug fix on page 5 of the patch notes shows the Puma using them, and a community data sheet has a row for its gun with them (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1638665511). No page gives the wait, so the cooldown is left out."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "lineage": "sdkfz-234-armored-car"
+    },
+    {
+      "id": "coh2.ostheer.panzerwerfer-42",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "Panzerwerfer 42",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Heavy Panzer Korps",
+        "basis": "Built at the Heavy Panzer Korps (unit page and price sheet), the last Ostheer tech building, which the registry tier map puts at t3."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 615,
+        "basis": "Manpower plus three times fuel from the unit page, matching the price sheet, is just over the medium threshold and a little under the mean price of the anchor tanks."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [
+          "crush"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.27,
+        "notes": "A half-track, about the pace of the standard medium tanks. The speed sheet marks it as able to crush."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A half-track chassis carrying a rocket launcher of ten tubes, plus a machine gun that faces forward. The unit page lists no squad space."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Half-track plate that may deflect some small-arms fire, with the rear half as thick as the front and very little health: one tank shell can finish it. Hits are checked against penetration; near death the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as a rifle squad. Some commanders sell spotting scopes that extend it while it stands still."
+      },
+      "armament": [
+        {
+          "name": "7.92 mm MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A forward-facing gun kept for defence against soldiers who get close."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has no player seats. The driver fires the gun and calls the barrages. It carries no one."
+      },
+      "abilities": [
+        {
+          "name": "15cm Rocket Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Pick an area far away and the launcher fires a free, high-arcing volley of rockets across it. The blasts suppress and can pin soldiers. It cannot drop them close to itself, and it then needs a long recharge.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Low Angle 15cm Rocket Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank, for munitions: the same volley sent on a flat path, one rocket after another, so it lands sooner but does not suppress.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Panzer Tactician",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Only with certain commanders, and for munitions: it pours smoke around itself for a few seconds, which gives this frail launcher a better chance to get away.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:bombard-area",
+          "why": "A wide rocket volley tears up infantry groups and pins them, and punishes anything that stays put (unit page)."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its half-track plate can stop some bullets and give it a chance to get away (unit page)."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Its game description says to fire and relocate, and its pace lets it do so."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Very delicate: a direct tank hit can kill it at once, so it belongs far behind the line."
+        },
+        {
+          "ref": "pattern:bombard-area",
+          "why": "The volley is not very accurate, so moving targets escape, and the recharge is long."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "A tank that reaches it destroys it quickly."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Its barrage gives it away to counter-battery fire unless it relocates."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Bunched soldiers are its best target; the rockets suppress them."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its game description rates it good against targets that cannot move, and it breaks down heavily defended spots."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Reasoned: the volley reaches far past its own sight, so someone forward must find the targets."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Reasoned: soldiers out front keep flankers away from this delicate vehicle."
+        }
+      ],
+      "memorable": "The Ostheer's rocket half-track: a howling volley that pins whole groups, then a hurried move.",
+      "as_player": "You drive a fragile rocket half-track well behind your lines. Pick a spot for the volley, then move at once; the front gun only covers you against soldiers who slip close.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzerwerfer_42_Multiple_Rocket_Launcher",
+          "title": "Panzerwerfer 42 Multiple Rocket Launcher, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: building, price, armour, weapons, barrages and tactics.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by/0",
+            "counters"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. February 2021 drops the counter barrage and adds the low-angle volley.",
+          "supports": [
+            "abilities/1"
+          ],
+          "version": "patches of February 2021 to June 2022"
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=254100325",
+          "title": "CoH2 vehicle speed sheet (community spreadsheet)",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Speed and crush columns, filled before February 2021.",
+          "supports": [
+            "mobility/speed",
+            "mobility/traits"
+          ],
+          "version": "before February 2021"
+        },
+        {
+          "url": "https://www.coh2.org/guides/2573/german-unit-guide",
+          "title": "German unit guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player's description and tips; no date on the entry.",
+          "supports": [
+            "weaknesses/1",
+            "countered_by/1",
+            "counters/1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The closing line of the description on the unit page calls it a barrage weapon, read as naming artillery work (step 1). It rests on the barrage button: the only weapon is the machine gun (see atypical)."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-infantry rests on the small-arms machine gun and the description calling the volley deadly to infantry."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "The page says forward-facing; a launcher rack allows no body aim, so limited arc."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The unit page gives a reach for the rockets only. A community sheet of small arms (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=705637913) gives this machine gun the reach of the rifles, so medium."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit page's rank list still unlocks a Counter Barrage; page 8 of the patch notes removes it and adds the low-angle volley, which is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "abilities/0/cooldown",
+          "note": "The unit page and a community barrage sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013) give different waits, and both are long. A 2021 patch changed only the rank bonus to it.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track has both front wheels and rear tracks and no mobility term fits. Coded wheels with steering handling, since it turns in arcs; tracks would be the other reading."
+        },
+        {
+          "path": "combos",
+          "note": "Both entries are reasoned; no page names a partner."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "No term for a vehicle that steers with front wheels and drives on tracks."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "roles/primary",
+          "rule": "roles:siege requires delivery:lobbed|delivery:drop|range:>=long",
+          "note": "Its only weapon is the defensive machine gun. Siege comes from the barrage button, whose high-arcing rockets reach far beyond its sight."
+        }
+      ]
+    },
+    {
+      "id": "coh2.ostheer.sdkfz-250-7-mortar-half-track",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "SdKfz 250/7 Mortar Half-track",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": [
+          "area-denial",
+          "buffer"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "A call-in of the Spearhead and Festung Support doctrines with no tech building (unit page). On both it is one of the cheaper unlocks in command points (coh2stats), so early."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower from the unit page plus three times the fuel as a later patch lowered it stays below the low threshold. The price sheet does not list it."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.27,
+        "notes": "A half-track, about the pace of the standard medium tanks. It can shell and then move off."
+      },
+      "body": {
+        "plan": "launcher-rack",
+        "size": "medium",
+        "notes": "A half-track carrying an 8cm mortar; the unit page lists no squad space."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Light half-track plate that gives the crew some cover from small arms, with the rear half as thick as the front. Tanks and anti-tank guns get through it. Hits are checked against penetration; near death the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as a rifle squad, far less than the mortar reaches."
+      },
+      "armament": [
+        {
+          "name": "8cm GrW 34 mortar",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash",
+            "min-range"
+          ],
+          "summary": "Lobs high-explosive rounds by itself at enemies within reach, over walls and cover. It cannot hit anything close to the half-track."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has no player seats. The driver aims the mortar and calls its barrages. It carries no one."
+      },
+      "abilities": [
+        {
+          "name": "Mortar Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Free. Shells a chosen spot with a short string of high-explosive mortar rounds.",
+          "patterns": [
+            "bombard-area"
+          ]
+        },
+        {
+          "name": "Smoke Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "Free. Drops smoke rounds that hide a whole area and block sight across it.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "Incendiary Mortar Barrage",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "For munitions, drops incendiary rounds that burn infantry and buildings and leave fire behind. Less accurate than the other barrages, so best against soldiers inside buildings.",
+          "patterns": [
+            "bombard-area",
+            "leave-hazard-zone"
+          ]
+        },
+        {
+          "name": "Counter Barrage",
+          "kind": "toggle",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank. While switched on, it shells enemy artillery by itself whenever that fires within reach, and the other barrages are locked.",
+          "patterns": []
+        },
+        {
+          "name": "Panzer Tactician",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Only with the Spearhead commander, and for munitions: it pours smoke around itself for a few seconds and hides in it while it moves to a safer spot.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules."
+      },
+      "strengths": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Its rounds arc over cover onto soldiers and light targets that stay still."
+        },
+        {
+          "ref": "pattern:leave-hazard-zone",
+          "why": "Burning rounds deny ground and drive troops out of buildings."
+        },
+        {
+          "ref": "pattern:lay-smoke",
+          "why": "Its smoke shells can hide a whole area from sight."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It can fire a barrage and then quickly move off."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its weak armour is open to tanks, anti-tank guns and other mobile threats."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Anything that gets close is safe from its mortar."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Enemy tanks are a serious danger to it (unit page)."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and other anti-tank weapons punish its light plate."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its commander text says it keeps infantry at bay, and fire rounds burn garrisoned troops."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "The guide rates its incendiary barrage as a sniper killer."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "The same barrage forces set-up weapon teams to move."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Counter Barrage answers enemy artillery that fires within reach."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Its ability text calls it vital battlefield support for infantry."
+        }
+      ],
+      "memorable": "A rolling mortar that can pour fire, smoke or explosive over cover, and even hit back at enemy guns by itself.",
+      "as_player": "You drive a lightly armoured mortar half-track. Keep your distance, choose between explosive, smoke and fire rounds, and move before the enemy closes in.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SdKfz_250/7_Mortar_Halftrack_(Ostheer)",
+          "title": "SdKfz 250/7 Mortar Halftrack, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: price, commanders, armour, mortar range and all barrages.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters/3"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/5928",
+          "title": "Spearhead Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text of the commander and the call-in ability, with command points.",
+          "supports": [
+            "tier",
+            "counters/0",
+            "combos/0",
+            "abilities/4"
+          ],
+          "version": "commander data of 10 September 2021"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Lowers the fuel price, raises the minimum range and fixes fire outside the mortar's arc.",
+          "supports": [
+            "cost_band",
+            "armament/0/mount",
+            "armament/0/traits"
+          ],
+          "version": "patches of August 2017 to May 2019"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Says the half-track changes aim at area denial and at answering enemy indirect fire; reworks the incendiary barrage.",
+          "supports": [
+            "roles/secondary",
+            "abilities/2",
+            "abilities/3"
+          ],
+          "version": "patches of June 2019 to January 2021"
+        },
+        {
+          "url": "https://www.coh2.org/guides/2573/german-unit-guide",
+          "title": "German unit guide, coh2.org",
+          "kind": "guide",
+          "accessed": "2026-12-31",
+          "note": "A player's description and tips.",
+          "supports": [
+            "weaknesses/0",
+            "counters/1",
+            "counters/2"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "tier/band",
+          "note": "The Festung Support command points were read on https://coh2stats.com/commanders/wermacht/5571, which is not in the source list."
+        },
+        {
+          "path": "cost_band/raw",
+          "note": "The price sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=2103932354) does not list the half-track: manpower comes from the unit page and fuel from the page 6 patch note, which is newer than the unit page's fuel figure.",
+          "sources_disagree": true
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Area denial rests on the patch note's wording and buffer on the smoke barrage. Anti-infantry would also fit (splash mortar, commander text) but only two places exist."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Limited arc rests on a patch fix that stops mortar half-tracks firing outside their arc and on a community turret sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315), which gives the mortar a narrow slice to each side. That is close to a fixed mount, but the launcher rack plan allows no body aim."
+        },
+        {
+          "path": "abilities/2/patterns",
+          "note": "The lingering fire comes from patch notes on the incendiary shells' burn damage over time; the unit page only says the shells burn."
+        },
+        {
+          "path": "abilities/1",
+          "note": "The unit page and the patch notes of February 2021 (https://www.coh2.org/topic/4307/coh2-changelog/page/8) differ on how many smoke shells are fired; the number is not coded."
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track has both front wheels and rear tracks and no mobility term fits. Coded wheels with steering handling, since it turns in arcs; tracks would be the other reading."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        },
+        {
+          "path": "abilities",
+          "note": "The waits of the three barrages come from a community sheet without column heads (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=657511013). The column is read as the wait because the sheet's damage rate fits only that. The figure sits exactly on the edge of medium and long, which takes the higher band. The sheet is older than the patches of 2021."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "lineage": "mortar-halftrack",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "No term for a vehicle that steers with front wheels and drives on tracks."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "no pattern",
+          "wanted": "counter-battery-fire",
+          "note": "A toggle that makes the unit shell enemy artillery by itself when it fires within reach; no pattern covers answering enemy indirect fire."
+        }
+      ]
+    },
+    {
+      "id": "coh2.ostheer.sdkfz-250-half-track",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "SdKfz 250 Half-track",
+      "flavour_affinity": [
+        "soviet"
+      ],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": [
+          "disabler",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Call-in, early unlock",
+        "basis": "Brought in by the German Mechanized and German Infantry commanders, and with a squad aboard by Mechanized Assault; it arrives from the headquarters without any tech building and each commander unlocks it cheaply (coh2stats), so early."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 270,
+        "basis": "Manpower plus three times fuel from the unit page and price sheet, the same as the patch note that set the call-in, is below the low threshold. The squad that the Mechanized Assault call brings along is not counted."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [
+          "deploy-anchor"
+        ],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "A light half-track, a little quicker than the standard medium tanks. It cannot move in Defensive Mode. The third rank makes it faster."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "An open-topped half-track with a machine gun; a squad riding in it fires out while the vehicle protects it (unit page)."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "crew-casualties",
+          "penetration-check",
+          "zonal"
+        ],
+        "notes": "Light half-track plate, with the rear half as thick as the front. The top is open, and snipers can still pick off riders. Defensive Mode sharply lowers the damage it takes."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as a rifle squad. Some commanders sell spotting scopes that extend it while it stands still."
+      },
+      "armament": [
+        {
+          "name": "7.92 mm MG42",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "The mounted machine gun. In Defensive Mode it reaches further and suppresses soldiers."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 1,
+          "kind": "passenger-firing"
+        },
+        "notes": "The source has no player seats. The driver fires the machine gun. One squad rides, which the batch counts as one seat, and it fires its own weapons from the back."
+      },
+      "abilities": [
+        {
+          "name": "Squad firing from the half-track",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "One infantry squad can ride and shoot out with its own weapons while the half-track protects it.",
+          "patterns": [
+            "passenger-sets-weapon"
+          ]
+        },
+        {
+          "name": "Defensive Mode",
+          "kind": "deploy",
+          "source": "innate",
+          "summary": "Digs in and cannot move; takes much less damage, gains reach and its machine gun suppresses infantry, turning it into a strongpoint.",
+          "patterns": [
+            "deploy-siege-mode",
+            "suppress-with-fire"
+          ]
+        },
+        {
+          "name": "Reinforce nearby infantry",
+          "kind": "passive",
+          "source": "veterancy",
+          "summary": "After its first rank, squads next to it can buy back lost members without walking home.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A toggle: while it is on, the half-track no longer swings round by itself to face enemies, which helps when squads board or refill beside it. It still follows move and attack orders.",
+          "patterns": []
+        }
+      ],
+      "modes": [
+        {
+          "id": "defensive",
+          "name": "Defensive Mode",
+          "via": "deploy-siege-mode",
+          "summary": "Stays in place as a strongpoint: it takes less damage, its machine gun reaches further and suppresses soldiers, and it cannot move until switched off."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules. No page says what happens to the squad inside."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "A squad keeps fighting from inside while the plate covers it."
+        },
+        {
+          "ref": "pattern:suppress-with-fire",
+          "why": "Dug in, it pins down attacking infantry and holds a spot."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "It moves a squad quickly to a fight."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "With a rank it refills squads near the front, and a patch note also lets it share in the veterancy that nearby squads earn."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "passengers:1",
+          "why": "It carries only a single squad."
+        },
+        {
+          "ref": "armour-model:crew-casualties",
+          "why": "Riders under the open top can still be picked out by snipers."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers still pick out passengers in vehicles."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Reasoned: its light plate and small health pool fold to anti-tank weapons."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its gun cuts down soldiers, and dug in it pins them."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "A squad aboard adds its fire and travels faster."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Reasoned: riders fire from inside, so a squad with anti-tank launchers gives it the answer to vehicles that its machine gun lacks."
+        }
+      ],
+      "memorable": "The little open half-track that drives a squad forward, then digs in as a pinning machine-gun nest.",
+      "as_player": "You drive a fast, open half-track with a squad in the back that fights from it. Use the gun on the move, or dig in to pin infantry and hold ground.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Sd.Kfz._250",
+          "title": "SdKfz 250 Half-track, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: garrison, price, armour, Defensive Mode and ranks.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "modes",
+            "strengths",
+            "weaknesses/0",
+            "counters",
+            "combos/0"
+          ]
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/6117",
+          "title": "German Mechanized Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text and command points: the half-track comes from the headquarters for infantry support.",
+          "supports": [
+            "tier"
+          ],
+          "version": "commander data of 10 September 2021"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/8",
+          "title": "CoH2 changelog thread, page 8, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Keeps snipers able to target passengers.",
+          "supports": [
+            "armour/models",
+            "weaknesses/1",
+            "countered_by/0"
+          ],
+          "version": "patches of February 2021 to June 2022"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. A bug fix names the hand-brake command of the 250 half-tracks.",
+          "supports": [
+            "abilities/3"
+          ],
+          "version": "patches of June 2019 to January 2021"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Sets the call-in price of the 250 half-track and lists its dig-in and rank effects.",
+          "supports": [
+            "cost_band",
+            "armament/0",
+            "abilities/1",
+            "abilities/2",
+            "modes",
+            "strengths/3"
+          ],
+          "version": "patches of August 2017 to May 2019"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No description names a job: the commander text says only that it gives infantry support. With one seat it cannot be a transport, so it takes the generalist role."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Disabler rests on Defensive Mode, whose gun suppresses; anti-infantry on the machine gun. Both pages of the wiki entry and the guide treat it mainly as a carrier."
+        },
+        {
+          "path": "tier",
+          "note": "The price sheet lists it under the Kampfgruppe Headquarters, which would be t1. It is coded as a commander call-in, as the registry note treats other vehicles built at the headquarters."
+        },
+        {
+          "path": "tier/band",
+          "note": "Command points of the other two commanders were read on https://coh2stats.com/commanders/wermacht/6118 and https://coh2stats.com/commanders/wermacht/6905, which are not in the source list."
+        },
+        {
+          "path": "armour/models",
+          "note": "The official web manual (https://support.feralinteractive.com/docs/en/companyofheroes2/1.2.3/steam/manual/) calls riders safe inside vehicles; the newer patch notes still let snipers hit them, which is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track has both front wheels and rear tracks and no mobility term fits. Coded wheels with steering handling, since it turns in arcs; tracks would be the other reading."
+        },
+        {
+          "path": "countered_by/1",
+          "note": "Reasoned from its thin armour; no page names a counter."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Limited arc rests on a community turret sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315), which lets the gun cover about a fifth of the circle. The unit page says nothing about it."
+        },
+        {
+          "path": "abilities/3",
+          "note": "Page 7 of the patch notes names the handbrake for this half-track. What it does is read on page 5 (https://www.coh2.org/topic/4307/coh2-changelog/page/5), which is not in the source list and gives it to all transports."
+        },
+        {
+          "path": "abilities",
+          "note": "The unit page also lists the Panzer Tactician smoke through the Spearhead commander. That commander does not bring this half-track, and none of the three that do offers the smoke, so it is not coded."
+        },
+        {
+          "path": "combos/1",
+          "note": "Reasoned from riders firing out. A player guide on coh2.org (https://www.coh2.org/guides/2573/german-unit-guide, 250 Halftrack) gives the same tip, for chasing damaged vehicles."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "fit_notes": [
+        {
+          "path": "roles",
+          "used": "assault",
+          "wanted": "transport",
+          "note": "Its main job is carrying a squad, but with one seat by the batch's convention it cannot take the transport role."
+        },
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "No term for a vehicle that steers with front wheels and drives on tracks."
+        },
+        {
+          "path": "abilities/3/patterns",
+          "used": "no pattern",
+          "wanted": "hold-facing",
+          "note": "A toggle that stops a vehicle from turning by itself; no pattern covers it. Patch notes give it to every transport in the game, so the merge pass decides whether it stays on the units."
+        }
+      ]
+    },
+    {
+      "id": "coh2.ostheer.sdkfz-251-half-track",
+      "game": "coh2",
+      "faction": "ostheer",
+      "name": "SdKfz 251 Half-track",
+      "flavour_affinity": [],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": [
+          "support",
+          "anti-infantry"
+        ]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Leichte Mechanized Kompanie",
+        "basis": "Built at the Leichte Mechanized Kompanie (unit page), the tech building that the first Battle Phase opens; the registry tier map puts it at t2."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 290,
+        "basis": "Manpower plus three times fuel from the unit page, matching the price sheet, stays below the low threshold. The flame conversion is an extra purchase and is not counted."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "A half-track, a little quicker than the standard medium tanks, and it crushes nothing. The second rank adds speed."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "An armoured half-track whose riders sit inside; the unit page calls it closed-topped, so they cannot shoot out. Medium, the size of an armoured personnel carrier."
+      },
+      "armour": {
+        "class": "medium",
+        "models": [
+          "penetration-check",
+          "zonal",
+          "directional"
+        ],
+        "notes": "Half-track plate that stops small-arms fire well enough, with the rear half as thick as the front. Its threats are anti-tank guns, mortar fire and soldiers carrying anti-tank weapons. Hits are checked against penetration; near death the engine can fail until repaired."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "A 2019 patch let it see somewhat further than a rifle squad so it can spot for gun teams; the flame conversion takes that back. Spotting scopes from some commanders extend it while it stands."
+      },
+      "armament": [
+        {
+          "name": "7.92 mm MG42 (two)",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [],
+          "summary": "A pair of mounted machine guns against soldiers."
+        },
+        {
+          "name": "Flame projectors (251/16 conversion)",
+          "slot": "acquired",
+          "family": "flamethrower",
+          "damage": "fire",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": [
+            "infantry",
+            "ground-vehicle",
+            "structure"
+          ],
+          "traits": [
+            "splash"
+          ],
+          "summary": "Two side projectors that burn infantry, even behind cover or inside buildings, and reach further than the engineers' flamethrower.",
+          "condition": "Bought on the unit for munitions, which turns it into the 251/16 flame variant: it loses its passenger hold and reinforcing, and can no longer act as an observation post.",
+          "patterns": [
+            "upgrade-in-field"
+          ]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 2,
+          "kind": "passenger-cargo"
+        },
+        "notes": "The source has no player seats. The driver fires the guns. Two squads ride, one seat each by the batch's convention; until the flame conversion it also takes heavy-weapon crews and snipers."
+      },
+      "abilities": [
+        {
+          "name": "Troop hold",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Carries two infantry squads, or gun teams and snipers, protected inside; they cannot fire while aboard.",
+          "patterns": [
+            "carry-passengers"
+          ]
+        },
+        {
+          "name": "Reinforcement point",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads beside it can buy back lost members. The flame conversion removes this.",
+          "patterns": [
+            "reinforce-squad"
+          ]
+        },
+        {
+          "name": "In-hold healing",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Squads riding inside slowly recover health while the half-track is out of combat.",
+          "patterns": [
+            "repair-allies"
+          ]
+        },
+        {
+          "name": "Plant Schu-Mine 42",
+          "kind": "active",
+          "source": "veterancy",
+          "summary": "Unlocked by the first rank, for munitions: stands still a while and plants small mines that kill infantry and can break a vehicle's engine.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Mobile Observation Post",
+          "kind": "deploy",
+          "source": "commander-power",
+          "summary": "With certain commanders, an unconverted half-track deploys: it loses movement and weapons, shows nearby enemies on the maps and can launch flares. It cannot do this with spotting scopes fitted.",
+          "patterns": [
+            "deploy-siege-mode",
+            "reveal-area"
+          ]
+        },
+        {
+          "name": "Observation post camouflage",
+          "kind": "passive",
+          "source": "commander-power",
+          "summary": "While deployed as an observation post it is camouflaged and seen only by enemies that come close.",
+          "patterns": [
+            "cloak"
+          ]
+        },
+        {
+          "name": "Artillery Flares",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "While deployed, fires flares to a distant spot to light it for the team; a second flare follows after a while.",
+          "patterns": [
+            "reveal-area"
+          ]
+        },
+        {
+          "name": "Riegel 43 anti-tank mine",
+          "kind": "active",
+          "source": "commander-power",
+          "summary": "With certain commanders, lays a mine for munitions that cripples a vehicle's drivetrain.",
+          "patterns": [
+            "lay-mines"
+          ]
+        },
+        {
+          "name": "Panzer Tactician",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Only with certain commanders, and for munitions: it pours smoke around itself for a few seconds and hides in it, and it can keep driving meanwhile.",
+          "patterns": [
+            "lay-smoke"
+          ]
+        },
+        {
+          "name": "Handbrake",
+          "kind": "toggle",
+          "source": "innate",
+          "summary": "A toggle: while it is on, the half-track no longer swings round by itself to face enemies, which helps when squads board or refill beside it. It still follows move and attack orders.",
+          "patterns": []
+        }
+      ],
+      "modes": [
+        {
+          "id": "observation-post",
+          "name": "Mobile Observation Post",
+          "via": "deploy-siege-mode",
+          "summary": "Cannot move or fire; camouflaged, it reveals nearby enemies and launches flares until it packs up."
+        }
+      ],
+      "on_death": {
+        "outcomes": [
+          "wreck"
+        ],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that can be salvaged in the same match; a badly damaged one may instead be left standing, abandoned, for either side to man. These are the game-wide vehicle rules. No page says what happens to the squads inside."
+      },
+      "strengths": [
+        {
+          "ref": "passengers:2",
+          "why": "It moves two squads at once behind armour."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "It keeps squads topped up near the front and gives them a place to recover. A patch note also lets half-tracks that reinforce learn from what squads near them earn."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "Riders heal inside when the fighting stops."
+        },
+        {
+          "ref": "weapon:flamethrower",
+          "why": "Converted, its projectors wipe out even tough infantry in cover and buildings."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its game description names anti-tank guns, mortars and infantry anti-tank weapons as its bane."
+        },
+        {
+          "ref": "pattern:carry-passengers",
+          "why": "Riders are shut in and cannot shoot out."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns, and squads armed to fight tanks, break it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Mortar fire punishes it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "Its guns cut down soldiers, and the flame conversion reaches even those in cover."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "It carries, reinforces and heals squads."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Gun teams can ride it to a new firing spot before any flame conversion."
+        }
+      ],
+      "memorable": "The Ostheer's rolling barracks, which can become a flamethrower or a hidden observation post.",
+      "as_player": "You drive the carrier: move two squads, keep them refilled and healed, and choose between staying a support vehicle or becoming a flame half-track.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/SdKfz_251_Halftrack_(Ostheer)",
+          "title": "SdKfz 251 Halftrack, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "note": "Unit page: description, price, armour, riders, mines and the flame conversion.",
+          "supports": [
+            "roles",
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors/sight",
+            "armament",
+            "crew/passengers",
+            "abilities/0",
+            "abilities/1",
+            "abilities/2",
+            "abilities/3",
+            "abilities/7",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "abilities/8"
+          ]
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/7",
+          "title": "CoH2 changelog thread, page 7, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. June 2019 adds more sight, healing inside and the Schu mine; also the observation post.",
+          "supports": [
+            "sensors",
+            "armament/1/condition",
+            "abilities/2",
+            "abilities/3",
+            "abilities/4",
+            "abilities/5",
+            "abilities/6",
+            "modes"
+          ],
+          "version": "patches of June 2019 to January 2021"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/6",
+          "title": "CoH2 changelog thread, page 6, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Trims the area damage of the 251's flames.",
+          "supports": [
+            "armament/1/traits"
+          ],
+          "version": "patches of August 2017 to May 2019"
+        },
+        {
+          "url": "https://www.coh2.org/topic/4307/coh2-changelog/page/5",
+          "title": "CoH2 changelog thread, page 5, coh2.org",
+          "kind": "community",
+          "accessed": "2026-12-31",
+          "note": "A community thread that copies the official patch notes. Gives reinforcing half-tracks the handbrake and shared veterancy, and lets the 251 carry mortar teams.",
+          "supports": [
+            "crew/passengers",
+            "abilities/0",
+            "abilities/9",
+            "strengths/1"
+          ],
+          "version": "patches of April 2016 to April 2017"
+        },
+        {
+          "url": "https://coh2stats.com/commanders/wermacht/258891",
+          "title": "Mobile Defense Doctrine, COH2 Stats",
+          "kind": "database",
+          "accessed": "2026-12-31",
+          "note": "Game text of the commander ability that turns the 251 into an observation post and lets it lay mines.",
+          "supports": [
+            "abilities/4",
+            "abilities/5",
+            "abilities/7"
+          ],
+          "version": "commander data of 10 September 2021"
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/secondary",
+          "note": "Support rests on the healing of riders and the reinforcing; anti-infantry on the machine guns. The order follows the steps: ability before weapon."
+        },
+        {
+          "path": "body/plan",
+          "note": "The unit page calls it closed-topped and says riders cannot shoot out; the real 251/1 was open-topped."
+        },
+        {
+          "path": "armament/0/mount",
+          "note": "Limited arc rests on a community turret sheet (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=1860169315), which gives one narrow arc for the vehicle. It does not say which of the two guns is meant, and its two angle columns look swapped against the row of the 250."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "Limited arc from side projectors: a community sheet of flame weapons (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=518369360) has a row of its own for a right-hand one. No page gives their arc."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "Range band from a community sheet of flame weapons (https://docs.google.com/spreadsheets/d/1H5z6szCfhmAAnDprmgwLzc-viZg4HPhKZshNLErvnck/gviz/tq?tqx=out:csv&gid=518369360), which agrees with a patch note of 2015 (https://www.coh2.org/topic/4307/coh2-changelog/page/3). Neither is in the source list."
+        },
+        {
+          "path": "armament/1",
+          "note": "No page says whether the machine guns keep firing after the conversion; they are kept."
+        },
+        {
+          "path": "abilities/4",
+          "note": "Commanders that carry the observation post ability are read on coh2stats: Mobile Defense (cited), Strategic Reserves (https://coh2stats.com/commanders/wermacht/452454) and Jaeger Armor (https://coh2stats.com/commanders/wermacht/5572). The unit page still ties the Riegel mine to older commanders; the June 2021 patch note (https://www.coh2.org/topic/4307/coh2-changelog/page/8) that merges it into this ability, and bars the post to a half-track with scopes, is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "mobility/base",
+          "note": "A half-track has both front wheels and rear tracks and no mobility term fits. Coded wheels with steering handling, since it turns in arcs; tracks would be the other reading."
+        },
+        {
+          "path": "on_death",
+          "note": "The unit pages say nothing about its death. The wreck outcome follows the batch registry note's game-wide rule for vehicles, which rests on patch notes and the salvage entry of the coh2.org ability guide."
+        },
+        {
+          "path": "abilities/9",
+          "note": "Page 5 of the patch notes gives the handbrake to reinforcing half-tracks and to all transports, without naming the 251 in that line."
+        },
+        {
+          "path": "abilities/6",
+          "note": "The flares come from page 7 of the patch notes; the second flare is read on page 8 (https://www.coh2.org/topic/4307/coh2-changelog/page/8), which is not in the source list."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent ost-light",
+      "lineage": "sdkfz-251-halftrack",
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "wanted": "half-track",
+          "note": "No term for a vehicle that steers with front wheels and drives on tracks."
+        },
+        {
+          "path": "abilities/9/patterns",
+          "used": "no pattern",
+          "wanted": "hold-facing",
+          "note": "A toggle that stops a vehicle from turning by itself; no pattern covers it. Patch notes give it to every transport in the game, so the merge pass decides whether it stays on the units."
+        }
+      ]
+    }
+  ]
+}

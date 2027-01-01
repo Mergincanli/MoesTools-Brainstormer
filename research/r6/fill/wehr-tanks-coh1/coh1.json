@@ -1,0 +1,2019 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.wehrmacht.panther",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Panther",
+      "lineage": "panther",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Panzer Command",
+        "basis": "Built at the Panzer Command, the army's last tier building, which needs the Battle Phase."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 930,
+        "basis": "Manpower plus three times fuel, the registry's formula. It comes to about one and a half times a Panzer IV."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.73,
+        "notes": "Almost keeps pace with the Sherman, the game's standard tank, and is the quickest tank in its army, with good acceleration and turning for its weight. It breaks through tank traps, hedges and most other obstacles. That is not running soldiers over, so it has no crush trait."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy by kind, as a battle tank. Very strong in front and much weaker at the sides and back; hits on the rear half pierce far more easily and hurt the engine more often. A hit can damage the engine or the main gun, or kill the roof gunner once one is aboard. The third tank veterancy rank, bought at the Kampfkraft Center, adds side skirts against infantry anti-tank weapons; rank bonuses are left out of the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance. The main gun reaches further than the tank sees, so someone else has to spot for its longest shots."
+      },
+      "armament": [
+        {
+          "name": "7.5 cm KwK 42 L/70",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Long turret gun built to kill tanks. It stays accurate and piercing out to its longest reach, a little beyond other tank guns, and reloads slowly. The shell has next to no blast, but it often picks off single soldiers who stand still."
+        },
+        {
+          "name": "Coaxial MG 34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Turret machine gun that turns with the main gun. Short bursts with a reload between them; weak and inaccurate, worst against men right beside the hull, and it hardly suppresses."
+        },
+        {
+          "name": "Hull MG 34",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Bow gun that covers only a narrow cone straight ahead, with the same weak bursts as the turret machine gun."
+        },
+        {
+          "name": "Roof MG 42",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "A third gun on the turret roof that swings all round on its own. It is much more accurate than the other two, strong against men in the open and close to useless against men in good cover.",
+          "condition": "Manned once the second tank veterancy rank is bought at the Kampfkraft Center.",
+          "patterns": ["earn-veterancy"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the bow gun, and the roof gun once it is manned. A lone driver keeps the turret guns and the other guns wait for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck. Pioneers can strip it for resources and a Panzer Elite Bergetiger can bring it back."
+      },
+      "strengths": [
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "Its gun beats the heaviest Allied plate, and in a straight duel just two enemy tanks, the Pershing and the Firefly, stand a fair chance."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Strong front armour and a very large health pool keep it in a fight, or give it time to back out."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick for a tank, so it can swing round heavier enemies and dug-in positions to their weak sides."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Reaches a little past other tank guns and so often shoots first."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "Sides and rear are much thinner than the front, so flankers can hurt it."
+        },
+        {
+          "ref": "cost:high",
+          "why": "The dearest unit its army can build and slow to produce, so many games are decided before it arrives."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its machine guns do little and barely suppress, so they are no answer to infantry on their own."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Mines and charges can cripple its engine, and filling so large a health pool again takes a long time."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Dug-in 17 Pounder guns, Fireflies and Pershings can get through it, and anti-tank infantry flanking it works, most of all before it has any veterancy."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "An anti-tank tank that can win the duel with a command tank's help, the first shot or a steady range lead."
+        },
+        {
+          "ref": "unit:coh1.us.m26-pershing",
+          "why": "The other anti-tank tank that can fairly expect to beat it one on one."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Several cheaper tanks at once, best backed by anti-tank guns or infantry, wear it down although it wins most single fights."
+        },
+        {
+          "ref": "role:siege",
+          "why": "Artillery and air strikes do real damage, above all once a sticky bomb has slowed it."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines seldom destroy it, but they can leave it crippled and out of action for a long repair."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Beats Allied tanks and tank destroyers in single fights and often even two Shermans at once."
+        },
+        {
+          "ref": "unit:coh1.us.m4-sherman",
+          "why": "It often comes out ahead even when two Shermans attack together."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Its accurate gun and three machine guns pick off soldiers who stand still or cross open ground."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry that keeps enemy rocket teams away covers what the tank does worst."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.knights-cross-holders",
+          "why": "They keep infantry off it and can add a Panzerfaust from the flank."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.volksgrenadier-squad",
+          "why": "With submachine guns they keep infantry off it and can add a Panzerfaust from the flank."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A repair squad close behind shortens the long spells it spends out of action."
+        }
+      ],
+      "memorable": "The tank that wins nearly any head-on duel, if its owner lasts long enough to afford it and keeps flankers off.",
+      "as_player": "You drive a fast heavy hunter: hit tanks from just past your own sight and keep your nose toward them. A second player works the bow gun and, after your ranks, the roof gun. Swing round slower heavies, but guard your rear and keep a friend close against rocket teams.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panther",
+          "title": "Panther, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0", "strengths", "weaknesses", "countered_by"],
+          "note": "Printed page 26: the Panther's entry, with its role line, gun and the weak sides and rear. The unit pages of the PDF are pictures, so the wording was compared by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["cost_band", "armament/0/range"],
+          "note": "Copies the official patch notes; the notes for 2.300 set the current price and gun reach."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1",
+          "note": "The infobox calls the two stock machine guns MG 42 while the weapon section calls them MG 34 and keeps MG 42 for the roof gun; the weapon section is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The page calls these guns anti-infantry help; ground vehicles are kept because light ones can be hurt by small arms (Vehicle page), and buildings are left out because no page says these guns damage them. The same applies to the other machine guns."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Magazine rests on the page describing bursts followed by a reload, given together with other figures."
+        },
+        {
+          "path": "combos",
+          "note": "The Pioneer repair entry is reasoned from the page's note on long repair times and its advice to keep a squad nearby."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.panzer-elite.panther",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Panther",
+      "lineage": "panther",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Activate Panther Battlegroup",
+        "basis": "Called in from off the map after the headquarters purchase Activate Panther Battlegroup, which first needs all three support buildings and their upgrades."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 500,
+        "basis": "One call brings two tanks, so one is counted as half the manpower fee, about three quarters of a Panzer IV. The research needed before the first call costs far more than that."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.73,
+        "notes": "Almost keeps pace with the Sherman, the game's standard tank. Defensive veterancy choices make it faster still."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy by kind, as a battle tank. Armour about twice as strong as a Sherman's; hits on the rear half pierce more easily and can knock out the engine. A hit can damage the engine or the main gun, or kill the roof gunner once one is aboard. The third veterancy rank adds skirts, and defensive rank choices add health; neither changes the class."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance, which its page gives in passing; the gun reaches further."
+      },
+      "armament": [
+        {
+          "name": "7.5 cm KwK 42 L/70",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret anti-tank gun that goes through a Sherman with ease and is very accurate, with a long wait between shots. It can snipe a soldier and does reduced harm to most buildings. The Tank Destroyer Tactics ammunition research makes it pierce better."
+        },
+        {
+          "name": "Coaxial MG 42",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "Turret machine gun beside the cannon that fires at what the cannon faces; low damage and accuracy."
+        },
+        {
+          "name": "Hull MG 42",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "Gun in the front right of the hull that only reaches what is ahead, with low damage and accuracy."
+        },
+        {
+          "name": "Roof MG 42",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "A third gun on the turret roof that swings all round. More accurate than the others at infantry distance, with little suppression, and able to scratch very light vehicles.",
+          "condition": "Manned once the tank reaches veterancy level two.",
+          "patterns": ["earn-veterancy"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the hull gun, and the roof gun once it is manned. A lone driver keeps the turret guns and the other guns wait for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that a Bergetiger can restore unless the enemy destroys or crushes it first."
+      },
+      "strengths": [
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "Its gun rivals a tank destroyer's, and face to face it has at least a fair chance against every Allied tank."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick armour and a large health pool mean only real anti-tank weapons trouble it."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to drive out of an artillery zone that would catch a Tiger."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "tier:t3",
+          "why": "Needs several buildings, upgrades and a headquarters purchase before the first call, so it comes very late."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The long reload is the gun's main fault, and alone it cannot cope with infantry close in."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "The rear is the weak side, and a hit there can take out the engine."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "A mine can leave it unable to move."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "17 Pounder guns and Fireflies reliably pierce its front, a Pershing can win the duel, and infantry with anti-tank weapons can flank it."
+        },
+        {
+          "ref": "unit:coh1.british.17-pounder-at-gun",
+          "why": "One of the two weapons that reliably go through its front armour."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "The other weapon that reliably goes through its front armour."
+        },
+        {
+          "ref": "unit:coh1.us.m26-pershing",
+          "why": "An anti-tank tank that is its counterpart; either can die first head on."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines can stop it where flankers and artillery can finish it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Wins most face-to-face fights with Allied tanks; a few shells are enough for a Sherman."
+        },
+        {
+          "ref": "unit:coh1.us.m4-sherman",
+          "why": "A few shells destroy it, while its own gun struggles to get through."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Machine guns meant to keep infantry down and a cannon able to snipe single soldiers trouble men who stand off."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry and armoured cars walking with it stop rocket and charge teams getting close."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-grenadiers",
+          "why": "They walk behind it and clear the infantry that tries to close in."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Fast anti-tank halftracks, Marders and rocket teams flank while the enemy shoots at the Panther."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Bergetiger driving behind it mends it in the middle of a fight."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "A Bergetiger can bring a destroyed one back."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.bergetiger-repair-and-recovery-vehicle",
+          "why": "The one vehicle that repairs it fast enough mid-fight and can raise its wreck."
+        }
+      ],
+      "memorable": "A Panther nobody builds: two roll in together from off the map at the end of a long chain of research.",
+      "as_player": "A late heavy punch that arrives beside a twin: hunt tanks with the turret gun while a partner works the hull gun. Keep your front to the enemy, wait out the long reload, and let infantry or a repair vehicle watch your back.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panther_(Panzer_Elite)",
+          "title": "Panther (Panzer Elite), Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "roles/secondary",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0"],
+          "note": "Printed page 15: the Panther's entry, whose role line is Heavy Attack and which lists the gun alone. The unit pages of the PDF are pictures, so the wording was compared by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_Elite_Headquarters",
+          "title": "Panzer Elite Headquarters, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "cost_band"],
+          "note": "The purchase that unlocks the call, what the call costs and that it brings two tanks."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "Its page gives a slightly longer reach than the ammunition table on the Tank Destroyer Tactics page and than the Wehrmacht tank; both readings are medium.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "This page says the machine guns are meant to suppress, while the Wehrmacht Panther page says the same kind of tank gun hardly suppresses, so suppress is left off. The same applies to the other machine guns.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "No splash: this page calls the blast small and the Wehrmacht Panther page says the same gun has next to none.",
+          "sources_disagree": true
+        },
+        {
+          "path": "availability",
+          "note": "The page says two can be bought at a time, read as the size of one call; no page read gives a cap on calls."
+        },
+        {
+          "path": "cost_band",
+          "note": "Half the two-tank fee, following the registry; the research before the first call is not counted."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "note": "Its main job is fighting tanks, but the official role line names no role and nothing gives its gun a bonus, so the written steps end at assault.",
+          "wanted": "anti-armour"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.panzer-elite.jagdpanther",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "panzer-elite",
+      "name": "Jagdpanther",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Last unlock of a branch of Tank Destroyer Tactics, then called in from off the map, once per match."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1050,
+        "basis": "A manpower fee plus the income lost for several minutes after arrival, as the registry counts it: more than one and a half times a Panzer IV."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.8,
+        "notes": "About as fast as the Sherman, the game's standard tank, once rolling, but slow to build up speed and slow to turn."
+      },
+      "body": {
+        "plan": "casemate",
+        "size": "large",
+        "notes": "A Panther hull with the turret replaced by a sloped fighting compartment."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy: no kind on the list covers a tank destroyer, so it is judged by health against the anchor tanks and has far more, as the registry notes say. The front is the best armoured of any vehicle; sides and rear are much thinner and most tank guns go through them. A hit can damage the engine or the gun."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance: the registry records that most units of the game see the same, and no page gives this tank another figure."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm PaK 43",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "body-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Huge anti-tank gun set in the hull that pierces anything the Allies field and hits about twice as hard as a normal tank gun. It swings only a little to each side, so the whole vehicle turns to aim. Poor at picking off infantry; its blast is small. The doctrine's better ammunition is always researched by the time it can be called."
+        },
+        {
+          "name": "Hull MG 42",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "A token bow gun that fires bursts at soldiers ahead. It cannot reach behind and needs long firing to suppress anyone."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver turns the hull and fires the fixed gun; the gunner works the bow machine gun. A lone driver keeps the main gun and the bow gun waits for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A Bergetiger can raise the wreck, again and again if it survives, which is the only way to field it twice. Each recovery starts the income penalty afresh."
+      },
+      "strengths": [
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "Its gun gets through every Allied tank from any side and does very heavy damage."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The best front armour in the game and a huge health pool make it one of the hardest units to kill."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Surprisingly quick in a straight line for something so large."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "body:casemate",
+          "why": "No turret and a slow turn, so whatever gets to its side is out of the gun's reach."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "The rear and sides are soft next to the front, and most enemy tanks can pierce the back."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "A broken engine stops it turning its gun or its armour toward a threat."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one call per match, and a patch doubled what it needs for each veterancy rank."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Drains its owner's manpower income for several minutes after it arrives."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Its worst enemy: with the engine gone it cannot turn, and flankers finish it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank infantry hitting the sides, and heavy anti-tank guns that can get through even the front after many shots."
+        },
+        {
+          "ref": "unit:coh1.british.17-pounder-at-gun",
+          "why": "One of the few guns that can reliably pierce its front."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Several tanks that circle it beat its slow turn, and enough of them bring it down."
+        },
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "Its gun is less accurate against these tank destroyers while they move, so they can work round it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "No Allied tank matches it head on."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Even a Pershing's front usually fails to stop its shells."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Hardly any emplacement can hold out against it for long when it spearheads an assault."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-infantry",
+          "why": "Infantry-support Panzer IVs, armoured cars and grenadiers beside it keep soldiers off its flanks."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panzer-iv-infantry-support-tank",
+          "why": "Stays close at its side and kills the infantry that would swarm it."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.panther",
+          "why": "A pair of Panthers beside it forms a group that Allied armour can hardly face."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Panthers, Hetzers and Marders add tank-killing fire and cover its blind sides."
+        },
+        {
+          "ref": "pattern:repair-allies",
+          "why": "A Bergetiger right behind it keeps it going through the fight."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "A Bergetiger is the only second chance once it is destroyed."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.bergetiger-repair-and-recovery-vehicle",
+          "why": "Repairs it in combat and can restore its wreck."
+        }
+      ],
+      "memorable": "Called once a match: the toughest face on the field and a gun that ends any Allied tank, yet it can be walked around.",
+      "as_player": "The late, rare monster: turn the whole hull to aim, so choose your ground and keep your front to the enemy. A partner on the small bow gun helps a little against soldiers. Lose it and only a repair vehicle brings you back, so travel with escorts and watch for mines.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Jagdpanther",
+          "title": "Jagdpanther, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "roles/secondary",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/9340/manuals/COH_OF_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes: Opposing Fronts manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0", "tier"],
+          "note": "Printed page 16: the Jagdpanther's entry: role line All Purpose, its gun, and that only Tank Destroyer Tactics offers it. The unit pages of the PDF are pictures, so the wording was compared by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tank_Destroyer_Tactics",
+          "title": "Tank Destroyer Tactics, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "availability", "armament/0/range", "armament/0/traits"],
+          "note": "Unlock order of the two branches, the single call, the ammunition research and its table by distance."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["cost_band", "weaknesses", "countered_by"],
+          "note": "Copies the official patch notes: the income penalty after arrival, the slower veterancy and the lower accuracy against moving M10s."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "The manual's line names no role, so the steps give assault. Wiki pages name the doctrine purchase Jagdpanther Tank Destroyer; if that counts as the game's own wording, step 5 would give anti-armour."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The infobox gives a somewhat higher speed than the text and the veterancy table; both readings are fast.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/range",
+          "note": "The reach rests only on the farthest distance in the ammunition table of the Tank Destroyer Tactics page."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash left off because the pages disagree: the unit page gives a blast area and calls it small, while the doctrine page says these tank destroyer shells have hardly any blast to speak of, and less again with the ammunition research this tank always has.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "Read as a fixed gun in the hull front, which is free-aim on the gunner's seat and breaks the casemate's usual mounts. The page's remark that it cannot swing to the rear could instead be read as a partial arc, giving limited-arc."
+        }
+      ],
+      "atypical": [
+        {
+          "path": "armament/1/mount",
+          "rule": "bodies:casemate allowed.aim-models free-aim",
+          "note": "The bow gun is kept from the old Panther hull and worked by the gunner, who cannot turn the vehicle, so it cannot be body-aim."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "note": "A tank destroyer by name and use, but the official role line names no role and nothing gives its gun a bonus, so the written steps end at assault.",
+          "wanted": "anti-armour"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.wehrmacht.panzer-iv",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Panzer IV",
+      "lineage": "panzer-iv",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Panzer Command",
+        "basis": "Built at the Panzer Command, the army's last tier building, which needs the Battle Phase."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 650,
+        "basis": "Manpower plus three times fuel; this is one of the three tanks the price scale is anchored on."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "fast",
+        "speed_raw": 1.67,
+        "notes": "A little slower than the Sherman, the game's standard tank; far quicker than infantry but only middling for a flanking fight."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy as one of the three tanks the price scale is anchored on, though its armour and health are modest for a tank. Sides and back are thin; hits on the rear half pierce more easily and hurt the engine. A hit can damage the engine or the main gun, or kill the roof gunner once one is aboard. Skirts at the third tank veterancy rank help against infantry anti-tank weapons."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance: the registry records that most units of the game see the same, and no page gives this tank another figure."
+      },
+      "armament": [
+        {
+          "name": "7.5 cm KwK 40 L/48",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "Turret gun with good accuracy and penetration and a fairly short reload. It kills light vehicles in a few hits and fights medium tanks on level terms, but without explosive shells it is only average against soldiers, and it hurts buildings less than most tank guns do."
+        },
+        {
+          "name": "Coaxial MG 34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Turret machine gun that turns with the main gun. Short bursts with a reload between them; weak and inaccurate, and it hardly suppresses."
+        },
+        {
+          "name": "Hull MG 34",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Bow gun that covers only a narrow cone straight ahead, with the same weak bursts as the turret machine gun."
+        },
+        {
+          "name": "Roof MG 42",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "A third gun on the turret roof that turns all the way round. Accurate in the open and weak against men in cover; with it the tank becomes a capable infantry killer.",
+          "condition": "Manned once the second tank veterancy rank is bought at the Kampfkraft Center.",
+          "patterns": ["earn-veterancy"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the bow gun, and the roof gun once it is manned. A lone driver keeps the turret guns and the other guns wait for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that Pioneers can strip and a Bergetiger can restore."
+      },
+      "strengths": [
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "An accurate, piercing gun that dispatches light vehicles and matches Allied medium tanks."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "An ordinary tank price, so it can be on the field before most heavy doctrine tanks."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "After the second tank rank, three machine guns together mow down soldiers, snipers and weapon crews caught in the open."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Much faster than infantry, so it gets to wherever the line needs a tank."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Modest armour and health for a tank; bigger tanks make short work of it."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Thin sides and back punish being flanked."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Only average against infantry and weak on buildings without explosive shells."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Mines almost always knock out its engine or tracks."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns, anti-tank infantry, Fireflies and Shermans upgraded with the 76 mm gun beat it."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Pershing and Churchill heavy tanks make short work of it."
+        },
+        {
+          "ref": "unit:coh1.us.m26-pershing",
+          "why": "A heavy tank that makes short work of it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Outnumbered, for example by a Sherman with a tank destroyer beside it, it is at a great disadvantage."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "A mine usually takes away its movement."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Armoured cars and light tanks fall to a few shells."
+        },
+        {
+          "ref": "unit:coh1.us.m8-armored-car",
+          "why": "An armoured car that a few of its shells destroy."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Holds the edge against medium tanks such as the Cromwell, whose armour it pierces at any distance."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "With the roof gun manned it kills soldiers in the open quickly."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "As flank support for a Tiger it takes the lesser targets so the heavy can ignore them."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.tiger",
+          "why": "It fires from the flank and clears lesser targets for the Tiger."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers spot for its gun and thin out infantry, while it kills the cars that hunt them."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A scouting vehicle such as the Puma spots targets so the gun can use its whole reach."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "A halftrack that refills squads lets the escorting infantry keep pace and stay whole."
+        }
+      ],
+      "memorable": "The dependable middle tank: never the wrong buy, seldom the best one, and deadly once its roof gun is manned.",
+      "as_player": "A steady all-rounder: hit tanks and cars with the turret gun while a partner rakes soldiers from the hull and, after your ranks, the roof. You are not the toughest tank, so fight beside friends, keep your front forward and do not charge guns nobody has spotted.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_IV",
+          "title": "Panzer IV, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0"],
+          "note": "Printed page 25: the Panzer IV's entry, with the role line Tank Killer, its gun and its upgrades. The unit pages of the PDF are pictures, so the wording was compared by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Panzer_Command",
+          "title": "Panzer Command, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "cost_band"],
+          "note": "The building that produces it and the Battle Phase it needs."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1/can_target",
+          "note": "The page calls these guns anti-infantry help; ground vehicles are kept because light ones can be hurt by small arms (Vehicle page), and buildings are left out because no page says these guns damage them. The same applies to the other machine guns."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Magazine rests on the page describing bursts followed by a reload, given together with other figures."
+        },
+        {
+          "path": "combos",
+          "note": "The Sniper, scout and halftrack pairings follow the page's tips; the halftrack's refilling of squads comes from the registry note on reinforcing."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.wehrmacht.tiger",
+      "game": "coh1",
+      "faction": "wehrmacht",
+      "name": "Tiger",
+      "lineage": "tiger",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": ["anti-infantry", "assault"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Third and last unlock of a branch of Blitzkrieg Doctrine, then called in from off the map."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "The call costs manpower only, no fuel, so by the registry's formula it lands in the middle band, below the built Panther. It is about a quarter dearer than a Panzer IV."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "About three quarters of the pace of the Sherman, the game's standard tank; slow to get away from flankers."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large"
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy by kind, as a battle tank, however tough; it would have to take twice the ground of one to count as super-heavy. Very thick, with a bigger health pool than the Panther. Hits on the rear half pierce more easily and hurt the engine. A hit can damage the engine or the main gun. Tank veterancy ranks bought at the Kampfkraft Center add toughness only."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance: the registry records that most units of the game see the same, and no page gives this tank another figure."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm KwK 36 L/56",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "Heavy turret gun that pierces nearly any Allied armour short of a Pershing's. Its big blast also hurts infantry and fortifications, and it is fairly accurate against everything."
+        },
+        {
+          "name": "Coaxial MG 34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Turret machine gun that turns with the cannon. Bursts with a short reload; it does not suppress and does little on its own."
+        },
+        {
+          "name": "Hull MG 34",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": ["magazine"],
+          "summary": "Machine gun mounted in the hull, with the same modest bursts."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the bow gun. A lone driver keeps the turret guns and the bow gun waits for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck that a Bergetiger can bring back, even after a replacement Tiger has been called."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Thick armour and a big health pool; most anti-tank fire only sometimes gets through the front."
+        },
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "Its gun destroys a Sherman quickly, even from far off."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "A wide blast lets one gun deal with tanks, infantry and defences alike."
+        },
+        {
+          "ref": "cost:medium",
+          "why": "Paid in manpower alone, so fuel shortage never delays it."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "Slow for a tank, so quick hunters can get behind it to the weaker rear."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one at a time per commander, and each loss is a heavy bill."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Mines can leave it unable to move, and it is slow to repair."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its machine guns neither suppress nor kill much."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Massed anti-tank weapons, the 57mm gun, 17 Pounder guns, Fireflies and ambushing M10s can bring it down."
+        },
+        {
+          "ref": "unit:coh1.us.m1-57mm-anti-tank-gun",
+          "why": "One of the few anti-tank weapons that is a real threat to it."
+        },
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "A weaker but faster tank destroyer that can ambush the slow Tiger."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "The Pershing is roughly its equal, its front shrugs off some shells and its gun can pierce the Tiger."
+        },
+        {
+          "ref": "unit:coh1.us.m26-pershing",
+          "why": "Roughly its equal and one of its few real threats."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines damage it badly or pin it where its rear can be attacked."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Shermans, Cromwells and M10s have little chance against it unless they come in numbers."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The blast and two machine guns cut down infantry that stands up to it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its shells also break fortifications and emplacements."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "With infantry around it to cover the sides it can dominate a whole stretch of the field."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.grenadier-squad",
+          "why": "Grenadiers beside it let it dominate with gun and armour."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.stormtrooper-squad",
+          "why": "Stormtroopers beside it let it dominate with gun and armour."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "A Panzer IV on its flank takes the lesser targets for it."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.panzer-iv",
+          "why": "Fires from the flank at the targets the Tiger need not bother with."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "A Panzer Elite ally's Bergetiger can raise its wreck even after a new one is called."
+        }
+      ],
+      "memorable": "The doctrine's big cat: a spearhead that shrugs off most of what is in front of it, though only one may prowl at a time.",
+      "as_player": "You are the breakthrough: arrive late, shell tanks, soldiers and walls with the 88, and let a partner spray the bow gun. Lead from the front but never leave your sides bare; you are slow to run, slow to repair and costly to lose.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tiger",
+          "title": "Tiger, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0", "strengths"],
+          "note": "Printed page 26: the Tiger's entry, with the role line Tank Killer, its gun and its armour. The unit pages of the PDF are pictures, so the wording was compared by eye."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Blitzkrieg_Doctrine",
+          "title": "Blitzkrieg Doctrine, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "cost_band"],
+          "note": "The unlock order of the branch and the price of the call."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No page read gives this gun a reach figure. The M26 Pershing page calls its own gun almost identical and gives it an ordinary tank gun's reach, so medium."
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "The page arms the tank with these guns to counter infantry; ground vehicles are kept because light ones can be hurt by small arms (Vehicle page), and buildings are left out because no page says these guns damage them."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The pages call it hull-mounted without saying where on the hull or how far it turns; taken as a bow gun, which counts as fixed and so is free-aim on the gunner's seat."
+        },
+        {
+          "path": "armament/1/traits",
+          "note": "Magazine rests on the page describing bursts followed by a reload, given together with other figures."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.wehrmacht.tiger-tank-205",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "wehrmacht",
+      "name": "Tiger Tank \"205\"",
+      "lineage": "tiger",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "A Tales of Valor reward, earned in its campaign, that takes the place of the Tiger call of Blitzkrieg Doctrine."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 800,
+        "basis": "No page gives its call price. The Tiger's manpower-only price is taken because this tank replaces that call, about a quarter dearer than a Panzer IV."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "speed": "medium",
+        "speed_raw": 1.33,
+        "notes": "About three quarters of the pace of the Sherman, the game's standard tank, the same as the ordinary Tiger."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "Wears winter paint."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy by kind, as a battle tank. Its page gives about twice the ordinary Tiger's health but does not say whether that holds outside the campaign. Hits on the rear half pierce more easily and hurt the engine; a hit can damage the engine or the main gun."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance. The open-hatch button that sees further belongs to the campaign version."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm KwK 36 L/56",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash"],
+          "summary": "The Tiger's heavy gun with a veteran gunner, so it aims much better than on the ordinary tank. Its big blast hurts infantry and works as well as armour."
+        },
+        {
+          "name": "Coaxial MG 34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "Turret machine gun that turns with the cannon."
+        },
+        {
+          "name": "Hull MG 34",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "Machine gun mounted in the hull."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the bow gun. A lone driver keeps the turret guns and the bow gun waits for a teammate. The named five-man crew of the campaign changes nothing here."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, as destroyed vehicles do."
+      },
+      "strengths": [
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "The Tiger's tank-killing gun in far steadier hands, so more of its shells land."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Carries the Tiger's thick armour, so it can lead a push."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "The same big blast catches infantry and defences as well as tanks."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:directional",
+          "why": "Slow for a tank, leaving its weaker rear open to quick flankers."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "It fills the Tiger's single slot, so there is only ever one."
+        },
+        {
+          "ref": "armour-model:zonal",
+          "why": "Damage to its engine can still leave it stranded."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Massed anti-tank weapons and flanking tank destroyers that trouble a Tiger trouble this one too."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "A Pershing is a match for the Tiger it is built on."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines can stop it where its rear can be reached."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Ordinary Allied tanks lose to the Tiger's gun, and this one hits them more often."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The blast and machine guns cut down infantry that stands up to it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its shells break fortifications like the Tiger's do."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "An infantry screen covers its flanks and rear, the soft side of so slow a tank."
+        }
+      ],
+      "memorable": "A famous tank ace's Tiger in winter paint: the same breakthrough tank with a crew that seldom misses.",
+      "as_player": "Play it as a Tiger with a better eye: the same slow spearhead filling the same single slot, but your shells land more often. Keep friends on your sides, take the big targets first and let a partner handle the bow gun.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tiger_Tank_%22205%22",
+          "title": "Tiger Tank \"205\", Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "mobility", "body", "armour", "armament", "availability", "strengths", "abilities"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Tiger",
+          "title": "Tiger, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["cost_band", "armament", "countered_by", "counters", "combos"],
+          "note": "The ordinary tank it replaces, with the gun, blast, price and matchups used here."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Blitzkrieg_Doctrine",
+          "title": "Blitzkrieg Doctrine, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "cost_band"],
+          "note": "The unlock order of the branch and the price of the Tiger call."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature", "roles/secondary"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "roles/primary",
+          "note": "No manual line exists for this reward tank, so the steps give assault although it is the Tiger with better aim."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the Vehicle page calling every heavy tank's big gun an anti-tank cannon."
+        },
+        {
+          "path": "armament/1",
+          "note": "The infobox lists one machine gun until a hull gun is bought, and that purchase exists only in the campaign. The skirmish tank is taken to carry both, like the Tiger it replaces."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash comes from the Tiger page's description of the same gun."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No reach figure; the M26 Pershing page calls its own gun almost identical to the Tiger's and gives it an ordinary tank gun's reach."
+        },
+        {
+          "path": "armament/2/mount",
+          "note": "The pages call it hull-mounted without saying where on the hull or how far it turns; taken as a bow gun, which counts as fixed."
+        },
+        {
+          "path": "abilities",
+          "note": "The page's long list of buttons and crew upgrades belongs to the campaign; it says the skirmish version loses that range of options, so none is recorded."
+        },
+        {
+          "path": "cost_band",
+          "note": "The price is carried over from the Tiger because the reward replaces that call."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit's own page says nothing about rear armour; the Penetration page's rule for vehicles is used."
+        },
+        {
+          "path": "countered_by",
+          "note": "Reasoned from the Tiger page's threats, since this tank is that one with a better crew."
+        },
+        {
+          "path": "counters",
+          "note": "Reasoned from the Tiger page's targets and this page's better aim."
+        },
+        {
+          "path": "combos",
+          "note": "Reasoned from its slow speed and weak rear."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "roles/primary",
+          "used": "assault",
+          "note": "In use it is the same tank killer as the Tiger, but no official line names it, so the written steps end at assault.",
+          "wanted": "anti-armour"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    },
+    {
+      "id": "coh1.wehrmacht.king-tiger",
+      "game": "coh1",
+      "introduced_in": "coh1-opposing-fronts",
+      "faction": "wehrmacht",
+      "name": "King Tiger",
+      "lineage": "king-tiger",
+      "flavour_affinity": ["soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "limited",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-armour", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Third and last unlock of a branch of Terror Doctrine, then called in from off the map, once per match."
+      },
+      "cost_band": {
+        "band": "high",
+        "raw": 1000,
+        "basis": "A manpower fee plus the income lost for several minutes after arrival, as the registry counts it: about one and a half times a Panzer IV."
+      },
+      "mobility": {
+        "base": "tracks",
+        "handling": "pivot",
+        "traits": ["crush"],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "A little over half the pace of the Sherman, the game's standard tank, and among the slowest tanks. It matches the reference infantry, which the ratio rule calls medium. Its weight runs over soldiers and tank traps."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "large",
+        "notes": "Its page calls it enormous; it is still sized as a tank."
+      },
+      "armour": {
+        "class": "heavy",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Heavy by kind, as a battle tank, with about twice the ordinary Tiger's health. Hits on the rear half pierce more easily and hurt the engine. A hit can damage the engine or the main gun, or kill the roof gunner. It never gains tank veterancy."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees the usual distance: the registry records that most units of the game see the same, and no page gives this tank another figure."
+      },
+      "armament": [
+        {
+          "name": "8.8 cm KwK 43 L/71",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "slow-turret",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "summary": "A longer, stronger 88 that pierces nearly any Allied armour, only a Pershing now and then turning it aside. It suits vehicles better than soldiers and has only a small blast; the turret turns slowly."
+        },
+        {
+          "name": "Coaxial MG 34",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "slow-turret",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "Turret machine gun that turns with the cannon; weak and with little suppression."
+        },
+        {
+          "name": "Hull MG 34 and roof machine gun",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "summary": "A bow gun facing forward and a gun on the turret roof that swings on its own. The roof gun reaches further and hits more often than the other two."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "Player version: the driver fires the main gun and the turret machine gun; the gunner works the roof gun and the bow gun. A lone driver keeps the turret guns and the other guns wait for a teammate."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "A Bergetiger can recover the wreck, which is too big for medium tanks to crush."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "One of the toughest tanks in the game, able to ride out heavy artillery."
+        },
+        {
+          "ref": "hits:ground-vehicle",
+          "why": "Its long 88 gets through almost every Allied tank."
+        },
+        {
+          "ref": "mobility-trait:crush",
+          "why": "Rolls over infantry and tank traps that get in its way."
+        },
+        {
+          "ref": "range:medium",
+          "why": "Reaches a little further than other tank guns."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-model:zonal",
+          "why": "Even light engine damage leaves it nearly stuck, and it is already one of the slowest tanks."
+        },
+        {
+          "ref": "mount:slow-turret",
+          "why": "The turret turns so slowly that even a small tank circling it can stay out of its sights."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Flanks and rear are where it can be hurt."
+        },
+        {
+          "ref": "availability:limited",
+          "why": "Only one call per match, and unlike other tanks it never gains ranks."
+        },
+        {
+          "ref": "cost:high",
+          "why": "Cuts its owner's manpower income for several minutes after arriving."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "class:vehicle",
+          "why": "Fast tank destroyers slip round it while Shermans keep the turret busy."
+        },
+        {
+          "ref": "unit:coh1.us.m18-hellcat",
+          "why": "A fast tank destroyer that can get round its flank while others draw the turret."
+        },
+        {
+          "ref": "unit:coh1.us.m10-tank-destroyer",
+          "why": "Its gun is less accurate against these while they move, and they can flank the slow turret."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and infantry catch it from the side when it must cross open ground."
+        },
+        {
+          "ref": "role:siege",
+          "why": "It is so loud that artillery can be aimed at it through the fog."
+        },
+        {
+          "ref": "pattern:throw-explosive",
+          "why": "Sticky bombs are among the Allied tools it is exposed to."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Shermans, Cromwells, M10s and Fireflies are all badly exposed to its gun."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Even a Pershing's armour only now and then turns its shells aside."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "It runs down soldiers who fail to get out of its way, helped by three machine guns."
+        },
+        {
+          "ref": "target:structure",
+          "why": "Its gun breaks heavily fortified positions."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Slow enough for infantry to walk with it and screen its sides."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.grenadier-squad",
+          "why": "Keeps pace with it and guards it against anti-tank infantry."
+        },
+        {
+          "ref": "unit:coh1.wehrmacht.pioneer-squad",
+          "why": "Keeps pace with it and can repair it."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Other Panzers close by cover the flanks its turret cannot."
+        },
+        {
+          "ref": "pattern:recover-wreck",
+          "why": "A Bergetiger can bring it back after it is lost."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.bergetiger-repair-and-recovery-vehicle",
+          "why": "A Panzer Elite ally's way to return the one-off tank to the field."
+        }
+      ],
+      "memorable": "The one-time trump card: a crawling fortress that a commander can call exactly once and dare not throw away.",
+      "as_player": "The once-a-match endgame pick: creep forward, crush what stands in the way and swing the slow turret early. A partner works the roof and bow guns against anyone close. Your flanks and engine are the weak points, so bring escorts and never chase.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/King_Tiger",
+          "title": "King Tiger, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "cost_band",
+            "availability",
+            "mobility",
+            "body",
+            "armament",
+            "armour",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ],
+          "note": "Has a section copying the game's own description of the unit."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Terror_Doctrine",
+          "title": "Terror Doctrine, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "availability"],
+          "note": "The unlock order of the branch and the single call."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Vehicle",
+          "title": "Vehicle, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["on_death", "armour/models", "nature", "armament/0", "roles/secondary"],
+          "note": "Destroyed vehicles leave wrecks; hits can damage an engine or other part, or kill the gunner of an added gun, and repair restores them."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["cost_band", "countered_by"],
+          "note": "Copies the official patch notes: the call price, the income penalty after arrival and the lower accuracy against moving M10s."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Every hit rolls to pierce; hits on the rear half pierce more easily and hurt engines more often."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/2",
+          "note": "The infobox counts two machine guns, while the weapon section also speaks of a more effective pintle gun on the roof; the roof gun is taken as manned from the start.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "Splash left off: the page gives the shell a blast only a little wider than the Panther's, and the Panther page calls that one next to nothing. The Jagdpanther page, which calls the two guns nearly the same, does give a small blast area.",
+          "sources_disagree": true
+        },
+        {
+          "path": "armament/1/can_target",
+          "note": "Infantry and ground vehicles follow the Vehicle page, which gives heavy tank machine guns the job of fighting infantry; no page says these guns damage buildings."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Anti-armour rests on the Vehicle page calling every heavy tank's big gun an anti-tank cannon and on the unit page calling this gun specialised against vehicles."
+        },
+        {
+          "path": "body/size",
+          "note": "Called enormous by its page, but no page says it takes twice the ground of another tank."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit page asks for its flanks to be guarded without saying how thin the rear is; the Penetration page's rule for vehicles is used."
+        },
+        {
+          "path": "combos",
+          "note": "Repair by Pioneers is reasoned from their repair job and the page's note that they can keep up."
+        },
+        {
+          "path": "weaknesses/3",
+          "note": "That it never gains ranks rests on the Wehrmacht Veterancy page of the same wiki, which names it as an exception and is not cited here; the same holds for armour/notes."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent wehr-tanks"
+    }
+  ]
+}

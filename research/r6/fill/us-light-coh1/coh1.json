@@ -1,0 +1,1857 @@
+{
+  "$schema": "../../schemas/source-unit.schema.json",
+  "schema_version": "1.0.0",
+  "vocab_version": "1.4.1",
+  "game": "coh1",
+  "units": [
+    {
+      "id": "coh1.us.jeep",
+      "game": "coh1",
+      "faction": "us",
+      "name": "Jeep",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["anti-infantry", "raider"]
+      },
+      "tier": {
+        "band": "t1",
+        "gate": "Barracks",
+        "basis": "Built at the Barracks with nothing to unlock first, and usually the first vehicle a US player fields."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 220,
+        "basis": "The infobox price is manpower only, well under the low threshold."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.4,
+        "notes": "Far quicker than infantry and clearly ahead of the Sherman; veterancy adds more. With the Armor Company's Raid unlock it can also take strategic points."
+      },
+      "body": {
+        "plan": "open-mount",
+        "size": "medium",
+        "notes": "An open four-wheel car with a driver and a gunner; the gun stands on a post in the middle."
+      },
+      "armour": {
+        "class": "light",
+        "models": ["directional", "zonal"],
+        "notes": "Step 4 of the armour-class order decided: jeeps are light by kind. The infobox gives no armour at all, so every weapon hurts it and one anti-tank hit tends to finish it. Hits from behind are more likely to damage the engine."
+      },
+      "sensors": {
+        "sight": "long",
+        "traits": ["detector"],
+        "basis": "in-game",
+        "notes": "Sees much farther than most units and uncovers camouflaged enemies from a good way off."
+      },
+      "armament": [
+        {
+          "name": "M1919a4 Light Machine Gun",
+          "slot": "primary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A light gun on a post that covers a wide arc ahead and nothing behind. It hits softly and is cut down against most targets, but keeps full damage on snipers and does fair work on engineers on foot. It does not suppress."
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "The source has a driver and a gunner; one player does both."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, as vehicles in this game do."
+      },
+      "strengths": [
+        {
+          "ref": "sight:long",
+          "why": "Spots enemies well before they can see it, and can feed that view to teammates."
+        },
+        {
+          "ref": "sensor:detector",
+          "why": "Finds camouflaged snipers that other units would walk past."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Quick enough to swing round set-up guns and get away again."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "Cheap to build and to replace."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:light",
+          "why": "Nothing protects it, so any fire wears it down and an anti-tank shot usually kills it."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Its gun is too weak to win a straight fight, even against most infantry."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "It cannot shoot backwards, so whatever chases it goes unanswered."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A single hit from an anti-tank weapon is usually the end of it."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A heavy machine gun fires fast enough to catch it on the move without great accuracy."
+        },
+        {
+          "ref": "weapon:autocannon",
+          "why": "The Flakvierling pours out shells so quickly that driving fast does not save it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "weapon:sniper",
+          "why": "It detects a hidden sniper and its gun does full damage to one."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "Its speed lets it get round emplaced weapons that face only one way, as the manual advises."
+        },
+        {
+          "ref": "unit:coh1.panzer-elite.kettenkrad",
+          "why": "It can run down this unarmed, frail early raider; no wider link fits, because its gun does little to other light vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "range:>=long",
+          "why": "Its long view lets far-reaching guns such as howitzers and anti-tank guns fire at targets their own crews cannot see."
+        },
+        {
+          "ref": "unit:coh1.us.m1-57mm-anti-tank-gun",
+          "why": "Spotting lets the towed gun use its full reach against vehicles."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A halftrack with the quad gun reaches past its own sight, and a Jeep can spot for it."
+        },
+        {
+          "ref": "unit:coh1.us.m3-halftrack",
+          "why": "The quad halftrack is the partner that gains from this spotting."
+        }
+      ],
+      "memorable": "A tiny open car that sees farther than anything else and hunts the snipers others cannot find.",
+      "as_player": "You are the team's eyes: cheap, quick and nearly blind to nothing. Keep moving, spot for long guns, run down snipers and never stop to trade fire.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Jeep",
+          "title": "Jeep, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "strengths", "weaknesses", "counters"],
+          "note": "Printed page 15. Role line Scouting and the short paragraph on the Jeep."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"],
+          "note": "Says rear hits raise the chance of engine damage and names Jeeps."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M3_Halftrack",
+          "title": "M3 Halftrack, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["combos"],
+          "note": "Names the Jeep as a spotter for the quad gun."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M1_57mm_Anti_Tank_Gun",
+          "title": "M1 57mm Anti Tank Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["combos"],
+          "note": "Advises Jeeps to spot for the towed gun."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/models",
+          "note": "The unit's own page says nothing about its rear; the engine risk from behind rests on the Penetration page."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No source read gives this gun's reach, so the machine-gun family default is used."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "That destroyed vehicles leave a wreck, which some armies can restore, rests on the Vehicle page (companyofheroes.fandom.com/wiki/Vehicle), read but not cited; this unit's own page does not say it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.us.m3-halftrack",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M3 Halftrack",
+      "lineage": "m3-halftrack",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "transport",
+        "secondary": ["anti-infantry", "anti-air"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Motor Pool",
+        "basis": "Built at the Motor Pool."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 295,
+        "basis": "Manpower plus three times the fuel price, still under the low threshold. The Quad .50 upgrade is paid separately and left out."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.33,
+        "notes": "Front wheels and rear tracks. Much faster than infantry, more than twice their pace, and ahead of the Sherman; veterancy adds more. With the Armor Company's Raid unlock it can take strategic points."
+      },
+      "body": {
+        "plan": "box-carrier",
+        "size": "medium",
+        "notes": "A long truck with a box of armoured side panels under a canvas cover. The riders are safe inside; only the man who works the roof gun shows."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Step 4 of the armour-class order decided: half-tracks are medium by kind. Thin plate that takes the edge off rifle and machine-gun fire but does not stop it for good, and tank or anti-tank guns punch through. Critical damage can take out the roof gunner or hurt the engine; hits from behind pierce more easily. Since patch 2.400 the quad upgrade also adds about a fifth to its health."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as most units."
+      },
+      "armament": [
+        {
+          "name": "M2 Browning Heavy Machine Gun",
+          "slot": "primary",
+          "seat": "passenger-module",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "limited-arc",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "Unmanned and silent while the halftrack is empty; one rider works it when infantry are aboard.",
+          "summary": "A heavy machine gun on a pintle above the cab, covering the front half. It does extra damage to basic infantry, suppresses very weakly, does little to vehicles and nothing to tanks.",
+          "patterns": ["passenger-sets-weapon"]
+        },
+        {
+          "name": "Quad .50 Cal Maxson Mount",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "low-air", "high-air"],
+          "traits": ["suppress", "anti-air"],
+          "condition": "Bought on the unit with munitions; it takes a while to fit, replaces the roof gun and ends troop carrying for good.",
+          "summary": "Four machine guns in a powered turret at the back that shred and suppress infantry, wreck light vehicles and fire at aircraft by themselves, poorly against the one enemy attack plane. It reaches a little past the halftrack's own sight.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "passengers": {
+          "seats": 3,
+          "kind": "passenger-module"
+        },
+        "notes": "Three seats are three infantry squads (twelve men at most), and one-man units take a whole seat. Once anyone is aboard, one rider mans the roof gun. Machine-gun teams ride too, and mortar teams since patch 2.400."
+      },
+      "abilities": [
+        {
+          "name": "Troop transport",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Carries up to three infantry squads, fully protected, at speed. The riders cannot fight from inside except for the one on the roof gun. The Quad .50 upgrade removes this.",
+          "patterns": ["passenger-sets-weapon"]
+        },
+        {
+          "name": "Reinforce Squad",
+          "kind": "passive",
+          "source": "innate",
+          "summary": "Allied infantry squads standing close by can buy back lost men, even deep in enemy ground; each refill costs resources and takes time by squad type. Squads inside must climb out first. It stays after the Quad .50 upgrade.",
+          "patterns": ["reinforce-squad"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck", "bail-out"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, and riders jump clear with about nine chances in ten of surviving each."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Gets squads to a fight or behind the enemy much faster than walking."
+        },
+        {
+          "ref": "passengers:3",
+          "why": "Three squads ride in safety."
+        },
+        {
+          "ref": "pattern:reinforce-squad",
+          "why": "Keeps squads at full strength far from base, so pushes do not have to stop."
+        },
+        {
+          "ref": "weapon-trait:anti-air",
+          "why": "With the quad gun it shoots at aircraft that fly over."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Its plate is thin for the class: tank guns and anti-tank weapons wreck it quickly, and even small arms chip away."
+        },
+        {
+          "ref": "mount:limited-arc",
+          "why": "The stock roof gun cannot turn to the rear."
+        },
+        {
+          "ref": "pattern:passenger-sets-weapon",
+          "why": "Without riders it has no weapon at all until it is upgraded."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "Taking the quad gun gives up troop carrying for good."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Tank cannons and anti-tank guns are what destroy it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank teams and vehicles can knock it out before its guns matter; the quad in particular should not face them alone."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "It has little health, so a strike that lands can leave it one hit from death."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With the quad gun it cuts down and suppresses infantry, a heavy machine-gun team included."
+        },
+        {
+          "ref": "armour-class:<=medium",
+          "why": "The quad gun rips apart motorcycles, scout cars, armoured cars and halftracks."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "class:infantry",
+          "why": "Squads ride to a flank, get out and keep reinforcing beside it; anti-tank squads cover the quad against tanks."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank teammates take the tanks that its machine guns cannot hurt."
+        },
+        {
+          "ref": "role:scout",
+          "why": "A spotter lets the quad fire beyond the halftrack's own view."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Armoured cars beside early quad halftracks hold off the vehicles the enemy brings in mid-match."
+        },
+        {
+          "ref": "unit:coh1.us.m8-armored-car",
+          "why": "The car the wiki names for that early pairing."
+        }
+      ],
+      "memorable": "A taxi and mobile barracks that can be rebuilt into a four-gun infantry and aircraft killer.",
+      "as_player": "You drive the team's forward base: carry squads, let them refill beside you, and keep out of tank range. Buy the quad gun to stop carrying and start cutting down infantry instead.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M3_Halftrack",
+          "title": "M3 Halftrack, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "crew", "countered_by"],
+          "note": "Printed pages 15 and 16. Role line Troop Transport, the upgrade to the quad turret and the warning about cannon and tank fire."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0/summary", "roles/secondary"],
+          "note": "Weapon table: the single .50 gun does half again its damage to basic infantry."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["crew/notes", "armour/notes"],
+          "note": "Patch 2.400 notes on the halftrack and on mortar teams riding it."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/models",
+          "note": "The unit's own page says nothing about its rear; the weaker back rests on the Penetration page."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No source read gives the roof gun's reach, so the machine-gun family default is used."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "The quad's work against planes rests on the wiki labelling it anti-aircraft, while the same page doubts its effect on the one enemy attack plane."
+        },
+        {
+          "path": "armament/0/traits",
+          "note": "This unit's page says the single roof gun hardly suppresses, while the Motor Pool page (companyofheroes.fandom.com/wiki/Motor_Pool), read but not cited, praises it for just that. The unit page is followed, so no suppress trait is set.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "That destroyed vehicles leave a wreck, which some armies can restore, rests on the Vehicle page (companyofheroes.fandom.com/wiki/Vehicle), read but not cited; this unit's own page does not say it."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/base",
+          "used": "wheels",
+          "note": "Front wheels steer and rear tracks drive; wheels was chosen because it turns in arcs and is quick.",
+          "wanted": "half-track"
+        },
+        {
+          "path": "roles",
+          "used": "transport, anti-infantry, anti-air",
+          "note": "It reinforces Allied squads, which is a resupply job, but support needs a repair tool or a repair or resupply pattern.",
+          "wanted": "support"
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.us.m8-armored-car",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M8 Armored Car",
+      "lineage": "m8-armored-car",
+      "flavour_affinity": ["allied"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "scout",
+        "secondary": ["raider", "area-denial"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Motor Pool",
+        "basis": "Built at the Motor Pool."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 370,
+        "basis": "Manpower plus three times the fuel price; upgrades paid on the unit are left out."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.13,
+        "notes": "Six wheels, more than twice infantry pace and a bit quicker than the Sherman; veterancy adds more. With the Armor Company's Raid unlock it can take strategic points."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A six-wheeled car with a small turret that carries all three guns."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Step 4 of the armour-class order decided: armoured cars are medium by kind. A thin front plate turns rifle and machine-gun fire. The Armor Skirts upgrade doubles its health. Critical damage can kill the roof gunner or hurt the engine; hits from behind pierce more easily."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as most units."
+      },
+      "armament": [
+        {
+          "name": "M6 37mm Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle"],
+          "traits": [],
+          "summary": "A small turret cannon that is good against light vehicles and can get through the back of tanks. It can pick off single soldiers, but it reloads slowly for such a small gun and reaches a little past the car's own sight."
+        },
+        {
+          "name": "Coaxial M1919a4 Machine Gun",
+          "slot": "secondary",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A poorly aimed gun beside the cannon that fires long bursts at whatever the cannon is engaging."
+        },
+        {
+          "name": "M2HB .50 Cal Machine Gun",
+          "slot": "acquired",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "Bought on the unit with munitions; the gun is already on the turret, and the upgrade adds the gunner who works it.",
+          "summary": "A roof gun on a rail that turns all round and picks its own targets, mostly infantry and light vehicles, while the cannon works on something else. It suppresses only weakly.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "solo",
+        "basis": "proposal",
+        "notes": "One player drives and fires. The bought roof gun has its own gunner in the source, and critical damage can kill that man until the car is repaired."
+      },
+      "abilities": [
+        {
+          "name": "Armored Car Mine Drop",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "innate",
+          "summary": "The car drives to a chosen spot and quickly lays a set of hidden mines, costing munitions. They blow up under enemies with a wider and stronger blast than engineer mines; friendly units pass without setting them off, though the blast still hurts friends standing close.",
+          "patterns": ["lay-mines"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, as vehicles in this game do."
+      },
+      "strengths": [
+        {
+          "ref": "speed:fast",
+          "why": "Races to trouble spots and is hard to hit while it keeps moving."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Its cannon hurts light vehicles badly and can reach the soft rear of tanks."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Seeds strong mines deep in enemy territory and leaves at speed."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Shrugs off rifles and machine guns from the front."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Fragile for a medium vehicle until skirted: a hit or two from a real gun or launcher ends it."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "The slow reload makes groups of targets hard to deal with."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The roof gun and the skirts cost extra munitions before it is at its best."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Tank and anti-tank guns kill it in a shot or two."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "One lucky shell can destroy it."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Infantry carrying anti-tank launchers take it out in very few hits."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "It beats enemy halftracks and armoured cars, up to the heavy one in an even duel."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The cannon and machine guns drive off raiding squads and weapon teams."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Flanking, it gets its shots into the weaker back of tanks that are busy elsewhere."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Recon by Jeeps and camouflaged Snipers shows it the weak spots it needs."
+        },
+        {
+          "ref": "unit:coh1.us.jeep",
+          "why": "A Jeep finds soft targets for it to raid."
+        },
+        {
+          "ref": "role:anti-infantry",
+          "why": "With quad halftracks it guards the flanks of an armoured push."
+        },
+        {
+          "ref": "unit:coh1.us.m3-halftrack",
+          "why": "The quad halftrack is the flank partner the wiki names."
+        },
+        {
+          "ref": "armour-class:heavy",
+          "why": "Sturdier tanks hold the front while it circles behind."
+        }
+      ],
+      "memorable": "A quick six-wheeled gun car that drops mines behind enemy lines before anyone expects it.",
+      "as_player": "A hit-and-run car: strike light vehicles and exposed squads, lay mines on the enemy's roads and get out before a real gun answers. Buy the roof gun and skirts to stay longer.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M8_Armored_Car",
+          "title": "M8 Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles", "armament/0", "abilities/0", "weaknesses"],
+          "note": "Printed page 16. Role line Recon and Raiding, the antitank gun, the two upgrades and Mine Drop."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Mines",
+          "title": "Mines, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0"],
+          "note": "How mines hide, go off and can be cleared."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Penetration",
+          "title": "Penetration, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "armour/notes"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/models",
+          "note": "The unit's own page speaks of its front plate only; the weaker back rests on the Penetration page."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "The coaxial gun's reach is taken from its own page, which puts it at ordinary infantry distance."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "This unit's page says the roof gun hardly suppresses, while the Motor Pool page (companyofheroes.fandom.com/wiki/Motor_Pool), read but not cited, says it can. The unit page is followed, so no suppress trait is set.",
+          "sources_disagree": true
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "That destroyed vehicles leave a wreck, which some armies can restore, rests on the Vehicle page (companyofheroes.fandom.com/wiki/Vehicle), read but not cited; this unit's own page does not say it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.us.t17-armored-car",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "us",
+      "name": "T17 Armored Car",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["disabler", "anti-infantry"]
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Motor Pool",
+        "basis": "A Tales of Valor reward unit that a player picks before the match in place of the M8, so it takes the M8's building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 400,
+        "basis": "Manpower plus three times the fuel price."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": [],
+        "speed": "fast",
+        "speed_raw": 2.13,
+        "notes": "As quick as the M8 and a little faster than the Sherman. With the Armor Company's Raid unlock it can take strategic points."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "A four-wheel armoured car with a turret cannon and a gun in the hull."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Step 4 of the armour-class order decided: armoured cars are medium by kind. A little sturdier than the M8. Twenty-millimetre guns do it little damage, though they still get through its sides and back; mines tend to break its engine. Veterancy adds health with sandbags."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees as far as most units when new; veterancy widens its view a good deal."
+      },
+      "armament": [
+        {
+          "name": "M6 37mm Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A light turret cannon that fires faster than the M8's but pierces less. It makes short work of light vehicles and helps against infantry and set-up guns."
+        },
+        {
+          "name": "Browning .30 Cal MG",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A machine gun set in the hull that adds fire against soldiers."
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver keeps the cannon and a second player takes the hull gun; alone, one player uses both."
+      },
+      "abilities": [
+        {
+          "name": "White Phosphorus Rounds",
+          "kind": "active",
+          "source": "innate",
+          "summary": "The next shot, fired at an enemy vehicle and nearly sure to hit, does almost no damage but fills it with smoke: for a few seconds it can barely move and shoots very badly. Each use costs munitions.",
+          "patterns": ["disable-machine"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, as vehicles in this game do."
+      },
+      "strengths": [
+        {
+          "ref": "pattern:disable-machine",
+          "why": "Blinds and nearly stops a vehicle, so it or a teammate can kill it safely or get away."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Gets anywhere quickly and can chase down light vehicles."
+        },
+        {
+          "ref": "weapon:cannon",
+          "why": "Its quick-firing gun shreds light vehicles and helps against infantry."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Machine guns and light cannon can do little to it from the front."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its small shells cannot reliably hurt heavier tanks."
+        },
+        {
+          "ref": "pattern:disable-machine",
+          "why": "The blinding round costs munitions every time and does nothing to soldiers."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Real tank guns and anti-tank guns kill it in a hit or two."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Battle tanks shred it once their sight returns after the smoke."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns need only a hit or two."
+        },
+        {
+          "ref": "weapon:rockets",
+          "why": "Infantry with Panzerschrecks are its worst threat: no smoke for them and little chance to kill them first."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Mines usually cripple its engine and leave it for others to finish."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "armour-class:medium",
+          "why": "It cuts apart enemy halftracks and armoured cars, all the more once they are smoked."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "Heavy machine-gun teams can do it no harm while it guns them down."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "The phosphorus shot takes the sting out of turretless assault guns and tank destroyers so that others can close in."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and tank destroyers finish a smoked tank before it can answer."
+        },
+        {
+          "ref": "unit:coh1.us.m1-57mm-anti-tank-gun",
+          "why": "The smoke buys the towed gun time to shoot an enemy that cannot reply."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Rangers or Airborne with launchers close on a blinded vehicle while the car clears enemy infantry."
+        }
+      ],
+      "memorable": "A reward armoured car whose phosphorus shot turns a feared tank into a smoky, helpless target.",
+      "as_player": "A jack of all trades: hunt light vehicles and machine guns, and save munitions to smoke the big tank your team is about to kill. A second player on the hull gun adds fire against soldiers.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/T17_Armored_Car",
+          "title": "T17 Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "sensors",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour", "armament/0"],
+          "note": "Patch 2.500 added the car; 2.600 and 2.602 changed its damage, penetration, health and reload."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/0/range",
+          "note": "No source read gives the cannon's reach, so the cannon family default is used."
+        },
+        {
+          "path": "armament/1/range",
+          "note": "No source read gives the hull gun's reach, so the machine-gun family default is used."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "The page only says the gun is in the hull, not how far it turns; it is read as a bow gun fired by a second seat."
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No source read states this car's own sight; the registry's rule that nearly every unit sees the same distance is applied."
+        },
+        {
+          "path": "abilities/0",
+          "note": "No source read gives a wait between phosphorus shots, so no cooldown is coded. The page only hints at one: two of these cars taking turns can keep the same enemy blinded without a break."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "That destroyed vehicles leave a wreck, which some armies can restore, rests on the Vehicle page (companyofheroes.fandom.com/wiki/Vehicle), read but not cited; this unit's own page does not say it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.us.m1-57mm-anti-tank-gun",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M1 57mm Anti Tank Gun",
+      "lineage": "m1-57mm-anti-tank-gun",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "anti-armour",
+        "secondary": []
+      },
+      "tier": {
+        "band": "t2",
+        "gate": "Motor Pool",
+        "basis": "Built at the Motor Pool. The Airborne Company can also parachute one in, an early unlock with its own price."
+      },
+      "cost_band": {
+        "band": "very-low",
+        "raw": 280,
+        "basis": "The Motor Pool price, manpower only."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "medium",
+        "speed_raw": 1,
+        "notes": "Pushed by its crew at ordinary infantry pace; it sets up and packs up in a moment by itself."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three crewmen: two move and serve the gun on its wheeled carriage, and the third carries a carbine."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["directional"],
+        "notes": "Step 1 of the armour-class order decided, by the game's armour map. The crew count as ordinary infantry, or as tougher airborne troops when parachuted in. The gun's front plate turns small arms from ahead; flanks and rear are open. The gun itself is sturdy, and if it is destroyed the whole crew dies with it."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as most units."
+      },
+      "armament": [
+        {
+          "name": "M1 57mm AT Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "limited-arc",
+          "delivery": "projectile",
+          "range": "long",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A towed anti-tank gun with a narrow field of fire that reloads fast and hits hard at very long reach. Hopeless at hitting infantry, it can be fired at buildings and reliably pierces tanks from behind."
+        },
+        {
+          "name": "M1 Carbine",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One crewman's rifle for defence against flankers; a single gun is little threat."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Led as one team of three. When two die the gun is left behind and any squad with two or more men can take it; a captured gun has no carbine of its own."
+      },
+      "abilities": [
+        {
+          "name": "Armor Piercing Shells",
+          "kind": "active",
+          "cooldown": "long",
+          "source": "innate",
+          "summary": "For several seconds the shells pierce any armour from any side and hit about a quarter harder. Costs munitions.",
+          "patterns": ["overclock-self"]
+        },
+        {
+          "name": "Airdrop M1 57mm Anti Tank Gun",
+          "kind": "active",
+          "cooldown": "medium",
+          "source": "commander-power",
+          "summary": "Airborne Company call: a gun and three airborne soldiers parachute down onto any spot the team can see, marked by green smoke; anti-aircraft guns can hit them on the way down. It costs manpower, about a quarter more than the built gun, and that crew can buy back losses anywhere.",
+          "patterns": ["drop-in-from-above"]
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "When the crew dies the gun stays as an abandoned weapon anyone can crew, but only if it was set up; a gun on the move is lost, and a destroyed gun takes its crew with it."
+      },
+      "strengths": [
+        {
+          "ref": "range:long",
+          "why": "Fires from far behind the line, farther than most vehicles can shoot back."
+        },
+        {
+          "ref": "damage:armour-piercing",
+          "why": "Hurts any tank, especially from the side or rear."
+        },
+        {
+          "ref": "pattern:overclock-self",
+          "why": "A short burst lets it punch through even the heaviest front."
+        },
+        {
+          "ref": "cost:very-low",
+          "why": "A cheap anti-tank answer."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "mount:limited-arc",
+          "why": "It covers only a narrow cone and turns slowly, so anything that gets past it is safe."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "Its three crew die to anything that reaches them."
+        },
+        {
+          "ref": "speed:medium",
+          "why": "Slow to shift when artillery finds it."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:sniper",
+          "why": "Snipers can pick off the crew from range."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Shells are especially dangerous to it because it cannot get clear fast."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry that flank it with rifles or grenades kill the crew."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "Quick vehicles can rush past its cone and end up behind it."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:vehicle",
+          "why": "Its shells punish armour, and a vehicle shot in the back rarely survives it."
+        },
+        {
+          "ref": "target:structure",
+          "why": "The manual rates it useful against buildings."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "A spotter lets it shoot at the limit of its reach."
+        },
+        {
+          "ref": "unit:coh1.us.jeep",
+          "why": "A Jeep spots for it beyond the crew's own sight."
+        },
+        {
+          "ref": "weapon:machine-gun",
+          "why": "A machine-gun position beside it deals with the infantry it cannot."
+        }
+      ],
+      "memorable": "Three men and a wheeled gun that can fall from the sky behind enemy tanks.",
+      "as_player": "You set up facing where the tanks will come, hold your fire for their sides and rear, and spend munitions on the piercing shells when a monster arrives. Keep friends on your flanks.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M1_57mm_Anti_Tank_Gun",
+          "title": "M1 57mm Anti Tank Gun, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armament",
+            "crew",
+            "abilities/0",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos",
+            "on_death"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["roles/primary", "abilities/0", "counters"],
+          "note": "Printed pages 14 and 15. Role line Antitank Support, the AP shells ability and the note on buildings."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Airborne_Company",
+          "title": "Airborne Company, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "abilities/1"]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Weapon_Team",
+          "title": "Weapon Team, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/models", "crew/notes"],
+          "note": "Says larger towed cannons carry a front plate against small arms."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Type",
+          "title": "Infantry Type, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armour/class"]
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armament/1/range",
+          "note": "The carbine's page text gives the distance where it does best, not its longest reach, so the family default is used."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "A squad's weapons usually take the leader's mount, which a weapon team muddles; the carbine is read as a soldier's own free-aimed rifle."
+        },
+        {
+          "path": "counters",
+          "note": "The buildings link follows the manual; the unit's wiki page speaks of vehicles."
+        },
+        {
+          "path": "roles/secondary",
+          "note": "Left empty. The one carbine is the only part aimed at soldiers, and the page says a single rifle is no real danger to them, so it does not clear infantry. The page also has the gun fire from behind other troops at targets that others spot, which siege's coding rule might read as an artillery piece's job, but it is aimed straight and no page calls it artillery."
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility",
+          "used": "strafe, no deploy mode",
+          "note": "The crew set up and pack up by themselves before firing or moving; no button and no trait fit this.",
+          "wanted": "automatic set-up"
+        }
+      ],
+      "atypical": [
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "A weapon team leaves its gun behind for others to crew, which the game treats like a wreck."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The same abandoned gun: the soldiers die but the machine stays."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.us.m2-105mm-howitzer",
+      "game": "coh1",
+      "faction": "us",
+      "name": "M2 105mm Howitzer",
+      "lineage": "m2-105mm-howitzer",
+      "flavour_affinity": ["allied"],
+      "class": "infantry",
+      "nature": "organic",
+      "availability": "open",
+      "roles": {
+        "primary": "siege",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Call-in, late unlock",
+        "basis": "Needs the Infantry Company's howitzer upgrade, the last unlock of its branch; Engineers then build it."
+      },
+      "cost_band": {
+        "band": "medium",
+        "raw": 675,
+        "basis": "Manpower plus three times the fuel price; this doctrine gun is built, so it pays fuel."
+      },
+      "mobility": {
+        "base": "foot",
+        "handling": "strafe",
+        "traits": [],
+        "speed": "very-slow",
+        "notes": "Built on the spot and never moved again; the crew can only turn it."
+      },
+      "body": {
+        "plan": "humanoid",
+        "size": "small",
+        "count": 3,
+        "notes": "Three crewmen around a short-barrelled gun on a wheeled mount; two serve it and one covers with a carbine."
+      },
+      "armour": {
+        "class": "unarmoured",
+        "models": ["flat-pool"],
+        "notes": "Step 1 of the armour-class order decided, by the game's armour map. Crew count as ordinary infantry and have no real cover from the sides, back or above. The gun has its own health and can be destroyed."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as most units; it needs others to find far targets."
+      },
+      "armament": [
+        {
+          "name": "105mm Howitzer",
+          "slot": "primary",
+          "family": "artillery",
+          "damage": "explosive",
+          "mount": "limited-arc",
+          "delivery": "lobbed",
+          "range": "off-screen",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": ["splash", "min-range", "friendly-fire"],
+          "summary": "Fires only on order: a salvo of six heavy shells onto a chosen spot, even into the fog, then a long wait. The wide blasts kill infantry, also those inside buildings, hurt most armour and pin survivors; bunkers take the full harm, other buildings only about a third of it, and friends caught under them are hit too. It cannot shoot close in, and it must turn to reach targets well off its facing.",
+          "patterns": ["bombard-area"]
+        },
+        {
+          "name": "M1 Carbine",
+          "slot": "secondary",
+          "family": "small-arms",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "One crewman's rifle for anything that gets too close for the howitzer; a single gun does little."
+        }
+      ],
+      "crew": {
+        "model": "squad",
+        "basis": "in-game",
+        "notes": "Built by Engineers, then served as one team of three. If two die the third goes too and the gun is left for any squad to take."
+      },
+      "abilities": [],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "With the crew dead the gun stays for any side to crew, unless the same blow destroyed it."
+      },
+      "strengths": [
+        {
+          "ref": "range:off-screen",
+          "why": "Shells targets far beyond sight, from deep in its own lines."
+        },
+        {
+          "ref": "delivery:lobbed",
+          "why": "Arcs shells over walls and cover into places it cannot see."
+        },
+        {
+          "ref": "weapon-trait:splash",
+          "why": "One salvo can wipe out whole groups and batter bunkers."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "speed:very-slow",
+          "why": "It can never leave its spot, so the enemy knows where it is."
+        },
+        {
+          "ref": "armour-class:unarmoured",
+          "why": "The exposed crew die to anything that reaches them, and the gun can be taken."
+        },
+        {
+          "ref": "weapon-trait:min-range",
+          "why": "Cannot fire on anything near it."
+        },
+        {
+          "ref": "weapon:artillery",
+          "why": "Accuracy falls with distance, and a turn is needed for targets off to the side."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "weapon:artillery",
+          "why": "Firing shows the enemy where it is, and artillery can then shell it, since it cannot move away."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "Infantry who get close kill the crew and take the gun."
+        },
+        {
+          "ref": "speed:>=fast",
+          "why": "A swift hit-and-run strike is a threat because it can neither dodge nor move away."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A Sniper can pick off the crew and leave the gun for others to take."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "target:structure",
+          "why": "Bunkers and other defences are its first targets, and bunkers feel its shells in full. Base buildings lose much less to each hit, though soldiers inside mostly die."
+        },
+        {
+          "ref": "class:infantry",
+          "why": "The blasts kill exposed soldiers in groups and pin the rest."
+        },
+        {
+          "ref": "class:vehicle",
+          "why": "Direct hits pierce most armour."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:scout",
+          "why": "Scouts find targets far beyond its view."
+        },
+        {
+          "ref": "unit:coh1.us.jeep",
+          "why": "A Jeep spots for its shots."
+        },
+        {
+          "ref": "weapon:sniper",
+          "why": "A camouflaged Sniper spots safely from close up."
+        },
+        {
+          "ref": "pattern:lay-mines",
+          "why": "Minefields hold vehicles under the falling shells."
+        }
+      ],
+      "memorable": "An immobile doctrine howitzer that can drop salvos into the enemy's base from across the map.",
+      "as_player": "You plant yourself behind your lines and wait for scouts' calls, then land a salvo where the enemy clusters or a building shelters them. Teammates must keep you alive, because you cannot run.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/M2_105mm_Howitzer",
+          "title": "M2 105mm Howitzer, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "crew",
+            "on_death",
+            "strengths",
+            "weaknesses",
+            "countered_by",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4560/manuals/COH_STEAM_MG_UK_HR_V6.pdf",
+          "title": "Company of Heroes manual (Steam)",
+          "kind": "official",
+          "accessed": "2026-12-31",
+          "supports": ["armament/0", "strengths", "weaknesses"],
+          "note": "Printed page 15. Role line Long-Distance Engagement, the barrage, the friendly-fire warning and that the gun cannot be moved."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["crew", "on_death"],
+          "note": "Patch 2.602 changed a recaptured howitzer to three crew."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Infantry_Company",
+          "title": "Infantry Company, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["tier", "armament/0", "counters", "countered_by"],
+          "note": "The howitzer is the third and last unlock of its branch. Also says bunkers take full damage while base buildings do not, and that a Sniper can kill the crew."
+        }
+      ],
+      "confidence": "high",
+      "uncertain": [
+        {
+          "path": "armour/models",
+          "note": "No page names a shield on this gun, though the unit page implies some cover from the front, so it is coded as a flat pool."
+        },
+        {
+          "path": "mobility/speed",
+          "note": "The game gives no speed for a gun that cannot move; very-slow is the lowest band there is."
+        },
+        {
+          "path": "body/count",
+          "note": "The unit page says a captured gun is manned by two, while patch 2.602 says it is manned by three; the newer patch note is followed.",
+          "sources_disagree": true
+        },
+        {
+          "path": "counters/0",
+          "note": "The unit page first says the gun levels structures with ease, then in its weapon section that buildings take only about a third of the damage. The Infantry Company page agrees with the second and exempts only bunkers, so that is followed.",
+          "sources_disagree": true
+        }
+      ],
+      "fit_notes": [
+        {
+          "path": "mobility/speed",
+          "used": "very-slow",
+          "note": "The gun is fixed once built.",
+          "wanted": "does not move"
+        },
+        {
+          "path": "mobility",
+          "used": "no deploy mode",
+          "note": "Set-up is part of being built; no button fits.",
+          "wanted": "built in place"
+        }
+      ],
+      "atypical": [
+        {
+          "path": "mobility/base",
+          "rule": "mobility:foot allowed.speed-bands very-slow",
+          "note": "A fixed gun recorded as a crew on foot that can never move."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.classes infantry",
+          "note": "The gun stays for others to crew when the team dies, which the game treats like a wreck."
+        },
+        {
+          "path": "on_death/outcomes",
+          "rule": "on-death:wreck excluded.nature organic",
+          "note": "The same abandoned gun: the soldiers die but the machine stays."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    },
+    {
+      "id": "coh1.british.staghound-armored-car",
+      "game": "coh1",
+      "introduced_in": "coh1-tales-of-valor",
+      "faction": "british",
+      "name": "Staghound Armored Car",
+      "flavour_affinity": ["allied", "soviet"],
+      "class": "vehicle",
+      "nature": "crewed-machine",
+      "availability": "open",
+      "roles": {
+        "primary": "assault",
+        "secondary": ["anti-infantry"]
+      },
+      "tier": {
+        "band": "t3",
+        "gate": "Armor Command Truck",
+        "basis": "A Tales of Valor reward unit that replaces the Cromwell Command Tank, so it takes that building."
+      },
+      "cost_band": {
+        "band": "low",
+        "raw": 415,
+        "basis": "Manpower plus three times the fuel price."
+      },
+      "mobility": {
+        "base": "wheels",
+        "handling": "steer",
+        "traits": ["deploy-anchor"],
+        "speed": "fast",
+        "speed_raw": 2.17,
+        "notes": "Quick on the road of battle, well over the Sherman. Hull Down, which needs the Royal Engineers upgrade, plants it where it stands."
+      },
+      "body": {
+        "plan": "hull-turret",
+        "size": "medium",
+        "notes": "The same armoured car as the American T17."
+      },
+      "armour": {
+        "class": "medium",
+        "models": ["directional", "penetration-check", "zonal"],
+        "notes": "Step 4 of the armour-class order decided: armoured cars are medium by kind. Far more health than the T17, more even than a British light tank, with light plate. Hull Down adds sandbags that cut the damage it takes. Critical damage can hurt the engine; hits from behind pierce more easily."
+      },
+      "sensors": {
+        "sight": "medium",
+        "traits": [],
+        "basis": "in-game",
+        "notes": "Sees about as far as most units."
+      },
+      "armament": [
+        {
+          "name": "M6 37mm Gun",
+          "slot": "primary",
+          "family": "cannon",
+          "damage": "armour-piercing",
+          "mount": "free-aim",
+          "delivery": "projectile",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "A small turret cannon suited to soldiers and lighter vehicle targets; it is no tank killer."
+        },
+        {
+          "name": "Browning .30 Cal MG",
+          "slot": "secondary",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "summary": "The hull machine gun shared with the American car."
+        },
+        {
+          "name": "M2HB .50 Cal Machine Gun",
+          "slot": "acquired",
+          "seat": "gunner",
+          "family": "machine-gun",
+          "damage": "kinetic",
+          "mount": "free-aim",
+          "delivery": "hitscan",
+          "range": "medium",
+          "can_target": ["infantry", "ground-vehicle", "structure"],
+          "traits": [],
+          "condition": "Bought on the unit with munitions; fitting takes a while.",
+          "summary": "A heavy roof machine gun that its page credits with pinning and cutting down anti-tank squads.",
+          "patterns": ["upgrade-in-field"]
+        }
+      ],
+      "crew": {
+        "model": "driver-gunner",
+        "basis": "proposal",
+        "solo_fallback": "full-control",
+        "notes": "The driver keeps the cannon and a second player takes the machine guns; alone, one player uses all of them."
+      },
+      "abilities": [
+        {
+          "name": "Hull Down Position",
+          "kind": "deploy",
+          "cooldown": "short",
+          "source": "commander-power",
+          "summary": "With the Royal Engineers Support Hull Down unlock, the car piles sandbags and plate around itself: it cannot move but is much tougher, and it can keep shooting while doing so. Free to use and to lift.",
+          "patterns": ["deploy-siege-mode"]
+        }
+      ],
+      "modes": [
+        {
+          "id": "hull-down",
+          "name": "Hull Down",
+          "via": "deploy-siege-mode",
+          "summary": "Immobile behind sandbags and extra plate, taking less damage; its guns keep working."
+        }
+      ],
+      "on_death": {
+        "outcomes": ["wreck"],
+        "basis": "in-game",
+        "notes": "Leaves a wreck, as vehicles in this game do."
+      },
+      "strengths": [
+        {
+          "ref": "armour-class:medium",
+          "why": "Tough for an armoured car, with more health than a British light tank."
+        },
+        {
+          "ref": "speed:fast",
+          "why": "Fast enough to reach a flank and pull back."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in, it holds a spot far longer."
+        },
+        {
+          "ref": "pattern:upgrade-in-field",
+          "why": "The roof gun makes it a hard stop for enemy infantry."
+        }
+      ],
+      "weaknesses": [
+        {
+          "ref": "weapon:cannon",
+          "why": "Its small shells struggle against tanks."
+        },
+        {
+          "ref": "pattern:deploy-siege-mode",
+          "why": "Dug in it cannot move, and the button needs a separate unlock."
+        },
+        {
+          "ref": "armour-model:directional",
+          "why": "Its back is its weak side."
+        }
+      ],
+      "countered_by": [
+        {
+          "ref": "armour-class:heavy",
+          "why": "Heavy tanks outgun it and it cannot hurt their fronts."
+        },
+        {
+          "ref": "role:anti-armour",
+          "why": "Anti-tank guns and launchers go through its light plate."
+        }
+      ],
+      "counters": [
+        {
+          "ref": "class:infantry",
+          "why": "With the heavy gun it pins and cuts down anti-tank squads so tanks can advance."
+        },
+        {
+          "ref": "armour-class:medium",
+          "why": "Its cannon and guns deal well with light and medium vehicles."
+        }
+      ],
+      "combos": [
+        {
+          "ref": "role:anti-armour",
+          "why": "A strong anti-tank gun handles the tanks while the Staghound keeps enemy infantry pinned."
+        },
+        {
+          "ref": "unit:coh1.british.sherman-firefly",
+          "why": "The wiki praises the Firefly as exactly that partner."
+        }
+      ],
+      "memorable": "A wheeled brawler that can dig in behind sandbags, tougher than the light tank it costs the same as.",
+      "as_player": "Drive it at enemy infantry and light vehicles; with the roof gun bought, pin squads and let your tanks finish. When a spot must be held, drop it Hull Down.",
+      "sources": [
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Staghound_Armored_Car",
+          "title": "Staghound Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": [
+            "tier",
+            "cost_band",
+            "mobility",
+            "body",
+            "armour",
+            "armament",
+            "abilities",
+            "strengths",
+            "weaknesses",
+            "counters",
+            "combos"
+          ]
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/T17_Armored_Car",
+          "title": "T17 Armored Car, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armament/1"],
+          "note": "Gives the hull gun that the British page says the two cars share."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Royal_Engineers_Support",
+          "title": "Royal Engineers Support, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0", "modes/0"],
+          "note": "Hull Down is a command upgrade for British tanks, toggled, with more protection and no movement."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Changelog",
+          "title": "Changelog, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["armament/2"],
+          "note": "Patches 2.500 to 2.602 added and tuned the car; a damage change lowers its roof gun against infantry."
+        },
+        {
+          "url": "https://companyofheroes.fandom.com/wiki/Cromwell_Tank",
+          "title": "Cromwell Tank, Company of Heroes Wiki",
+          "kind": "wiki",
+          "accessed": "2026-12-31",
+          "supports": ["abilities/0", "modes/0"],
+          "note": "Says a tank can keep firing while it goes hull down."
+        }
+      ],
+      "confidence": "medium",
+      "uncertain": [
+        {
+          "path": "armament/1",
+          "note": "The British page lists no second gun in its infobox; the hull gun rests on its remark that the weapons match the American car's."
+        },
+        {
+          "path": "armament/1/mount",
+          "note": "No page says how far the hull gun turns; it is read as a bow gun fired by a second seat."
+        },
+        {
+          "path": "armament/0/range",
+          "note": "No source read gives the cannon's reach, so the cannon family default is used."
+        },
+        {
+          "path": "armament/2/traits",
+          "note": "The unit page praises its roof gun for suppressing, while other pages call the same gun weak at it, so no suppress trait is set.",
+          "sources_disagree": true
+        },
+        {
+          "path": "sensors/sight",
+          "note": "No source read states this car's own sight; the registry's rule that nearly every unit sees the same distance is applied."
+        },
+        {
+          "path": "armour/models",
+          "note": "The unit's own page says nothing about its rear; the weaker back rests on the Penetration page (companyofheroes.fandom.com/wiki/Penetration), read but not cited."
+        },
+        {
+          "path": "countered_by",
+          "note": "These counters are reasoned from the small cannon and light plate; no page about this car names them."
+        },
+        {
+          "path": "roles/primary",
+          "note": "No official role text could be read: a patch note says the help text was corrected to fit the car's job, but no page quotes it. Patch 2.602 lowers the car's damage against soldiers without naming a gun; its values are those of the single .50 on the Infantry Type page (companyofheroes.fandom.com/wiki/Infantry_Type), read but not cited, so they are taken for the roof gun and give the cannon no bonus."
+        },
+        {
+          "path": "on_death/outcomes",
+          "note": "That destroyed vehicles leave a wreck, which some armies can restore, rests on the Vehicle page (companyofheroes.fandom.com/wiki/Vehicle), read but not cited; this unit's own page does not say it."
+        }
+      ],
+      "review": {
+        "status": "unchecked"
+      },
+      "researched_by": "batch r6, agent us-light"
+    }
+  ]
+}

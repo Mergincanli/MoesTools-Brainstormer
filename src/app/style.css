@@ -424,6 +424,35 @@ li>b>.ref { display: inline; background: none; padding: 0; min-height: 0; font-w
 .tools [aria-pressed=true] { background: var(--go) !important; color: var(--tool) }
 .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 26px 12px; text-align: center }
 
+/* the realism section: families in one grid, so that all cards line up. A family is as wide as its variants, and at most the whole row */
+.realism { --field: light-dark(#d9dccb, #2f332b) }
+.era { display: flex; align-items: center; gap: 10px }
+.later { display: grid; place-items: center; padding: 10px; background: var(--tool2) !important; color: var(--soft); font-size: 15px; font-weight: 600; text-align: center }
+.shelf { container-type: inline-size }
+.jumps { position: sticky; top: 60px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; margin: -8px 0 0; background: var(--plain) }
+.jumps select { margin: 0; background: var(--tool) }
+.realism .shelf .ref { background: var(--tool) }
+.realism .shelf .ref:hover { background: var(--tool2) }
+.country { scroll-margin-top: 126px; margin-top: 18px }
+.families { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px 14px }
+.family { grid-column: span min(var(--n), var(--cols)); grid-row: span 2; display: grid; grid-template: subgrid / subgrid; scroll-margin-top: 126px; margin-top: 20px }
+.family header { grid-column: 1/-1; font-size: 15px; line-height: 1.3 }
+.family h3 { overflow-wrap: anywhere; font-size: 22px; line-height: 1.1; margin-bottom: 2px }
+.of { grid-column: 1/-1; display: grid; grid-template-columns: subgrid; gap: 14px }
+.realism .icard h4 { font-size: 17px; line-height: 1.15; margin: 10px 12px 2px; overflow-wrap: anywhere; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3 }
+.realism .icard p { margin-inline: 12px }
+.realism .icard .tags { gap: 4px; margin-top: auto; margin-bottom: 0; padding-top: 6px }
+.icard .tags span { padding: 0 7px; font-size: 13px }
+.realism h2:focus, .realism h3:focus { outline: 0 }
+.turn { position: relative; aspect-ratio: 1.35; overflow: hidden }
+.turn canvas { position: absolute; inset: 0 }
+.army { flex-wrap: wrap; margin-top: 14px }
+.short li { padding: 3px 0; box-shadow: none }
+.realism .detail .ref { min-height: 36px; font-size: 15px }
+@container (max-width: 1060px) { .families { --cols: 4 } }
+@container (max-width: 680px) { .families { --cols: 3 } }
+@container (max-width: 560px) { .families { --cols: 2; column-gap: 10px } .of { gap: 10px } }
+
 /* a card by hand, compare, export */
 .line { display: block }
 .told { font-weight: 700; margin-top: 10px }
@@ -529,6 +558,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 ui-monospac
   .lib { grid-template-columns: 1fr; padding-inline: 14px }
   .finder { padding: 14px 14px 6px }
   .filters { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 100% }
+  .realism .filters { grid-template-columns: repeat(3, 1fr) }
   .cards { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px }
   .icard h3 { font-size: 18px; margin-inline: 10px }
   .icard p { margin-inline: 10px }
@@ -552,7 +582,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 ui-monospac
   .picking .parts { margin-left: 16px }
   .badges img { width: 56px; height: 56px }
   .roll { max-width: 340px; justify-self: center }
-  .filters { grid-template-columns: repeat(5, 1fr) }
+  .library:not(.realism) .filters { grid-template-columns: repeat(5, 1fr) }
   .columns { grid-template-columns: repeat(4, minmax(184px, 1fr)); gap: 10px }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

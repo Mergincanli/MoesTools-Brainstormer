@@ -1,4 +1,4 @@
-// The app's two data files (scripts/lib/app-data.mjs) and the lookups on them (src/app/data.ts).
+// The app's data files (scripts/lib/app-data.mjs) and the lookups on them (src/app/data.ts).
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { generatorFile, libraryFile } from '../scripts/lib/app-data.mjs'

@@ -276,7 +276,7 @@ describe('A12: a unit that can only fly forward never deploys', () => {
 
 describe('A13: a pattern behind a switch', () => {
   const LEADER = 'lose-match-on-death'
-  const q = { seed: 'leader-212', spice: 5, inputs: { tier: 't2' } }
+  const q = { seed: 'leader-256', spice: 5, inputs: { tier: 't2' } }
 
   it('is on no card unless the request turns the switch on, and the card then says so', () => {
     const on = roll(data, { ...q, switches: ['leader'] })
@@ -301,7 +301,7 @@ describe('A13: a pattern behind a switch', () => {
   })
 
   it('a switch that does not exist is refused', () => {
-    assert.match(roll(data, { ...q, switches: ['boss'] }).reason, /no switch 'boss'; there is leader$/)
+    assert.match(roll(data, { ...q, switches: ['boss'] }).reason, /no switch 'boss'; there is leader, income$/)
     assert.match(roll(data, { ...q, switches: 'leader' }).reason, /must be a list/)
   })
 

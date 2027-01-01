@@ -1,10 +1,10 @@
 // The stage: one unit in ink that you can turn, look at from above and pull apart. The same drawing surface makes every
 // small picture of the app, so the browser needs only one. The drawings themselves are in kit/.
-import { Box3, Group, MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Sphere, Vector2, Vector3, type Object3D } from 'three'
+import { Group, MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Sphere, Vector2, Vector3, type Object3D } from 'three'
+import { aim, boxOf } from './drawing/aim.ts'
 import { build } from './drawing/model.ts'
 import type { DrawnUnit, Flavour } from './drawing/types.ts'
 import { groundMat, Ink, shared } from './kit/ink.js'
-import { fetchModel } from './kit/units/index.js'
 import { Rig } from './kit/rig.js'
 import { parts, weapons, type UnitRig } from './kit/unit.js'
 import { Field } from './field/field.ts'
@@ -27,7 +27,6 @@ const SHELF = 260
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 /** Nearer to b, by the time that has passed. It ends exactly there: then nothing has to be drawn any more. */
 const ease = (a: number, b: number, k: number, dt: number): number => { const n = a + (b - a) * (1 - Math.exp(-k * dt)); return Math.abs(n - b) < .0015 ? b : n }
-const boxOf = (list: readonly Object3D[]): Box3 => { const b = new Box3(); for (const g of list) b.expandByObject(g); return b }
 
 export class Stage {
   readonly canvas = document.createElement('canvas')
@@ -63,6 +62,8 @@ export class Stage {
   private busyUntil = 0
   private still = false
   private lent = false
+  /** Another unit stands on it for a while (visit). */
+  private guest = false
   private readonly watch = new ResizeObserver(() => this.fit())
   private readonly shelf = new Map<string, HTMLCanvasElement>()
   private readonly shelfCam = new PerspectiveCamera(20, 1, 1, 400)
@@ -172,7 +173,7 @@ export class Stage {
       if (n - at < 70) return
       at = n
       const tag = this.hit(e)
-      c.style.cursor = tag ? 'pointer' : 'grab'
+      c.style.cursor = tag && this.hands.onPart ? 'pointer' : 'grab'
       this.hands.onHover?.(tag)
     })
     const up = (e: PointerEvent): void => {
@@ -213,7 +214,7 @@ export class Stage {
     a.apart = ease(a.apart, g.apart, a.apart > g.apart + .02 && a.drop > 0 ? 11 : 7, dt)
     a.grid = Math.abs(a.grid - g.grid) < .01 ? g.grid : ease(a.grid, g.grid, 9, dt)
     const { grid } = this.floor.material.uniforms
-    if (grid) grid.value = a.grid
+    if (grid) grid.value = this.guest ? 0 : a.grid
     a.kick = Math.max(0, a.kick - dt * 4.5)
     a.kick2 = Math.max(0, a.kick2 - dt * 4.5)
     a.drop = Math.max(0, a.drop - dt * 3.6)
@@ -273,6 +274,27 @@ export class Stage {
     this.ink.draw(this.scene, this.cam, { line, ink: INK })
   }
 
+  /** Shows another unit in another box of the page, and you can turn it there too. Call back when it is over: then the unit from before is on the stage again, as it was. */
+  visit(box: HTMLElement, u: DrawnUnit): () => void {
+    const home = this.canvas.parentElement, { rig, size, spread, hands, pad, view, close, now, goal } = this, centre = this.centre.clone()
+    if (home) this.watch.unobserve(home)
+    if (rig) this.table.remove(rig.group)
+    const front = { ...VIEWS.front, apart: 0, grid: 0 }
+    Object.assign(this, { guest: true, rig: null, hands: {}, pad: { left: 0, right: 0, top: 0, bottom: 0 }, view: 'front', close: null, goal: front, now: { ...now, ...front } })
+    this.show(u, 'none')
+    const leave = this.attach(box)
+    // It stands there at once: nothing glides in.
+    this.step(9)
+    return () => {
+      leave()
+      if (this.rig) { this.table.remove(this.rig.group); this.rig.dispose() }
+      Object.assign(this, { guest: false, rig, size, spread, hands, pad, view, close, now, goal })
+      this.centre.copy(centre)
+      if (rig) this.table.add(rig.group)
+      if (home?.isConnected) this.attach(home)
+    }
+  }
+
   /** Lends the drawing surface to the test range, in a box of the page: a browser needs only one. Call back when it is over. */
   lend(box: HTMLElement): { field: Field; back: () => void } {
     const home = this.canvas.parentElement
@@ -290,8 +312,6 @@ export class Stage {
 
   // ---- small pictures
 
-  /** What a picture of this unit has to wait for: the file with its own model. */
-  wait(u: DrawnUnit): Promise<void> | null { return fetchModel(u.model) }
   /** Is this picture ready? */
   has(what: What, size: number): boolean { return this.shelf.has(`${size} ${nameOf(what)}`) }
   /** A small picture, on a canvas of its own. */
@@ -330,16 +350,7 @@ export class Stage {
     }
     scene.add(rig.group)
     if (whole) scene.add(this.shelfFloor)
-    rig.group.updateMatrixWorld(true)
-    const s = boxOf([rig.group]).getBoundingSphere(new Sphere()), cam = this.shelfCam, pitch = whole || only ? .5 : .62
-    const r = Math.max(.1, s.radius * (whole ? .84 : only ? .93 : gun ? 1.06 : .95)), d = r / Math.sin(MathUtils.degToRad(10))
-    const from = new Vector3(-.68 * Math.cos(pitch), Math.sin(pitch), .73 * Math.cos(pitch)).normalize().applyAxisAngle(UP, gun ? -.35 : 0)
-    cam.position.copy(s.center).addScaledVector(from, d)
-    cam.near = Math.max(1, d - r * 3)
-    cam.far = d + r * 4
-    cam.lookAt(s.center)
-    cam.updateProjectionMatrix()
-    cam.updateMatrixWorld()
+    const cam = this.shelfCam, s = aim(cam, rig.group, whole ? 'unit' : only ? 'half' : gun ? 'gun' : 'part')
     this.ink.reach = Math.max(.1, s.radius) * 1.3
     this.ink.around.copy(s.center)
     const img = this.ink.snap(scene, cam, size, { line: whole ? Math.max(.8, size / 190) : Math.max(1.15, size / 105), ink: INK })
