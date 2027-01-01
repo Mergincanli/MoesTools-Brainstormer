@@ -1,8 +1,10 @@
 // The German Jäger divisions. Here too: the oak leaves of the Jäger on cap and sleeve, the rucksack, the pouch and the finer Gewehr 43 with its cocking handle.
 import { Euler, Quaternion, Vector3 } from 'three'
-import { MAN, soldier, STAND, trousers, wraps, guns, cloth, ribbon, strap, surf, pen, patch, lay, hang, around, bag, sack, cm, CM, BELT } from './people.js'
+import { cover } from '../../beasts.js'
+import { MAN, soldier, STAND, trousers, wraps, guns, cloth, ribbon, shell, strap, surf, pen, patch, lay, hang, around, bag, sack, cm, CM, BELT } from './people.js'
+import { fin } from '../../forms.js'
 import { SOLE } from './body.js'
-import { cap43, held, kit, pale, badge, rest, tiredFace, tunic } from './de-dress.js'
+import { SLUNG, cap43, carrySling, held, kit, layCollar, pale, badge, rest, tiredFace, tunic } from './de-dress.js'
 import { SPLINTER, dyed, dyedSurf, dyeOn, gathers, looseTrunk, patchOn, sleeves } from './de-dress-special.js'
 import { finely } from './de-panzergrenadiers.js'
 import { sniperG43 } from './de-snipers.js'
@@ -191,5 +193,97 @@ models['de-inf-jaeger-scout'] = {
     head(k) { tiredFace(k, { who: 'c', beard: .7 }); winterHood(k) },
     chest(k, S) { glassesStrap(k, S, { at: GLASSES, bones: SCOUT }) },
     ...(({ belt }) => ({ belt }))(kit({ ammo: 'rifle', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', extra: { belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }) } } })),
+  }),
+}
+
+// ================================================================ the mountain troops
+/**
+ * The mountain cap: the peaked field cap of the mountain troops, older than the one of 1943: its peak is shorter and falls steeper, the crown stands higher in front and has two small eyelets on each side, the flap around it is shut in front with two buttons, above it the small bird and the cockade. In the frame of head(k). m: wool, stud: buttons and eyelets, bird: false leaves the badge out, red: the middle of the cockade.
+ */
+export const mountainCap = (k, { m = 'main', stud = 'metal', bird = m, red = 'frame', id } = {}) => cm(k, () => {
+  const round = (...v) => a => { const P = [...v, ...v.slice(1, -1).reverse()], t = ((a / 2 / PI) % 1 + 1) % 1 * P.length, i = Math.floor(t), f = t - i, g = j => P[(i + j + P.length) % P.length]; return .5 * (2 * g(0) + (g(1) - g(-1)) * f + (2 * g(-1) - 5 * g(0) + 4 * g(1) - g(2)) * f * f + (3 * g(0) - g(-1) - 3 * g(1) + g(2)) * f ** 3) }
+  const H = shell(k, { top: 26.4, e: 3.5, z: -.75, tilt: .05, bend: 1, m, id, bead: .2, size: a => [round(23.6, 22.2, 21.2)(a), round(10.1, 8.8, 10.7)(a)], rim: a => [round(16.9, 15.7, 14.4)(a), round(.2, .3, .3)(a)] })
+  const top = d => (p, w) => { const g = lerp(-.96, .96, w), b = H(g, .97), e = Math.cos(g / .96 * PI / 2) ** .5; return [b[0] * (1 + .03 * p), b[1] - (1.7 * p + 1.7 * p * p + .7 * p * (g / .96) ** 2) * e - d * Math.min(1, .15 + e * 1.4), b[2] + 5.7 * p * e] }
+  surf(k, top(0), { m, ps: 4, qs: 12 }); surf(k, top(.45), { m: 'ink', ps: 1, qs: 12, turn: true }); surf(k, (p, w) => top(.45 * p)(1, w), { m, ps: 1, qs: 12 })
+  // the flap, a little lower in front where its two ends are buttoned together
+  surf(k, (p, w) => { const a = w * 2 * PI, t = lerp(.95, .68 + .12 * Math.exp(-((Math.min(w, 1 - w) / .07) ** 2)), p), n = H.normal(a, t); return H(a, t).map((x, i) => x + n[i] * .55) }, { m, ps: 1, qs: 30, turn: true })
+  const on = (a, t, d, fn) => { const p = H(a, t), n = H.normal(a, t); k.at(...p.map((x, i) => x + n[i] * d), fn, [-Math.asin(n[1]), Math.atan2(n[0], n[2]), 0]) }
+  for (const t of [.84, .925]) on(0, t, .5, () => pale(k, () => k.lathe([[.68, 0], [.64, .4], [0, .5]], { axis: 'z', n: 8, m: stud })))
+  for (const s of [1, -1]) for (const a of [1.36, 1.68]) on(s * a, .6, .02, () => { pale(k, () => k.lathe([[.5, 0], [.45, .2], [.22, .2]], { axis: 'z', n: 8, m: stud })); k.lathe([[.24, .12], [0, .12]], { axis: 'z', n: 6, m: 'ink' }) })
+  if (bird) { on(0, .58, .05, () => pale(k, () => flatPiece(k, [[-2.3, .9], [-2.1, .3], [-.6, -.1], [0, -1.1], [.6, -.1], [2.1, .3], [2.3, .9], [.4, .6], [0, 1.2], [-.4, .6]], 0, .2, bird))); on(0, .7, .1, () => { pale(k, () => k.lathe([[.9, 0], [.85, .25], [0, .28]], { axis: 'z', n: 9, m: bird })); k.lathe([[.42, .3], [0, .34]], { axis: 'z', n: 7, m: red }) }) }
+  return H
+})
+/** The metal edelweiss of the mountain troops for the left side of a cap, around the middle of its flower in centimetres, its stalk low and to the front (-X): nine narrow petals of two lengths, the round heart, two small leaves at the stalk. m: white metal, heart: its slot, line: the grooves. */
+export const edelweissBadge = (k, { m = 'glass', heart = 'trim', line = 'ink', s = 1 } = {}) => k.at(0, 0, 0, () => {
+  const petal = (a, l, w, z) => { const c = Math.cos(a), q = Math.sin(a); flatPiece(k, [[-.2, .3], [-w, l * .55], [-w * .55, l * .88], [0, l], [w * .55, l * .88], [w, l * .55], [.2, .3]].map(([x, y]) => [x * c + y * q, -x * q + y * c]), z, .28, m) }
+  k.one(() => { for (let i = 0; i < 9; i++) petal(i / 9 * 2 * PI + .2, i % 2 ? 1.75 : 2.1, .44, i % 2 ? .1 : .24) })
+  k.one(() => { flatPiece(k, [[-.5, -.7], [-1.7, -1.7], [-3.5, -2.1], [-3.6, -2.5], [-1.6, -2.1], [-.1, -1.1]], 0, .3, m); flatPiece(k, [[-1.7, -1.7], [-2.5, -.4], [-2.2, .2], [-1.9, -.5], [-1.3, -1.5]], .05, .25, m); flatPiece(k, [[-1.5, -2.0], [.3, -2.5], [1.1, -2.2], [.4, -1.9], [-.9, -1.6]], .05, .25, m) })
+  k.at(0, 0, .4, () => k.lathe([[.72, 0], [.66, .3], [.3, .48], [0, .5]], { axis: 'z', n: 9, m: heart }))
+  k.one(() => { for (let i = 0; i < 9; i += 1) { const a = i / 9 * 2 * PI + .2, c = Math.cos(a), q = Math.sin(a), l = i % 2 ? 1.4 : 1.7; flatPiece(k, [[-.05, .8], [0, l], [.05, .8]].map(([x, y]) => [x * c + y * q, -x * q + y * c]), i % 2 ? .39 : .53, .02, line) } })
+}, [0, 0, 0], s)
+/**
+ * The wind blouse of the mountain troops, 1942: an anorak of brown-green cotton, white on its other side, pulled over the head. Its breast slit is open here and its two corners are folded out, so that they show the white; below it one sewn-on panel with three pockets side by side, the middle one the widest, each under a flap with a waved edge and one button; a tunnel for a cord at the waist, two more pockets behind below it, a button in front for the strap that goes between the legs. The hood lies on his back.
+ * m: cotton, white: the other side, under: the field blouse in its neck, tabs: the bars on that collar, stud: buttons. long: from the waist to the hem.
+ */
+export const windAnorak = ({ m = 'main', white = 'glass', under = 'panel', tabs = under, stud = 'metal', fat = .13, long = 1.4, hood = true } = {}) => {
+  const knob = (k, S, y, v, { r = .85, d = .03 } = {}) => lay(k, S, y, v, () => pale(k, () => k.lathe([[r, 0], [r * .9, .4], [r * .55, .42], [0, .3]], { axis: 'z', n: 8, m: stud })), { d })
+  // a flap whose lower edge runs in two waves to a point in the middle; n: how many such points
+  const flap = (k, S, y, v0, v1, deep, n) => { const top = S.to(y), low = S.to(y - deep), w = S.to(y - deep * 1.28) - low; cover(k, S, { u: [top, q => low + w * (Math.abs(Math.sin(q * PI * n * 1)) ** 3 - .25 * Math.sin(Math.min(q, 1 - q) * PI * 4) ** 2 * (q < .25 || q > .75 ? 1 : 0))], v: [v0 - .012, v1 + .012], h: .07, m, b: .018, na: 2, nb: 5 + n * 3, sink: .02, worn: false }); for (let i = 0; i < n; i++) knob(k, S, y - deep * .82, lerp(v0, v1, (i + .5) / n), { d: .085 }) }
+  return {
+    ...(A => ({ ...A, upper(k, a, s, bent) { const S = A.upper(k, a, s, bent); knob(k, S, -.86, -PI / 2); return S } }))(sleeves({ m, fat: .1, slim: .04, cuff(k, S, b) { strap(k, S, [[-b + .2, -.5], [-b + .2, .5], [-b + .2, 1.5]], 3, { m, h: .35, d: .06, seg: 3, id: 60 }); knob(k, S, -b + .2, 1.2, { r: .75, d: .06 }); gathers(k, S, -b + .5, -b + .3, [.5, 1.9, 3.3, 4.7], .03) } })),
+    torso(k) {
+      const S = cloth(k, looseTrunk(fat, .1).slice(1), { m, n: 24, seg: 1.8, id: 65, folds: [[1.5, 1.45, .7, .6, .05, .12, .5], [1.5, -1.45, .7, -.6, .05, .12, .5], [.6, 1.5, 1, -.35, .05, .12, .5], [.54, -1.5, 1, .35, .05, .12, .5], [.24, .7, .9, -.12, .05, .1, .5], [.22, -.8, .9, .12, .05, .1, .5], [.28, 2.4, 1, -.25, .05, .12, .5], [.3, -2.4, 1, .25, .05, .12, .5], [1.3, 2.3, .8, .5, .04, .11, .45], [1.3, -2.3, .8, -.5, .04, .11, .45]] })
+      // the open slit: the field blouse with its buttons, then the two corners folded out
+      patch(k, S, [[2.36, -.95], [2.36, .95], [2.14, .5], [1.9, .24], [1.62, .02], [1.9, -.2], [2.14, -.46]], under, { d: .025, size: .3 }); pen(k, S, [[2.18, -.07], [1.68, -.0]], .018, { even: true, d: .04 }); for (const y of [2.02, 1.78]) knob(k, S, y, 0, { r: .8, d: .035 })
+      for (const s of [1, -1]) cover(k, S, { u: [q => S.to(lerp(2.2, 1.98, q)), q => S.to(lerp(1.58, 1.62, q))], v: s > 0 ? [p => .44 * (1 - p) ** .85 + .02, p => lerp(.94, .66, p)] : [p => -lerp(.94, .66, p), p => -.4 * (1 - p) ** .85 - .02], h: .06, m: white, b: .018, na: 6, nb: 4, sink: .02, worn: false })
+      // the panel of the three pockets
+      patchOn(k, S, [1.5, .5], [-.86, .86], { m, h: .035, na: 5, nb: 10 }); for (const v of [-.36, .36]) pen(k, S, [[1.3, v], [.54, v]], .018, { even: true, d: .05, seg: 3 }); for (const v of [-.44, .44]) pen(k, S, [[1.3, v], [.54, v]], .012, { even: true, d: .05, seg: 3 })
+      flap(k, S, 1.5, -.84, -.38, .24, 1); flap(k, S, 1.5, .38, .84, .24, 1); flap(k, S, 1.5, -.34, .34, .24, 1)
+      pen(k, S, [[2.2, PI], [1.2, PI], [.1, PI]], .02, { even: true }); gathers(k, S, .36, .04, [-1.2, -.8, -.4, .1, .5, .9, 1.35, 1.9, 2.4, 2.9, 3.5, 4.0, 4.5], .032)
+      if (hood) { const ring = (add, slot, o) => surf(k, (p, q) => { const a = lerp(1.02, 2 * PI - 1.02, q), b = (1 - Math.cos(a)) / 2, e = Math.sin(q * PI) ** .5, r = (.03 + .19 * b ** 1.2 * e) * add, R = .57 + .1 * b, f = p * 2 * PI + .5, c = R + r * Math.cos(f) * 1.1; return [Math.sin(a) * c * 1.12, 2.3 + r * Math.sin(f) * (1 + .5 * b) - .26 * b * b * Math.max(0, Math.cos(f)), Math.cos(a) * c + .02] }, { m: slot, ps: 7, qs: 14, turn: true, ...o }); ring(1, m, { id: 68 }) }
+      layCollar(k, S, { m: under, tabs, over: .1, stand: 2.52 }); return S
+    },
+    pelvis(k) {
+      const S = cloth(k, [[-.12, .02, .97 + fat, .72 + fat, .63 + fat, 2.3], [.02, .02, .94 + fat, .69 + fat, .6 + fat, 2.3], [.22, .02, 1.03 + fat, .77 + fat, .7 + fat, 2.3], [long * .5, .01, 1.1 + fat, .82 + fat, .8 + fat, 2.4], [long, 0, 1.13 + fat, .84 + fat, .84 + fat, 2.5]], { m, n: 24, seg: 1.8, id: 65, folds: [[-.42, .9, .7, .1, .045, .12, .5], [-.44, -.9, .7, -.1, .045, .12, .5], [-.42, 2.4, .8, .1, .045, .12, .5], [-.44, -2.4, .8, -.1, .045, .12, .5], [-.9, .2, .8, .1, .03, .14, 0], [-.9, PI, .9, .1, .035, .14, 0]] })
+      gathers(k, S, -.1, -.42, [-1.0, -.6, -.2, .25, .7, 1.15, 1.7, 2.3, 2.9, 3.5, 4.1, 4.7], .03); pen(k, S, [[-long + .1, -PI], [-long + .1, -PI / 2], [-long + .1, 0], [-long + .1, PI / 2], [-long + .1, PI]], .018, { even: true, d: .03, seg: 5 })
+      patchOn(k, S, [-.6, -.86], [-.1, .1], { m, h: .03, na: 1, nb: 1 }); knob(k, S, -.73, 0, { d: .05 }); for (const s of [1, -1]) flap(k, S, -.3, PI + s * .5 - .3, PI + s * .5 + .3, .22, 1); return S
+    },
+  }
+}
+/** The ice axe of the mountain troops, 90 cm, in centimetres: an oval shaft of ash along Y from the head at 0 down to the steel spike, the pick to +Z, the short adze to -Z, a ring with a hand loop of web below the head. wood, m: steel, web: their slots, l: how long. The hand lies over the head: iceAxe.grip. */
+export const iceAxe = (k, { wood = 'trim', m = 'metal', web = 'rubber', l = 90 } = {}) => {
+  k.loft([[-l + 9, 1.25, 1.0], [-l * .5, 1.75, 1.3], [-6, 1.8, 1.3], [-.6, 1.6, 1.2]].map(([y, a, b]) => ({ y, p: Array.from({ length: 10 }, (_, i) => [Math.sin(i / 10 * 2 * PI) * b, Math.cos(i / 10 * 2 * PI) * a]) })), { m: wood, soft: true })
+  pale(k, () => {
+    k.lathe([[0, -l], [.3, -l + .6], [.75, -l + 6], [1.5, -l + 6.4], [1.45, -l + 12]], { n: 9, m })
+    // the pick: thin, bent down a little, teeth at its end; the adze: a broad blade
+    fin(k, [[2.2, 1.2], [6, 1.3], [12, .5], [18.2, -.9], [18, -1.3], [14, -.9], [9, -.6], [4, -1.2], [2.2, -1.4]], .9, { m, b: .1 }); k.at(0, 0, 0, () => k.box(2.9, 2.8, 5, { m, b: .5 }))
+    k.at(0, -.6, -6.4, () => k.box(3.2, .7, 8.6, { m, b: .15 }), [-.16, 0, 0]); k.at(0, -1.6, -11, () => k.box(5.4, .5, 3, { m, b: .1 }), [-.2, 0, 0])
+    k.mirror(() => k.at(1.5, -6.4, 0, () => k.box(.5, 11, 1.4, { m, b: .1 })))
+  })
+  k.tube([[1.8, -13, 0], [2.6, -20, 1.4], [1.6, -30, 2.4], [-.6, -31, 2.4], [-2.2, -21, 1.2], [-1.8, -13, 0]], .42, { m: web, n: 4, step: 2 }); k.lathe([[1.95, -13.6], [2.1, -13.4], [2.1, -12.6], [1.95, -12.4]], { n: 9, m })
+}
+/** A climbing rope in a ring, tied in two places, around the middle of its upper edge, hanging flat on z = 0: w, h: how wide and high the ring is, n: how many turns show. m: hemp, dark: the lines between the strands. */
+export const ropeCoil = (k, { m = 'trim', dark = 'ink', w = 30, h = 38, n = 5, r = .85, tie = m } = {}) => k.at(0, -h / 2, 0, () => {
+  for (let j = 0; j < n; j++) { const ring = j % 3, q = 1 - ring * .075 - (j > 2 ? .03 : 0), z = r + (j > 2 ? 1.5 : 0) + .25 * Math.sin(j * 5), P = Array.from({ length: 17 }, (_, i) => { const a = i / 16 * 2 * PI + j * .9; return [Math.sin(a) * w / 2 * q * (1 + .035 * Math.sin(a * 3 + j * 2)), Math.cos(a) * h / 2 * q * (1 + .02 * Math.sin(a * 2 + j)), z + .3 * Math.sin(a * 4 + j)] }); k.tube(P, r, { m, n: 5, step: 1 }) }
+  // the end of the rope wound around the ring above and below
+  for (const a of [.5, PI + .7]) for (let i = 0; i < 3; i++) { const b = a + (i - 1) * .11, R = .9; k.at(Math.sin(b) * w / 2 * R, Math.cos(b) * h / 2 * R, 1.6, () => k.tube(Array.from({ length: 9 }, (_, q) => { const t = q / 8 * 2 * PI; return [Math.sin(t) * 3.4, .5 * Math.cos(t), Math.cos(t) * 2.3] }), .75, { m: tie, n: 5, step: 1 }), [0, 0, PI / 2 - Math.atan2(Math.sin(b) * w, Math.cos(b) * h) + PI / 2]) }
+})
+
+// A Gefreiter of the 5th Mountain Division in the snow and rock of the mountains north of Cassino, January 1944, on the way up to his post: the mountain cap with the edelweiss at its left side, the brown-green wind blouse of 1942 with the white of its other side at the open breast, wide field grey trousers over short wool wraps, nailed mountain boots, grey knitted gloves.
+// On his back the tan rucksack with the rope tied on it. The Kar98k hangs across his breast from his neck, the right hand on it; he leans on the ice axe in his left.
+const CLIMB = { place: [-.71, .38, 1.42], rot: [-.32, .99, .09], right: [-.51, -.51, -.69], free: true }, UPHILL = { hip: [.54, 5.2], waist: 6.1, foot: [.68, 1.2, -.95], bow: .14, chest: .1 }
+const SLUNG98 = held(guns.kar98k, { bar: [.24, .85, .46], back: [-.85, .41, -.32], fixed: true })
+models['de-inf-gebirgsjaeger'] = {
+  family: 'de-jaeger', real: true,
+  paint: { main: '#7f7349', panel: '#6c7467', trim: '#b5a375', frame: '#67402a', metal: '#37383a', rubber: '#7f8078', glow: '#ffffff', accent: '#d5a07f', ink: '#15120f', glass: '#e9e5d8' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: CLIMB, bones: UPHILL, look: -.2, gun: { ...SLUNG98, draw: (k, o) => guns.kar98k.draw(k, { ...o, strap: null }) }, glove: 'rubber',
+    left: { at: [1.78, -.92, 1.3], rot: [-.34, -.12, .1], draw: k => cm(k, () => iceAxe(k, { l: 94 })), grip: { at: [0, 0, 0], bar: [0, 0, 1], back: [1, .1, 0], pole: [.5, -.4, -1], thick: 1.8 }, swing: .12 },
+    coat: windAnorak(), legs: trousers({ m: 'panel', to: 1.46, fat: .08, puff: .1, wear: shortWraps(), boots: { m: 'frame', cap: false } }),
+    head(k) { tiredFace(k, { who: 'b', beard: .75 }); k.at(0, -.05, .1, () => { mountainCap(k, { m: 'panel' }); cm(k, () => k.at(9.66, 19.1, .4, () => edelweissBadge(k, { s: 1.2 }), [0, PI / 2, 0])) }, [-.1, 0, 0], 1.05) },
+    ...kit({ ammo: 'rifle', straps: false, tin: false, spade: null, canvas: 'rubber', felt: 'rubber', extra: {
+      chest(k, S) { rucksackStraps(k, S); carrySling(k, S, { pose: CLIMB, gun: SLUNG98, bones: UPHILL, over: SLUNG.neck, a: [2.2, -1.6, 50], b: [2.2, -8.2, -19.4], w: 2.6 }) },
+      back(k, S) { hang(k, S, 2.04, PI, () => { rucksack(k); k.at(0, -3, 18.6, () => ropeCoil(k), [-.06, 0, .14]) }, { off: .8 }) },
+    } }),
   }),
 }

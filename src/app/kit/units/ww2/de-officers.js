@@ -2,10 +2,11 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import { cover } from '../../beasts.js'
 import { cross as times, dot, fin, lerp, sub, unit } from '../../forms.js'
-import { MAN, STAND, hand, surf, cloth, patch, trunk, skirt, round, soldier, coats, trousers, wraps, grenades, guns, gear, strap, pen, button, collar, collarTab, shoulderBoard, around, cm, BELT, CM } from './people.js'
+import { MAN, STAND, flex, hand, surf, cloth, patch, trunk, skirt, round, soldier, coats, trousers, wraps, grenades, guns, gear, strap, pen, button, collar, collarTab, shoulderBoard, around, cm, BELT, CM } from './people.js'
 import { badge as sewn, bodice, fallCollar, layCollar, pale, pistolHolster, rest, shoulderStraps, sleeve, steelButton, tiredFace, tunic, tunicPocket, turnBack } from './de-dress.js'
 import { buttonRibbon, free } from './de-dress-special.js'
 import { fieldGlasses, shirtTie } from './uk-dress.js'
+import { headRay } from './us-dress.js'
 
 export const models = {}
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -337,5 +338,84 @@ models['de-inf-officer-assault'] = {
     head(k) { tiredFace(k, { who: 'd', beard: .6, tired: 1 }); officerCap(k, { m: 'rubber', up: 7.4, soft: 2.2, tilt: -.05, red: 'glass' }) },
     belt(k, S) { gear.belt(k, S, { m: 'metal', w: 4.8, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => k.at(0, 0, 0, () => pistolHolster(k, { m: 'metal' }), [-.2, 0, 0]), { w: 16, h: 22, off: 1.4 }) },
     chest(k, S) { fieldGlasses(k, S, { m: 'metal', web: 'frame', y: 1.02, d: 1.5, neck: 1 }) },
+  }),
+}
+
+// ================================================================ the officer of the supply troops
+/**
+ * The side cap of an army officer, 1938: a boat of cloth whose ridge is highest before the middle and falls to the back; the sides that are turned up around it nearly reach the ridge, in front they dip in a deep bow. Silver cord along both edges of the ridge and along that bow. In the bow the small plain bird, below it the cockade.
+ * m: cloth, silver, dark: the cloth below the bird, red: the middle of the cockade, side: how far it sits to his right. Draw it after the face.
+ */
+export const officerSideCap = (k, { m = 'main', silver = 'trim', dark = 'panel', red = 'frame', side = .11, id = 72 } = {}) => cm(k, () => {
+  const crest = c => { const L = [[-1, 5.6], [-.86, 7.9], [-.55, 9.6], [-.1, 10.7], [.35, 11.2], [.72, 11.0], [.92, 10.2], [1, 9.2]]; let i = 0; while (i < L.length - 2 && c > L[i + 1][0]) i++; const [a, b] = [L[i], L[i + 1]], t = clamp((c - a[0]) / (b[0] - a[0]), 0, 1); return lerp(a[1], b[1], t) }
+  const C = Math.cos(side), D = Math.sin(side), far = headRay(k, 14), P = (y0, q, d) => {
+    const a = q * 2 * PI, s = Math.sin(a), c = Math.cos(a), g = Math.min(1, y0 / crest(c)), x = s * (lerp(8.9, 1.2, g ** 2.05) + d * (1 - .5 * g)), y = y0 - .9 * (1 - c) * (1 - g), z = c * (lerp(10.5, 9.9, g) + d), Q = [x * C - y * D + .5, 17.3 + x * D + y * C, -2 + z]
+    const r = Math.hypot(Q[0], Q[2] + 2.2), v = [Q[0] / r, 0, (Q[2] + 2.2) / r], l = Math.max(r, Q[1] < 25.4 ? far([0, Q[1], -2.2], v) + .5 + d : 0); return [v[0] * l, Q[1], -2.2 + v[2] * l]
+  }
+  const e = q => Math.min(q, 1 - q), T = q => crest(Math.cos(q * 2 * PI)), B = .17, top = q => { const t = clamp(e(q) / B, 0, 1), h = T(q) - lerp(1.5, .9, clamp((e(q) - .3) * 5, 0, 1)); return lerp(4.7, h, t ** 2.1) }, F = (p, q, d = 0) => P(p * top(q), q, .5 + .12 * Math.sin(p * PI) + d)
+  // rows along the front stand closer, so that the bow is round
+  const Q = Array.from({ length: 45 }, (_, i) => { const t = i / 44; return t + .075 * Math.sin(t * 2 * PI) * -1 })
+  surf(k, (p, q) => P(p * T(q), q, 0), { m, ps: [0, .3, .45, .6, .74, .86, .94, 1], qs: Q, id, turn: true }); surf(k, (p, q) => F(p, q), { m, ps: 4, qs: Q, id: id + 1, turn: true })
+  surf(k, (p, q) => { const a = F(1, q), b = P(top(q), q, 0); return a.map((x, i) => lerp(x, b[i], p)) }, { m, ps: 1, qs: Q, id: id + 1, turn: true }); surf(k, (p, q) => { const a = F(0, q); return [a[0] * (1 - .12 * p), a[1] + .4 * p, -2.2 + (a[2] + 2.2) * (1 - .12 * p)] }, { m: 'ink', ps: 1, qs: 30 })
+  // between the two edges of the ridge the cloth sinks in
+  const fold = (p, q) => { const a = P(T(q / 2), q / 2, 0), b = P(T(q / 2), 1 - q / 2, 0); return a.map((x, i) => lerp(x, b[i], p) - (i === 1 ? 1.5 * Math.sin(p * PI) : 0)) }; surf(k, fold, { m, ps: 4, qs: 20, id, turn: true }); surf(k, fold, { m, ps: 4, qs: 20, id })
+  pale(k, () => { k.piece = id - 1; k.one(() => { k.tube(Array.from({ length: 49 }, (_, i) => { const q = Q[Math.round(i / 48 * 44)] * .998 + .001; return P(T(q), q, .1) }), .27, { m: silver, n: 4, step: 1 }); k.tube(Array.from({ length: 25 }, (_, i) => F(1, lerp(-B, B, i / 24) + (i < 12 ? 1 : 0), .12)), .3, { m: silver, n: 4, step: 1 }) }) })
+  k.one(() => k.tube([.52, .7, .97].map(q => P(T(0) * q, 0, .02)), .05, { m: 'ink', n: 3, step: 1 }))
+  // the bird on its dark cloth, the cockade on the turned-up front
+  const bird = [[-3.9, 1.2], [-3.4, .2], [-1.2, -.4], [-.6, -.3], [-.7, -1.3], [0, -1.7], [.7, -1.3], [.6, -.3], [1.2, -.4], [3.4, .2], [3.9, 1.2], [1, .8], [.5, 1.5], [-.3, 1.6], [-.9, .8]], turn = x => (x / 62 + 1) % 1, on = sewnOn(k, (x, y) => P(y, turn(x), .06), { id }), low = sewnOn(k, (x, y) => F(y / top(turn(x)), turn(x), .06), { id: id + 1 }), disc = r => Array.from({ length: 14 }, (_, i) => [Math.sin(i / 7 * PI) * r, 2.35 + Math.cos(i / 7 * PI) * r])
+  on([[-4.3, 1.6], [-3.7, -.2], [-1.3, -.9], [0, -2.2], [1.3, -.9], [3.7, -.2], [4.3, 1.6], [.9, 1.9], [-.9, 1.9]].map(([x, y]) => [x, y + 7.3]), dark, .08); on(bird.map(([x, y]) => [x * .95, y * .95 + 7.3]), silver, .18, true)
+  low(disc(1.5), 'ink', .1); low(disc(1.02), silver, .18, true); low(disc(.56), red, .26)
+})
+/** Spectacles with round lenses in a thin wire frame, in the frame of head(k), after face(k): two rings before the eyes, the bridge on the nose, the arms to the ears. */
+export const spectacles = (k, { m = 'metal', r = 2.05, w = .15 } = {}) => cm(k, () => {
+  const H = k.skin?.H, front = (x, y) => H?.front(x, y)?.[2] ?? 8, y = 13.25, X = 3.3, Z = Math.max(front(0, 13.6) + .1, front(X, 11.6) + .25, front(X, 15) + .2), turn = .16, at = a => { const x = Math.cos(a) * r; return [X + x * Math.cos(turn), y + Math.sin(a) * r, Z - .1 - x * Math.sin(turn)] }, side = Math.max(...(H?.V ?? []).filter(v => v[1] > 12 && v[1] < 14.6 && v[2] > 1.5 && v[2] < 5).map(v => Math.abs(v[0])), 7.6) + .15
+  k.one(() => k.mirror(() => { k.tube([...Array.from({ length: 18 }, (_, i) => at(i / 18 * 2 * PI)), at(0)], w, { m, n: 4, step: 1 }); k.tube([at(.35), [side - .5, y + .6, Z - 2.4], [side, y + .55, 2.6], [side + .15, y + .3, .4]], w, { m, n: 4, step: 2 }) }))
+  k.one(() => k.tube([at(2.75), [.8, y + 1.1, Z + .25], [0, y + 1.3, Z + .35], [-.8, y + 1.1, Z + .25], [-at(2.75)[0], ...at(2.75).slice(1)]], w, { m, n: 4, step: 2 }))
+})
+/**
+ * The writing board of a clerk and the hands that write on it, for both hands: a thin wooden board, 23 by 32 cm, a sheet with a list and a steel clip at its head, the copying pencil in the right hand. In centimetres around the middle of the board: its face along Z, its head along Y, his right hand on the side of +X. Give it as gun with the pose WRITING.
+ */
+export const writingBoard = (() => {
+  // the point of the pencil on the sheet, the way of the fingers, the back of the hand
+  const tip = [1.5, -.5, .55], F = unit([-.72, .67, -.2]), N = unit(times(F, unit([-.4, -.8, .38]))), U = times(N, F), G = tip.map((x, i) => x + N[i] * 1.6 - U[i] * 1.5 - F[i] * 9), own = (x, y, z) => G.map((g, i) => g + N[i] * x + U[i] * y + F[i] * z)
+  return { len: 32, muzzle: 0, tip, grip: { at: G, bar: U, back: N, thick: 1, fixed: true }, grip2: { at: [-8.6, -9.4, -1.6], bar: [-.7, .7, -.035], back: [-.15, -.2, -.97], thick: 2, fixed: true }, draw(k, { wood = 'frame', paper = 'trim', line = 'metal', steel = 'metal', pencil = 'glass' } = {}) {
+    k.at(0, 0, -.35, () => k.box(23, 32, .7, { m: wood, b: .15 })); const rows = Array.from({ length: 11 }, (_, i) => 9.6 - i * 2.05)
+    k.at(0, -.9, .05, () => printed(k, 20.6, 29, [[line, .5, [[-8.6, 12.2], [1.5, 12.2]]], ...rows.flatMap((y, i) => [[line, .16, [[-9, y - .7], [9, y - .7]]], ...(i < 7 ? [[line, .42, [[-8.4, y], [-8.4 + 5 + (i * 37 % 5), y]]], [line, .42, [[5.2, y], [6.6 + (i * 23 % 3) * .7, y]]]] : [])]), [line, .16, [[3.8, 10.6], [3.8, -11.6]]]], { m: paper }))
+    pale(k, () => { k.at(0, 14.4, .35, () => k.box(9, 2.6, .9, { m: steel, b: .2 })); k.at(0, 15.6, .8, () => k.lathe([[.55, -4.2], [.55, 4.2]], { axis: 'x', n: 8, m: steel })) })
+    // the pencil: from its point along the first finger over the hand
+    const A = tip, Z = own(-.9, 6.3, -3.4), at = t => A.map((x, i) => lerp(x, Z[i], t)); k.tube([at(.09), at(1)], .38, { m: pencil, n: 6, step: 1 }); k.tube([at(0), at(.09)], .17, { m: wood, n: 5, step: 1 })
+  } }
+})()
+/** How a man stands who reads and writes on a board before his breast: pose, and hand for the way his hands lie. mid: where the middle of the board is, lean: how steep it stands. */
+export const WRITING = ({ mid = [.16, .98, 1.78], lean = .96, right = [-.8, -.75, -.25], left = [.7, -1, -.2] } = {}) => {
+  const rot = [-lean, PI, 0], g = new Vector3(...writingBoard.grip.at.map(x => x * CM)).applyEuler(new Euler(...rot, 'YXZ'))
+  return { pose: { place: mid.map((x, i) => x + g.toArray()[i]), rot, right, left }, hand: (k, q) => hand(k, { ...q, way: q.trigger ? 'trigger' : 'open' }) }
+}
+/** The long straight trousers of the walking-out dress, over black laced shoes: their hem breaks on the shoe. m: cloth, shoe: leather, hem: how wide they end, b: how long the shin is (that of MAN). */
+export const straightTrousers = ({ m = 'rubber', shoe = 'metal', fat = 0, hem = .07, b: L = MAN.b } = {}) => {
+  const T = trousers({ m, fat, wear: Object.assign(() => {}, { boots: { m: shoe, shaft: 4, cap: true, laces: true } }) }), e = L + .12, f = fat
+  // around the knee thigh and shin take the light as one round thing
+  const knee = (k, y, fn) => { let S; flex(k, Object.assign(p => p, { turn([a, b, c], n) { const h = b - y, t = clamp((.5 - Math.abs(h)) / .36, 0, 1), w = t * t * (3 - 2 * t) * .92; if (!w) return n; const l = Math.hypot(a, h, c) || 1, q = Math.hypot(...n) || 1; return unit([a, h, c].map((v, i) => lerp(n[i] / q, v / l, w))) } }), () => { S = fn() }); return S }
+  return {
+    ...T,
+    seat(k) { const S = T.seat(k); k.mirror(() => pen(k, S, [[-.14, .5], [-.5, .9], [-.62, 1.3]], .018, { even: true })); return S },
+    thigh(k, a, s) { const S = T.thigh(k, a, s); pen(k, S, [[.1, PI / 2], [-1.0, PI / 2], [-a, PI / 2]], .014, { even: true }); return S },
+    shin(k, b, s) {
+      const S = knee(k, 0, () => cloth(k, [[-.26, .03, .35 + f, .37 + f, .33 + f, 2], [0, .045, .41 + f, .43 + f, .415 + f, 2], [.5, .02, .4 + f, .42 + f, .42 + f, 2], [1.2, .01, .38 + f, .4 + f, .42 + f, 2], [L - .55, .01, .36 + f + hem * .3, .39 + f + hem * .2, .41 + f + hem * .2, 2], [L - .2, .03, .35 + f + hem * .5, .4 + f + hem * .5, .385 + f + hem * .4, 2], [e, .05, .345 + f + hem * .7, .42 + f + hem * .8, .36 + f + hem * .6, 2], [e + .005, .05, .27, .3, .3, 2]], { m, n: 18, seg: 2, open: true, id: 63, folds: [[-.1, PI, 1.3, .12, .045, .11, .6], [-.9, 1.2, 1.1, .26, .02, .14, .4], [-1.35, -1.1, 1.1, -.24, .02, .13, .4], [-L + .5, .3, 1.4, .14, .05, .1, .6], [-L + .28, -.5, 1.2, -.12, .05, .09, .5], [-L + .34, PI, 1.1, .1, .04, .1, .5]] }))
+      pen(k, S, [[-.1, PI / 2], [-1.2, PI / 2], [-e + .02, PI / 2]], .014, { even: true }); k.one(() => k.tube([[-.19, -e + .06, .05], [0, -e + .05, .05], [.19, -e + .06, .05]], .16, { m: 'ink', n: 6, step: 1 })); return S
+    },
+  }
+}
+
+// The Oberleutnant who leads a supply column, a depot south of Rome, October 1943: he reads the list of what has come in and ticks it off, the board in his left hand, the copying pencil in the right. Side cap with silver cord, a tailored grey tunic with dark green collar, light blue below the silver boards and in the bars of the collar, long straight trousers over black shoes, spectacles; on the brown belt a small pistol in its holster left, the dispatch case behind on the right.
+const CLERK = WRITING()
+models['de-inf-officer-supply'] = {
+  family: 'de-officers', real: true,
+  paint: { main: '#74776b', panel: '#32463a', trim: '#b3b6b0', frame: '#6e432b', metal: '#35363a', rubber: '#73736c', glow: '#ffffff', accent: '#dcae8c', ink: '#15120f', glass: '#6f9ecb' },
+  build: (rig, u) => soldier(rig, u, {
+    ...CLERK, bones: { ...STAND, foot: [.62, .55, -.35], hip: [.52, 5.38], waist: 6.28, bow: .02, chest: .04 }, look: -.02,
+    gun: writingBoard, coat: officerTunic({ pipe: 'glass', light: false, core: 'glass', boards: { pips: 1 } }), legs: straightTrousers(),
+    head(k) { k.at(0, 0, 0, () => { tiredFace(k, { who: 'd', beard: 0, tired: .8 }); spectacles(k); officerSideCap(k) }, [.26, 0, 0]) },
+    belt(k, S) { gear.belt(k, S, { m: 'frame', w: 4.6, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .19), () => k.at(0, 0, 0, () => pistolHolster(k, { m: 'frame' }), [0, 0, 0], .8), { w: 12, h: 16, off: .4 }); rest(k, S, BELT - .17, around(S, BELT, -.3), () => dispatchCase(k, { ends: ['glass', 'trim'] }), { w: 20, h: 27, off: .3 }) },
   }),
 }

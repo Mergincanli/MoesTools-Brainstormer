@@ -1,9 +1,9 @@
 // The Cromwell family, from museum pieces and photographs of 1944: Cromwell IV and the command tank. z = 0 is the middle of the turret ring; 1.7 units are a metre.
 import { ShapeUtils, Vector2 } from 'three'
 import { rect } from '../../shape.js'
-import { lerp, skin } from '../../forms.js'
+import { cross, dot, lerp, skin, sub } from '../../forms.js'
 import * as A from './armour.js'
-import { beam, bent, painted, panel } from './rolling.js'
+import { beam, bent, pack, painted, panel } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI, ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -22,7 +22,7 @@ export const squadron = (k, form, r = .2, { on, w = r * .26, m = 'accent' } = {}
   const n = { triangle: 3, square: 4, circle: 14, diamond: 4 }[form], from = form === 'square' ? PI / 4 : 0, P = (q, i) => [Math.sin(from + i / n * PI * 2) * q, .012, Math.cos(from + i / n * PI * 2) * q], s = r - w / Math.cos(PI / n)
   A.begin(k, m); for (let i = 0; i < n; i++) k.quad(P(r, i), P(r, i + 1), P(s, i + 1), P(s, i), [0, 1, 0])
 }))
-const SIGNS = { T: '04-24 14-10', C: '24-04-00-20', c: '23-14-03-01-10-21', M: '00-04-12-24-20', K: '04-00 24-02-20', L: '04-00-20', Z: '04-24-00-20', H: '00-04 24-20 02-22', P: '00-04-24-22-02', D: '00-04-14-22-20-00', '/': '00-24', 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', U: '04-00-20-24', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22' }
+const SIGNS = { T: '04-24 14-10', C: '24-04-00-20', c: '23-14-03-01-10-21', M: '00-04-12-24-20', K: '04-00 24-02-20', L: '04-00-20', Z: '04-24-00-20', H: '00-04 24-20 02-22', P: '00-04-24-22-02', D: '00-04-14-22-20-00', '/': '00-24', 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', U: '04-00-20-24', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', N: '00-04-20-24', E: '24-04-00-20 02-12', R: '00-04-24-22-02 12-20', W: '04-00-12-20-24' }
 /** The number of a British or Canadian vehicle in painted figures, h high, on a surface with +Z up: T (tracked), CT (Canadian), L (lorry), Z, H, M and the digits. on: the id of the plate below. back: a dark field behind it. */
 export function serial(k, text, h = .2, { m = 'accent', on, back } = {}) {
   const u = h / 4, w = h * .17, step = 3.1 * u, all = [...text], way = k.m.determinant() < 0 ? -1 : 1, W = all.length * step
@@ -447,31 +447,33 @@ export function guardBox(k, s, z0, z1, { x0 = HALF - .02, x1 = 2.36, low = 2.36,
   const d = x1 - x0, h = high - low; A.on(k, [(x0 + x1) / 2 * s, (low + high) / 2 + .04, (z0 + z1) / 2], [s * h, d, 0], () => k.one(() => { for (let i = 1; i <= folds; i++) k.at((i / (folds + 1) - .5) * d, 0, 0, () => k.plate(rect(.025, L * .97), .012, { b: 0 })) }), [0, 0, 1])
   k.one(() => { for (let i = 0; i < clasps; i++) k.at((x1 + .05) * s, low - .08, lerp(z0, z1, (i + .5) / clasps), () => { A.brick(k, .05, .2, .07, { m: 'frame' }); k.at(-.06 * s, .13, 0, () => A.brick(k, .16, .04, .05, { m: 'frame' })) }) }); A.on(k, [x1 * s, lerp(G, low, .36), (z0 + z1) / 2], [s, 0, 0], () => A.brick(k, L * .9, .04, .05, { foot: true }))
 }
-/** The front of the anti-aircraft tanks: the driver's round port swung open on its long hinge, a bolted disc where the machine gun was, the door with its block on the left side only, what stands on the roof. */
-export function blankFront(k) {
+/** The front of the anti-aircraft tanks: the driver's round port swung open on its long hinge, a bolted disc where the machine gun was, the door with its block on the left side only, what stands on the roof. swing: how far the driver's port is turned back from the plate. hatches: false leaves out the lids on the roof and the door, for hatches of your own. Returns the id of the disc. */
+export function blankFront(k, { swing = 0, hatches = true } = {}) {
   A.on(k, [-.5, 2.2, 3.15], [0, 0, 1], () => {
     k.lathe([[.27, .03], [.3, .03], [.31, .012], [.34, .01]], { n: 20, hi: [0] }); k.lathe([[.27, .025], [0, .012]], { n: 20, m: 'ink' }); k.at(-.06, .02, .02, () => A.brick(k, .12, .03, .3, { m: 'frame' })); k.at(.37, .05, 0, () => { A.brick(k, .09, .1, .68); k.at(.02, .06, -.36, () => k.rod(.045, .72, { axis: 'z', n: 7 })) })
-    k.at(.74, .06, 0, () => { k.lathe([[.31, 0], [.31, .13], [.28, .15], [.25, .11], [0, .11]], { n: 22, hi: [2] }); k.at(0, .15, -.01, () => { A.brick(k, .4, .1, .22); k.at(0, .055, 0, () => A.brick(k, .26, .01, .07, { m: 'ink' })) }); k.one(() => { for (const z of [.19, -.2]) k.at(0, .12, z, () => A.brick(k, .22, .05, .05)) }); for (const z of [.13, -.13]) k.at(-.29, .06, z, () => A.brick(k, .2, .08, .1)) })
+    k.at(.74 - swing * .12, .06 + swing * .26, 0, () => { k.lathe([[.31, 0], [.31, .13], [.28, .15], [.25, .11], [0, .11]], { n: 22, hi: [2] }); k.at(0, .15, -.01, () => { A.brick(k, .4, .1, .22); k.at(0, .055, 0, () => A.brick(k, .26, .01, .07, { m: 'ink' })) }); k.one(() => { for (const z of [.19, -.2]) k.at(0, .12, z, () => A.brick(k, .22, .05, .05)) }); for (const z of [.13, -.13]) k.at(-.29, .06, z, () => A.brick(k, .2, .08, .1)) }, [0, 0, swing])
   })
-  A.on(k, [.46, 2.2, 3.15], [0, 0, 1], () => { k.lathe([[.365, 0], [.365, .045], [.35, .055], [0, .055]], { n: 26, hi: [1] }); k.one(() => ring(6, a => k.at(Math.sin(a) * .28, .055, Math.cos(a) * .28, () => k.lathe([[.03, 0], [0, .025]], { n: 6 })), PI / 6)) })
+  let disc; A.on(k, [.46, 2.2, 3.15], [0, 0, 1], () => { k.lathe([[.365, 0], [.365, .045], [.35, .055], [0, .055]], { n: 26, hi: [1] }); disc = k.piece; k.one(() => ring(6, a => k.at(Math.sin(a) * .28, .055, Math.cos(a) * .28, () => k.lathe([[.03, 0], [0, .025]], { n: 6 })), PI / 6)) })
   for (const x of [-1.02, -.56]) k.at(x, ROOF, 2.88, () => { k.lathe([[.17, 0], [.17, .1], [.14, .12], [.14, .15], [.1, .15]], { n: 14, hi: [1] }); k.lathe([[.1, .13], [0, .13]], { n: 10, m: 'ink' }); k.at(0, .14, 0, () => A.brick(k, .14, .1, .12, { m: 'frame' })) })
-  k.at(.02, ROOF, 2.82, () => k.lathe([[.22, 0], [.22, .05], [.31, .06], [.31, .1], [.2, .15], [0, .165]], { n: 20, hi: [3] })); k.at(-.76, ROOF, 2.3, () => { k.plate(rect(.94, .68, .05), .04, { b: .015 }); for (const s of [1, -1]) k.at(s * .23, .04, 0, () => { k.plate(rect(.43, .6, .04), .05, { b: .02 }); k.at(0, .05, .1, () => A.handle(k, .2, .07)) }) }); k.at(.66, ROOF, 2.3, () => { k.plate(rect(.8, .6, .05), .05, { b: .02 }); k.at(0, .05, 0, () => A.handle(k, .22, .08)) })
+  k.at(.02, ROOF, 2.82, () => k.lathe([[.22, 0], [.22, .05], [.31, .06], [.31, .1], [.2, .15], [0, .165]], { n: 20, hi: [3] })); if (!hatches) return disc
+  k.at(-.76, ROOF, 2.3, () => { k.plate(rect(.94, .68, .05), .04, { b: .015 }); for (const s of [1, -1]) k.at(s * .23, .04, 0, () => { k.plate(rect(.43, .6, .04), .05, { b: .02 }); k.at(0, .05, .1, () => A.handle(k, .2, .07)) }) }); k.at(.66, ROOF, 2.3, () => { k.plate(rect(.8, .6, .05), .05, { b: .02 }); k.at(0, .05, 0, () => A.handle(k, .22, .08)) })
   A.on(k, [HALF, 2.26, 2.32], [1, 0, 0], () => {
     k.plate(rect(1.26, .5), .035, { b: 0 }); k.at(.4, .03, .05, () => { k.loft([{ y: 0, p: rect(.38, .3) }, { y: .15, p: [[-.16, -.02], [.16, -.02], [.16, .12], [-.16, .12]] }], {}); k.at(0, .086, -.09, () => A.brick(k, .3, .02, .07, { m: 'ink' }), [-.66, 0, 0]) }); k.at(-.18, .04, .02, () => A.handle(k, .2, .08), [0, PI / 2, 0]); k.one(() => { for (const [x, z] of [[-.5, .16], [-.5, -.16], [-.3, .18], [.12, .18]]) k.at(x, .035, z, () => k.lathe([[.035, 0], [0, .035]], { n: 5 })) }); k.at(.66, .05, -.25, () => k.rod(.04, .5, { axis: 'z', n: 7 }))
   })
+  return disc
 }
-/** The nose of the anti-aircraft tanks: rivets, two angle irons across it, a lamp between two bent rods on each side, shackles folded back on top and D shackles that hang in front, the extinguisher across the left guard. */
-export function blankNose(k) {
+/** The nose of the anti-aircraft tanks: rivets, two angle irons across it, a lamp between two bent rods on each side, shackles folded back on top and D shackles that hang in front, the extinguisher across the left guard (tube). lens: what the lamps show in front. */
+export function blankNose(k, { tube = true, lens = 'glass' } = {}) {
   const y = z => 1.86 - (z - 3.12) * .2615, G = (x, z, fn, up) => A.on(k, [x, y(z) + .012, z], [0, .967, .253], fn, up), N = (x, h, fn) => A.on(k, [x, h, 4.455], [0, -.05, 1], fn)
   for (const z of [3.5, 4.02]) G(0, z, () => { A.brick(k, 3.34, .04, .13, { foot: true }); k.at(0, .055, -.05, () => A.brick(k, 3.34, .11, .035)) })
   k.one(() => { for (const [z, n, w] of [[3.26, 9, .3], [3.76, 7, .42], [4.24, 15, .22], [4.36, 15, .22]]) for (let i = 0; i < n; i++) G((i - (n - 1) / 2) * w, z, () => k.lathe([[.034, 0], [0, .035]], { n: 5 })); for (const s of [1, -1]) for (const x of [1.36, 1.6]) for (const h of [1.12, 1.36]) N(s * x, h, () => k.lathe([[.04, 0], [0, .04]], { n: 5 })) })
   k.mirror(s => {
-    G(.86, 3.78, () => { k.at(0, .08, 0, () => A.brick(k, .1, .16, .1)); k.at(0, .25, 0, () => { k.lathe([[0, -.13], [.1, -.11], [.17, -.02], [.17, .1], [.14, .11]], { axis: 'z', n: 16, hi: [3] }); k.lathe([[.15, .09], [0, .1]], { axis: 'z', n: 14, m: 'glass' }) }) })
+    G(.86, 3.78, () => { k.at(0, .08, 0, () => A.brick(k, .1, .16, .1)); k.at(0, .25, 0, () => { k.lathe([[0, -.13], [.1, -.11], [.17, -.02], [.17, .1], [.14, .11]], { axis: 'z', n: 16, hi: [3] }); k.lathe([[.15, .09], [0, .1]], { axis: 'z', n: 14, m: lens }) }) })
     for (const x of [.64, 1.06]) { const g = y(4.32), b = y(3.5); k.tube([[x, g, 4.32], [x + .01, g + .36, 4.25], [x + .01, g + .46, 4.16], [x, b + .3, 3.62], [x, b + .24, 3.53], [x, b, 3.5]], .03, { n: 6, step: 2 }) }
     G(1.42, 4.12, () => { A.brick(k, .36, .07, .4, { foot: true }); k.at(0, .13, .08, () => { A.brick(k, .13, .16, .16); k.lathe([[.05, -.17], [.05, .17], [0, .17]], { axis: 'x', n: 7 }) }); k.at(0, .17, .04, () => k.tube([[-.13, 0, .06], [-.15, 0, -.18], [-.09, 0, -.34], [0, 0, -.4], [.09, 0, -.34], [.15, 0, -.18], [.13, 0, .06]], .05, { n: 6 })) })
     N(1.06, 1.36, () => { k.plate(rect(.2, .26), .06, { b: .02 }); k.at(0, .08, .04, () => A.brick(k, .09, .14, .16)) }); k.at(1.06, 1.33, 4.6, () => { k.lathe([[.04, -.19], [.04, .19], [0, .19]], { axis: 'x', n: 7 }); k.tube([[-.1, .02, 0], [-.14, -.1, .02], [-.14, -.24, .03], [-.08, -.34, .03], [0, -.38, .03], [.08, -.34, .03], [.14, -.24, .03], [.14, -.1, .02], [.1, .02, 0]], .045, { n: 6 }) })
   })
-  k.at(2.1, GUARD + .03, 3.36, () => { for (const x of [-.22, .2]) k.at(x, .04, 0, () => A.brick(k, .06, .1, .26)); k.at(0, .13, 0, () => { k.lathe([[0, -.36], [.05, -.36], [.09, -.32], [.09, .24], [.05, .32], [.05, .37], [0, .37]], { axis: 'x', n: 12 }); k.tube([[-.36, 0, 0], [-.46, .01, 0], [-.52, -.05, .02], [-.52, -.16, .04]], .035, { n: 6, m: 'frame' }); k.at(.4, 0, 0, () => A.brick(k, .06, .12, .05, { m: 'frame' })) }) }, [0, -.12, 0])
+  if (tube) k.at(2.1, GUARD + .03, 3.36, () => { for (const x of [-.22, .2]) k.at(x, .04, 0, () => A.brick(k, .06, .1, .26)); k.at(0, .13, 0, () => { k.lathe([[0, -.36], [.05, -.36], [.09, -.32], [.09, .24], [.05, .32], [.05, .37], [0, .37]], { axis: 'x', n: 12 }); k.tube([[-.36, 0, 0], [-.46, .01, 0], [-.52, -.05, .02], [-.52, -.16, .04]], .035, { n: 6, m: 'frame' }); k.at(.4, 0, 0, () => A.brick(k, .06, .12, .05, { m: 'frame' })) }) }, [0, -.12, 0])
 }
 // the corners of the turret, from the solved photograph; y from the roof of the hull
 const AA = { base: .12, slot: .28, pin: [.5, 1.42], R: .78, foot: 1.48, wall: -.27 }, onFront = (x, y) => [x, y, 1.85 - (y - .12) * .074]
@@ -529,4 +531,161 @@ models['uk-centaur-aa'] = { family: 'uk-cromwell', real: true, paint: { ...GREEN
   const tur = rig.node(null, [0, ROOF, 0]); rig.add('turret', tur, k => { const id = skyTurret(k); skyFittings(k); A.on(k, [1.33, .62, .7], [.975, .07, .22], () => squadron(k, 'triangle', .11, { on: id, w: .022 })) })
   rig.main = rig.add('main', rig.node(tur, [0, ...AA.pin], [-.5, 0, 0]), k => polstens(k))
   return { tur }
+} }
+
+// ================================================================ the Centaur with the 95 mm howitzer
+// The hull of the Centaur as the Royal Marines drove it inland in June 1944: the front fenders gone, hatches open, tow gear on the nose, a scale of degrees around the turret. From two photographs of 13 June 1944 and the two tanks that stand at the coast where they landed.
+/** A flat painted shape of corners [x, y, z] that looks along n, whichever way its corners run. */
+const flat = (k, P, n) => { const Q = dot(cross(sub(P[1], P[0]), sub(P[2], P[0])), n) < 0 ? [...P].reverse() : P; for (let i = 1; i + 1 < Q.length; i++) k.tri(Q[0], Q[i], Q[i + 1], n) }
+// the wall of the turret as one line around it, from the middle of the back over the left side to the front and on
+const WALL27 = (() => { const h = [[0, -2.1], [1.03, -2.1], [1.53, -.72], [1.289, 1.6]], P = [...h, ...h.slice(1).reverse().map(([x, z]) => [-x, z])]; let from = 0; return P.map((p, i) => { const q = P[(i + 1) % P.length], n = Math.hypot(q[0] - p[0], q[1] - p[1]), w = { p, d: [(q[0] - p[0]) / n, (q[1] - p[1]) / n], n, from }; from += n; return w }) })(), ROUND27 = WALL27[WALL27.length - 1].from + WALL27[WALL27.length - 1].n
+/** How far along that line a bearing lies: 0 at the back, 90 on the left side, 180 in front, in degrees. */
+const bearing27 = b => { const e = [Math.sin(b / 180 * PI), -Math.cos(b / 180 * PI)]; for (const { p, d, n, from } of WALL27) { const t = -(p[0] * e[1] - p[1] * e[0]) / (d[0] * e[1] - d[1] * e[0]); if (t >= -1e-6 && t <= n && (p[0] + d[0] * t) * e[0] + (p[1] + d[1] * t) * e[1] > 0) return from + t } return 0 }
+/** The place s along that line: where it is, how it runs, how the wall looks. edge: how far to stay away from the corners. */
+const spot27 = (s, edge = 0) => { const q = (s + ROUND27) % ROUND27, w = WALL27.find(w => q < w.from + w.n + 1e-6), t = Math.min(w.n - (w === WALL27[WALL27.length - 1] ? 0 : edge), Math.max(w.from ? edge : 0, q - w.from)); return { x: w.p[0] + w.d[0] * t, z: w.p[1] + w.d[1] * t, d: w.d, n: [w.d[1], 0, -w.d[0]] } }
+/** The scale of degrees the Royal Marines painted around their turrets, to lay the howitzer from the landing craft: a line for every degree, a longer one for every fifth, a long one for every tenth, with figures in two rows. 0 is at the back. on: the id of the turret. */
+export function degreeScale(k, { on, m = 'accent' } = {}) {
+  const front = z => z > 1.55
+  painted(k, on, () => k.one(() => { A.begin(k, m); for (let b = 0; b < 360; b++) {
+    const { x, z, d, n } = spot27(bearing27(b)), ten = b % 10 === 0, over = front(z) && x > -.5 && x < .64, l = ten ? (over ? .19 : front(z) ? .3 : .43) : b % 5 === 0 ? .08 : .05, w = (ten ? .026 : b % 5 === 0 ? .024 : .015) / 2, y = topY(z) - .035
+    flat(k, [[-w, y], [w, y], [w, y - l], [-w, y - l]].map(([t, v]) => [x + d[0] * t + n[0] * .012, v, z + d[1] * t + n[2] * .012]), n)
+  } }))
+  const word = (b, text, low, off = 0) => { const s = bearing27(b) + off, { x, z } = spot27(s), over = front(z) && x > -.5 && x < .64, h = over ? .13 : .15, step = h * .56; [...text].forEach((c, i) => {
+    // in the upper row the line runs between the last two figures
+    const t = low ? ((text.length - 1) / 2 - i) * step : (text.length - 1.5 - i) * step + (i === text.length - 1 ? -.02 : .02), q = spot27(s + t, h * .3)
+    A.on(k, [q.x, topY(q.z) - (low ? (front(z) ? .42 : .56) : .182), q.z], q.n, () => k.at(0, 0, 0, () => serial(k, c, h, { on, m }), [0, 0, 0], [.72, 1, 1]))
+  }) }
+  for (const b of [10, 30, 50, 70, 90, 110, 140, 160, 170, 190, 210, 250, 270, 290, 310, 330, 350]) word(b, String(b), false, b === 140 ? .05 : 0)
+  for (const b of [20, 40, 60, 80, 100, 120, 130, 150, 200, 220, 230, 240, 260, 280, 300, 320, 340, 360]) word(b, String(b), true, b === 220 ? -.12 : 0)
+}
+/** The 95 mm howitzer: a short smooth tube and the long thick weight around its muzzle that is cut flat below; behind the window the inner shield with the hole of the machine gun. y = 0 is its axis, z = 0 the trunnions. tip: where it ends. */
+export function howitzer95(k, { tip = 2.4 } = {}) {
+  A.prism(k, [[-.2, -.31], [.12, -.31], [.2, -.22], [.2, .22], [.12, .31], [-.2, .31]], { w: .86, b: .03 })
+  k.at(.3, .07, .2, () => { k.lathe([[.1, 0], [.095, .05], [.05, .055]], { axis: 'z', n: 12, hi: [0] }); k.lathe([[.036, .02], [.036, .15], [0, .15]], { axis: 'z', n: 8, m: 'frame' }) })
+  k.moving('recoil', [0, 0, .4], () => {
+    k.lathe([[.19, .18], [.19, .34], [.165, .36], [.155, .46], [.128, tip - .6], [.128, tip - .55]], { axis: 'z', n: 18, hi: [1] })
+    const n = 24, R = .19, cut = .148, D = (r, c, z) => Array.from({ length: n }, (_, i) => { const a = i / n * PI * 2, u = Math.cos(a), q = u * r < -c ? c / -u : r; return [Math.sin(a) * q, u * q, z] }), a = tip - .62
+    skin(k, [D(.125, .125, a), D(R - .012, cut - .012, a), D(R, cut, a + .015), D(R, cut, tip - .015), D(R - .012, cut - .012, tip), D(.098, .098, tip), D(.084, .084, tip - .012), D(.08, .08, tip - .3)], { hi: (i, j) => i === 1 || i === 3 })
+    k.at(0, 0, tip - .29, () => k.lathe([[.08, 0], [0, 0]], { axis: 'z', n: 12, m: 'ink' }))
+  })
+  return { mouth: [[0, 0, tip]] }
+}
+/** What is left of the waterproofing around the window for the gun: a torn dark seam and white scraps. on: the id of the turret. */
+function scraps27(k, on) {
+  const W = (P, m) => { A.begin(k, m); flat(k, P.map(([x, y]) => [x, y, 1.611]), [0, 0, 1]) }
+  painted(k, on, () => k.one(() => {
+    for (const P of [[[-.43, .28], [-.36, .3], [-.36, 1.0], [-.41, 1.05], [-.45, .8]], [[.54, .3], [.6, .26], [.62, .6], [.58, 1.04], [.54, 1.0]], [[-.41, 1.05], [-.36, 1.0], [.54, 1.0], [.58, 1.04], [.2, 1.045]], [[-.43, .28], [-.1, .2], [.3, .24], [.6, .26], [.54, .3], [-.36, .3]]]) W(P, 'frame')
+  }))
+  painted(k, on, () => k.one(() => {
+    for (const P of [[[-.58, .98], [-.56, 1.07], [-.47, 1.1], [-.42, 1.04], [-.46, .94], [-.52, .92]], [[-.52, .84], [-.49, .85], [-.475, .7], [-.5, .62], [-.525, .68]], [[-.44, .8], [-.41, .78], [-.4, .66], [-.425, .6], [-.455, .66]], [[-.56, .54], [-.53, .54], [-.49, .42], [-.52, .42]], [[-.54, .32], [-.44, .3], [-.38, .22], [-.46, .18], [-.55, .24]], [[.63, .46], [.66, .44], [.65, .28], [.61, .27]], [[.3, .2], [.44, .21], [.5, .17], [.34, .16]]]) W(P, 'accent')
+  }))
+  k.at(-.2, .24, 1.62, () => k.plate([[-.18, -.05], [.2, -.03], [.14, .07], [-.02, .03], [-.14, .06]], .02, { b: 0 }), [.5, 0, 0]); k.at(.36, .25, 1.62, () => k.plate([[-.16, -.04], [.14, -.05], [.16, .05], [.02, .02]], .02, { b: 0 }), [.35, .1, 0])
+}
+/** The same wheel for a tank with much on it: the holes as flat patches. */
+export function lightWheel(k, r, o) { cruiserWheel(k, r, o); const h = (o?.w ?? .64) / 2; k.one(() => { A.begin(k, 'ink'); ring(30, t => flat(k, [0, 1, 2, 3, 4, 5].map(i => [h - .004, Math.cos(t) * (r - .05) + Math.cos(i * PI / 3) * .033, Math.sin(t) * (r - .05) + Math.sin(i * PI / 3) * .033]), [1, 0, 0])) }) }
+/** The level guards of a Centaur that has lost its front fenders: a bare shelf with a lip along its edge, bent and torn in front, the wall of the hull below it, steep flat fenders with side plates behind. */
+export function bareGuards(k) {
+  const G = GUARD, X = 2.5, R = [[-4.8, G], [-5.3, 1.86], [-6.02, 1.3]]
+  k.mirror(s => {
+    const f = s > 0 ? [[2.86, G], [3.1, G - .005], [3.22, G - .03], [3.3, G - .08]] : [[2.86, G], [3.0, G + .015], [3.1, G + .05]]
+    k.at((HALF + X) / 2 - .03, G - .025, -.97, () => A.brick(k, X - HALF, .05, 7.68)); bent(k, f, 1.7, X, .04); bent(k, R, 1.72, X, .05)
+    k.at(X - .02, 0, 0, () => { A.prism(k, [[2.9, G], [2.86, G - .11], [-2.3, G - .11], [-2.34, G]], { w: .05, b: 0 }); if (s > 0) A.prism(k, [[2.88, G - .02], [3.3, G - .08], [3.22, G - .27], [3.1, G - .2], [2.88, G - .11]], { w: .04, b: 0 }); A.prism(k, [[-2.34, G], [-2.3, G - .11], [-2.62, 1.86], [-5.6, 1.1], [-6.02, 1.3], [-5.3, 1.86], [-4.8, G]], { w: .05, b: 0 }) })
+    k.at(1.72, 0, 0, () => A.prism(k, [[-4.8, G - .02], [-5.3, 1.84], [-6.02, 1.3], [-5.86, 1.12], [-4.8, 1.5]], { w: .06, b: 0 }))
+    // the end of the hull's side wall under the shelf, leaning at its front edge
+    k.at(1.77, 0, 0, () => A.prism(k, [[3.1, G - .02], [3.2, 1.9], [3.5, 1.42], [3.4, 1.36], [2.6, 1.5], [2.6, G - .02]], { w: .1, b: .01 })); k.at(1.72, 0, 0, () => A.prism(k, [[3.1, G - .02], [3.2, 1.9], [3.34, 1.66], [3.1, 1.7]], { w: .16, b: 0 }))
+    k.one(() => { for (const z of [-2.7, -3.3, -3.9, -4.5, -5.0]) A.on(k, [X + .008, z < -4.8 ? 1.84 : G - .07, z], [1, 0, 0], () => k.lathe([[.03, 0], [0, .03]], { n: 5 })); for (let i = 0; i < 6; i++) if (s < 0) A.on(k, [X + .008, G - .055, 2.72 - i * .17], [1, 0, 0], () => k.lathe([[.024, .003], [0, .003]], { n: 6, m: 'ink' })) })
+    // the low upright plate that keeps mud off the air inlet, and the mesh over that inlet
+    k.at(HALF + .36, 0, 0, () => A.prism(k, [[-3.3, G], [-3.34, G + .05], [-4.6, G + .2], [-4.66, G]], { w: .03, b: 0 }))
+    k.one(() => { A.begin(k, 'metal'); const y0 = 1.99, y1 = 2.17, h = y1 - y0, n = [1, 0, 0]; for (let z = -5.24; z < -1.5; z += .1) for (const q of [1, -1]) flat(k, [[HALF + .016, y0, z + (q < 0 ? h : 0)], [HALF + .016, y0, z + .02 + (q < 0 ? h : 0)], [HALF + .016, y1, z + .02 + (q > 0 ? h : 0)], [HALF + .016, y1, z + (q > 0 ? h : 0)]], n) })
+    k.one(() => { for (const z of [-2.2, -3.9]) A.on(k, [HALF + .16, 2.33, z], [1, .1, 0], () => A.handle(k, .2, .07), [0, 1, 0]) })
+  })
+}
+/** The hatches of that tank as it drove: one flap of the driver's hatch thrown open to the right, the angled door of the hull gunner swung forward on its hinge, so that it stands out from the left side like a wall with a roof. */
+function marineHatches(k) {
+  k.at(-.76, ROOF, 2.3, () => { k.plate(rect(.94, .68, .05), .04, { b: .015 }); k.at(.23, .04, 0, () => { k.plate(rect(.43, .6, .04), .05, { b: .02 }); k.at(0, .05, .1, () => A.handle(k, .2, .07)) }); k.at(-.23, .042, 0, () => k.plate(rect(.4, .56, .04), .006, { b: 0, m: 'ink' })); k.at(-.47, .08, 0, () => { k.at(-.25, 0, 0, () => k.plate(rect(.44, .6, .04), .06, { b: .02 })); k.at(-.2, -.02, 0, () => A.brick(k, .3, .05, .08, { m: 'frame' })); k.at(0, 0, -.28, () => k.rod(.03, .56, { axis: 'z', n: 6 })) }, [0, 0, -.3]) })
+  const z0 = 1.88, z1 = 2.84, m = (z0 + z1) / 2, L = z1 - z0
+  k.at(1.4, ROOF, m, () => { A.brick(k, .52, .012, L, { m: 'ink', foot: true }); k.at(-.28, 0, 0, () => A.brick(k, .06, .05, L + .1, { foot: true })); for (const s of [1, -1]) k.at(-.01, 0, s * (L / 2 + .02), () => A.brick(k, .54, .05, .05, { foot: true })); k.at(.02, .012, -.24, () => A.brick(k, .36, .02, .24, { m: 'frame', foot: true })) })
+  A.on(k, [HALF, 2.3, m], [1, 0, 0], () => { k.plate(rect(L, .46), .01, { b: 0, m: 'ink' }); for (const s of [1, -1]) k.at(s * (L / 2 + .02), 0, -.01, () => A.brick(k, .05, .04, .5, { foot: true })); k.at(0, 0, -.25, () => A.brick(k, L + .1, .04, .05, { foot: true })) })
+  k.at(2.15, 2.3, 2.9, () => A.brick(k, .94, .48, .07)); k.at(2.15, 2.545, 2.64, () => A.brick(k, .94, .05, .58)); k.at(2.6, 2.3, 2.84, () => A.brick(k, .04, .44, .1)); k.at(1.68, 2.04, 2.88, () => k.rod(.045, .5, { axis: 'y', n: 7 }))
+  A.on(k, [1.94, 2.29, 2.935], [0, 0, 1], () => { k.loft([{ y: 0, p: rect(.4, .3) }, { y: .14, p: [[-.17, -.04], [.17, -.04], [.17, .12], [-.17, .12]] }], {}); k.at(0, .08, -.1, () => A.brick(k, .3, .02, .07, { m: 'ink' }), [-.66, 0, 0]) }); A.on(k, [2.42, 2.38, 2.935], [0, 0, 1], () => A.handle(k, .2, .07))
+}
+/** The sign of the 2nd battery of the Royal Marine Armoured Support Group: a dark blue field with a yellow, a green and a red stripe and a white 2. w across, h high. Slots: glass (blue), glow, trim (green), panel (red). */
+export const batterySign = (k, w = .48, h = .5, { on } = {}) => painted(k, on, () => k.one(() => {
+  const bar = (y0, y1, m, o = .004) => { A.begin(k, m); flat(k, [[-w / 2, o, y0], [w / 2, o, y0], [w / 2, o, y1], [-w / 2, o, y1]], [0, 1, 0]) }
+  bar(-h / 2, h / 2, 'glass'); bar(h * .15, h * .21, 'glow', .008); bar(h * .1, h * .15, 'main', .008); bar(0, h * .1, 'panel', .008); 
+  A.begin(k, 'accent'); const c = h * .175, P = [[-1, 1.05], [-.86, 1.55], [-.45, 1.9], [.1, 1.97], [.62, 1.78], [.9, 1.3], [.84, .75], [.5, .15], [-.3, -.85], [-1, -1.9], [1.05, -1.9]].map(([x, y]) => [-x * c, y * c]), t = h * .042; P.slice(1).forEach((q, i) => { const p = P[i], d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), e = [-d[1] / l * t, d[0] / l * t], j = [d[0] / l * t * .5, d[1] / l * t * .5]; flat(k, [[p[0] + e[0] - j[0], .012, p[1] + e[1] - j[1]], [q[0] + e[0] + j[0], .012, q[1] + e[1] + j[1]], [q[0] - e[0] + j[0], .012, q[1] - e[1] + j[1]], [p[0] - e[0] - j[0], .012, p[1] - e[1] - j[1]]], [0, 1, 0]) })
+}))
+/** The back of the Centaurs that waded ashore: a deep box of bolted plates over the air outlet, with the fittings of the wading gear at its foot; below it the turning hook, slats and two corner plates. Returns the id of the box. */
+export function wadingStern(k) {
+  const Z = -5.76, B = (x, y, z, r = .04) => A.on(k, [x, y, z], [0, 0, -1], () => k.lathe([[r, 0], [0, r]], { n: 6 }))
+  A.prism(k, [[-5.3, 2.53], [Z, 2.53], [Z, 1.46], [Z + .06, 1.42], [-5.3, 1.42]], { w: 3.24, b: .02 }); const id = k.piece
+  k.at(0, 2.545, -5.53, () => A.brick(k, 3.34, .035, .54)); k.at(0, 2.47, Z - .01, () => A.brick(k, 3.24, .1, .03))
+  k.one(() => { for (const x of [1.3, .55, -.15, -.85]) for (const s of [1, -1]) k.at(x + s * .035, 2.49, Z - .045, () => A.brick(k, .02, .1, .07, { m: 'frame' }), [0, 0, s * .4]) })
+  k.one(() => { for (const x of [1.45, .95, .65, .3, -.05, -.5, -1.1]) B(x, 2.45, Z - .025, .03); for (const y of [2.16, 1.98, 1.8, 1.62]) B(-1.51, y, Z); for (const y of [2.2, 2.0, 1.84]) B(1.52, y, Z); for (const [x, y] of [[.76, 1.98], [.76, 1.86], [.46, 1.78], [-.34, 1.9], [-.34, 1.76], [-.26, 1.56], [-.74, 1.56], [.1, 1.98]]) B(x, y, Z, .034) })
+  // the panel that was welded on for the wading trunk: what is left of its upper edge, the angle below
+  k.at(.38, 2.17, Z - .02, () => A.brick(k, 1.2, .035, .05)); k.at(.97, 2.08, Z - .01, () => A.brick(k, .03, .2, .03)); k.at(-.21, 2.1, Z - .01, () => A.brick(k, .03, .14, .03)); k.at(.38, 1.47, Z - .03, () => A.brick(k, 1.24, .045, .07)); for (const x of [.98, -.22]) k.at(x, 1.53, Z - .03, () => A.brick(k, .06, .15, .06))
+  for (const [x, y] of [[1.46, 1.62], [1.12, 1.62], [-1.04, 1.64], [-1.4, 1.64]]) { k.at(x, y, Z - .03, () => A.brick(k, .07, .3, .05)); k.one(() => { for (const s of [1, -1]) B(x, y + s * .12, Z - .055, .03) }) }
+  k.mirror(s => { k.one(() => { for (const [y, z] of [[2.34, -5.64], [2.34, -5.42], [2.16, -5.42], [1.9, -5.64], [1.54, -5.62]]) A.on(k, [1.62, y, z], [1, 0, 0], () => k.lathe([[.045, 0], [0, .045]], { n: 6 })) }); if (s < 0) k.at(1.6, 1.95, Z - .02, () => A.brick(k, .05, .98, .04, { m: 'frame' })) })
+  // the sloping plate under the box
+  const S = (x, y, fn) => A.on(k, [x, y, lerp(-5.37, -5.16, (1.3 - y) / .34)], [0, -.5, -1], fn)
+  k.mirror(() => {
+    k.at(1.18, 0, 0, () => A.prism(k, [[-5.3, 1.42], [-5.62, 1.42], [-5.66, 1.3], [-5.36, .98], [-5.2, 1.0]], { w: .34, b: .03 })); k.at(1.66, 0, 0, () => A.prism(k, [[-5.1, 1.96], [-5.52, 1.96], [-5.5, 1.3], [-5.3, .9], [-5.1, .9]], { w: .22, b: .02 })); k.one(() => { for (const y of [1.8, 1.44]) A.on(k, [1.67, y, -5.51], [0, 0, -1], () => k.lathe([[.045, 0], [0, .05]], { n: 6 })) })
+    A.on(k, [1.66, 1.12, -5.42], [0, -.4, -1], () => { A.brick(k, .14, .2, .2) })
+  })
+  k.one(() => { for (const x of [.62, .36, -.5, -.82]) S(x, 1.18, () => A.brick(k, .07, .08, .3, { m: 'frame', foot: true })) })
+  S(.02, 1.16, () => { k.at(0, .08, 0, () => A.brick(k, .36, .2, .38)); k.at(.04, .26, -.02, () => { k.lathe([[.2, -.07], [.22, -.05], [.22, .05], [.2, .07], [.1, .08], [.1, .11], [0, .11]], { axis: 'x', n: 16, hi: [1] }); k.lathe([[.09, -.16], [.09, -.07]], { axis: 'x', n: 9 }); k.lathe([[0, -.16], [.09, -.16]], { axis: 'x', n: 9 }) }); k.tube([[.06, .26, .16], [.04, .22, .34], [-.03, .16, .5]], .04, { n: 6 }); k.at(-.3, .2, .1, () => k.rod(.035, .26, { axis: 'x', n: 6, m: 'metal' })) })
+  return id
+}
+/** A heap of camouflage net with its strips of cloth, thrown over the back of the deck. */
+function netHeap(k) {
+  const X = [-1.5, -1.3, -1.0, -.7, -.4, -.1, .2, .5, .8, 1.1, 1.4, 1.68, 1.95, 2.2, 2.34], Z = [-5.84, -5.74, -5.5, -5.25, -5.0, -4.75, -4.5, -4.25, -4.0, -3.84], rnd = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v) }
+  const H = (x, z) => { const a = (x - .42) / 1.94, b = (z + 4.84) / 1.02, e = Math.max(0, 1 - a ** 4) ** .6 * Math.max(0, 1 - b ** 4) ** .6, floor = x < 1.64 ? ROOF + .03 : lerp(ROOF + .03, GUARD + .02, Math.min(1, (x - 1.64) / .5)); return floor + e * (.43 + .15 * Math.sin(x * 2.3 + 1) * Math.cos(z * 2.6) + .15 * (rnd(Math.round(x * 20), Math.round(z * 20)) - .5)) }
+  const P = X.map((x, i) => Z.map((z, j) => [x + (i ? i === X.length - 1 ? .12 * rnd(j, 51) : 0 : -.2 * rnd(j, 52)), H(x, z), z + (j === Z.length - 1 ? .26 * rnd(i, 53) * (i % 3 ? 1 : .2) : 0)])); k.one(() => { A.begin(k, 'frame'); const up = (a, b, c) => { let n = cross(sub(b, a), sub(c, a)); if (n[1] < 0) { n = n.map(v => -v); [b, c] = [c, b] } const l = Math.hypot(...n); k.tri(a, b, c, n.map(v => v / l)) }; for (let i = 0; i + 1 < X.length; i++) for (let j = 0; j + 1 < Z.length; j++) { up(P[i][j], P[i + 1][j], P[i + 1][j + 1]); up(P[i][j], P[i + 1][j + 1], P[i][j + 1]) } }); const id = k.piece
+  // the edge that hangs over the back and the left guard
+  painted(k, id, () => { A.begin(k, 'frame'); for (let i = 0; i + 1 < X.length; i++) { const d = .1 + .16 * rnd(i, 3), e = .1 + .16 * rnd(i + 1, 3), a = P[i][0], b = P[i + 1][0]; flat(k, [a, b, [b[0], b[1] - e, b[2] - .03], [a[0], a[1] - d, a[2] - .03]], [0, 0, -1]) } for (let j = 0; j + 1 < Z.length; j++) { const a = P[X.length - 1][j], b = P[X.length - 1][j + 1]; flat(k, [a, b, [b[0] + .02, b[1] - .04, b[2]], [a[0] + .02, a[1] - .04, a[2]]], [1, 0, 0]) } })
+  for (const [q, m] of [[0, 'main'], [1, 'trim'], [2, 'main']]) painted(k, id, () => { A.begin(k, m); for (let i = 0; i < (q === 1 ? 64 : 84); i++) {
+    const x = lerp(-1.42, 2.26, rnd(i, q + 5)), z = lerp(-5.76, -3.92, rnd(i, q + 9)), a = rnd(i, q + 13) * PI, l = .07 + .07 * rnd(i, q + 17), w = .022 + .016 * rnd(i, q + 21), c = Math.cos(a), d = Math.sin(a), Q = [[-w, -l], [w, -l], [w, l], [-w, l]].map(([u, v]) => { const X1 = Math.min(2.33, Math.max(-1.49, x + u * c - v * d)), Z1 = Math.min(-3.85, Math.max(-5.82, z + u * d + v * c)); return [X1, H2(X1, Z1) + .025, Z1] })
+    flat(k, Q, [0, 1, 0])
+  } for (let i = 0; i < 9; i++) { const x = lerp(-1.35, 2.2, (i + rnd(i, q + 31)) / 9), y = H2(x, -5.83) - .05, a = (rnd(i, q + 33) - .5) * 1.6, c = Math.cos(a) * .03, d = Math.sin(a) * .03; flat(k, [[x - c - d, y + .09, -5.885], [x + c - d, y + .09, -5.885], [x + c + d, y - .1, -5.885], [x - c + d, y - .1, -5.885]], [0, 0, -1]) } })
+  // the height of the heap between its corners, so that the strips lie on it
+  function H2(x, z) { const i = Math.max(0, X.findIndex(v => v >= x) - 1), j = Math.max(0, Z.findIndex(v => v >= z) - 1), t = (x - X[i]) / (X[i + 1] - X[i]), u = (z - Z[j]) / (Z[j + 1] - Z[j]), [a, b, c, d] = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]].map(p => p[1]); return t > u ? a + (b - a) * t + (c - b) * u : a + (c - d) * t + (d - a) * u }
+}
+/** A chain that hangs along pts: open links, each turned against the last. p: how long one is. */
+export function hangingChain(k, pts, { p = .125, w = .038, r = .016, m = 'metal' } = {}) {
+  const L = pts.slice(1).map((b, i) => Math.hypot(...sub(b, pts[i]))), all = L.reduce((a, b) => a + b, 0), n = Math.round(all / p), at = s => { let i = 0; while (i < L.length - 1 && s > L[i]) s -= L[i++]; return pts[i].map((v, q) => lerp(v, pts[i + 1][q], s / L[i])) }
+  k.one(() => { for (let i = 0; i < n; i++) { const a = at(i * all / n), b = at((i + 1) * all / n), c = a.map((v, q) => (v + b[q]) / 2), d = sub(b, a); A.on(k, c, i % 2 ? [.75, .1, .66] : [-.66, .1, .75], () => { const h = p * .7; k.tube([[0, 0, -h], [w, 0, -h * .5], [w, 0, h * .5], [0, 0, h], [-w, 0, h * .5], [-w, 0, -h * .5], [0, 0, -h]], r, { n: 3, m, step: 1 }) }, d) } })
+}
+/** What lay on the nose of that tank: spare links of track with their horns up, two links thrown on top, a doubled chain that hangs over the edge, the towing cable from the right shackle over the right guard, a lamp of its own. */
+function marineNose(k) {
+  const y = z => 1.86 - (z - 3.12) * .2615, link = A.castLink({ guides: 1, pockets: 2, high: .09 }), turned = (x, h, z, r, t = 0) => k.at(x, h, z, () => k.at(0, 0, 0, () => k.at(0, 0, 0, () => k.one(() => link(k, .58, .19)), [0, PI / 2, 0]), [PI, 0, 0]), [.255, r, t])
+  for (let i = 0; i < 9; i++) turned(.84 - i * .196 - .07, y(3.72) + .1, 3.72, 0)
+  turned(-.06, y(3.76) + .24, 3.8, .5, .35); turned(.72, y(3.74) + .24, 3.78, -.5, -.4)
+  for (const d of [0, .07]) hangingChain(k, [[-.62 + d, y(4.2) + .05, 4.2], [-.5 + d, y(4.4) + .07, 4.42], [-.42 + d, 1.38, 4.53], [-.2 + d, 1.06 - d * .6, 4.54], [.1, .9 - d, 4.54], [.38 - d, .96 - d * .6, 4.54], [.56 - d, 1.18, 4.54], [.62 - d, 1.42, 4.53], [.66 - d, y(4.3) + .07, 4.3], [.65 - d, y(4.1) + .05, 4.1]])
+  k.at(.5, 1.16, 4.56, () => k.tube([[-.05, .12, 0], [-.05, -.03, 0], [.05, -.03, 0], [.05, .12, 0]], .018, { n: 4, m: 'accent' }))
+  A.cable(k, [[-1.16, y(4.3) + .13, 4.34], [-1.24, y(3.8) + .2, 3.8], [-1.52, 2.2, 3.34], [-1.95, 2.1, 3.06], [-2.4, 2.07, 2.6], [-2.58, 1.9, 2.1], [-2.5, 2.05, 1.62], [-2.2, 2.05, 1.5], [-2.0, 2.06, 2.0], [-1.94, 2.12, 2.9], [-1.62, 2.2, 3.26], [-1.4, y(3.7) + .22, 3.68], [-1.44, y(4.0) + .26, 4.0]], { r: .05, m: 'metal' })
+  k.tube([[-1.8, 2.1, 3.04], [-2.3, 2.16, 2.66], [-2.5, 2.1, 2.2], [-2.56, 1.84, 1.84], [-2.46, 2.06, 1.44], [-2.14, 2.05, 1.66], [-1.86, 2.1, 2.5], [-1.8, 2.1, 3.04]], .05, { n: 4, m: 'metal', step: 3 })
+  k.at(-1.36, y(3.42) + .17, 3.42, () => { k.lathe([[0, -.14], [.1, -.12], [.15, -.02], [.155, .07], [.13, .1], [0, .11]], { axis: 'z', n: 14, hi: [3] }); k.at(0, -.16, 0, () => A.brick(k, .07, .12, .07, { m: 'frame' })) })
+}
+
+// Centaur IV "Hunter", H Troop, 2nd Battery, Royal Marine Armoured Support Group, near Tilly-sur-Seulles on 13 June 1944: the low bolted hull without front fenders, its name on the blank disc, track and a chain on the nose, a short howitzer with a long weight around its muzzle, and white degrees all around the turret.
+models['uk-centaur-4'] = { family: 'uk-cromwell', real: true, paint: { ...GREEN, panel: '#9c3b34', glow: '#d8b23c', glass: '#3b5578', trim: '#8d7f58' }, build(rig) {
+  cruiserGear(rig, { wheel: lightWheel })
+  rig.add('body', null, k => {
+    const id = cruiserHull(k); bareGuards(k); guardBox(k, 1, -1.77, .78, { low: 2.3, high: 2.53 }); guardBox(k, -1, -1.6, 1.22, { x1: 2.28, low: 2.3, clasps: 3 })
+    const disc = blankFront(k, { swing: .6, hatches: false }); marineHatches(k); blankNose(k, { tube: false, lens: 'frame' }); marineNose(k); cruiserDeck(k, { cowl: false, roll: false }); const back = wadingStern(k); netHeap(k)
+    // the name on the disc, the sign of the battery, the number, a small board with weight, height and length
+    const N = (x, h, z, fn) => A.on(k, [x, h, z], [0, 0, 1], fn), thin = (sx, fn) => k.at(0, 0, 0, fn, [0, 0, 0], [sx, 1, 1]); N(.46, 2.13, 3.208, () => thin(.9, () => serial(k, 'HUNTER', .125, { on: disc }))); N(1.27, 2.28, 3.15, () => batterySign(k, .48, .48, { on: id.front }))
+    A.on(k, [.52, 1.31, 4.462], [0, -.05, 1], () => thin(.78, () => serial(k, 'T185363', .18, { on: id.nose }))); N(-1.5, 2.3, 3.155, () => { k.plate(rect(.24, .42), .02, { b: 0, m: 'frame' }); const on = k.piece; ['WT', 'HT', 'LT'].forEach((t, i) => k.at(0, .02, .13 - i * .13, () => serial(k, t, .085, { on }))) })
+    A.on(k, [1.22, 1.98, -5.765], [0, 0, -1], () => batterySign(k, .42, .5, { on: back })); A.on(k, [-.94, 2.1, -5.765], [0, 0, -1], () => thin(.68, () => serial(k, 'T185363', .25, { on: back })))
+    // an ammunition box across the right guard, a roll behind the box, a pack and a case behind the turret
+    k.at(-2.14, 2.4, 2.84, () => { A.brick(k, .96, .2, .36); k.at(0, .125, 0, () => A.brick(k, 1.0, .06, .4)); k.one(() => { for (const x of [-.3, .3]) k.at(x, .07, .2, () => A.brick(k, .08, .14, .03, { m: 'frame' })) }); k.at(-.2, -.14, 0, () => A.brick(k, .3, .12, .3, { m: 'frame' })) }, [0, 0, -.2]); k.at(-2.1, GUARD, -2.5, () => A.bedroll(k, 1.2, .17), [0, PI / 2, 0])
+    k.at(1.12, ROOF + .04, -2.5, () => pack(k, .34, .32, .24, 'frame'), [0, .4, 0], 1.7); k.at(1.42, ROOF + .07, -2.05, () => A.brick(k, .3, .1, .44, { m: 'trim' }), [0, .3, 0]); k.at(.3, ROOF + .05, -2.55, () => A.bedroll(k, 1.1, .17))
+  })
+  const t = crown(rig, k => {
+    const id = turret27(k); bolts27(k); roof27(k, { cupola: 'flaps', lamp: false, aerials: [[.98, -1.42, 1.3], [-.95, -1.42, 1.3]] }); degreeScale(k, { on: id }); scraps27(k, id)
+    // a steel helmet over the loader's periscope, a tin box over the other one
+    k.at(-.66, topY(.62) + .14, .64, () => k.lathe([[.27, 0], [.28, .02], [.2, .06], [.18, .14], [.11, .2], [0, .22]], { n: 18, hi: [0] })); k.at(.84, topY(.72), .74, () => { k.at(0, .18, 0, () => A.brick(k, .32, .36, .32)); k.at(0, .36, 0, () => A.brick(k, .35, .03, .35)) })
+    for (const [x, z] of [[.98, -1.42], [-.95, -1.42]]) k.at(x, 1.34, z, () => k.lathe([[.1, 0], [.09, .05], [.035, .17], [0, .18]], { n: 9, m: 'frame' }))
+  }, k => howitzer95(k))
+  return t
 } }

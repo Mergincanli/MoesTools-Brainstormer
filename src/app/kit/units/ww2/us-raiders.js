@@ -1,7 +1,8 @@
-// US Rangers and raiders. Also the bazookas M1A1 and M9 and the bag for their rockets, for whoever carries them.
-import { BELT, around, guns, hang, ribbon, sack, soldier, surf, trousers } from './people.js'
+// US Rangers and raiders and the First Special Service Force. Also the bazookas M1A1 and M9 and the bag for their rockets, the blackened face, paint brushed over a helmet, the mountain trousers, the knife V-42 and the folding shovel of 1943, for whoever carries them.
+import { BELT, around, guns, hang, lay, ribbon, sack, soldier, strap, surf, trousers } from './people.js'
 import { fin, lerp } from '../../forms.js'
-import { canteen, chevron, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, jumpBoots, maskBag, mk2, packStraps, painted, pistolBelt, pistolPouch, rangers, sewn, slingStrap, softPocket, toned, trenchKnife, woolTrousers } from './us-dress.js'
+import { canteen, cartridgeBelt, chevron, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, jumpBoots, maskBag, mk2, packStraps, painted, pistolBelt, pistolPouch, rangers, sewn, slingStrap, softPocket, suspenders, toned, trenchKnife, woolTrousers } from './us-dress.js'
+import { sprayed } from './us-airborne.js'
 
 export { assaultMask } from './us-dress.js'
 
@@ -105,5 +106,68 @@ models['us-inf-ranger-thompson'] = {
     gun: thompsonM1A1, gunOptions: { strap: 'main', sag: [-.87, -.5] }, coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => stripes(k, S, { arcs: 2 }) }), legs: workTrousers({ m: 'rubber' }),
     head(k) { fieldFace(k, { who: 'a', stubble: .8 }); helmetM1(k, { strap: 'chin', web: 'main', dress: (q, H) => lozenge(q, H, { bar: 'main' }) }) },
     belt(k, S) { const m = 'main'; pistolBelt(k, S, { m }); fivePouch(k, S, { m }); firstAid(k, S, { m, at: -.12 }); canteen(k, S, { m, at: .4 }); hang(k, S, BELT - .06, around(S, BELT, .315), () => k.at(0, -4.4, 3.6, () => mk2(k), [0, PI / 2, 0]), { off: 1.2 }); hang(k, S, BELT - .02, around(S, BELT, -.24), () => trenchKnife(k), { off: 1.4 }); hang(k, S, BELT - .1, around(S, BELT, -.36), () => k.at(0, -8, 3.8, () => thermite(k), [0, PI / 2, 0]), { off: 1.2 }) },
+  }),
+}
+
+// ================================================================ the First Special Service Force
+/** The badge of the First Special Service Force, patchOn of a jacket: a red arrowhead, its point up, with USA across and CANADA down the middle in white. */
+export const arrowhead = (k, S, { red = 'glass', white = 'glow', y = -.31, v = -1.45 } = {}) => {
+  const B = sewn(k, S, y, v), half = [[.5, 4.3], [1.25, 3], [1.75, 1.4], [1.9, 0], [2.2, -2.5], [1.95, -3.1], [1.05, -2.9], [.95, -3.3], [1.15, -4.5]]; B.area([[0, 4.75], ...half, ...half.map(([x, q]) => [-x, q]).reverse()], red, .12, { from: [0, -.6] })
+  B.text('USA', 0, 2.3, .95, white, .24, { w: .62, gap: .22, thick: .2 })
+  const C = [[.95, .78], [.7, 1], [.3, 1], [0, .7], [0, .3], [.3, 0], [.7, 0], [.95, .22]], D = [[0, 0], [0, 1], [.6, 1], [1, .7], [1, .3], [.6, 0], [0, 0]], put = (L, q) => B.stroke(L.map(([a, b]) => [(a - .5) * .62, q + (b - .5) * .8]), .17, white, .24)
+  for (const [i, c] of [...'CANADA'].entries()) { const q = 1.05 - i * .98; if (c === 'C') put(C, q); else if (c === 'D') put(D, q); else B.text(c, 0, q, .8, white, .24, { w: .78, thick: .21 }) }
+}
+/** Streaks of pale paint brushed over a helmet by hand, from the brim up over the crown, each of another length: give it to helmetM1 as dress. m: the slot of the paint. */
+export const brushed = (k, H, { m = 'main', list = [[-.95, .8, .3, 2.1, -.3], [-.5, .9, .24, 1.7, .25], [-.06, .82, .2, 2.3, -.12], [.42, .92, .3, 1.6, .3], [.9, .8, .22, 2.2, .1], [1.5, .86, .34, 1.9, -.25], [2.15, .8, .26, 2.2, .2], [2.8, .88, .34, 1.7, -.2], [3.5, .78, .24, 2.2, .22], [4.1, .86, .36, 1.8, -.1], [4.75, .8, .28, 2.1, .25]] } = {}) => {
+  for (const [a, t0, t1, w, bend] of list) {
+    const N = 7, at = (u, e) => { const t = lerp(t0, t1, u), v = a + bend * u * u, n = H.normal(v, t), r = Math.max(4, Math.hypot(H(v, t)[0], H(v, t)[2])), s = w * (.5 + .5 * Math.sin(Math.min(1, u * 1.25 + .2) * PI)) * (1 + .25 * Math.sin(u * 9 + a * 5)) * e / 2 / r, q = H(v + s, t); return [q.map((x, i) => x + n[i] * .14), H.normal(v + s, t)] }
+    if (!k.held) k.piece = 71; k.one(() => { k.lathe([[0, 0], [0, 0]], { m }); for (let i = 0; i < N; i++) for (const [e0, e1] of [[-1, 0], [0, 1]]) { const c = [at(i / N, e0), at(i / N, e1), at((i + 1) / N, e1), at((i + 1) / N, e0)]; k.quad(...c.map(x => x[0]), c.map(x => x[1])) } })
+  }
+}
+/** A face rubbed all over with burnt cork: draw() draws it; the black lies thick on forehead, nose, cheekbones and chin, thin and smeared between them, and leaves the eyes, the lips and the ears. In the frame of the head. much: 0 to 1. */
+export const corked = (k, draw, { much = 1, seed = 2 } = {}) => {
+  const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }, smear = (x, y) => .5 + .3 * Math.sin(x * .95 + y * .55 + seed) + .26 * Math.sin(y * 1.25 - x * .5 + seed * 2.3)
+  const field = (...p) => { const [x, y, z] = p.map(q => q * 17.65), at = (a, b, w, h) => Math.exp(-(((Math.abs(x) - a) / w) ** 2 + ((y - b) / h) ** 2)), thick = Math.max(at(0, 17.2, 7, 2.2), at(0, 11.2, 1.5, 3.4), at(5.2, 9.4, 2.8, 2), at(0, 2.4, 3.4, 1.8), at(7, 5, 2, 3)), eye = ease(1.9, .9, Math.hypot((Math.abs(x) - 3.2) / 2, (y - 13.1) / .95)), lips = ease(1.6, .8, Math.hypot(x / 2.6, (y - 6.2) / .8)); return Math.min(.97, much * (.45 * smear(x, y) + .7 * thick)) * (1 - .8 * eye) * (1 - .75 * lips) * ease(-3, 1.5, z) }
+  sprayed(k, draw, { m: 'accent', tones: [['metal', 1]], field, soft: 1, rim: 2.1 })
+}
+/**
+ * The mountain trousers of 1942: olive cotton, very roomy in hip and thigh, narrow at the hem with an elastic under the boot, a slanting zipper at each hip, and on the outside of each thigh a large square pocket with a flap and one button, that hangs full. Here they fall over the tall laced boots of the parachute troops.
+ * on(k, S, s): what is tied to the thigh S (s: 1 left, -1 right).
+ */
+export const mountainTrousers = ({ m = 'panel', shoe = 'frame', stud = 'frame', fat = .07, on } = {}) => {
+  const T = trousers({ m, fat, to: 1.52, puff: .1, boots: { m: shoe, lace: 'ink' }, wear: jumpBoots({ m: shoe, y: 1.56 }) })
+  return { ...T, thigh(k, a, s) { const S = T.thigh(k, a, s), pad = softPocket(k, S, -.52, 1.42, { w: 20, h: 25, deep: 4.4, flap: .27, corner: 1.2, pleat: false, m, stud, studs: [[-5.4, 2.4]], r: 1.0 }); on?.(k, S, s, pad); return S } }
+}
+/** The fighting knife V-42 in its long scabbard, in centimetres: the two hooks of the belt at y = 0, below them the grip of leather rings with its pointed pommel under a small strap, the straight cross guard, the brown leather with its rivets and, near the tip, the steel plate that keeps the point from the leg; through the hole at the end goes the thong. */
+export const v42 = (k, { m = 'frame', steel = 'metal', grip = 'ink' } = {}) => {
+  const slab = (P, z, h, slot, b = .2) => k.at(0, 0, z, () => k.plate(P.map(([x, y]) => [x, -y]), h, { m: slot, b }), [PI / 2, 0, 0])
+  slab([[-2.9, 0], [2.9, 0], [2.7, -8], [2.5, -19], [2.7, -20], [2.5, -36], [2.5, -45], [1.9, -48], [0, -49.4], [-1.9, -48], [-2.5, -45], [-2.5, -36], [-2.7, -20], [-2.5, -19], [-2.7, -8]], 0, .7, m); slab([[-2.7, -19.6], [2.7, -19.6], [2.5, -36], [2.5, -45], [1.9, -47.6], [0, -48.8], [-1.9, -47.6], [-2.5, -45], [-2.5, -36]], .7, 1.1, m)
+  for (const x of [-2.1, 2.1]) k.tube([[x, -1, .8], [x * 1.25, .8, 1], [x * 1.5, 2, .2], [x * 1.3, 2.4, -.6]], .32, { m: steel, n: 5, step: 1 })
+  // the knife: pommel, grip, guard; the strap that holds it
+  k.at(0, 0, 2, () => { k.lathe([[.9, -18.6], [1.25, -16.5], [1.45, -13], [1.25, -9], [1.05, -7.2]], { n: 10, m: grip }); k.lathe([[1.1, -7.4], [1.7, -7], [1.75, -6.2], [.7, -5.4], [0, -3.6]], { n: 10, m: steel }); k.one(() => { for (let i = 0; i < 5; i++) { const y = -17.2 + i * 2; k.lathe([[1.5, y - .14], [1.56, y], [1.5, y + .14]], { n: 10, m }) } }) })
+  k.at(0, -19, 2, () => k.box(7.2, .8, 1.8, { m: steel, b: .25 })); k.at(0, -9.2, 3.5, () => k.box(4.6, 1.7, .5, { m, b: .15 })); for (const e of [1, -1]) k.at(e * 2.1, -9.2, 2.2, () => k.box(.5, 1.7, 2.8, { m, b: .1 }))
+  // rivets along both edges, the steel plate with four of them, the hole
+  k.one(() => { for (const e of [1, -1]) for (let i = 0; i < 4; i++) k.at(e * 2, -22 - i * 4.4, 1.8, () => k.lathe([[.5, 0], [.4, .3], [0, .35]], { axis: 'z', n: 6, m: steel })) }); k.at(0, -41.4, 1.7, () => k.box(4.9, 6.2, .55, { m: steel, b: .15 })); k.one(() => { for (const x of [-1.9, 1.9]) for (const y of [-39, -43.8]) k.at(x, y, 2.0, () => k.lathe([[.5, 0], [.4, .3], [0, .35]], { axis: 'z', n: 6, m })) }); k.at(0, -46.8, 1.8, () => k.lathe([[.6, 0], [0, .05]], { axis: 'z', n: 8, m: 'ink' }))
+}
+/** The folding shovel of 1943 in its canvas carrier, hung from the belt: the cover like a shield, wide above and narrow below, with a snap, the wooden handle with its round end hangs out of it. In centimetres from the hook. */
+export const shovel43 = (k, { m = 'trim', wood = 'frame', steel = 'metal' } = {}) => {
+  const slab = (P, z, h, slot, b = .3) => k.at(0, 0, z, () => k.plate(P.map(([x, y]) => [x, -y]), h, { m: slot, b }), [PI / 2, 0, 0])
+  k.at(0, 1.4, .8, () => k.lathe([[0, -2.8], [.4, -2.8], [.4, 2.8], [0, 2.8]], { axis: 'x', n: 5, m: steel })); for (const x of [-2.4, 2.4]) k.at(x, .4, .8, () => k.box(.7, 2.6, .8, { m: steel, b: 0 }))
+  k.at(0, -46, 2.2, () => k.lathe([[0, -.4], [1.7, 0], [2.1, 1.6], [1.5, 3.4], [1.35, 8], [1.5, 30]], { n: 10, m: wood }))
+  slab([[-6.2, -.6], [6.2, -.6], [8, -3], [8.2, -12], [6.8, -18.6], [3.2, -24.4], [-3.2, -24.4], [-6.8, -18.6], [-8.2, -12], [-8, -3]], .2, 3.9, m, .8); slab([[-5.8, -.4], [5.8, -.4], [5.6, -6], [2.4, -9.6], [-2.4, -9.6], [-5.6, -6]], 4.1, .7, m, .2); k.at(0, -7.4, 4.8, () => k.lathe([[1, 0], [.9, .4], [0, .6]], { axis: 'z', n: 8, m: steel }))
+}
+
+// A private of the First Special Service Force, Americans and Canadians in one unit, on an evening patrol from the Anzio beachhead, April 1944. He goes stooped through the high grass, the rifle level at his hip: burnt cork on his face, pale streaks of paint brushed over the helmet, the light field jacket with the red arrowhead on the left sleeve, mountain trousers with one large full pocket on each thigh, tall laced boots. A belt with clips on web suspenders, two hand grenades high on them, the slim V-42 in its long scabbard tied to the right leg, the folding shovel at the left hip, no pack.
+models['us-inf-first-special-service-force'] = {
+  family: 'us-raiders', real: true,
+  paint: { main: '#a59c70', panel: '#7c7343', trim: '#b3a26e', frame: '#64402a', metal: '#3c3e3c', rubber: '#4e5439', glow: '#f4efe2', accent: '#cf9a76', ink: '#15120f', glass: '#b0222a' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: { place: [-.94, .43, .75], rot: [-.02, .28, .09], right: [-.43, -.2, -.88], left: [.84, -.54, -.02] }, bones: { foot: [.74, 1.55, -1.2], hip: [.54, 4.82], waist: 5.72, bow: .34, chest: .42 }, look: -.3,
+    gun: { ...guns.garand, grip: { ...guns.garand.grip, bar: [-.38, .83, .41], back: [-.91, -.42, .01], fixed: true }, grip2: { ...guns.garand.grip2, bar: [.3, -.06, .95], back: [-.31, -.95, .04], fixed: true } },
+    coat: fieldJacket41({ patchOn: arrowhead, shirt: 'panel' }),
+    legs: mountainTrousers({ on(k, S, s, pad) { if (s < 0) { const P = Object.assign((a, v, h = 0) => S(a, v, h), S); hang(k, P, .1, 1.15, () => v42(k), { off: 5.4 }); strap(k, P, [[-2.28, 1.15 - PI], [-2.28, 1.15], [-2.28, 1.15 + PI]], .8, { m: 'ink', h: .4, d: .3, seg: 8 }) } } }),
+    head(k) { corked(k, () => fieldFace(k, { who: 'b', stubble: .5, look: -.2 })); helmetM1(k, { strap: 'chin', dress: brushed }) },
+    belt(k, S) { cartridgeBelt(k, S); firstAid(k, S, { at: -.14, off: 3.4 }); canteen(k, S, { at: .43, off: 3 }); hang(k, S, BELT - .3, around(S, BELT, .27), () => shovel43(k), { off: 3.2 }) },
+    chest(k, S) { suspenders(k, S); k.mirror(() => lay(k, S, 1.34, .6, () => k.at(0, 0, 2.3, () => mk2(k), [0, PI / 2, 0]), { off: .8 })) },
   }),
 }

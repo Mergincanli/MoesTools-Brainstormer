@@ -146,11 +146,11 @@ const roofed = (k, rows, x, z, fn, rot, dy = 0) => k.at(x, roofAt(rows, x, z) + 
 /** What the casting swells to under the ring of a hatch. */
 const boss = (k, y, r) => k.lathe([[r + .05, y - .5], [r + .02, y - .1], [r - .02, y]], { n: 24, soft: true })
 /** What every 75 mm turret has: periscopes, the fan, the eyes to lift it by, the port in its left wall, the lamp. */
-function fitted(k, cast, { port = true } = {}) {
-  roofed(k, cast, 0, .46, () => A.mushroom(k, .26, .15), undefined, -.03); roofed(k, cast, 1.02, .34, () => A.periscope(k, { s: 1.05 }), [.1, 0, -.12]); roofed(k, cast, -.9, .72, () => { k.plate(A.oblong(.44, .26, .12), .05, { b: .015 }); A.periscope(k, { s: 1.05, turning: false }) }, [.2, 0, .1])
+function fitted(k, cast, { port = true, lamp = true, eyes = true, loader = [1.02, .34, -.12], gunner = [-.9, .72, .2, .1] } = {}) {
+  roofed(k, cast, 0, .46, () => A.mushroom(k, .26, .15), undefined, -.03); roofed(k, cast, loader[0], loader[1], () => A.periscope(k, { s: 1.05 }), [.1, 0, loader[2]]); roofed(k, cast, gunner[0], gunner[1], () => { k.plate(A.oblong(.44, .26, .12), .05, { b: .015 }); A.periscope(k, { s: 1.05, turning: false }) }, [gunner[2], 0, gunner[3]])
   // the sight vane in front of the commander, the lamp to search with
-  roofed(k, cast, -.42, .74, () => A.brick(k, .05, .2, .2, { foot: true, m: 'frame' })); roofed(k, cast, .14, -1.12, () => { k.lathe([[.06, 0], [.05, .1], [0, .1]], { n: 7 }); k.at(0, -.02, 0, () => lampLite(k, .14, .1)) })
-  k.mirror(() => { A.on(k, [wallAt(cast, .9, .72) - .02, .9, .72], [1, .5, .6], () => A.liftEye(k, .13), [0, .4, 1]); A.on(k, [wallAt(cast, .56, -1.35) - .01, .56, -1.35], [1, 0, -.5], () => A.liftEye(k, .15), [0, 0, 1]) })
+  roofed(k, cast, -.42, .74, () => A.brick(k, .05, .2, .2, { foot: true, m: 'frame' })); if (lamp) roofed(k, cast, .14, -1.12, () => { k.lathe([[.06, 0], [.05, .1], [0, .1]], { n: 7 }); k.at(0, -.02, 0, () => lampLite(k, .14, .1)) })
+  if (eyes) k.mirror(() => { A.on(k, [wallAt(cast, .9, .72) - .02, .9, .72], [1, .5, .6], () => A.liftEye(k, .13), [0, .4, 1]); A.on(k, [wallAt(cast, .56, -1.35) - .01, .56, -1.35], [1, 0, -.5], () => A.liftEye(k, .15), [0, 0, 1]) })
   if (port) A.on(k, [wallAt(cast, .6, -.78), .6, -.78], [1, .06, -.42], () => { k.plate(A.oblong(.5, .48, .1), .1, { b: .035 }); k.at(0, .09, .21, () => A.brick(k, .4, .1, .08)) })
 }
 /** The hatches of the 75 mm turret of 1944 and what hangs on it. */
@@ -209,8 +209,8 @@ const gunRests = (k, { at: [w, y, z] = [.88, 1.1, -2.06] } = {}) => {
   arm(w, -.35, () => { k.one(() => { for (const s of [1, -1]) k.tube([[s * .05, 0, .02], [s * .13, .15, -.03], [s * .1, .29, -.09]], .028, { n: 5, step: 2 }) }); k.at(0, .05, 0, () => A.brick(k, .2, .1, .05)) })
   arm(-w, .2, () => k.one(() => { for (const x of [.1, -.1]) k.at(x, .05, 0, () => A.brick(k, .1, .12, .1)) }))
 }
-/** Its hatches and what hangs on it. split: the loader has the large ring with two half lids (1944), else the small oval one. star: the size of the star on its sides, 0: none. */
-export function fittings76(k, { army, split = true, star = .42, mg = true } = {}) {
+/** Its hatches and what hangs on it. split: the loader has the large ring with two half lids (1944), else the small oval one. star: the size of the star on its sides, 0: none. vent: false for the very first ones, which had no fan at the back; mast: where the foot of the aerial sits. */
+export function fittings76(k, { army, split = true, star = .42, mg = true, vent = true, mast = -.8 } = {}) {
   k.at(-.88, 1.28, -.42, () => A.visionCupola(k, { r: .83 })); split ? k.at(.86, 1.25, -.38, () => A.splitHatch(k, { r: .82 }), [0, .12, -.04]) : k.at(.8, 1.31, -.4, () => A.ovalHatch(k, { w: .62, l: .94 }), [0, .5, -.08])
   // periscopes, the sight vane, the mouth of the smoke mortar at the left front
   k.at(.72, 1.2, .82, () => A.periscope(k, { s: 1.05 }), [.26, 0, -.1]); k.at(-.92, 1.19, .8, () => { k.plate(A.oblong(.46, .27, .12), .05, { b: .015 }); A.periscope(k, { s: 1.05, turning: false }) }, [.26, 0, .1]); k.at(-.5, 1.24, .74, () => A.brick(k, .05, .2, .2, { foot: true, m: 'frame' }))
@@ -218,15 +218,14 @@ export function fittings76(k, { army, split = true, star = .42, mg = true } = {}
   // eyes to lift it by: two on the front corners, two at the back
   k.mirror(() => { A.on(k, [sideAt(CAST76, box76, .92, 1.0), .92, 1.0], [.9, .2, .5], () => A.liftEye(k, .13), [0, .3, 1]); A.on(k, [sideAt(CAST76, box76, .92, -1.62) - .02, .92, -1.62], [1, .1, -.3], () => A.liftEye(k, .15), [0, .3, 1]) })
   // the armoured hood of the fan at the back, the foot of the aerial, the post of the machine gun
-  A.prism(k, [[-2.14, .42], [-2.44, .5], [-2.5, .62], [-2.5, .86], [-2.4, 1.0], [-2.14, 1.06]], { w: .56, b: .05 }); k.at(0, .48, -2.36, () => A.brick(k, .4, .05, .16, { m: 'ink' }))
-  k.at(0, .9, -2.5, () => gunSocket(k)); gunRests(k)
-  k.at(-.8, 1.22, -1.66, () => mastBase(k)); if (mg) k.at(.04, 1.3, -1.12, () => A.browning(k, { h: .58 }))
+  if (vent) { A.prism(k, [[-2.14, .42], [-2.44, .5], [-2.5, .62], [-2.5, .86], [-2.4, 1.0], [-2.14, 1.06]], { w: .56, b: .05 }); k.at(0, .48, -2.36, () => A.brick(k, .4, .05, .16, { m: 'ink' })); k.at(0, .9, -2.5, () => gunSocket(k)); gunRests(k) }
+  k.at(mast, 1.22, -1.66, () => mastBase(k)); if (mg) k.at(.04, 1.3, -1.12, () => A.browning(k, { h: .58 }))
   // the port in the left wall
   { const x = sideAt(CAST76, box76, .66, -.86); A.on(k, [x, .66, -.86], [1, .06, -.2], () => { k.plate(A.oblong(.54, .56, .1), .09, { b: .035 }); k.at(0, .08, 0, () => k.plate(A.oblong(.4, .42, .08), .06, { b: .025 })); k.at(0, .1, .27, () => A.brick(k, .4, .1, .08)) }) }
   if (star) for (const x of [1, -1]) A.wrapMark(k, army, star, (u, v) => [x * sideAt(CAST76, box76, .6 + v, .24 + u), .6 + v, .24 + u])
 }
-/** The 76 mm gun M1 in its square shield, the sight on the right and the machine gun on the left. brake: the two-chambered one of late 1944 on, else only the ring on its thread. steps: another barrel, [z, r]... up to the brake. round: its shield as photographs show it, a flat front with rolled edges. */
-export function gun76(k, { brake = false, tip = 5.62, steps, round = false } = {}) {
+/** The 76 mm gun M1 in its square shield, the sight on the right and the machine gun on the left. brake: the two-chambered one of late 1944 on, else only the ring on its thread. steps: another barrel, [z, r]... up to the brake. round: its shield as photographs show it, a flat front with rolled edges. bare: without the ring, for the first M1A1 guns. */
+export function gun76(k, { brake = false, tip = 5.62, steps, round = false, bare = false } = {}) {
   if (round) {
     A.on(k, [0, .06, .04], [0, 0, 1], () => k.plate(A.oblong(2.2, 1.08, .22), .1, { b: .03 })); const P = [[.1, -.49], [.3, -.48], [.4, -.41], [.45, -.26], [.45, .26], [.4, .41], [.3, .48], [.1, .49]]
     skin(k, [[1.05, .3, .84], [1.03, .72, .91], [.96, .92, .97], [.84, 1, 1], [-.84, 1, 1], [-.96, .92, .97], [-1.03, .72, .91], [-1.05, .3, .84]].map(([x, q, h]) => P.map(([z, y]) => [x, .06 + y * h, .1 + (z - .1) * q])), { soft: true })
@@ -234,7 +233,7 @@ export function gun76(k, { brake = false, tip = 5.62, steps, round = false } = {
   k.lathe([[.47, .38], [.42, .48], [.31, .6], [.27, .68], [.26, .86], [.2, .89]], { axis: 'z', n: 18, hi: [4] })
   const face = round ? .54 : .41; k.at(-.68, .24, face, () => { k.lathe([[.13, round ? -.04 : 0], [.12, .03], [.08, .035]], { axis: 'z', n: 12 }); k.lathe([[.085, .036], [0, .036]], { axis: 'z', n: 10, m: 'ink' }) }); k.at(.6, .1, face, () => { k.lathe([[.13, round ? -.04 : 0], [.11, .06], [.06, .07]], { axis: 'z', n: 12 }); k.lathe([[.045, .04], [.045, .24], [0, .24]], { axis: 'z', n: 7, m: 'frame' }) })
   k.mirror(() => { for (const y of [.42, -.3]) k.at(.9, y, round ? .5 : .4, () => k.lathe([[.05, 0], [0, .06]], { axis: 'z', n: 5 })); k.at(.7, .54, .3, () => A.liftEye(k, .1)) })
-  k.moving('recoil', [0, 0, .8], () => { const s = steps ?? [[.8, .165], [1.4, .16], [1.46, .15], [tip - 1.4, .122], [tip - .3, .108]]; if (brake) { A.barrel(k, s, { open: false }); tip = A.brake(k, tip - .3, .108, { R: .21, l: .74 }) } else A.barrel(k, [...s, [tip - .28, .13], [tip, .13]]) })
+  k.moving('recoil', [0, 0, .8], () => { const s = steps ?? [[.8, .165], [1.4, .16], [1.46, .15], [tip - 1.4, .122], [tip - .3, .108]]; if (brake) { A.barrel(k, s, { open: false }); tip = A.brake(k, tip - .3, .108, { R: .21, l: .74 }) } else A.barrel(k, bare ? [...s, [tip, .105]] : [...s, [tip - .28, .13], [tip, .13]]) })
   return { mouth: [[0, 0, tip]] }
 }
 // M4A3(76)W, 1944, on the narrow track: the hull of the late M4A3 with the tall square-faced turret whose bustle hangs far out over the engine, and a long, bare gun that reaches well past the nose.
@@ -268,11 +267,11 @@ const NOSE = [[3.9, 2.12], [4.28, 2.08], [4.62, 1.96], [4.86, 1.74], [4.98, 1.42
 /** The nose in one casting, with round ends. */
 export function castNose(k, P = NOSE, c = [4.1, 1.42]) { skin(k, [[1.37, .8], [1.35, .9], [1.27, .97], [1.12, 1], [-1.12, 1], [-1.27, .97], [-1.35, .9], [-1.37, .8]].map(([x, q]) => P.map(([z, y]) => [x, lerp(c[1], y, q), lerp(c[0], z, q)])), { soft: true }) }
 /** The nose of three castings, bolted together at two flanges, with the drum of the last gear at each end: the mark of most early Shermans. */
-export function boltedNose(k) {
-  skin(k, [1.02, -1.02].map(x => NOSE.map(([z, y]) => [x, y, z])), { soft: true }); const c = [4.1, 1.42], F = NOSE.map(([z, y]) => { const l = Math.hypot(z - c[0], y - c[1]); return [lerp(c[0], z, 1 + .075 / l), lerp(c[1], y, 1 + .075 / l)] })
+export function boltedNose(k, m = 'main') {
+  skin(k, [1.02, -1.02].map(x => NOSE.map(([z, y]) => [x, y, z])), { soft: true, m }); const c = [4.1, 1.42], F = NOSE.map(([z, y]) => { const l = Math.hypot(z - c[0], y - c[1]); return [lerp(c[0], z, 1 + .075 / l), lerp(c[1], y, 1 + .075 / l)] })
   k.mirror(() => {
-    k.at(0, 1.3, 4.36, () => k.lathe([[.6, .92], [.67, .98], [.67, 1.27], [.6, 1.36], [0, 1.38]], { axis: 'x', n: 20, soft: true }))
-    k.at(.52, 0, 0, () => { A.prism(k, F, { w: .12, b: 0 }); k.one(() => { for (let i = 1; i + 2 < F.length; i++) for (const t of [.5]) for (const s of [1, -1]) k.at(s * .06, lerp(F[i][1], F[i + 1][1], t) - (lerp(F[i][1], F[i + 1][1], t) - c[1]) * .06, lerp(F[i][0], F[i + 1][0], t) - (lerp(F[i][0], F[i + 1][0], t) - c[0]) * .06, () => k.lathe([[.045, 0], [0, s * .07]].sort((a, b) => a[1] - b[1]), { axis: 'x', n: 4 })) }) })
+    k.at(0, 1.3, 4.36, () => k.lathe([[.6, .92], [.67, .98], [.67, 1.27], [.6, 1.36], [0, 1.38]], { axis: 'x', n: 20, soft: true, m }))
+    k.at(.52, 0, 0, () => { A.prism(k, F, { w: .12, b: 0, m }); k.one(() => { for (let i = 1; i + 2 < F.length; i++) for (const t of [.5]) for (const s of [1, -1]) k.at(s * .06, lerp(F[i][1], F[i + 1][1], t) - (lerp(F[i][1], F[i + 1][1], t) - c[1]) * .06, lerp(F[i][0], F[i + 1][0], t) - (lerp(F[i][0], F[i + 1][0], t) - c[0]) * .06, () => k.lathe([[.045, 0], [0, s * .07]].sort((a, b) => a[1] - b[1]), { axis: 'x', n: 4 })) }) })
   })
 }
 /**
@@ -757,15 +756,17 @@ models['us-sherman-m4a2-76'] = { family: 'us-sherman', real: true, paint: OLIVE,
 
 /** The point of the smooth late nose x from its middle and v above the middle of its face, for signs on it. */
 export const onNose47 = (x, v) => { const N = NOSE47, L = []; let d = 0; for (let i = 1; i < N.length; i++) { const l = Math.hypot(N[i][0] - N[i - 1][0], N[i][1] - N[i - 1][1]); L.push([d, l, i]); d += l } const q = .98 - v, [a, l, i] = L.find(e => q <= e[0] + e[1]) ?? L[L.length - 1], t = (q - a) / l; return [x, lerp(N[i - 1][1], N[i][1], t), lerp(N[i - 1][0], N[i][0], t)] }
-/** A white star in a ring that is broken at its five points. at(u, v): the point of the wall u across and v above the middle; R: the outer half width; on: the id of the wall; ring: false for the star alone. */
-export function ringStar(k, R, at, { on, m = 'accent', ring = true } = {}) {
+/** A white star in a ring that is broken at its five points. at(u, v): the point of the wall u across and v above the middle; R: the outer half width; on: the id of the wall; ring: false for the star alone; gaps: where else the ring is broken, as angles from the top; tip, rim: how far the star and the inside of the ring reach. */
+export function ringStar(k, R, at, { on, m = 'accent', ring = true, gaps, tip = .74, rim = .76, star = true } = {}) {
   const P = (u, v) => { const e = .02, p = at(u, v), a = at(u + e, v).map((x, i) => x - p[i]), b = at(u, v + e).map((x, i) => x - p[i]), n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n); return [p.map((x, i) => x + n[i] / l * .035), n.map(x => x / l)] }
   const q = (...c) => { const [a, b, d, e] = c.map(([r, t]) => P(Math.sin(t) * r, Math.cos(t) * r)); const j = d[0].map((x, y) => x - a[0][y]), l = e[0].map((x, y) => x - b[0][y]), f = j.map((_, y) => j[(y + 1) % 3] * l[(y + 2) % 3] - j[(y + 2) % 3] * l[(y + 1) % 3]).reduce((t, x, y) => t + x * a[1][y], 0), o = f < 0 ? [e, d, b, a] : [a, b, d, e]; k.quad(...o.map(x => x[0]), o.map(x => x[1])) }, S = PI * 2 / 5
-  painted(k, on, () => k.one(() => { A.begin(k, m); for (let i = 0; i < 5; i++) {
+  painted(k, on, () => k.one(() => { A.begin(k, m); if (star) for (let i = 0; i < 5; i++) {
     // each point of the star in small pieces, so that it follows a round wall
-    const a = i * S, r = ring ? R * .74 : R; for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const f = (t, e) => { const x = [lerp(0, Math.sin(a) * r, t), lerp(0, Math.cos(a) * r, t)], b = a + s * S / 2, y = t < .309 ? [Math.sin(b) * r * .382 * t / .309, Math.cos(b) * r * .382 * t / .309] : [lerp(Math.sin(b) * r * .382, Math.sin(a) * r, (t - .309) / .691), lerp(Math.cos(b) * r * .382, Math.cos(a) * r, (t - .309) / .691)], p = e ? y : x; return [Math.hypot(...p), Math.atan2(p[0], p[1])] }, T = [0, .309, .54, .77, 1]; q(f(T[j], 0), f(T[j], 1), f(T[j + 1], 1), f(T[j + 1], 0)) }
-    if (ring) for (let j = 0; j < 5; j++) { const f = t => a + .07 + (S - .14) * t / 5; q([R * .76, f(j)], [R * .76, f(j + 1)], [R, f(j + 1)], [R, f(j)]) }
-  } }))
+    const a = i * S, r = ring ? R * tip : R; for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const f = (t, e) => { const x = [lerp(0, Math.sin(a) * r, t), lerp(0, Math.cos(a) * r, t)], b = a + s * S / 2, y = t < .309 ? [Math.sin(b) * r * .382 * t / .309, Math.cos(b) * r * .382 * t / .309] : [lerp(Math.sin(b) * r * .382, Math.sin(a) * r, (t - .309) / .691), lerp(Math.cos(b) * r * .382, Math.cos(a) * r, (t - .309) / .691)], p = e ? y : x; return [Math.hypot(...p), Math.atan2(p[0], p[1])] }, T = [0, .309, .54, .77, 1]; q(f(T[j], 0), f(T[j], 1), f(T[j + 1], 1), f(T[j + 1], 0)) }
+    if (ring && !gaps) for (let j = 0; j < 5; j++) { const f = t => a + .07 + (S - .14) * t / 5; q([R * rim, f(j)], [R * rim, f(j + 1)], [R, f(j + 1)], [R, f(j)]) }
+  }
+  if (gaps) gaps.forEach((a, i) => { const l = ((gaps[(i + 1) % gaps.length] - a) % (PI * 2) + PI * 2) % (PI * 2) || PI * 2, n = Math.ceil(l / .28), f = t => a + .045 + (l - .09) * t / n; for (let j = 0; j < n; j++) q([R * rim, f(j)], [R * rim, f(j + 1)], [R, f(j + 1)], [R, f(j)]) })
+  }))
 }
 // ---------------------------------------------------------------- level springs and the wide track (HVSS)
 /** One shoe of the 23 inch track of steel (T80): a pair of pads with a bent bar on each, connectors at both ends and the guide in the middle. */
@@ -931,3 +932,326 @@ models['us-sherman-105-dozer'] = { family: 'us-sherman', real: true, paint: OLIV
   rig.main = rig.add('main', g, k => gun105(k))
   return { tur }
 } }
+
+// ---------------------------------------------------------------- the M4A1: a hull cast in one piece
+/** How high the middle of the cast hull is at z: level from the front to the middle of the turret, then it falls to the back. */
+export const deckA1 = z => 3.3 - Math.max(0, -z) * .125
+/** The outline of the cast hull, one half from the middle of the front to the middle of the back: [[x, z] of its lower edge, [x, z] of its roof, how much of its slope is the plain one of the front, how much the one of the back]. */
+const castPlan = top => {
+  const P = []; for (const x of [0, .14, .28, .41, .53, .65, .77, .89, 1.01, 1.13, 1.25]) P.push([[x, 3.98], [x, top], 1, 0])
+  for (const [x, z, u, w, f] of [[1.37, 3.95, 1.27, top - .01, .97], [1.5, 3.84, 1.285, top - .08, .9], [1.65, 3.66, 1.29, top - .2, .8], [1.8, 3.43, 1.3, top - .34, .67], [1.94, 3.14, 1.3, top - .5, .52], [2.06, 2.8, 1.3, top - .68, .37], [2.15, 2.4, 1.3, top - .88, .22], [2.2, 1.95, 1.3, top - 1.1, .1]]) P.push([[x, z], [u, w], f, 0])
+  for (const z of [1.45, .9, .3, -.3, -.9, -1.5, -2.1, -2.7, -3.25, -3.7]) P.push([[2.21, z], [1.3, Math.min(top - 1.25, z)], 0, 0])
+  for (const [x, z, u, w, r] of [[2.21, -4.02, 1.3, -3.92, .1], [2.18, -4.24, 1.29, -4.06, .3], [2.1, -4.42, 1.27, -4.17, .55], [1.97, -4.54, 1.22, -4.25, .8], [1.8, -4.6, 1.14, -4.3, .95], [1.58, -4.62, 1.04, -4.32, 1], [1.36, -4.63, .95, -4.33, 1], [1.22, -4.63, .86, -4.34, 1], [1.1, -4.63, .76, -4.34, 1], [.95, -4.63, .64, -4.35, 1], [.5, -4.64, .34, -4.35, 1], [0, -4.64, 0, -4.35, 1]]) P.push([[x, z], [u, w], 0, r])
+  return P
+}
+/** The lower edge of the cast hull: in the middle of the back it is arched over the doors of the engine. */
+const castLip = ([x, z]) => (z > 3.3 ? 2.07 : z < -4.6 ? 2 + .27 * Math.max(0, Math.min(1, (1.42 - x) / .36)) ** .8 : 2.0 + Math.max(0, z - 1.5) * .038)
+const soften = (a, b, s) => (a + b + Math.sqrt((a - b) ** 2 + s * s)) / 2
+/** The swelling before a driver's hatch of the small kind: how high it is at x and z. */
+const hoodA1 = (x, z) => { const q = Math.max(0, Math.abs(x - .86) - .34), v = Math.max(0, z - 2.82); return 3.36 - .11 * (z - 1.75) - q * q * 15 - v * v * 9 }
+/**
+ * The upper hull of the M4A1, one casting with round shoulders. late: that of 1944 with its steeper front and the large hatches, else that of the autumn of 1942 on, with a long swelling before each of its small hatches. Returns its shape: at(x, z): how high it is there; put(k, x, z, fn, turn): fn on it, +Y out of it, +Z to the front; wall(s, y, z): the point of its side; cover(k, a, b, { m, sides }): a field of another colour on it, between two lines; id: of the casting.
+ */
+export function castHull(k, { late = false } = {}) {
+  const top = late ? 2.5 : 1.75, half = castPlan(top), N = 13, n = half.length, slope = late ? 1.16 : 1.226
+  const point = (i, j) => {
+    const [b, t, f, r] = half[i], q = j / (N - 1), a = q * PI / 2, y0 = castLip(b), e = lerp(lerp(3, 2.2, Math.max(0, Math.min(1, -b[1] / 3.6))), 2.3, r), front = Math.min(1, q * 1.02), cap = 1 - Math.max(0, 1 - front * slope), line = lerp(Math.min(front * slope, cap), (front * slope + 1 - Math.sqrt((front * slope - 1) ** 2 + .012)) / 2, Math.min(1, front * 2))
+    const h = lerp(1 - Math.cos(a) ** (2 / e), front, f), v = j === N - 1 ? 1 : j === 0 ? 0 : lerp(Math.sin(a) ** (2 / e), line, f), x = lerp(b[0], t[0], h), z = lerp(b[1], t[1], h); let y = y0 + (deckA1(z) - y0) * v
+    if (!late && f > .5 && j) y = Math.max(y, soften(y, hoodA1(x, z), .012) - .001)
+    return [x, y, z]
+  }
+  const G = half.map((_, i) => Array.from({ length: N }, (_, j) => point(i, j))), at2 = (i, j) => { const c = Math.max(0, Math.min(N - 1, j)); return i < 0 ? G[-i][c].map((v, q) => (q ? v : -v)) : i >= n ? G[2 * n - 2 - i][c].map((v, q) => (q ? v : -v)) : G[i][c] }
+  const nor = (i, j) => { const a = at2(i + 1, j), b = at2(i - 1, j), c = at2(i, j + 1), d = at2(i, j - 1), u = a.map((v, q) => v - b[q]), w = c.map((v, q) => v - d[q]), m = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...m) || 1; return m.map(v => v / l) }
+  const M = G.map((g, i) => g.map((_, j) => nor(i, j))); let id
+  k.one(() => {
+    A.begin(k); id = k.piece
+    const quad = (p, q) => { const f = (p[1][0] - p[0][0]) * (p[2][2] - p[0][2]) - (p[1][2] - p[0][2]) * (p[2][0] - p[0][0]); k.quad(...p, q); return f }
+    for (const s of [1, -1]) for (let i = 0; i + 1 < n; i++) for (let j = 0; j + 1 < N; j++) { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], o = s > 0 ? c : c.reverse(), g = A2 => o.map(([a, b]) => { const [x, y, z] = A2[a][b]; return [x * s, y, z] }); quad(g(G), g(M)) }
+    // the roof between its edges, the floor over the tracks
+    for (let i = 0; i + 1 < n; i++) { const a = G[i][N - 1], b = G[i + 1][N - 1], f = ([x, y, z], s) => [x * s, y, z]; if (Math.abs(a[2] - b[2]) > 1e-4) k.quad(f(a, 1), f(b, 1), f(b, -1), f(a, -1), [0, 1, 0]); const c = G[i][0], d = G[i + 1][0]; for (const s of [1, -1]) { const P = [f(c, s), f(d, s), [1.3 * s * Math.min(1, d[0]), d[1], Math.max(-4.5, Math.min(3.8, d[2]))], [1.3 * s * Math.min(1, c[0]), c[1], Math.max(-4.5, Math.min(3.8, c[2]))]]; k.quad(...(s > 0 ? P.reverse() : P), [0, -1, 0]) } }
+  })
+  // seen from above: the height at x and z, by going through the casting
+  const at = (x, z) => { x = Math.abs(x); let best; for (let i = 0; i + 1 < n; i++) for (let j = 0; j + 1 < N; j++) for (const T of [[G[i][j], G[i + 1][j], G[i + 1][j + 1]], [G[i][j], G[i + 1][j + 1], G[i][j + 1]]]) { const [a, b, c] = T, d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]); if (Math.abs(d) < 1e-9) continue; const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / d, v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / d; if (u >= -.001 && v >= -.001 && u + v <= 1.001) { const y = u * a[1] + v * b[1] + (1 - u - v) * c[1]; if (best === undefined || y > best) best = y } } return best ?? deckA1(z) }
+  const put = (k, x, z, fn, turn = 0, dy = 0) => { const e = .05, m = [at(x - e, z) - at(x + e, z), 2 * e, at(x, z - e) - at(x, z + e)]; A.on(k, [x, at(x, z) + .004 + dy, z], m, () => (turn ? k.at(0, 0, 0, fn, [0, turn, 0]) : fn()), [0, 0, 1]) }
+  const wall = (s, y, z) => { let i = n - 2; while (i > 0 && half[i][0][1] < z) i--; const row = q => { const g = G[q]; for (let j = 0; j + 1 < N; j++) if (y <= g[j + 1][1] || j === N - 2) return [0, 1, 2].map(c => lerp(g[j][c], g[j + 1][c], (y - g[j][1]) / ((g[j + 1][1] - g[j][1]) || 1))) }, a = row(i), b = row(i + 1), t = (z - a[2]) / ((b[2] - a[2]) || 1); return [s * lerp(a[0], b[0], t), y, z] }
+  // paint on the casting between two lines: a(v) is the z of its front edge, b(v) of its back edge, at the height v from the lower edge (0) to the roof (1); undefined: to the middle of the front or of the back
+  const cover = (k, a, b, { m = 'panel', sides = [1, -1] } = {}) => painted(k, id, () => k.one(() => {
+    A.begin(k, m); const row = (j, f, end) => { const z = f?.(j / (N - 1)); if (z === undefined) return end; for (let i = 0; i + 1 < n; i++) if (G[i + 1][j][2] <= z) return i + Math.max(0, Math.min(1, (G[i][j][2] - z) / ((G[i][j][2] - G[i + 1][j][2]) || 1))); return n - 1 }
+    const P = (i, j, s) => { const a = Math.min(n - 2, Math.floor(i)), b = Math.min(N - 2, Math.floor(j)), t = i - a, u = j - b, L = A2 => A2[a][b].map((v, q) => lerp(lerp(v, A2[a + 1][b][q], t), lerp(A2[a][b + 1][q], A2[a + 1][b + 1][q], t), u)), p = L(G), q = L(M); return [[(p[0] + q[0] * .016) * s, p[1] + q[1] * .016, p[2] + q[2] * .016], [q[0] * s, q[1], q[2]]] }
+    const clip = (Q, f) => { const o = []; Q.forEach((p, q) => { const r = Q[(q + 1) % Q.length], u = f(p), v = f(r); if (u >= 0) o.push(p); if (u * v < 0) o.push([lerp(p[0], r[0], u / (u - v)), lerp(p[1], r[1], u / (u - v))]) }); return o }
+    for (const s of sides) for (let j = 0; j + 1 < N; j++) {
+      const a0 = row(j, a, 0), a1 = row(j + 1, a, 0), b0 = row(j, b, n - 1), b1 = row(j + 1, b, n - 1)
+      for (let i = Math.floor(Math.min(a0, a1)); i < Math.max(b0, b1) && i + 1 < n; i++) {
+        let Q = clip([[i, 0], [i + 1, 0], [i + 1, 1], [i, 1]], ([x, y]) => x - lerp(a0, a1, y)); if (Q.length > 2) Q = clip(Q, ([x, y]) => lerp(b0, b1, y) - x); if (Q.length < 3) continue
+        const c = Q.map(([x, y]) => P(x, j + y, s)); if (s < 0) c.reverse(); for (let q = 1; q + 1 < c.length; q++) k.tri(c[0][0], c[q][0], c[q + 1][0], [c[0][1], c[q][1], c[q + 1][1]])
+      }
+    }
+  }))
+  return { at, put, wall, cover, id }
+}
+/** Where the front of a round turret is, at height y and x from its middle. */
+const frontAt = (rows, y, x) => { let a = .1, b = 1.8; for (let i = 0; i < 22; i++) { const c = (a + b) / 2; if (wallAt(rows, y, c) >= Math.abs(x)) a = c; else b = c } return a }
+/**
+ * The small shield of the first 75 mm turrets (M34), the part that stays: a cast plate bolted to the turret, with a swelling on each side of the gun; on the left the open slot of the machine gun. Draw it with the turret. at: the axis of the gun, [y, z]; rings: the hooks on top.
+ */
+export function shieldM34(k, { at: [y, z] = [.57, 1.3], cast = CAST75LOW, rings = true } = {}) {
+  const X = [-.8, -.74, -.55, -.28, 0, .28, .55, .74, .8], cut = [.36, .44, .47, .47, .47, .47, .47, .44, .36], top = [.36, .44, .47, .3, .25, .3, .47, .44, .36], on = (x, v, d) => [x, y - .04 + v, frontAt(cast, y - .04 + v, x) + d]
+  skin(k, X.map((x, i) => [[-cut[i], -.06], [-cut[i], .06], [-cut[i] * .4, .07], [top[i] * .4, .07], [top[i], .06], [top[i], -.06]].map(([v, d]) => on(x, v, d))), { soft: true })
+  k.one(() => { for (const [x, v] of [[-.72, .3], [-.73, 0], [-.72, -.3], [.72, .3], [.73, 0], [.72, -.3], [-.52, .41], [.52, .41], ...[-.52, -.27, 0, .27, .52].map(x => [x, -.41])]) k.at(...on(x, v, .055), () => k.lathe([[.036, 0], [.03, .022], [0, .026]], { axis: 'z', n: 6 })) })
+  k.mirror(() => k.at(0, y - .01, z + .09, () => k.lathe([[.44, .32], [.455, .36], [.45, .5], [.4, .62], [.28, .7], [.1, .735], [0, .74]], { axis: 'x', n: 20, soft: true })))
+  k.at(.58, y + .02, z + .525, () => A.brick(k, .11, .34, .04, { m: 'ink' })); if (rings) k.mirror(() => k.at(.44, y + .42, z + .2, () => A.liftEye(k, .1), [0, PI / 2, 0]))
+}
+/** The gun of such a turret with the part of the shield that moves: a narrow round casting with a square collar. mg: the machine gun beside it. */
+export function gunM34(k, { mg = true, tip = 3 } = {}) {
+  k.lathe([[.3, -.33], [.5, -.32], [.55, -.27], [.55, .27], [.5, .32], [.3, .33]], { axis: 'x', n: 26, soft: true })
+  A.on(k, [0, 0, .42], [0, 0, 1], () => k.plate(A.oblong(.5, .52, .14, 3), .42, { b: .05 })); k.lathe([[.21, .83], [.2, .9], [.17, .9]], { axis: 'z', n: 14 })
+  if (mg) k.at(.58, .03, 0, () => { k.lathe([[.05, .3], [.05, .88], [.03, .9], [.03, 1.0], [0, 1.0]], { axis: 'z', n: 8, m: 'frame' }); k.one(() => { for (let i = 0; i < 5; i++) for (const a of [.6, 2.2, 4.1]) k.at(Math.sin(a) * .05, Math.cos(a) * .05, .56 + i * .068, () => A.brick(k, .02, .02, .03, { m: 'ink' })) }) })
+  k.moving('recoil', [0, 0, .8], () => A.barrel(k, [[.6, .17], [1.3, .165], [1.35, .15], [tip, .122]]))
+  return { mouth: [[0, 0, tip]] }
+}
+/** What is on the turret with the low bustle and that small shield: the ring with two half lids, two periscopes, the fan, the port in the left wall, the tall blade to aim by, the pot of the aerial, the low hooks at the back. mg(k): what stands on the bracket before the ring. bare: the blade, the bracket and the pot are taken off. */
+export function fittingsLow(k, { mg, aerial = .9, bare = false } = {}) {
+  const C = CAST75LOW; k.at(-.78, 1.15, -.46, () => A.splitHatch(k, { r: .84 })); fitted(k, C, { lamp: false, eyes: false, loader: [.84, .42, -.3], gunner: [-.82, .66, .24, .26] })
+  if (!bare) k.at(-1.04, roofAt(C, 1.04, .3) - .05, .3, () => A.prism(k, [[-.1, 0], [.1, 0], [.05, .44], [-.05, .44]], { w: .05, b: 0, m: 'frame' })); k.at(-.02, 1.04, 1.0, () => A.liftEye(k, .13), [0, PI / 2, 0])
+  k.mirror(() => A.on(k, [wallAt(C, .3, -1.35) - .02, .3, -1.35], [1, 0, -.6], () => A.liftEye(k, .12), [0, 0, 1]))
+  // the pot of the aerial at the left end of the bustle
+  if (!bare) { const y = roofAt(C, .74, -1.3); k.at(.74, 0, -1.3, () => boss(k, y + .1, .2)); k.at(.74, y + .1, -1.3, () => { k.lathe([[.2, 0], [.2, .03], [.15, .03], [.15, -.02]], { n: 14, hi: [1] }); k.lathe([[.15, .0], [0, .0]], { n: 12, m: 'ink' }); k.lathe([[.1, 0], [.07, .1], [.1, .18], [.05, .34], [0, .35]], { n: 9, m: 'rubber' }); if (aerial) k.at(0, .32, 0, () => k.rod(.016, aerial, { axis: 'y', n: 4, m: 'frame' })) }, [-.25, 0, 0]) }
+  if (!bare) k.at(-.42, 1.2, .42, () => { A.brick(k, .2, .14, .26); k.lathe([[.08, 0], [.08, .2], [0, .2]], { n: 9 }); if (mg) k.at(0, .08, .02, () => mg(k)) })
+}
+/** The bow of such a hull. H: what castHull gives. m: what its mudguards are painted with. vision: the first hulls, with a slit to look through under a guard before each hatch, else a flat cover over a second periscope. */
+export function bowA1(k, H, { m = 'main', siren: loud = true, gun = true, guards = true, vision = false } = {}) {
+  k.at(0, 2.1, 4.06, () => { k.box(2.7, .09, .2, { b: .02, m }); flangeBolts(k) }, [.55, 0, 0])
+  k.mirror(s => {
+    k.at(.86, 0, 0, () => { A.prism(k, [[4.7, 1.22], [5.04, 1.1], [5.04, .96], [4.7, .86]], { w: .1, b: 0 }); k.at(0, 1.03, 4.97, () => A.shackle(k, { w: .2, l: .32, r: .055 }), [-1.35, 0, 0]) })
+    H.put(k, 1.36, 3.36, () => { guardLite(k, .46, .42, .5); k.at(0, .02, -.02, () => lampLite(k, .13, .1), [.6, 0, 0]) }); k.at(1.68, H.at(1.68, 3.22) - .03, 3.22, () => A.liftEye(k, .16), [0, PI / 2, 0])
+    // the small hatch with its periscope, the flat cover of the second periscope before it
+    k.at(.88, 3.27, 2.02, () => { ovalLite(k); k.at(0, .15, .16, () => A.periscope(k, { s: .95 })) }, [.11, .4, 0])
+    if (vision) k.at(.86, 0, 0, () => { A.prism(k, [[2.5, 3.3, .3], [2.86, 3.22, .27], [2.97, 3.02, .27], [2.92, 2.86, .3], [2.5, 2.9, .34]], { b: .03 }); A.prism(k, [[2.84, 3.27], [3.1, 3.17], [3.13, 3.08], [3.02, 3.06], [2.86, 3.18]], { w: .5, b: .02 }); k.at(0, 2.985, 2.985, () => A.brick(k, .4, .05, .03, { m: 'ink' })); A.prism(k, [[2.9, 2.94], [3.09, 2.9], [3.12, 2.8], [2.94, 2.78]], { w: .52, b: .02 }) })
+    else H.put(k, .86, 2.62, () => { k.plate(A.oblong(.46, .26, .05), .05, { b: .015 }); k.at(0, .05, -.1, () => A.brick(k, .36, .09, .05), [-.5, 0, 0]) })
+    // the mudguard: it starts where the hull turns in, and falls to the front; its outer corner is cut off
+    const y = 2.075; if (guards) {
+      k.at(0, y, 0, () => k.plate([[2.25, 1.95], [2.25, 4.0], [1.37, 4.0], [1.37, 3.86], [1.72, 3.5], [2.0, 2.9]].map(([x, z]) => [x, z]), .045, { m, b: .01 })); sheet(k, [[1.37, y + .045, 4.0], [2.25, y + .045, 4.0], [2.25, y + .018, 4.18], [1.98, y - .03, 4.5], [1.37, y - .03, 4.5]], .045, { m }); k.at(1.84, y + .07, 3.98, () => A.brick(k, .78, .05, .05, { m }), [0, -.28, 0])
+      k.at(1.36, 1.88, 4.1, () => A.brick(k, .05, .36, .66, { m }))
+    }
+    if (s > 0 && loud) k.at(1.88, y + .04, 3.72, () => siren(k))
+  })
+  // the fan of the fighting room, on the right only
+  k.at(-1.56, H.at(-1.56, 2.5) - .01, 2.5, () => k.lathe([[.31, -.16], [.3, .03], [.27, .04], [.3, .05], [.3, .1], [.24, .15], [0, .17]], { n: 18, hi: [4] }), [.3, 0, .2])
+  if (gun) H.put(k, -.84, 3.5, () => A.ballMount(k, { r: .265, gun: .66, lean: .93 }))
+}
+/** The engine deck and what lies on its shoulders. tools, cable: false leaves them out. late: that of 1944, with a round cap more. */
+export function deckA1fit(k, H, { tools = true, cable = true, late = false } = {}) {
+  const D = (x, z, fn, turn) => H.put(k, x, z, fn, turn), Y = (x, z, d = 0) => [x, H.at(x, z) + d, z]
+  // the armoured edge round the opening for the air, its sides run out under the turret; inside it the lid on two hinges
+  const wall = (x0, z0, x1, z1) => { const l = Math.hypot(x1 - x0, z1 - z0), y = (deckA1(z0) + deckA1(z1)) / 2; k.at((x0 + x1) / 2, y + .07, (z0 + z1) / 2, () => k.box(.07, .25, l + .06, { b: .015 }), [(deckA1(z0) - deckA1(z1)) / l * (z1 > z0 ? 1 : -1), Math.atan2(x1 - x0, z1 - z0), 0]) }
+  wall(-1.05, -2.62, 1.05, -2.62); wall(1.04, -2.61, 1.34, -1.7); wall(-1.04, -2.61, -1.34, -1.7)
+  D(0, -2.12, () => k.plate(rect(2.1, .9), .02, { m: 'ink', b: 0 })); D(0, -2.14, () => { k.plate(A.oblong(1.66, .8, .05), .1, { b: .02 }); k.one(() => { for (const x of [-.55, .55]) k.at(x, .1, -.4, () => A.brick(k, .2, .07, .16)) }) })
+  // the plate over the engine, hinged at its front edge, and the strip behind it
+  D(0, -3.18, () => { k.plate(rect(2.54, .9, .04), .045, { b: .015 }); k.one(() => { for (const x of [-.65, .65]) { k.at(x, .05, .44, () => A.brick(k, .26, .08, .2)) } for (const x of [-1.14, 1.14]) for (const z of [-.36, .36]) k.at(x, .045, z, () => k.lathe([[.035, 0], [0, .02]], { n: 6 })) }); k.mirror(() => k.at(.95, .045, -.25, () => A.handle(k, .24, .08), [0, PI / 2, 0])) })
+  D(0, -3.83, () => { k.plate(rect(2.54, .36, .04), .04, { b: .015 }); k.one(() => { for (let i = 0; i < 7; i++) k.at((i - 3) * .38, .04, -.12, () => k.lathe([[.032, 0], [0, .02]], { n: 6 })) }); if (late) k.at(.85, .03, .0, () => domeCap(k, .15)) })
+  const lid = () => { k.lathe([[.17, 0], [.17, .06], [.14, .08], [0, .09]], { n: 12, hi: [1] }); k.one(() => { for (const z of [-.13, .13]) k.at(0, .07, z, () => A.brick(k, .34, .08, .09)) }) }
+  k.mirror(() => { D(1.19, -2.52, lid); D(1.52, -2.3, lid); k.at(1.62, H.at(1.62, -3.56) - .02, -3.56, () => A.liftEye(k, .16), [0, PI / 2, 0]); D(1.66, -3.98, () => { k.plate(oval(.22, .33, 16), .03, { b: .01 }); k.at(0, .02, .03, () => k.lathe([[.27, 0], [.25, .12], [.16, .2], [0, .22]], { n: 14, soft: true })) }); D(1.86, -4.22, () => tailLamp(k)) })
+  k.at(-1.5, H.at(-1.5, -1.5) - .01, -1.5, () => capLite(k, .26, .15), [-.06, 0, .12])
+  if (tools) { D(-1.42, -3.1, () => A.tool(k, 'shovel', .82), PI); D(-1.66, -2.9, () => A.tool(k, 'axe', .72), PI); D(-1.88, -2.75, () => A.tool(k, 'bar', .8)) }
+  // the towing cable: its eye lies on the nose, from there between lamp and hatch along the foot of the turret to the back corner
+  if (cable) A.cable(k, [[.72, 1.2, 5.04], [.74, 1.62, 4.96], [.82, 2.04, 4.56], [.92, 2.26, 4.06], Y(1.06, 3.5, .05), Y(1.36, 2.8, .06), Y(1.72, 2.0, .06), Y(1.86, 1.1, .06), Y(1.9, .2, .06), Y(1.9, -.9, .06), Y(1.78, -2.0, .06), Y(1.5, -3.0, .08), Y(1.2, -3.7, .07), Y(1.0, -4.15, .07)], { r: .042, step: 2 })
+}
+/** The back: under the arched edge of the casting two doors on a strap between the air cleaners, the flat ends of the exhaust pipes; the crank on the casting itself; short mudguards. */
+export function backA1(k, { crank = true, guards = true } = {}) {
+  A.prism(k, [[-3.6, 2.3], [-3.6, .8], [-3.9, .8], [-4.22, 1.1], [-4.22, 2.3]], { w: 2.72, b: 0 })
+  k.at(0, 1.6, -4.24, () => { k.mirror(() => { k.at(.37, 0, -.02, () => A.brick(k, .7, 1.02, .05)); k.one(() => { for (const y of [-.3, .22]) k.at(.72, y, -.05, () => A.brick(k, .2, .16, .09)) }); k.at(.12, .18, -.07, () => A.brick(k, .05, .2, .06)) }); k.at(0, 0, -.05, () => A.brick(k, .11, 1.0, .05)) })
+  k.mirror(() => {
+    k.at(.26, 2.19, -4.42, () => { A.brick(k, .36, .1, .5, { m: 'frame' }); k.at(0, 0, -.255, () => A.brick(k, .3, .055, .02, { m: 'ink' })) })
+    k.at(1.06, 0, -4.4, () => { k.lathe([[0, 1.62], [.06, 1.64], [.08, 1.72], [.2, 1.78], [.23, 1.84], [.23, 2.3]], { n: 14, hi: [3] }); k.at(-.0, 1.99, -.235, () => A.brick(k, .36, .05, .03, { m: 'frame' })) })
+    A.on(k, [.82, 1.02, -4.1], [0, -.35, -1], () => { A.brick(k, .22, .16, .2, { foot: true }); k.at(0, .14, 0, () => A.shackle(k, { w: .2, l: .32 })) })
+    if (guards) for (const [a, b] of [[[2.01, -4.5], [1.98, -4.74]], [[1.98, -4.74], [1.8, -4.96]]]) sheet(k, [[1.34, ...a], [2.25, ...a], [2.25, ...b], [1.34, ...b]], .045); k.at(1.8, 2.02, -4.6, () => A.brick(k, .84, .05, .06))
+  })
+  if (crank) { k.one(() => { A.begin(k, 'main'); k.tube([[-.66, 2.66, -4.6], [.5, 2.66, -4.64]], .035, { n: 5, step: 1 }); k.tube([[.5, 2.68, -4.66], [.52, 2.32, -4.7], [.94, 2.32, -4.7]], .04, { n: 5, step: 1 }) }); k.at(.23, 2.38, -4.68, () => { A.brick(k, .05, .2, .08); k.lathe([[.06, -.03], [.11, -.03], [.11, .03], [.06, .03], [.06, -.03]], { axis: 'z', n: 10 }) }) } k.at(-1.45, 2.42, -4.64, () => A.brick(k, .14, .1, .08))
+}
+/** The ring for the turret, the floor and the lower sides of the cast hull. */
+export const tubA1 = k => { A.prism(k, [[4.0, 2.1], [4.0, .76], [-3.7, .8], [-3.9, 2.1]], { w: 2.72, b: 0 }); k.lathe([[1.93, 3.12], [1.88, 3.3], [1.83, 3.33], [1.78, 3.33], [1.76, 3.28]], { n: 36, soft: true }) }
+/** Letters that the numbers do not have, as strokes for wrapFigures. */
+export const LETTERS = { E: [[[.95, .97], [.08, .97], [.08, .03], [.95, .03]], [[.08, .51], [.76, .51]]], T: [[[.02, .97], [.98, .97]], [[.5, .97], [.5, .02]]], N: [[[.06, .02], [.06, .97], [.94, .03], [.94, .98]]], I: [[[.5, .98], [.5, .02]]], Y: [[[.03, .98], [.5, .48], [.5, .02]], [[.5, .48], [.97, .98]]], W: [[[.02, .98], [.26, .03], [.5, .8], [.74, .03], [.98, .98]]], '-': [[[.15, .48], [.85, .48]]], M: [[[.04, .02], [.06, .97], [.5, .3], [.94, .97], [.96, .02]]] }
+
+/** What the crew of a tank in Italy and Sicily laid on the engine deck: a dark roll across, two lighter ones and a large bag. */
+const deckLoad = (k, H) => {
+  k.at(.3, deckA1(-2.9) + .05, -2.96, () => A.bedroll(k, 1.35, .2, 'frame'), [0, .08, 0]); k.at(.52, deckA1(-3.4) + .03, -3.36, () => A.bedroll(k, .9, .16), [0, .06, 0])
+  k.at(-.5, deckA1(-3.5) + .03, -3.5, () => { k.loft([[.44, .62, 0], [.5, .7, .1], [.5, .7, .3], [.42, .6, .42], [.2, .34, .46]].map(([w, l, y]) => ({ y, p: A.oblong(l * 1.3, w * 1.3, w * .5, 3) })), { m: 'trim' }); k.one(() => { for (const x of [-.22, .22]) k.at(x, .22, 0, () => A.brick(k, .06, .48, .67, { m: 'frame' })) }) }, [0, -.15, 0])
+  // a sheet folded flat on the left shoulder, held by two straps
+  const F = (x, z, d) => [x, H.at(x, z) + d, z]; skin(k, [-1.55, -1.75, -2.3, -2.85, -3.1, -3.25].map((z, i) => { const q = [.3, .9, 1, 1, .9, .3][i]; return [F(1.5, z, .0), F(1.54, z, .1 * q), F(1.68, z, .15 * q), F(1.86, z, .15 * q), F(1.98, z, .11 * q), F(2.04, z, .0)] }), { soft: true, m: 'trim' })
+  for (const z of [-2.05, -2.75]) k.tube([F(1.48, z, .02), F(1.6, z, .17), F(1.82, z, .19), F(1.98, z, .15), F(2.07, z, .0)], .026, { n: 4, step: 1, m: 'frame' })
+}
+/** The gear with open spoked wheels and the toothed ring bolted on the sprocket. early: bogies with the roller on top, as the first M4A1 had them, else behind the bracket; disc: a closed idler. */
+export const openGear = (rig, { face = 'chevron', early = true, disc = false } = {}) => {
+  const c = [2.71, .285, -2.15], at = c.flatMap(q => [q + .725, q - .725]), r = .432, y = .59
+  return A.gear(rig, {
+    half: 1.79, w: .715, pitch: .259, in: .055, link: A.blockLink({ face }), sag: .014,
+    road: [{ at, y, r, look: k => { lathX(k, [[r - .1, -.19], [r - .01, -.19], [r, .16], [r - .03, .19], [r - .1, .19]], { m: 'rubber', n: 17 }); A.spoked(k, r - .09, { x: [-.17, .17], rim: .06, spokes: 5, arm: .1, hub: .3, bolts: 0, dome: .03 }) } }],
+    sprocket: { at: [4.27, 1.34], r: .5, look: k => plainSprocket(k, .26, { holes: true }) },
+    idler: { at: [-4.13, 1.3], r: .47, look: k => { if (!disc) return A.spoked(k, .47, { x: [-.16, .16], rim: .08, spokes: 6, arm: .08, hub: .34, bolts: 0, dome: .1, back: false }); lathX(k, [[.42, -.17], [.47, -.17], [.47, .17], [.45, .18], [.41, .18], [.38, .12], [.17, .06], [.16, .14], [.12, .18], [0, .19]], { n: 20, hi: [3, 7] }); lathX(k, [[0, -.16], [.43, -.16]], { n: 12 }) } },
+    rollers: { at: c.map(q => [q - (early ? 0 : .76), 1.56]), r: .18, look: k => lathX(k, [[0, -.18], [.18, -.18], [.18, .18], [.13, .18], [.11, .12], [.06, .12], [.05, .2], [0, .2]], { n: 12, hi: [1] }) },
+    still: k => { for (const q of c) k.at(0, y, q, () => A.springBogie(k, { early })); k.at(-.36, 1.3, -4.13, () => { k.rod(.12, .3, { axis: 'x', m: 'main', n: 8 }); k.at(-.02, .1, .2, () => A.brick(k, .2, .5, .7)) }) },
+  })
+}
+/** The sheet-metal shields that British workshops and the factories hung along the tracks: a low strip on each side, a box with a slanting front over each sprocket. */
+export function sandShields(k, { m = 'main', front = m } = {}) {
+  k.mirror(() => {
+    sheet(k, [[2.3, 2.09, 3.5], [2.3, 2.03, -4.55], [2.3, 1.68, -4.5], [2.3, 1.72, 3.5]], .04, { m }); k.one(() => { for (let i = 0; i < 9; i++) k.at(2.325, 2.0 + i * .006, -4.2 + i * .92, () => lathX(k, [[.028, 0], [0, .02]], { n: 5 })) })
+    sheet(k, [[1.37, 2.15, 3.96], [2.3, 2.15, 3.96], [2.3, 2.15, 4.3], [1.37, 2.15, 4.3]], .045, { m: front }); sheet(k, [[1.37, 2.15, 4.3], [2.3, 2.15, 4.3], [2.3, 1.76, 5.04], [1.37, 1.76, 5.04]], .045, { m: front }); sheet(k, [[2.3, 2.15, 3.5], [2.3, 2.15, 4.3], [2.3, 1.76, 5.04], [2.3, 1.66, 3.5]], .04, { m: front }); sheet(k, [[1.38, 2.15, 4.3], [1.38, 1.76, 5.04], [1.38, 1.7, 4.3]], .04, { m: front })
+  })
+}
+// M4A1 (75 mm) "Eternity" of E Company, 67th Armored Regiment, on the beach of Sicily, July 1943, built by Lima in September 1942: the hull cast in one piece with round shoulders and a long swelling before each small hatch, a bolted nose of three castings, open spoked wheels with the roller on top of each bogie, the small gun shield, a white ring star on the turret and dusty yellow fields over the olive. In British hands it is T145063 of the 9th Lancers before El Alamein, October 1942: sand with dark patches, and sand shields.
+models['us-sherman-m4a1-75'] = { family: 'us-sherman', real: true, paint: { ...OLIVE, panel: '#96895f' }, paints: { uk: { main: '#b39e6c', frame: '#6d6144', panel: '#58553a', trim: '#8a7a50' } }, build(rig, u) {
+  const us = u.army !== 'uk', light = us ? 'panel' : 'main', C = CAST75LOW
+  openGear(rig, { face: us ? 'chevron' : 'flat' })
+  rig.add('body', null, k => {
+    boltedNose(k, light); const H = castHull(k); tubA1(k); bowA1(k, H, { m: light, guards: us, siren: us }); deckA1fit(k, H); backA1(k, { guards: us }); deckLoad(k, H)
+    if (us) {
+      const s = (v, l) => Math.sin(Math.min(1, v / l) * PI / 2)
+      H.cover(k, undefined, v => 2.05 - 1.95 * s(v, .5) + Math.max(0, v - .5) * 2.1, { sides: [1] }); H.cover(k, undefined, v => 1.7 - 1.3 * s(v, .7) + Math.max(0, v - .7) * 3, { sides: [-1] })
+      H.cover(k, v => -.5 - 2.6 * v - Math.max(0, v - .5) * 9, undefined, { sides: [1] }); H.cover(k, v => -1.3 - 1.4 * v - Math.max(0, v - .6) * 9, undefined, { sides: [-1] })
+      wrapFigures(k, 'ETERNITY', .15, (a, b) => H.wall(1, 2.36 + b - a * .02, .36 - a), { wide: .1, w: .024, gap: .028, on: H.id, hand: LETTERS }); wrapFigures(k, 'T', .11, (a, b) => H.wall(1, 2.2 + b, .36 - a), { wide: .09, w: .024, on: H.id, hand: LETTERS })
+      wrapFigures(k, 'W-3067858', .17, (a, b) => H.wall(1, 2.42 + b, -2.55 - a), { wide: .1, w: .026, gap: .035, on: H.id, hand: LETTERS, m: 'main' })
+    } else {
+      // dark patches: along the shoulder and down to the edge on the left, across the right side
+      H.cover(k, v => (v < .36 ? -1.1 : v < .8 ? 2.5 - (v - .36) * 2 : -.4), v => (v < .8 ? -1.9 : -.4), { sides: [1] }); H.cover(k, v => 1.4 - v * 2.2, v => -.2 - v * 2.6, { sides: [-1] }); H.cover(k, v => (v > .7 ? 2.3 : 3.1 - v), v => 2.3, { sides: [-1] })
+      sandShields(k, { front: 'panel' }); wrapFigures(k, 'T145063', .2, (a, b) => H.wall(1, 2.5 + b, -2.9 - a), { wide: .12, w: .03, gap: .04, on: H.id, hand: LETTERS, m: 'ink' })
+    }
+  })
+  const tur = rig.node(null, [0, 3.27, 0]), g = rig.node(tur, [0, .57, 1.3])
+  rig.add('turret', tur, k => {
+    turretLow(k); const on = k.piece; shieldM34(k); fittingsLow(k, { mg: k => A.browning(k, { h: .34, tip: .95 }) })
+    const G = [0, PI / 2, PI, PI * 1.42], wall = (y, z) => (a, b) => [wallAt(C, y + b, z - a), y + b, z - a]
+    if (us) { ringStar(k, .42, wall(.56, .16), { on, gaps: G, tip: .64, rim: .7 }); ringStar(k, .46, (a, b) => [.66 - a, roofAt(C, .66 - a, -.44 + b), -.44 + b], { on, gaps: G, tip: .64, rim: .74 }) } else {
+      painted(k, on, () => A.shell(k, [[.52, 1.325, 1.725, -.073, .99, -1.8], ...C.filter(r => r[0] > .55)].map(r => A.slice(egg(r.map((v, i) => (i === 0 ? v + (r[0] > 1 ? .012 : 0) : i === 3 ? v : v + Math.sign(v) * .014))), r[0] + (r[0] > 1 ? .012 : 0))), { soft: true, m: 'panel' }))
+      ringStar(k, .22, wall(.64, -1.36), { on, gaps: [0], rim: .8, star: false })
+    }
+  })
+  rig.main = rig.add('main', g, k => gunM34(k))
+  return { tur }
+} }
+/** The bow of the cast hull of 1944, with the large hatches, the folded travel lock and the nose in one piece. H: castHull(k, { late: true }). */
+export function bowA1late(k, H, { shields = false } = {}) {
+  castNose(k, NOSE47, [3.95, 1.45]); k.at(0, 2.1, 4.07, () => { k.box(2.7, .09, .2, { b: .02 }); flangeBolts(k) }, [.5, 0, 0])
+  k.mirror(s => {
+    A.on(k, [.86, 1.0, 4.58], [0, -.35, 1], () => { k.at(0, .05, .02, () => A.brick(k, .3, .14, .2)); k.at(0, .1, 0, () => A.shackle(k, { w: .22, l: .32 })) }); k.at(1.16, 1.06, 4.64, () => A.brick(k, .3, .035, .14))
+    H.put(k, 1.4, 3.42, () => { A.lampGuard(k, .46, .44, .46); k.at(0, .02, -.03, () => lampLite(k, .14, .1), [.72, 0, 0]) }); k.at(1.66, H.at(1.66, 3.06) - .03, 3.06, () => A.liftEye(k, .16), [0, PI / 2, 0])
+    // the large hatch, hinged at its outer side, with its periscope and the holder of another one before it
+    k.at(1.0, 3.3, 2.12, () => { k.plate(A.oblong(1.04, .96, .4, 3), .07, { b: .03 }); k.at(0, .06, 0, () => { k.plate(A.oblong(.88, .8, .34, 3), .07, { b: .03 }); k.at(0, .06, .08, () => A.periscope(k, { s: 1 }), [0, -.5, 0]); k.at(-.1, .06, -.24, () => A.handle(k)) }); k.at(.55, .09, -.05, () => A.brick(k, .16, .14, .34)) }, [.03, .1, -.03])
+    k.at(.76, 3.27, 2.72, () => { k.plate(A.oblong(.52, .26, .06), .07, { b: .02 }); k.at(0, .05, .01, () => A.brick(k, .36, .07, .1, { m: 'ink' })) }, [.2, 0, 0])
+  })
+  if (!shields) k.mirror(() => { k.at(0, 2.06, 0, () => k.plate([[2.25, 1.95], [2.25, 4.06], [1.37, 4.06], [1.37, 3.86], [1.72, 3.5], [2.0, 2.9]], .04, { b: .01 })); k.at(1.84, 2.11, 3.84, () => A.brick(k, .78, .04, .05), [0, -.35, 0]) })
+  H.put(k, .8, 3.56, () => { A.lampGuard(k, .36, .4, .42); k.at(0, .0, 0, () => siren(k), [.8, 0, 0]) })
+  k.at(0, 3.3, 1.86, () => airInlet(k, false)); k.at(-1.74, H.at(-1.74, 1.62) - .09, 1.62, () => k.lathe([[.31, -.1], [.3, .05], [.27, .06], [.3, .07], [.3, .11], [.24, .15], [0, .17]], { n: 18, hi: [4] }), [.03, 0, .3])
+  H.put(k, -.85, 3.42, () => A.ballMount(k, { r: .27, gun: .62, lean: .78 })); H.put(k, -.02, 3.56, () => tallLock(k), PI)
+}
+/** Its engine deck: the open coaming, one plate on two hinges with the cap for the oil in a broken ring, narrow scoops at the corners, and the tools as its manual shows them. */
+export function deckA1late(k, H, { tools = true, cable = true } = {}) {
+  const D = (x, z, fn, turn) => H.put(k, x, z, fn, turn), Y = (x, z, d = 0) => [x, H.at(x, z) + d, z]
+  const wall = (x0, z0, x1, z1) => { const l = Math.hypot(x1 - x0, z1 - z0), y = (deckA1(z0) + deckA1(z1)) / 2; k.at((x0 + x1) / 2, y + .07, (z0 + z1) / 2, () => k.box(.07, .25, l + .06, { b: .015 }), [(deckA1(z0) - deckA1(z1)) / l * (z1 > z0 ? 1 : -1), Math.atan2(x1 - x0, z1 - z0), 0]) }
+  wall(-1.0, -2.84, .8, -2.84); wall(.8, -2.84, 1.12, -2.5); wall(1.12, -2.5, 1.34, -1.8); wall(-1.0, -2.84, -1.34, -1.8); D(0, -2.3, () => k.plate(rect(2.0, 1.0), .02, { m: 'ink', b: 0 })); D(0, -2.3, () => { k.plate(A.oblong(1.56, .84, .05), .1, { b: .02 }); k.one(() => { for (const x of [-.55, .55]) k.at(x, .1, -.42, () => A.brick(k, .2, .07, .16)) }) })
+  D(0, -3.58, () => { k.plate(rect(2.66, 1.08, .04), .045, { b: .015 }); k.one(() => { for (const x of [-.72, .72]) k.at(x, .05, .54, () => A.brick(k, .24, .08, .22)) }); k.at(-1.1, .045, -.34, () => A.handle(k, .24, .08)); k.at(.5, .045, .3, () => A.handle(k, .24, .08)); k.at(.98, .03, .18, () => { A.arc(k, [.27, .32], [0, .12], [.5, 5.6], { axis: 'y', n: 12 }); k.lathe([[.17, 0], [.17, .05], [.13, .08], [0, .09]], { n: 12, hi: [1] }); k.at(0, .09, 0, () => A.brick(k, .3, .06, .1)) }, [0, .8, 0]) })
+  k.mirror(s => {
+    D(1.58, -2.16, () => guardedCap(k, s)); k.at(1.62, H.at(1.62, -3.72) - .02, -3.72, () => A.liftEye(k, .15), [0, PI / 2, 0]); D(1.68, -4.2, () => { k.loft([{ y: 0, p: A.oblong(.24, .5, .11) }, { y: .1, p: A.oblong(.22, .44, .1) }, { y: .16, p: A.oblong(.1, .28, .05), hi: true }], {}) }); D(1.92, -4.3, () => tailLamp(k))
+  })
+  if (tools) { D(-1.96, -2.85, () => A.tool(k, 'bar', .95)); D(-1.62, -3.0, () => A.tool(k, 'axe', .72), PI); D(-1.8, -3.15, () => A.tool(k, 'pick', .6)); D(1.94, -2.7, () => A.tool(k, 'shovel', .8), PI); D(-.55, -4.32, () => A.tool(k, 'sledge', .8), PI / 2); D(.3, -4.22, () => A.tool(k, 'wrench', 1.2), PI / 2) }
+  if (cable) A.cable(k, [[.72, 1.3, 4.9], [.76, 1.68, 4.82], [.86, 2.0, 4.5], [.96, 2.24, 4.06], Y(1.08, 3.5, .05), Y(1.34, 2.9, .06), Y(1.7, 2.0, .06), Y(1.86, 1.1, .06), Y(1.9, .2, .06), Y(1.9, -.9, .06), Y(1.86, -1.9, .06), Y(1.6, -3.0, .07), Y(1.48, -3.5, .07), Y(1.42, -4.0, .07)], { r: .042, step: 2 })
+}
+/** Its back: a plain deflector of slats under the arched edge, two doors below it, the folded rack for rolls and a holder for cleats at each corner. */
+export function backA1late(k, { rack = true } = {}) {
+  A.prism(k, [[-3.6, 2.3], [-3.6, .8], [-3.9, .8], [-4.22, 1.1], [-4.22, 2.3]], { w: 2.72, b: 0 })
+  // nine slats between two cheeks
+  k.at(0, 0, 0, () => { A.prism(k, [[-4.3, 2.2], [-4.56, 2.2], [-4.76, 1.5], [-4.3, 1.4]], { w: 1.66, b: 0, m: 'ink' }); k.one(() => { for (let i = 0; i < 9; i++) { const t = (i + .5) / 9; k.at(0, lerp(2.18, 1.5, t), lerp(-4.58, -4.79, t), () => A.brick(k, 1.68, .026, .12), [.55, 0, 0]) } }); k.mirror(() => k.at(.85, 0, 0, () => A.prism(k, [[-4.24, 2.25], [-4.64, 2.25], [-4.84, 1.5], [-4.78, 1.42], [-4.24, 1.36]], { w: .04, b: 0 }))) })
+  k.mirror(() => {
+    k.at(.37, 1.24, -4.24, () => A.brick(k, .7, .34, .05)); k.at(1.08, 0, -4.4, () => { k.lathe([[0, 1.62], [.06, 1.64], [.08, 1.72], [.2, 1.78], [.23, 1.84], [.23, 2.3]], { n: 14, hi: [3] }); k.at(0, 1.99, -.235, () => A.brick(k, .36, .05, .03, { m: 'frame' })) })
+    A.on(k, [.86, 1.0, -4.1], [0, -.35, -1], () => { A.brick(k, .24, .16, .2, { foot: true }); k.at(0, .14, 0, () => A.shackle(k, { w: .2, l: .32 })) })
+    k.at(1.8, 2.02, -4.64, () => A.brick(k, .84, .05, .08)); if (rack) k.at(1.78, 2.42, -4.62, () => k.at(0, 0, 0, () => trackHolder(k, { w: .6, h: .6 }), [-PI / 2, 0, 0]))
+  })
+  A.on(k, [0, 1.0, -4.1], [0, -.35, -1], () => { A.brick(k, .3, .16, .26, { foot: true }); k.tube([[0, .12, .06], [0, .3, .06], [0, .34, -.04], [0, .26, -.12]], .05, { n: 6, step: 2 }) })
+  if (rack) k.at(0, 2.58, -4.62, () => rollRack(k, { w: 2.2, h: .34 }), [-PI / 2, 0, 0])
+}
+// M4A1 (76 mm) "Duke", number 13 of D Company, 66th Armored Regiment, Normandy, end of July 1944, built by the Pressed Steel Car Company in February 1944: the round cast hull of 1944 with two large hatches and a nose in one piece, the tall turret of the first kind without a fan at its back, a long gun without a brake, black blotches over the olive, and a rolled sheet, nets and a crate piled on the engine.
+models['us-sherman-m4a1-76'] = { family: 'us-sherman', real: true, paint: { ...OLIVE, panel: '#47483a' }, build(rig, u) {
+  openGear(rig, { early: false, disc: true })
+  rig.add('body', null, k => {
+    const H = castHull(k, { late: true }); tubA1(k); bowA1late(k, H); deckA1late(k, H); backA1late(k, { rack: false })
+    const w = (a, b) => v => a + b * Math.sin(v * 7)
+    H.cover(k, v => (v < .62 ? w(2.5, .25)(v) : 1), v => (v < .62 ? w(1.3, -.3)(v) : 1)); H.cover(k, v => (v > .2 && v < .8 ? w(-.1, .3)(v) : -.7), v => (v > .2 && v < .8 ? w(-1.3, -.25)(v) : -.7)); H.cover(k, v => (v < .5 ? w(-3.2, .2)(v) : -3.9), v => (v < .5 ? w(-4.2, .1)(v) : -3.9))
+    const out = ([x, y, z]) => [x * 1.006, y, z]
+    wrapFigures(k, 'USA 3070582', .2, (a, b) => out(H.wall(-1, 2.34 + b, -2.75 + a)), { wide: .1, w: .028, gap: .034, on: H.id })
+    smallPrint(k, H.id, [[[-.07, .07]], [[-.07, .07]], [[-.07, .07]]], (a, b) => H.wall(-1, 2.5 + b, -.75 + a), { h: .04, gap: .07 })
+    const back = (x, y) => (a, b) => [x - a, y + b, -4.655], own = { ...LETTERS, D: [[[.1, .02], [.1, .98], [.55, .98], [.95, .7], [.95, .3], [.55, .02], [.1, .02]]], '^': [[[.04, .02], [.5, .96], [.96, .02], [.04, .02]]] }
+    wrapFigures(k, '2^ 66^', .14, back(.98, 2.375), { wide: .1, w: .024, gap: .03, hand: own, on: H.id }); wrapFigures(k, 'D13', .16, back(-1.02, 2.375), { wide: .1, w: .026, gap: .035, hand: own, on: H.id })
+    k.at(-1.78, 2.44, -4.9, () => { A.brick(k, .66, .34, .03); const on = k.piece; wrapFigures(k, 'D13', .16, (a, b) => [-a, b, -.016], { wide: .1, w: .026, gap: .035, hand: own, on }) })
+    dukeLoad(k, H)
+  })
+  const tur = rig.node(null, [0, 3.27, 0]), g = rig.node(tur, [0, .56, 1.5])
+  rig.add('turret', tur, k => { turret76(k); fittings76(k, { army: u.army, star: .42, vent: false, mast: .7 }); k.at(-.8, 1.22, -1.66, () => domeCap(k, .15)); k.at(1.28, .62, -1.98, () => gunSocket(k), [0, -.5, 0]); k.at(-.7, .7, -2.24, () => A.brick(k, .4, .08, .22)) })
+  rig.main = rig.add('main', g, k => gun76(k, { round: true, bare: true, tip: 5.3 }))
+  return { tur }
+} }
+/** What "Duke" carried: a great roll across the back, nets along both shoulders, a crate at the right corner and a pole. */
+function dukeLoad(k, H) {
+  // the rack of the back plate folded out, the roll lies on it
+  k.at(0, 2.74, -4.82, () => { A.brick(k, 2.3, .05, .44); k.one(() => { for (const z of [-.2, .2]) k.at(0, .05, z, () => A.brick(k, 2.36, .1, .05)) }); k.mirror(() => k.at(1.17, .05, 0, () => A.brick(k, .05, .1, .46))) }); k.at(.45, 2.76, -4.68, () => A.bedroll(k, 2.3, .28), [0, .02, 0]); k.at(.1, deckA1(-3.5) + .05, -3.6, () => A.bedroll(k, 1.9, .17, 'frame'), [0, -.05, 0])
+  // the nets: two long uneven bundles
+  const bundle = (x, z0, z1, r, n) => { const P = []; for (let i = 0; i <= n; i++) { const z = lerp(z0, z1, i / n), q = i === 0 || i === n ? .4 : .88 + .14 * Math.sin(i * 2.3), c = [x + .05 * Math.sin(i * 1.7), H.at(x, z) + r * .55, z]; P.push(Array.from({ length: 9 }, (_, j) => { const a = j / 9 * PI * 2, b = r * q * (1 + .12 * Math.sin(j * 2.1 + i)); return [c[0] + Math.sin(a) * b * 1.25, c[1] + Math.cos(a) * b * .8, c[2]] })) } skin(k, P, { m: 'frame', soft: true }) }
+  bundle(-1.55, -1.5, -3.95, .3, 8); bundle(1.72, -2.9, -4.2, .26, 5)
+  k.at(-1.66, 2.98, -4.36, () => { k.box(.86, .6, .36, { m: 'trim', b: .02 }); k.one(() => { for (const y of [-.1, .1]) k.at(0, y, -.185, () => A.brick(k, .84, .02, .02, { m: 'frame' })) }); k.one(() => { for (const x of [-.3, .3]) k.at(x, 0, -.19, () => A.brick(k, .07, .62, .03, { m: 'trim' })) }) })
+  k.tube([[1.05, 2.3, -4.84], [-1.3, 2.58, -4.74]], .035, { n: 6, step: 1, m: 'trim' })
+}
+// Sherman with the T40 (M17) "Whizbang", 1944, as its manual shows it, on an M4A1 of the spring of 1942: a flat armoured box as wide as the hull on top of the turret, its two doors open on two rows of ten fat rockets, carried by a tall cover at each side and tilted by a strut from the gun; the round cast hull with a slit before each small hatch, a bolted nose and smooth rubber tracks.
+models['us-sherman-whizbang'] = { family: 'us-sherman', real: true, paint: { ...OLIVE, glow: '#c9a53a' }, build(rig, u) {
+  openGear(rig, { face: 'flat' })
+  rig.add('body', null, k => {
+    boltedNose(k); const H = castHull(k); tubA1(k); bowA1(k, H, { vision: true }); deckA1fit(k, H); backA1(k)
+    for (const s of [1, -1]) ringStar(k, .42, (a, b) => H.wall(s, 2.56 + b, .5 - s * a), { on: H.id, ring: false })
+  })
+  const tur = rig.node(null, [0, 3.27, 0]), g = rig.node(tur, [0, .57, 1.3])
+  rig.add('turret', tur, k => { turretLow(k); shieldM34(k, { rings: false }); fittingsLow(k, { bare: true }) })
+  rig.second = rig.add('secondary', g, k => { const m = gunM34(k); whizbangStrut(k); return m })
+  rig.main = rig.add('main', tur, k => ({ mouth: whizbang(k) }))
+  return { tur }
+} }
+/**
+ * The launcher for twenty 7.2 inch rockets (T40, later M17) on a round 75 mm turret: an armoured box 2.67 m wide and long with its two doors open, the supports at both sides of the turret, the springs that balance it. y: how high its floor lies, z: where its trunnions are. Returns the mouths. Draw it with the turret.
+ */
+export function whizbang(k, { y = 1.66, z = -1.22 } = {}) {
+  const W = 2.06, H = .88, zf = z + 2.78, zr = z - 1.3, L = zf - zr, zm = (zf + zr) / 2, n = 10, cw = (W * 2 - .1) / n, mouth = []
+  k.at(0, y, 0, () => {
+    // floor, sides and roof; on the roof pairs of angle irons across and the raised cover over the wires at the back
+    k.at(0, .03, zm, () => k.box(W * 2, .06, L, { b: .01 })); k.mirror(() => k.at(W, H / 2, zm, () => k.box(.06, H + .04, L, { b: .01 }))); k.at(0, H - .03, zm + .16, () => A.brick(k, W * 2, .05, L - .34))
+    k.one(() => { for (const q of [-2.02, -1.9, -.82, -.7, .74, .86]) k.at(0, H + .02, z + 1.6 + q * .98, () => A.brick(k, W * 2 - .02, .06, .05)) }); A.prism(k, [[zr + .02, H + .06], [zr + .02, H], [zr + .42, H - .04], [zr + .4, H]], { w: W * 2, b: 0 }); k.one(() => { for (let i = 0; i < 4; i++) k.at((i - 1.5) * .98, H + .0, zr + .44, () => A.brick(k, .2, .05, .1)) })
+    // the front and the back: two rows of ten cells
+    for (const [q, d] of [[zf, -1], [zr, 1]]) {
+      k.at(0, H / 2, q + d * .42, () => A.brick(k, W * 2 - .06, H - .06, .02, { m: 'ink' }))
+      k.one(() => { for (let i = 1; i < n; i++) k.at(-W + .05 + i * cw, H / 2, q + d * .22, () => A.brick(k, .03, H - .06, .42)); k.at(0, H / 2, q + d * .22, () => A.brick(k, W * 2 - .08, .03, .42)) })
+    }
+    // the rockets: round noses, a band, behind them the ring of the tail; the last cell of each row still shows its rails
+    for (let i = 0; i < n; i++) for (const r of [0, 1]) { const x = -W + .05 + (i + .5) * cw, v = .06 + (H - .1) * (r + .5) / 2; mouth.push([x, y + v, zf + .05]); k.at(x, v, zf, () => { k.lathe([[.155, -.4], [.155, -.24], [.12, -.1], [0, -.04]], { axis: 'z', n: 8, soft: true }) }); k.at(x, v, zr, () => { k.lathe([[.14, .34], [.14, .12], [.1, .12], [.1, .34]], { axis: 'z', n: 8, m: 'frame' }); k.at(0, -.14, .06, () => A.brick(k, .2, .05, .12, { m: 'metal' })) }) }
+    // the two doors, open, with the toothed sectors that make them move together
+    k.at(0, H + .01, zf + .25, () => { k.box(W * 2 + .22, .06, .56, { b: .015 }); k.at(0, .05, -.18, () => A.brick(k, W * 2 - .5, .07, .07)) }, [.02, 0, 0]); k.at(0, .0, zf + .25, () => k.box(W * 2 + .22, .06, .56, { b: .015 }), [.04, 0, 0])
+    const quarter = (s, c) => Array.from({ length: 13 }, (_, i) => { const a = i / 12 * PI / 2, r = i % 2 ? .405 : .43; return [zf + .05 + Math.cos(a) * r, c - s * Math.sin(a) * r] }).concat([[zf + .03, c]])
+    k.mirror(() => { k.at(W - .02, 0, 0, () => { A.prism(k, quarter(1, H), { w: .035, b: 0 }); A.prism(k, quarter(-1, .02).reverse(), { w: .035, b: 0 }) }); k.one(() => { for (const v of [.1, H - .1]) k.at(W + .03, v, zf - .07, () => lathX(k, [[.06, 0], [.06, .03], [0, .035]], { n: 7 })) }) })
+    // below: the two rails it slides off on, the armoured box for the hydraulics and the plate behind it
+    k.mirror(() => k.at(1.72, 0, 0, () => { A.prism(k, [[z + .7, 0], [z + .55, -.2], [zf - .1, -.13], [zf, 0]], { w: .05, b: 0 }); A.prism(k, [[z - .32, 0], [z - .22, -.16], [z + .05, -.16], [z + .1, 0]], { w: .05, b: 0 }) })); k.at(.42, -.15, zf - .46, () => k.box(.86, .32, .62, { b: .02 })); k.at(.42, -.08, zf - 1.12, () => A.brick(k, .6, .04, .7), [.12, 0, 0])
+    k.mirror(() => {
+      // the trunnion with its nut, the long spring and the bracket it pulls on, the hooks to lift it by
+      k.at(0, .3, z, () => { lathX(k, [[.09, W], [.09, W + .28], [.13, W + .28], [.13, W + .34], [0, W + .35]], { n: 10 }) }); k.at(W + .15, .17, 0, () => { k.lathe([[.05, z + .26], [.05, z + 2.0]], { axis: 'z', n: 7, m: 'metal' }); k.one(() => { for (let i = 0; i < 14; i++) k.lathe([[.06, z + .4 + i * .11], [.1, z + .44 + i * .11], [.06, z + .48 + i * .11]], { axis: 'z', n: 7, m: 'frame' }) }) })
+      k.at(W + .03, .2, z + 2.02, () => { k.at(.12, 0, 0, () => A.brick(k, .24, .24, .05)); k.at(.02, .22, .02, () => A.prism(k, [[-.1, .26], [.0, .26], [.06, -.2], [-.5, -.2]], { w: .05, b: 0 })); k.at(.12, -.12, -.16, () => A.brick(k, .2, .04, .36)) })
+      k.one(() => { for (const q of [zf - .5, zr + .42]) k.tube([[W + .03, H - .24, q], [W + .07, H - .2, q], [W + .07, H - .06, q + .03], [W + .05, H - .04, q + .1]], .03, { n: 5, step: 1 }) })
+    })
+  })
+  // the supports: a tall armoured cover at each side of the turret, bent inwards below to the pin on the turret wall; the rollers on the roof
+  k.mirror(() => {
+    k.at(2.42, 1.42, z - .1, () => { k.box(.3, 1.5, .62, { b: .02 }); k.one(() => { for (const v of [-.6, .6]) for (const q of [-.22, .22]) k.at(.152, v, q, () => lathX(k, [[.03, 0], [0, .02]], { n: 6 })) }) })
+    k.at(1.98, .78, z - .04, () => A.brick(k, .86, .2, .34)); k.at(1.56, .5, z - .04, () => A.brick(k, .14, .7, .32)); k.at(0, .32, z - .04, () => lathX(k, [[.1, .9], [.1, 1.72], [0, 1.73]], { n: 10 })); k.at(1.25, .74, z + .1, () => A.brick(k, .6, .07, .34))
+    k.at(.98, 1.16, .3, () => { A.prism(k, [[-.16, -.1], [.16, -.1], [.07, .26], [-.07, .26]], { w: .07, b: 0 }); k.at(0, .24, 0, () => lathX(k, [[.08, -.04], [.08, .2], [0, .21]], { n: 9 })) })
+  })
+  return mouth
+}
+/** What ties that launcher to the gun: two arms and a collar round the barrel, and the strut in its armoured cover up to the floor of the launcher. y, z: where it ends. Draw it with the gun. */
+export const whizbangStrut = (k, { y = 1.12, z = .42 } = {}) => {
+  k.mirror(() => { k.at(.27, -.06, 1.1, () => A.brick(k, .07, .2, 1.3)); k.at(0, 0, 1.68, () => lathX(k, [[.07, .24], [.07, .46], [.1, .46], [.1, .5], [0, .5]], { n: 9 })) }); k.at(0, -.17, 1.1, () => A.brick(k, .6, .05, 1.3)); k.lathe([[.2, 1.56], [.28, 1.56], [.28, 1.8], [.2, 1.8]], { axis: 'z', n: 14, hi: [1] })
+  const a = Math.atan2(1.68 - z, y - .05), l = Math.hypot(1.68 - z, y - .05); k.at(0, .05, 1.68, () => { k.at(0, l * .54, .05, () => k.box(.52, l * .92, .3, { b: .02 })); k.mirror(() => k.at(.3, .1, 0, () => A.brick(k, .06, .5, .24))); k.one(() => { for (const v of [.3, .6, .9, 1.2]) for (const x of [-.2, .2]) k.at(x, v, .2, () => k.lathe([[.03, 0], [0, .025]], { axis: 'z', n: 6 })) }) }, [-a, 0, 0])
+}

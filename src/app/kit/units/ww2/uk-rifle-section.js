@@ -1,9 +1,9 @@
 // British rifle sections: the ordinary infantry in battledress, a man of a night patrol and one of an assault section. Also the jerkin, the bandoliers and burnt cork.
-import { fin, lerp } from '../../forms.js'
+import { fin, lerp, unit, cross } from '../../forms.js'
 import { cover } from '../../beasts.js'
 import { partOf, SOLE } from './body.js'
-import { CM, soldier, face, dyed, guns, hang, lay, along, around, cloth, strap, pen, patch, button, surf, sack, skirt, trunk, cm, grenades, BELT } from './people.js'
-import { TRAIL, atTheTrail } from './de-line-infantry.js'
+import { CM, soldier, face, dyed, guns, hang, lay, along, around, cloth, strap, pen, patch, surf, sack, skirt, trunk, trousers, flex, gaiterFoot, cm, grenades, BELT, WRIST } from './people.js'
+import { atTheTrail, TRAIL } from './de-line-infantry.js'
 import * as D from './uk-dress.js'
 
 export const models = {}
@@ -187,5 +187,102 @@ models['uk-inf-assault-sten'] = {
     chest(k, S) { D.straps37(k, S); D.sling37(k, S, { d: 2 }); k.mirror(() => hang(k, S, .62, .58, () => D.pouch37(k), { off: .3 })); stenBandolier(k, S, { m: 'trim' }) },
     back: (k, S) => hang(k, S, 2.0, PI, () => { D.pack37(k); k.at(0, 4.6, 5.6, () => D.capeRoll(k)) }, { off: 1 }),
     more: D.stance({ left: [.6, 1.5, .08], right: [.7, -1.35, .5], lean: .03 }),
+  }),
+}
+
+/** Chevrons of white tape on both upper sleeves, points down: n of them. m: their slot, y: how far below the shoulder the lowest one has its point. */
+export const chevrons = (k, S, s, { n = 3, m = 'glow', y = -.86, id = 94 } = {}) => { const B = D.sewn(k, S, s, y, { id }); for (let i = 0; i < n; i++) { const h = i * 1.75; B.cloth([[-4, h + 3], [0, h], [4, h + 3], [4, h + 4.25], [0, h + 1.25], [-4, h + 4.25]], m) } }
+/** The sign of the 1st Infantry Division: a white triangle. */
+export const firstSign = (k, S, s, { m = 'glow', y = -.06, id = 95 } = {}) => D.sewn(k, S, s, y, { id }).cloth([[-2.5, -1.9], [2.5, -1.9], [0, 2.3]], m)
+
+// ---------------------------------------------------------------- weapons of both, the infantry and the raiders
+/** The three turns of a weapon whose muzzle looks along m and whose upper side looks along u, for pose.rot of soldier(). */
+export const turned = (m, u) => { const z = unit(m), x = unit(cross(u, z)), y = cross(z, x); return [Math.asin(-z[1]), Math.atan2(z[0], z[2]), Math.atan2(x[1], y[1])] }
+/** A flat piece in the plane of a weapon, its corners [z, y], th thick around x. */
+export const slab = (k, pts, x, th, m = 'metal', b = .25) => k.at(x, 0, 0, () => fin(k, pts, th, { m, b }))
+/** A body along the barrel with rounded edges: rows [z, top, bottom, half its width]. */
+export const stock = (k, rows, m = 'frame', r = .34) => k.at(0, 0, 0, () => k.loft(rows.map(([z, t, b, w]) => { const h = (t - b) / 2, c = (t + b) / 2, P = []; for (const [sx, sy] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) for (const q of sx * sy > 0 ? [0, 1] : [1, 0]) P.push([sx * w * (q ? 1 - r * 1.3 : 1), -(c + sy * h * (q ? 1 : 1 - r))]); return { y: z, p: P } }), { m, soft: true }), [PI / 2, 0, 0])
+/**
+ * The Thompson M1928A1, 85.6 cm: the butt falls away from the body, the knob of the bolt stands on top, behind it the tall sight; cooling fins around the barrel, a slotted brake at the muzzle with the foresight on it.
+ * fore: 'level' (a flat piece of wood below the barrel) or 'grip' (an upright grip with hollows for the fingers; take grip2 from tommyGrip then). mag: how many rounds, 20 or 30. m: steel, wood, strap: the slot of a web sling or null.
+ */
+export const tommy = { len: 85.6, butt: [0, -14.5, -43], grip: { at: [0, -9.8, -6.3], bar: [0, .91, .41], thick: 1.9 }, grip2: { at: [0, -2.9, 20.6], thick: 2.4 }, muzzle: 42.6, draw(k, { m = 'metal', wood = 'frame', fore = 'level', mag = 20, strap: st = null, sag = 11 } = {}) {
+  const pipe = (P, y = 0, n = 10) => k.at(0, y, 0, () => k.lathe(P, { axis: 'z', n, m })), box = (x, y, z, w, h, d, q = m, b = .15) => k.at(x, y - h / 2, z, () => k.box(w, h, d, { m: q, b }))
+  stock(k, [[-42.4, -8.5, -20.8, 1.7], [-41.4, -8.1, -20.7, 2.1], [-34, -5.9, -17.1, 2.2], [-27.6, -4.5, -14, 2.1], [-21.6, -3.5, -10.8, 1.95], [-16, -2.9, -8, 1.8], [-11.6, -2.7, -5.8, 1.6]], wood); slab(k, [[-43, -8.2], [-41.9, -7.8], [-41.5, -20.9], [-42.6, -21.1]], 0, 4.1)
+  // the body, the frame below it, the grip, the guard, the trigger, the magazine
+  slab(k, [[-21.6, -.6], [-20.4, 1.4], [-19, 1.9], [13, 1.9], [13, -3.3], [-19.6, -3.3], [-21.6, -2.6]], 0, 3.9, m, .6); slab(k, [[-13.4, -3], [8.6, -3], [8.6, -5.2], [3.4, -6.4], [-2, -6.4], [-5, -5.6], [-13.4, -4.9]], 0, 3.0)
+  slab(k, [[-8.4, -5.0], [-3.0, -5.4], [-3.3, -7.2], [-4.5, -8.2], [-4.4, -9.6], [-5.7, -10.6], [-5.6, -12], [-6.7, -12.8], [-7.2, -15.3], [-8.4, -16], [-11.2, -15], [-10.6, -11.6], [-9.6, -8]], 0, 3.3, wood, .8); k.tube([[0, -6.2, -2], [0, -8.6, -1.6], [0, -9, 2.2], [0, -8.2, 3.6], [0, -5.8, 3.9]], .42, { m, n: 5, step: 1 }); k.tube([[0, -6.2, .4], [0, -7.8, 1.2]], .4, { m, n: 5, step: 1 })
+  const low = mag > 20 ? -23.4 : -16.8; slab(k, [[3.6, -3.4], [7.5, -3.4], [7.5, low], [3.6, low]], 0, 2.4); box(0, low, 5.55, 2.8, .7, 4.3)
+  // the port on the right, the catches on the left; the slot on top with the knob in it, and the sight behind it
+  box(-1.95, .3, 7, .3, 1.7, 5.4, 'ink', 0); box(2.05, -3.6, 1.8, .5, 1.5, 3.4); box(2.05, -3.2, -5.4, .5, 1.1, 2.2); box(0, 1.95, -3, .9, .2, 19, 'ink', 0); k.at(0, 1.9, 3.4, () => { k.lathe([[.55, 0], [.55, .7], [1.05, .8], [1.05, 2], [.8, 2.2], [0, 2.2]], { n: 8, m }); k.at(0, 1.5, 0, () => k.box(.4, .8, 2.3, { m: 'ink', b: 0 })) })
+  box(0, 2.3, -17, 2.2, 1, 3.6); k.mirror(() => slab(k, [[-18.6, 2.6], [-15.4, 2.6], [-16, 4], [-18, 4]], 1.1, .4, m, .05)); box(0, 3, -16.4, 1.5, .5, 3.4)
+  // the fins, the bare barrel, the brake with its slots and the foresight
+  const F = [[1.9, 12.8], [1.9, 13.4]]; for (let i = 0; i < 13; i++) F.push([1.2, 13.9 + i * 1.08], [1.75 - i * .022, 14.3 + i * 1.08], [1.75 - i * .022, 14.6 + i * 1.08]); pipe([...F, [1.0, 28.2], [.92, 36.6], [1.3, 36.8], [1.3, 42.4], [1.05, 42.6], [.6, 42.6], [.55, 41], [0, 41]]); for (let i = 0; i < 4; i++) box(0, 1.42, 38.1 + i * 1.1, 1.5, .5, .45, 'ink', 0); slab(k, [[37, 1.2], [39.4, 1.2], [38.4, 3.1], [37.4, 3.1]], 0, .6, m, .05)
+  if (fore === 'level') stock(k, [[13.6, -1.1, -3.9, 1.7], [15, -.9, -4.6, 2.05], [24.6, -.9, -4.4, 2.0], [26.6, -1.1, -3.4, 1.6]], wood)
+  else { slab(k, [[13, -1.6], [24.6, -1.4], [24.6, -2.9], [13, -3.2]], 0, 1.7); slab(k, [[18.9, -2.6], [22.9, -2.6], [23.4, -4], [22.5, -5.2], [22.9, -6.6], [22, -7.8], [22.3, -9.2], [21.4, -10.4], [21.4, -13], [20.4, -14], [18.2, -13.7], [17.8, -11]], 0, 3.1, wood, .8) }
+  if (st) D.webSling(k, { m: st, z0: -36, y0: -19, z1: 25, y1: -4.2, sag })
+} }
+/** Where the left hand holds the upright grip of it. */
+export const tommyGrip = { at: [0, -8.2, 20.6], bar: [0, .97, .22], thick: 2.0 }
+
+/** The rifle No. 1 Mk III* (the SMLE, 113 cm): the blunt nose and the wood that runs on to the muzzle. strap: the slot of its web sling or null, sag: how far it hangs down. */
+export const smle = { ...guns.no4, draw(k, { strap: st = 'trim', sag = 9 } = {}) { guns.no4.draw(k, { no1: true, strap: null }); if (st) D.webSling(k, { m: st, sag }) } }
+
+// ---------------------------------------------------------------- the dress of hot countries: drill shirt, shorts, hose tops, short puttees, and what goes with them in the desert
+const mid = (a, b, t) => a + (b - a) * t
+/** The open end of a sleeve or a trouser leg at the height y below its joint: a turned edge and the shade inside. r: [half width, front, back], z: how far its middle lies forward. */
+const hem = (k, y, [w, f, b], { m, z = 0, deep = .2 }) => { const at = (e, h) => q => { const a = q * 2 * PI, c = Math.cos(a); return [Math.sin(a) * (w - e), -h, z + c * ((c > 0 ? f : b) - e)] }; surf(k, (p, q) => at(.035 * p, y)(q), { m, ps: 1, qs: 18 }); surf(k, (p, q) => at(.035 + .05 * p, y - deep * p)(q), { m: 'ink', ps: 1, qs: 18 }) }
+/** Around a bare knee thigh and shin take the light as one round thing. y: the height of the joint. */
+const roundKnee = (k, y, fn) => flex(k, Object.assign(p => p, { turn([a, b, c], n) { const h = b - y, t = Math.max(0, Math.min(1, (.5 - Math.abs(h)) / .36)), w = t * t * (3 - 2 * t) * .85, l = Math.hypot(a, h, c) || 1, e = Math.hypot(...n) || 1; return w ? unit([a, h, c].map((v, i) => mid(n[i] / e, v / l, w))) : n } }), fn)
+/**
+ * A shirt of khaki drill, tucked into shorts or trousers: its own soft collar open at the throat, two breast pockets with a pleat, straps on the shoulders, small brown buttons, the sleeves turned up in a broad band above the elbow. m: the shirt, low: the slot of the shorts, whose waistband shows at the belt, sleeves: 'rolled' or 'long'.
+ * to: how far down it is open, skin: bare arms, watch: a wrist watch on the left one. Other options as D.blouse(): badges, over, straps, folds.
+ */
+export const shirtKD = ({ m = 'main', low = 'panel', sleeves = 'rolled', stud = 'frame', to = 1.7, skin = 'accent', watch = false, badges, ...o } = {}) => { const B = D.blouse({ m, stud, shirt: m, to, fat: .0, buttons: true, pattern: 1940, badges, ...o }), long = sleeves === 'long'; return { ...B,
+  upper(k, a, s, bent) {
+    if (long) return B.upper(k, a, s, bent)
+    const id = s > 0 ? 61 : 62, S = cloth(k, [[-.29, 0, .14, .15, .15], [-.2, 0, .255, .27, .27], [0, 0, .35, .378, .375], [.5, 0, .375, .405, .39], [1.0, 0, .395, .42, .405], [1.06, 0, .38, .4, .39]], { m, n: 20, seg: 2, id, open: true, folds: [[-.26, 1.9, 1.0, .5, .035, .1, .8], [-.62, 1.2, 1.0, -.5, .04, .1], [-.9, -.8, .9, .4, .035, .1, .7]] })
+    // the turned-up band, a little uneven, and the bare arm that comes out of it
+    const R = cloth(k, [[.9, 0, .39, .41, .4], [.92, 0, .43, .455, .44], [1.14, .005, .445, .475, .455], [1.35, .01, .43, .455, .44], [1.38, .01, .41, .435, .42]], { m, n: 20, seg: 1.5, id: id + 24, open: true, folds: [[-1.1, .6, 1.1, .08, .03, .06, .6], [-1.16, PI, 1.0, -.1, .035, .07, .5]] }); hem(k, 1.38, [.41, .435, .42], { m, z: .01 }); pen(k, R, [[-1.15, .2], [-1.2, 1.6], [-1.13, 3], [-1.19, 4.6], [-1.15, 6.4]], .016, { even: true, seg: 4 })
+    cloth(k, [[1.1, 0, .262, .285, .275], [1.45, .01, .242, .264, .252], [a, .03, .236, .262, .25], [a + .15, .045, .2, .2, .2], [a + .24, .05, .08, .08, .08]], { m: skin, n: 16, seg: 1.4, id: WRIST }); badges?.(k, S, s); return S
+  },
+  fore(k, b, s, bent) {
+    if (long) return B.fore(k, b, s, bent)
+    const S = cloth(k, [[-.3, .03, .06, .06, .06], [-.26, .03, .16, .16, .16], [-.14, .035, .228, .25, .232], [.06, .025, .262, .286, .262], [.36, .01, .28, .298, .29], [.72, 0, .248, .262, .26], [1.12, 0, .194, .204, .208], [b + .06, 0, .168, .182, .185]], { m: skin, n: 16, seg: 1.5, id: WRIST })
+    if (watch && s > 0) { strap(k, S, [[-b + .2, 0], [-b + .2, PI], [-b + .2, 2 * PI]], 1.5, { m: 'frame', h: .3, d: .05, seg: 5 }); lay(k, S, -b + .2, PI / 2, () => { k.lathe([[1.5, 0], [1.5, .6], [1.2, .75]], { axis: 'z', n: 10, m: 'metal' }); k.lathe([[1.25, .72], [0, .74]], { axis: 'z', n: 10, m: 'trim' }) }, { off: .25 }) } return S
+  },
+  pelvis(k) { const S = cloth(k, [[-.05, .02, .93, .665, .585, 2.3], [.04, .02, .965, .69, .615, 2.3], [.2, .02, .985, .69, .655, 2.3], [.44, .02, 1.02, .685, .7, 2.35]], { m: low, n: 22, id: 63 }); pen(k, S, [[-.02, .04], [-.42, .045]], .018, { even: true }); k.mirror(() => pen(k, S, [[-.02, .5], [-.42, .44]], .02)); return S },
+} }
+/** A stocking without a foot, drawn up to the knee and its top turned down: below(k, b, s) for shortsKD(). m: its slot, y: where its top lies below the knee, puttee: the slot of a short puttee wound four times over ankle and boot, or null, anklet: D.anklets() of uk-dress.js instead of it, boot: the slot of the boots. */
+export const hoseTops = ({ m = 'rubber', y = .5, puttee = 'trim', anklet = null, boot = 'metal' } = {}) => ({ skin: y + .3, boots: { m: boot, shaft: puttee ? .4 : 7, ...anklet?.boots }, draw(k, b, s) {
+  const S = cloth(k, [[y + .1, -.01, .335, .33, .4, 2], [.95, -.02, .345, .33, .432, 2], [1.3, -.01, .32, .322, .394, 2], [1.75, 0, .27, .29, .32, 2], [b - .2, .02, .25, .28, .28, 2], [b, .02, .22, .24, .24, 2]], { m, n: 18, seg: 1.4, id: 64, open: true, folds: [[-1.5, PI, 1.1, .12, .014, .07, .5]] }), T = cloth(k, [[y - .012, 0, .31, .315, .35, 2], [y, 0, .355, .355, .395, 2], [y + .2, -.01, .376, .368, .44, 2], [y + .38, -.015, .376, .364, .458, 2], [y + .4, -.015, .355, .345, .437, 2]], { m, n: 18, seg: 1.4, id: 74, open: true }); for (let i = 0; i < 16; i++) { const v = (i + .5) / 8 * PI; pen(k, T, [[-y - .05, v], [-y - .34, v]], .01, { seg: 1 }) }
+  if (anklet) { anklet(k, b, s); return S } if (!puttee) return S; const P = cloth(k, [[1.74, 0, .27, .29, .31, 2], [1.77, 0, .305, .325, .348, 2], [2.06, .01, .295, .32, .332, 2], [b - .2, .02, .3, .335, .33, 2], [b - .06, .025, .295, .335, .325, 2], [b + .02, .03, .27, .31, .3, 2]], { m: puttee, n: 18, seg: 1.2, id: 66 }), n = 4, d = (b - 1.77) / n; for (let i = 0; i < n; i++) pen(k, P, Array.from({ length: 7 }, (_, j) => [-1.82 - i * d - j / 6 * d, .4 + j / 3 * PI]), .02, { even: true, seg: 2 }); return S
+}, foot: anklet ? anklet.foot : puttee ? k => gaiterFoot(k, { m: puttee, edge: [1.0, -.4, -.2] }) : null })
+/** Bare legs, a thick grey sock rolled down over the top of the ankle boot: below for shortsKD(). m: the sock. */
+export const rolledSocks = ({ m = 'trim', boot = 'frame' } = {}) => ({ skin: 2.3, boots: { m: boot, shaft: 5 }, draw(k, b) { const y = b - .46; cloth(k, [[y, .01, .25, .28, .27, 2], [y + .04, .01, .315, .345, .345, 2], [y + .2, .015, .345, .375, .37, 2], [y + .34, .02, .325, .36, .35, 2], [y + .38, .02, .28, .31, .3, 2]], { m, n: 18, seg: 1.5, id: 75, open: true, folds: [[-y - .14, 0, 1.6, .03, .03, .04, .6], [-y - .22, PI, 1.6, -.03, .03, .04, .6]] }) } })
+/** Shorts of khaki drill, cut very wide with pleats at the waist, down to just above the knee. long: how far down the leg goes (the knee is at 2.44), wide: how far it flares. below: what he wears on the shins: hoseTops() or rolledSocks(). skin: bare knees, more(k, s, S): what is strapped to a thigh. */
+export const shortsKD = ({ m = 'panel', long = 1.98, wide = .1, below = hoseTops(), skin = 'accent', more } = {}) => { const T = trousers({ m, fat: .03, boots: below.boots }); return {
+  seat: k => T.seat(k),
+  thigh(k, a, s) {
+    const w = wide, S = cloth(k, [[-.5, 0, .31, .33, .37, 2], [-.15, 0, .49, .5, .56, 2.1], [.25, 0, .565, .575, .63, 2.2], [.95, .015, .56 + w * .5, .575 + w * .5, .6 + w * .5, 2.2], [long - .25, .02, .55 + w, .57 + w, .575 + w, 2.2], [long - .01, .02, .555 + w, .58 + w, .58 + w, 2.2], [long, .02, .54 + w, .565 + w, .565 + w, 2.2]], { m, n: 22, seg: 2, id: 63, open: true, folds: [[-.72, -1.05, .9, .5, .035, .12, .6], [-1.1, -.9, .8, .5, .03, .12, .4], [-.66, PI + .3, .9, .3, .035, .13, .6], [-1.3, 1.4, .7, -.5, .03, .11, .6], [-1.5, PI - .4, .8, .3, .03, .11, .5], [-1.35, .1, .3, 1.4, .03, .12, .5]] })
+    hem(k, long, [.54 + w, .565 + w, .565 + w], { m, z: .02, deep: .3 }); pen(k, S, [[-long + .14, 0], [-long + .14, PI], [-long + .14, 2 * PI]], .014, { even: true, seg: 6, d: .034 }); pen(k, S, [[.1, PI / 2], [-.9, PI / 2], [-long + .02, PI / 2]], .018, { even: true })
+    roundKnee(k, -a, () => cloth(k, [[long - .7, .01, .42, .43, .42, 2], [1.75, .02, .37, .39, .374, 2], [2.08, .035, .334, .37, .334, 2], [a - .14, .045, .328, .376, .322, 2], [a, .05, .322, .366, .312, 2], [a + .2, .05, .25, .25, .25, 2]], { m: skin, n: 18, seg: 1.5, id: 59 })); more?.(k, s, S); return S
+  },
+  shin(k, b, s) { const y = below.skin; roundKnee(k, 0, () => cloth(k, [[-.27, .035, .24, .25, .24, 2], [-.1, .05, .318, .36, .305, 2], [.1, .04, .32, .345, .325, 2], [.34, .01, .31, .315, .36, 2], ...(y > 1 ? [[.85, -.02, .325, .315, .41, 2], [1.35, -.01, .285, .3, .355, 2], [1.85, .01, .232, .262, .275, 2], [y, .02, .225, .262, .265, 2]] : [[y, -.01, .325, .315, .4, 2]])], { m: skin, n: 18, seg: 1.5, id: 59, open: true })); return below.draw(k, b, s) },
+  boot: k => { T.boot(k); below.foot?.(k) },
+} }
+
+// A lance-sergeant of the 1st Battalion Irish Guards, 1st Infantry Division, Tunisia, summer of 1943, who leads his section: the flat steel helmet, drill shirt with turned-up sleeves and wide shorts, webbing scrubbed nearly white, the small pack high on his back. On his sleeves the white triangle of the division, the title of the regiment in white on dark green, three white chevrons. He strides out with the Thompson M1928A1 held high across his chest.
+models['uk-inf-foot-guards-thompson'] = {
+  family: 'uk-rifle-section', real: true,
+  paint: { main: '#b39b6e', panel: '#5d5b40', trim: '#cfc5a2', frame: '#6e4528', metal: '#35373a', rubber: '#1f4230', glow: '#ffffff', accent: '#c58f69', ink: '#15120f', glass: '#b0904a' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: { place: [-.8, .3, 1.15], rot: turned([.7, .7, .3], [-.6, .7, .1]), right: [-.8, -.35, -.7], left: [.8, -.9, 0], palm2: [.1, -.7, .7] }, bones: { hip: [.54, 5.2], waist: 6.1, foot: [.62, 1.35, -1.2], bow: .09, chest: .12 }, look: .12,
+    gun: tommy, coat: shirtKD({ low: 'main', badges: (k, S, s) => dyed(k, { glow: ['trim', true] }, () => { firstSign(k, S, s); regiment(k, S, s, { text: 'IRISH GUARDS', y: -.24, w: 10.6 }); chevrons(k, S, s, { y: -.84 }) }) }), legs: shortsKD({ m: 'main', below: hoseTops({ m: 'panel', anklet: D.anklets() }) }),
+    head: k => k.at(0, 0, 0, () => { face(k, { who: 'a', beard: 'none', tired: .6 }); D.mk2(k, { web: 'panel' }) }, [-.03, 0, .03]),
+    belt(k, S) { D.belt37(k, S); D.braceEnds(k, S); hang(k, S, BELT - .04, around(S, BELT, -.27), () => D.bottle37(k, { m: 'panel' }), { off: 1.2 }) },
+    chest(k, S) { D.straps37(k, S); k.mirror(() => hang(k, S, .7, .6, () => D.pouch37(k), { off: .3 })) },
+    back: (k, S) => hang(k, S, 2.08, PI, () => D.pack37(k), { off: 1 }),
+    more: D.stance({ left: [.6, 1.4, .06], right: [.62, -1.2, .3] }),
   }),
 }

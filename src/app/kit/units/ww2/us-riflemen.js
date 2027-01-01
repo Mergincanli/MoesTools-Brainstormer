@@ -1,10 +1,10 @@
-// US riflemen: the ordinary infantry of the rifle squad, and the men of the rear area. Also the knitted cap, the open field jacket, loose trousers without leggings and the fuel can, for whoever wears or carries them.
+// US riflemen: the ordinary infantry of the rifle squad, the man with the first bazooka, and the men of the rear area. Also the knitted cap, the open field jacket, loose trousers without leggings, the fuel can, the bazooka M1 with its rocket and a weapon across the back, for whoever wears or carries them.
 import { CatmullRomCurve3, Euler, Quaternion, Vector3 } from 'three'
-import { CM, STAND, button, cloth, cm, guns, patch, pen, ribbon, soldier, surf, trousers, trunk } from './people.js'
+import { CM, STAND, button, cloth, cm, guns, patch, pen, ribbon, soldier, strap, surf, trousers, trunk } from './people.js'
 import { limb } from '../../beasts.js'
-import { cross, lerp, sub, unit } from '../../forms.js'
+import { cross, fin, lerp, sub, unit } from '../../forms.js'
 import { put } from './rolling.js'
-import { bandolier, canteen, carbinePouch, cartridgeBelt, fieldFace, fieldJacket41, firstAid, flat, foldCollar, haversack, helmetM1, ivy, openCollar, packStraps, pistolBelt, seam, woolShirt, woolTrousers } from './us-dress.js'
+import { bandolier, canteen, carbinePouch, cartridgeBelt, fieldFace, fieldJacket41, firstAid, flat, foldCollar, haversack, helmetM1, ivy, openCollar, packStraps, pistolBelt, seam, sewn, woolShirt, woolTrousers } from './us-dress.js'
 
 export const models = {}
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), bell = x => Math.exp(-x * x), soft = t => { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x) }
@@ -20,6 +20,67 @@ models['us-inf-rifleman-garand'] = {
     belt(k, S) { cartridgeBelt(k, S); canteen(k, S); firstAid(k, S) },
     chest(k, S) { packStraps(k, S); bandolier(k, S) },
     back: (k, S) => haversack(k, S),
+  }),
+}
+
+// ================================================================ the first bazooka
+/**
+ * The bazooka M1 of 1942 in centimetres: 1.38 m of plain pipe; under it two round grips of reddish wood, the front one without anything, the rear one with the trigger in a bent strap of steel, and behind them the board for the shoulder, cut off slanting; a sheet over the part where the cheek lies, on its left front corner the rear sight, at the muzzle on the left a slotted plate as front sight; on top near the breech the box of the contact with its wire, and around the breech a ring of wire on four stays.
+ * In the right hand the rear grip; front: the front grip, for whoever holds it there. m: the slot of the pipe, loaded: the fins of a rocket look out behind.
+ */
+export const bazookaM1 = { len: 138, grip: { at: [0, -9.2, 0], bar: [0, 1, .04], thick: 2.0 }, grip2: { at: [0, -9.2, 27], bar: [0, 1, 0], thick: 2.0 }, muzzle: 61, shoulder: -41, r: 3.3, draw(k, { m = 'panel', wood = 'frame', steel = 'metal', sling = false, loaded = false } = {}) {
+  const turn = (prof, slot = m, n = 16) => k.lathe(prof, { axis: 'z', n, m: slot }), wire = (P, r = .35, slot = steel) => k.tube(P, r, { m: slot, n: 5, step: 1 }), box = (x, y, z, w, h, l, slot = m, b = .2) => k.at(x, y, z, () => k.box(w, h, l, { m: slot, b }))
+  turn([[2.95, -77], [3.3, -77], [3.3, 61], [2.95, 61]]); k.lathe([[0, 59.4], [3.0, 59.4]].reverse(), { axis: 'z', n: 12, m: 'ink' }); k.lathe([[0, -75.8], [3.0, -75.8]], { axis: 'z', n: 12, m: 'ink' })
+  // the sheet over the cheek with its screws
+  turn([[3.3, -27], [3.62, -26.8], [3.62, 9.8], [3.3, 10]]); for (const z of [-24, -14, -2, 7.4]) k.mirror(() => k.at(3.1, 2.0, z, () => k.lathe([[.55, 0], [.35, .25], [0, .3]], { axis: 'x', n: 6, m: steel })))
+  // the two grips and the trigger in its strap
+  const grip = z => k.at(0, 0, z, () => { k.at(0, -9.2, 0, () => k.lathe([[0, -6.4], [1.5, -6.4], [1.95, -5.9], [2.05, 0], [2.1, 5.2], [2.1, 6.4]], { n: 12, m: wood, soft: true })); k.at(0, -3.6, 0, () => k.box(3.6, 1, 5.2, { m: steel, b: .2 })); for (const y of [-6.2, -12.8]) k.at(2.0, y, 0, () => k.lathe([[.45, 0], [.3, .2], [0, .22]], { axis: 'x', n: 6, m: 'ink' })) })
+  grip(0); grip(27); for (const e of [-.55, .55]) wire([[e, -4, 3.2], [e, -4.4, 6.6], [e, -5.4, 7.2], [e, -10.6, 6.2], [e, -11.6, 5.2], [e, -11.9, 2]], .22); fin(k, [[2, -4.4], [3.9, -4.4], [3.4, -7.4], [4.1, -9.8], [3.4, -10], [2, -8]], 1.0, { m: steel, b: .2 })
+  // the board: its front edge slants, its rear one stands against the shoulder
+  fin(k, [[-16.6, -3.2], [-38.4, -3.2], [-39.2, -4.4], [-38.2, -14.2], [-36.2, -16.4], [-29.6, -17], [-27.8, -16.4]], 2.9, { m: wood, b: .6 }); box(0, -3.5, -28, 3.6, .7, 23, steel, .1)
+  k.mirror(() => { k.at(1.42, -7.2, -28.4, () => k.lathe([[1.15, 0], [1.05, .3], [.6, .35], [.55, .1], [0, .1]], { axis: 'x', n: 10, m: steel })); for (const [z, y] of [[-22.4, -5.6], [-34.6, -6], [-31.4, -14.6]]) k.at(1.42, y, z, () => k.lathe([[.5, 0], [.35, .2], [0, .22]], { axis: 'x', n: 6, m: 'ink' })) })
+  // the sights at the left: a small bent leaf on the sheet, a plate with a slot at the muzzle
+  box(4.0, 2.4, 9.2, 1.1, 2.0, 2.2); box(5.0, 4.4, 10, .35, 4.6, 2.6); k.at(3.6, 1.2, 56.6, () => k.box(1.6, 3.2, 5.4, { m, b: .3 })); for (const z of [54.6, 58.2]) box(4.3, 6.6, z, .45, 8.6, 1.1, m, .1); box(4.3, 11, 56.4, .45, 1.1, 4.7, m, .1); for (const y of [4.6, 6.8, 9]) k.at(4.3, y, 56.4, () => k.box(.3, .35, 2.6, { m: steel, b: 0 }))
+  // the box of the contact on top, its wire along the pipe to the grip, the bands
+  k.at(0, 3.0, -59, () => k.loft([{ y: 0, p: [[-2.5, -4.6], [2.5, -4.6], [2.5, 4.6], [-2.5, 4.6]] }, { y: 2.4, p: [[-2.4, -4.4], [2.4, -4.4], [2.4, 4.4], [-2.4, 4.4]] }, { y: 3.5, p: [[-1.5, -3.6], [1.5, -3.6], [1.5, 3.6], [-1.5, 3.6]] }], { m })); wire([[1.1, 3.6, -54], [2.2, 2.9, -50], [2.6, 2.4, -46], [2.7, 2.3, -27.4]], .28); wire([[0, 3.6, -64], [0, 3.6, -71], [0, 4.4, -73]], .28)
+  for (const z of [-44, -68]) turn([[3.3, z - .7], [3.6, z - .6], [3.6, z + .6], [3.3, z + .7]], steel); box(0, 3.9, -74.6, 2.0, 1.3, 3.4, steel)
+  // the ring of wire around the breech on its four stays
+  turn([[5.2, -80.6], [5.8, -80.3], [5.8, -79.7], [5.2, -79.4]], steel, 20); for (let i = 0; i < 4; i++) k.at(0, 0, 0, () => wire([[0, 3.3, -75], [0, 4.0, -77.4], [0, 5.5, -80]], .32), [0, 0, i / 4 * 2 * PI + PI / 4])
+  if (loaded) for (let i = 0; i < 6; i++) k.at(0, 0, 0, () => box(0, 2.1, -79, .25, 2, 7, m, 0), [0, 0, i / 6 * 2 * PI])
+  if (sling) ribbon(k, Array.from({ length: 9 }, (_, i) => { const t = i / 8, z = lerp(-68, 25, t); return [[0, -3.6 - Math.sin(t * PI) * 20, z], [0, 1, 0]] }), 2.8, .4, { m: 'trim' })
+} }
+/** The rocket M6A1 of that launcher, 55 cm long, its point up at y = 0: a pointed head, a thin tube behind it, six long fins at its end. m: the olive of its steel, band: the slot of its ring of paint, null for none. */
+export const rocketM6 = (k, { m = 'panel', band = 'trim', steel = 'metal' } = {}) => {
+  k.lathe([[1.55, -46], [1.55, -25.6], [1.75, -25.2], [2.3, -22.4], [2.95, -19], [2.95, -11.4], [2.5, -8.2], [1.5, -3.6], [.35, -.3], [0, 0]], { n: 14, m, soft: true }); if (band) k.lathe([[2.96, -14.6], [3.02, -14.5], [3.02, -13.5], [2.96, -13.4]], { n: 14, m: band }); k.lathe([[1.55, -33], [1.8, -32.9], [1.8, -31.6], [1.55, -31.5]], { n: 10, m: steel })
+  k.lathe([[0, -54.4], [1.5, -54.4], [1.6, -46]], { n: 10, m }); for (let i = 0; i < 6; i++) k.at(0, 0, 0, () => k.at(0, -49.6, 2.3, () => k.box(.22, 10, 1.7, { m, b: 0 })), [0, i / 6 * 2 * PI, 0])
+}
+/**
+ * A weapon g slung across the back, the muzzle up behind his left shoulder, its left side outward; its sling runs over that shoulder, down across the breast and under the right arm back to the butt. For chest(k, S) of soldier().
+ * at: where the place mid of the weapon lies (in centimetres from its trigger), tilt: how far it leans to his left, ends: where the sling is fixed, in centimetres of the weapon.
+ */
+export const acrossBack = (k, S, g, { at = [.06, .98, -.88], tilt = .74, mid = 8, ends = [[1.6, -2.4, 34], [1.8, -8.4, -27.6]], m = 'trim', w = 2.8, options = {} } = {}) => {
+  const c = Math.cos(tilt), s = Math.sin(tilt), on = ([x, y, z]) => [at[0] + (-y * c + (z - mid) * s) * CM, at[1] + (y * s + (z - mid) * c) * CM, at[2] - x * CM], lie = (y, v, d = 1.4) => S(S.to(y), v, d * CM)
+  put(k, at, [-c, s, 0], () => cm(k, () => k.at(0, 0, -mid, () => g.draw(k, { strap: null, ...options }))), [s, c, 0])
+  const T = [on(ends[0]), lie(2.2, 1.9, 2.4), lie(2.3, 1.42), lie(2.2, 1.0), lie(1.86, .66), lie(1.3, .2), lie(.8, -.3), lie(.4, -.86), lie(.16, -1.4, 1.8), lie(-.02, -1.95, 2.4), on(ends[1])], curve = new CatmullRomCurve3(T.map(p => new Vector3(...p)), false, 'centripetal'), n = 44, out = ([x, y, z]) => unit([x * .9, y > 2 ? (y - 1.9) * 2.4 : 0, z + .05])
+  ribbon(k, Array.from({ length: n + 1 }, (_, i) => { const p = curve.getPoint(i / n).toArray(); return [p, out(p)] }), w * CM, .4 * CM, { m, under: true })
+}
+/** Where on the left arm S, near the height y, a badge in the slot glass lies between two of its bright stripes. r: half its height in centimetres. */
+const still = (S, y, v, r) => { const x = S(S.to(y), v)[0], want = clamp((.62 - 2 * r * CM * 1.54) / 2, 0, .31) + r * CM * 1.54; let best = y, far = 9; for (let n = -4; n < 5; n++) { const q = ((want - .2 + n) / 1.1 - x) / 1.4; if (Math.abs(q - y) < far) { far = Math.abs(q - y); best = q } } return best }
+/** The 88th Infantry Division: a plain blue leaf of four rounds, as two crossed figures 8 make it. */
+export const blueDevils = (k, S, { blue = 'glass', y = -.32, v = -PI / 2 } = {}) => sewn(k, S, still(S, y, v, 3), v).area(Array.from({ length: 40 }, (_, i) => { const a = i / 40 * 2 * PI, r = 1.55 + 1.55 * Math.abs(Math.cos(2 * a)) ** .7; return [Math.sin(a) * r, Math.cos(a) * r] }), blue, .14)
+
+// A private of the 88th Infantry Division on the road into Rome, 4 June 1944, a hot day: the old bazooka M1 lies on his right shoulder, the next rocket is in his left hand, and he looks for the man who will load it. Bare helmet, no jacket: the brown wool shirt with its collar open, wool trousers, canvas leggings; on the web belt one pouch for the carbine, bandage and bottle. The carbine hangs across his back, its muzzle behind the left shoulder. On the left sleeve the blue leaf of four rounds.
+models['us-inf-bazooka'] = {
+  family: 'us-riflemen', real: true,
+  paint: { main: '#857249', panel: '#65522f', trim: '#a99a6c', frame: '#603e2b', metal: '#474a48', rubber: '#50543a', glow: '#ffffff', accent: '#cf9a76', ink: '#15120f', glass: '#2c5390' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: { shoulder: [-.98, 2.2, .0], rot: [-.17, .02, 0], right: [-1.2, -.9, 0], palm: [-.9, 0, .4], free: true }, bones: { foot: [.7, 1.1, -.9], hip: [.54, 5.16], waist: 6.06, bow: .05, chest: .05 }, look: .3,
+    gun: bazookaM1, gunOptions: { m: 'rubber' },
+    left: { at: [1.07, 1.95, 1.87], rot: [PI / 2 - 1.15, -.12, 0], draw: k => cm(k, () => rocketM6(k, { m: 'rubber' })), grip: { at: [0, -29 * CM, 0], bar: [0, 1, 0], back: [1, .1, .1], thick: 1.8, pole: [.5, -1, -.7] }, swing: .02 },
+    coat: { ...woolShirt(), upper(k, ...a) { const S = woolShirt().upper(k, ...a); if (a[1] > 0) blueDevils(k, S); return S } }, legs: woolTrousers(),
+    head(k) { fieldFace(k, { who: 'b', stubble: .9, tired: 1 }); helmetM1(k, { strap: 'back' }) },
+    belt(k, S) { pistolBelt(k, S); carbinePouch(k, S, { at: .1 }); firstAid(k, S, { at: -.13 }); canteen(k, S, { at: .36 }) },
+    chest(k, S) { acrossBack(k, S, guns.carbine) },
   }),
 }
 

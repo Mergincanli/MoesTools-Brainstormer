@@ -1,9 +1,11 @@
 // German engineers: the pioneer of an assault party with the canvas bags and the pack of 1941, and the assault pioneer of 1944 with the StG 44 and an anti-tank mine. Also their bags, their pack, the long wire cutters, a coil of fuse and the mine, for whoever carries them.
-import { soldier, trousers, wraps, helmets, guns, grenades, hang, bag, sack, around, cm, BELT } from './people.js'
-import { SLUNG, carrySling, held, kit, magPouch, overHelmet, pale, rest, tiredFace, tunic } from './de-dress.js'
+import { soldier, trousers, wraps, helmets, guns, grenades, hang, bag, sack, around, cm, BELT, CM } from './people.js'
+import { SLUNG, carrySling, chickenWire, held, kit, magPouch, overHelmet, pale, rest, tiredFace, tunic } from './de-dress.js'
 import { MARSH } from './de-dress-special.js'
 import { coveredHelmet, painted, smockOverBlouse } from './de-panzergrenadiers.js'
 import { mp40Shut } from './de-assault-troops.js'
+import { fineG43, g43Pouch } from './de-jaeger.js'
+import { stencil } from './de-paratroopers.js'
 import { toned } from './us-dress.js'
 
 export const models = {}
@@ -132,4 +134,39 @@ models['de-inf-sturmpioneer-stg44'] = {
       back: (k, S) => hang(k, S, 2.0, PI, () => toned(k, { glow: ['trim', .45] }, () => { pioneerPack(k, { m: 'trim', web: 'glow' }); k.at(-14.2, -17, 6, () => wireCutters(k, { grip: 'glass', cap: 'metal' }), [0, 0, PI]); for (const y of [-13, -34]) k.at(-13.6, y, 6, () => k.box(7.6, 2.6, 5, { m: 'glow', b: .4 })) }), { off: 1.6 }),
     } })),
   }),
+}
+
+// ---------------------------------------------------------------- the assault pioneer with the charge
+/**
+ * The demolition charge of 3 kg, ready to be thrown: a box of painted zinc, 16.5 wide, 19.5 high and 7.5 thick, its edges pressed over, a wire handle at the upper end, beside it a short end of safety fuse that comes out of its holder and ends in the pull igniter. In centimetres: the hand holds the handle at 0 (it runs along X), the box hangs below. m: its paint, white: the weight painted on both broad sides, paper: the discs over the sockets, fuse, brass: the slots of the fuse and of the igniter.
+ */
+export const throwCharge = (k, { m = 'glass', white = 'trim', paper = 'trim', fuse = 'metal', brass = 'frame', steel = 'metal' } = {}) => k.at(0, -3.4, 0, () => {
+  const box = (x, y, z, w, h, d, slot = m, b = 0) => k.at(x, y, z, () => k.box(w, h, d, { m: slot, b }))
+  k.one(() => { k.at(0, -9.75, 0, () => k.box(16.5, 19.5, 7.5, { m, b: .35 })); for (const r of [0, PI]) k.at(0, 0, 0, () => k.at(-5.4, -6.4, 3.8, () => pale(k, () => stencil(k, [[[0, 4.4], [2.8, 4.4], [1.2, 2.6], [2.7, 1.5], [2.5, .2], [0, .1]], [[4.8, 4.6], [4.8, 0]], [[7, 2.9], [5, 1.4], [7.1, 0]], [[10.4, 2.8], [8.5, 2.8], [8.4, .5], [10.2, .5]], [[10.4, 3.1], [10.4, -1.1], [8.5, -1.4]]], { m: white, w: .62 })), [0, 0, 0], .9), [0, r, 0]) })
+  for (const s of [1, -1]) box(s * 8.2, -9.75, 0, .5, 19.9, 7.9); box(0, -19.2, 0, 16.9, .6, 7.9); box(0, -.3, 0, 16.9, .6, 7.9); box(0, .1, 0, 8.6, .25, 3.6, 'ink')
+  k.tube([[-3.9, 0, 0], [-4.1, 2.4, 0], [-3.4, 3.4, 0], [3.4, 3.4, 0], [4.1, 2.4, 0], [3.9, 0, 0]], .45, { m: steel, n: 6, step: 2 })
+  for (const s of [1, -1]) k.at(0, -13.4, s * 3.75, () => k.lathe(s > 0 ? [[1.7, 0], [1.6, .18], [0, .2]] : [[0, -.2], [1.6, -.18], [1.7, 0]], { axis: 'z', n: 12, m: paper }))
+  // the holder in the lid, the fuse in one slack turn, the igniter with its torn cord
+  k.at(6.3, 0, 0, () => { k.lathe([[1.6, 0], [1.5, .3], [0, .35]], { n: 10, m: paper }); k.lathe([[1, .2], [1, 2.6], [.65, 3.2], [0, 3.3]], { n: 8, m: brass }) })
+  k.tube([[6.3, 3, 0], [6.6, 5.2, .5], [9.4, 6.2, 1.2], [11.6, 3.6, 1.6], [10.8, .2, 1.4], [10.4, -2.4, 1]], .42, { m: fuse, n: 5, step: 3 }); k.at(10.3, -5.4, .9, () => { k.lathe([[0, -3], [.7, -3], [.8, -2.6], [.8, 2.8], [.5, 3.2], [0, 3.2]], { n: 8, m: brass }) })
+})
+
+// The pioneer of an infantry division before the bridgehead of Anzio, February 1944: he runs at a strongpoint, bent low, and swings the charge of 3 kg back to throw it, his Gewehr 43 by its balance in the left hand. The helmet under wire mesh, the blouse of 1943 closed against the cold, with black edges on the shoulder straps, wide trousers, canvas gaiters over laced boots.
+// The pouch for his magazines left, the one for clips right; bread bag and bottle, the folding spade with the bayonet, the tent cloth rolled behind.
+const SWING = { place: [-1.72, -.75, -2.45], rot: [0, -PI / 2, -.6], right: [-.7, .1, -.4], free: true }, RUN = { hip: [.56, 4.75], waist: 5.64, foot: [.72, 1.75, -1.45], bow: .3, chest: .42 }, RIFLE = fineG43()
+const CHARGE = { len: 30, trigger: false, grip: { at: [0, 0, 0], bar: [1, 0, 0], thick: 1.1, back: [0, 0, 1] }, muzzle: 0, draw: k => throwCharge(k) }
+models['de-inf-sturmpioneer-g43'] = {
+  family: 'de-engineers', real: true,
+  paint: { main: '#737a69', panel: '#5c6650', trim: '#a39670', frame: '#764a31', metal: '#37383a', rubber: '#686d64', glow: '#ffffff', accent: '#dba883', ink: '#15120f', glass: '#565b4c' },
+  build(rig, u) {
+    const r = soldier(rig, u, {
+      pose: SWING, bones: RUN, look: -.1, gun: CHARGE,
+      left: { at: [1.85, -1.35, -.12], rot: [.09, -.04, 0], draw: k => cm(k, () => RIFLE.draw(k, { strap: null })), grip: { at: [0, -1 * CM, 21 * CM], bar: [0, 0, 1], back: [1, -.04, 0], pole: [.76, .23, -.52], thick: 3 }, mouth: [[0, 0, 77 * CM]], swing: .1 },
+      coat: tunic({ year: 43, piping: 'metal', rank: 1 }), legs: trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+      head(k) { tiredFace(k, { who: 'a', beard: .6 }); helmets.stahlhelm(k, { m: 'panel', id: 72, dress: (q, H) => chickenWire(q, H, { id: 72, w: .26 }) }) },
+      ...kit({ ammo: 'rifle', ammoSides: [-1], tin: false, spade: 'folding', canvas: 'trim', buckle: 'rubber', zelt: 'belt', extra: { belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }) } } }),
+    })
+    // the charge is no gun: what fires is the rifle in the other hand
+    const [charge, rifle] = r.holds; charge.mouth = undefined; rig.main = rifle; rig.second = undefined; return r
+  },
 }

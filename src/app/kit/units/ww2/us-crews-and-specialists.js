@@ -1,16 +1,19 @@
-// US crews and specialists: the aid man of a rifle company and the crewman of a tank. Also the bags of the aid man with their yoke, the red cross for helmet and arm, the dressing; the tank helmet with its goggles, the bib overall and the pistol under the arm, for whoever wears them.
+// US crews and specialists: the aid man of a rifle company, the crewman of a tank and the forward observer of the artillery. Also the bags of the aid man with their yoke, the red cross for helmet and arm, the dressing; the tank helmet with its goggles, the bib overall and the pistol under the arm; the field telephone in its leather case with handset and wire, for whoever wears or uses them.
 // Colours as in us-dress.js: main the jacket, trim webbing, metal steel, rubber the helmet, accent skin, ink. The aid man has frame for wool, leather and hair together and panel for the red of the cross; glass is his white.
 import { BELT, CM, STAND, around, cloth, cm, dyed, hang, lay, patch, pen, ribbon, round, sack, shell, soldier, strap, surf, trunk } from './people.js'
 import { Euler, Matrix4, Vector3 } from 'three'
 import { limb } from '../../beasts.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
-import { canteen, fieldFace, fieldJacket41, firstAid, flat, helmetM1, ivy, painted, pistolBelt, pistolPouch, seam, sewn, toned, woolTrousers } from './us-dress.js'
+import { canteen, fieldFace, fieldJacket41, firstAid, flat, helmetM1, holster, ivy, painted, pistolBelt, pistolPouch, seam, sewn, toned, woolTrousers } from './us-dress.js'
 import { greaseGun } from './us-engineers.js'
-import { tankJacket } from './us-officers.js'
-import { highNeck } from './us-mortar.js'
+import { bars, glasses, mapBoard, mapCase38, onShoulders, overShoulder, pencil, tankJacket } from './us-officers.js'
+import { highNeck, posed } from './us-mortar.js'
 import { looseTrousers } from './us-riflemen.js'
-import { goggles44 } from './us-scouts.js'
+import { goggles44, neckScarf } from './us-scouts.js'
 import { stance } from './uk-dress.js'
+import { M, put, real } from './rolling.js'
+import { spare } from './de-grw-34.js'
+import { inCm } from './de-mg-team.js'
 
 export const models = {}
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -170,4 +173,79 @@ models['us-inf-crewman-m3'] = {
     chest: (k, S) => shoulderHolster(k, S),
     more: stance({ left: [.62, .3, .26], right: [.68, -.34, .4], tilt: -.02 }),
   }),
+}
+
+// ================================================================ the forward observer of the artillery
+/** The handset of the field telephone in centimetres around the middle of its grip: black, Y runs along it up to the ear, the two round cups look to +Z. */
+export const handsetTS9 = (k, { m = 'metal', hole = 'ink' } = {}) => {
+  k.loft([[-10.2, .7, .8], [-9.4, 1.35, 1.25], [-6, 1.25, 1.3], [0, 1.3, 1.45], [6, 1.25, 1.3], [9.4, 1.35, 1.25], [10.2, .7, .8]].map(([y, a, b]) => ({ y, p: [[-a * .6, -b], [a * .6, -b], [a, -b * .45], [a, b * .45], [a * .6, b], [-a * .6, b], [-a, b * .45], [-a, -b * .45]] })), { m })
+  for (const s of [1, -1]) k.at(0, s * 8, .3, () => { k.lathe([[1.5, -.9], [2.1, -.2], [2.6, 1.4], [2.95, 2.3], [2.95, 3.5], [2.6, 4.1], [2.0, 4.0], [1.2, 3.5]], { axis: 'z', n: 16, m }); k.at(0, 0, 3.5, () => k.lathe([[1.25, 0], [0, .02]], { axis: 'z', n: 10, m: hole })) })
+  k.at(0, 1.6, -1.35, () => k.box(.9, 3.4, .7, { m: hole, b: .2 }))
+}
+/**
+ * The field telephone EE-8 in its tall case of brown leather, in centimetres from the middle of its foot, its front at +Z: two rows of pale stitches at the foot, a brass stud for the flap. open: the lid stands up behind, and the black works with their posts for the wire are seen at +X, beside them the empty place for the handset. The crank is at +X, the strap with its buckle hangs down at -X. cordAt, wireAt: where the cord and the wire leave it.
+ */
+export const telephoneEE8 = Object.assign((k, { m = 'frame', black = 'metal', brass = 'trim', thread = 'trim', hole = 'ink', open = true } = {}) => {
+  const W = 9.6, D = 4.6, H = 22, skin = (w, d, r = 1.3) => [[-w + r, -d], [w - r, -d], [w, -d + r], [w, d - r], [w - r, d], [-w + r, d], [-w, d - r], [-w, -d + r]]
+  k.loft([[0, .97], [.9, 1.02], [1.8, .985], [10, 1], [H, .99]].map(([y, q]) => ({ y, p: skin(W * q, D * q) })), { m })
+  for (const y of [.75, 1.5]) for (let i = 0; i < 13; i++) k.at(-8.4 + i * 1.4, y, D + .12, () => k.box(.85, .22, .16, { m: thread, b: 0 }))
+  for (const [x, y] of [[-.6, 12.2], [0, 17.6]]) k.at(x, y, D, () => k.lathe([[.55, 0], [.45, .22], [0, .25]], { axis: 'z', n: 8, m: brass }))
+  if (open) {
+    k.at(0, H + .05, 0, () => { k.at(-4.6, -.3, 0, () => k.box(8.2, .7, 7.6, { m: hole, b: 0 })); k.at(4.6, .2, .2, () => k.box(8.6, 1.6, 7.6, { m: black, b: .3 })); for (const x of [2.4, 5.2]) k.at(x, 1, -1.6, () => k.lathe([[.75, 0], [.75, .9], [.45, 1], [.45, 1.5], [.8, 1.6], [.8, 2.1], [0, 2.2]], { n: 8, m: brass })); for (const z of [-2, 1.4]) k.at(7.6, 1, z, () => k.lathe([[.7, 0], [.7, 1.5], [0, 1.6]], { n: 8, m: 'metal' })) })
+    // the lid: its flat part stands up at the back edge, its flap with the waved edge bends forward above it, a cheek at each end
+    k.at(0, H - .2, -D + .2, () => {
+      plate(k, [[-W, 0], [W, 0], [W + .2, 9], [-W - .2, 9]], -.5, .6, m, .15)
+      k.at(0, 8.9, -.2, () => plate(k, [[-W - .2, 0], [W + .2, 0], [W + .2, 5.4], [6.4, 6], [3.4, 7.6], [0, 8], [-3.4, 7.6], [-6.4, 6], [-W - .2, 5.4]], -.3, .6, m, .15), [.75, 0, 0])
+      for (const s of [1, -1]) k.at(s * W, 4.6, 1.1, () => k.box(.5, 8.6, 2.6, { m, b: .15 }))
+    }, [-.3, 0, 0])
+  } else { k.loft([[0, 1], [1.4, .99], [2.3, .93], [2.7, .82]].map(([y, q]) => ({ y: y + H, p: skin(W * q + .3, D * q + .3) })), { m }); plate(k, [[-W - .3, H + .4], [W + .3, H + .4], [W + .3, 17.2], [6.4, 16.6], [3.4, 15], [0, 14.6], [-3.4, 15], [-6.4, 16.6], [-W - .3, 17.2]], D - .1, .6, m, .2); k.at(0, 16, D + .5, () => k.lathe([[.95, 0], [.8, .4], [0, .5]], { axis: 'z', n: 10, m: brass })) }
+  // the crank at its side, and the strap
+  k.at(W, 15, .4, () => { k.lathe([[1.1, 0], [1.1, .7], [0, .75]], { axis: 'x', n: 8, m: 'metal' }); k.tube([[.5, 0, 0], [1.3, 0, 0], [1.5, -.6, 0], [1.5, -5.4, 0]], .36, { m: 'metal', n: 5, step: 1 }); k.at(1.4, -5.4, 0, () => k.lathe([[.7, 0], [.8, 1.2], [.6, 2.4], [0, 2.5]], { axis: 'x', n: 8, m: black })) })
+  for (const s of [1, -1]) k.at(s * (W + .2), 18.6, 0, () => k.box(.5, 3.2, 3, { m, b: .1 }))
+  ribbon(k, [[[-W - .5, 19.6, 0], [-1, .3, 0]], [[-W - 2.2, 18.2, .2], [-1, .6, 0]], [[-W - 3.6, 12, .6], [-1, .1, 0]], [[-W - 3.4, 5, 1.6], [-1, 0, .1]], [[-W - 4.4, 1.2, 2.6], [-.6, 1, 0]], [[-W - 8, .5, 4], [0, 1, 0]], [[-W - 11, .5, 7.5], [0, 1, 0]], [[-W - 9, .6, 12], [0, 1, 0]]], 2.4, .35, { m, under: true })
+  k.at(-W - 9.6, 1, 11, () => { for (const z of [-1.1, 1.1]) k.at(0, 0, z, () => k.box(3.4, .5, .5, { m: 'metal', b: 0 })); for (const x of [-1.5, 1.5]) k.at(x, 0, 0, () => k.box(.5, .5, 2.6, { m: 'metal', b: 0 })) }, [0, .5, 0])
+}, { cordAt: [1.0, 23.4, 3.2], wireAt: [[2.4, 24.6, -1.6], [5.2, 24.6, -1.6]] })
+/** The wire of the field telephone on the ground: two thin black strands twisted around each other along the places P, in metres. */
+export const fieldWire = (k, P, { m = 'ink', r = .0022, twist = .07 } = {}) => { const long = P.slice(1).reduce((a, p, i) => a + Math.hypot(...sub(p, P[i])), 0), n = Math.ceil(long / .035), at = t => { const x = t * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)), f = x - i, [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]]; return [0, 1, 2].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)) }; for (const s of [1, -1]) k.tube(Array.from({ length: n + 1 }, (_, i) => { const p = at(i / n), a = i / n * long / twist * PI; return [p[0] + Math.cos(a) * r * s, Math.max(r, p[1] + Math.sin(a) * r * s), p[2] + Math.cos(a) * r * s] }), r, { m, n: 3, step: 2 }) }
+/** The 34th Infantry Division: a black water jar of the Mexican kind with a flat rim, on it the red skull of an ox with its wide horns and two black eyes. */
+export const redBull = (k, S, { black = 'ink', red = 'glass', y = -.32, v = -PI / 2 } = {}) => {
+  const B = sewn(k, S, calm(S, y, v, 2.4, 2.1), v); B.area([[-2.3, 3.7], [2.3, 3.7], [2.1, 3.0], [1.9, 2.7], [3.1, 1.7], [3.65, .2], [3.3, -1.5], [2.1, -2.9], [0, -3.6], [-2.1, -2.9], [-3.3, -1.5], [-3.65, .2], [-3.1, 1.7], [-1.9, 2.7], [-2.1, 3.0]], black, .12, { from: [0, .2] })
+  B.area([[-.95, 1.25], [0, 1.4], [.95, 1.25], [1.0, .5], [.62, -.8], [.72, -1.9], [.4, -2.5], [-.4, -2.5], [-.72, -1.9], [-.62, -.8], [-1.0, .5]], red, .24, { from: [0, .2] })
+  for (const e of [1, -1]) { B.stroke([[.7, 1.0], [1.7, .95], [2.3, 1.35], [2.45, 2.15]].map(([a, b]) => [a * e, b]), .55, red, .24); B.stroke([[.8, .45], [1.65, .15]].map(([a, b]) => [a * e, b]), .45, red, .24); B.area(Array.from({ length: 6 }, (_, i) => [e * .5 + Math.sin(i / 3 * PI) * .25, .2 + Math.cos(i / 3 * PI) * .28]), black, .36) }
+}
+
+// Where his telephone stands, in metres, and how it is turned; the handset at his right ear, the glasses below his eyes. And how he kneels: on the right knee, the left arm close to the thigh that stands.
+const PHONE = [-.36, 0, .2], PTURN = -.25, onPhone = ([x, y, z]) => { const c = Math.cos(PTURN), s = Math.sin(PTURN); return [PHONE[0] + (x * c + z * s) * .01, PHONE[1] + y * .01, PHONE[2] + (z * c - x * s) * .01] }
+const TALK = { at: [-.103, 1.064, -.05], up: [-.222, .297, -.929], to: [.975, .051, -.217] }, LENS = { at: [.012, .98, .115], back: [0, .35, -.94], up: [0, .94, .35] }
+const WATCH = {
+  at: [0, .4, -.2], tip: .05, lean: .3, twist: -.35, look: -.12, nod: -.04, tilt: -.06,
+  legs: [{ foot: [.17, .26], way: [.12, 1], knee: [.15, 1, .6] }, { down: [-.25, 1], shin: [.05, -1], dug: true }],
+  arms: [{ at: [.05, .955, .176], bar: [0, .35, -.94], back: [1, .05, .1], on: [.25, .6, .06], r: 2.9 }, { at: TALK.at, bar: TALK.up, back: [-.975, -.051, .217], elbow: [-.4, -1, .4], r: 1.7 }],
+}
+
+// A forward observer of the artillery of the 34th Infantry Division, a lieutenant, on the slopes before Cassino, January 1944: down on his right knee, he gives the correction by field telephone and has just taken the glasses from his eyes, the map on its board before him. The telephone stands open beside him in its tall case of brown leather, its wire runs back to the guns. A net on the helmet, the light field jacket over a brown wool shirt and scarf, a silver bar on each shoulder, brown wool trousers, canvas leggings; on the web belt the pistol at the right, two magazines, bandage and bottle, a map case at the left hip. On the left sleeve the red skull of an ox on a black jar.
+models['us-inf-artillery-observer'] = {
+  family: 'us-crews-and-specialists', real: true,
+  paint: { main: '#918c68', panel: '#6b5837', trim: '#a99a6c', frame: '#5d3926', metal: '#3d4042', rubber: '#4f5339', glow: '#eceeec', accent: '#d6a17e', ink: '#15120f', glass: '#a5281f' },
+  build(rig) {
+    const tur = rig.node(null, [0, 0, 0]), g = rig.add('main', tur, k => real(k, () => {
+      spare(k); put(k, TALK.at, TALK.up, () => inCm(k, () => handsetTS9(k)), TALK.to); put(k, LENS.at, LENS.back, () => inCm(k, () => glasses(k)), LENS.up)
+    }))
+    rig.add('turret', tur, k => real(k, () => posed(k, {
+      coat: fieldJacket41({ patchOn: (q, S) => redBull(q, S) }), legsOf: woolTrousers(),
+      head(k) { fieldFace(k, { who: 'd', stubble: .7, tired: 1 }); helmetM1(k, { net: 'trim', strap: 'back' }) },
+      belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.24 }); pistolPouch(k, S, { at: .1 }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.4 }); hang(k, S, BELT - .1, around(S, BELT, .3), () => mapCase38(k), { off: 2.4 }) },
+      chest(k, S) { neckScarf(k, S); overShoulder(k, S); k.mirror(() => strap(k, S, [[2.16, .84], [2.23, .96], [2.38, 1.5], [2.5, 2.3], [2.53, PI]], 1.1, { m: 'frame', h: .35, d: 2.1, seg: 3 })); onShoulders(k, S, q => bars(q)) }, ...WATCH,
+    })))
+    rig.add('body', tur, k => real(k, () => {
+      spare(k); k.at(...PHONE, () => inCm(k, () => telephoneEE8(k)), [0, PTURN, 0])
+      // the thin strap of the glasses, slack between them and his collar
+      for (const P of [[[.074, .965, .155], [.102, .92, .135], [.113, .888, .07], [.11, .9, .02], [.1, .916, -.006]], [[-.05, .965, .155], [-.062, .908, .125], [-.078, .874, .062], [-.1, .882, .01], [-.13, .915, -.07]]]) ribbon(k, P.map(p => [p, unit([p[0], .25, p[2] + .16])]), .011, .0035, { m: 'frame' })
+      const c = onPhone(telephoneEE8.cordAt); k.tube([[-.081, 1.034, .043], [-.08, 1.0, .07], [-.11, .88, .17], [-.19, .62, .27], [-.28, .36, .31], [-.33, .27, .29], c], .0042, { m: 'ink', n: 6, step: 2 })
+      const [a, b] = telephoneEE8.wireAt.map(onPhone); for (const p of [a, b]) k.tube([p, [p[0] - .01, .2, .1], [-.38, .06, .06], [-.4, .004, .0]], .0022, { m: 'ink', n: 3, step: 3 }); fieldWire(k, [[-.4, .004, 0], [-.43, .004, -.14], [-.36, .004, -.32], [-.4, .004, -.52]])
+      k.at(-.02, .004, .5, () => inCm(k, () => mapBoard(k, { w: 25 })), [0, PI - .2, 0]); k.at(.1, .018, .46, () => inCm(k, () => pencil(k)), [0, .7, 0])
+    }))
+    rig.main = { ...g, mouth: [[0, LENS.at[1] * M, .24 * M]] }
+    return { tur }
+  },
 }

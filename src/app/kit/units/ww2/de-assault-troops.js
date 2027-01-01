@@ -1,10 +1,12 @@
 // German assault troops: the man with the grenade bags, the night marksman, the camouflaged storm trooper and the sergeant with the Knight's Cross.
 import { Euler, Quaternion, Vector3 } from 'three'
 import { rect } from '../../shape.js'
-import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, drape, flex, ribbon, shards, strap, cm, CM, BELT } from './people.js'
+import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, cloth, drape, flex, pen, ribbon, shards, strap, surf, cm, CM, BELT } from './people.js'
 import { cap43, held, kit, mpPouch, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
-import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, faceFringe, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
-import { finely } from './de-panzergrenadiers.js'
+import { kneeling } from './su-partisans.js'
+import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, dyedSurf, faceFringe, gathers, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
+import { coveredHelmet, finely, smockOverBlouse } from './de-panzergrenadiers.js'
+import { fineG43, g43Pouch } from './de-jaeger.js'
 
 export const models = {}
 const PI = Math.PI, lerp = (a, b, t) => a + (b - a) * t, bell = x => Math.exp(-x * x), smooth = (V, t) => { const s = Math.min(Math.max(t, 0), 1) * (V.length - 1), i = Math.min(V.length - 2, Math.floor(s)), f = s - i, a = V[i - 1] ?? V[i], b = V[i], c = V[i + 1], d = V[i + 2] ?? c; return b.map((_, j) => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f * f * f)) }
@@ -208,6 +210,52 @@ models['de-inf-knights-cross-stg44'] = {
     ...kit({ ammo: 'stg44', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', felt: 'glass', extra: {
       belt: (k, S) => hang(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k), { off: .6 }),
       chest(k, S) { neckCross(k, S); buttonRibbon(k, S); lay(k, S, 1.16, .74, () => ironCross(k, { r: 2.2 }), { d: .06 }); assaultBadge(k, S, .93, .5, { d: .06 }) },
+    } }),
+  }),
+}
+
+// ================================================================ the assault party of 1944
+/** The egg hand grenade of 1939 in centimetres, upright: a body of two pressed halves with a seam around its middle, a flat top, the fuse with its two wings and the round cap to unscrew. loop: the slot of a piece of cord around its neck by which it hangs, or null; the cord goes up 4 cm. m: its paint, steel: the fuse, cap: the cap, whose colour tells how long it burns. */
+export const eggGrenade = (k, { m = 'rubber', steel = 'metal', cap = steel, loop = null } = {}) => {
+  k.lathe([[0, -4.3], [1.3, -4.15], [2.3, -3.2], [2.85, -1.6], [2.98, -.25], [3.25, -.15], [3.25, .15], [2.98, .25], [2.75, 1.9], [2.1, 3.5], [1.75, 3.6], [0, 3.6]], { n: 14, m })
+  pale(k, () => { k.at(0, 3.9, 0, () => k.box(3.2, .4, 1.3, { m: steel, b: .1 })); for (const s of [1, -1]) k.at(s * 2.3, 4.45, 0, () => k.box(1.7, .32, 1.2, { m: steel, b: .1 }), [0, 0, s * .75]) })
+  k.lathe([[.75, 3.9], [.75, 4.6], [1.35, 5], [1.4, 5.3], [1.15, 6], [.6, 6.45], [0, 6.5]], { n: 10, m: cap })
+  if (loop) { k.tube([[-.9, 4.3, 0], [0, 4.3, .95], [.9, 4.3, 0], [.5, 6.4, -.9], [0, 8.4, -.9], [-.5, 6.4, -.9], [-.9, 4.3, 0]], .28, { m: loop, n: 4, step: 2 }) }
+}
+/** The close combat knife, in centimetres from the middle of the belt: a plain wooden handle with three rivets above the belt, a small steel guard, a black steel sheath whose spring clip goes over the belt behind the handle. 27 cm in all. wood, m: the sheath, steel: their slots. */
+export const closeKnife = (k, { wood = 'frame', m = 'metal', steel = 'metal' } = {}) => {
+  const Z = 1.5; k.at(0, .2, .75, () => k.box(1.5, 7.6, .35, { m, b: .1 })); k.at(0, 3.9, .1, () => k.box(1.5, .35, 1.5, { m, b: .1 }))
+  k.at(0, 0, Z, () => { k.lathe([[0, -19.2], [.55, -18.7], [1.1, -15.5], [1.42, -11], [1.5, -3.4], [0, -3.4]], { n: 10, m }) }, [0, 0, 0], [1, 1, .62])
+  pale(k, () => k.at(0, -3.05, Z, () => k.box(3.1, .6, 1.5, { m: steel, b: .15 })))
+  k.at(0, 0, Z, () => k.lathe([[1.0, -2.8], [1.12, -1], [1.35, 1.2], [1.15, 3.6], [1.3, 6], [1.45, 7.4], [1.1, 8.5], [0, 8.8]], { n: 10, m: wood }), [0, 0, 0], [1, 1, .78]); pale(k, () => { for (const y of [-1.5, 2.4, 6.6]) k.at(0, y, Z + .92, () => k.lathe([[.3, 0], [.25, .22], [0, .25]], { axis: 'z', n: 6, m: steel })) })
+}
+
+/**
+ * The skirt of the camouflage smock over bent legs: the same cut as that of armySmock() with a belt over it, but laid over the thighs first and printed then, so that the print lies whole on the cloth. Give it as pelvis. shape(S): what lays it there, shape of kneeling(). The other options are those of armySmock().
+ */
+export const smockSkirt = (k, shape, { m = 'main', ink = { b: 'frame', g: 'panel' }, pat = SPLINTER, rain = 'panel', fat = .13, long = 1.2, n = 30, rows = 11, w = .012 } = {}) => {
+  const folds = [[-.42, 2.4, .8, .1, .05, .12, 0], [-.44, -2.4, .8, -.1, .05, .12, 0], [-.44, -.9, .7, -.1, .05, .12, 0]], flat0 = cloth({ one() {}, held: true }, [[-.12, .02, .97 + fat, .72 + fat, .63 + fat, 2.3], [.02, .02, .94 + fat, .69 + fat, .6 + fat, 2.3], [.22, .02, 1.03 + fat, .76 + fat, .7 + fat, 2.3], [long * .5, .01, 1.1 + fat, .8 + fat, .8 + fat, 2.4], [long, 0, 1.13 + fat, .82 + fat, .84 + fat, 2.5]], { n: 22, seg: 1.4, folds })
+  const S = shape(flat0), N = S.n, at = (p, q, d = 0) => S(Math.min(1, p) * N, PI + q * 2 * PI, d)
+  dyedSurf(k, at, { m, ps: rows, qs: n, wide: 142, high: (long + .12) / CM, id: 65, turn: false }, { pat, ink, rain, move: [21, 39] })
+  // the turned hem, and the dark of the inside behind it
+  surf(k, (p, q) => at(1 - p * .16, q, -.05 - .06 * p), { m: 'ink', ps: 1, qs: n, turn: true }); surf(k, (p, q) => at(1, q, -.05 * p), { m, ps: 1, qs: n, id: 65 })
+  pen(k, S, Array.from({ length: 9 }, (_, i) => [-long + .1, PI + i / 8 * 2 * PI]), w, { even: true, d: .035, seg: 5 }); gathers(k, S, -.1, -.42, [-1.0, -.6, 1.5, 2.3, 2.9, 3.5, 4.1, 4.7], w * 2); return S
+}
+
+// A grenadier of an assault party, Gothic Line north of Florence, September 1944: the others go forward and he covers them, on one knee, the butt of his Gewehr 43 in the shoulder, the muzzle a little low, and looks over the sights. The smock in splinter cloth over the field blouse, whose grey collar lies out over it, the cover of the helmet in the same cloth, field grey trousers, canvas gaiters over laced boots.
+// Light kit without a pack: the pouch for his magazines left, the one for clips right, two egg grenades on a strap, the knife on the belt, behind it bread bag and bottle, the folding spade with the bayonet.
+const COVER = kneeling({ foot: [.78, 2.0], bones: { chest: .42, bow: .12 } })
+models['de-inf-stosstruppen-g43'] = {
+  family: 'de-assault-troops', real: true,
+  paint: { main: '#aa9c76', panel: '#4f6440', trim: '#8f855f', frame: '#754832', metal: '#38393b', rubber: '#6a7164', glow: '#ffffff', accent: '#cf9b76', ink: '#15120f', glass: '#77806a' },
+  build: (rig, u) => soldier(rig, u, {
+    pose: { butt: [-.88, 1.9, .54], rot: [.16, .24, .02], right: [-.97, -.3, 0], left: [.36, -.93, .02] }, bones: COVER.bones, look: .04, more: COVER.more,
+    gun: held(fineG43(guns.g43, { low: 2.4 }), { bar: [-.52, .72, .45], back: [-.5, -.69, .53], fixed: true }, { bar: [.62, -.31, .72], back: [-.37, -.92, -.08], fixed: true }),
+    coat: { ...smockOverBlouse(), pelvis: k => smockSkirt(k, COVER.shape, { long: 1.55 }) }, legs: COVER.legs(trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }), { m: 'rubber' }),
+    head(k) { tiredFace(k, { who: 'c', beard: .8 }); coveredHelmet(k) },
+    ...kit({ ammo: 'rifle', ammoSides: [-1], canvas: 'trim', felt: 'glass', tin: false, spade: 'folding', buckle: 'rubber', lift: .7, extra: {
+      belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }); rest(k, S, BELT, around(S, BELT, -.3), () => closeKnife(k), { w: 4, h: 20, off: .4, turn: -.06 }) },
+      chest(k, S) { for (const [y, v, a] of [[1.42, .62, .12], [1.12, .55, -.1]]) hang(k, S, y, v, () => k.at(0, -6, 2.6, () => eggGrenade(k, { m: 'glass', loop: 'trim' }), [0, 0, a]), { off: .5 }) },
     } }),
   }),
 }

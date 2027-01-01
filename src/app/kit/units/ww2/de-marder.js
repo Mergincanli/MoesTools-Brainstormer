@@ -1,5 +1,5 @@
 // The Marder family: a PaK 40 in an open box of thin plates on an old tank hull. Marder I on the French Hotchkiss, Marder III Ausf. M on the Czech 38(t). Measured from drawings and period photos. One metre is 1.7, +X is the left side, z = 0 the middle of the tracks.
-// Made to be used again: pak40 (the gun from its trunnions on), wallsM1 (the box of the Marder I), hullM3 and wallsM3 (hull and gun room of the Ausf. M; the Grille and the Flakpanzer 38(t) stand on the same hull).
+// Made to be used again: pak40 (the gun from its trunnions on), wallsM1 (the box of the Marder I), hullM3 and wallsM3 (hull and gun room of the Ausf. M; the Grille and the Flakpanzer 38(t) stand on the same hull); hull38, fenders38 (the riveted hull of the 38(t) with its engine at the back, open behind the driver's roof), stageH, shieldH (crew stage and folded shield of the Ausf. H).
 import { rect } from '../../shape.js'
 import { sheet as folded } from '../../forms.js'
 import * as A from './armour.js'
@@ -179,5 +179,113 @@ models['de-marder-3-m'] = { family: 'de-marder', real: true, paint: YELLOW, buil
   rig.add('body', null, k => A.coat(k, { camo }, () => { hullM3(k); wallsM3(k); insideM3(k); kitM3(k, { army }) }))
   const tur = rig.node(null, [0, 3.24, -1.7])
   rig.main = rig.add('main', tur, k => { let r; A.coat(k, { camo, off: [9, 3.4, 6] }, () => { shieldM3(k); r = pak40(k, { tip: 5.05 }) }); return r })
+  return { gun: tur }
+} }
+
+// ================================================================ Marder III Ausf. H on the 38(t), Sd.Kfz. 138: engine at the back, the gun in the middle
+/** On the front of the superstructure of a 38(t), on its glacis, on its nose plate. */
+const onFront38 = (k, x, y, fn) => A.on(k, [x, y, 2.27 - (y - 1.94) * .257], [0, .249, .968], fn), onGlacis38 = (k, x, z, fn, up) => A.on(k, [x, 1.95 - (z - 2.27) * .413, z], [0, .924, .382], fn, up), onNose38 = (k, x, y, fn) => A.on(k, [x, y, 3.38 - (1.44 - y) * .129], [0, -.128, .992], fn)
+/** The riveted hull of a 38(t) with its engine at the back, without roof behind z = 1.35: upright nose plate with two hooks, gentle glacis with a hatch, upright front with two visors and the ball machine gun left of the middle, rounded sides over the engine, sloped rear deck, round cover on the back. */
+export function hull38(k) {
+  A.prism(k, [[2.2, 1.97], [3.34, 1.51], [3.39, 1.44], [3.3, .82], [3.06, .7], [-3.2, .7], [-3.56, .92], [-3.6, 1.6], [-3.42, 1.84], [-2.7, 2.12], [-2.7, 1.86], [2.2, 1.86]], { w: 2.3, b: .04 })
+  A.prism(k, [[2.28, 1.9], [2.13, 2.49], [1.35, 2.49], [1.35, 1.84], [2.28, 1.84]], { w: 2.26, b: .035 }); k.at(0, 1.88, .2, () => k.plate(rect(2.2, 2.5), .03, { m: 'frame', b: 0 }))
+  A.prism(k, [[-1.0, 1.84], [-1.0, 2.3], [-2.72, 2.2], [-2.72, 1.84]], { w: 1.9, b: .03 })
+  k.mirror(s => {
+    k.at(1.1, 0, 0, () => A.prism(k, [[1.4, 1.84], [1.4, 2.42], [-1.05, 2.36], [-1.05, 1.84]], { w: .07, b: .015 })); k.at(.93, 1.98, 0, () => k.lathe([[0, -2.74], [.28, -2.74], [.3, -2.7], [.3, -.95], [0, -.95]], { axis: 'z', n: 16 }))
+    row(k, [1.14, 2.38, 2.05], [1.14, 2.32, -.9], 11, [1, 0, 0], .032); row(k, [1.14, 1.92, 2.05], [1.14, 1.88, -.9], 8, [1, 0, 0], .032)
+    // nose: a flange of rivets on each side, a hook on a plate
+    onNose38(k, 1.06, 1.14, () => k.box(.15, .03, .6, { b: .01 })); row(k, [1.06, 1.38, 3.4], [1.06, .9, 3.34], 5, [0, -.128, .992], .036)
+    onNose38(k, .79, 1.02, () => { k.plate(A.oblong(.3, .3, .05), .035, { b: .012 }); k.tube([[0, .03, .1], [0, .14, .1], [0, .2, .03], [0, .18, -.07], [0, .09, -.11]], .036, { n: 6, m: 'frame', step: 2 }) })
+    row(k, [1.07, 1.83, 2.55], [1.07, 1.54, 3.24], 5, [0, .924, .382], .034); onGlacis38(k, .48, 2.52, () => { k.at(0, .05, 0, () => A.brick(k, .17, .06, .1)) })
+    onFront38(k, s > 0 ? .79 : .62, 2.26, () => { k.plate(A.oblong(.44, .3, .05), .05, { b: .018 }); k.at(0, .05, .1, () => A.prism(k, [[-.05, 0], [.06, 0], [.05, .09], [-.02, .1]], { w: .44, b: .015 })); k.at(0, .05, -.045, () => { A.brick(k, .34, .07, .12); k.at(0, .037, 0, () => A.brick(k, .22, .008, .04, { m: 'ink' })) }) })
+    // the plate that stands across the fender and runs out into it in a curve
+    sheet(k, [[1.1, 2.47, 2.1], [1.1, 1.9, 2.1], [1.8, 1.9, 2.1], [1.8, 1.96, 2.1], [1.5, 2.02, 2.1], [1.28, 2.16, 2.1], [1.16, 2.36, 2.1]], .035)
+  })
+  row(k, [-.98, 1.38, 3.392], [.98, 1.38, 3.392], 10, [0, -.128, .992], .036); row(k, [-.98, .9, 3.33], [.98, .9, 3.33], 10, [0, -.128, .992], .036); row(k, [-1.0, 1.55, 3.23], [1.0, 1.55, 3.23], 12, [0, .924, .382], .034)
+  for (const y of [2.43, 2.01]) { const z = 2.27 - (y - 1.94) * .257; row(k, [-1.02, y, z], [-.3, y, z], 4, [0, .249, .968], .034); row(k, [.66, y, z], [1.02, y, z], 3, [0, .249, .968], .034) }
+  onGlacis38(k, 0, 2.84, () => { k.plate(A.oblong(1.3, .74, .1), .03, { b: .012 }); k.at(0, .03, .01, () => { for (const [x, z, w, l] of [[-.56, 0, .05, .6], [.56, 0, .05, .6], [0, .31, 1.1, .05]]) k.at(x, .012, z, () => A.brick(k, w, .025, l)) }) })
+  // the ball with its ring of bolts and the machine gun
+  onFront38(k, .26, 2.22, () => { k.lathe([[.27, 0], [.27, .05], [.24, .08], [.2, .08], [.17, .12], [.13, .2], [0, .22]], { n: 20, hi: [1] }); k.one(() => { for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * PI * 2; k.at(Math.cos(a) * .225, .08, Math.sin(a) * .225, () => k.lathe([[.032, 0], [0, .03]], { n: 5 })) } }); k.at(0, .18, .01, () => k.lathe([[.075, 0], [.075, .2], [.045, .24], [.045, .52], [.055, .53], [.055, .6], [0, .6]], { n: 9, m: 'frame', hi: [1] }), [.1, 0, 0]) })
+  // the back: round cover, rivets
+  A.on(k, [0, 1.3, -3.585], [0, -.05, -1], () => { k.lathe([[.47, 0], [.47, .035], [.4, .05], [.2, .11], [.14, .2], [0, .21]], { n: 22, hi: [1] }); k.one(() => { for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; k.at(Math.cos(a) * .42, .04, Math.sin(a) * .42, () => k.lathe([[.03, 0], [0, .03]], { n: 5 })) } }) })
+  for (const s of [1, -1]) row(k, [s * 1.05, .95, -3.57], [s * 1.05, 1.55, -3.6], 5, [0, 0, -1], .034); row(k, [-.9, 1.68, -3.54], [.9, 1.68, -3.54], 8, [0, .6, -.8], .034)
+}
+/** Its fenders: straight, falling to the back, three ribs, the front bent down with a plate to the nose, small triangles that hold them. */
+export function fenders38(k) {
+  const y = z => 1.984 + (z - 3.2) * .0453
+  k.mirror(() => {
+    k.at(1.49, 0, 0, () => A.prism(k, [[3.2, y(3.2)], [3.46, 1.95], [3.7, 1.83], [3.68, 1.79], [3.44, 1.9], [3.2, y(3.2) - .045], [-3.75, y(-3.75) - .045], [-3.75, y(-3.75)]], { w: .68, b: 0 }))
+    k.one(() => { for (const x of [1.34, 1.52, 1.7]) k.at(x, y(-.3) + .008, -.3, () => A.brick(k, .035, .025, 6.8), [-.0453, 0, 0]) }); k.at(1.82, y(-.3) - .03, -.3, () => A.brick(k, .03, .08, 6.8), [-.0453, 0, 0])
+    sheet(k, [[1.16, 1.97, 3.2], [1.16, 1.84, 3.64], [1.16, 1.48, 3.36], [1.16, 1.86, 2.3]], .035)
+    for (const z of [.25, -1.15, -2.6]) k.at(0, 0, z, () => sheet(k, [[1.14, y(z) + .01, 0], [1.56, y(z) + .01, 0], [1.14, y(z) + .26, 0]], .03))
+  })
+}
+/** Corners of the shield, left: foot and top beside the gun, the bend to the wing, the bend to the side, the side's back edge. */
+const CH = { A0: [.25, 2.5, 1.82], A1: [.25, 4.0, 1.02], I: [.66, 2.5, 1.8], J: [.37, 4.0, 1.01], K0: [1.38, 2.5, 1.08], K: [1.54, 2.34, 1.0], T: [1.0, 4.0, .44], S: [.97, 4.1, -.38], R: [1.01, 3.97, -.66], M: [1.4, 2.78, -1.45], L: [1.54, 2.46, -1.45], L1: [1.56, 2.36, -1.35] }
+/** The shield of the Ausf. H: two narrow plates beside the gun, two wings folded back from them, two sides that lean in and slope down to the back, a piece of roof cut round behind. Open at the back. */
+export function shieldH(k, th = .05) {
+  const { A0, A1, I, J, K0, K, T, S, R, M, L, L1 } = CH, W = [.62, .33, .71], N = [1, .33, 0]
+  k.mirror(s => {
+    sheet(k, [A0, I, J, A1], th); sheet(k, [I, K0, K, T, J], th); sheet(k, [K, L1, L, M, R, S, T], th)
+    // rivets: double along the bend, along the foot, up the seam beside the gun
+    row(k, [1.44, 2.44, 1.05], [.93, 3.92, .52], 10, W, .03); row(k, [1.5, 2.46, .88], [1.04, 3.88, .32], 10, N, .03); row(k, [1.51, 2.42, .7], [1.51, 2.42, -1.2], 9, N, .03); row(k, [.72, 2.56, 1.76], [1.32, 2.56, 1.17], 5, W, .03); row(k, [.62, 2.6, 1.77], [.38, 3.9, 1.1], 7, [.1, .47, .88], .028); row(k, [.45, 3.92, .98], [.92, 3.92, .54], 4, W, .028); row(k, [1.0, 3.95, .3], [.98, 4.02, -.3], 4, N, .028)
+    k.one(() => { for (const [x, y, z] of [[1.02, 4.0, .36], [.99, 4.08, -.34]]) k.at(x, y, z, () => { k.rod(.022, .22, { axis: 'y', m: 'frame', n: 5 }); k.at(0, .2, 0, () => A.brick(k, .09, .03, .03, { m: 'frame' })) }) })
+  })
+  // the plate that closes the slot above the gun, the roof with its round edge
+  sheet(k, [[-.25, 3.58, 1.245], [.25, 3.58, 1.245], A1, [-.25, 4.0, 1.02]], th)
+  k.at(0, 4.0, .44, () => k.plate([[.37, .57], [1.0, 0], [.97, -.8], [.8, -.62], [.5, -.42], [.2, -.33], [-.2, -.33], [-.5, -.42], [-.8, -.62], [-.97, -.8], [-1.0, 0], [-.37, .57]], .04, { b: .012 }), [.13, 0, 0])
+  // the gunner's window in the left wing and the bent shutter that stands open beside it
+  A.on(k, [.86, 3.5, 1.02], W, () => { k.plate(rect(.2, .3), .03, { m: 'ink', b: 0 }); k.at(.24, .02, -.02, () => { sheet(k, [[-.17, .02, -.2], [-.05, .09, -.2], [.1, .11, -.2], [.2, .05, -.2], [.2, .05, .2], [.1, .11, .2], [-.05, .09, .2], [-.17, .02, .2]], .03) }) })
+}
+/** What the crew has around it: the cheeks that carry the gun, the seats, bins and rounds on the walls. */
+function insideH(k) {
+  k.mirror(s => { k.at(.42, 0, 0, () => A.prism(k, [[.1, 1.9], [1.5, 1.9], [1.35, 2.5], [1.02, 3.12], [.68, 3.12], [.4, 2.6]], { w: .09, b: .02 })); if (s < 0) k.at(1.03, 2.42, -.55, () => { k.box(.42, .6, .8, { b: .025, foot: true }); k.at(-.215, .32, 0, () => A.brick(k, .02, .5, .64, { m: 'frame' })) }); else { k.at(1.08, 2.5, -.55, () => { A.brick(k, .3, .05, .7); for (const z of [-.2, 0, .2]) k.at(-.06, .03, z, () => k.lathe([[.1, 0], [.1, .42], [.07, .5], [.07, .6], [.02, .78], [0, .78]], { n: 9, m: z ? 'metal' : 'frame', hi: [2] })) }) } })
+  k.at(.62, 1.9, -.5, () => { k.rod(.05, .5, { axis: 'y', m: 'metal', n: 7 }); k.at(0, .5, 0, () => k.lathe([[.2, 0], [.22, .03], [.2, .09], [0, .1]], { n: 12, m: 'trim' })) }); k.at(0, 1.9, .8, () => k.lathe([[.6, 0], [.6, .1], [.5, .16], [0, .16]], { n: 18, hi: [1] }))
+}
+/** The stage for the crew over the engine: a floor with a lid, two sides of perforated plate that slope outwards, a grid of bars behind, all in a frame on four struts. */
+export function stageH(k) {
+  k.at(0, 2.32, -2.14, () => { k.plate(rect(1.84, 1.5), .05, { b: .015 }); k.plate(A.oblong(.8, .7, .06), .075, { b: .015 }); k.at(0, .075, .1, () => A.handle(k, .26, .07)); k.one(() => { for (const x of [-.25, .25]) k.at(x, .07, -.33, () => A.brick(k, .16, .05, .1)) }) })
+  const dot = (p, n, u, v, r) => { const q = (a, b) => p.map((x, i) => x + u[i] * a * r + v[i] * b * r + n[i] * .032); k.quad(q(0, -1), q(-1, 0), q(0, 1), q(1, 0), n) }
+  k.mirror(s => {
+    sheet(k, [[.9, 2.36, -1.42], [1.38, 2.6, -1.5], [1.38, 2.6, -2.9], [.9, 2.36, -2.86]], .035); const n = [-.447, .894, 0], u = [.894, .447, 0], v = [0, 0, 1]
+    k.one(() => { A.begin(k, 'ink'); for (let i = 0; i < 3; i++) for (let j = 0; j < 9; j++) { const t = .22 + i * .27, p = [.9 + .48 * t, 2.36 + .24 * t, -1.62 - j * .138 - (i % 2) * .05]; dot(p, n, u, v, .05); dot(p, n.map(x => -x), v, u, .05) } })
+    sheet(k, [[.9, 2.36, -2.86], [1.38, 2.6, -2.9], [1.16, 2.62, -3.28]], .035)
+    k.tube([[1.38, 2.62, -1.5], [1.38, 2.62, -2.9], [1.16, 2.64, -3.3]], .035, { n: 5, step: 1 }); k.tube([[1.16, 2.62, -3.28], [1.12, 2.2, -3.2], [1.08, 1.86, -3.3]], .035, { n: 5, step: 1 }); k.tube([[1.38, 2.58, -2.2], [1.24, 2.25, -2.1]], .03, { n: 5, step: 1 }); sheet(k, [[1.12, 1.8, -3.5], [1.12, 1.84, -2.72], [1.12, 2.2, -2.72]], .035)
+  })
+  k.one(() => { k.tube([[-1.16, 2.64, -3.3], [1.16, 2.64, -3.3]], .035, { n: 5, step: 1 }); for (const t of [.3, .65]) k.tube([[-1.2 + t * .1, 2.37 + .27 * t, -2.88 - .4 * t], [1.2 - t * .1, 2.37 + .27 * t, -2.88 - .4 * t]], .02, { n: 4, step: 1 }); for (let i = 0; i < 15; i++) { const x = (i - 7) * .15; k.tube([[x, 2.36, -2.86], [x, 2.63, -3.29]], .017, { n: 4, step: 1 }) } })
+}
+/** On the outside, as on the ones in the harbour of Tunis: a low box and a perforated one on the right fender, cans, the jack, links; bar, shovel and links on the left; rusty silencer with its pipe turned up on the left, small lamp pot and a coil of cable behind; a pack in a rack on the right of the shield. */
+function kitH(k, { cross }) {
+  const link = A.castLink({ guides: 1, pockets: 2 }), y = z => 1.99 + (z - 3.2) * .0453, put = (x, z, fn) => k.at(x, y(z), z, fn, [-.0453, 0, 0])
+  put(-1.5, 2.7, () => { k.box(.5, .13, .74, { b: .02, foot: true }); k.at(0, .13, 0, () => A.handle(k, .18, .06)) })
+  put(-1.5, 1.28, () => { k.box(.5, .36, .6, { b: .02, foot: true }); k.one(() => { A.begin(k, 'ink'); for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) { const P = (a, b) => [-.255, .07 + i * .075 + a * .02, -.23 + j * .092 + b * .02]; k.quad(P(0, -1), P(-1, 0), P(0, 1), P(1, 0), [-1, 0, 0]) } }) })
+  for (const z of [.72, .36, 0]) put(-1.5, z, () => { k.box(.44, .28, .3, { b: .03, foot: true }); k.at(0, .15, 0, () => A.brick(k, .46, .3, .05, { m: 'frame' })) })
+  put(-1.48, -.95, () => A.tool(k, 'jack', 1)); put(-1.66, -2.2, () => A.spareTrack(k, 6, link, .34, .18, { bar: false, along: 'z' })); put(-1.48, -3.3, () => A.spareTrack(k, 4, link, .44, .18, { bar: false })); A.on(k, [-1.78, 1.76, -3.0], [-1, .2, 0], () => k.lathe([[.075, 0], [.075, .04], [.05, .05], [0, .05]], { n: 10, m: 'trim' }))
+  // left
+  put(1.5, 2.75, () => { k.box(.46, .15, .62, { b: .02, foot: true }) }); put(1.4, .5, () => A.tool(k, 'bar', 1.5)); put(1.64, .2, () => A.tool(k, 'shovel', 1.1)); put(1.36, -1.5, () => A.tool(k, 'crank', .8)); put(1.5, -2.9, () => A.spareTrack(k, 5, link, .44, .18, { bar: false, along: 'z' })); put(1.52, 1.5, () => A.bin(k, .42, .26, .5, { straps: 0 }))
+  // behind
+  k.at(.18, 2.06, -3.74, () => { k.lathe([[0, -.76], [.17, -.76], [.19, -.72], [.19, .72], [.17, .76], [0, .76]], { axis: 'x', n: 14, m: 'trim', hi: [1, 3] }); k.tube([[.74, 0, 0], [.94, 0, 0], [1.06, .08, 0], [1.08, .24, 0]], .07, { n: 7, m: 'trim', step: 2 }); k.one(() => { for (const x of [-.5, .5]) k.at(x, -.02, .14, () => A.brick(k, .08, .12, .34, { m: 'frame' })) }); k.tube([[-.6, -.1, .05], [-.66, -.3, .1]], .06, { n: 7, m: 'trim', step: 1 }) })
+  k.at(-.84, 1.7, -3.72, () => k.lathe([[0, -.2], [.1, -.18], [.14, -.1], [.14, .1], [.1, .18], [0, .2]], { axis: 'x', n: 12 })); k.at(-.98, 1.12, -3.62, () => k.lathe([[0, -.24], [.13, -.24], [.13, .1]], { axis: 'z', n: 12 }))
+  k.one(() => { for (const [r, a, b] of [[.5, .02, 0], [.44, -.06, .05]]) k.tube(Array.from({ length: 17 }, (_, i) => { const t = i / 16 * PI * 2; return [.12 + a + Math.cos(t) * r * .82, 1.24 + b + Math.sin(t) * r, -3.84 - Math.sin(t) * .03] }), .032, { n: 5, m: 'metal', step: 1 }) })
+  k.mirror(() => A.on(k, [.72, .98, -3.58], [0, 0, -1], () => A.shackle(k, { w: .2, l: .32, r: .038 })))
+  // the prop: two legs and the clamp that holds the barrel before the shield
+  k.at(0, 2.5, 2.24, () => { k.at(0, -.02, -.04, () => A.brick(k, .8, .06, .24)); k.at(0, 0, 0, () => { k.mirror(() => { sheet(k, [[.4, 0, 0], [.27, 0, 0], [.13, .6, 0], [.2, .64, 0]], .06); k.at(.33, .05, 0, () => k.rod(.05, .18, { axis: 'x', m: 'frame', n: 7 })) }); k.at(0, .24, 0, () => A.brick(k, .44, .07, .05)); k.tube([[.18, 1.06, 0], [.2, .8, 0], [.15, .66, 0], [0, .6, 0], [-.15, .66, 0], [-.2, .8, 0], [-.18, 1.06, 0]], .05, { n: 6, step: 2 }) }, [.42, 0, 0]) }); k.at(-.04, 2.2, 2.3, () => A.brick(k, .1, .56, .05), [-.25, 0, 0])
+  // the shield's sides: cross low in front; a pack strapped into a rack on the right; aerial on the left
+  const at = (s, y, z) => [s * (1.56 - (y - 2.34) * .33), y, z]
+  for (const s of [1, -1]) { A.on(k, at(s, 2.84, .48), [s, .33, 0], () => k.at(0, .012, 0, () => cross(s))) }
+  A.on(k, at(-1, 3.1, -.12), [-1, .33, 0], () => {
+    k.box(.84, .4, .56, { m: 'panel', b: .06, foot: true }); k.one(() => { for (const z of [-.15, .15]) k.at(0, .205, z, () => A.brick(k, .87, .43, .05, { m: 'frame' })) })
+    k.at(0, .2, -.33, () => { for (const y of [-.15, .17]) k.at(0, y, 0, () => { A.brick(k, .92, .1, .06); k.one(() => { A.begin(k, 'ink'); for (let i = 0; i < 5; i++) { const P = (a, b) => [-.34 + i * .17 + a * .03, b * .03, -.034]; k.quad(P(0, -1), P(-1, 0), P(0, 1), P(1, 0), [0, 0, -1]) } }) }); for (const x of [-.25, .25]) k.at(x, 0, 0, () => A.brick(k, .06, .34, .05)) })
+  }, [0, 0, 1])
+  A.on(k, at(1, 3.7, .05), [1, .33, 0], () => A.brick(k, .14, .14, .16)); k.at(1.2, 3.68, .05, () => A.aerial(k, 1.5))
+}
+// Marder III Ausf. H as they stood in the harbour of Tunis in the winter of 1942-43 (10th Panzer Division), all in sand yellow: the riveted hull of the 38(t) with its upright front and ball machine gun, the gun high in the middle behind a folded shield that slopes down to the back, behind it a stage of perforated plate over the engine and a rusty silencer. (The other Marder III in Africa, with the Soviet 76.2 mm gun, has a small shield on a wide box.)
+models['de-marder-3-h'] = { family: 'de-marder', real: true, paint: YELLOW, paints: { dak: { main: '#c6a566', panel: '#9a8455', trim: '#9c5936' } }, build(rig, u) {
+  const army = u.army ?? 'de', camo = army === 'dak' ? [] : [{ ...A.bands({ width: .6, gap: 1.3, slant: .5, wave: 2.1, seed: 17 }), grain: .7 }]
+  gear38(rig, { sprocket: [3.17, 1.28, .5], idler: [-3.31, .94, .44], rollers: [[1.39, 1.47], [-.1, 1.38]], wheel: (k, r) => wheel38(k, r, { rim: 32, hub: 16, bolt: .024, cap: .34 }) })
+  const cross = k => { if (army === 'dak') k.one(() => { k.plate(rect(.07, .4), .012, { m: 'ink', b: 0 }); k.plate(rect(.4, .07), .012, { m: 'ink', b: 0 }) }); else A.wrapMark(k, army, .24) }
+  rig.add('body', null, k => A.coat(k, { camo }, () => { hull38(k); fenders38(k); shieldH(k); insideH(k); stageH(k); kitH(k, { cross: () => cross(k) }) }))
+  const tur = rig.node(null, [0, 3.3, .85])
+  rig.main = rig.add('main', tur, k => { let r; A.coat(k, { camo, off: [0, 3.3, .85] }, () => { r = pak40(k, { tip: 5.12 }) }); return r })
   return { gun: tur }
 } }
