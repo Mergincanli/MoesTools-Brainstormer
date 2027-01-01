@@ -1,11 +1,12 @@
 // German men with a task of their own: the medical orderly and the forward observer. Also the two leather pouches, the large flask and the badge of a medic, for whoever has them.
 import { CatmullRomCurve3, Euler, Matrix4, Vector3 } from 'three'
 import { cross as times, lerp, unit } from '../../forms.js'
-import { STAND, soldier, trousers, wraps, helmets, ribbon, around, BELT, CM } from './people.js'
+import { STAND, soldier, trousers, wraps, helmets, ribbon, around, BELT, CM, hand } from './people.js'
 import { mp40Shut } from './de-assault-troops.js'
 import { cap43, kit, pale, rest, sleeve, tiredFace, tunic } from './de-dress.js'
 import { SPLINTER, dyed } from './de-dress-special.js'
-import { GLASSES, onHead } from './de-officers.js'
+import { overKnee } from './de-engineers.js'
+import { GLASSES, glassesCord, onHead, posedHand, roundFingers } from './de-officers.js'
 import { smockOverBlouse } from './de-panzergrenadiers.js'
 import { acrossBack } from './de-paratroopers.js'
 import { brassard, redCross } from './us-crews-and-specialists.js'
@@ -52,17 +53,20 @@ export const bakeliteCup = (k, { m = 'metal', tea = null, at = null } = {}) => {
   const P = [[0, -7.7], [2.3, -7.7], [2.55, -7.3], [2.95, -1.2], [3.5, -.35], [3.6, 0]], go = () => { k.lathe(P, { n: 14, m }); k.lathe([[3.6, 0], [3.3, .05], [2.85, -1.1], [2.75, -1.5]], { n: 14, m: 'ink' }); if (tea) k.lathe([[2.8, -1.45], [0, -1.4]], { n: 12, m: tea }) }
   if (at) k.at(...at, go, [PI, 0, 0]); else go()
 }
-/** The badge of trained medical men on the lower right sleeve: a staff with a snake around it, yellow on a round dark green ground, 6 cm. S: the forearm, F: as sewn() gives it. */
-export const medicBadge = (F, { ground = 'glow', m = 'trim' } = {}) => {
-  F.area(Array.from({ length: 20 }, (_, i) => [Math.sin(i / 10 * PI) * 3.1, Math.cos(i / 10 * PI) * 3.1]), ground, .03); F.area([[-.26, 2.4], [.26, 2.4], [.2, -2.5], [-.2, -2.5]], m, .1)
-  const mid = t => [Math.sin(t * PI * 2.6 + .3) * lerp(.55, 1.15, t), lerp(-2.1, 1.7, t)], N = 12; for (let i = 0; i < N; i++) { const [a, b] = [mid(i / N), mid((i + 1) / N)], w = i ? .24 : .1; F.area([[a[0] - w, a[1] + .1], [a[0] + w, a[1] - .1], [b[0] + .24, b[1] - .1], [b[0] - .24, b[1] + .1]], m, .14) }
+/** The badge of trained medical men on the lower right sleeve, 6 cm: an upright staff, a snake that winds up around it in two and a half turns and looks over its top, yellow on a round dark blue-green ground. F: the sleeve as sewn() gives it, ground, m: their slots. */
+export const medicBadge = (F, { ground = 'ink', m = 'trim' } = {}) => {
+  F.area(Array.from({ length: 24 }, (_, i) => [Math.sin(i / 12 * PI) * 3.1, Math.cos(i / 12 * PI) * 3.1]), ground, .03); F.area([[-.24, 2.45], [.24, 2.45], [.2, -2.6], [-.2, -2.6]], m, .1)
+  // from the thin tail below to the neck, which bends to the front; the head is thicker than the neck
+  const N = 30, mid = t => [Math.sin(t * PI * 3.5) * lerp(.75, 1.3, t), lerp(-2.35, 1.55, t)], P = Array.from({ length: N + 1 }, (_, i) => mid(i / N)), wide = i => lerp(.08, .21, Math.min(1, i / N * 2.2))
+  for (let i = 0; i < N; i++) { const side = (i, q) => { const [a, b] = [P[Math.max(0, i - 1)], P[Math.min(N, i + 1)]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [P[i][0] - (b[1] - a[1]) / l * q * wide(i), P[i][1] + (b[0] - a[0]) / l * q * wide(i)] }; F.area([side(i, 1), side(i + 1, 1), side(i + 1, -1), side(i, -1)], m, .14) }
+  const [x, y] = P[N]; F.area([[x - .25, y - .2], [x - .4, y + .25], [x - .05, y + .7], [x + .75, y + .62], [x + 1.15, y + .25], [x + .3, y + .12]], m, .16)
 }
 /**
- * He pours from the large flask into its cup, for both hands: the right one lies on the flask from above, the left one holds the cup. In centimetres around the middle of the edge of the cup: x to his left, y up, z forward. way: where the neck of the flask points, over: where it ends above the cup, roll: how far the flask is turned around its own length.
+ * He pours from the large flask into its cup, for both hands: the right one lies on the flask from above, the left one holds the cup. In centimetres around the middle of the edge of the cup: x to his left, y up, z forward. way: where the neck of the flask points, over: where it ends above the cup, roll: how far the flask is turned around its own length, turn: how far the left hand goes around the cup. The hands themselves: CUP_HAND.
  */
-export const pouring = ({ way = [.89, -.4, -.25], over = [-1.9, 4.6, .6], roll = -.69, ...o } = {}) => {
+export const pouring = ({ way = [.89, -.4, -.25], over = [-1.9, 4.6, .6], roll = -.69, turn = .38, ...o } = {}) => {
   const Y = unit(way), U = unit([0, 1, 0].map((x, i) => x - Y[i] * Y[1])), side = times(Y, U), up = U.map((x, i) => x * Math.cos(roll) + side[i] * Math.sin(roll)), X = up.map(x => -x), Z = times(X, Y), C = over.map((x, i) => x - Y[i] * 11.7), at = (x, y, z) => C.map((c, i) => c + X[i] * x + Y[i] * y + Z[i] * z)
-  return { len: 30, trigger: false, muzzle: 0, grip: { at: at(-3.5, -1.4, 0), bar: Y, back: up, thick: 4.1 }, grip2: { at: [0, -5.7, 0], bar: [0, 1, 0], back: [1, 0, .4], thick: 3.05 }, draw(k) {
+  return { len: 30, trigger: false, muzzle: 0, grip: { at: at(-3.5, -1.4, 0), bar: Y, back: up, thick: 4.1 }, grip2: { at: [1 * Math.cos(turn) + 1.6 * Math.sin(turn), -5.5, 1 * Math.sin(turn) - 1.6 * Math.cos(turn)], bar: [0, 1, 0], back: [Math.cos(turn), 0, Math.sin(turn)], thick: 3, fixed: true }, draw(k) {
     bakeliteCup(k, { tea: 'frame' }); toned(k, { glow: ['trim', .3], rubber: ['glass', .5] }, () => turned(k, C, X, Y, Z, () => bigFlask(k, { ...o })))
     // its carrying strap hangs down in a loop
     const A = at(7.9, 4.2, 0), B = at(-7.9, 4.6, 0), D = at(2, -2, 5.6), low = A[1] - 19, out = p => unit(p.map((x, i) => x - C[i])), E = at(-5, 4, 4.9)
@@ -74,16 +78,18 @@ export const pouring = ({ way = [.89, -.4, -.25], over = [-1.9, 4.6, .6], roll =
 
 // The medical orderly of a grenadier company on the Cassino front, Italy, February 1944: behind a wall he pours tea from the large flask into its cup for a wounded man. Helmet with the red cross on a white disc in front and behind, the blouse of 1943 with the dark blue of the medical troops around the shoulder straps, the band with the red cross on the left arm, the yellow badge of a trained medic low on the right sleeve.
 // Two brown leather pouches with dressings on the belt, the bread bag behind, canvas gaiters over laced boots. He carries no weapon.
+/** The hands for pouring(), as soldier() takes them: the left one closes around the cup, its thumb outside on the near side. */
+export const CUP_HAND = (F => (k, q) => q.bar === 3 ? posedHand(k, q, F) : hand(k, q))(roundFingers(2.75, { at: [-1, 1.6], y: { index: 2.6, middle: .8, ring: -1, little: -2.8, thumb: 2.4 }, thick: { thumb: 1.15, little: .7 } }))
 const POUR = pouring(), CUP = [.33, .63, 1.78], NURSE = { ...STAND, foot: [.66, .9, -.62], hip: [.54, 5.26], waist: 6.16, bow: .1, chest: .06 }
 models['de-inf-medic'] = {
   family: 'de-crews-and-specialists', real: true,
-  paint: { main: '#727968', panel: '#b3261f', trim: '#a8996f', frame: '#70442b', metal: '#333437', rubber: '#34518f', glow: '#ffffff', accent: '#dba883', ink: '#15120f', glass: '#eeebe0' },
+  paint: { main: '#727968', panel: '#b3261f', trim: '#a8996f', frame: '#70442b', metal: '#333437', rubber: '#34518f', glow: '#ffffff', accent: '#dba883', ink: '#161f1d', glass: '#eeebe0' },
   build(rig, u) {
     const T = tunic({ year: 43, piping: 'rubber' }), L = trousers({ m: 'main', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) })
     return soldier(rig, u, {
-      pose: { place: CUP.map((x, i) => x + POUR.grip.at[i] * CM), rot: [0, 0, 0], right: [-.79, -.66, -.35], left: [.46, -1.06, -.44] }, bones: NURSE, look: -.1, gun: POUR,
-      coat: { ...T, upper(k, a, s, b) { const S = T.upper(k, a, s, b); if (s > 0) brassard(k, S); return S }, fore(k, b, s, c) { const S = T.fore(k, b, s, c); if (s < 0) toned(k, { glow: ['main', .9] }, () => medicBadge(sewn(k, S, -1.35, -PI / 2, { flip: true }))); return S } }, legs: L,
-      head: k => k.at(0, 0, 0, () => { tiredFace(k, { who: 'a', beard: .35, tired: .9 }); toned(k, { glow: ['main', .3] }, () => helmets.stahlhelm(k, { m: 'glow', id: 72, dress(q, H) { for (const a of [0, PI]) { const F = painted(q, H, a, a ? .5 : .46); F.area(Array.from({ length: 26 }, (_, i) => [Math.sin(i / 13 * PI) * 5.1, Math.cos(i / 13 * PI) * 5.1]), 'glass', .03); redCross(F, { r: 4.8, w: 1.45, d: .1 }) } } })) }, [.3, 0, 0]),
+      pose: { place: CUP.map((x, i) => x + POUR.grip.at[i] * CM), rot: [0, 0, 0], right: [-.79, -.66, -.35], left: [.46, -1.06, -.44] }, bones: NURSE, look: -.1, gun: POUR, hand: CUP_HAND,
+      coat: { ...T, upper(k, a, s, b) { const S = T.upper(k, a, s, b); if (s > 0) brassard(k, S); return S }, fore(k, b, s, c) { const S = T.fore(k, b, s, c); if (s < 0) medicBadge(sewn(k, S, -1.35, -PI / 2, { flip: true })); return S } }, legs: L,
+      head: k => k.at(0, 0, 0, () => { tiredFace(k, { who: 'a', beard: .35, tired: .9 }); toned(k, { glow: ['main', .3] }, () => helmets.stahlhelm(k, { m: 'glow', id: 72, dress(q, H) { for (const a of [0, PI]) { const F = painted(q, H, a, a ? .5 : .46); F.area(Array.from({ length: 26 }, (_, i) => [Math.sin(i / 13 * PI) * 5.1, Math.cos(i / 13 * PI) * 5.1]), 'glass', .03); redCross(F, { r: 4.8, w: 1.45, d: .2 }) } } })) }, [.3, 0, 0]),
       ...kit({ ammo: null, tin: false, spade: null, bayonet: false, straps: false, bottle: false, canvas: 'trim', buckle: 'main', extra: { belt(k, S) { for (const s of [1, -1]) rest(k, S, BELT, around(S, BELT, s * .135), () => medicPouch(k), { w: 17, h: 9, off: .5 }) } } }),
     })
   },
@@ -107,7 +113,7 @@ export const flareHolster = (k, { m = 'metal', seam = 'trim', rod = 'glass' } = 
   for (const x of [-5, 4]) on(box(x - 1.1, x + 1.1, -2, 4.4), -.3, .7, m)
 }
 /** Field glasses held to the eyes with both hands, as soldier() takes a gun: the thumbs below, the fingers over the top. The place comes from atEyes(). */
-export const heldGlasses = (() => { const [x, y, z] = GLASSES.grip.at, at = q => ({ at: [q * x, y, z], bar: GLASSES.grip.bar, back: [q, .36, 0], thick: GLASSES.grip.thick }); return { len: 20, trigger: false, muzzle: 0, grip: at(-1), grip2: at(1), draw: k => GLASSES.draw(k) } })()
+export const heldGlasses = (() => { const [x, y, z] = GLASSES.grip.at, at = q => ({ at: [q * x, y, z], bar: GLASSES.grip.bar, back: GLASSES.grip.back.map((v, i) => (i ? v : q * v)), thick: GLASSES.grip.thick, fixed: true }); return { len: 20, trigger: false, muzzle: 0, grip: at(-1), grip2: at(1), draw: k => GLASSES.draw(k) } })()
 /** The pose for them: bones, look and nod as onHead() takes them, right and left: the ways of the elbows. */
 export const atEyes = (bones, { look = .08, nod = 0, right = [-.62, -1, .3], left = [.55, -1, .3] } = {}) => {
   const { at, rot } = onHead({ ...bones, look }, [0, 13.5, 8.5], nod), g = new Vector3(...heldGlasses.grip.at.map(x => x * CM)).applyEuler(new Euler(...rot, 'YXZ')); return { place: g.add(new Vector3(...at)).toArray(), rot, right, left }
@@ -123,16 +129,16 @@ export const sleevesUp = (C, { m = 'main', wool = 'rubber', ink = { b: 'frame', 
 
 // The forward observer of a grenadier battalion on the Gothic Line, Italy, September 1944: he stands behind a wall and looks for the guns on the far slope through field glasses in both hands. The field cap of 1943 on his head, the splinter smock over the field blouse, its sleeves pushed up, the grey collar out over it, field grey trousers, canvas gaiters over laced boots.
 // His MP 40 hangs across his back with the stock folded, on the belt the magazines left, the flare pistol in its holster right, behind it bread bag and bottle.
-const WATCHER = { ...STAND, foot: [.68, .78, -.7], hip: [.54, 5.3], waist: 6.2, bow: .06, chest: .04 }, MP_ON_BACK = acrossBack(mp40Shut, { at: [.18, 1.0, -.99], way: [-.5, .86, -.02], ends: [30, -6] })
+const WATCHER = { ...STAND, foot: [.68, .78, -.7], hip: [.54, 5.3], waist: 6.2, bow: .06, chest: .04 }, MP_ON_BACK = acrossBack(mp40Shut, { at: [.18, 1.0, -.99], way: [-.5, .86, -.02], ends: [30, -6], d: 1.7 })
 models['de-inf-spotter'] = {
   family: 'de-crews-and-specialists', real: true,
   paint: { main: '#aa9c76', panel: '#4f6440', trim: '#8f855f', frame: '#754832', metal: '#333437', rubber: '#6a7164', glow: '#ffffff', accent: '#d3a07c', ink: '#15120f', glass: '#85765c' },
   build: (rig, u) => soldier(rig, u, {
-    pose: atEyes(WATCHER, { look: -.04 }), bones: WATCHER, look: -.04, gun: heldGlasses,
-    coat: sleevesUp(smockOverBlouse({ long: 1.5 })), legs: trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+    pose: atEyes(WATCHER, { look: -.04 }), bones: WATCHER, look: -.04, gun: heldGlasses, hand: (k, q) => posedHand(k, q, GLASSES.fingers),
+    coat: overKnee(sleevesUp(smockOverBlouse({ long: 2.4 })), { to: -2.4, far: .5, x: .6, w: .8 }), legs: trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
     head(k) { tiredFace(k, { who: 'b', beard: .6 }); k.at(0, -.06, .05, () => cap43(k, { m: 'rubber', bird: 'main' }), [-.1, 0, -.05], 1.07) },
     ...kit({ ammo: 'mp40', ammoSides: [1], canvas: 'trim', felt: 'glass', buckle: 'rubber', tin: false, spade: null, bayonet: false, straps: false, extra: {
-      belt(k, S) { rest(k, S, BELT, around(S, BELT, -.18), () => flareHolster(k, { rod: 'metal' }), { w: 18, h: 28, off: .5 }) }, chest: MP_ON_BACK.chest, back: MP_ON_BACK.back,
+      belt(k, S) { rest(k, S, BELT, around(S, BELT, -.18), () => flareHolster(k, { rod: 'metal' }), { w: 18, h: 28, off: .5 }) }, chest(k, S) { MP_ON_BACK.chest(k, S); glassesCord(k, S, { ...onHead({ ...WATCHER, look: -.04 }, [0, 13.5, 8.5]), bones: WATCHER, collar: { over: .12 } }) }, back: MP_ON_BACK.back,
     } }),
   }),
 }

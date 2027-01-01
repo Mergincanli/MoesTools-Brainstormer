@@ -145,7 +145,7 @@ export function bumperLRDG(k, { rings = true } = {}) {
 /** The open cab: cowl, dashboard, wheel on the right, two leather seats, the posts that are left of the cab, and what hangs on them. */
 export function cab1533(k) {
   // cowl: a round hood over the instruments
-  const C = (x, z) => [x, lerp(1.285, 1.465, Math.cos(Math.abs(x) / .6 * PI / 2) ** .72), z], X = [-.598, -.55, -.45, -.3, -.15, 0, .15, .3, .45, .55, .598]; sheet(k, [.985, .9, .78].map((z, i) => X.map(x => { const p = C(x, z); return [p[0] * (1 + i * .02), p[1] + i * .002, p[2]] })), [0, 1, 0]); line(k, X.map(x => { const p = C(x, .985); return [p[0], p[1] + .003, p[2]] }), .006, 'ink'); line(k, X.map(x => { const p = C(x, .775); return [p[0] * 1.04, p[1] + .005, p[2]] }), .014, 'main', 6)
+  const C = (x, z) => [x, lerp(1.285, 1.465, Math.cos(Math.abs(x) / .6 * PI / 2) ** .72), z], X = [-.598, -.55, -.45, -.3, -.15, 0, .15, .3, .45, .55, .598]; sheet(k, [.985, .9, .78].map((z, i) => X.map(x => { const p = C(x, z); return [p[0] * (1 + i * .02), p[1] + i * .002, p[2]] })), [0, 1, 0]); line(k, X.map(x => { const p = C(x, .775); return [p[0] * 1.04, p[1] + .005, p[2]] }), .014, 'main', 6)
   k.at(0, 1.33, .77, () => { box(k, 1.1, .17, .02, { m: 'main', b: .006 }); k.at(-.36, .0, -.012, () => k.one(() => { for (const x of [-.09, .09]) k.at(x, 0, 0, () => { k.lathe([[0, -.012], [.055, -.012], [.06, 0]], { axis: 'z', m: 'metal', n: 14 }); k.lathe([[0, -.014], [.046, -.014]], { axis: 'z', m: 'ink', n: 14 }) }) })); k.at(.3, 0, -.014, () => brick(k, .3, .1, .01, { m: 'frame' })) })
   for (const s of [1, -1]) {
     sheet(k, [[.587, 1.29, .98], [.625, 1.14, .98], [.645, 1.0, .985], [.66, .8, .99]].map(a => both([a, [lerp(a[0], .7, .6), a[1], .87], [.7, a[1], .8]], s)), [s, 0, .3]); k.at(s * .715, 1.1, .805, () => box(k, .05, .86, .055, { b: .008 })); k.at(s * .69, 1.5, .79, () => { box(k, .045, .13, .05, { b: .006 }); k.at(0, .03, .03, () => k.lathe([[.016, 0], [.016, .012], [.006, .016], [.006, .03], [0, .03]], { axis: 'z', n: 8, m: 'metal' })); k.at(0, .035, .062, () => brick(k, .06, .014, .006, { m: 'metal' })) })
@@ -245,6 +245,12 @@ models['uk-truck-lrdg-chevrolet'] = {
       put(k, [-.72, .8, 2.3], [-.06, .12, 1], () => signT(k, '10', .17)); put(k, [0, .645, 2.456], [0, 0, 1], () => letters(k, 'L4618873', .062, { m: 'ink', w: .46 }))
       // rifles beside both seats, the canvas of the doors tied back
       for (const s of [1, -1]) k.at(s * .93, .815, .33, () => k.at(0, 0, 0, () => smle(k), [s < 0 ? -.13 : -.03, 0, 0])); drape(k, [-.84, 1.36, .25], [-.95, 1.3, .3], .5, { waves: 3, gather: .7 }); drape(k, [-.755, 1.34, .84], [-.76, 1.34, .7], .72, { waves: 2, gather: .55, deep: .022 }); drape(k, [.76, 1.34, .7], [.755, 1.34, .84], .6, { waves: 2, gather: .6, deep: .022 })
+      // the compass on the cowl, beside the gunner's post: a plate on three feet, a drum in two parts, a label on its right
+      k.at(.24, 1.438, .845, () => {
+        k.one(() => { for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2; k.at(Math.sin(a) * .058, 0, Math.cos(a) * .058, () => brick(k, .024, .024, .024, { m: 'metal' })) } })
+        k.lathe([[.076, .01], [.076, .018], [.064, .02], [.064, .074], [.058, .078], [.058, .086], [.068, .09], [.068, .122], [.06, .13], [0, .13]], { n: 20, m: 'frame', hi: [1, 7] }); k.at(0, .131, 0, () => k.lathe([[.05, 0], [0, .001]], { n: 18, m: 'glass' }))
+        put(k, [-.0655, .047, 0], [-1, 0, 0], () => { brick(k, .046, .003, .036, { m: 'accent' }); k.at(0, .002, 0, () => brick(k, .036, .003, .026, { m: 'ink' })) })
+      })
       // posts of the two guns
       k.at(.55, 1.44, .9, () => { k.lathe([[.05, 0], [.05, .012], [.024, .02], [.022, .3], [.03, .31], [.03, .35], [0, .35]], { n: 10 }) }); k.at(0, 1.66, -.3, () => { k.lathe([[.021, -.5], [.021, .15], [.013, .155], [.013, .28], [0, .28]], { n: 9 }); k.at(0, -.1, .09, () => brick(k, .08, .05, .1)) })
       chain(k, [[-.47, .78, 2.49], [-.3, .735, 2.5], [-.05, .715, 2.505], [.2, .73, 2.5], [.46, .78, 2.49]], { r: .026, t: .007 })

@@ -51,7 +51,7 @@ export function hull250(k, { open = false, roof = true } = {}) {
     const up = open && s > 0
     put(k, [s * .315, 1.487, .213], FRONT, () => { box(k, .43, .02, .18, { b: .007 }); if (up) k.at(0, .012, -.01, () => box(k, .3, .01, .09, { m: 'ink', b: 0 })); const lid = () => { k.loft([{ y: 0, p: rect(.37, .145) }, { y: .042, p: rect(.31, .075), hi: true }], {}); k.at(0, .044, -.02, () => box(k, .22, .01, .02, { m: 'ink', b: 0 })) }; if (up) k.at(0, .03, .08, () => k.at(0, 0, -.07, lid), [-1.15, 0, 0]); else k.at(0, .008, 0, lid) })
     put(k, [s * .3, hood(.42), .42], HOOD, () => k.at(0, 0, 0, () => louvre(k, .7, .3, { kind: 'mesh', n: 3, cross: 7, rim: .035, h: .03 }), [0, 0, 0], 1 / M))
-    const e = [s * .42, s * .35], l = [[e[0], .62], [e[1], 1.38], [.004 * s, 1.38], [.004 * s, .62]].map(([x, z]) => [x, hood(z), z]); for (let i = 0; i < 4; i++) seam(k, l[i], l[(i + 1) % 4], HOOD); for (const z of [.78, 1.2]) put(k, [s * (.4 - (z - .62) * .09), hood(z), z], HOOD, () => { box(k, .12, .024, .06, { b: .006 }); k.at(s * .03, .012, 0, () => k.at(0, 0, -.045, () => k.rod(.014, .09, { m: 'main', n: 6, b: .003 }))) })
+    const e = [s * .42, s * .35], l = [[e[0], .62], [e[1], 1.38], [.004 * s, 1.38], [.004 * s, .62]].map(([x, z]) => [x, hood(z), z]); for (let i = 0; i < 4; i++) seam(k, l[i], l[(i + 1) % 4], HOOD, i % 2 ? .022 : .014); for (const z of [.78, 1.2]) put(k, [s * (.4 - (z - .62) * .09), hood(z), z], HOOD, () => { box(k, .12, .024, .06, { b: .006 }); k.at(s * .03, .012, 0, () => k.at(0, 0, -.045, () => k.rod(.014, .09, { m: 'main', n: 6, b: .003 }))) })
     put(k, [s * .14, hood(1.26), 1.26], HOOD, () => pipe(k, [[-.05, 0, 0], [-.045, .03, 0], [.045, .03, 0], [.05, 0, 0]], .009))
   }
   k.one(() => k.mirror(() => panel(k, [crest, h.noseTop, h.noseSide, h.noseLow, keel], { out: [0, 0, 1], hi: [0, 4], edge: .013 }))); ids.nose = k.piece; put(k, [0, hood(1.72), 1.72], HOOD, () => k.lathe([[.075, 0], [.075, .014], [.06, .024], [0, .026]], { n: 14, hi: [1] }))
@@ -170,11 +170,11 @@ export function cloth(k, G, { m = 'panel', inner = 'frame', out = [0, 1, 0] } = 
 export function redDisc(k, id, r = .15, { arm = .66, w = .19 } = {}) {
   painted(k, id, () => k.one(() => { k.lathe([[r, .003], [0, .0031]], { m: 'accent', n: 26 }); begin(k, 'trim'); const a = r * arm, b = r * w, q = (x0, x1, z0, z1) => { const P = [[x0, .006, z0], [x0, .006, z1], [x1, .006, z1], [x1, .006, z0]]; k.quad(...P, [0, 1, 0]) }; q(-b, b, -a, a); q(-a, -b, -b, b); q(b, a, -b, b) }))
 }
-/** A German field stretcher along Z, its poles at y 0: two long poles of wood with grips, the linen between them, four runners below; blanket: one lies folded on its foot end, and a pillow at its head (+Z). */
-export function stretcher(k, { l = 2.2, w = .54, m = 'panel', pole = 'panel', blanket = true } = {}) {
+/** A German field stretcher along Z, its poles at y 0: two long poles of wood with grips, the linen between them, four runners below; blanket: a grey one lies folded on its foot end, and a pillow of the same wool at its head (+Z); wool: its slot. */
+export function stretcher(k, { l = 2.2, w = .54, m = 'panel', pole = 'panel', blanket = true, wool = 'metal' } = {}) {
   for (const s of [1, -1]) { k.at(s * w / 2, 0, 0, () => k.lathe([[0, -l / 2], [.017, -l / 2], [.019, -l / 2 + .14], [.021, -l / 2 + .16], [.021, l / 2 - .16], [.019, l / 2 - .14], [.017, l / 2], [0, l / 2]], { axis: 'z', m: pole, n: 7 })); for (const z of [-l * .32, l * .32]) pipe(k, [[s * w / 2, -.01, z - .06], [s * w / 2, -.11, z - .05], [s * w / 2, -.11, z + .05], [s * w / 2, -.01, z + .06]], .009, 'frame', 5) }
   const a = l / 2 - .18; cloth(k, [-a, -a / 2, 0, a / 2, a].map((z, i) => [-.5, -.25, 0, .25, .5].map((x, j) => [x * w, .018 - (j % 4 ? .028 + (j === 2 ? .018 : 0) + (i % 4 ? .008 : 0) : 0), z])), { m }); for (const z of [-l * .3, l * .3]) beam(k, [-w / 2, -.035, z], [w / 2, -.035, z], .025, .014, { m: 'frame' })
-  if (blanket) { k.at(0, .035, l * .31, () => k.loft([{ y: -.03, p: rect(w * .7, .26, .05) }, { y: .02, p: rect(w * .76, .3, .07) }, { y: .065, p: rect(w * .55, .2, .07) }], { m: 'accent', soft: true })); k.at(0, .03, -l * .24, () => { box(k, w * .86, .05, .42, { m: 'accent', b: .016 }); k.at(0, .035, .01, () => box(k, w * .82, .03, .38, { m: 'accent', b: .012 })) }) }
+  if (blanket) { k.at(0, .035, l * .31, () => k.loft([{ y: -.03, p: rect(w * .7, .26, .05) }, { y: .02, p: rect(w * .76, .3, .07) }, { y: .065, p: rect(w * .55, .2, .07) }], { m: wool, soft: true })); k.at(0, .03, -l * .24, () => { box(k, w * .86, .05, .42, { m: wool, b: .016 }); k.at(0, .035, .01, () => box(k, w * .82, .03, .38, { m: wool, b: .012 })) }) }
 }
 /** Lamps, rods with white balls, the number, hooks and tools: the same on all of them. tools: what lies on the right front fender and on the shelves. */
 export function fittings250(k, ids, { no = '964716', tools = true, lamps = true } = {}) {
@@ -385,7 +385,7 @@ models['de-sdkfz-250-ambulance'] = {
       // two bare bows over the open body, the canvas lies rolled on the back edge, held by three straps
       for (const z of [-.72, -1.42]) { const w = rim(z) - .03; pipe(k, [[-w, 1.5, z], ...Array.from({ length: 9 }, (_, i) => { const t = (i / 8 - .5) * PI; return [Math.sin(t) * w, 1.64 + .28 * Math.cos(t) ** .8, z] }), [w, 1.5, z]], .013, 'main', 6) }
       k.at(0, 1.725, -1.83, () => { k.lathe([[0, -.66], [.05, -.655], [.078, -.63], [.088, -.5], [.08, -.2], [.09, .05], [.082, .3], [.09, .52], [.076, .63], [.05, .655], [0, .66]], { axis: 'x', m: 'panel', n: 11, soft: true }); k.one(() => { for (const x of [-.4, .02, .42]) k.at(x, 0, 0, () => k.lathe([[.088, -.014], [.098, -.014], [.098, .014], [.088, .014]], { axis: 'x', m: 'frame', n: 11 })) }) })
-      k.at(-.58, 1.6, -1.86, () => redFlag(k, { h: .8, l: .5, w: .38 })); k.at(-.58, 1.62, -1.875, () => box(k, .05, .09, .05, { m: 'frame', b: .008 }))
+      k.at(-.5, 1.55, -1.945, () => redFlag(k, { h: .85, l: .5, w: .38 })); k.at(-.5, 1.575, -1.905, () => box(k, .05, .05, .12, { m: 'frame', b: .008 }))
       // on the shelves: a can of water, a rolled blanket
       kit(k, [.925, .94, .3], [0, 1, 0], () => jerrycan(k, { m: 'panel' })); kit(k, [-.85, 1.0, -1.3], [0, 1, 0], () => bedroll(k, .8, .13, 'panel'), [1, 0, 0])
       plain(k, () => inside250(k, { set: false, mate: false }, () => {

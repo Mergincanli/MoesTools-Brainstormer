@@ -1,8 +1,8 @@
 // The Italian assault troops of the desert war: an assault engineer of the army and a paratrooper of the Folgore division.
-import { BELT, STAND, around, cm, soldier } from './people.js'
+import { BELT, STAND, around, cm, hang, soldier } from './people.js'
 import { held, rest } from './de-dress.js'
 import { acrossBack } from './de-paratroopers.js'
-import { FLAMES, belt91, boxCharge, breeches, camoSmock, canteen33, crossStrap, italianFace, jumpTrousers, m33, m42Para, mab38, maskBag35, moschetto38, paraDagger, poleSheath, pouchNeck, pouchSet, pouches1907, sahariana, sapperBadge, shirtIn } from './it-dress.js'
+import { FLAMES, belt91, boxCharge, breeches, camoSmock, canteen33, crossStrap, italianFace, jumpTrousers, m33, m42Para, mab38, mabPouch, maskBag35, moschetto38, paraDagger, poleSheath, pouchNeck, pouchSet, sahariana, sapperBadge, shirtIn } from './it-dress.js'
 
 export const models = {}
 const PI = Math.PI
@@ -19,8 +19,8 @@ models['it-inf-guastatore'] = {
     bones: { foot: [.72, 1.5, -1.25], bow: .2, chest: .3, hip: [.54, 5.1], waist: 6.0 }, look: -.05,
     coat: sahariana({ flames: FLAMES.engineers, badge: sapperBadge(), inner: shirtIn({ m: 'rubber', low: 1.2 }), step: [.14, -.12] }), legs: breeches({ shoe: 'frame', shoeTone: .25 }),
     head(k) { italianFace(k, { who: 'b', beard: .75 }); m33(k, { leather: 'trim' }) },
-    belt(k, S) { belt91(k, S); rest(k, S, BELT, around(S, BELT, .115), () => pouches1907(k), { w: 17, h: 9, off: .5 }); rest(k, S, BELT - .1, around(S, BELT, -.43), () => maskBag35(k), { w: 15, h: 30, off: .6 }); rest(k, S, BELT - .22, around(S, BELT, -.285), () => canteen33(k), { w: 13, h: 18, off: .5 }) },
-    chest(k, S) { crossStrap(k, S, { hip: -1 }); crossStrap(k, S, { hip: -1, up: .2, m: 'trim', w: 2 }); crossStrap(k, S, { hip: 1, m: 'trim', w: 3.4, d: 2.7 }) }, back: k => POLES.back(k),
+    belt(k, S) { belt91(k, S); for (const s of [.135, -.113]) rest(k, S, BELT, around(S, BELT, s), () => mabPouch(k), { w: 15, h: 19, off: .5 }); rest(k, S, BELT - .1, around(S, BELT, -.455), () => maskBag35(k), { w: 15, h: 30, off: .6 }); rest(k, S, BELT - .28, around(S, BELT, -.305), () => canteen33(k, { web: 'trim' }), { w: 13, h: 18, off: .5 }) },
+    chest(k, S) { crossStrap(k, S, { hip: -1, to: [-.455, 7], chest: .3 }); crossStrap(k, S, { hip: -1, up: .2, m: 'trim', w: 2, d: 2.3, to: [-.305, 3.8], chest: .3 }); crossStrap(k, S, { hip: 1, m: 'trim', w: 3.4, d: 2.7, to: [.31, 0], chest: .3 }) }, back: k => POLES.back(k),
   }),
 }
 
@@ -29,11 +29,11 @@ models['it-inf-folgore-paratrooper'] = {
   family: 'it-assault-troops', real: true,
   paint: { main: '#7d825a', panel: '#a2925f', trim: '#9a8648', frame: '#8a5039', metal: '#3a3b3c', rubber: '#5f654a', glow: '#ffffff', accent: '#bd8459', ink: '#15120f', glass: '#2c62b8' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.71, .61, .82], rot: [-.14, .38, .16], right: [-.61, -.42, -.67], left: [.73, -.68, -.12] }, bones: { ...STAND, foot: [.66, .7, -.62], bow: .1, chest: .45 }, look: -.1,
-    gun: held(moschetto38, { bar: [-.43, .82, .38], back: [-.85, -.51, .14], fixed: true }, { bar: [.2, -.09, .98], back: [-.38, -.93, -.01], fixed: true }), gunOptions: { strap: 'rubber', open: true },
+    pose: { place: [-1.03, .45, .92], rot: [-.18, .27, .1], right: [-.54, -.38, -.76], left: [.72, -.69, .04] }, bones: { ...STAND, foot: [.66, .7, -.62], bow: .1, chest: .45 }, look: -.1,
+    gun: held(moschetto38, { bar: [-.25, .88, .42], back: [-.94, -.32, .12], fixed: true }, { bar: [.22, -.09, .97], back: [-.39, -.92, 0], fixed: true }), gunOptions: { strap: 'rubber', open: true },
     coat: camoSmock({}), legs: jumpTrousers({ fat: .06, shoe: 'frame', shoeTone: .4 }),
-    head(k) { italianFace(k, { who: 'c', beard: 1, hair: 'ink' }); m42Para(k, {}) },
-    belt(k, S) { belt91(k, S, { m: 'rubber' }); pouchSet(k, S, { m: 'rubber', at: .135 }); rest(k, S, BELT, around(S, BELT, .045), () => paraDagger(k, { grip: 'frame' }), { w: 6, h: 20, off: 1 }); rest(k, S, BELT - .22, around(S, BELT, .31), () => canteen33(k, { m: 'rubber' }), { w: 13, h: 18, off: .5 }) },
-    chest(k, S) { pouchNeck(k, S, { m: 'rubber', at: .135, d: .6 }); crossStrap(k, S, { hip: 1, d: 1.9 }) },
+    head(k) { italianFace(k, { who: 'c', beard: 1, hair: 'ink' }); m42Para(k, { pad: 'frame', strap: 'frame', tone: 1.1 }) },
+    belt(k, S) { belt91(k, S, { m: 'rubber' }); pouchSet(k, S, { m: 'rubber', at: .17 }); hang(k, S, BELT, around(S, BELT, .062), () => paraDagger(k, { grip: 'frame' }), { off: 2.6 }); rest(k, S, BELT - .28, around(S, BELT, .325), () => canteen33(k, { m: 'rubber' }), { w: 13, h: 18, off: .5 }) },
+    chest(k, S) { pouchNeck(k, S, { m: 'rubber', at: .17, d: .6 }); crossStrap(k, S, { hip: 1, d: 1.8, neck: .55, over: .72, to: [.325, 3.8], chest: .45 }) },
   }),
 }

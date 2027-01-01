@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import * as A from './armour.js'
 import { bent, bigBrake, breech, brick, gunTube, handWheel, kit, painted, panel, pipe, plain, put, real, rivets, seam, slideTrough } from './rolling.js'
 import { plates } from './de-stug.js'
-import { YELLOW } from './de-panzer-4.js'
+import { YELLOW, rod2m, unit2m } from './de-panzer-4.js'
 import { starAerial } from './de-panther.js'
 import { DAK, GREY, canI, wheelHand } from './de-panzer-1.js'
 import { serial } from './uk-cromwell.js'
@@ -140,7 +140,7 @@ export function turretKitLuchs(k) {
   R(-.36, -.84, () => k.tube([[-.42, 0, 0], [-.42, .1, 0], [-.36, .13, 0], [.36, .13, 0], [.42, .1, 0], [.42, 0, 0]], .022, { n: 5, m: 'main', step: 1 }))
   const B = (x, y, fn) => A.on(k, [x, y, -1.2 + y * .37], [0, .347, -.938], fn)
   B(0, .37, () => { k.plate([[-.66, -.24], [-.6, .24], [.6, .24], [.66, -.24]], .035, { b: .012 }); k.at(0, .035, .05, () => A.handle(k, .2, .07)); k.one(() => { for (const x of [-.48, .48]) k.at(x, .03, -.24, () => { A.brick(k, .2, .06, .1); k.rod(.035, .22, { axis: 'x', m: 'main', n: 6 }) }); for (const x of [-.72, .72]) for (const z of [-.16, .04]) k.at(x, 0, z, () => bolt(k, .028)) }) })
-  k.at(.84, .4, -1.18, () => { A.bin(k, .42, .42, .3, { straps: 0, lidH: .06 }) }, [-.3, -.35, 0]); k.at(.8, .72, -.84, () => A.aerial(k, 2.1, { r: .017, foot: .2 }))
+  k.at(.84, .4, -1.18, () => { A.bin(k, .42, .42, .3, { straps: 0, lidH: .06 }) }, [-.3, -.35, 0]); k.at(.8, .72, -.84, () => unit2m(k))
   for (const s of [1, -1]) A.onWall(k, wallLuchs(s), .13, .82, () => k.tube([[-.05, 0, .02], [-.05, .08, .03], [0, .1, -.02], [.05, .08, .03], [.05, 0, .02]], .022, { n: 5, m: 'main', step: 2 }))
   A.onWall(k, wallLuchs(-1), .76, .52, () => { k.loft([{ y: 0, p: rect(.4, .24, .04) }, { y: .04, p: rect(.4, .24, .04) }, { y: .06, p: rect(.34, .18, .03), hi: true }], { m: 'main' }); k.at(0, .062, 0, () => A.brick(k, .22, .012, .03, { m: 'ink' })) })
   A.onWall(k, wallLuchs(), .64, .74, () => { k.lathe([[.06, 0], [.05, .05], [0, .055]], { n: 9, hi: [1] }) })
@@ -330,8 +330,8 @@ function eight(k, h, on) {
 /** On the guards of number 8. Left: the slanting trough for the aerial, its foot, bar and shovel below; behind it a rack with seven cans. Right: a rolled canvas before the slanted plate, the jack and a small chest behind the locker. Two lamps on brackets, the flat one, spare track and the tow cable on the nose. */
 function kit8(k) {
   const P = (x, z, fn, t = 0, y = 1.13) => kit(k, [x, y, z], [0, 1, 0], () => k.at(0, 0, 0, fn, [0, t, 0]))
-  beam3(k, [1.075, 1.175, 1.42], [1.05, 1.335, -.58]); k.one(() => { for (const [z, h] of [[.82, .09], [.17, .14], [-.5, .19]]) k.at(1.06, 1.13 + h / 2, z, () => brick(k, .05, h, .03)) })
-  k.at(1.03, 1.3, -.69, () => { brick(k, .06, .09, .09); k.lathe([[.03, .03], [.034, .08], [.024, .1], [.02, .15], [.012, .16]], { n: 8, m: 'rubber' }); k.lathe([[.009, .16], [.006, 1.1], [0, 1.1]], { n: 5, m: 'frame' }) })
+  beam3(k, [1.075, 1.172, 1.42], [1.05, 1.288, -.58]); k.one(() => { for (const [z, h] of [[.82, .075], [.17, .113], [-.5, .152]]) k.at(1.06, 1.13 + h / 2, z, () => brick(k, .05, h, .03)) })
+  k.at(1.03, 1.215, -.69, () => { brick(k, .035, .17, .05); k.at(0, .09, 0, () => { brick(k, .085, .03, .085); k.at(0, .015, 0, () => rod2m(k)) }) })
   P(1.05, .15, () => A.tool(k, 'bar', .8)); P(1.0, .42, () => A.tool(k, 'shovel', .62))
   // the rack: two cans side by side along the edge, five across
   for (const z of [-.95, -1.31]) k.at(1.0, 1.14, z, () => canI(k), [0, PI / 2, 0]); for (let i = 0; i < 5; i++) k.at(.93, 1.14, -1.6 - i * .168, () => canI(k))
@@ -345,13 +345,13 @@ function kit8(k) {
   P(-.93, -1.0, () => A.tool(k, 'jack', .8)); k.at(-.92, 1.13, -1.62, () => { k.box(.3, .17, .55, { b: .008 }); k.at(0, .09, 0, () => k.plate(A.oblong(.32, .57, .01), .014, { b: .004 })) ; k.one(() => { for (const z of [-.16, .16]) k.at(-.155, .05, z, () => brick(k, .012, .07, .03, { m: 'metal' })) }) }, [0, 0, 0]); P(-1.0, 1.35, () => A.tool(k, 'extinguisher', .8))
   k.at(-.835, 1.41, -.51, () => k.at(0, 0, 0, () => wheelII(k), [0, PI / 2, 0]))
 }
-const beam3 = (k, a, b) => { beam2(k, a, b, .09, .012); for (const s of [1, -1]) beam2(k, a.map((v, i) => i ? v + (i === 1 ? .035 : 0) : v + s * .045), b.map((v, i) => i ? v + (i === 1 ? .035 : 0) : v + s * .045), .01, .08) }
+const beam3 = (k, a, b) => { beam2(k, a, b, .09, .012); for (const s of [1, -1]) beam2(k, a.map((v, i) => i ? v + (i === 1 ? .03 : 0) : v + s * .045), b.map((v, i) => i ? v + (i === 1 ? .03 : 0) : v + s * .045), .01, .07) }
 
 // Panzer II Ausf. C number 8 of the Afrika Korps, near the coast road in Libya, spring 1941 (from a wartime photo of its left front): five large road wheels on fans of leaf springs, four rollers, the turret left of the middle with a front like a drum and two thin barrels side by side, the welded sharp nose, a slanting trough for the aerial on the left and seven cans behind it.
 models['de-panzer-2-c'] = { family: 'de-panzer-2', real: true, paint: GREY, paints: { dak: DAK }, build(rig, u) {
   const camo = u.army === 'dak' ? [A.patches({ size: .8, cover: .13, seed: 27, long: 1.6 })] : [], mark = (k, r) => A.wrapMark(k, u.army === 'dak' ? 'dak' : 'de', r)
   gearII(rig, { disc: true })
-  rig.add('body', null, k => { real(k, () => A.coat(k, { camo }, () => { lowerII(k); guardsII(k, { front: false, flap: -.15 }); boxII(k); const id = boxKitII(k); backII(k, { mark: () => mark(k, .115) }); put(k, [-1.072, 1.262, .3], [-.988, .155, 0], () => painted(k, id, () => mark(k, .11))) })); real(k, () => kit8(k)) })
+  rig.add('body', null, k => { real(k, () => A.coat(k, { camo }, () => { lowerII(k); guardsII(k, { front: false, flap: -.15 }); const wall = boxII(k).box, id = boxKitII(k); onLeftII(k, .03, 1.292, () => painted(k, wall, () => mark(k, .112))); backII(k, { mark: () => mark(k, .115) }); put(k, [-1.072, 1.262, .3], [-.988, .155, 0], () => painted(k, id, () => mark(k, .11))) })); real(k, () => kit8(k)) })
   const tur = rig.node(null, [.2 * M, 1.43 * M, .3 * M]), g = rig.node(tur, [.29 * M, .265 * M, .69 * M])
   rig.add('turret', tur, k => real(k, () => A.coat(k, { camo, off: [1, 0, 3] }, () => { const id = turretII(k); turretKitII(k); for (const s of [1, -1]) put(k, [s * sideT(.24, .0), .24, .0], [s * .967, .232, .111], () => eight(k, .33, id[s])); binT(k) })))
   rig.main = rig.add('main', g, k => { let r; real(k, () => { r = gunKwK30(k) }); return r })
@@ -469,7 +469,8 @@ function kitW(k) {
   k.at(-.34, .98, -2.43, () => { X(k, [[0, -.28], [.09, -.28], [.105, -.26], [.105, .26], [.09, .28], [0, .28]], { m: 'frame', n: 16, hi: [1, 3] }); k.one(() => { for (const x of [-.18, .18]) X(k, [[.109, x - .015], [.109, x + .015]], { n: 16 }) }); for (const x of [-.18, .18]) k.at(x, .06, .07, () => brick(k, .03, .1, .08)) }); pipe(k, [[-.62, 1.0, -2.43], [-.68, 1.0, -2.43], [-.71, 1.03, -2.44], [-.72, 1.09, -2.46]], .03, 'frame', 8); pipe(k, [[-.6, .92, -2.4], [-.68, .9, -2.36], [-.7, .88, -2.3]], .03, 'frame', 8)
   const B = (x, y, fn) => put(k, [x, y, -2.2 - (y - .5) * .2], [0, -.196, -.98], fn); B(0, .66, () => { k.plate(A.oblong(.3, .2, .04), .016, { b: .004 }); for (const q of [.035, -.035]) k.at(0, .07, q, () => brick(k, .1, .12, .018)); k.at(0, .085, .07, () => k.lathe([[.014, -.15], [.014, 0], [.022, .005], [0, .02]], { n: 7, m: 'metal' })) })
   for (const s of [1, -1]) B(s * .55, .66, () => { for (const q of [1, -1]) k.at(q * .035, .05, 0, () => A.prism(k, [[-.06, -.05], [.06, -.05], [.04, .05], [-.04, .05]], { w: .016, b: 0 })); X(k, [[.014, -.06], [.014, .06]], { n: 7, m: 'metal' }) }); B(.45, .82, () => { k.at(0, .025, 0, () => k.box(.2, .05, .1, { b: .008 })); k.one(() => { for (const x of [-.06, -.02, .02, .06]) k.at(x, .052, 0, () => brick(k, .025, .004, .045, { m: x < 0 ? 'glow' : 'ink' })) }) })
-  k.at(-.84, 2.3, -.62, () => { brick(k, .08, .02, .08); k.lathe([[.03, 0], [.034, .05], [.022, .07], [.016, .12], [.008, .13]], { n: 8, m: 'rubber' }); k.lathe([[.008, .13], [.005, .55], [0, .55]], { n: 5, m: 'frame' }) })
+  // the aerial inside the left wall, on a bent strip that runs from the bend of the wall down to the stiff strip in front
+  const E0 = [.775, 2.275, -.69], E1 = [.53, 2.235, -.33]; beam2(k, E0, E1, .09, .008); k.at(.78, 2.258, -.69, () => brick(k, .11, .05, .012)); k.at(.745, 2.272, -.64, () => { brick(k, .07, .014, .07); k.at(0, .006, 0, () => rod2m(k, { h: 1.45, foot: 'drum' })) })
 }
 
 // 10.5 cm howitzer on the lengthened Panzer II, "Wespe", of a tank division near Cisterna in Italy, spring 1944: five wheels but only three rollers, one long slope from the nose to the deck with the driver's box on its left half, two sets of five louvres a side, a tall thin-walled room that is open above and behind with its shells in racks, the howitzer with the cylinder above it and a brake with two chambers; planks tied on the right guard.

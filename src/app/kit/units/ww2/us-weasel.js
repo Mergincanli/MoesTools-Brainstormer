@@ -84,8 +84,8 @@ export const weaselGear = rig => A.gear(rig, {
 const X = .743, FRONT = 1.433, BACK = -1.474, ROUND = .05, TUCK = .737, EDGE = .85, BOX = .28
 /** The height of the deck, of the bend above the lip and of the edge of the lip at z. */
 const deck = z => lerp(.996, 1.04, (z - BACK) / (FRONT - BACK)), LOW = 1.305, bend = z => lerp(.69, .61, (z - BACK) / (LOW - BACK)), edge = z => lerp(.634, .546, (z + 1.38) / 2.62)
-/** The plane under the front: how far forward it is at y, how high at z. */
-const under = y => FRONT - (TUCK - y) * 1.01, tuck = z => TUCK - (FRONT - z) / 1.01
+/** The plane under the front: how far forward it is at y, how high at z; chin: the steeper front of the box between the tracks. */
+const under = y => FRONT - (TUCK - y) * 1.01, chin = y => FRONT - (TUCK - y) * .3, tuck = z => TUCK - (FRONT - z) / 1.01
 /** The pressed tub with its flared lip, round front corners and the box between the tracks. Gives the ids of its plates for what is painted on them. */
 export function weaselTub(k) {
   const ids = {}, both = fn => { for (const s of [1, -1]) fn(s) }, c = X - ROUND, arc = Array.from({ length: 6 }, (_, i) => [c + Math.sin(i / 5 * PI / 2) * ROUND, FRONT - ROUND + Math.cos(i / 5 * PI / 2) * ROUND]), zc = FRONT - ROUND
@@ -110,11 +110,11 @@ export function weaselTub(k) {
   rivets(k, [.66, TUCK + .012, FRONT], [-.66, TUCK + .012, FRONT], 24, [0, 0, 1], .004)
   // the box between the tracks: in front it goes on below the slope, behind it is flush with the back and bends under
   const L = [[1.433, .737], [1.302, .3], [1.285, .285], [1.25, .275], [-.85, .235], [-1.0, .18], [-1.13, .165], [-1.25, .195], [-1.34, .25], [-1.41, .31], [BACK + .03, .362], [BACK - .03, .362], [BACK - .03, .52], [BACK, .548], [BACK, .612]], box2 = [[FRONT, TUCK], ...L.slice(1), [1.3, .62]]
-  bent(k, [[1.433, .737], [1.302, .3], [1.285, .285], [1.25, .275]], -BOX, BOX, .01, { inner: 'frame', hi: [] }); ids.chin = k.piece
+  bent(k, [[1.25, .275], [1.285, .285], [1.302, .3], [1.433, .737]], -BOX, BOX, .01, { inner: 'frame', hi: [] }); ids.chin = k.piece
   k.one(() => { A.begin(k, 'main'); for (let i = 3; i + 1 < L.length; i++) { const [a, b] = [L[i], L[i + 1]], d = [b[0] - a[0], b[1] - a[1]]; face(k, [[BOX, a[1], a[0]], [-BOX, a[1], a[0]], [-BOX, b[1], b[0]], [BOX, b[1], b[0]]], [0, d[1] > 0 && d[0] < -.02 && i > 9 ? .3 : d[0] > 0 ? .7 : -Math.abs(d[0]), d[1] < 0 ? .3 * d[1] : -Math.abs(d[1])]) } })
   both(s => { k.one(() => { A.begin(k, 'main'); const P = box2.map(([z, y]) => [s * BOX, y, z]), m = [s * BOX, .6, 0]; for (let i = 0; i < P.length; i++) face(k, [m, P[i], P[(i + 1) % P.length]], [s, 0, 0]) }); panel(k, [[-1.43, .605], [-1.445, .565], [-1.44, .525], [-1.405, .495], [-1.405, .46], [-1.44, .42], [-1.44, .385], [-1.395, .34], [-1.3, .27], [-1.15, .26], [-1.15, .605]].map(([z, y]) => [s * (BOX + .014), y, z]), { out: [s, 0, 0], th: .014 }); for (const [y, z] of [[.565, -1.42], [.478, -1.38], [.4, -1.42], [.33, -1.35]]) rivets(k, [s * (BOX + .014), y, z], [s * (BOX + .014), y, z], 1, [s, 0, 0], .009) })
-  seam(k, [BOX, .6, BACK], [-BOX, .6, BACK], [0, 0, -1], .005); rivets(k, [.24, .44, BACK - .03], [-.24, .44, BACK - .03], 4, [0, 0, -1], .008); rivets(k, [.265, .425, under(.425) + .012], [-.265, .425, under(.425) + .012], 22, [0, -.3, 1], .0045); seam(k, [BOX, .405, under(.405) + .012], [-BOX, .405, under(.405) + .012], [0, -.3, 1], .004)
-  both(s => rivets(k, [s * .262, .69, under(.69) + .012], [s * .262, .69, under(.69) + .012], 1, [0, -.3, 1], .01, 'metal'))
+  seam(k, [BOX, .6, BACK], [-BOX, .6, BACK], [0, 0, -1], .005); rivets(k, [.24, .44, BACK - .03], [-.24, .44, BACK - .03], 4, [0, 0, -1], .008); rivets(k, [.265, .375, chin(.375)], [-.265, .375, chin(.375)], 22, [0, -.3, 1], .0045); seam(k, [BOX, .36, chin(.36)], [-BOX, .36, chin(.36)], [0, -.3, 1], .004)
+  both(s => rivets(k, [s * .262, .69, chin(.69)], [s * .262, .69, chin(.69)], 1, [0, -.3, 1], .01, 'metal'))
   return ids
 }
 /** The rim around the opening: a plate on edge with its turned top, bolts and small loops along its foot; behind on the right the box of the radiator under its wire cover. Gives the id of that box. */
@@ -215,6 +215,12 @@ function weaselStern(k) {
   k.at(.565, deck(-1.38), -1.38, () => k.lathe([[.046, 0], [.046, .006], [.03, .009], [0, .009]], { n: 14 }))
 }
 
+/** The star in front: most of it on the upright plate, its two lower points over the edge onto the box between the tracks. R: its radius, y0 the height of its middle. */
+function frontStar(k, ids, R, y0) {
+  const P = (i, r) => [Math.sin(i * PI / 5) * r, y0 + Math.cos(i * PI / 5) * r], cut = (Q, d) => Q.flatMap((p, i) => { const q = Q[(i + 1) % Q.length], a = (p[1] - TUCK) * d, b = (q[1] - TUCK) * d, o = a >= 0 ? [p] : []; if (a * b < 0) o.push([lerp(p[0], q[0], a / (a - b)), TUCK]); return o }), T = []
+  for (let i = 0; i < 10; i += 2) for (const e of [1, -1]) T.push([[0, y0], P(i, R), P(i + e, R * .382)])
+  for (const [id, d, z, n] of [[ids.front, 1, () => FRONT + .004, [0, 0, 1]], [ids.chin, -1, y => chin(y) + .004, [0, -.3, 1]]]) painted(k, id, () => faces(k, 'accent', T.map(t => cut(t, d)).flatMap(Q => Array.from({ length: Math.max(0, Q.length - 2) }, (_, i) => [[Q[0], Q[i + 1], Q[i + 2]].map(([x, y]) => [x, y, z(y)]), n]))))
+}
 // M29 Weasel "USA 40176338-S", bringing 4.2-inch mortar ammunition up through the hedgerows of Normandy, 24 July 1944: windscreen folded forward under its canvas, no top, crates inside. Front after sister vehicles of the same year.
 models['us-weasel-m29'] = {
   family: 'us-weasel', real: true, paint: OLIVE,
@@ -223,14 +229,14 @@ models['us-weasel-m29'] = {
     const g = rig.add('body', null, k => real(k, () => {
       const ids = weaselTub(k), hind = coaming(k); weaselInside(k); weaselFront(k); foldedScreen(k); weaselStern(k)
       // the eye in front for a tow rope
-      k.at(0, .7, under(.7) + .012, () => { box(k, .07, .07, .012, { b: .004 }); pipe(k, [[0, .012, 0], [0, .012, .026]], .012, 'metal', 6); k.at(0, -.018, .024, () => k.lathe([[.019, 0], [.026, -.007], [.033, 0], [.026, .007], [.019, 0]], { axis: 'z', n: 14, m: 'metal' })) })
+      k.at(0, .7, chin(.7) + .006, () => { box(k, .07, .07, .012, { b: .004 }); pipe(k, [[0, .012, 0], [0, .012, .026]], .012, 'metal', 6); k.at(0, -.018, .024, () => k.lathe([[.019, 0], [.026, -.007], [.033, 0], [.026, .007], [.019, 0]], { axis: 'z', n: 14, m: 'metal' })) })
       // stars on both walls, in front and behind; the number and what else is painted on it
       for (const s of [1, -1]) {
         kit(k, [s * (X + .001), .825, .05], [s, 0, 0], () => painted(k, ids[s], () => mark(k, 'us', .19 * M)))
-        put(k, [s * (X + .002), .925, 1.145], [s, 0, 0], () => { k.at(0, 0, 0, () => stencil(k, 'USA', .1, { on: ids[s], gap: .6 }), [0, 0, 0], [.8, 1, 1]); painted(k, ids[s], () => faces(k, 'accent', [.0385, -.0495, -.134].map(x => [[[x - .007, .005, -.058], [x + .007, .005, -.058], [x + .007, .005, -.04], [x - .007, .005, -.04]], [0, 1, 0]]))) })
+        put(k, [s * (X + .002), .925, 1.145], [s, 0, 0], () => { k.at(0, 0, 0, () => stencil(k, 'USA', .1, { on: ids[s], gap: .6 }), [0, 0, 0], [.8, 1, 1]) })
         put(k, [s * (X + .002), .785, 1.055], [s, 0, 0], () => k.at(0, 0, 0, () => stencil(k, '40176338-S', .105, { on: ids[s], gap: .24 }), [0, 0, 0], [.8, 1, 1]))
       }
-      kit(k, [0, .885, FRONT + .001], [0, 0, 1], () => painted(k, ids.front, () => mark(k, 'us', .13 * M))); kit(k, [.018, .84, BACK - .001], [0, 0, -1], () => painted(k, ids.back, () => mark(k, 'us', .132 * M)))
+      frontStar(k, ids, .18, .81); kit(k, [.018, .84, BACK - .001], [0, 0, -1], () => painted(k, ids.back, () => mark(k, 'us', .132 * M)))
       put(k, [.064, 1.048, BACK + .009], [0, 0, -1], () => stencil(k, 'USA', .074, { on: hind }))
       painted(k, ids.back, () => faces(k, 'panel', [[[[.54, .94, BACK - .003], [.33, .945, BACK - .003], [.325, .885, BACK - .003], [.53, .88, BACK - .003]], [0, 0, -1]]])); painted(k, ids.back, () => faces(k, 'accent', [[[[.707, .955, BACK - .003], [.693, .955, BACK - .003], [.693, .895, BACK - .003], [.707, .895, BACK - .003]], [0, 0, -1]]]))
       // the load: two stacks of crates with mortar rounds

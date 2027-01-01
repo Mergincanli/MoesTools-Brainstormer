@@ -4,7 +4,7 @@ import { rect } from '../../shape.js'
 import { sheet } from '../../forms.js'
 import * as A from './armour.js'
 import { castSkin } from './de-panzer-38t.js'
-import { idler4, number4 } from './de-panzer-4.js'
+import { idler4, number4, unit2m } from './de-panzer-4.js'
 import { painted } from './rolling.js'
 
 export const models = {}
@@ -118,8 +118,10 @@ function gearH(k, { army }) {
   k.at(-2.1, 2.09, 3.12, () => { A.bin(k, .62, .5, .56, { straps: 0 }); k.at(0, .27, .29, () => A.on(k, [0, 0, 0], [0, 0, 1], () => A.handle(k, .24, .07))) }); for (const z of [2.56, 2.2]) k.at(-2.12, 2.09, z, () => A.jerrycan(k), [0, PI / 2, 0]); k.at(-2.12, 2.42, 2.38, () => A.brick(k, .68, .05, .74))
   k.at(2.3, 2.09, 2.6, () => A.tool(k, 'shovel', 1.05)); k.at(2.0, 2.09, 2.5, () => A.tool(k, 'axe', .95)); k.at(2.06, 2.09, 3.36, () => A.tool(k, 'block', .7))
   const n = [1, .225, 0]; k.mirror(() => { A.on(k, [boxSide(3.4) + .01, 3.4, -1.2], n, () => A.wrapMark(k, army, .36)) })
-  k.at(-1.72, 2.52, 2.0, () => { A.aerial(k, 1.9); k.at(.02, -.03, 0, () => A.brick(k, .24, .06, .18)) })
+  aerialH(k)
 }
+/** The 2 m rod aerial: on the deck before the right front corner of the box, over the radio operator (a wartime photo of a Hummel from behind shows it there; on the Nashorn he sits in the same place). */
+const aerialH = k => k.at(-1.72, 2.52, 2.0, () => { k.at(0, 0, 0, () => unit2m(k)); k.at(.02, -.09, 0, () => A.brick(k, .2, .18, .18)) })
 /** The mount that carries the gun: two cheeks on a turning plate over the engine, and the shield that swings with it behind the opening of the box. */
 function mountH(k) {
   const Y = 4.1, f = y => boxFace(y + Y) + .1 - .1
@@ -207,16 +209,18 @@ function kitN(k, { army, side }) {
     k.tube([D(1.02, 4.62, .12), [.16, top[0] - .42, top[1] + .03]], .055, { n: 7, step: 1 }); sheet(k, [[.3, top[0] - .6, top[1] + .1], [.06, top[0] - .6, top[1] + .1], [.1, top[0] - .16, top[1]], [.24, top[0] - .1, top[1]]], .07)
   })
   const mid = D(1.02, 4.62, .12), t = .7, q = [mid[0] + (.16 - mid[0]) * t, mid[1] + (top[0] - .42 - mid[1]) * t, mid[2] + (top[1] + .03 - mid[2]) * t]; k.tube([[-q[0], q[1], q[2]], [q[0], q[1], q[2]]], .035, { n: 6, step: 1 }); k.tube([[0, q[1], q[2]], [0, deckY(3.5), 3.5]], .025, { n: 5, step: 1, m: 'metal' })
-  A.arc(k, [.19, .25], [top[1] - .09, top[1] + .09], [0, PI * 2], { axis: 'z', n: 16, at: [0, GUNN[1]] })
+  // the clamp round the barrel: a ring in two halves with a bolted lug on each side, on a steep-sided bracket that joins the legs
+  k.at(0, top[0], 0, () => { A.arc(k, [.155, .215], [top[1] - .08, top[1] + .08], [0, PI * 2], { axis: 'z', n: 18 }); k.mirror(() => { k.at(.245, 0, top[1], () => A.brick(k, .09, .11, .14)); k.at(.245, .05, top[1], () => k.lathe([[.032, 0], [.032, .05], [0, .052]], { n: 6, m: 'metal' })) }) })
+  k.at(0, top[0] - .21, top[1], () => A.prism(k, [[-.09, -.36], [.09, -.36], [.09, .04], [-.09, .04]], { w: .2, b: .02 }))
   A.on(k, D(-.34, 4.0, .03), n0, () => { for (const [r, d] of [[1, 0], [.86, .05]]) { const p = Array.from({ length: 17 }, (_, i) => { const a = .3 + i / 16 * (PI * 2 - .2); return [Math.cos(a) * .72 * r, .02 + d, Math.sin(a) * .3 * r] }); A.cable(k, p, { r: .032, step: 2, eyes: false, m: 'metal' }) } })
   k.at(2.02, 2.09, 4.0, () => { A.lamp(k, .17, { foot: .14 }); k.at(0, .31, .1, () => A.brick(k, .2, .03, .12, { m: 'ink' })) }); k.at(-2.08, 2.09, 3.3, () => A.bin(k, .6, .42, .8, { straps: 0 })); k.at(-2.08, 2.09, 2.5, () => A.tool(k, 'block', .7)); k.at(2.34, 2.09, 2.5, () => A.tool(k, 'bar', 1.3)); k.at(2.04, 2.09, 2.55, () => A.tool(k, 'axe', .95)); k.at(-2.36, 2.09, 2.3, () => A.tool(k, 'shovel', 1.0))
   for (const s of [1, -1]) {
     const on = (y, z, fn) => A.on(k, [s * (boxSide(y) + .012), y, z], [s, .225, 0], fn)
     on(3.74, -.86, () => number4(k, '211', .46, { on: side[s], edge: 0, out: 'ink' })); on(2.86, -3.2, () => painted(k, side[s], () => A.wrapMark(k, army, .25))); on(3.2, -1.68, () => A.brick(k, .016, .012, 2.06, { m: 'ink', b: 0 })); on(4.14, -1.45, () => A.handle(k, .2, .1)); on(4.1, -1.92, () => A.handle(k, .2, .1))
   }
-  // the sheet against rain, rolled up along the right edge; the aerial
+  // the sheet against rain, rolled up along the right edge
   const P = [[-1.98, 4.42, -.35], [-1.98, 4.42, -1.66], [-2.1, 3.9, -4.5]]; k.tube([P[0], P[1], P[2]], .12, { n: 8, step: 1, m: 'panel' }); k.one(() => { for (const [x, y, z, r] of [[-1.98, 4.42, -.8, 0], [-1.98, 4.42, -1.4, 0], [-2.03, 4.2, -2.84, -.18], [-2.07, 4.02, -3.8, -.18]]) k.at(x, y, z, () => k.lathe([[.12, -.03], [.14, -.03], [.14, .03], [.12, .03]], { axis: 'z', n: 9, m: 'frame' }), [r, 0, 0]) })
-  k.at(2.02, 3.92, -4.2, () => A.aerial(k, 1.6))
+  aerialH(k)
 }
 // Nashorn, number 211 of the 525th heavy tank-hunter battalion in Italy, winter 1943-44: the long carrier and leaning open box of the Hummel, but a slim 8.8 cm gun as long as the hull that passes the nose by more than two metres, with a double brake, held over the nose by a tall two-legged rest; round it a shield like a split drum with a raised flap above the barrel. Its drive wheels still have the eight round holes.
 models['de-nashorn'] = { family: 'de-hummel-nashorn', real: true, paint: YELLOW, build(rig, u) {

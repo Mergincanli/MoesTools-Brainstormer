@@ -1018,12 +1018,23 @@ export function fittingsLow(k, { mg, aerial = .9, bare = false } = {}) {
   if (!bare) { const y = roofAt(C, .74, -1.3); k.at(.74, 0, -1.3, () => boss(k, y + .1, .2)); k.at(.74, y + .1, -1.3, () => { k.lathe([[.2, 0], [.2, .03], [.15, .03], [.15, -.02]], { n: 14, hi: [1] }); k.lathe([[.15, .0], [0, .0]], { n: 12, m: 'ink' }); k.lathe([[.1, 0], [.07, .1], [.1, .18], [.05, .34], [0, .35]], { n: 9, m: 'rubber' }); if (aerial) k.at(0, .32, 0, () => k.rod(.016, aerial, { axis: 'y', n: 4, m: 'frame' })) }, [-.25, 0, 0]) }
   if (!bare) k.at(-.42, 1.2, .42, () => { A.brick(k, .2, .14, .26); k.lathe([[.08, 0], [.08, .2], [0, .2]], { n: 9 }); if (mg) k.at(0, .08, .02, () => mg(k)) })
 }
+/**
+ * The machine gun in the bow of a cast hull: the casting swells into a short socket that looks forward, like the peak of a cap over the ball, with a seam around it; out of it comes the barrel in its jacket with round holes. Draw it on the slope, +Z down to the front; tilt: how steep the slope is there, so that the gun lies level (low: how far it hangs), gun: how long the barrel is, m: what the casting is painted with.
+ */
+export const bowMg = (k, { tilt = .59, r = .25, gun = .62, low = .07, m = 'main' } = {}) => {
+  k.at(0, 0, .03, () => k.plate(A.oblong(.7, .62, .16, 3), .035, { b: .012, m }))
+  k.at(0, .03, .05, () => {
+    k.lathe([[r * .6, -.5], [r * 1.1, -.34], [r * 1.16, -.06], [r * 1.1, .05], [r * .9, .09]], { axis: 'z', n: 20, soft: true, m }); k.lathe([[r * .9, .088], [r * .5, .04]], { axis: 'z', n: 16, m: 'ink' })
+    k.lathe([[r * .74, .04], [r * .7, .12], [r * .5, .2], [r * .24, .235]], { axis: 'z', n: 16, soft: true, m })
+    k.lathe([[.05, .1], [.05, .2 + gun * .86], [.034, .21 + gun * .86], [.03, .2 + gun], [0, .2 + gun]], { axis: 'z', n: 8, m: 'frame' }); k.one(() => { for (let i = 0; i < 6; i++) for (const a of [0, 1.35, -1.35]) k.at(Math.sin(a) * .05, Math.cos(a) * .05, .3 + i * gun * .1, () => A.brick(k, .022, .022, .032, { m: 'ink' }), [0, 0, -a]) })
+  }, [low - tilt, 0, 0])
+}
 /** The bow of such a hull. H: what castHull gives. m: what its mudguards are painted with. vision: the first hulls, with a slit to look through under a guard before each hatch, else a flat cover over a second periscope. */
 export function bowA1(k, H, { m = 'main', siren: loud = true, gun = true, guards = true, vision = false } = {}) {
   k.at(0, 2.1, 4.06, () => { k.box(2.7, .09, .2, { b: .02, m }); flangeBolts(k) }, [.55, 0, 0])
   k.mirror(s => {
     k.at(.86, 0, 0, () => { A.prism(k, [[4.7, 1.22], [5.04, 1.1], [5.04, .96], [4.7, .86]], { w: .1, b: 0 }); k.at(0, 1.03, 4.97, () => A.shackle(k, { w: .2, l: .32, r: .055 }), [-1.35, 0, 0]) })
-    H.put(k, 1.36, 3.36, () => { guardLite(k, .46, .42, .5); k.at(0, .02, -.02, () => lampLite(k, .13, .1), [.6, 0, 0]) }); k.at(1.68, H.at(1.68, 3.22) - .03, 3.22, () => A.liftEye(k, .16), [0, PI / 2, 0])
+    H.put(k, 1.36, 3.36, () => { guardLite(k, .46, .42, .5); k.at(0, .02, -.02, () => lampLite(k, .13, .1), [-.6, 0, 0]) }); k.at(1.68, H.at(1.68, 3.22) - .03, 3.22, () => A.liftEye(k, .16), [0, PI / 2, 0])
     // the small hatch with its periscope, the flat cover of the second periscope before it
     k.at(.88, 3.27, 2.02, () => { ovalLite(k); k.at(0, .15, .16, () => A.periscope(k, { s: .95 })) }, [.11, .4, 0])
     if (vision) k.at(.86, 0, 0, () => { A.prism(k, [[2.5, 3.3, .3], [2.86, 3.22, .27], [2.97, 3.02, .27], [2.92, 2.86, .3], [2.5, 2.9, .34]], { b: .03 }); A.prism(k, [[2.84, 3.27], [3.1, 3.17], [3.13, 3.08], [3.02, 3.06], [2.86, 3.18]], { w: .5, b: .02 }); k.at(0, 2.985, 2.985, () => A.brick(k, .4, .05, .03, { m: 'ink' })); A.prism(k, [[2.9, 2.94], [3.09, 2.9], [3.12, 2.8], [2.94, 2.78]], { w: .52, b: .02 }) })
@@ -1037,7 +1048,7 @@ export function bowA1(k, H, { m = 'main', siren: loud = true, gun = true, guards
   })
   // the fan of the fighting room, on the right only
   k.at(-1.56, H.at(-1.56, 2.5) - .01, 2.5, () => k.lathe([[.31, -.16], [.3, .03], [.27, .04], [.3, .05], [.3, .1], [.24, .15], [0, .17]], { n: 18, hi: [4] }), [.3, 0, .2])
-  if (gun) H.put(k, -.84, 3.5, () => A.ballMount(k, { r: .265, gun: .66, lean: .93 }))
+  if (gun) H.put(k, -.84, 3.5, () => bowMg(k, { m }))
 }
 /** The engine deck and what lies on its shoulders. tools, cable: false leaves them out. late: that of 1944, with a round cap more. */
 export function deckA1fit(k, H, { tools = true, cable = true, late = false } = {}) {
@@ -1120,9 +1131,11 @@ models['us-sherman-m4a1-75'] = { family: 'us-sherman', real: true, paint: { ...O
   })
   const tur = rig.node(null, [0, 3.27, 0]), g = rig.node(tur, [0, .57, 1.3])
   rig.add('turret', tur, k => {
-    turretLow(k); const on = k.piece; shieldM34(k); fittingsLow(k, { mg: k => A.browning(k, { h: .34, tip: .95 }) })
+    turretLow(k); const on = k.piece; shieldM34(k); fittingsLow(k, { mg: k => k.at(0, 0, 0, () => A.browning(k, { h: .42, tip: .36 }), [0, .45, 0]) })
     const G = [0, PI / 2, PI, PI * 1.42], wall = (y, z) => (a, b) => [wallAt(C, y + b, z - a), y + b, z - a]
-    if (us) { ringStar(k, .42, wall(.56, .16), { on, gaps: G, tip: .64, rim: .7 }); ringStar(k, .46, (a, b) => [.66 - a, roofAt(C, .66 - a, -.44 + b), -.44 + b], { on, gaps: G, tip: .64, rim: .74 }) } else {
+    // the right side with the swelling below the commander's ring: there the star sits further back, as on the other tank of the regiment that was photographed from the right
+    const right = (a, b) => { const y = .56 + b, z = -.72 + a, R = .87 + Math.max(0, Math.min(1, (1.05 - y) / .4)) * .03, q = R * R - (z + .46) ** 2; return [-Math.max(wallAt(C, y, z), q > 0 ? .78 + Math.sqrt(q) : 0), y, z] }
+    if (us) { ringStar(k, .42, wall(.56, .16), { on, gaps: G, tip: .64, rim: .7 }); ringStar(k, .42, right, { on, gaps: G, tip: .64, rim: .7 }); ringStar(k, .46, (a, b) => [.66 - a, roofAt(C, .66 - a, -.44 + b), -.44 + b], { on, gaps: G, tip: .64, rim: .74 }) } else {
       painted(k, on, () => A.shell(k, [[.52, 1.325, 1.725, -.073, .99, -1.8], ...C.filter(r => r[0] > .55)].map(r => A.slice(egg(r.map((v, i) => (i === 0 ? v + (r[0] > 1 ? .012 : 0) : i === 3 ? v : v + Math.sign(v) * .014))), r[0] + (r[0] > 1 ? .012 : 0))), { soft: true, m: 'panel' }))
       ringStar(k, .22, wall(.64, -1.36), { on, gaps: [0], rim: .8, star: false })
     }
@@ -1135,15 +1148,15 @@ export function bowA1late(k, H, { shields = false } = {}) {
   castNose(k, NOSE47, [3.95, 1.45]); k.at(0, 2.1, 4.07, () => { k.box(2.7, .09, .2, { b: .02 }); flangeBolts(k) }, [.5, 0, 0])
   k.mirror(s => {
     A.on(k, [.86, 1.0, 4.58], [0, -.35, 1], () => { k.at(0, .05, .02, () => A.brick(k, .3, .14, .2)); k.at(0, .1, 0, () => A.shackle(k, { w: .22, l: .32 })) }); k.at(1.16, 1.06, 4.64, () => A.brick(k, .3, .035, .14))
-    H.put(k, 1.4, 3.42, () => { A.lampGuard(k, .46, .44, .46); k.at(0, .02, -.03, () => lampLite(k, .14, .1), [.72, 0, 0]) }); k.at(1.66, H.at(1.66, 3.06) - .03, 3.06, () => A.liftEye(k, .16), [0, PI / 2, 0])
+    H.put(k, 1.4, 3.42, () => { A.lampGuard(k, .46, .44, .46); k.at(0, .02, -.03, () => lampLite(k, .14, .1), [-.76, 0, 0]) }); k.at(1.66, H.at(1.66, 3.06) - .03, 3.06, () => A.liftEye(k, .16), [0, PI / 2, 0])
     // the large hatch, hinged at its outer side, with its periscope and the holder of another one before it
     k.at(1.0, 3.3, 2.12, () => { k.plate(A.oblong(1.04, .96, .4, 3), .07, { b: .03 }); k.at(0, .06, 0, () => { k.plate(A.oblong(.88, .8, .34, 3), .07, { b: .03 }); k.at(0, .06, .08, () => A.periscope(k, { s: 1 }), [0, -.5, 0]); k.at(-.1, .06, -.24, () => A.handle(k)) }); k.at(.55, .09, -.05, () => A.brick(k, .16, .14, .34)) }, [.03, .1, -.03])
     k.at(.76, 3.27, 2.72, () => { k.plate(A.oblong(.52, .26, .06), .07, { b: .02 }); k.at(0, .05, .01, () => A.brick(k, .36, .07, .1, { m: 'ink' })) }, [.2, 0, 0])
   })
   if (!shields) k.mirror(() => { k.at(0, 2.06, 0, () => k.plate([[2.25, 1.95], [2.25, 4.06], [1.37, 4.06], [1.37, 3.86], [1.72, 3.5], [2.0, 2.9]], .04, { b: .01 })); k.at(1.84, 2.11, 3.84, () => A.brick(k, .78, .04, .05), [0, -.35, 0]) })
-  H.put(k, .8, 3.56, () => { A.lampGuard(k, .36, .4, .42); k.at(0, .0, 0, () => siren(k), [.8, 0, 0]) })
+  H.put(k, .8, 3.56, () => { A.lampGuard(k, .36, .4, .42); k.at(0, .0, 0, () => siren(k), [-.76, 0, 0]) })
   k.at(0, 3.3, 1.86, () => airInlet(k, false)); k.at(-1.74, H.at(-1.74, 1.62) - .09, 1.62, () => k.lathe([[.31, -.1], [.3, .05], [.27, .06], [.3, .07], [.3, .11], [.24, .15], [0, .17]], { n: 18, hi: [4] }), [.03, 0, .3])
-  H.put(k, -.85, 3.42, () => A.ballMount(k, { r: .27, gun: .62, lean: .78 })); H.put(k, -.02, 3.56, () => tallLock(k), PI)
+  H.put(k, -.85, 3.42, () => bowMg(k, { tilt: .76 })); H.put(k, -.02, 3.56, () => tallLock(k), PI)
 }
 /** Its engine deck: the open coaming, one plate on two hinges with the cap for the oil in a broken ring, narrow scoops at the corners, and the tools as its manual shows them. */
 export function deckA1late(k, H, { tools = true, cable = true } = {}) {

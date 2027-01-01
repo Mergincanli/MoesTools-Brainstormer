@@ -1,9 +1,9 @@
 // Ferdinand and Elefant, measured on photographs of number 102 and on the drawing that was made of a captured one in 1943. z = 0 is the middle of the six road wheels.
 import { rect } from '../../shape.js'
-import { sheet } from '../../forms.js'
+import { cross, dot, sheet, sub, unit } from '../../forms.js'
 import * as A from './armour.js'
 import { tankNumber } from './de-panther.js'
-import { painted } from './rolling.js'
+import { painted, plain } from './rolling.js'
 
 /** @type {Record<string, any>} */
 export const models = {}
@@ -40,29 +40,30 @@ const DECK = 3.09, HALF = 2.62, SEAM = 3.03, TOPF = 4.8, TOPB = 5.05, wallX = y 
 /** The leaning walls of the box: how far forward its front and back are at height y, and which way they look. */
 const FRONT = y => -.02 - (y - SEAM) * .23, FN = [0, .224, .975], REAR = y => -6.05 + (y - SEAM) * .4, RN = [0, .371, -.929]
 const bolt = (k, r = .07) => k.lathe([[r, 0], [r, r * .5], [r * .5, r * 1.15], [0, r * 1.25]], { n: 7 })
-/** The hull of both: a narrow tub between the tracks, the wide box above them with its two slanting cheeks in front, the ledge along each side that dips behind the front wheel, and the bolted plates of the nose and the driver's front. */
-export function hullP(k) {
-  A.prism(k, [[4.3, 2.36], [5.55, 2.24], [5.93, 1.5], [5.42, .86], [-5.1, .86], [-5.44, 1.3], [-5.44, 2.3]], { w: 3.38 })
-  const at = (y, f, b) => A.slice([[0, 4.24 - f], [1.6, 4.24 - f], [HALF, 3.0], [HALF, -3.6], [HALF, b], [0, b]], y); A.shell(k, [at(1.98, 0, -5.3), at(2.31, .05, -5.42), at(DECK, .17, -6.02)], { b: .045 })
+/** The hull of both: a narrow tub between the tracks, the wide box above them with its two slanting cheeks in front, the ledge along each side that dips behind the front wheel, and the bolted plates of the nose and the driver's front. plain: with the two bolts that later made way for the machine gun. Gives the ids of its pieces, for paint on them. */
+export function hullP(k, { plain: bare = false } = {}) {
+  const id = { flap: {} }
+  A.prism(k, [[4.3, 2.36], [5.55, 2.24], [5.93, 1.5], [5.42, .86], [-5.1, .86], [-5.44, 1.3], [-5.44, 2.3]], { w: 3.38 }); id.tub = k.piece
+  const at = (y, f, b) => A.slice([[0, 4.24 - f], [1.6, 4.24 - f], [HALF, 3.0], [HALF, -3.6], [HALF, b], [0, b]], y); A.shell(k, [at(1.98, 0, -5.3), at(2.31, .05, -5.42), at(DECK, .17, -6.02)], { b: .045 }); id.hull = k.piece
   // the second plates: bolted on nose and front, six and six, and four and four
-  A.on(k, [0, 1.87, 5.735], [0, .457, .889], () => { k.plate(rect(3.14, .8, .03), .1, { b: .025 }); k.one(() => { for (const z of [.25, -.22]) for (let i = 0; i < 6; i++) k.at(1.4 - i * .56, .1, z, () => bolt(k)) }) })
-  A.on(k, [0, 2.74, 4.13], [0, .17, .985], () => { k.plate(rect(3.2, .7, .03), .13, { b: .03 }); k.one(() => { for (const [x, z] of [[1.42, .2], [.84, .2], [.28, .2], [-.28, .2], [-1.49, .2], [1.25, -.2], [.72, -.2], [0, -.2], [-1.49, -.2]]) k.at(x, .13, z, () => bolt(k)) }) })
-  k.mirror(() => {
+  A.on(k, [0, 1.87, 5.735], [0, .457, .889], () => { k.plate(rect(3.14, .8, .03), .1, { b: .025 }); id.nose = k.piece; k.one(() => { for (const z of [.25, -.22]) for (let i = 0; i < 6; i++) k.at(1.4 - i * .56, .1, z, () => bolt(k)) }) })
+  A.on(k, [0, 2.74, 4.13], [0, .17, .985], () => { k.plate(rect(3.2, .7, .03), .13, { b: .03 }); id.front = k.piece; k.one(() => { for (const [x, z] of [[1.42, .2], [.84, .2], [.28, .2], [-.28, .2], [-1.49, .2], [1.25, -.2], [.72, -.2], [0, -.2], [-1.49, -.2], ...(bare ? [[-.88, .2], [-.72, -.2]] : [])]) k.at(x, .13, z, () => bolt(k)) }) })
+  k.mirror(side => {
     // the round plug in each cheek
     A.on(k, [2.14, 2.74, 3.55], [.79, 0, .613], () => { k.lathe([[.2, 0], [.2, .05], [.16, .08], [0, .08]], { n: 16, hi: [1] }); k.at(0, .08, 0, () => A.brick(k, .22, .02, .04, { m: 'ink' })) })
     // the ledge: level over the front wheel, down behind it, level, and up again at the back; then the flap before the wheel
     const G = [[5.18, 2.45], [4.0, 2.43], [2.95, 1.97], [-3.5, 1.95], [-5.95, 2.25]], S = (a, b, x0, x1) => sheet(k, [[x0, a[1], a[0]], [x1, a[1], a[0]], [x1, b[1], b[0]], [x0, b[1], b[0]]], .05)
-    for (let i = 0; i < 4; i++) S(G[i], G[i + 1], i > 1 ? HALF - .05 : 1.68, 2.88); S([5.2, 2.47], [5.9, 2.02], 1.7, 2.89); k.at(2.3, 2.49, 5.14, () => A.brick(k, 1.2, .1, .06)); k.one(() => { for (const x of [1.98, 2.62]) A.on(k, [x, 2.45, 5.27], [0, .84, .54], () => A.brick(k, .26, .05, .16, { foot: true })) })
+    for (let i = 0; i < 4; i++) S(G[i], G[i + 1], i > 1 ? HALF - .05 : 1.68, 2.88); S([5.2, 2.47], [5.9, 2.02], 1.7, 2.89); id.flap[side] = k.piece; k.at(2.3, 2.49, 5.14, () => A.brick(k, 1.2, .1, .06)); k.one(() => { for (const x of [1.98, 2.62]) A.on(k, [x, 2.45, 5.27], [0, .84, .54], () => A.brick(k, .26, .05, .16, { foot: true })) })
     k.one(() => { for (let i = 0; i < 7; i++) k.at(2.68, 2.01, 2.5 - i * .95, () => A.brick(k, .06, .07, .22)) })
     // the eyes to tow it by, on the nose and on the back, with their pins
     k.at(1.12, 1.98, 5.86, () => { lx(k, [[.09, .08], [.23, .07], [.23, -.07], [.09, -.08]], { n: 16, hi: [1] }); lx(k, [[.09, .06], [0, .06]], { m: 'ink', n: 10 }); lx(k, [[.09, -.06], [0, -.06]].reverse(), { m: 'ink', n: 10 }); k.at(0, -.02, -.12, () => A.brick(k, .13, .3, .2)); k.at(.12, .04, -.02, () => k.rod(.05, .42, { axis: 'x', n: 7, m: 'main' })) })
     k.at(1.28, 1.42, -5.52, () => { lx(k, [[.08, .08], [.21, .07], [.21, -.07], [.08, -.08]], { n: 14, hi: [1] }); lx(k, [[.08, .06], [0, .06]], { m: 'ink', n: 8 }) })
   })
   // the hood over the air outlet, under the overhang of the back
-  A.prism(k, [[-5.5, 2.5], [-5.86, 2.88], [-6.02, 2.72], [-6.08, 1.98], [-5.88, 1.72], [-5.4, 1.66]], { w: 2.1, b: .04 }); k.at(0, 1.72, -5.66, () => A.brick(k, 1.9, .06, .34, { m: 'ink' }))
+  A.prism(k, [[-5.5, 2.5], [-5.86, 2.88], [-6.02, 2.72], [-6.08, 1.98], [-5.88, 1.72], [-5.4, 1.66]], { w: 2.1, b: .04 }); k.at(0, 1.72, -5.66, () => A.brick(k, 1.9, .06, .34, { m: 'ink' })); return id
 }
-/** What lies on the hull before the box. mg: the ball of a machine gun in a square block on the right, as rebuilt in 1944, and the raised frames round the gratings. */
-export function deckP(k, { mg = true } = {}) {
+/** What lies on the hull before the box. mg: the ball of a machine gun in a square block on the right, as rebuilt in 1944, and the raised frames round the gratings. links: the three spare ones on the nose. */
+export function deckP(k, { mg = true, links = true } = {}) {
   if (mg) A.on(k, [-.94, 2.74, 4.26], [0, .17, .985], () => {
     k.plate(rect(.94, .74, .04), .17, { b: .04 }); k.one(() => { for (const x of [-.32, .32]) for (const z of [-.2, .22]) k.at(x, .17, z, () => bolt(k)) })
     k.at(0, .17, .03, () => { k.plate(rect(.4, .27, .03), .01, { b: 0 }); k.at(0, .01, 0, () => k.plate(rect(.35, .22, .03), .006, { m: 'ink', b: 0 })); k.at(0, 0, 0, () => k.lathe([[.1, .012], [.09, .03], [0, .035]], { n: 12 })); k.lathe([[.032, .03], [.032, .22], [0, .22]], { n: 7, m: 'frame' }) })
@@ -77,20 +78,20 @@ export function deckP(k, { mg = true } = {}) {
   // the frame that holds the gun on the march, folded back
   k.mirror(() => { k.at(.36, DECK, 3.9, () => A.brick(k, .14, .14, .16, { foot: true })); k.tube([[.34, DECK + .11, 3.86], [.13, DECK + .19, 2.72]], .045, { n: 6 }) }); k.tube([[-.42, DECK + .1, 3.9], [.42, DECK + .1, 3.9]], .04, { n: 6 }); k.at(0, DECK + .2, 2.52, () => A.arc(k, [.19, .25], [-.05, .05], [PI / 2, PI * 1.5], { axis: 'y', n: 6 }))
   // three links lie on the nose, and a bar beside them
-  k.at(.56, 2.33, 4.86, () => { A.spareTrack(k, 3, link(false), 1.1, .23, { bar: false, along: 'z' }); k.one(() => { for (const z of [-.23, .23]) k.at(0, .16, z, () => A.prism(k, [[-.05, 0], [.05, 0], [.02, .2], [-.02, .2]], { w: .1, m: 'frame', b: 0 })) }) }); k.at(-.62, 2.36, 4.72, () => k.at(-.36, 0, 0, () => k.rod(.03, .7, { axis: 'x', n: 6, m: 'frame' })))
+  if (links) k.at(.56, 2.33, 4.86, () => { A.spareTrack(k, 3, link(false), 1.1, .23, { bar: false, along: 'z' }); k.one(() => { for (const z of [-.23, .23]) k.at(0, .16, z, () => A.prism(k, [[-.05, 0], [.05, 0], [.02, .2], [-.02, .2]], { w: .1, m: 'frame', b: 0 })) }) }); k.at(-.62, 2.36, 4.72, () => k.at(-.36, 0, 0, () => k.rod(.03, .7, { axis: 'x', n: 6, m: 'frame' })))
 }
 
 // ---------------------------------------------------------------- the box and its gun
 /** The box at the back, its four walls leaning in, 28 degrees at the sides; its roof rises to the back. */
 export function boxP(k) {
-  A.prism(k, [[FRONT(SEAM), SEAM, wallX(SEAM)], [FRONT(TOPF), TOPF, wallX(TOPF)], [REAR(TOPB), TOPB, wallX(TOPB)], [REAR(SEAM), SEAM, wallX(SEAM)]], { b: .045 })
+  A.prism(k, [[FRONT(SEAM), SEAM, wallX(SEAM)], [FRONT(TOPF), TOPF, wallX(TOPF)], [REAR(TOPB), TOPB, wallX(TOPB)], [REAR(SEAM), SEAM, wallX(SEAM)]], { b: .045 }); return k.piece
 }
-/** What sits on the box. cupola: the ring of periscopes of 1944 instead of the first flat hatch. */
+/** What sits on the box. cupola: the ring of periscopes of 1944 instead of the first flat hatch, and the strips that keep the rain from the gun. */
 export function fittingsP(k, { cupola = true } = {}) {
   const roof = (x, z, fn, turn) => k.at(x, TOPF + (FRONT(TOPF) - z) * (TOPB - TOPF) / (FRONT(TOPF) - REAR(TOPB)), z, fn, turn), side = (s, y, z, fn) => A.on(k, [s * wallX(y), y, z], [s, .52, 0], fn), rear = (x, y, fn) => A.on(k, [x, y, REAR(y)], RN, fn)
-  // the frame with eight bolts round the ball of the gun, and the strips that keep the rain from it
+  // the frame with eight bolts round the ball of the gun
   A.on(k, [0, 4.0, FRONT(4.0)], FN, () => { k.plate([[-.5, -.76], [.5, -.76], [.84, -.42], [.84, .42], [.56, .8], [-.56, .8], [-.84, .42], [-.84, -.42]], .16, { b: .035 }); k.lathe([[.7, .15], [.7, .2], [.62, .22], [.58, .16]], { n: 26, hi: [1] }); k.one(() => { for (const [x, z] of [[.68, .5], [.72, 0], [.6, -.52], [.3, .7], [.2, -.68]]) for (const s of [1, -1]) k.at(x * s, .16, z, () => bolt(k, .075)) }) })
-  k.mirror(() => k.tube([[.84, 3.72, FRONT(3.72) + .03], [1.9, 3.5, FRONT(3.5) + .03], [2.3, 3.2, FRONT(3.2) + .03]], .03, { n: 4, m: 'main', step: 1 }))
+  if (cupola) k.mirror(() => k.tube([[.84, 3.72, FRONT(3.72) + .03], [1.9, 3.5, FRONT(3.5) + .03], [2.3, 3.2, FRONT(3.2) + .03]], .03, { n: 4, m: 'main', step: 1 }))
   if (cupola) roof(-.77, -2.45, () => { k.lathe([[.72, 0], [.7, .06], [.56, .1], [.54, .1]], { n: 24, hi: [1] }); k.lathe([[.5, .08], [.5, .24]], { n: 18, m: 'ink' }); k.one(() => { for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2; k.at(Math.sin(a) * .52, .16, Math.cos(a) * .52, () => A.brick(k, .2, .16, .14), [0, a, 0]) } }); k.lathe([[.5, .24], [.64, .24], [.64, .3], [.6, .32], [.46, .32]], { n: 24, hi: [1, 2] }); k.lathe([[.46, .28], [.46, .35], [.42, .38], [0, .38]], { n: 20, hi: [1] }); k.at(-.1, .38, .1, () => A.handle(k)) })
   else roof(-.8, -2.45, () => { A.boxHatch(k, .9, .8); k.at(.1, .12, .1, () => A.roundHatch(k, .16, { grip: false, hinge: null })) })
   // the wide curved slot of the sight around the middle of the gun, its cover plates and the strip behind it; the low box of the fan; the hatch whose two leaves open to front and back; two round ones with periscopes in the back corners
@@ -133,4 +134,47 @@ models['de-elefant-1944'] = { family: 'de-ferdinand', real: true, paint: YELLOW,
     for (const s of [1, -1]) A.on(k, [s * wallX(4.28), 4.28, -3.1], [s, .52, 0], () => tankNumber(k, '102', .36, { m: 'accent', edge: 'accent', on })); A.on(k, [-.8, 4.78, REAR(4.78)], RN, () => tankNumber(k, 'U', .3, { m: 'accent', edge: 'accent', on }))
   })
   rig.main = rig.add('main', rig.node(null, [0, 3.94, -.36]), k => { let r; A.coat(k, { camo, off: [0, 3, 2] }, () => { r = gunP(k) }); return r })
+} }
+
+// ---------------------------------------------------------------- the net of paint of 1943
+const chance = (i, j, s) => { let h = Math.imul(Math.imul(i, 73856093) ^ Math.imul(j, 19349663) ^ Math.imul(s, 83492791), 1274126177); h = Math.imul(h ^ h >>> 13, 668265263); return ((h ^ h >>> 15) >>> 0) / 4294967296 }
+/**
+ * Camouflage like a fishing net on a flat plate with the corners W (any way round): round cells of colour m, a line of the paint below left between them. out: the way the plate looks. size: of a cell, line: how wide the gaps are, on: the id of the plate's piece, h: how far over it. skip(x, y, z): where no cell may start.
+ */
+export function netP(k, W, out, { size = .8, line = .15, seed = 1, on, h = .012, m = 'main', skip = () => false } = {}) {
+  const U = unit(sub(W[1], W[0])); let n = unit(cross(U, sub(W[2], W[0]))); if (dot(n, out) < 0) n = n.map(v => -v); const V = cross(n, U), to = p => [dot(sub(p, W[0]), U), dot(sub(p, W[0]), V)], put = ([a, b]) => W[0].map((v, i) => v + U[i] * a + V[i] * b + n[i] * h)
+  const clip = (P, [x, y], [a, b]) => { const O = [], d = P.map(p => (p[0] - x) * a + (p[1] - y) * b); P.forEach((p, i) => { const j = (i + 1) % P.length; if (d[i] <= 0) O.push(p); if (d[i] <= 0 !== d[j] <= 0) { const t = d[i] / (d[i] - d[j]); O.push([p[0] + (P[j][0] - p[0]) * t, p[1] + (P[j][1] - p[1]) * t]) } }); return O }
+  const Q = W.map(to), mid = Q.reduce((a, p) => [a[0] + p[0] / Q.length, a[1] + p[1] / Q.length], [0, 0]); let plate = Q; Q.forEach((p, i) => { const q = Q[(i + 1) % Q.length], e = [q[1] - p[1], p[0] - q[0]], l = Math.hypot(...e), s = (mid[0] - p[0]) * e[0] + (mid[1] - p[1]) * e[1] > 0 ? -1 : 1, N = [e[0] / l * s, e[1] / l * s]; plate = clip(plate, [p[0] - N[0] * .05, p[1] - N[1] * .05], N) })
+  const X = Q.map(p => p[0]), Y = Q.map(p => p[1]), S = [], row = size * .86; for (let j = Math.floor(Math.min(...Y) / row) - 1; j * row < Math.max(...Y) + size; j++) for (let i = Math.floor(Math.min(...X) / size) - 1; i * size < Math.max(...X) + size; i++) S.push([(i + (j & 1) * .5 + chance(i, j, seed) * .56 - .28) * size, (j + .5 + chance(i, j, seed + 7) * .5 - .25) * row])
+  const draw = () => plain(k, () => { A.begin(k, m); for (const c of S) {
+    let P = plate; for (const o of S) { const d = [o[0] - c[0], o[1] - c[1]], l = Math.hypot(...d); if (o === c || l > size * 2.4) continue; P = clip(P, [(c[0] + o[0]) / 2 - d[0] / l * line / 2, (c[1] + o[1]) / 2 - d[1] / l * line / 2], d); if (P.length < 3) break }
+    if (P.length < 3 || skip(...put(c))) continue; let area = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length]; area += p[0] * q[1] - p[1] * q[0] }); if (Math.abs(area) < size * size * .1) continue
+    const R = P.flatMap((p, i) => { const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length]; return [a, b].map(q => [p[0] + (q[0] - p[0]) * .27, p[1] + (q[1] - p[1]) * .27]) }).map(put)
+    for (let i = 1; i + 1 < R.length; i++) { const g = cross(sub(R[i], R[0]), sub(R[i + 1], R[0])); k.tri(...(dot(g, n) > 0 ? [R[0], R[i], R[i + 1]] : [R[0], R[i + 1], R[i]]), n) }
+  } }); if (on === undefined) k.one(draw); else painted(k, on, draw)
+}
+// Ferdinand number 501 (fifth company, heavy tank hunter battalion 654), lost near Ponyri in July 1943 and kept in a museum near Moscow: the Elefant as it was built: no machine gun, only two rows of bolts on a plain front, a headlamp high on each cheek, flat gratings, a flat hatch and no cupola, no ridged paste; dark yellow under a green net, a white N on the left front flap.
+models['de-ferdinand-1943'] = { family: 'de-ferdinand', real: true, paint: YELLOW, build(rig, u) {
+  // everything is green first, then the yellow cells lie on every plate; wheels stay yellow
+  const green = { camo: [{ m: 'panel', grain: 99, f: () => 1 }] }, q = (x, y, z) => [x, y, z]
+  porscheGear(rig)
+  rig.add('body', null, k => {
+    let id, box; A.coat(k, green, () => { id = hullP(k, { plain: true }); deckP(k, { mg: false, links: false }); box = boxP(k); fittingsP(k, { cupola: false }) })
+    // lamps on the cheeks, the low box on the nose, the pipe on the right ledge
+    A.coat(k, green, () => { k.mirror(() => { k.tube([[1.86, 2.72, 3.75], [1.9, 2.72, 3.95], [1.92, 2.8, 4.02]], .04, { n: 6, m: 'main', step: 2 }); k.at(1.92, 2.88, 4.02, () => A.lamp(k, .2, { foot: 0, cover: false })) }); k.at(.95, 2.33, 4.5, () => { k.box(.86, .17, .34, { foot: true, b: .03 }); k.one(() => { for (const x of [-.25, .25]) k.at(x, .17, .1, () => A.brick(k, .08, .03, .2)) }) }); k.at(-2.76, 2.05, -1.4, () => k.rod(.055, 4, { n: 8, m: 'main' })) })
+    const X = y => wallX(y)
+    k.mirror(s => {
+      netP(k, [q(HALF, 2.06, 3.0), q(HALF, 2.06, -5.3), q(HALF, 3.05, -5.95), q(HALF, 3.05, 3.0)], [1, 0, 0], { seed: 3 + s, on: id.hull }); netP(k, [q(1.66, 2.34, 4.2), q(2.58, 2.34, 3.06), q(2.58, 3.05, 3.02), q(1.66, 3.05, 4.1)], [.79, 0, .61], { seed: 8 + s, on: id.hull, h: .03, skip: (x, y, z) => Math.hypot(Math.abs(x) - 2.14, y - 2.74) < .22 })
+      netP(k, [q(X(SEAM), SEAM, FRONT(SEAM)), q(X(SEAM), SEAM, REAR(SEAM)), q(X(TOPB), TOPB, REAR(TOPB)), q(X(TOPF), TOPF, FRONT(TOPF))], [1, .5, 0], { seed: 21 + s, on: box, h: .05 })
+      if (s < 0) netP(k, [q(1.72, 2.52, 5.2), q(2.87, 2.52, 5.2), q(2.87, 2.07, 5.9), q(1.72, 2.07, 5.9)], [0, .84, .54], { seed: 5, on: id.flap[s] })
+    })
+    const w = (y, z, out = 0) => [[X(y), y, z(y) + out], [-X(y), y, z(y) + out]], wall = z => { const [a, b] = w(SEAM, z), [d, c] = w(z === REAR ? TOPB : TOPF, z); return [a, b, c, d] }
+    netP(k, wall(FRONT), FN, { seed: 31, on: box, skip: (x, y) => Math.hypot(x, y - 4) < .8 }); netP(k, wall(REAR), RN, { seed: 33, on: box, skip: (x, y) => Math.hypot(x, y - 4.1) < .7 }); netP(k, [q(X(TOPF), TOPF, FRONT(TOPF)), q(-X(TOPF), TOPF, FRONT(TOPF)), q(-X(TOPB), TOPB, REAR(TOPB)), q(X(TOPB), TOPB, REAR(TOPB))], [0, 1, 0], { seed: 35, on: box })
+    A.on(k, [0, 2.74, 4.13], [0, .17, .985], () => netP(k, [q(-1.58, .13, -.33), q(1.58, .13, -.33), q(1.58, .13, .33), q(-1.58, .13, .33)], [0, 1, 0], { seed: 41, on: id.front })); A.on(k, [0, 1.87, 5.735], [0, .457, .889], () => netP(k, [q(-1.55, .1, -.38), q(1.55, .1, -.38), q(1.55, .1, .38), q(-1.55, .1, .38)], [0, 1, 0], { seed: 43, on: id.nose, skip: x => Math.abs(Math.abs(x) - 1.12) < .2 }))
+    netP(k, [q(1.66, 1.46, 5.9), q(-1.66, 1.46, 5.9), q(-1.66, .88, 5.43), q(1.66, .88, 5.43)], [0, -.6, .78], { seed: 45, on: id.tub }); netP(k, [q(1.66, 2.35, 4.35), q(-1.66, 2.35, 4.35), q(-1.66, 2.25, 5.45), q(1.66, 2.25, 5.45)], [0, 1, .1], { seed: 47, on: id.tub }); netP(k, [q(2.55, DECK, .05), q(-2.55, DECK, .05), q(-2.55, DECK, 2.95), q(2.55, DECK, 2.95)], [0, 1, 0], { seed: 49, on: id.hull }); netP(k, [q(2.5, DECK, 3.0), q(-2.5, DECK, 3.0), q(-1.6, DECK, 4.02), q(1.6, DECK, 4.02)], [0, 1, 0], { seed: 51, on: id.hull })
+    for (const s of [1, -1]) { A.on(k, [s * (X(4.42) + .022), 4.42, -3.3], [s, .52, 0], () => tankNumber(k, '501', .42, { m: 'accent', edge: null, on: box })); A.on(k, [s * (HALF + .02), 2.62, -2.3], [s, 0, 0], () => A.wrapMark(k, u.army, .22)) }
+    // the N of its battalion: three strokes
+    A.on(k, [2.3, 2.262, 5.58], [0, .84, .54], () => plain(k, () => painted(k, id.flap[1], () => { const bar = (a, b, w = .035) => { const d = unit([b[0] - a[0], b[1] - a[1], 0]), e = [-d[1] * w, d[0] * w], P = [[a[0] - e[0], a[1] - e[1]], [b[0] - e[0], b[1] - e[1]], [b[0] + e[0], b[1] + e[1]], [a[0] + e[0], a[1] + e[1]]].map(([x, z]) => [x, .035, z]); A.begin(k, 'accent'); const g = cross(sub(P[1], P[0]), sub(P[2], P[0])); k.quad(...(g[1] > 0 ? P : P.reverse()), [0, 1, 0]) }; bar([.13, -.17], [.1, .17]); bar([.1, .17], [-.1, -.17]); bar([-.1, -.17], [-.13, .17]) })))
+  })
+  const spot = A.bands({ width: .3, gap: .62, slant: .3, wave: .9, seed: 5 }); rig.main = rig.add('main', rig.node(null, [0, 3.94, -.36]), k => { let r; A.coat(k, { camo: [{ ...spot, grain: .3 }], off: [0, 3, 2] }, () => { r = gunP(k) }); return r })
 } }

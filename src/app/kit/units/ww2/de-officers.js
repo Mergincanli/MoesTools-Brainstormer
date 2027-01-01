@@ -3,7 +3,7 @@ import { Euler, Quaternion, Vector3 } from 'three'
 import { cover } from '../../beasts.js'
 import { cross as times, dot, fin, lerp, sub, unit } from '../../forms.js'
 import { MAN, STAND, flex, hand, surf, cloth, patch, trunk, skirt, round, soldier, coats, trousers, wraps, grenades, guns, gear, strap, pen, button, collar, collarTab, shoulderBoard, around, cm, BELT, CM } from './people.js'
-import { badge as sewn, bodice, fallCollar, layCollar, pale, pistolHolster, rest, shoulderStraps, sleeve, steelButton, tiredFace, tunic, tunicPocket, turnBack } from './de-dress.js'
+import { badge as sewn, bodice, collarLeaf, fallCollar, layCollar, pale, pistolHolster, rest, shoulderStraps, sleeve, steelButton, tiredFace, tunic, tunicPocket, turnBack } from './de-dress.js'
 import { buttonRibbon, free } from './de-dress-special.js'
 import { fieldGlasses, shirtTie } from './uk-dress.js'
 import { headRay } from './us-dress.js'
@@ -205,12 +205,14 @@ export const onHead = ({ bow = MAN.bow, chest = MAN.chest, look = .08 }, p, nod 
   const Q = (...e) => new Quaternion().setFromEuler(new Euler(...e, 'YXZ')), body = Q(bow, -chest, 0), looks = Q(.06, look, 0), at = new Vector3(0, 2.346, -.02).applyQuaternion(body).add(new Vector3(0, 0, .22).applyQuaternion(looks)), all = Q(.06 - .12 + nod, look, 0)
   return { at: at.add(new Vector3(...p.map(x => x * CM)).applyQuaternion(all)).toArray(), rot: [.06 - .12 + nod, look, 0] }
 }
-/** Field glasses 6 by 30 as one looks through them, in centimetres: between the eyecups, Z the way he looks. m: black enamel, ring: the slot of the worn brass edges. The place of the left hand on them is GLASSES.grip. */
+// where the middle line of a tube runs in the hand that holds it, in centimetres
+const GLASSES_MID = [-.75, -.6]
+/** Field glasses 6 by 30 as one looks through them, in centimetres: between the eyecups, Z the way he looks. m: black enamel, ring: the slot of the worn brass edges. The place of the left hand on them is GLASSES.grip, its fingers are GLASSES.fingers, for posedHand(): the thumb lies below the tube, the four fingers go over its top. */
 export const GLASSES = {
-  grip: { at: [5.4, 1.5, 4.7], bar: [0, -.14, -1], thick: 2.8, back: [1, .05, 0], pole: [.42, -1, -.12] },
-  draw(k, { m = 'metal', cord = 'frame' } = {}) {
-    // the strap runs from the tubes under his collar
-    for (const s of [-1, 1]) k.tube([[s * 5.4, -1, 3.2], [s * 7, -5.5, 2.6], [s * 7.7, -10, .6], [s * 7.4, -14.6, -3], [s * 5.5, -16.4, -8]], .36, { m: cord, n: 5, step: 2 })
+  // turn: how far the back of the hand looks up, from its outer side
+  ...(({ turn, x, z, mid: [cx, cz] }) => { const c = Math.cos(turn), s = Math.sin(turn); return { grip: { at: [x - cx * c + cz * s, .1 - cx * s - cz * c, z], bar: [0, 0, -1], back: [c, s, 0], thick: 2.8, pole: [.42, -1, -.12], fixed: true } } })({ turn: .5, x: 4.9, z: 5.6, mid: GLASSES_MID }),
+  get fingers() { return this.own ??= roundFingers(2.3, { at: GLASSES_MID, y: { index: 2.3, middle: .5, ring: -1.3, little: -3, thumb: 1.6 }, thick: { thumb: 1, little: .7 } }) },
+  draw(k, { m = 'metal' } = {}) {
     k.mirror(() => {
       k.at(3.3, 0, 0, () => k.lathe([[1.5, .3], [1.95, 0], [1.95, 1.3], [1.45, 1.7], [1.45, 3.4]], { axis: 'z', n: 12, m })); k.at(3.3, 0, .25, () => k.lathe([[1.5, 0], [0, .1]].reverse(), { axis: 'z', n: 10, m: 'ink' }))
       // the case of the prisms, wider than the tubes, and the front tube that stands further out
@@ -219,6 +221,15 @@ export const GLASSES = {
     // the hinge: two bridges and the wheel for the width between the eyes
     k.at(0, .2, 6.2, () => k.box(3.4, 1.3, 1.2, { m, b: .2 })); k.at(0, .2, 3.9, () => k.box(3.4, 1.3, 1.0, { m, b: .2 })); k.lathe([[.0, 2.9], [.95, 3], [.95, 7.2], [0, 7.3]], { axis: 'z', n: 10, m })
   },
+}
+/**
+ * The neck strap of GLASSES, one piece: from the lug on the left tube it hangs in a slack bow, goes up over the collar and around the nape and comes back to the right tube. For chest(k, S). at, rot: where the glasses are, as onHead() gives it, bones: his, collar: the options of his collar (see layCollar), low: how far the bow hangs down, m: the leather.
+ */
+export const glassesCord = (k, S, { at, rot, bones, collar = {}, low = 1.86, m = 'frame', r = .4 } = {}) => {
+  const back = new Quaternion().setFromEuler(new Euler(bones.bow ?? 0, -(bones.chest ?? 0), 0, 'YXZ')).invert(), own = p => new Vector3(...p).multiplyScalar(CM).applyEuler(new Euler(...rot, 'YXZ')).add(new Vector3(...at)).applyQuaternion(back).toArray()
+  const leaf = collarLeaf(S, collar), d = .06 + r * CM, on = (p, q, s) => { const [x, y, z] = leaf(p, q, d); return [s * x, y, z] }
+  const half = s => { const A = own([s * 6.6, -.6, 4.6]), B = own([s * 7.6, -5, 4]), E = on(.86, .2, s), x = lerp(B[0], E[0], .45), z = Math.max(E[2] + .2, lerp(B[2], E[2], .5)); return [A, B, [lerp(B[0], x, .6), low + .3, lerp(B[2], z, .7)], [x, low, z], [lerp(x, E[0], .7), low + .06, lerp(z, E[2], .6) + .04], E, ...[[.6, .34], [.48, .5], [.42, .68], [.4, .84]].map(([p, q]) => on(p, q, s))] }
+  k.tube([...half(1), on(.4, 1, 1), ...half(-1).reverse()], r * CM, { m, n: 5, step: 2 })
 }
 /** The flare pistol of 1934, 26.65 mm: a short thick barrel that tips down, its rear half an angular block with a rib, a wide bow, a heavy curved grip with the ring of its cord. It is held as guns.pistol. */
 export const flarePistol = { len: 25, grip: { at: [0, -6.4, -4.9], bar: [0, .94, .34], thick: 2.3 }, grip2: { at: [0, 0, 6], thick: 1.8 }, muzzle: 16.4, draw(k, { m = 'metal', wood = m } = {}) {
@@ -301,13 +312,13 @@ models['de-inf-officer-artillery'] = {
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.2, 1.32, 1.5], rot: [-.86, -.04, 0], right: [-.35, -1, -.25], free: true }, bones: WATCH, look: -.06,
     left: { ...onHead({ ...WATCH, look: -.06 }, [0, 13.5, 8.5]), draw: k => cm(k, () => GLASSES.draw(k)), grip: { ...GLASSES.grip, at: GLASSES.grip.at.map(x => x * CM) }, swing: 0 },
-    gun: flarePistol, hand: FINGER_OUT, coat: officerTunic({ pipe: 'rubber', light: false, core: 'rubber' }), legs: inBoots({ fat: -.02 }),
+    gun: flarePistol, hand: (k, q) => (q.trigger ? FINGER_OUT(k, q) : posedHand(k, q, GLASSES.fingers)), coat: officerTunic({ pipe: 'rubber', light: false, core: 'rubber' }), legs: inBoots({ fat: -.02 }),
     head(k) { tiredFace(k, { who: 'b', beard: .35, tired: .6 }); k.at(0, .05, .11, () => officerCap(k, { cord: false, up: 6.8, soft: 2, pipe: 'rubber', light: false, red: 'rubber' }), [-.14, 0, 0]) },
     belt(k, S) {
       gear.belt(k, S, { m: 'metal', w: 5, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k, { m: 'metal' }), { w: 16, h: 22, off: .5 })
       rest(k, S, BELT - .17, around(S, BELT, -.235), () => dispatchCase(k), { w: 20, h: 27, off: .3 })
     },
-    chest(k, S) { buttonRibbon(k, S, { slots: ['metal', 'trim', 'rubber'] }) },
+    chest(k, S) { buttonRibbon(k, S, { slots: ['metal', 'trim', 'rubber'] }); glassesCord(k, S, { ...onHead({ ...WATCH, look: -.06 }, [0, 13.5, 8.5]), bones: WATCH, collar: { point: 1 } }) },
   }),
 }
 
@@ -369,27 +380,60 @@ export const officerSideCap = (k, { m = 'main', silver = 'trim', dark = 'panel',
 /** Spectacles with round lenses in a thin wire frame, in the frame of head(k), after face(k): two rings before the eyes, the bridge on the nose, the arms to the ears. */
 export const spectacles = (k, { m = 'metal', r = 2.05, w = .15 } = {}) => cm(k, () => {
   const H = k.skin?.H, front = (x, y) => H?.front(x, y)?.[2] ?? 8, y = 13.25, X = 3.3, Z = Math.max(front(0, 13.6) + .1, front(X, 11.6) + .25, front(X, 15) + .2), turn = .16, at = a => { const x = Math.cos(a) * r; return [X + x * Math.cos(turn), y + Math.sin(a) * r, Z - .1 - x * Math.sin(turn)] }, side = Math.max(...(H?.V ?? []).filter(v => v[1] > 12 && v[1] < 14.6 && v[2] > 1.5 && v[2] < 5).map(v => Math.abs(v[0])), 7.6) + .15
-  k.one(() => k.mirror(() => { k.tube([...Array.from({ length: 18 }, (_, i) => at(i / 18 * 2 * PI)), at(0)], w, { m, n: 4, step: 1 }); k.tube([at(.35), [side - .5, y + .6, Z - 2.4], [side, y + .55, 2.6], [side + .15, y + .3, .4]], w, { m, n: 4, step: 2 }) }))
+  // the arms lie on the temple, go over the root of the ear and bend down behind it
+  const skin = (Y, z) => Math.max(...(H?.V ?? []).filter(v => Math.abs(v[1] - Y) < 1.2 && Math.abs(v[2] - z) < .9).map(v => Math.abs(v[0])), 7.3) + .2
+  k.one(() => k.mirror(() => { k.tube([...Array.from({ length: 18 }, (_, i) => at(i / 18 * 2 * PI)), at(0)], w, { m, n: 4, step: 1 }); k.tube([at(.35), [side - .5, y + .6, Z - 2.4], [side, y + .7, 2.6], [skin(14.2, .2), y + 1, .2], [Math.min(8.6, skin(14.8, -1.6)), y + 1.55, -1.6], [8, y + 1.1, -3.4], [7.7, y - .5, -4.5]], w, { m, n: 4, step: 2 }) }))
   k.one(() => k.tube([at(2.75), [.8, y + 1.1, Z + .25], [0, y + 1.3, Z + .35], [-.8, y + 1.1, Z + .25], [-at(2.75)[0], ...at(2.75).slice(1)]], w, { m, n: 4, step: 2 }))
 })
+/** The joints of the open hand of hand(), from its root to the tip, in its own centimetres (the back of the hand at +X, the thumb at +Y, the fingers to +Z). */
+const JOINTS = { index: [[3.8, 2.9, 1.9], [3, 4, 5], [1.6, 4.5, 7.4], [.4, 4.6, 9]], middle: [[4, .9, 2.2], [2.8, 1, 5.5], [.9, 1.4, 8.2], [-.5, 1.6, 10]], ring: [[3.5, -1.3, 2], [2.5, -1.5, 4.5], [.6, -1.4, 6.6], [-1.6, -1.4, 8.2]], little: [[2.7, -3.7, .8], [2.2, -4.2, 2.3], [.8, -4.7, 4.1], [-1.5, -4.6, 5.8]], thumb: [[2.5, 2.3, -5], [1.3, 4.2, -2.6], [.1, 6, -.3], [-.7, 7.8, 2]] }
+/**
+ * A hand whose every finger lies where it is told, for soldier({ hand: (k, q) => posedHand(k, q, fingers) }): for what no grip of hand() fits, a pencil, a board, a cup. fingers: { index, middle, ring, little, thumb }, each the places of its three joints beyond the root (the last one is its tip), in the centimetres of JOINTS; the lengths of the bones are kept, a finger that is left out stays stretched.
+ */
+export const posedHand = (k, q, fingers) => {
+  const V = (...v) => new Vector3(...v), F = Object.entries(JOINTS).map(([name, J]) => {
+    const P = J.map(p => V(...p)), T = [P[0].clone()]; (fingers[name] ?? J.slice(1)).forEach((p, i) => T.push(V(...p).sub(T[i]).setLength(P[i].distanceTo(P[i + 1])).add(T[i])))
+    const way = [0, 1, 2].map(i => P[i + 1].clone().sub(P[i])), turn = way.map((d, i) => new Quaternion().setFromUnitVectors(d.clone().normalize(), T[i + 1].clone().sub(T[i]).normalize())); return { P, T, way, turn, moves: !!fingers[name] }
+  }), soft = t => t * t * (3 - 2 * t), v = V(), still = new Quaternion()
+  const near = p => { let best = null; for (const f of F) for (let i = 0; i < 3; i++) { const t = clamp(v.copy(p).sub(f.P[i]).dot(f.way[i]) / f.way[i].lengthSq(), i ? 0 : -.3, 1), d = v.copy(f.P[i]).addScaledVector(f.way[i], t).distanceTo(p); if (!best || d < best.d - 1e-9) best = { f, i, t, d } } return best }
+  const go = p => {
+    const a = V(...p).divideScalar(CM), { f, i, t, d } = near(a); if (!f.moves) return p
+    // the ball of the thumb moves with it, the palm beside it stays
+    const w = f === F[4] && !i ? 1 - soft(clamp((d - 1.7) / 1.5, 0, 1)) : 1; if (!w) return p
+    // close to a joint the skin turns half with the one bone and half with the other
+    const before = i ? f.turn[i - 1] : still, after = f.turn[i + 1] ?? f.turn[i], R = new Quaternion().copy(f.turn[i]); if (t < .35) R.slerp(before, .5 * (1 - soft(Math.max(0, t + (i ? 0 : .3)) / (i ? .35 : .65))) * (i ? 1 : 2)); else if (t > .65) R.slerp(after, .5 * soft((t - .65) / .35))
+    return a.sub(v.copy(f.P[i]).addScaledVector(f.way[i], t)).applyQuaternion(R).add(v.copy(f.T[i]).add(f.T[i + 1].clone().sub(f.T[i]).multiplyScalar(t))).multiplyScalar(CM).toArray().map((x, j) => lerp(p[j], x, w))
+  }
+  flex(k, go, () => hand(k, { ...q, trigger: false, way: 'open', bar: 2 }))
+}
+/** Fingers for posedHand(): a pencil between thumb and first finger, the middle finger below it. The pencil goes from PENCIL.tip along PENCIL.way. */
+const HOLD_PENCIL = { thumb: [[1.55, 3.9, -2.3], [0, 4.6, .35], [-1.7, 4.35, 2.85]], index: [[2.2, 3.6, 4.85], [-.6, 3.7, 5.35], [-2.53, 3.75, 4.85]], middle: [[2.5, 1.5, 5.3], [-.7, 2.1, 4.9], [-2.6, 2.6, 3.7]], ring: [[2.2, -.9, 4.3], [-.5, -.4, 3.9], [-1.9, -.1, 1.7]], little: [[1.9, -3.7, 2.3], [-.1, -3.5, 2.7], [-.6, -3, .1]] }, PENCIL = { tip: [-4.1, 3.3, 5.6], way: [.794, .198, -.575] }
+/** Fingers for posedHand(): they close around a round thing of radius r, whose middle line runs along the bar of the grip, [x, z] beside it; the thumb comes round from the other side. y: how high the four fingers and the thumb lie on it. */
+export const roundFingers = (r, { at: [cx, cz] = [-.5, 1.5], y = { index: 2.6, middle: .8, ring: -1, little: -2.8, thumb: 3.9 }, thick = { thumb: 1, little: .7 } } = {}) => Object.fromEntries(Object.entries(JOINTS).map(([name, J]) => {
+  const q = name === 'thumb' ? -1 : 1, R = r + (thick[name] ?? .8), P = [J[0]], far = (a, b) => Math.hypot(...a.map((x, i) => x - b[i])); let a = Math.atan2(J[0][2] - cz, J[0][0] - cx)
+  for (let i = 0; i < 3; i++) { const l = far(J[i], J[i + 1]), h = lerp(J[0][1], y[name], [.6, .9, 1][i]), to = t => [cx + R * Math.cos(t), h, cz + R * Math.sin(t)]; let t = a; while (far(to(t), P[i]) > l && Math.abs(t - a) < 3) t += q * .02; while (far(to(t), P[i]) < l && Math.abs(t - a) < 3) t += q * .02; P.push(to(t)); a = t }
+  return [name, P.slice(1)]
+}))
+/** Fingers for posedHand(): a flat thing, .7 thick, lies on the stretched fingers and the palm, the thumb comes round its edge and holds it from above. */
+const HOLD_BOARD = { index: [[2.5, 3.7, 5], [1.75, 4, 7.7], [1.4, 4.1, 9.6]], middle: [[2.6, 1, 5.5], [1.8, 1.2, 8.6], [1.4, 1.3, 11]], ring: [[2.5, -1.5, 4.6], [1.8, -1.6, 7.2], [1.4, -1.6, 9.8]], little: [[2.3, -4.1, 2.4], [1.7, -4.6, 4.6], [1.4, -4.9, 7.4]], thumb: [[1.5, 4.6, -3], [-.6, 5.6, -.9], [-.85, 5, 2]] }
 /**
  * The writing board of a clerk and the hands that write on it, for both hands: a thin wooden board, 23 by 32 cm, a sheet with a list and a steel clip at its head, the copying pencil in the right hand. In centimetres around the middle of the board: its face along Z, its head along Y, his right hand on the side of +X. Give it as gun with the pose WRITING.
  */
 export const writingBoard = (() => {
   // the point of the pencil on the sheet, the way of the fingers, the back of the hand
-  const tip = [1.5, -.5, .55], F = unit([-.72, .67, -.2]), N = unit(times(F, unit([-.4, -.8, .38]))), U = times(N, F), G = tip.map((x, i) => x + N[i] * 1.6 - U[i] * 1.5 - F[i] * 9), own = (x, y, z) => G.map((g, i) => g + N[i] * x + U[i] * y + F[i] * z)
-  return { len: 32, muzzle: 0, tip, grip: { at: G, bar: U, back: N, thick: 1, fixed: true }, grip2: { at: [-8.6, -9.4, -1.6], bar: [-.7, .7, -.035], back: [-.15, -.2, -.97], thick: 2, fixed: true }, draw(k, { wood = 'frame', paper = 'trim', line = 'metal', steel = 'metal', pencil = 'glass' } = {}) {
+  const tip = [1.5, -.5, .16], F = unit([-.731, .613, -.3]), N = unit([.158, .579, .8]), U = times(N, F), [a, b, c] = PENCIL.tip, G = tip.map((x, i) => x - N[i] * a - U[i] * b - F[i] * c), own = (x, y, z) => G.map((g, i) => g + N[i] * x + U[i] * y + F[i] * z)
+  return { len: 32, muzzle: 0, tip, grip: { at: G, bar: U, back: N, thick: 1, fixed: true }, grip2: { at: [-7.2, -8, 0], bar: [-.8, .6, 0], back: [0, 0, -1], thick: 2, fixed: true }, draw(k, { wood = 'frame', paper = 'trim', line = 'metal', steel = 'metal', pencil = 'glass' } = {}) {
     k.at(0, 0, -.35, () => k.box(23, 32, .7, { m: wood, b: .15 })); const rows = Array.from({ length: 11 }, (_, i) => 9.6 - i * 2.05)
     k.at(0, -.9, .05, () => printed(k, 20.6, 29, [[line, .5, [[-8.6, 12.2], [1.5, 12.2]]], ...rows.flatMap((y, i) => [[line, .16, [[-9, y - .7], [9, y - .7]]], ...(i < 7 ? [[line, .42, [[-8.4, y], [-8.4 + 5 + (i * 37 % 5), y]]], [line, .42, [[5.2, y], [6.6 + (i * 23 % 3) * .7, y]]]] : [])]), [line, .16, [[3.8, 10.6], [3.8, -11.6]]]], { m: paper }))
     pale(k, () => { k.at(0, 14.4, .35, () => k.box(9, 2.6, .9, { m: steel, b: .2 })); k.at(0, 15.6, .8, () => k.lathe([[.55, -4.2], [.55, 4.2]], { axis: 'x', n: 8, m: steel })) })
-    // the pencil: from its point along the first finger over the hand
-    const A = tip, Z = own(-.9, 6.3, -3.4), at = t => A.map((x, i) => lerp(x, Z[i], t)); k.tube([at(.09), at(1)], .38, { m: pencil, n: 6, step: 1 }); k.tube([at(0), at(.09)], .17, { m: wood, n: 5, step: 1 })
+    // the pencil: from its point between thumb and first finger over the hand
+    const A = tip, Z = own(...PENCIL.tip.map((x, i) => x + PENCIL.way[i] * 15)), at = t => A.map((x, i) => lerp(x, Z[i], t)); k.tube([at(.09), at(1)], .38, { m: pencil, n: 6, step: 1 }); k.tube([at(0), at(.09)], .17, { m: wood, n: 5, step: 1 })
   } }
 })()
 /** How a man stands who reads and writes on a board before his breast: pose, and hand for the way his hands lie. mid: where the middle of the board is, lean: how steep it stands. */
-export const WRITING = ({ mid = [.16, .98, 1.78], lean = .96, right = [-.8, -.75, -.25], left = [.7, -1, -.2] } = {}) => {
+export const WRITING = ({ mid = [.16, .98, 1.78], lean = .88, right = [-.8, -.75, -.25], left = [.7, -1, -.2] } = {}) => {
   const rot = [-lean, PI, 0], g = new Vector3(...writingBoard.grip.at.map(x => x * CM)).applyEuler(new Euler(...rot, 'YXZ'))
-  return { pose: { place: mid.map((x, i) => x + g.toArray()[i]), rot, right, left }, hand: (k, q) => hand(k, { ...q, way: q.trigger ? 'trigger' : 'open' }) }
+  return { pose: { place: mid.map((x, i) => x + g.toArray()[i]), rot, right, left }, hand: (k, q) => posedHand(k, q, q.trigger ? HOLD_PENCIL : HOLD_BOARD) }
 }
 /** The long straight trousers of the walking-out dress, over black laced shoes: their hem breaks on the shoe. m: cloth, shoe: leather, hem: how wide they end, b: how long the shin is (that of MAN). */
 export const straightTrousers = ({ m = 'rubber', shoe = 'metal', fat = 0, hem = .07, b: L = MAN.b } = {}) => {
@@ -401,7 +445,7 @@ export const straightTrousers = ({ m = 'rubber', shoe = 'metal', fat = 0, hem = 
     seat(k) { const S = T.seat(k); k.mirror(() => pen(k, S, [[-.14, .5], [-.5, .9], [-.62, 1.3]], .018, { even: true })); return S },
     thigh(k, a, s) { const S = T.thigh(k, a, s); pen(k, S, [[.1, PI / 2], [-1.0, PI / 2], [-a, PI / 2]], .014, { even: true }); return S },
     shin(k, b, s) {
-      const S = knee(k, 0, () => cloth(k, [[-.26, .03, .35 + f, .37 + f, .33 + f, 2], [0, .045, .41 + f, .43 + f, .415 + f, 2], [.5, .02, .4 + f, .42 + f, .42 + f, 2], [1.2, .01, .38 + f, .4 + f, .42 + f, 2], [L - .55, .01, .36 + f + hem * .3, .39 + f + hem * .2, .41 + f + hem * .2, 2], [L - .2, .03, .35 + f + hem * .5, .4 + f + hem * .5, .385 + f + hem * .4, 2], [e, .05, .345 + f + hem * .7, .42 + f + hem * .8, .36 + f + hem * .6, 2], [e + .005, .05, .27, .3, .3, 2]], { m, n: 18, seg: 2, open: true, id: 63, folds: [[-.1, PI, 1.3, .12, .045, .11, .6], [-.9, 1.2, 1.1, .26, .02, .14, .4], [-1.35, -1.1, 1.1, -.24, .02, .13, .4], [-L + .5, .3, 1.4, .14, .05, .1, .6], [-L + .28, -.5, 1.2, -.12, .05, .09, .5], [-L + .34, PI, 1.1, .1, .04, .1, .5]] }))
+      const S = knee(k, 0, () => cloth(k, [[-.26, .03, .35 + f, .37 + f, .33 + f, 2], [0, .045, .41 + f, .43 + f, .415 + f, 2], [.5, .02, .4 + f, .42 + f, .42 + f, 2], [1.2, .01, .38 + f, .4 + f, .42 + f, 2], [L - .55, .01, .36 + f + hem * .3, .39 + f + hem * .2, .41 + f + hem * .2, 2], [L - .2, .03, .35 + f + hem * .5, .4 + f + hem * .5, .42 + f + hem * .4, 2], [e, .05, .345 + f + hem * .7, .42 + f + hem * .8, .42 + f + hem * .6, 2], [e + .005, .05, .27, .3, .34, 2]], { m, n: 18, seg: 2, open: true, id: 63, folds: [[-.1, PI, 1.3, .12, .045, .11, .6], [-.9, 1.2, 1.1, .26, .02, .14, .4], [-1.35, -1.1, 1.1, -.24, .02, .13, .4], [-L + .5, .3, 1.4, .14, .05, .1, .6], [-L + .28, -.5, 1.2, -.12, .05, .09, .5], [-L + .34, PI, 1.1, .1, .02, .1, .5]] }))
       pen(k, S, [[-.1, PI / 2], [-1.2, PI / 2], [-e + .02, PI / 2]], .014, { even: true }); k.one(() => k.tube([[-.19, -e + .06, .05], [0, -e + .05, .05], [.19, -e + .06, .05]], .16, { m: 'ink', n: 6, step: 1 })); return S
     },
   }
@@ -411,10 +455,10 @@ export const straightTrousers = ({ m = 'rubber', shoe = 'metal', fat = 0, hem = 
 const CLERK = WRITING()
 models['de-inf-officer-supply'] = {
   family: 'de-officers', real: true,
-  paint: { main: '#74776b', panel: '#32463a', trim: '#b3b6b0', frame: '#6e432b', metal: '#35363a', rubber: '#73736c', glow: '#ffffff', accent: '#dcae8c', ink: '#15120f', glass: '#6f9ecb' },
+  paint: { main: '#74776b', panel: '#32463a', trim: '#b3b6b0', frame: '#6e432b', metal: '#35363a', rubber: '#b8923c', glow: '#ffffff', accent: '#dcae8c', ink: '#15120f', glass: '#6f9ecb' },
   build: (rig, u) => soldier(rig, u, {
     ...CLERK, bones: { ...STAND, foot: [.62, .55, -.35], hip: [.52, 5.38], waist: 6.28, bow: .02, chest: .04 }, look: -.02,
-    gun: writingBoard, coat: officerTunic({ pipe: 'glass', light: false, core: 'glass', boards: { pips: 1 } }), legs: straightTrousers(),
+    gun: writingBoard, coat: officerTunic({ pipe: 'glass', light: false, core: 'glass', boards: { pips: 1, star: 'rubber' } }), legs: straightTrousers({ m: 'main' }),
     head(k) { k.at(0, 0, 0, () => { tiredFace(k, { who: 'd', beard: 0, tired: .8 }); spectacles(k); officerSideCap(k) }, [.26, 0, 0]) },
     belt(k, S) { gear.belt(k, S, { m: 'frame', w: 4.6, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .19), () => k.at(0, 0, 0, () => pistolHolster(k, { m: 'frame' }), [0, 0, 0], .8), { w: 12, h: 16, off: .4 }); rest(k, S, BELT - .17, around(S, BELT, -.3), () => dispatchCase(k, { ends: ['glass', 'trim'] }), { w: 20, h: 27, off: .3 }) },
   }),

@@ -3,7 +3,7 @@
 import { rect } from '../../shape.js'
 import * as A from './armour.js'
 import { castSkin } from './de-panzer-38t.js'
-import { number4 } from './de-panzer-4.js'
+import { rod2m } from './de-panzer-4.js'
 import { beam, box, brick, handWheel, kit, painted, panel, plain, put, real, rivets, seam } from './rolling.js'
 
 export const models = {}
@@ -148,7 +148,7 @@ const smokeB4 = k => plain(k, () => { for (const [x, turn] of [[-.41, -.2], [-.0
 } })
 
 // Borgward B IV "Wanze", number 333, as it stood in Berlin in the spring of 1945: a carrier hardly larger than a car, its drive wheel in front of five spoked wheels, three smoke tubes across the nose, a little box of armour round the driver at the right and, at the left, a frame with two rows of three rocket tubes that stands out over the track.
-models['de-borgward-iv-wanze'] = { family: 'de-borgward-iv', real: true, paint: YELLOW, build(rig) {
+models['de-borgward-iv-wanze'] = { family: 'de-borgward-iv', real: true, paint: { ...YELLOW, glow: '#7fae86' }, build(rig) {
   const camo = [A.patches({ size: 1.05, cover: .36, seed: 12, long: 1.2 }), A.patches({ size: .95, cover: .27, seed: 41, long: 1.2, m: 'trim' })].map(l => ({ ...l, grain: .2 }))
   gearB4(rig)
   rig.add('body', null, k => { fendersB4(k, camo); real(k, () => {
@@ -158,11 +158,14 @@ models['de-borgward-iv-wanze'] = { family: 'de-borgward-iv', real: true, paint: 
       k.at(-.09, 0, 0, () => A.prism(k, [[.74, 1.04], [.74, 1.10], [.70, 1.145], [.61, 1.145], [.575, 1.11], [.575, 1.04]], { w: .17, b: .008 })); for (const x of [-.13, -.05]) k.at(x, 1.085, .7425, () => brick(k, .05, .035, .004, { m: 'ink' }))
       // the rod with a disc that shows the driver where the back is
       k.at(0, 1.195, -1.43, () => { box(k, .09, .04, .06); k.lathe([[.011, 0], [.009, .34]], { n: 7 }); k.at(0, .365, 0, () => k.lathe([[0, -.008], [.032, -.008], [.032, .008], [0, .008]], { axis: 'z', n: 14, hi: [1] })) }, [-.06, 0, 0])
-      // the small sign and the number on the nose
-      put(k, [.20, .745, 1.6905], [0, 0, 1], () => painted(k, nose, () => { k.at(0, .008, 0, () => k.plate([[0, -.06], [.052, 0], [.056, .034], [.03, .052], [0, .034], [-.03, .052], [-.056, .034], [-.052, 0]], .002, { m: 'accent', b: 0 })); for (let i = 0; i < 6; i++) k.at(0, .008, 0, () => k.plate([[-.006, .03], [.006, .03], [.006, .078], [.019, .074], [0, .105], [-.019, .074], [-.006, .078]], .002, { m: 'accent', b: 0 }), [0, (i + .5) * PI / 3, 0]) }))
-      for (const q of [-.062, 0, .062]) kit(k, [.19 + q, .545, 1.6905], [0, 0, 1], () => number4(k, '3', .125, { on: nose, m: 'accent', out: 'accent', edge: .002 }))
+      // the small sign on the nose, a heart (greyer than the number in the photo, its green is a guess) with six short arrows, one straight up, one straight down; under it the number in thin figures with a flat top
+      put(k, [.21, .735, 1.6905], [0, 0, 1], () => painted(k, nose, () => { k.at(0, .008, 0, () => k.plate([[0, -.054], [.03, -.028], [.05, .004], [.053, .03], [.04, .047], [.018, .048], [0, .034], [-.018, .048], [-.04, .047], [-.053, .03], [-.05, .004], [-.03, -.028]], .002, { m: 'glow', b: 0 })); for (let i = 0; i < 6; i++) k.at(0, .008, 0, () => k.plate([[-.007, .052], [.007, .052], [.007, .078], [.016, .076], [0, .099], [-.016, .076], [-.007, .078]], .002, { m: 'accent', b: 0 }), [0, i * PI / 3, 0]) }))
+      const three = [[-.5, 1], [.45, 1], [-.02, .6], [.34, .52], [.5, .3], [.36, .06], [0, 0], [-.38, .07], [-.52, .22]].map(([x, z]) => [-x * .034, z * .078])
+      for (const q of [-.072, 0, .072]) put(k, [.21 + q, .505, 1.6905], [0, 0, 1], () => painted(k, nose, () => k.at(0, .008, 0, () => { for (let i = 0; i + 1 < three.length; i++) { const [[a, b], [c, d]] = [three[i], three[i + 1]], l = Math.hypot(c - a, d - b), u = (c - a) / l * .0058, v = (d - b) / l * .0058; k.plate([[a - u - v, b - v + u], [a - u + v, b - v - u], [c + u + v, d + v - u], [c + u - v, d + v + u]], .002, { m: 'accent', b: 0 }) } })))
     })
-    kit(k, [.77, .79, 1.53], [0, 1, 0], () => A.notek(k)); kit(k, [.10, 1.0, -.37], [0, 1, 0], () => A.aerial(k, 1.7))
+    kit(k, [.77, .79, 1.53], [0, 1, 0], () => A.notek(k))
+    // the rod aerial on its ribbed foot, on a small bracket between the seat and the lids, as the maker of the scale model found it
+    k.at(.12, 1.0, -.365, () => { brick(k, .10, .02, .07); k.at(0, .012, 0, () => rod2m(k)) })
   }) })
   const at = [.43, 1.31, .2], tur = rig.node(null, at.map(v => v * M)); rig.tick.push(q => { tur.rotation.y = Math.max(-.14, Math.min(.14, q.aim ?? 0)) })
   rig.main = rig.add('main', rig.node(tur, [0, 0, 0]), k => { let out; real(k, () => k.at(...at.map(v => -v), () => A.coat(k, { camo, off: at.map(v => v * M) }, () => { out = rackB4(k) }))); return { mouth: out.mouth.map(p => p.map((v, i) => v - at[i] * M)) } })

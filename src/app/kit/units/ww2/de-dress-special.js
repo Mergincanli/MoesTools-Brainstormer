@@ -4,8 +4,10 @@
 // The print lies exactly on the drawn cloth with all its folds, and runs on over the pockets. ink says which slot is brown and which green: { b: 'frame', g: 'panel' }; the ground is the slot of the cloth. rain: the slot of the short upright strokes between the patches (null: none).
 import { Euler, Matrix4, Quaternion, ShapeUtils, Vector2, Vector3 } from 'three'
 import { cross, sub, unit, lerp } from '../../forms.js'
+import { SLOTS } from '../../shape.js'
 import { layCollar } from './de-dress.js'
-import { cloth, pen, patch, surf, trunk, skirt, hang, shoulderBoard, blots, grenades, lay, strap, ribbon, ankle, cm, CM } from './people.js'
+import { bootAnkle, instepLaces } from './de-dress-dak.js'
+import { cloth, pen, patch, surf, trunk, skirt, hang, shoulderBoard, blots, grenades, lay, strap, ribbon, cm, CM } from './people.js'
 
 const PI = Math.PI, IN = 17.65, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 /** A place on a smooth line through the places V, t from 0 to 1. */
@@ -253,20 +255,38 @@ export const jumpSmock3 = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, shirt
     },
   }
 }
-/** The hem of the jump smock closed around the thighs, like wide shorts over the trousers. T: a trousers(), under: the slot of their cloth, to: how far down they reach, open: how many press studs stay open. */
-export const smockShorts = (T, { m = 'main', under = 'trim', ink = { b: 'frame', g: 'panel' }, rain = 'panel', zip = 'metal', to = 1.5, pat = SPLINTER_LW } = {}) => ({
+/** The hem of the jump smock closed around the thighs, like wide shorts over the trousers. T: a trousers(), drawn whole below it so that no seam shows at a bent knee, to: how far down they reach, open: how many press studs stay open. */
+export const smockShorts = (T, { m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', zip = 'metal', to = 1.5, pat = SPLINTER_LW } = {}) => ({
   ...T, thigh(k, a, s) {
-    const S = cloth(k, [[to - .5, .02, .4, .42, .44, 2], [to, .03, .5, .54, .53, 2.1], [a, .04, .45, .49, .44, 2], [a + .26, .05, .4, .4, .39, 2]], { m: under, n: 16, seg: 2.4, id: 63, folds: [[-a + .5, PI, 1.2, .16, .05, .11, .7], [-a + .2, PI - .1, 1.3, -.06, .075, .12], [-a + .16, .1, 1.2, .12, .04, .12, .7]] }), L = dyed(k, [[-.34, 0, .5, .52, .56, 2], [-.05, 0, .7, .7, .78, 2.1], [.4, .02, .76, .77, .82, 2.1], [to * .6, .03, .76, .8, .8, 2.1], [to - .16, .03, .7, .75, .74, 2.05], [to, .03, .64, .68, .67, 2], [to + .05, .03, .52, .56, .55, 2]], { m, n: 18, seg: 1.8, id: 65, folds: [[-.42, -1.0, 1.0, .45, .06, .13], [-to * .6, .4, 1.0, -.3, .06, .12], [-to * .55, PI, 1.0, .2, .06, .12], [-to * .72, 1.7, .9, .3, .055, .11], [-to * .8, -1.6, .9, .25, .055, .11]] }, { pat, ink, rain, from: s > 0 ? PI : 0, move: [s > 0 ? 14 : 33, s > 0 ? 22 : 6] })
+    const S = T.thigh(k, a, s), L = dyed(k, [[-.34, 0, .5, .52, .56, 2], [-.05, 0, .7, .7, .78, 2.1], [.4, .02, .76, .77, .82, 2.1], [to * .6, .03, .76, .8, .8, 2.1], [to - .16, .03, .7, .75, .74, 2.05], [to, .03, .64, .68, .67, 2], [to + .05, .03, .52, .56, .55, 2]], { m, n: 18, seg: 1.8, id: 65, folds: [[-.42, -1.0, 1.0, .45, .06, .13], [-to * .6, .4, 1.0, -.3, .06, .12], [-to * .55, PI, 1.0, .2, .06, .12], [-to * .72, 1.7, .9, .3, .055, .11], [-to * .8, -1.6, .9, .25, .055, .11]] }, { pat, ink, rain, from: s > 0 ? PI : 0, move: [s > 0 ? 14 : 33, s > 0 ? 22 : 6] })
     // the zipped pocket under its long flap, the gathered hem and its press studs at the inner side
     patchOn(k, L, [-.2, -.54], [-.62, .62], { m, h: .055, na: 2, nb: 5 }); lay(k, L, -.62, .3, () => k.box(.9, 2.6, .5, { m: zip, b: .1 }), { d: .02 }); gathers(k, L, -to + .3, -to + .03, Array.from({ length: 9 }, (_, i) => i * .7 - 2.7), .04)
     for (const v of [-1.1, 2.1]) stud(k, L, -to + .1, v, { m: zip, d: .012 }); return S
   },
 })
-/** Jump boots of the second kind (from 1941): black, laced in front, a hand higher than the ankle. Give them as wear, with trousers({ to: about y, boots: { m: 'metal', lace } }). y: their upper end, from the knee. */
-export const jumpBoots2 = ({ m = 'metal', y = 1.5, lace = 'rubber' } = {}) => Object.assign((k, b) => {
-  const S = cloth(k, [[y - .1, .01, .33, .35, .37, 2], [y, .01, .37, .39, .41, 2], [y + .06, .01, .375, .395, .415, 2], [y + .4, .02, .345, .375, .39, 2], [b - .36, .01, .318, .36, .385, 2], [b - .12, .02, .27, .3, .31, 2], [b, .02, .2, .22, .22, 2]], { m, n: 14, id: 72, folds: [[-b + .2, 0, 1.4, .06, .035, .07], [-b + .4, .5, 1.1, -.1, .03, .07, .8], [-b + .3, PI, 1.0, .1, .03, .07, .8]] })
-  for (const s of [1, -1]) pen(k, S, [[-y - .02, s * .3], [-b, s * .32]], .03, { even: true }); k.one(() => { for (let i = 0; i < 5; i++) { const q = -y - .1 - i * .17; pen(k, S, [[q, -.27], [q - .07, .27]], .05, { m: lace, even: true, seg: 2, d: .03 }); pen(k, S, [[q, .27], [q - .07, -.27]], .05, { m: lace, even: true, seg: 2, d: .036 }) } }); pen(k, S, [[-y - .05, PI], [-b, PI]], .03, { even: true })
-}, { foot: k => ankle(k, { m }), boots: { shaft: 0, id: 72 } })
+/** posed() leaves out all of a boot that stands more than 2 cm over the ankle, also an ankle that leans with the shin, as this one. So when the man has a list k.late, fn waits in it until he is done: see withAnkles(). */
+const atLast = (k, fn) => { if (!k.late) return fn(); const { m, shin } = k; k.late.push(() => { const was = k.m; k.m = m; k.shin = shin; try { fn() } finally { k.m = was; k.shin = undefined } }) }
+/** Draws a man with posed() in jumpBoots2(): withAnkles(k, () => posed(k, { ... })). */
+export const withAnkles = (k, fn) => {
+  const late = k.late = []; try { fn() } finally { k.late = undefined }
+  const own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri; k.tri = function (a, b, c, n, ink, hi) { return tri.call(this, a, b, c, n, ink, hi ? .8 : .3) }; try { for (const f of late) f() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri }
+}
+/** Jump boots of the second kind (from 1941): black, laced in front from above the toes to a hand over the ankle with a dark lace. Give them as wear, with trousers({ to: about y, boots: { m: 'metal' } }). y: their upper end, from the knee, lace: the slot of the lace. */
+export const jumpBoots2 = ({ m = 'metal', y = 1.5, lace = 'ink' } = {}) => Object.assign((k, b) => {
+  const S = cloth(k, [[y - .1, .01, .33, .35, .37, 2], [y, .01, .37, .39, .41, 2], [y + .06, .01, .375, .395, .415, 2], [y + .4, .02, .345, .375, .39, 2], [b - .36, .01, .318, .36, .385, 2], [b - .12, .02, .27, .3, .31, 2], [b, .02, .2, .22, .22, 2]], { m, n: 14, id: 72, folds: [[-b + .2, 0, 1.4, .06, .03, .07, 0], [-b + .42, 1.75, 1.1, -.1, .03, .07, .6], [-b + .36, -1.75, 1.1, .1, .03, .07, .6], [-b + .3, PI, 1.0, .1, .03, .07, .6]] })
+  // the two edges of the slit, the crosses of the lace, which go on over the instep without a break
+  const n = 5, H = i => -y - .07 - i * (b - y - .285) / (n - 1), W = .29; for (const s of [1, -1]) pen(k, S, [[-y - .02, s * .1], [(-y - b) / 2, s * .1], [-b + .1, s * .1]], .012, { even: true }); k.one(() => { for (let i = 0; i + 1 < n; i++) for (const s of [1, -1]) pen(k, S, [[H(i), s * W], [H(i + 1), -s * W]], .03, { m: lace, even: true, seg: 2, d: s > 0 ? .03 : .036 }) }); pen(k, S, [[-y - .05, PI], [-b, PI]], .03, { even: true, seg: 5 })
+}, { foot: k => atLast(k, () => { bootAnkle(k, { m }); cm(k, () => instepLaces(k, { lace, eye: null, off: .62, w: .5, wide: [1.35, 1.85], slit: [-1.9, 5] })) }), boots: { shaft: -.6, id: 72, laces: false } })
+/** A boot whose toes bend, for posed() with dug: its sole is made of triangles from heel to toe, which would cut through the foot. Here they are parted where the bend is. bentSole(k, () => boot(k)). */
+export const bentSole = (k, fn, { at = [12.3, 14.2, 16], m = 'ink' } = {}) => {
+  const own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri, slot = SLOTS.indexOf(m), mixed = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t)
+  k.tri = function (a, b, c, n, ink, hi) {
+    if (this.s !== slot || n && Array.isArray(n[0])) return tri.call(this, a, b, c, n, ink, hi)
+    let L = [[a, b, c]]; for (const z of at) L = L.flatMap(P => { const A = [], B = []; P.forEach((p, i) => { const q = P[(i + 1) % P.length], f = p[2] - z, g = q[2] - z; (f <= 0 ? A : B).push(p); if (f * g < 0) { const e = mixed(p, q, f / (f - g)); A.push(e); B.push(e) } }); return [A, B].filter(x => x.length > 2) })
+    for (const P of L) for (let i = 1; i + 1 < P.length; i++) tri.call(this, P[0], P[i], P[i + 1], n, ink, hi)
+  }
+  try { fn() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri }
+}
 /** A net of knotted string over a helmet H, pulled together under its rim: uneven meshes of dull cord that stand off the steel. n: how many meshes around, w: how thick the cord is, m: its slot, id: that of the helmet, so that its cords get no ink around them. */
 export const twineNet = (k, H, { m = 'frame', n = 13, w = .62, id = 72, h = .42 } = {}) => {
   const r = (i, q) => ((Math.sin(i * 12.99 + q * 78.23) * 43758.5) % 1 + 1) % 1, T = [.07, .22, .37, .52, .67, .82, .965], at = (i, j) => { const e = j > 0 && j < T.length - 1 ? 1 : 0, c = (i % n + n) % n; return [(i + (j % 2) / 2 + e * .34 * (r(c, j) - .5)) / n * 2 * PI, T[j] + e * .05 * (r(c, j + 9) - .5)] }
@@ -284,7 +304,7 @@ export const twineNet = (k, H, { m = 'frame', n = 13, w = .62, id = 72, h = .42 
 export const fg42Bandolier = (k, S, { m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', zip = 'metal', w = 15.6, h = 9.1, t = 4.2, gap = -.3, top = 1.47, v = .52, pat = SPLINTER_LW, tongues = ['frame', 'panel', 'main', 'frame'] } = {}) => {
   const pr = { pat, ink, rain, by: .85 }
   for (const s of [1, -1]) {
-    dyedBand(k, S, [[top - .16, v * s], [1.9, .66 * s], [2.1, 1.0 * s], [2.2, 1.5 * s], [2.12, 2.3 * s], [2.02, PI * s]], 5, { m, d: .05, h: .04, pr: { ...pr, move: [s * 13, 40] } })
+    dyedBand(k, S, [[top - .16, v * s], [1.9, .66 * s], [2.13, 1.0 * s], [2.26, 1.5 * s], [2.3, 2.2 * s]], 5, { m, d: .05, h: .04, pr: { ...pr, move: [s * 13, 40] } })
     for (let i = 0; i < 4; i++) { const y = top - (i + .5) * (h + gap) / IN; hang(k, S, Math.max(y, .02), v * s, () => k.at(0, Math.min(0, (y - .02) * IN), 0, () => {
       softPouch(k, w, h, t, { m, pr, move: [i * 17 + s * 9, i * 29 + 4] })
       // the tongue at its outer end

@@ -1,7 +1,7 @@
 // Free French soldiers with the British in the Western Desert, 1942: drill shirt and short trousers from British stores, but the French leather equipment of 1935, the MAS-36 and, in the Foreign Legion, the white kepi. The drill clothes are in uk-dress-desert.js.
 // Slots: main the shirt, panel shorts and boots, trim pale socks and canvas, frame brown leather, wood and hair, metal steel, rubber the white of the kepi, glass brass, accent the skin.
 import { lerp, unit } from '../../forms.js'
-import { surf, soldier, face, dyed, ribbon, strap, lay, hang, around, cloth, patch, cm, CM, BELT } from './people.js'
+import { surf, soldier, face, hand, dyed, ribbon, strap, lay, hang, around, cloth, patch, cm, CM, BELT } from './people.js'
 import { slab, stock } from './uk-rifle-section.js'
 import * as D from './uk-dress.js'
 import * as T from './uk-dress-desert.js'
@@ -51,8 +51,6 @@ export const kepi = (k, { m = 'rubber', peak = 'ink', brass = 'glass', badge = n
   const P = [...Array.from({ length: 7 }, (_, i) => [i / 6, 1, 0]), [1, .985, .28], [1, .945, .3], [1, .92, -.1], [1, .9, -.75], [1, .5, -.6], [1, 0, -.55]]
   surf(k, (p, q) => { const i = Math.min(P.length - 1, Math.round(p * (P.length - 1))), [t, e, up] = P[i], a = q * TAU, w = wall(a, t), c = [0, 26.5, mid + lean]; return [w[0] * e, w[1] + up, c[2] + (w[2] - c[2]) * e] }, { m, ps: P.length - 1, qs: 30, turn: true, id: 73 })
   surf(k, (p, q) => { const a = q * TAU, w = wall(a, p * .35), e = 1 - .03 - .03 * p; return [w[0] * e, w[1] + .02, mid + (w[2] - mid) * e] }, { m: 'ink', ps: 1, qs: 24 })
-  // the seam of the cover at each side and behind, and the one below the top
-  const line = (L, w = .1) => ribbon(k, L.map(([q, t]) => { const p = wall(q, t); return [p.map((x, i) => x + [Math.sin(q), 0, Math.cos(q)][i] * .03), [Math.sin(q), .05, Math.cos(q)]] }), w, .03, { m: 'trim', id: 73 }); for (const q of [PI / 2, -PI / 2, PI]) line([[q, .04], [q, .5], [q, .94]])
   // the peak: flat, wide, its corners rounded; it starts under the edge and falls a little
   const A = 1.12, edge = x => 5.3 * Math.max(0, 1 - Math.abs(x) ** 3.2) ** .5, on = (p, x, d) => { const a = x * A, w = wall(a, .03), r = p * edge(x), z = Math.cos(a * .55), s = Math.sin(a * .55); return [w[0] * .99 + s * r, w[1] + .25 - r * .2 - .5 * (1 - Math.cos(a)) + d, w[2] - .15 + z * r] }
   surf(k, (p, q) => on(p, 1 - q * 2, .2), { m: peak, ps: 3, qs: 18 }); surf(k, (p, q) => on(p, q * 2 - 1, -.12), { m: peak, ps: 3, qs: 18 }); surf(k, (p, q) => on(1, 1 - q * 2, .2 - p * .32), { m: peak, ps: 1, qs: 18 })
@@ -64,12 +62,12 @@ export const kepi = (k, { m = 'rubber', peak = 'ink', brass = 'glass', badge = n
 // ================================================================ the leather equipment of 1935
 /** The brown belt, 4.5 cm wide, with a plain brass frame for a buckle. */
 export const belt35 = (k, S, { m = 'frame', metal = 'glass', y = BELT, d = .4 } = {}) => {
-  strap(k, S, [[y, 0], [y, PI], [y, TAU]], 4.6, { m, h: .5, d, seg: 9 }); lay(k, S, y, 0, () => { for (const s of [1, -1]) { k.at(s * 2.3, -2.9, .2, () => k.box(.7, 5.8, .6, { m: metal, b: .15 })); k.at(0, s * 2.6 - .3, .2, () => k.box(5.2, .65, .6, { m: metal, b: .15 })) } k.at(-.3, -.3, .5, () => k.box(4.4, .55, .5, { m: metal, b: .1 })) }, { off: d + .5 })
+  strap(k, S, [[y, 0], [y, PI], [y, TAU]], 4.6, { m, h: .5, d, seg: 9 }); lay(k, S, y, 0, () => { for (const s of [1, -1]) { k.at(s * 2.3, 0, .2, () => k.box(.7, 5.9, .6, { m: metal, b: .15 })); k.at(0, s * 2.62, .2, () => k.box(5.2, .65, .6, { m: metal, b: .15 })) } k.at(-.3, 0, .5, () => k.box(4.4, .55, .5, { m: metal, b: .1 })) }, { off: d + .5 })
 }
 /** One pouch of the pair for the MAS-36: on one back of leather a wide box with two studs, which lies outward, and a narrow one with one stud next to the buckle. Draw it with belt(k, S): s 1 for the left, -1 for the right. at: how far from the buckle the narrow box begins, as a part of the way round. */
 export const pouch35 = (k, S, s, { m = 'frame', metal = 'glass', at = .033, y = BELT, d = .8 } = {}) => {
   const box = (w, studs) => {
-    k.at(0, -5.6, 2.1, () => k.box(w, 10.6, 4.2, { m, b: .9 })); const a = w / 2 + .15, P = [[-a, 5.4], [a, 5.4], [a, -1.2], [a - .5, -2.4], [a - 1.9, -3.1], [-a + 1.9, -3.1], [-a + .5, -2.4], [-a, -1.2]]
+    k.at(0, -.3, 2.1, () => k.box(w, 10.6, 4.2, { m, b: .9 })); const a = w / 2 + .15, P = [[-a, 5.4], [a, 5.4], [a, -1.2], [a - .5, -2.4], [a - 1.9, -3.1], [-a + 1.9, -3.1], [-a + .5, -2.4], [-a, -1.2]]
     D.flat(k, P, 4.1, .45, m, .12); k.at(0, 4.9, 2.2, () => k.box(w + .3, .75, 4.7, { m, b: .3 }))
     for (const x of studs) { D.flat(k, [[x - .85, -2.6], [x + .85, -2.6], [x + .75, -4.9], [x, -5.5], [x - .75, -4.9]], 4.05, .35, m, .05); k.at(x, -4.0, 4.4, () => k.lathe([[.55, 0], [.62, .4], [.4, .8], [0, .9]], { axis: 'z', n: 7, m: metal })); k.at(x, -1.9, 4.55, () => k.lathe([[.36, 0], [.3, .2], [0, .25]], { axis: 'z', n: 6, m: metal })) }
   }
@@ -83,7 +81,7 @@ export const braces35 = (k, S, { m = 'frame', metal = 'metal', x = .62, d = .5 }
 }
 /** The bag of 1935, 27 by 23 cm: strong canvas with its edges bound in leather, two pockets in front side by side, a large lid held by two leather straps. Hang it on the back or at the hip: its upper edge lies at 0. */
 export const musette35 = (k, { m = 'trim', leather = 'frame', steel = 'metal', w = 27, h = 23 } = {}) => {
-  const a = w / 2; k.at(0, -h, 3.4, () => k.box(w, h, 6.8, { m, b: 1 })); for (const s of [1, -1]) k.at(s * 6.4, -h + .6, 7.6, () => k.box(11.6, 13.5, 3, { m, b: .8 })); k.at(0, -12.6, 7.4, () => k.box(1.7, 2.6, 1.2, { m: leather, b: .2 }))
+  const a = w / 2; k.at(0, -h / 2, 3.4, () => k.box(w, h, 6.8, { m, b: 1 })); for (const s of [1, -1]) k.at(s * 6.4, -h + 7.35, 7.6, () => k.box(11.6, 13.5, 3, { m, b: .8 })); k.at(0, -12.6, 7.4, () => k.box(1.7, 2.6, 1.2, { m: leather, b: .2 }))
   const P = e => [[-a - .2 + e, .6], [a + .2 - e, .6], [a + .2 - e, -8.4 + e], [a - 1.2 - e * .6, -10.4 + e], [a - 3.4, -11 + e], [-a + 3.4, -11 + e], [-a + 1.2 + e * .6, -10.4 + e], [-a - .2 + e, -8.4 + e]]; D.flat(k, P(0), 8.9, .5, leather, .1); D.flat(k, P(.7), 9.1, .5, m, .1); k.at(0, -.6, 4.4, () => k.box(w + .4, 1.5, 9.6, { m, b: .5 }))
   for (const s of [1, -1]) { D.flat(k, [[s * 6.4 - 1.1, -8.6], [s * 6.4 + 1.1, -8.6], [s * 6.4 + 1.0, -16], [s * 6.4, -17], [s * 6.4 - 1.0, -16]], 9.3, .4, leather, .05); k.at(s * 6.4, -14.2, 9.7, () => { k.box(3.2, 2.7, .5, { m: steel, b: .1 }); k.at(0, .7, .3, () => k.box(1.8, 1.4, .35, { m: leather, b: 0 })) }) }
 }
@@ -113,11 +111,12 @@ models['fr-inf-rifleman-mas36'] = {
   paint: { main: '#b5a47c', panel: '#b39a68', trim: '#a5976d', frame: '#63402a', metal: '#3a3c3d', rubber: '#ece8dc', glow: '#ffffff', accent: '#bf8660', ink: '#171310', glass: '#b38f46' },
   build: (rig, u) => soldier(rig, u, {
     pose: { free: true, place: [-1.33, -2.04, 1.4], rot: [.04, .05, .03], right: [-.95, .13, -.28] }, bones: RUSH, look: .05,
-    gun: { ...mas36, trigger: false, grip: { at: [0, -1.5, 21], bar: [-.07, .14, .99], back: [-.93, -.35, 0], thick: 2.7, fixed: true } }, gunOptions: { bayonet: true, sag: 13, back: .35 },
-    left: { at: [1.62, -1.55, .45], rot: [0, 0, 0], draw: () => {}, grip: { at: [0, 0, 0], bar: [.1, .05, .99], back: [.97, -.15, -.1], thick: 1.6, pole: [.64, .5, -.58], fixed: true }, swing: .05 },
-    coat: T.drillShirt({ sleeves: 'half', to: 1.5, bent: true }), legs: T.shorts({ long: 1.66, wide: .07, hose: null, wear: looseSock(), boots: { m: 'panel', cap: false } }),
+    gun: { ...mas36, trigger: false, grip: { at: [0, -1.5, 21], bar: [-.07, .14, .99], back: [-.93, -.35, 0], thick: 2.7, fixed: true }, grip2: { ...mas36.grip2, thick: 2 } }, hand: (k, q) => hand(k, q.bar === 2 ? { ...q, way: 'open' } : q), gunOptions: { bayonet: true, sag: 13, back: .35 },
+    // the free arm hangs down and back, the hand open
+    left: { at: [1.6, -1.4, -.3], rot: [0, 0, 0], draw: () => {}, grip: { at: [0, 0, 0], bar: [.05, -.42, .9], back: [.97, .1, -.1], thick: 2, pole: [.3, .2, -1] }, swing: .05 },
+    coat: T.drillShirt({ sleeves: 'half', to: 1.5, bent: RUSH.bow }), legs: T.shorts({ long: 1.66, wide: .07, hose: null, wear: looseSock(), boots: { m: 'panel', cap: false } }),
     head(k) { face(k, { who: 'c', beard: .6, tired: .5, hair: 'frame', look: .05 }); kepi(k) },
-    belt(k, S) { belt35(k, S); for (const s of [1, -1]) pouch35(k, S, s); hang(k, S, BELT - .6, around(S, BELT, -.31), () => bottle2l(k), { off: 1.2 }); ribbon(k, [0, .25, .5, .75, 1, 1.2].map(a => { const n = [0, Math.sin(a), -Math.cos(a)]; return [[0, -.1 + n[1] * .6, n[2] * .63], n] }), 2.9 * CM, .4 * CM, { m: 'frame' }) },
+    belt(k, S) { belt35(k, S); for (const s of [1, -1]) pouch35(k, S, s); hang(k, S, BELT - .6, around(S, BELT, -.31), () => bottle2l(k), { off: 1.2 }); /* the strap of the braces over the slack of the shirt, down under the belt */ ribbon(k, [0, .12, .25, .4, .55, .7, .85, 1, 1.08].map(p => { const [a, b] = [-.04, .04].map(e => S.slack(Math.max(0, p + e), PI)); return [S.slack(p, PI, .016), unit([0, b[2] - a[2], a[1] - b[1]])] }), 2.9 * CM, .4 * CM, { m: 'frame' }) },
     chest(k, S) {
       braces35(k, S); const at = p => D.toChest({ place: p, rot: [0, 0, 0] }, RUSH, [0, 0, 0])
       D.overShoulder(k, S, [{ at: at([-1.12, -.1, -.3]), n: [-1, 0, .1] }, { at: at([-1.13, .2, .1]), n: [-1, .1, .3] }, [.42, -1.0], [.95, -.5], [1.45, .1], [1.8, .62], { x: .48, z: .28 }, { x: .5, z: -.05 }, { x: .46, z: -.34 }, [1.84, 2.6], [1.3, 3.25], [.72, 3.85], [.3, 4.2], { at: at([-.95, .25, -.62]), n: [-.6, .2, -.8] }, { at: at([-1.0, -.1, -.72]), n: [-.8, 0, -.6] }], 2, { m: 'frame', h: .35, d: 1, under: true })

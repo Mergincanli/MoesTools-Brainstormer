@@ -1,9 +1,10 @@
 // US officers: the lieutenant of a rifle platoon, the captain of a rifle company, the major of a battalion. Also their rank, the hand radio, field glasses, map case and the short winter jacket, for whoever wears them.
 // Colours as in us-dress.js: main the jacket, panel wool, trim webbing, frame leather and wood, metal steel, rubber the helmet, accent skin, ink. glow is silver or white paint (pale: that slot is never in the shade), glass the clean colour of the badge; the gold of a major is trim.
-import { Euler, Matrix4, Vector3 } from 'three'
+import { CatmullRomCurve3, Euler, Matrix4, Vector3 } from 'three'
 import { BELT, CM, STAND, ankle, around, button, cloth, cm, coats, guns, hang, lay, pen, ribbon, soldier, strap, surf, trousers, trunk } from './people.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { SLOTS } from '../../shape.js'
+import { put } from './rolling.js'
 import { canteen, elbow, fieldBag, fieldFace, fieldJacket41, firstAid, flat, flatWork, foldCollar, headRay, helmetM1, holster, painted, pistolBelt, pistolPouch, seam, sewn, smgCase, suspenders, toned, woolTrousers } from './us-dress.js'
 import { shirtTie, stance } from './uk-dress.js'
 import { looseTrousers } from './us-riflemen.js'
@@ -63,10 +64,26 @@ export const mapCase38 = (k, { m = 'trim', w = 22, h = 28, d = 4.4 } = {}) => {
 }
 /** Field glasses of six times thirty in centimetres, seen from behind: the eyepieces at y = 0, the objectives below; black, with their hinge in the middle. */
 export const glasses = (k, { m = 'metal' } = {}) => { k.mirror(() => k.at(3.3, 0, 0, () => { k.lathe([[1.0, 0], [1.75, -.2], [1.75, -1.6], [1.35, -1.9], [1.35, -3.4]].reverse(), { n: 11, m }); k.lathe([[2.0, -11.6], [2.3, -11.5], [2.3, -10.2], [2.0, -9.8], [1.7, -6.4]], { n: 12, m }); k.at(.5, -5, 0, () => k.box(4.7, 3.4, 3.9, { m, b: .8 })); k.at(2.9, -4.2, 0, () => k.box(.7, .9, 1.9, { m, b: .15 })) })); k.lathe([[0, -9], [.8, -8.8], [.8, -1.8], [1.15, -1.6], [1.15, -.6], [0, -.4]], { n: 9, m }); k.at(0, -4.2, 0, () => k.box(3.4, 1.4, 1.5, { m, b: .2 })); k.at(0, -8, 0, () => k.box(3.4, 1, 1.4, { m, b: .2 })) }
-/** Field glasses that hang on the breast by a thin leather strap, which holds them by the eyes at their sides. y: where they hang. */
-export const glassesOn = (k, S, { m = 'metal', web = 'frame', y = 1.2, v = 0, d = 1.2 } = {}) => { k.mirror(() => strap(k, S, [[y - .25, .19], [y + .16, .3], [1.95, .62], [2.24, 1.05], [2.44, 1.7], [2.52, 2.4], [2.54, PI]], 1.1, { m: web, h: .35, d: d + 1, seg: 3 })); hang(k, S, y, v, () => k.at(0, 0, 2.2, () => glasses(k, { m }), [.1, 0, 0]), { off: d }) }
-/** A strap in one piece from the hip over the opposite shoulder and across the back, for a map case or a bag. flip: from his right hip over the left shoulder. */
-export const overShoulder = (k, S, { m = 'trim', w = 2.8, d = 1.1, flip = false } = {}) => { const f = flip ? -1 : 1; strap(k, S, [[-.02, 1.12], [.3, .78], [.78, .24], [1.36, -.34], [1.86, -.86], [2.2, -1.3], [2.2, -1.75], [1.8, -2.45], [1.2, -PI], [.5, -3.78], [-.02, -4.12]].map(([y, v]) => [y, v * f]), w, { m, h: .45, d, seg: 3 }) }
+/** Field glasses that hang on the breast by a thin leather strap, which holds them by the eyes at their sides and goes in under the collar. y: where they hang. */
+export const glassesOn = (k, S, { m = 'metal', web = 'frame', y = 1.2, v = 0, d = 1.2 } = {}) => {
+  const C = new CatmullRomCurve3([[y - .25, .19, d + 1], [y + .16, .3, d + 1], [1.72, .5, 1.9], [1.94, .66, 1.6], [2.08, .83, 1.1], [2.22, 1.05, .2]].map(p => new Vector3(...p)), false, 'catmullrom', .5), L = Array.from({ length: 19 }, (_, i) => { const { x, y, z } = C.getPoint(i / 18), u = S.to(x); return [S(u, y, z * CM), S.normal(u, y)] })
+  k.mirror(() => ribbon(k, L, 1.1 * CM, .35 * CM, { m: web, under: true })); hang(k, S, y, v, () => k.at(0, 0, 2.2, () => glasses(k, { m }), [.1, 0, 0]), { off: d })
+}
+/**
+ * Where the two rings of a map case are, for the strap that carries it. note(k) inside hang(), right after mapCase38(); to(k) in chest() gives both as the chest sees them, for the option rings of overShoulder(): [front, rear]. bow, chest: as in his bones; posed() needs none.
+ */
+export const caseRings = ({ bow = 0, chest = 0 } = {}) => { const turn = new Matrix4().makeRotationFromEuler(new Euler(bow, -chest, 0, 'YXZ')); let R; return { note(k) { R = [-10.6, 10.6].map(x => new Vector3(x, 6.2, 2.2).applyMatrix4(k.m)) }, to(k) { const M = k.m.clone().multiply(turn).invert(); return R.map(v => v.clone().applyMatrix4(M).toArray()) } } }
+/** Lets a strap L, a list of [point, the way it faces] for ribbon(), run on at both ends through the air to two rings, and draws the snap hooks there. w: how wide it is in centimetres. */
+export const hooked = (k, L, rings, { w = 2.8, steel = 'metal' } = {}) => {
+  const ends = rings.map((R, j) => { const [p, o] = L[j ? L.length - 1 : 0], up = unit(sub(p, R)), a = R.map((x, i) => x + up[i] * 4.4 * CM); return { R, up, o, free: [0, 1, 2, 3].map(i => [a.map((x, q) => lerp(x, p[q], i / 4)), o]) } })
+  for (const { R, up, o } of ends) put(k, R, up, () => cm(k, () => { k.tube([[0, 5, 0], [0, 2.4, 0], [1.0, 1.3, 0], [1.0, -.3, 0], [0, -1.2, 0], [-.9, -.4, 0], [-.8, 1.0, 0]], .42, { m: steel, n: 6, step: 1.5 }); k.at(0, 4.6, 0, () => k.box(w + .7, 1.5, 1.2, { m: steel, b: .2 })) }), o)
+  return [...ends[0].free, ...L, ...ends[1].free.reverse()]
+}
+/** A strap in one piece from the hip over the opposite shoulder and across the back, for a map case or a bag. flip: from his right hip over the left shoulder. rings: where it hooks in, from caseRings(); without them it ends at the belt. */
+export const overShoulder = (k, S, { m = 'trim', w = 2.8, d = 1.1, flip = false, rings } = {}) => {
+  const f = flip ? -1 : 1, P = [[-.02, 1.12], [.3, .78], [.78, .24], [1.36, -.34], [1.86, -.86], [2.2, -1.3], [2.2, -1.75], [1.8, -2.45], [1.2, -PI], [.5, -3.78], [-.02, -4.12]].map(([y, v]) => [y, v * f]); if (!rings) return strap(k, S, P, w, { m, h: .45, d, seg: 3 })
+  const C = new CatmullRomCurve3(P.map(([y, v]) => new Vector3(y, v, 0)), false, 'catmullrom', .5), L = Array.from({ length: 41 }, (_, i) => { const { x, y } = C.getPoint(i / 40), u = S.to(x); return x > .44 && [S(u, y, d * CM), S.normal(u, y)] }).filter(Boolean); ribbon(k, hooked(k, L, rings, { w }), w * CM, .45 * CM, { m, under: true })
+}
 /** The whistle of the platoon leader: its cord from the strap on the shoulder into the breast, on his left. */
 const whistle = (k, S, { m = 'trim' } = {}) => { strap(k, S, [[2.16, 1.45], [1.9, 1.16], [1.6, 1.0], [1.36, .98]], .7, { m, h: .5, d: .5, seg: 3 }); hang(k, S, 1.36, .98, () => { k.at(0, -1.6, 1, () => k.lathe([[0, -2.5], [.9, -2.4], [1.0, 1.6], [0, 1.9]], { n: 8, m: 'metal' })) }, { off: .3 }) }
 
@@ -185,7 +202,7 @@ export const tankJacket = ({ m = 'main', knit = 'rubber', zip = 'metal', open = 
         foldCollar(k, S, [[2.14, .44], [2.31, .6], [2.43, .95], [2.53, 1.5], [2.6, 2.2], [2.63, PI]], [[1.98, .5], [2.02, .68], [2.08, .98], [2.2, 1.5], [2.28, 2.2], [2.31, PI]], { m: knit, off: .035, h: .045, ribs: 34 })
       }
       const z = shut ? 2.2 : open; strap(k, S, [[z, 0], [z * .5, 0], [0, 0]], .8, { m: zip, h: .15, d: .05, seg: 4, id: 65 }); k.mirror(() => pen(k, S, [[z, .1], [z * .5, .1], [0, .1]], .012, { even: true })); lay(k, S, z - .03, 0, () => { k.box(1.4, 1.8, .8, { m: zip, b: .2 }); k.at(0, -2, .1, () => k.box(.7, 2.4, .4, { m: zip, b: .1 })) }, { off: .5 })
-      k.mirror(() => { flat(k, S, [[.92, .6], [.95, .7], [.2, 1.04], [.17, .93]], { m, h: .03 }); pen(k, S, [[.93, .7], [.2, 1.04]], .018, { even: true }); pen(k, S, [[2.2, 1.2], [1.95, .98], [1.5, .9]], .014, { even: true }); pen(k, S, [[1.85, 2.2], [1.2, 2.42], [.42, 2.5]], .017, { even: true }) }); return S
+      k.mirror(() => { flat(k, S, [[.96, .58], [.99, .69], [.24, 1.06], [.2, .93]], { m, h: .045, size: .1 }); pen(k, S, [[2.2, 1.2], [1.95, .98], [1.5, .9]], .014, { even: true }); pen(k, S, [[1.85, 2.2], [1.2, 2.42], [.42, 2.5]], .017, { even: true }) }); return S
     },
     pelvis(k) {
       const w = .93 + fat + hip, f = .68 + fat + hip, b = .59 + fat + hip, S = cloth(k, [[-.1, .02, w - hip, f - hip, b - hip, 2.3], [.08, .02, w + .08, f + .05, b + .12, 2.3], [.24, .02, w + .13, f + .08, b + .2, 2.3], [.34, .02, w + .08, f + .04, b + .18, 2.3]], { m, n: 26, seg: 2, id: 65 }), K = cloth(k, [[.3, .02, w + .07, f + .03, b + .17, 2.3], [.36, .02, w + .08, f + .035, b + .18, 2.3], [.66, .02, w + .11, f + .05, b + .2, 2.4], [.7, .02, w + .03, f - .02, b + .1, 2.4]], { m: knit, n: 26, seg: 2, id: 66 })
@@ -195,17 +212,17 @@ export const tankJacket = ({ m = 'main', knit = 'rubber', zip = 'metal', open = 
 }
 
 // The first lieutenant who leads a rifle platoon of the 79th Infantry Division, near Cherbourg, June 1944: he reports by hand radio, the long olive box held to his left ear, and looks along his line; the Thompson hangs in his right hand. One upright silver bar on the front of the bare helmet and a white one behind, a bar on each shoulder, the light field jacket, brown wool trousers, canvas leggings. No pack of a rifleman: field glasses, a map case on its strap at the left hip, the pistol at the right, the case with long magazines, the small field bag on his back. On the left sleeve the blue shield with the cross of Lorraine.
-const EAR = turned([.13, .8, -.56], [-.93, 0, -.32])
+const EAR = turned([.13, .8, -.56], [-.93, 0, -.32]), LEADS = { bow: .05, chest: .12 }, CASE = caseRings(LEADS)
 models['us-inf-officer-lieutenant'] = {
   family: 'us-officers', real: true,
   paint: { main: '#97936b', panel: '#6b5837', trim: '#ab9a6a', frame: '#613f2b', metal: '#43474a', rubber: '#50543a', glow: '#eceeec', accent: '#d9a581', ink: '#15120f', glass: '#2b4796' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-1.42, -.4, .62], rot: [.62, .1, 0], right: [-.5, -.2, -1], free: true }, bones: { foot: [.66, .9, -.7], waist: 6.0, hip: [.54, 5.12], bow: .05, chest: .12 }, look: -.1,
+    pose: { place: [-1.42, -.4, .62], rot: [.62, .1, 0], right: [-.5, -.2, -1], free: true }, bones: { foot: [.66, .9, -.7], waist: 6.0, hip: [.54, 5.12], ...LEADS }, look: -.1,
     gun: guns.thompson, gunOptions: { strap: null }, left: { at: EAR.at([.58, 2.97, .22], [0, 8.4, 7.3]), rot: EAR.rot, draw: k => cm(k, () => radio536.draw(k)), grip: { ...radio536.grip, at: radio536.grip.at.map(x => x * CM), pole: [1, -.75, -.1] }, swing: .02 },
     coat: fieldJacket41({ patchOn: lorraine }), legs: woolTrousers(),
     head(k) { fieldFace(k, { who: 'c', stubble: .6 }); helmetM1(k, { strap: 'back', dress: officerHelmet(1) }) },
-    belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.24 }); smgCase(k, S, { m: 'trim', at: .1 }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.4 }); hang(k, S, BELT - .1, around(S, BELT, .27), () => mapCase38(k), { off: 2.4 }) },
-    chest(k, S) { suspenders(k, S); overShoulder(k, S); whistle(k, S); glassesOn(k, S, { y: 1.35 }); onShoulders(k, S, q => bars(q)); onCollar(k, S, q => bars(q, { s: .85 }), q => crossedRifles(q)) },
+    belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.24 }); smgCase(k, S, { m: 'trim', at: .1 }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.4 }); hang(k, S, BELT - .1, around(S, BELT, .27), () => { mapCase38(k); CASE.note(k) }, { off: 2.4 }) },
+    chest(k, S) { suspenders(k, S); overShoulder(k, S, { rings: CASE.to(k) }); whistle(k, S); glassesOn(k, S, { y: 1.35 }); onShoulders(k, S, q => bars(q)); onCollar(k, S, q => bars(q, { s: .85 }), q => crossedRifles(q)) },
     back: (k, S) => hang(k, S, 1.6, PI, () => fieldBag(k), { off: 1.6 }),
   }),
 }

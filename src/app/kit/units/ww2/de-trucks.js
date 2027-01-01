@@ -30,13 +30,14 @@ export function spray(k, camo, fn) {
     if (m > .55 && deep < 9) { const i = L.indexOf(m), [a, b, c] = [T[i], T[(i + 1) % 3], T[(i + 2) % 3]], o = half(a, b, .5); lay([a, o, c], l, h, deep + 1); return lay([o, b, c], l, h, deep + 1) }
     const d = T.map(v => l.f(...v.q)), P = []; T.forEach((v, j) => { const o = (j + 1) % 3; if (d[j] > 0) P.push(v); if (d[j] > 0 !== d[o] > 0) P.push(half(v, T[o], d[j] / (d[j] - d[o]))) }); if (P.length > 2) put(P, l, h)
   }
+  const within = (T, l, n) => { for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) if (!(l.f(...[0, 1, 2].map(q => (T[0].q[q] * i + T[1].q[q] * j + T[2].q[q] * (n - i - j)) / n)) > 0)) return false; return true }
   k.tri = (a, b, c, n, ink, hi = 0) => {
     if (flatTri(a, b, c)) return; if (k.s !== main || hi) return draw.call(k, a, b, c, n, ink, hi)
     const f = n ?? cross(sub(b, a), sub(c, a))
     const N = Array.isArray(f[0]) ? f : [f, f, f], T = [a, b, c].map((p, i) => ({ p, n: N[i], q: place(p) })), e = [0, 1, 2].map(i => Math.hypot(...sub(T[i].q, T[(i + 1) % 3].q)))
     const long = Math.max(...e), thin = Math.hypot(...cross(sub(T[1].q, T[0].q), sub(T[2].q, T[0].q))) / long < .04, big = thin ? Math.min(long, .2) : long, q = [0, 1, 2].map(i => (T[0].q[i] + T[1].q[i] + T[2].q[i]) / 3)
     // a face that lies wholly in one patch takes its colour; only a face on the edge of a patch gets it laid on
-    const from = camo.findLastIndex(l => (big < .22 ? l.f(...q) > 0 : big < l.grain * 2.4 && PROBE.every(c => l.f(...[0, 1, 2].map(i => T[0].q[i] * c[0] + T[1].q[i] * c[1] + T[2].q[i] * c[2])) > 0)))
+    const from = camo.findLastIndex(l => (big < .22 ? l.f(...q) > 0 : within(T, l, Math.max(3, Math.ceil(big / l.grain * 1.25)))))
     if (from >= 0) k.s = SLOTS.indexOf(camo[from].m); draw.call(k, a, b, c, n, ink, hi)
     if (big >= .22 && N[0][1] / (Math.hypot(...N[0]) || 1) > -.7) camo.forEach((l, i) => { if (i > from) lay(T, l, .004 * (i + 1) / Math.hypot(...k.m.elements.slice(0, 3)), 0) }); k.s = main
   }
@@ -52,10 +53,10 @@ export const rounded = (P, r, n = 3) => P.flatMap((p, i) => {
 })
 /** A long closed outline seen from above with round corners: from the back b to the front f, w half as wide, r its front and rb its rear corners. It starts in the middle of the back. */
 const loopOf = (b, f, w, r, rb = r) => { const o = [[0, b]]; for (const [x, z, a, q] of [[w, b, PI, rb], [w, f, PI / 2, r], [-w, f, 0, r], [-w, b, -PI / 2, rb]]) for (let i = 0; i <= 4; i++) { const t = a - i / 4 * PI / 2; o.push([x - Math.sign(x) * q + Math.sin(t) * q, z - (z === f ? 1 : -1) * q + Math.cos(t) * q]) } return [...o, [0, b]] }
-/** A German number plate: black on white, with its rim. two: in two lines, as at the back. */
-export function plateWH(k, no, { w = .5, h = .1, two = false } = {}) {
+/** A German number plate: black on white, with its rim. two: in two lines, as at the back. of: WH for the army, WL for the air force. */
+export function plateWH(k, no, { w = .5, h = .1, two = false, of = 'WH' } = {}) {
   box(k, w, .012, h, { m: 'accent', b: .002 }); const id = k.piece; k.one(() => { for (const s of [1, -1]) { k.at(0, .007, s * (h / 2 - .005), () => brick(k, w, .003, .008, { m: 'ink', low: false })); k.at(s * (w / 2 - .004), .007, 0, () => brick(k, .008, .003, h, { m: 'ink', low: false })) } })
-  if (two) { k.at(0, .006, h * .22, () => letters(k, 'WH', h * .32, id)); k.at(0, .006, -h * .2, () => letters(k, no, h * .32, id)) } else k.at(0, .006, 0, () => letters(k, 'WH-' + no, h * .62, id))
+  if (two) { k.at(0, .006, h * .22, () => letters(k, of, h * .32, id)); k.at(0, .006, -h * .2, () => letters(k, no, h * .32, id)) } else k.at(0, .006, 0, () => letters(k, of + '-' + no, h * .62, id))
 }
 /** Black letters and figures for plates. */
 function letters(k, text, h, on) {
@@ -76,8 +77,8 @@ export const blitzWheel = ({ rear = false, tread = 'block', bare = false, lugs =
 })
 /** Half the width of the body at z: narrow at the radiator, wide at the cab. */
 const bonnet = z => .4 + (F + .467 - z) * .281, grilleZ = y => F + .707 - (y - .63) * .109, jointZ = y => F + .567 - (y - .67) * .125
-/** Everything of the Opel from the bumper to the back of its cab: grille, bonnet, fenders, lamps, cab, steps, tools. no: its number. cab: false leaves the steel cab away, for a body with a cab of its own. */
-export function blitzFront(k, { no = '743216', tools = true, cab = true } = {}) {
+/** Everything of the Opel from the bumper to the back of its cab: grille, bonnet, fenders, lamps, cab, steps, tools. no: its number, of: whose (see plateWH). cab: false leaves the steel cab away, for a body with a cab of its own. */
+export function blitzFront(k, { no = '743216', of = 'WH', tools = true, cab = true } = {}) {
   // the shell of the radiator: a flat face around the grille, bent round to its sides and to the bonnet
   const G = (w, top, r, z) => { const P = rounded([[w, .635], [w, top], [-w, top], [-w, .635]], [0, r, r, 0], 5); return P.map(([x, y]) => [x, y + (1 - (x / w) ** 2) * .022 * (y > top - r * .6 ? 1 : 0), z(y)]) }
   husk(k, [G(.305, 1.385, .075, y => grilleZ(y) - .03), G(.308, 1.388, .078, grilleZ), G(.338, 1.418, .1, grilleZ), G(.372, 1.445, .12, y => grilleZ(y) - .02), G(.394, 1.462, .13, y => grilleZ(y) - .06), G(.4, 1.468, .13, jointZ)], { mid: [0, .8, 2.7], crease: .8 }); const shell = k.piece
@@ -108,7 +109,7 @@ export function blitzFront(k, { no = '743216', tools = true, cab = true } = {}) 
   const B = [[-.835, .4], [-.84, .5], [-.825, .575], [-.77, .625], [-.6, .665], [-.3, .695], [0, .705], [.3, .695], [.6, .665], [.77, .625], [.825, .575], [.84, .5], [.835, .4]].map(([x, z]) => [x, z + F])
   husk(k, B.map(([x, z], i) => { const a = B[Math.max(0, i - 1)], b = B[Math.min(B.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d; return [[-.06, .656], [-.012, .656], [0, .642], [0, .535], [-.012, .52], [-.05, .52]].map(([o, y]) => [x + nx * o, y, z + nz * o]) }), { mid: [0, .58, F + .3], crease: .8, th: .008, inner: 'frame' }); const bump = k.piece
   panel(k, [...B.map(([x, z]) => [x * .97, .652, z - .03])], { out: [0, 1, 0], th: .006, inner: 'frame' })
-  put(k, [0, .588, F + .711], [0, 0, 1], () => plateWH(k, no, { w: .47, h: .095 }))
+  put(k, [0, .588, F + .711], [0, 0, 1], () => plateWH(k, no, { w: .47, h: .095, of }))
   // the towing jaw with its pin; the distance lamp left of the shell on its bracket
   k.at(0, .452, F + .69, () => { box(k, .1, .05, .1, { m: 'frame', b: .01 }); for (const y of [.03, -.03]) k.at(0, y, .07, () => box(k, .08, .016, .09, { m: 'frame', b: .005 })); k.at(0, 0, .085, () => k.lathe([[0, -.15], [.013, -.145], [.013, .055], [.024, .06], [.024, .078], [0, .08]], { n: 8, m: 'frame' })) })
   beam(k, [.385, .8, F + .52], [.49, .82, F + .55], .05, .03); kit(k, [.49, .82, F + .56], [0, 1, 0], () => notek(k), undefined, .8)
@@ -136,13 +137,14 @@ function blitzTools(k) {
   for (const s of [1, -1]) { const x = z => s * (bonnet(z) + .075), a = [x(F + .52), 1.115, F + .52], b = [x(F - .42), 1.15, F - .42]; beam(k, [s * .62, 1.05, F + .06], [x(F + .05), 1.12, F + .05], .03, .02); beam(k, [s * .67, 1.05, F - .06], [x(F - .05), 1.125, F - .05], .03, .02); k.at(x(F), 1.128, F, () => box(k, .05, .045, .05, { b: .008 }))
     pipe(k, [a, b], .017, 'trim', 7); if (s > 0) put(k, b, [1, 0, .28], () => { k.at(0, .0, 0, () => k.plate(rounded([[-.13, -.075], [.04, -.09], [.04, .09], [-.13, .075]], [.04, 0, 0, .04]).map(([u, v]) => [v, u]), .014, { m: 'frame', b: .003 })) }, [.28, 0, -1]); else k.at(...b, () => { k.at(0, 0, 0, () => k.loft([{ y: -.24, p: rect(.02, .015) }, { y: -.05, p: rect(.04, .045, .008) }, { y: .06, p: rect(.045, .05, .008) }, { y: .22, p: rect(.05, .018) }], { m: 'frame' }), [0, -.28, 0]) }) }
 }
-/** What carries the Opel: its six wheels, the frame, axles, springs, shaft and the spare wheel flat below the tail. */
-export function blitzChassis(rig, { spare = true } = {}) {
+/** What carries the Opel: its six wheels, the frame, axles, springs, shaft and the spare wheel flat below the tail. exhaust: 'right', back along the frame with a long silencer; 'left', for a load of fuel: out to the left at once, to a short silencer across below the step, its mouth at the side. */
+export function blitzChassis(rig, { spare = true, exhaust = 'right' } = {}) {
   roll(rig, [[.77, F, .445, .195]], blitzWheel()); roll(rig, [[.927, A, .445, .19]], blitzWheel({ rear: true }), { steer: 99 }); roll(rig, [[.7, A, .445, .19]], blitzWheel({ tread: 'road', bare: true }), { steer: 99 })
   rig.add('drive', null, k => real(k, () => {
     chassis(k, F + .5, -2.42, .42, .635, { h: .17, cross: [F + .3, .75, -.4, -1.9, -2.4] }); k.at(0, .42, F, () => axle(k, .7, { live: false, r: .045 })); k.at(0, .445, A, () => axle(k, .62, { r: .055 }))
     for (const s of [1, -1]) { k.at(s * .46, .5, F, () => leafSpring(k, 1.0, { arch: .09, n: 4, w: .06 })); k.at(s * .49, .56, A, () => leafSpring(k, 1.3, { arch: .1, n: 5, w: .07 })) }
-    k.at(0, .5, 0, () => k.lathe([[0, A + .2], [.04, A + .2], [.04, 1.3], [0, 1.3]], { axis: 'z', m: 'frame', n: 8 })); k.at(0, .66, F - .15, () => box(k, .5, .5, .95, { m: 'frame', b: .05 })); k.at(-.62, .5, .1, () => k.lathe([[0, -.35], [.085, -.33], [.085, .33], [0, .35]], { axis: 'z', m: 'frame', n: 12 })); pipe(k, [[-.62, .5, -.2], [-.64, .5, -.45], [-.72, .48, -.6], [-.8, .46, -.66]], .028, 'frame', 7)
+    k.at(0, .5, 0, () => k.lathe([[0, A + .2], [.04, A + .2], [.04, 1.3], [0, 1.3]], { axis: 'z', m: 'frame', n: 8 })); k.at(0, .66, F - .15, () => box(k, .5, .5, .95, { m: 'frame', b: .05 })); if (exhaust === 'right') { k.at(-.62, .5, .1, () => k.lathe([[0, -.35], [.085, -.33], [.085, .33], [0, .35]], { axis: 'z', m: 'frame', n: 12 })); pipe(k, [[-.62, .5, -.2], [-.64, .5, -.45], [-.72, .48, -.6], [-.8, .46, -.66]], .028, 'frame', 7) }
+    else { pipe(k, [[.3, .56, F - .3], [.5, .5, F - .42], [.66, .41, F - .56], [.7, .39, F - .75], [.7, .385, F - 1.38]], .026, 'trim', 7); k.at(.66, .385, F - 1.46, () => { lx(k, [[0, -.26], [.07, -.25], [.078, -.23], [.078, .17], [.07, .19], [.034, .19], [.034, .235], [.027, .235], [.027, .2]], { m: 'trim', n: 14, hi: [2] }); lx(k, [[.027, .2], [0, .2]], { m: 'ink', n: 10 }) }) }
     if (spare) k.at(0, .4, -2.12, () => { k.at(0, 0, 0, () => blitzWheel({ tread: 'block' })(k, .445, .19), [0, 0, -PI / 2]); k.at(0, .13, 0, () => box(k, .1, .16, .5, { m: 'frame', b: .01 })) })
   }))
 }
@@ -233,7 +235,7 @@ export function blitzOpenCab(k) {
   k.at(0, 0, 0, () => pipe(k, both([[.77, 1.5, F - 1.3], [.765, 2.1, F - 1.3], [.72, 2.2, F - 1.3], [.45, 2.245, F - 1.3], [0, 2.255, F - 1.3]]), .014, 'trim', 5)); for (const s of [1, -1]) put(k, [s * .36, 2.158, F - 1.6], [0, .86, -.5], () => { k.lathe([[.115, .0], [.11, .012], [.09, .012]], { n: 16, m: 'frame' }); k.lathe([[.095, .01], [0, .01]], { n: 16, m: 'glass' }) })
 }
 /** The sheet body of the Opel tanker: as wide as the lorry, round in front, behind and along the roof, with a flat dome over the tank. z from the front axle: -1.42 to -5.11. */
-export function tankBody(k, { no = '743216' } = {}) {
+export function tankBody(k, { no = '743216', of = 'WH' } = {}) {
   const B = 1.12, arch = z => { const q = .58 ** 2 - (z + F - A) ** 2; return q > 0 ? Math.max(.7, .445 + Math.sqrt(q)) : .7 }, N = 9, E = Math.sqrt(.58 ** 2 - .255 ** 2)
   // a cross-section: w half its width there, d how much lower its roof is
   const S = (z, w = B, d = 0, low = arch(z), g = 0) => { const h = [[w, low], [w, 1.06], [w, 1.4], [w, 1.58], [w - .004, 1.67], [w - .018, 1.745], [w - .045, 1.81], [w - .09, 1.868], [w - .15, 1.91], [w - .24, 1.943], [w - .38, 1.98], [w * .46, 2.018], [w * .23, 2.045], [0, 2.055]].map(([x, y]) => [x + (x ? g : 0), y - d * Math.max(0, Math.min(1, (y - 1.05) / .7)) + (y > 1.9 ? g : 0), F + z]); return [...h, ...h.slice(0, -1).reverse().map(([x, y, q]) => [-x, y, q])] }
@@ -263,16 +265,16 @@ export function tankBody(k, { no = '743216' } = {}) {
   // the back: one wide flap, arched on top; the plate left, lamps, the jaw to tow with in its cut
   const zb = F - 5.111, top = S(0, .9, .24).slice(3, 24).map(([x, y]) => [x * .945, 1.1 + (y - 1.1) * .945]), flap = [[.85, 1.0], ...top, [-.85, 1.0]]; plain(k, () => {
     flap.forEach(([x, y], i) => { const [u, v] = flap[(i + 1) % flap.length]; seam(k, [x, y, zb], [u, v, zb], [0, 0, -1], .013) }); for (const x of [-.55, 0, .55]) k.at(x, 1.0, zb - .012, () => { brick(k, .03, .08, .022, { m: 'frame' }); k.at(0, .02, -.012, () => brick(k, .055, .02, .014, { m: 'frame' })) }); for (const x of [-.62, .62]) put(k, [x, 1.3, zb], [0, 0, -1], () => k.lathe([[.045, 0], [.04, .012], [0, .014]], { n: 14, m: 'accent' })); k.at(0, 1.32, zb - .02, () => pipe(k, [[-.09, 0, .02], [-.09, 0, -.03], [.09, 0, -.03], [.09, 0, .02]], .01, 'frame', 5)); for (const x of [-.72, .72]) k.at(x, 1.62 - .05, zb - .004, () => brick(k, .09, .03, .018, { m: 'frame' }))
-    put(k, [.6, .83, zb - .012], [0, 0, -1], () => plateWH(k, no, { w: .32, h: .2, two: true })); k.at(.6, .965, zb - .012, () => { box(k, .17, .045, .026, { m: 'frame', b: .005 }); k.one(() => { for (let i = 0; i < 4; i++) k.at((i - 1.5) * .037, -.004, -.015, () => brick(k, .024, .024, .006, { m: 'glass' })) }) }); for (const x of [-.5, -.72]) k.at(x, .86, zb - .01, () => { k.lathe([[0, .03], [.042, .025], [.046, -.03], [.038, -.036]].reverse(), { axis: 'z', n: 12, m: 'main' }); k.lathe([[.039, -.03], [0, -.036]].reverse(), { axis: 'z', n: 12, m: x < -.6 ? 'trim' : 'frame' }) })
+    put(k, [.6, .83, zb - .012], [0, 0, -1], () => plateWH(k, no, { w: .32, h: .2, two: true, of })); k.at(.6, .965, zb - .012, () => { box(k, .17, .045, .026, { m: 'frame', b: .005 }); k.one(() => { for (let i = 0; i < 4; i++) k.at((i - 1.5) * .037, -.004, -.015, () => brick(k, .024, .024, .006, { m: 'glass' })) }) }); for (const x of [-.5, -.72]) k.at(x, .86, zb - .01, () => { k.lathe([[0, .03], [.042, .025], [.046, -.03], [.038, -.036]].reverse(), { axis: 'z', n: 12, m: 'main' }); k.lathe([[.039, -.03], [0, -.036]].reverse(), { axis: 'z', n: 12, m: x < -.6 ? 'trim' : 'frame' }) })
   })
   k.at(0, .66, F - 4.95, () => { box(k, .9, .15, .05, { m: 'frame', b: .006 }); k.at(0, 0, -.06, () => box(k, .13, .11, .12, { m: 'frame', b: .01 })); k.at(0, 0, -.12, () => k.lathe([[0, -.1], [.035, -.1], [.052, -.04], [.035, 0], [0, 0]], { axis: 'z', m: 'frame', n: 10 })) })
 }
-// The tanker for airfields on the Opel Blitz 3,6-36 S, 1940 to 1943: the nose of the lorry with an open cab of its own, flat doors, an upright screen and a canvas roof that rises to the back; behind it a sheet body as wide as the lorry, round like a loaf, over the tank, with a cabinet for the pump in front (slits, two ridges round the body behind it), a flat dome on the roof, round wheel arches, rails below on the left and a locker with three lids on the right.
+// The tanker of the air force for its airfields (Kfz. 385) on the Opel Blitz 3,6-36 S, 1941 to 1944: the nose of the lorry with an open cab of its own, flat doors, an upright screen and a canvas roof that rises to the back; behind it a sheet body as wide as the lorry, round like a loaf, over the tank, with a cabinet for the pump in front (slits, two ridges round the body behind it), a flat dome on the roof, round wheel arches, rails below on the left and a locker with three lids on the right; its silencer lies below the left step, far from the tank.
 models['de-opel-blitz-fuel'] = {
   family: 'de-opel-blitz', real: true, paint: DE, paints: { dak: { main: '#cdb384', panel: '#b39a68' } },
   build(rig, u) {
     const camo = u.army === 'dak' ? [patches({ size: 1.5, cover: .28, seed: 9, long: 1.5 })] : [patches({ size: 1.3, cover: .34, seed: 33, long: 1.3 }), patches({ size: 1.15, cover: .25, seed: 47, long: 1.2, m: 'trim' })]
-    blitzChassis(rig); const g = rig.add('body', null, k => spray(k, camo, () => real(k, () => { blitzFront(k, { no: '518437', tools: false, cab: false }); blitzOpenCab(k); tankBody(k, { no: '518437' }) })))
+    blitzChassis(rig, { exhaust: 'left' }); const plate = { no: '323851', of: 'WL' }, g = rig.add('body', null, k => spray(k, camo, () => real(k, () => { blitzFront(k, { ...plate, tools: false, cab: false }); blitzOpenCab(k); tankBody(k, plate) })))
     // it carries no gun: a shot would leave over the bonnet
     rig.main = { ...g, mouth: [[0, 1.7 * M, 3 * M]] }; return {}
   },

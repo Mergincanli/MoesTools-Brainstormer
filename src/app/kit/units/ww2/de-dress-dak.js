@@ -40,7 +40,7 @@ const onFront = (S, pts) => pts.map(([x, y]) => [y, sideAt(S, y, x)])
 /** A forearm bare below a sleeve that is turned up twice, just under the elbow: the two turns lie over each other, the edge of the outer one runs around. Give it as fore. watch: a wrist watch on the left one. */
 export function rolledSleeve(k, b, s, { m = 'main', skin = 'accent', watch = true, fat = 0 } = {}) {
   const S = cloth(k, [[-.2, .02, .2, .2, .2], [0, .02, .27, .29, .28], [.4, .01, .295, .31, .31], [.8, 0, .25, .26, .27], [1.2, 0, .19, .2, .21], [b + .06, 0, .165, .18, .185]], { m: skin, n: 14, folds: [[-.75, 1.2, .8, .5, .012, .12, 0]] })
-  const f = fat, R = cloth(k, [[-.3, .02, .2, .2, .2], [-.18, .03, .345 + f, .355 + f, .335 + f], [.02, .02, .37 + f, .385 + f, .37 + f], [.2, .015, .385 + f, .4 + f, .385 + f], [.22, .015, .4 + f, .415 + f, .4 + f], [.44, .005, .395 + f, .41 + f, .395 + f], [.48, 0, .375 + f, .385 + f, .375 + f], [.485, 0, .29, .29, .29]], { m, n: 16, id: s > 0 ? 61 : 62, folds: [[-.02, PI, 1.1, .05, .04, .08, .5], [-.1, .9, .9, .12, .025, .07, 0], [-.34, -1.2, .8, .1, .02, .07, 0]] }); ring(k, R, -.215, .016)
+  const f = fat, R = cloth(k, [[-.3, .02, .2, .2, .2], [-.19, .03, .34 + f, .35 + f, .33 + f], [-.03, .02, .365 + f, .38 + f, .365 + f], [.15, .015, .38 + f, .395 + f, .38 + f], [.23, .015, .4 + f, .415 + f, .4 + f], [.34, .01, .405 + f, .42 + f, .405 + f], [.45, 0, .39 + f, .4 + f, .39 + f], [.5, 0, .35 + f, .36 + f, .35 + f], [.47, 0, .28, .28, .28]], { m, n: 18, seg: 1, id: s > 0 ? 61 : 62, folds: [[-.02, PI, 1.1, .05, .04, .08, .5], [-.1, .9, .9, .12, .025, .07, 0], [-.34, -1.2, .8, .1, .02, .07, 0]] }); ring(k, R, -.215, .016)
   if (watch && s > 0) { strap(k, S, [[-b + .2, 0], [-b + .2, PI], [-b + .2, 2 * PI]], 1.6, { m: 'metal', h: .3, d: .05, seg: 5 }); lay(k, S, -b + .2, PI / 2, () => { pale(k, () => k.lathe([[1.5, 0], [1.5, .7], [1.2, .8]], { axis: 'z', n: 10, m: 'metal' })); k.lathe([[1.25, .78], [0, .8]], { axis: 'z', n: 10, m: 'ink' }) }, { off: .3 }) }
   return S
 }
@@ -58,11 +58,11 @@ export function sandScarf(k, S, { m = 'trim', light = true, low = 1.1 } = {}) {
   way(() => {
     // the two ends cross below the throat and go down into the tunic
     const fold = (q, s) => .05 + .03 * Math.sin(q * PI * 5 + s), L = [[2.2, .36], [1.95, .33], [1.6, .2], [1.3, .1], [low - .05, .05]]
-    surf(k, (p, q) => { const y = lerp(2.12, low - .04, p), v = lerp(sideAt(S, y, -X(y)), sideAt(S, y, X(y)), q), u = S.to(y), n = S.normal(u, v); return S(u, v, 0).map((c, i) => c + n[i] * lerp(.0, fold(q, p * 2), soft(p * 3.4))) }, { m, ps: 7, qs: 12, id: 94 })
+    surf(k, (p, q) => { const y = lerp(2.12, low - .04, p), v = lerp(sideAt(S, y, -X(y)), sideAt(S, y, X(y)), q), u = S.to(y), n = S.normal(u, v); return S(u, v, 0).map((c, i) => c + n[i] * lerp(.035, fold(q, p * 2), soft(p * 3.4))) }, { m, ps: 7, qs: 12, id: 94 })
     for (const [a, b] of [[-.24, -.03], [-.1, 0], [.12, .02], [.27, .05]]) pen(k, Object.assign((u, v, d = 0) => S(u, v, d + .085), { to: S.to, normal: S.normal }), onFront(S, [[a, 2.02], [lerp(a, b, .45), 1.7], [b, low + .12]]), .02, { seg: 3 })
     // the roll around the neck, twisted once in front
     const R = (a, r, d, y) => [Math.sin(a) * (r + d * .6), y, .0 + Math.cos(a) * (r + d)]
-    surf(k, (p, q) => { const a = q * 2 * PI, t = p * 2 * PI, f = (1 + Math.cos(a)) / 2, h = .145 + .045 * f + .012 * Math.sin(a * 7), w = .07 + .035 * f, y = 2.36 - .15 * f ** 1.5 + .02 * Math.sin(a * 3 + .6), b = t + a * .5 + .6, rr = 1 + .1 * Math.sin(b * 3 + a * 2); return R(a, .385, .03 + Math.sin(t) * w * rr, y + Math.cos(t) * h * rr) }, { m, ps: 10, qs: 28, id: 95 })
+    surf(k, (p, q) => { const a = q * 2 * PI, t = p * 2 * PI, f = (1 + Math.cos(a)) / 2, h = .145 + .045 * f + .012 * Math.sin(a * 7), w = .07 + .035 * f, y = 2.36 - .15 * f ** 1.5 + .02 * Math.sin(a * 3 + .6), b = t + a * .5 + .6, rr = 1 + .1 * Math.sin(b * 3 + a * 2); return R(a, .385, .03 + Math.sin(t) * w * rr, y + Math.cos(t) * h * rr) }, { m, ps: 8, qs: 24, id: 95 })
   })
 }
 
@@ -74,36 +74,36 @@ export function sandScarf(k, S, { m = 'trim', light = true, low = 1.1 } = {}) {
 export function tropicalTunic({ m = 'main', board = m, piping = 'glass', pipeLight = false, stud = 'metal', blue = 'metal', rust = 'frame', rank = 0, low = 1.08, belted = true, inner, rolled = false, step = [0, 0], long = 1.32, fat = .035, pattern = 1, eagle = true, bends = [], watch = true, pockets = true, flare = .04, badge: won = null } = {}) {
   const C = sleeve({ m, fat: .015 }), cut = pattern < 3 ? 'wave' : 'straight', pleat = pattern === 1
   return {
-    upper(k, a, s, b) { const S = C.upper(k, a, s, bends[s > 0 ? 0 : 1] ?? b); if (rank && s > 0) chevrons(k, S, { n: rank, m: blue, back: rust }); return S },
+    upper(k, a, s, b) { const S = C.upper(k, a, s, bends[s > 0 ? 0 : 1] ?? b); if (rank && s > 0) toned(k, { [blue]: [blue, 'light'] }, () => chevrons(k, S, { n: rank, m: blue, light: false, back: rust })); return S },
     fore(k, b, s, bent) {
       if (rolled) return rolledSleeve(k, b, s, { m, watch })
       const S = C.fore(k, b, s, bends[s > 0 ? 0 : 1] ?? bent); pen(k, S, [[-b + .72, .5], [-b + .02, .5]], .018, { even: true, seg: 2 }); ring(k, S, -b + .2, .012); steelButton(k, S, -b + .13, .74, { m: stud, r: .75 }); return S
     },
     torso(k) {
       const PULL = [[1.36, 1.5, .55, .6, .033, .12, .5], [1.36, -1.5, .55, -.6, .033, .12, .5], [.5, 1.4, 1, -.35, .03, .12, .5], [.46, -1.4, 1, .35, .03, .12, .5], [.2, .9, .9, -.12, .03, .1, 0], [.18, -1, .9, .12, .03, .1, 0], [.24, 2.4, 1, -.25, .036, .12, .5], [.28, -2.4, 1, .25, .036, .12, .5], [1.3, 2.3, .8, .5, .027, .11, .45], [1.3, -2.3, .8, -.5, .027, .11, .45], [.6, 2.75, .6, -.4, .024, .1, 0], [.62, -2.75, .6, .4, .024, .1, 0]]
-      const S = cloth(k, bodice(fat), { m, n: 26, seg: 2, id: 65, folds: PULL }); inner?.(k, S)
+      const S = cloth(k, belted ? bodice(fat) : bodice(fat).map(([y, z, w, f, b, e]) => (y > .05 ? [y + .06, z, w - .01, f - .01, b - .01, e] : y > -.6 ? [y, z, w + .045, f + .035, b + .04, e] : [y, z, w, f, b, e])), { m, n: 26, seg: 2, id: 65, folds: belted ? PULL : PULL.filter(f => f[0] > .3) }); inner?.(k, S)
       // the lapels: the left one lies over the right one where the front closes
       for (const s of [-1, 1]) {
-        const end = s > 0 ? -.07 : .05, L = [[end, low - .05], [s * .08 + end * .3, low + .3], [s * .17, low + .64], [s * .25, 2.1], [s * .36, 2.0], [s * .415, 1.885], [s * .57, 1.83], [s * .54, 1.66], [s * .42, low + .34], [s * .25, low + .09], [s * .1 + end * .5, low - .05]]
-        sewnFlat(k, S, onFront(S, L), { m, h: s > 0 ? .075 : .06, size: .3 }); pen(k, S, onFront(S, [[s * .52, 1.8], [s * .5, 1.66], [s * .385, low + .35], [s * .22, low + .12]]), .012, { even: true, d: s > 0 ? .09 : .075 })
+        const end = s > 0 ? -.07 : .05, L = [[end, low - .05], [s * .08 + end * .3, low + .3], [s * .17, low + .64], [s * .25, 2.1], [s * .36, 2.0], [s * .415, 1.885], [s * .57, 1.83], [s * .5, 1.68], [s * .36, low + .34], [s * .22, low + .09], [s * .1 + end * .5, low - .05]]
+        sewnFlat(k, S, onFront(S, L), { m, h: s > 0 ? .075 : .06, size: .3 }); pen(k, S, onFront(S, [[s * .52, 1.8], [s * .46, 1.68], [s * .325, low + .35], [s * .19, low + .12]]), .012, { even: true, d: s > 0 ? .09 : .075 })
       }
       fallCollar(k, S, { m, h: .05, wide: .465, puff: .03, id: 91, fold: [[.56, 2.13], [.76, 2.25], [1.05, 2.36], [1.4, 2.42], [1.85, 2.46], [2.45, 2.48], [PI, 2.48]], edge: [...onFront(S, [[.45, 1.86], [.52, 1.93], [.64, 2.03]]), [2.14, 1.0], [2.215, 1.5], [2.2, 2.3], [2.15, PI]], more(at) { collarBars(k, (p, q, d = 0) => at(p, q, .05 + d), { m: blue, light: true, under: null, core: rust, line: .42, l: 6.2, w: 1.25, gap: .5, from: [.5, .07] }) } })
       // the front: the left half over the right one, the edge at his right side
       pen(k, S, onFront(S, [[-.1, low - .04], [-.1, .7], [-.1, .35], [-.1, 0]]), .02, { even: true, d: .03 }); for (const y of [low - .15, low - .57]) steelButton(k, S, y, .0, { m: stud, r: 1.1 })
       if (pockets) for (const s of [1, -1]) { const v = [.19, .86].map(a => s * a).sort((a, b) => a - b); tunicPocket(k, S, [1.42, .56], v, { m, cut, pleat, deep: .04, stud }) }
       if (won) lay(k, S, .82, .62, () => k.one(() => { k.at(0, 0, 0, () => k.lathe([[1.9, 0], [1.9, .25], [1.45, .4], [1.3, .28], [0, .42]], { axis: 'z', n: 14, m: won }), [0, 0, 0], [1, 1.2, 1]) }), { off: 1.3 })
-      shoulderStraps(k, S, { m: board, edge: piping, light: pipeLight, stud, w: 4.5 }); if (eagle) breastEagle(k, S, { m: blue, back: rust, y: 1.53, v: -.5, s: .92, d: .022 })
-      k.mirror(() => pen(k, S, [[1.55, 1.95], [1.1, 2.28], [.55, 2.5], [0, 2.54]], .016, { even: true, seg: 3 })); pen(k, S, [[2.1, PI], [1.1, PI], [0, PI]], .016, { even: true }); return S
+      shoulderStraps(k, S, { m: board, edge: piping, light: pipeLight, stud, w: 4.5 }); if (eagle) toned(k, { [blue]: [blue, 'light'] }, () => breastEagle(k, S, { m: blue, light: false, back: rust, y: 1.56, v: -.68, s: .8, d: .022 }))
+      for (const q of [1, -1]) pen(k, S, [[1.55, q * 1.95], [1.1, q * 2.28], [.55, q * 2.5], [belted ? 0 : .03, q * 2.54]], .016, { even: true, seg: 4 }); pen(k, S, [[2.1, PI], [1.1, PI], [belted ? 0 : .03, PI]], .016, { even: true }); return S
     },
     pelvis(k) {
       // the skirt: four buttons are seen in all, the belt hides the third of them, the last one sits below it. The lower pockets begin close under the belt, they are longer than those of the breast
       const f = fat + flare, lift = Math.max(0, step[0], step[1]) * .25, w = .93 + f, z = .68 + f, b = .59 + f, over = [1, -1].flatMap((s, i) => step[i] ? [[-long - .05, s * (step[i] > 0 ? .68 : 2.3), 1.3, 0, Math.abs(step[i]), .85, 0]] : [])
-      const S = cloth(k, [[-.1, .02, w, z, b, 2.3], [.12, .02, w + .03, z + .02, b + .05, 2.3], [.5, .01, w + .15, z + .06 + lift * .4, b + .17, 2.3], [1.0, .01, w + .22, z + .15 + lift, b + .23, 2.6], [long, .01, w + .27, z + .22 + lift * 1.6, b + .27, 2.8]], { m, n: 28, seg: 2, id: 65, folds: [[-.19, .9, .8, .1, .04, .09, 0], [-.21, -2.3, .9, -.1, .045, .09, 0], [-.8, .1, .5, .1, .03, .16, 0], [-.7, 2.6, .8, .25, .045, .14, .45], [-.8, -2.4, .8, -.25, .045, .14, .45], [-1.15, 1.65, .5, .2, .045, .2, 0], [-1.1, -1.65, .5, -.2, .045, .2, 0], ...over] })
+      const S = cloth(k, [...(belted ? [[-.1, .02, w, z, b, 2.3], [.12, .02, w + .03, z + .02, b + .05, 2.3]] : [[-.12, .02, .925 + fat, .67 + fat, .565 + fat, 2.3], [-.03, .02, .956 + fat, .696 + fat, .601 + fat, 2.3], [.14, .02, .965 + f, .7 + f, .625 + f, 2.3]]), [.5, .01, w + .15, z + .06 + lift * .4, b + .17, 2.3], [1.0, .01, w + .22, z + .15 + lift, b + .23, 2.6], [long, .01, w + .27, z + .22 + lift * 1.6, b + .27, 2.8]], { m, n: 28, seg: 2, id: 65, folds: [[-.19, .9, .8, .1, .04, .09, 0], [-.21, -2.3, .9, -.1, .045, .09, 0], [-.8, .1, .5, .1, .03, .16, 0], [-.7, 2.6, .8, .25, .045, .14, .45], [-.8, -2.4, .8, -.25, .045, .14, .45], [-1.15, 1.65, .5, .2, .045, .2, 0], [-1.1, -1.65, .5, -.2, .045, .2, 0], ...over] })
       const A = over.length ? Object.assign((u, v, d = 0) => { const n = S.normal(u, v); return S.out(u, v).map((x, i) => x + n[i] * d) }, { to: S.to, y: S.y, at: S.at, axes: S.axes, normal: S.normal, n: S.n }) : S
       pen(k, S, [[.1, -.1], [0, -.1], [-.5, -.1], [-.95, -.095], [-long + .14, -.09], [-long + .01, -.03]], .022, { even: true, d: .03 }); for (const y of belted ? [-.34] : [.04, -.34]) steelButton(k, S, y, 0, { m: stud, r: 1.1 })
       if (pockets) for (const s of [1, -1]) tunicPocket(k, A, [-.19, -long + .09], s > 0 ? [.36, 1.2] : [-1.2, -.36], { m, cut, pleat, deep: .05, flap: .3, stud, na: 4, nb: 5 })
       S.lumps = [[-.16, -long + .07, .32, 1.24, .1], [-.16, -long + .07, -1.24, -.32, .1]]
-      pen(k, S, [[-.42, PI], [-long, PI]], .022, { even: true }); k.mirror(() => pen(k, S, [[0, 2.54], [-long, 2.5]], .016, { even: true })); return S
+      if (belted) { pen(k, S, [[-.42, PI], [-long, PI]], .022, { even: true, seg: 6 }); for (const q of [1, -1]) pen(k, S, [[0, q * 2.54], [-long, q * 2.5]], .016, { even: true, seg: 8 }) } else { pen(k, S, [[.05, PI], [-.5, PI], [-long, PI]], .016, { even: true, seg: 5 }); for (const q of [1, -1]) pen(k, S, [[.05, q * 2.54], [-.6, q * 2.52], [-long, q * 2.5]], .016, { even: true, seg: 7 }) } return S
     },
   }
 }
@@ -150,27 +150,63 @@ function leans(k) {
   const [x, y, z] = k.shin ?? [0, 1, 0], l = Math.hypot(x, z), a = Math.min(Math.atan2(l, y), .7), u = l > 1e-3 ? [x / l * Math.sin(a), Math.cos(a), z / l * Math.sin(a)] : [0, 1, 0], X = unit([1 - u[0] * u[0], -u[0] * u[1], -u[0] * u[2]]), Z = cross(X, u)
   return p => { const t = soft((p[1] + .4) / 3); return p.map((v, i) => lerp(v, X[i] * p[0] + u[i] * p[1] + Z[i] * p[2], t)) }
 }
-const SHAFT = 72
-/** The canvas upper of a laced tropical boot on the foot: it runs down the instep to a rounded seam above the toes, the leather of the shoe rises around the heel. tall: it goes on into a shaft. canvas, leather, lace: their slots. */
+const SHAFT = 72, SHOE = 77
+/** The shoe as triangles up to 9 cm over the ankle, and the height of the seam between its leather and the canvas at the place x, z: a rounded tongue over the toes, low along the sides, up again around the heel. */
+let last; const shoe = () => (last ??= bootShape(9))
+const SEAM = [[-9, 2.2], [-6, 1.5], [-4, -.5], [-2, -3.1], [0, -4.7], [2.5, -5.3], [5.5, -4.9], [8, -4.1], [10, -3.4], [12, -3.0], [14, -2.95], [24, -2.95]]
+const seamAt = (x, z) => { const i = Math.max(0, SEAM.findLastIndex(q => q[0] <= z)), [p, q] = [SEAM[i], SEAM[i + 1] ?? SEAM[i]], t = clamp((z - p[0]) / (q[0] - p[0] || 1), 0, 1), m = j => ((SEAM[j + 1] ?? SEAM[j])[1] - (SEAM[j - 1] ?? SEAM[j])[1]) / (((SEAM[j + 1] ?? SEAM[j])[0] - (SEAM[j - 1] ?? SEAM[j])[0]) || 1) * (q[0] - p[0]), T = t * t, C = T * t; return (2 * C - 3 * T + 1) * p[1] + (C - 2 * T + t) * m(i) + (3 * T - 2 * C) * q[1] + (C - T) * m(Math.min(i + 1, SEAM.length - 1)) - .17 * x * soft((z - 6) / 4) }
+/** What of the triangles of the shoe lies between two heights low(p) and high(p), cut off clean: [[place, normal] x 3]. The cuts along the lower edge go to edge, those along the upper one to rim. */
+const between = (low, high, edge, rim) => {
+  const B = shoe(), out = [], cut = (P, f, side) => {
+    const Q = [], at = []; P.forEach((a, i) => { const b = P[(i + 1) % P.length], u = f(a[0]), v = f(b[0]); if (u >= 0) Q.push(a); if (u >= 0 !== v >= 0) { let lo = 0, hi = 1; for (let n = 0; n < 12; n++) { const t = (lo + hi) / 2; if (f(a[0].map((e, j) => lerp(e, b[0][j], t))) >= 0 === u >= 0) lo = t; else hi = t } const c = [0, 1].map(w => a[w].map((e, j) => lerp(e, b[w][j], (lo + hi) / 2))); Q.push(c); at.push(c) } })
+    if (at.length === 2 && side) side.push(f(P[0][0]) >= 0 ? at : at.reverse()); return Q
+  }
+  for (const t of B.F) { let P = t.map(i => [B.V[i], B.N[i]]); P = cut(P, p => p[1] - low(p), edge); if (P.length > 2) P = cut(P, p => high(p) - p[1], rim); for (let i = 1; i + 1 < P.length; i++) out.push([P[0], P[i], P[i + 1]]) }
+  return out
+}
+/** Places on the skin of a boot, in centimetres: warp([place of the shoe, its normal], d off it) leads them over into the round of the leg above the ankle, skin(y, a, d) goes round it, at(x, y, d) lies in front, x from the middle of the instep. tall: a shaft stands on it, else it ends close to the stocking. */
+const onBoot = (k, tall = true) => {
+  // a shin that leans back draws the instep up to itself, else the top of the foot would stand in front of the shaft like a shelf
+  const L = leans(k), back = 4.5 * Math.max(0, -(k.shin?.[2] ?? 0)), over = y => (tall ? soft((y + back) / 5) : soft((y - .6) / 5)), round = (y, d) => { const q = (y - 2.1) / 4.2; return tall ? [4.76 + .8 * q + d, 5.1 + q + d, 5.3 + 1.2 * q + d] : [4.9 + .18 * q + d, 5.6 + .1 * q + d, 5.5 + .2 * q + d] }
+  const warp = ([p, n], d, thin = tall) => { const [x, y, z] = p, w = over(y), f = d * (y > 2 && thin ? clamp((7.5 - y) / 5.5, 0, 1) : 1), q = p.map((v, i) => v + n[i] * f); if (w <= 0) return [L(q), n]; const a = Math.atan2(x, z + .5), s = Math.sin(a), c = Math.cos(a), [e, g, h] = round(y, f); return [L([lerp(q[0], s * e, w), q[1], lerp(q[2], .3 + c * (c > 0 ? g : h), w)]), unit([lerp(n[0], s, w), lerp(n[1], 0, w), lerp(n[2], c, w)])] }
+  const skin = (y, a, d = .22) => { const r = bootAt(y, a); return warp([[Math.sin(a) * r, y, Math.cos(a) * r - .5], [Math.sin(a), 0, Math.cos(a)]], d, false)[0] }
+  const at = (x, y, d) => { const a = Math.atan2(x, bootAt(y, 0)), r = bootAt(y, a), t = soft((y + .5) / 4); return warp([[Math.sin(a) * r, y, Math.cos(a) * r - .5], unit([x * .16, lerp(.86, .1, t), lerp(.5, 1, t)])], d, false)[0] }
+  return { warp, skin, at }
+}
+/** The ankle of a tall boot, as ankle() of people.js, for legs that lean back too: it joins the shaft on the shin and the foot. Give all three the same id. */
+export const bootAnkle = (k, { m = 'metal', id = SHAFT, n = 14 } = {}) => cm(k, () => { const { skin } = onBoot(k); drape(k, [[6, -.3], [5, .06], [3.6, .25], [2.1, .4], [.6, .42], [-1, .3], [-2.6, .12], [-3.6, -.15]].map(([y, d]) => Array.from({ length: n }, (_, j) => skin(y, j / n * 2 * PI, d))), { m, id }) })
+/** The laces of a boot on its instep, in centimetres (in cm()): a slit from the toes up, a cross from each height of H (from the ankle up) to the next, eyelets beside it. off: how far the leather or canvas stands off the shoe, w: how thick the lace is, wide: how far the eyelets are from the middle below and above, eye: their slot or null, slit: where it begins and ends. */
+export const instepLaces = (k, { H = [-2.0, -.7, .7, 2.2, 3.8], lace = 'frame', eye = 'metal', off = .32, w = .46, wide = [1.5, 2.05], slit = [-2.3, 5.9], tall = true } = {}) => {
+  // over a bent foot the leather bulges in front of the ankle: the lace lies on that bulge
+  const B = onBoot(k, tall), lean = k.shin?.[2] ?? 0, lift = Math.max(0, 1.2 * lean - .1, -3.4 * lean - .2), at = (x, y, d) => B.at(x, y, d + lift * Math.exp(-(((y - 2.6) / 2.2) ** 2))), line = (P, w, slot, h = .16) => ribbon(k, P.map(p => [p, unit([0, .8, .6])]), w, h, { m: slot }), W = i => lerp(...wide, Math.min(1, i / 3))
+  if (slit) k.one(() => { for (const s of [1, -1]) line(Array.from({ length: 5 }, (_, i) => at(s * .55, lerp(...slit, i / 4), off + .04)), .17, 'ink', .06) })
+  k.one(() => H.forEach((y, i) => { const h = H[i + 1]; if (h === undefined) return; for (const s of [1, -1]) line([at(s * W(i), y, off + .12), at(0, lerp(y, h, .5), off + (s > 0 ? .24 : .32)), at(-s * W(i + 1), h, off + .12)], w, lace) }))
+  if (eye) k.one(() => { for (const s of [1, -1]) for (const [i, y] of H.entries()) k.at(...at(s * (W(i) + .12), y, off + .1), () => k.lathe([[.42, .2], [.16, .26]], { axis: 'z', n: 6, m: eye }), [y < 1.5 ? -.95 : -.25, s * .3, 0]) })
+}
+/** The canvas upper of a laced tropical boot on the foot: it runs down the instep to a rounded seam above the toes, the leather of the shoe rises around the heel. tall: it goes on into a shaft, and on the inner side a tall piece of leather lies over it. canvas, leather, lace: their slots. Give the boot below it boots: { shaft: -.6, id: SHOE }. */
 const canvasUpper = (k, { canvas = 'rubber', leather = 'frame', lace = leather, eye = 'metal', tall = true, top = 6 } = {}) => {
-  const L = leans(k), n = 24, E = a => { const c = Math.cos(a), w = Math.abs(Math.atan2(Math.sin(a), c)); return w < 1.2 ? lerp(-4.3, -3.7, soft(w / 1.2)) : lerp(-3.5, 1.6, soft((w - 1.2) / 1.5)) }
-  const skin = (y, a, d = .22) => { const s = Math.sin(a), c = Math.cos(a), r = bootAt(y, a) + d, w = tall ? soft(y / 5) : soft((y - 1) / 5) * .6, q = (y - 2.1) / 4.2; return L([lerp(s * r, s * (4.76 + .8 * q + d), w), y, lerp(c * r - .5, .3 + c * (c > 0 ? 5.1 + q + d : 5.3 + 1.2 * q + d), w)]) }
+  // a place of the shoe with its normal, d off it
+  const { warp, skin, at } = onBoot(k, tall)
+  const put = (T, d, m, id) => free(k, m, () => { for (const t of T) { const [a, b, c] = t.map(q => warp(q, d)); k.tri(a[0], b[0], c[0], [a[1], b[1], c[1]]) } }, id), strip = (E, d0, d1, m, id, turn) => free(k, m, () => { for (const [a, b] of E) { const [p, q] = [warp(a, d0), warp(b, d0)], [u, v] = [warp(a, d1), warp(b, d1)], n = turn ? [0, 1, 0] : unit([a[1][0], -.4, a[1][2]]); const o = cross(sub(q[0], p[0]), sub(u[0], p[0])); if (o[0] * n[0] + o[1] * n[1] + o[2] * n[2] > 0) k.quad(p[0], q[0], v[0], u[0], n); else k.quad(q[0], p[0], u[0], v[0], n) } }, id)
   cm(k, () => {
-    const way = j => { const a = j / n * 2 * PI; return a - .5 * Math.sin(a) }, ring = (f, d) => Array.from({ length: n }, (_, j) => { const a = way(j); return skin(typeof f === 'function' ? f(a) : f, a, d) })
-    const rows = [[top, 0], [lerp(top, 3, .5), .2], [3, .25], [1.9, .3]].map(([y, d]) => ring(y, tall ? d : d + .2)), down = [.3, .6, .85, .99].map(t => ring(a => lerp(1.9, E(a), t), .34)); drape(k, [...rows, ...down, ring(E, .02)], { m: canvas, id: SHAFT })
-    // the leather of the heel goes on up the shaft, on the inner side higher than behind
-    if (tall) { const A = q => lerp(-1.0, -PI - .95, q), Y = q => lerp(-2.6, 6.3, Math.sin(Math.min(1, q * 1.12 + .0) * PI) ** .55), at = (p, q) => skin(lerp(-3, Y(q), p), A(q), .85); surf(k, at, { m: leather, ps: [0, .4, .7, 1], qs: 10 }); surf(k, (p, q) => skin(Y(q), A(q), lerp(.85, .1, p)), { m: leather, ps: 1, qs: 10 }) }
-    // the edge of the seam, sewn twice
-    const at = (x, y, d) => { const a = Math.atan2(x, 9), p = skin(y, a, d); return p }, line = (P, w, slot) => ribbon(k, P.map(p => [p, unit([0, .8, .6])]), w, .16, { m: slot })
-    k.one(() => { const H = [-3.5, -2.1, -.5, 1.3, 3.2, ...(tall ? [5.2] : [])]; H.forEach((y, i) => { const w = lerp(1.55, 2.2, Math.min(1, i / 4)), h = H[i + 1]; if (h === undefined) return; for (const s of [1, -1]) line([at(s * w, y, .42), at(0, lerp(y, h, .5), .62), at(-s * w, h, .42)], .5, lace) }) })
-    for (const s of [1, -1]) k.one(() => { for (const [i, y] of [-3.5, -2.1, -.5, 1.3, 3.2, ...(tall ? [] : [5.0])].entries()) { const p = at(s * lerp(1.7, 2.35, Math.min(1, i / 4)), y, .4); k.at(...p, () => k.box(.75, .75, .5, { m: eye, b: 0 }), [-.6, s * .3, 0]) } })
+    const E = [], R = [], sew = p => seamAt(p[0], p[2]); put(between(sew, () => top, E, R), .32, canvas, SHAFT); strip(E, .32, 0, canvas, SHAFT)
+    put(between(() => -1.3, sew), .06, leather, SHOE); if (!tall) { strip(R, .32, -.35, canvas, SHAFT, true) }
+    // the tall piece of leather on the inner side of the high boots, sewn over the canvas
+    if (tall) {
+      const A = q => lerp(-.98, -PI - .5, q), base = a => { let lo = -7, hi = 3; for (let i = 0; i < 16; i++) { const y = (lo + hi) / 2, r = bootAt(y, a); if (y > seamAt(Math.sin(a) * r, Math.cos(a) * r - .5)) hi = y; else lo = y } return lo }, Q = [0, .03, .08, .16, .28, .42, .56, .7, .82, .91, .97, 1], G = Q.map(q => { const a = A(q), y = base(a); return [a, y, lerp(y, 5.9, Math.min(1, Math.sin(PI * q) * 1.9) ** .6)] }), of = q => G[Q.indexOf(q)] ?? G[Q.findIndex(x => x > q) - 1].map((v, i, L) => { const j = Q.findIndex(x => x > q); return lerp(v, G[j][i], (q - Q[j - 1]) / (Q[j] - Q[j - 1])) })
+      surf(k, (p, q) => { const [a, y, e] = of(clamp(q, 0, 1)); return p < .15 ? skin(y - .6 * (1 - p / .15), a, lerp(.1, .52, p / .15)) : skin(lerp(y, e, (p - .15) / .85), a, .56) }, { m: leather, ps: [0, .15, .45, .72, 1], qs: Q, id: SHOE }); surf(k, (p, q) => { const [a, , e] = of(clamp(q, 0, 1)); return skin(e, a, lerp(.56, 0, p)) }, { m: leather, ps: 1, qs: Q, id: SHOE })
+    }
+    // the slit, and the laces that cross over it down to the seam
+    const H = tall ? [-2.0, -.7, .7, 2.2, 3.8] : [-2.0, -.9, .3, 1.7, 3.3, 5.0, 6.7]; instepLaces(k, { H, lace, eye, tall, slit: [-2.3, top - .1] })
+    // low boots are tied at the top: two loops and two ends
+    if (!tall) { const p = at(0, H[6] + .1, .7); k.at(...p, () => k.one(() => { k.box(1, .8, .7, { m: lace, b: 0 }); for (const s of [1, -1]) { k.at(s * 1.5, -.75, .1, () => k.box(2.5, .42, .36, { m: lace, b: 0 }), [0, 0, -s * .5]); k.at(s * .7, -1.6, .1, () => k.box(.4, 2.9, .34, { m: lace, b: 0 }), [0, 0, s * .32]) } }), [-.1, 0, 0]) }
   })
 }
 /**
  * The high tropical boots of 1941: shaft of canvas up to below the knee, laced all the way down the front with a leather lace, leather shoe with a heel piece that rises inside. Give them as wear to trousers({ to: about y, boots }). y: their upper end, from the knee.
  */
 export const highBoots = ({ canvas = 'rubber', leather = 'frame', lace = leather, eye = 'metal', y = .5 } = {}) => Object.assign((k, b) => {
-  const S = cloth(k, [[y - .06, 0, .36, .38, .42, 2], [y, 0, .405, .425, .47, 2], [y + .05, 0, .41, .43, .475, 2], [y + .45, -.01, .395, .405, .455, 2], [b - .7, 0, .335, .35, .385, 2], [b - .36, .01, .305, .335, .355, 2], [b - .12, .02, .275, .3, .315, 2], [b, .02, .2, .22, .22, 2]], { m: canvas, n: 16, seg: 1.4, id: SHAFT, folds: [[-b + .46, .2, 1.2, .1, .026, .07, .5], [-b + .72, .6, 1.0, -.12, .022, .08, .5], [-b + .52, PI, 1.0, .1, .026, .07, .5], [-y - .5, 2, .9, .2, .016, .1, 0]] })
+  const S = cloth(k, [[y - .06, 0, .36, .38, .42, 2], [y, 0, .405, .425, .47, 2], [y + .05, 0, .41, .43, .475, 2], [y + .45, -.01, .395, .405, .455, 2], [b - .7, 0, .335, .35, .385, 2], [b - .36, .01, .305, .335, .355, 2], [b - .12, .02, .275, .3, .315, 2], [b, .02, .2, .22, .22, 2]], { m: canvas, n: 16, seg: 1.2, id: SHAFT, folds: [[-b + .46, .2, 1.2, .1, .026, .07, .5], [-b + .72, .6, 1.0, -.12, .022, .08, .5], [-b + .52, PI, 1.0, .1, .026, .07, .5], [-y - .5, 2, .9, .2, .016, .1, 0]] })
   // the two edges of the slit, the laces between them, the eyelets
   const n = 11, H = i => -y - .09 - i * (b - y - .27) / (n - 1), W = .24; for (const s of [1, -1]) pen(k, S, [[-y - .01, s * W * .5], [-1.4, s * W * .5], [-b + .1, s * W * .45]], .014, { even: true })
   k.one(() => { for (let i = 0; i + 1 < n; i++) for (const s of [1, -1]) pen(k, S, [[H(i), s * W], [H(i + 1), -s * W]], .034, { m: lace, even: true, seg: 2, d: s > 0 ? .03 : .04 }) })
@@ -178,9 +214,9 @@ export const highBoots = ({ canvas = 'rubber', leather = 'frame', lace = leather
   // the knot with its two ends below the knee
   lay(k, S, H(0) - .03, 0, () => { k.one(() => { k.box(1.1, .8, .8, { m: lace, b: 0 }); k.at(1.0, -1.7, .1, () => k.box(.45, 3.2, .35, { m: lace, b: 0 }), [0, 0, .35]); k.at(-.9, -2.1, .1, () => k.box(.45, 4, .35, { m: lace, b: 0 }), [0, 0, -.25]) }) }, { off: .6 })
   pen(k, S, [[-y - .05, PI / 2], [-b + .4, PI / 2]], .014, { even: true })
-}, { foot: k => canvasUpper(k, { canvas, leather, lace, eye }), boots: { m: leather, shaft: 0, cap: false, laces: false } })
+}, { foot: k => canvasUpper(k, { canvas, leather, lace, eye }), boots: { m: leather, shaft: -.6, id: SHOE, cap: false, laces: false } })
 /** The low tropical boots: the same leather shoe with a short upper of canvas that ends a hand above the ankle. Give them as wear; below long trousers only the shoe shows. */
-export const ankleBoots = ({ canvas = 'rubber', leather = 'frame', lace = leather, eye = 'metal' } = {}) => ({ foot: k => canvasUpper(k, { canvas, leather, lace, eye, tall: false, top: 8 }), boots: { m: leather, shaft: 0, cap: false, laces: false } })
+export const ankleBoots = ({ canvas = 'rubber', leather = 'frame', lace = leather, eye = 'metal' } = {}) => ({ foot: k => canvasUpper(k, { canvas, leather, lace, eye, tall: false, top: 7.6 }), boots: { m: leather, shaft: -.6, id: SHOE, cap: false, laces: false } })
 
 /** The web belt sewn into tropical trousers, for a man without an equipment belt: two fingers wide, a small frame buckle in front. S: the seat of the trousers. */
 const sewnBelt = (k, S, { m, steel }) => { strap(k, S, [[-.08, 0], [-.08, PI], [-.08, 2 * PI]], 3.2, { m, h: .3, d: .15, seg: 8 }); lay(k, S, -.08, 0, () => pale(k, () => slide(k, 0, 0, 0, 4.2, 4, steel)), { off: .45 }) }
@@ -197,7 +233,7 @@ export const longTrousers = ({ m = 'panel', canvas = 'rubber', leather = 'frame'
     seat(k) { const S = T.seat(k); k.mirror(() => pen(k, S, [[-.14, .5], [-.5, .9], [-.62, 1.3]], .022, { even: true })); if (belt) sewnBelt(k, S, { m: belt, steel: eye }); return S },
     thigh(k, a, s) { const S = T.thigh(k, a, s); pen(k, S, [[.1, PI / 2], [-1.0, PI / 2], [-a, PI / 2]], .016, { even: true }); return S },
     shin(k, b, s) {
-      const f = fat, e = L + .1, S = cloth(k, [[-.26, .03, .35 + f, .37 + f, .33 + f, 2], [0, .045, .435 + f, .455 + f, .44 + f, 2], [.5, .02, .415 + f, .435 + f, .435 + f, 2], [1.2, .01, .39 + f, .41 + f, .43 + f, 2], [L - .55, .01, .36 + f + hem * .3, .39 + f + hem * .2, .41 + f + hem * .2, 2], [L - .2, .03, .35 + f + hem * .5, .4 + f + hem * .5, .385 + f + hem * .4, 2], [e, .05, .345 + f + hem * .7, .42 + f + hem * .8, .36 + f + hem * .6, 2], [e + .005, .05, .27, .3, .3, 2]], { m, n: 18, seg: 2, open: true, id: s > 0 ? 63 : 64, folds: [[-.1, PI, 1.3, .12, .045, .11, .6], [-.9, 1.2, 1.1, .26, .03, .14, .5], [-1.35, -1.1, 1.1, -.24, .03, .13, .5], [-L + .5, .3, 1.4, .14, .05, .1, .6], [-L + .28, -.5, 1.2, -.12, .05, .09, .5], [-L + .34, PI, 1.1, .1, .04, .1, .5]] })
+      const f = fat, e = L + .1; let S; roundKnee(k, 0, () => { S = cloth(k, [[-.26, .03, .35 + f, .37 + f, .33 + f, 2], [0, .045, .435 + f, .455 + f, .44 + f, 2], [.5, .02, .415 + f, .435 + f, .435 + f, 2], [1.2, .01, .39 + f, .41 + f, .43 + f, 2], [L - .55, .01, .36 + f + hem * .3, .39 + f + hem * .2, .41 + f + hem * .2, 2], [L - .2, .03, .35 + f + hem * .5, .4 + f + hem * .5, .385 + f + hem * .4, 2], [e, .05, .345 + f + hem * .7, .42 + f + hem * .8, .36 + f + hem * .6, 2], [e + .005, .05, .27, .3, .3, 2]], { m, n: 18, seg: 2, open: true, id: 63, folds: [[-.1, PI, 1.3, .12, .045, .11, .6], [-.9, 1.2, 1.1, .26, .03, .14, .5], [-1.35, -1.1, 1.1, -.24, .03, .13, .5], [-L + .5, .3, 1.4, .14, .05, .1, .6], [-L + .28, -.5, 1.2, -.12, .05, .09, .5], [-L + .34, PI, 1.1, .1, .04, .1, .5]] }) })
       pen(k, S, [[0, PI / 2], [-1.2, PI / 2], [-e + .02, PI / 2]], .016, { even: true }); ring(k, S, -e + .1)
     },
   }
@@ -211,14 +247,14 @@ export const tropicalShorts = ({ m = 'panel', wool = 'rubber', woolLight = false
     ...T,
     seat(k) { const S = T.seat(k); k.mirror(() => pen(k, S, [[-.14, .5], [-.5, .9], [-.62, 1.3]], .022, { even: true })); if (belt) sewnBelt(k, S, { m: belt, steel: eye }); return S },
     thigh(k, a, s) {
-      const e = a - to, f = fat; roundKnee(k, -a, () => cloth(k, [[e - .5, .02, .42, .44, .44, 2], [e, .03, .395, .43, .415, 2], [a - .22, .045, .36, .4, .375, 2], [a, .05, .345, .385, .345, 2], [a + .16, .05, .28, .31, .29, 2], [a + .28, .05, .12, .14, .14, 2]], { m: skin, n: 16, seg: 2, id: 67 }))
-      const S = cloth(k, [[-.5, 0, .3 + f, .32 + f, .36 + f, 2], [-.15, 0, .47 + f, .48 + f, .54 + f, 2.1], [.25, 0, .55 + f, .555 + f, .615 + f, 2.2], [.8, .02, .545 + f, .56 + f, .6 + f, 2.2], [e - .02, .03, .56 + f, .59 + f, .6 + f, 2.2], [e, .03, .55 + f, .58 + f, .59 + f, 2.2]], { m, n: 20, seg: 2, open: true, id: s > 0 ? 63 : 64, folds: [[-.72, -1.05, .9, .5, .04, .13, .6], [-1.0, .2, .8, .3, .04, .13, .5], [-.62, PI + .3, .9, .3, .04, .14, .6], [-1.15, PI, .9, -.2, .035, .12, 0]] })
+      const e = a - to, f = fat; roundKnee(k, -a, () => cloth(k, [[e - .5, .02, .42, .44, .44, 2], [e, .03, .395, .43, .415, 2], [a - .22, .045, .36, .4, .375, 2], [a, .05, .345, .385, .345, 2], [a + .16, .05, .28, .31, .29, 2], [a + .28, .05, .12, .14, .14, 2]], { m: skin, n: 16, seg: 1.4, id: 67 }))
+      const S = cloth(k, [[-.5, 0, .3 + f, .32 + f, .36 + f, 2], [-.15, 0, .47 + f, .48 + f, .54 + f, 2.1], [.25, 0, .55 + f, .555 + f, .615 + f, 2.2], [.8, .02, .545 + f, .56 + f, .6 + f, 2.2], [e - .4, .025, .55 + f, .575 + f, .6 + f, 2.2], [e, .03, .555 + f, .585 + f, .6 + f, 2.2]], { m, n: 20, seg: 2, open: true, id: s > 0 ? 63 : 64, folds: [[-.72, -1.05, .9, .5, .04, .13, .6], [-1.0, .2, .8, .3, .04, .13, .5], [-.62, PI + .3, .9, .3, .04, .14, .6], [-1.15, PI, .9, -.2, .035, .12, 0]] })
       // the turned hem, and the dark inside the leg
       ring(k, S, -e + .12); pen(k, S, [[.1, PI / 2], [-.7, PI / 2], [-e, PI / 2]], .016, { even: true })
-      surf(k, (p, q) => { const o = S(S.n, q * 2 * PI), c = [0, -e, .03]; return [lerp(o[0], c[0], .06 + p * .3), -e + .03 + p * .22, lerp(o[2], c[2], .06 + p * .3)] }, { m: 'ink', ps: 1, qs: 18, turn: true }); return S
+      surf(k, (p, q) => { const o = S.out(S.n, q * 2 * PI), t = p * .34; return [lerp(o[0], 0, t), o[1] + p * .2, lerp(o[2], .03, t)] }, { m: 'ink', ps: [0, .25, 1], qs: 20, turn: true }); return S
     },
     shin(k, b, s) {
-      roundKnee(k, 0, () => cloth(k, [[-.28, .04, .12, .14, .14, 2], [-.16, .045, .27, .31, .29, 2], [0, .05, .345, .39, .34, 2], [.25, .03, .34, .36, .365, 2], [sock, 0, .355, .34, .41, 2], [sock + .1, 0, .34, .33, .4, 2]], { m: skin, n: 16, seg: 2, id: 67 }))
+      roundKnee(k, 0, () => cloth(k, [[-.28, .04, .12, .14, .14, 2], [-.16, .045, .27, .31, .29, 2], [0, .05, .345, .39, .34, 2], [.25, .03, .34, .36, .365, 2], [sock, 0, .355, .34, .41, 2], [sock + .1, 0, .34, .33, .4, 2]], { m: skin, n: 16, seg: 1.4, id: 67 }))
       way(k, () => { const S = cloth(k, [[sock + .1, 0, .36, .345, .415, 2], [sock + .5, -.01, .37, .345, .445, 2], [1.35, -.01, .325, .315, .385, 2], [b - .5, .01, .262, .28, .3, 2], [b - .25, .02, .255, .285, .285, 2], [b, .03, .26, .3, .28, 2]], { m: wool, n: 18, seg: 1.5, open: true, id: 74, folds: [[-1.5, .3, 1.2, .1, .016, .07, .4], [-b + .5, 1.2, 1.3, -.1, .03, .07, .5], [-b + .36, -1, 1.3, .1, .03, .07, .5]] }); toned(k, { [wool]: [wool, .55] }, () => k.one(() => { for (let i = 0; i < 14; i++) { const v = (i + .5) / 14 * 2 * PI; surf(k, (p, q) => S(S.to(lerp(-sock - .33, -b + .3, p)), v + (q - .5) * .09, .006), { m: wool, ps: 4, qs: 1, id: 74 }) } }))
         cloth(k, [[sock - .03, 0, .355, .345, .41, 2], [sock, 0, .385, .375, .445, 2], [sock + .28, 0, .39, .37, .455, 2], [sock + .31, 0, .36, .34, .42, 2]], { m: wool, n: 18, seg: 1.5, id: 75 }) })
     },
@@ -285,7 +321,7 @@ export const desertGoggles = ({ band = 'metal', lens = 'ink', rim = 'metal', t =
 }
 /** The same goggles hanging around the neck, in front of the open collar. y: how high they hang, d: how far off the cloth. Draw them with chest(k, S). */
 export function neckGoggles(k, S, { band = 'metal', lens = 'ink', rim = 'metal', y = 1.72, d = 2.6 } = {}) {
-  const P = [[y + .03, .36, d], [1.98, .5, 1.6], [2.2, .95, 1.5], [2.28, 1.6, 1.3], [2.3, 2.5, 1.6], [2.3, PI, 2]], W = [...P, ...P.slice(0, -1).reverse().map(([a, v, e]) => [a, 2 * PI - v, e])], N = (W.length - 1) * 2
+  const P = [[y + .01, .3, d + .2], [1.86, .42, 2], [2.02, .56, 1.5], [2.2, .95, 1.5], [2.28, 1.6, 1.3], [2.3, 2.5, 1.6], [2.3, PI, 2]], W = [...P, ...P.slice(0, -1).reverse().map(([a, v, e]) => [a, 2 * PI - v, e])], N = (W.length - 1) * 2
   ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const [a, v, e] = smooth(W, i / N), u = S.to(a); return [S(u, v, e * CM), S.normal(u, v)] }), 1.9 * CM, .3 * CM, { m: band, under: true })
   for (const s of [1, -1]) lay(k, S, y, 0, () => k.at(s * 3.45, 0, 0, () => { k.at(0, 0, 0, () => { k.lathe([[3.1, -1.1], [3.35, .3], [2.95, .95]], { axis: 'z', n: 16, m: band }); k.lathe([[2.5, 1.35], [1.4, 1.48], [0, 1.5]], { axis: 'z', n: 14, m: lens }); pale(k, () => k.lathe([[3.0, .9], [3.0, 1.4], [2.5, 1.55]], { axis: 'z', n: 16, m: rim })) }, [0, 0, 0], [1.05, .9, 1]) }, [0, s * .2, 0]), { off: d })
   lay(k, S, y, 0, () => k.box(1.4, 1, .7, { m: band, b: .2 }), { off: d + .5 })
@@ -299,13 +335,15 @@ export function webBelt(k, S, { m = 'trim', steel = 'main', y = BELT, leather = 
 }
 /**
  * The straps of web over the shoulders: broad and doubled over the shoulder, a narrower end that runs through a slide and hooks in behind the pouch, a second thin one under the arm for the pack, tucked up. Behind, the two halves meet on a round piece of brown leather, from there one strap goes down to the belt.
- * m: web, leather: the round piece, steel: slides and hooks (in the lighter tone), x: how far from the middle they run in front (an angle), lift: how much further off the cloth they lie, back: how high the two meet behind.
+ * m: web, leather: the round piece, steel: slides and hooks (in the lighter tone), x: how far from the middle they run on the breast (an angle), lift: how much further off the cloth they lie, back: how high the two meet behind.
  */
-export function webStraps(k, S, { m = 'trim', leather = 'frame', steel = 'metal', x = .5, lift = 0, low = .04, back = 1.18 } = {}) {
+export function webStraps(k, S, { m = 'trim', leather = 'frame', steel = 'metal', x = .35, lift = 0, low = .04, back = 1.18 } = {}) {
+  // from the pouch it runs up a little inwards, past the eagle on the breast, and then out over the middle of the shoulder
+  const P = [[low, x + .16], [.4, x + .1], [.84, x + .03], [1.3, x], [1.74, x + .05]], at = y => { let i = 0; while (i < 3 && P[i + 1][0] < y) i++; return lerp(P[i][1], P[i + 1][1], clamp((y - P[i][0]) / (P[i + 1][0] - P[i][0]), 0, 1)) }
   k.mirror(() => {
-    strap(k, S, [[low, x * 1.12], [.4, x * 1.05], [.86, x]], 2.3, { m, h: .35, d: .55 + lift, seg: 3 }); strap(k, S, [[.82, x], [1.3, x * 1.02], [1.76, x * 1.14]], 3.5, { m, h: .4, d: .5 + lift, seg: 3 }); strap(k, S, [[1.7, x * 1.125], [2.06, x * 1.6], [2.27, 1.42], [2.17, 2.14], [1.8, 2.66], [back + .08, PI - .09]], 3.5, { m, h: .4, d: .3, seg: 4 })
-    lay(k, S, .8, x, () => { bar(k, 0, 1.4, 0, 3.8, 2.8, .35, m); pale(k, () => slide(k, 0, -2.6, .1, 3.6, 3, steel)) }, { off: .95 + lift }); lay(k, S, .3, x * 1.07, () => pale(k, () => { slide(k, 0, 0, 0, 3.4, 2.6, steel); bar(k, 0, -2, .1, 1.5, 3.2, .4, steel) }), { off: 1.0 + lift })
-    lay(k, S, 1.72, x * 1.13, () => bar(k, 0, .8, 0, 4.1, 1.7, .4, m), { off: .85 + lift })
+    strap(k, S, P.slice(0, 3), 2.3, { m, h: .35, d: .55 + lift, seg: 3 }); strap(k, S, [[.8, at(.8)], ...P.slice(3)], 3.3, { m, h: .4, d: .5 + lift, seg: 3 }); strap(k, S, [[1.68, at(1.68)], [2.02, x + .33], [2.26, 1.3], [2.19, 2.1], [1.82, 2.64], [back + .08, PI - .09]], 3.3, { m, h: .4, d: .3 + lift * .35, seg: 3 })
+    lay(k, S, .8, at(.8), () => { bar(k, 0, 1.4, 0, 3.7, 2.8, .35, m); pale(k, () => slide(k, 0, -2.6, .1, 3.5, 3, steel)) }, { off: .95 + lift }); lay(k, S, .3, at(.3), () => pale(k, () => { slide(k, 0, 0, 0, 3.4, 2.6, steel); bar(k, 0, -2, .1, 1.5, 3.2, .4, steel) }), { off: 1.0 + lift })
+    lay(k, S, 1.7, at(1.7), () => bar(k, 0, .8, 0, 3.9, 1.7, .4, m), { off: .85 + lift })
   })
   strap(k, S, [[back, PI], [.6, PI], [-.06, PI]], 2.6, { m, h: .4, d: .5, seg: 3 }); lay(k, S, back + .02, PI, () => { k.lathe([[3.1, 0], [3.1, .35], [2.7, .55], [0, .6]], { axis: 'z', n: 14, m: leather }); k.at(0, 0, .55, () => pale(k, () => k.lathe([[.8, 0], [.6, .3], [0, .35]], { axis: 'z', n: 8, m: steel }))) }, { off: .95 }); lay(k, S, .5, PI, () => pale(k, () => slide(k, 0, 0, 0, 3.6, 2.8, steel)), { off: .9 })
 }
@@ -350,18 +388,31 @@ export function gasCape(k, { m = 'panel', steel = 'metal', w = 20, h = 12.5 } = 
   taper(k, [[-h, w * .96, 2.2], [-h * .5, w, 3.2], [0, w * .97, 2.4]], m, { c: 1 }); flat(k, [[-w * .49, .1], [w * .49, .1], [w * .48, -h * .46], [0, -h * .6], [-w * .48, -h * .46]], 2.7, .7, m, .2); for (const x of [-w * .27, w * .27]) pale(k, () => k.at(x, -h * .42, 3.4, () => k.lathe([[.8, 0], [.65, .4], [0, .5]], { axis: 'z', n: 8, m: steel })))
 }
 /**
- * A sandbag full of stick grenades, tied up around their handles, that hangs on a cord around the neck: const B = grenadeSack(); chest(k, S) { B(k, S) }. It lies against the left side of his ribs. m: sacking, cord: string, wood, steel: the handles and their caps, y, v: where its mouth is, n: how many handles look out.
+ * A sandbag with three stick grenades, tied up around their handles, that hangs on a cord around the neck: const B = grenadeSack(); chest(k, S) { B(k, S) }. It hangs slack against the left side of his ribs, the heads make three lumps at its foot. m: sacking, shade: how much darker than its slot, cord: string, wood, steel: the handles and their caps, y, v: where its mouth is, turn: how far it leans.
  */
-export const grenadeSack = ({ m = 'rubber', cord = 'frame', wood = 'frame', steel = 'metal', y = 1.06, v = .74, n = 3, d = 1.2 } = {}) => (k, S) => {
+export const grenadeSack = ({ m = 'rubber', shade = .06, cord = 'frame', wood = 'frame', steel = 'metal', y = 1.13, v = .84, d = .5, turn = .1 } = {}) => (k, S) => {
   // the cord: from the mouth up over the left collarbone, around the nape and down across the breast
-  const W = [[y - .02, v + .06, 5], [1.5, .78, 2.2], [1.95, .7, 1.4], [2.19, 1.05, 1.5], [2.26, 1.9, 1.4], [2.27, PI, 1.6], [2.26, 2 * PI - 1.9, 1.4], [2.19, 2 * PI - 1.05, 1.5], [1.98, 2 * PI - .6, 1.5], [1.72, 2 * PI - .16, 1.6], [1.4, 2 * PI + .3, 2.2], [y, 2 * PI + v - .12, 5]], N = (W.length - 1) * 2
+  const W = [[y - .02, v - .05, 4], [1.5, .8, 2.2], [1.95, .74, .5], [2.2, 1.05, .2], [2.27, 1.9, .2], [2.28, PI, .1], [2.27, 2 * PI - 1.9, .2], [2.2, 2 * PI - 1.05, .2], [1.98, 2 * PI - .6, .5], [1.72, 2 * PI - .16, 1.6], [1.4, 2 * PI + .3, 2.2], [y, 2 * PI + v - .16, 4]], N = (W.length - 1) * 2
   ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const [a, b, e] = smooth(W, i / N), u = S.to(a), c = S.normal(u, b); return [S(u, b).map((x, j) => x + c[j] * e * CM), c] }), .85 * CM, .5 * CM, { m: cord })
   lay(k, S, y, v, () => {
-    const P = [[-28.5, .2], [-27.6, 5.4], [-25, 8.4], [-20, 9.9], [-14, 9.8], [-8, 8.8], [-4, 6.6], [-1.4, 3.6], [0, 2.9], [1.4, 3.8], [4.6, 5.2], [5.2, 5]], F = .6
-    surf(k, (p, q) => { const [h, r] = smooth(P, 1 - p), a = q * 2 * PI, lump = h < -3 ? 1 + .05 * Math.sin(a * 3 + h * .25) + .04 * Math.sin(a * 5 + 1 + h * .4) : 1 + .1 * Math.sin(a * 7), R = r * lump; return [Math.sin(a) * R, h - .5 * Math.sin(a * 2 + 1) * bell((h + 24) / 5), 5.4 + Math.max(-5.3, Math.cos(a) * R * F)] }, { m, ps: 15, qs: 16, id: 96 })
-    k.at(0, .1, 5.4, () => k.lathe([[3.0, -.7], [3.5, -.4], [3.5, .4], [3.0, .7]], { n: 12, m: cord }), [0, 0, 0], [1, 1, F + .1])
-    for (let i = 0; i < n; i++) k.at([-2.3, .3, 2.6][i], 0, [4.8, 6.4, 5][i], () => { k.lathe([[1.4, -4], [1.45, 6], [1.75, 8 + i], [1.75, 11 + i]], { n: 8, m: wood }); k.lathe([[1.95, 10.6 + i], [1.95, 13 + i], [1.6, 13.5 + i], [0, 13.6 + i]], { n: 8, m: steel }) }, [[-.08, .1, .02][i], 0, [.24, .04, -.13][i]])
-  }, { off: d, plumb: true })
+    // rows from the open mouth down: [height, half width, half depth, how deep the cloth sinks in between the grenades, how deep its pleats are]
+    const P = [[4.8, 4.9, 3.3, 0, .5], [3.2, 4.1, 2.9, 0, .5], [0, 2.9, 2.3, 0, .25], [-1.8, 4.0, 2.7, 0, .5], [-5, 6.0, 3.2, .2, .4], [-9.5, 7.0, 3.5, .5, .15], [-13.5, 7.9, 4.1, 1.0, 0], [-17.5, 8.2, 4.3, 1.1, 0], [-20.3, 7.9, 3.2, .8, 0], [-21.6, 7.7, 1.2, .3, 0], [-21.9, 7.3, .2, 0, 0]], e = (t, g) => Math.sign(t) * Math.abs(t) ** g
+    const at = (p, q) => {
+      const [h, w, t, dent, pleat] = smooth(P, p), a = q * 2 * PI, s = Math.sin(a), c = Math.cos(a), g = h < -12 ? .7 : .85, x = e(s, g) * w, z = e(c, g) * t, i = bell((Math.abs(x) - 2.7) / 1.1) * dent, f = pleat * Math.sin(a * 8 + 1), sag = h < -3 && h > -14 ? .45 * Math.sin(h * .95 + x * .42) * Math.sin((h + 3) / 11 * PI) : 0
+      return [x * (1 + f * .09), h - .5 * Math.sin(x * .5 + 1) * bell((h + 21) / 3), 4.4 + Math.max(-4.2, z + (c > 0 ? f * .5 + sag - i : 0))]
+    }
+    toned(k, { [m]: [m, shade] }, () => surf(k, at, { m, ps: [0, .1, .2, .26, .32, .4, .48, .56, .64, .72, .8, .88, .95, 1], qs: 24, id: 96 })); k.at(-.1, 1.5, 4.4, () => k.lathe([[3.3, 0], [0, .1]], { n: 10, m: 'ink' }), [0, 0, 0], [1, 1, .74])
+    k.at(0, 0, 4.4, () => k.lathe([[3.0, -.7], [3.45, -.35], [3.45, .35], [3.0, .7]], { n: 12, m: cord }), [0, 0, 0], [1, 1, .8])
+    for (let i = 0; i < 3; i++) k.at([-1.9, .2, 2.1][i], 0, [4.1, 5.1, 4.1][i], () => { k.lathe([[1.15, 0], [1.2, 9 + i * .8], [1.45, 11.2 + i * .8]], { n: 8, m: wood }); k.lathe([[1.7, 11 + i * .8], [1.7, 13.6 + i * .8], [1.4, 14.1 + i * .8], [0, 14.2 + i * .8]], { n: 8, m: steel }) }, [[-.05, .08, 0][i], 0, [.2, .02, -.17][i]])
+  }, { off: d, plumb: true, turn })
+}
+/** A pair of wire cutters, 45 cm long, in a carrier of tan web: a flat pocket over the jaws, a band around the two wound handles, a loop on the belt. The handles end 12 cm above the belt, so they stay clear of a man who bows. For rest() at the belt. */
+export function cutterPocket(k, { m = 'trim', grip = 'metal', steel = 'metal' } = {}) {
+  k.at(0, 0, 3.2, () => {
+    for (const s of [1, -1]) k.at(s * 1.75, -14, 0, () => k.lathe([[1.0, -2], [1.2, 2.6], [1.65, 3], [1.65, 21.6], [2.1, 22], [2.1, 25.6], [1.5, 26.4], [0, 26.5]], { n: 8, m: grip }), [0, 0, -s * .035])
+    flat(k, [[-3, -12], [3, -12], [2.6, -6.4], [-2.6, -6.4]], -.6, 1.2, steel); for (const s of [1, -1]) pale(k, () => k.at(s * 1.7, -8, .6, () => k.lathe([[.8, 0], [.7, .5], [0, .6]], { axis: 'z', n: 7, m: steel })))
+  })
+  k.at(0, 6, .35, () => { bar(k, 0, -2.4, 0, 4.6, 9.4, .7, m); taper(k, [[-35.6, 5.4, 3.4], [-34.4, 6.6, 4.3], [-25, 8.6, 4.9], [-15.4, 8.9, 5], [-14.8, 8.5, 4.6]], m, { c: 1.3 }); bar(k, 0, -15.6, 4.95, 8.9, 1.5, .3, m); flat(k, [[-1.5, -12], [1.5, -12], [1.5, -20.6], [0, -21.8], [-1.5, -20.6]], 4.9, .55, m); pale(k, () => k.at(0, -19.6, 5.4, () => k.lathe([[.85, 0], [.7, .4], [0, .5]], { axis: 'z', n: 8, m: steel }))); bar(k, 0, -3.6, 4.9, 8.6, 2.6, .5, m); for (const s of [1, -1]) k.at(s * 4.2, -4.9, 2.6, () => k.box(.5, 2.6, 5, { m, b: 0 })) })
 }
 
 // ================================================================ weapons, in centimetres: Z to the front, Y up, X to his left

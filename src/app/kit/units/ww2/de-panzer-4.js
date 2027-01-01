@@ -1,6 +1,6 @@
 // The Panzer IV family, from measured plans and museum pieces. z = 0 is the middle of the turret ring, one metre is 1.7. +X is the left side.
 // The big parts are made to be used again: gear4, tub4, box4, engine4, fenders4, hull4 (all of those), deck4, skirts4, turret4, turretKit4, cupola4, bin4, turretSkirt4, jacket4, gunShort4, gunLong4.
-// Small ones: idler4, steelWheel4, extra4 (welded plates of 1942-43), smoke4, number4 (black figures with a white edge), pipes4 (the late exhaust), meshSkirts4, slabs4 (a body of flat plates), spots4 (small dots over the camouflage of late 1944). The low casemate of the IV/70: tubLow4, casemateLow4, wallsLow4, frontLow4, roofLow4, gunLow4, kitLow4; for the Jagdpanzer IV of spring 1944: gunShortLow4, kitItaly4, paste4 (ridged paste as flat strips that follow the camouflage). The tall one of the Brummbär: casemateTall4, kitTall4, gunTall4, skirtsTall4.
+// Small ones: idler4, steelWheel4, extra4 (welded plates of 1942-43), smoke4, number4 (black figures with a white edge), pipes4 (the late exhaust), meshSkirts4, slabs4 (a body of flat plates), spots4 (small dots over the camouflage of late 1944). The low casemate of the IV/70: tubLow4, casemateLow4, wallsLow4, frontLow4, roofLow4, gunLow4, kitLow4; for the Jagdpanzer IV of spring 1944: gunShortLow4, kitItaly4, paste4 (ridged paste as flat strips that follow the camouflage), spray4 with wander4 (thin sprayed lines on a plate) and sprayRound4 (the same on a round casting). The tall one of the Brummbär: casemateTall4, kitTall4, gunTall4, skirtsTall4.
 import { SLOTS, rect } from '../../shape.js'
 import { cross, dot, lerp, mean, skin, sub, unit } from '../../forms.js'
 import * as A from './armour.js'
@@ -15,6 +15,17 @@ export const YELLOW = { ...STEEL, main: '#c3a468', panel: '#5e6b41', trim: '#754
 export const GREY = { ...STEEL, main: '#656d74', panel: '#565e65', trim: '#8a6a48' }
 /** The brown-yellow of Africa, with patches of grey-green. */
 export const AFRICA = { main: '#bd9a5e', panel: '#8e8c66', trim: '#8a6a48' }
+/**
+ * The rod aerial of the German army's radios, in metres, upright on 0: a ribbed rubber foot on a round flange, the bare stud with its clamp and wing nut, and a tube in three steps that gets thinner. h: its top above the foot's base (2.05 with the 2 m rod of the tank radio, about 1.45 with the 1.4 m rod). foot: 'bell' (on tanks), 'drum' (the low round box on thin armour) or false. lean: to the back. Call it inside real(), or with unit2m() in kit units.
+ */
+export const rod2m = (k, { h = 2.05, foot = 'bell', lean = 0 } = {}) => k.at(0, 0, 0, () => {
+  if (foot === 'bell') { k.lathe([[.042, 0], [.042, .01], [.034, .013]], { n: 10, hi: [1] }); k.lathe([[.034, .01], [.036, .026], [.028, .036], [.03, .048], [.023, .056], [.025, .068], [.018, .078], [.016, .1], [0, .1]], { n: 9, m: 'rubber' }) }
+  if (foot === 'drum') { k.lathe([[.043, 0], [.043, .014], [.034, .018], [.032, .074], [.04, .08], [.04, .096], [.03, .104], [0, .106]], { n: 12, hi: [1, 5] }); k.one(() => { for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; k.at(Math.sin(a) * .034, .046, Math.cos(a) * .034, () => A.brick(k, .01, .052, .01), [0, a, 0]) } }) }
+  k.lathe([[.008, .09], [.008, .118], [.0145, .12], [.0145, .15], [.01, .152]], { n: 7, m: 'metal' }); k.at(.018, .135, 0, () => A.brick(k, .022, .008, .026, { m: 'metal' }))
+  const a = .15 + (h - .15) * .36, b = .15 + (h - .15) * .7; k.lathe([[.0105, .145], [.0098, a], [.0078, a + .006], [.0072, b], [.0055, b + .006], [.0042, h], [0, h]], { n: 6, m: 'ink' })
+}, [-lean, 0, 0])
+/** The same where a file draws in kit units (1.7 to the metre). */
+export const unit2m = (k, o) => k.at(0, 0, 0, () => rod2m(k, o), [0, 0, 0], A.M)
 
 // ================================================================ what it runs on
 /** One link of its 40 cm track. */
@@ -342,7 +353,7 @@ export function top4(rig, { camo = [], paste = false, off = [3, 0, 9], y = 2.86,
   return { tur, gun: g }
 }
 /** The mast of the radio: early on the right side of the box, from 1943 on the left corner at the back. */
-const mast = (k, late) => k.at(...(late ? [1.86, 2.84, -3.74] : [-2.16, 2.62, 1.0]), () => A.aerial(k, 1.7))
+const mast = (k, late) => k.at(...(late ? [1.86, 2.84, -3.74] : [-2.16, 2.62, 1.0]), () => unit2m(k))
 
 // Panzer IV Ausf. F: the long box hull on eight small wheels, one straight front plate with visor and ball gun, a six-sided turret with a drum cupola and a box behind, vision ports all round, and a stub of a gun that ends before the nose.
 models['de-panzer-4-f'] = { family: 'de-panzer-4', real: true, paint: GREY, paints: { dak: AFRICA }, build(rig, u) {
@@ -546,9 +557,9 @@ export function wallsLow4(k, { wall = WALL4, back = 'bolts' } = {}) {
   return id
 }
 /** The front of that casemate: the broad cast ring the gun sits in, the round cover over the machine gun on the right, the driver's two slits on the left under a small ledge. slits: their x, cone: how far the round cover stands out, bulb: the ring swells out further, as behind the shorter head of the L/48. */
-export function frontLow4(k, { slits = .98, cone = .14, bulb = false } = {}) {
+export function frontLow4(k, { slits = .98, cone = .14, bulb = false, lines } = {}) {
   const H = [[.52, 0], [.8, .5], [.93, .7], [.97, 1.02], [.84, 1.34], [.56, 1.53], [.1, 1.57], [-.5, 1.55], [-.82, 1.36], [-.96, 1.0], [-.92, .62], [-.76, .3], [-.58, 0]], y0 = 2.12
-  A.on(k, [GUNX4, y0, 3.24], [0, .767, .641], () => k.at(0, 0, 0, () => { const O = (q, m = 0) => H.map(([x, z]) => [-x * q, lerp(z, .62, m)]); k.loft([{ y: -.02, p: O(1) }, { y: .065, p: O(1), hi: 1 }, { y: .1, p: O(.95, .04) }, { y: .2, p: O(.78, .2) }, { y: .27, p: O(.7, .28) }, ...(bulb ? [{ y: .36, p: O(.63, .34) }, { y: .43, p: O(.52, .4) }] : [])], { m: 'main', soft: true }) }))
+  A.on(k, [GUNX4, y0, 3.24], [0, .767, .641], () => k.at(0, 0, 0, () => { const O = (q, m = 0) => H.map(([x, z]) => [-x * q, lerp(z, .62, m)]), rings = [{ y: -.02, p: O(1) }, { y: .065, p: O(1), hi: 1 }, { y: .1, p: O(.95, .04) }, { y: .2, p: O(.78, .2) }, { y: .27, p: O(.7, .28) }, ...(bulb ? [{ y: .36, p: O(.63, .34) }, { y: .43, p: O(.52, .4) }] : [])]; k.loft(rings, { m: 'main', soft: true }); if (lines) sprayRound4(k, rings.map(({ y, p }) => p.map(([x, z]) => [x, y, z])), lines, { on: k.piece }) }))
   onLow(k, -1.45, 2.66, () => { k.lathe([[.36, 0], [.355, .03], [.33, .045], [.1, cone * .93], [0, cone]], { n: 18, hi: [1] }) })
   onLow(k, slits, 2.44, () => { k.at(0, .02, .07, () => A.brick(k, .62, .07, .05)); for (const x of [-.14, .14]) k.at(x, .012, -.03, () => k.plate(rect(.2, .055, .02), .012, { m: 'ink', b: 0 })) })
 }
@@ -594,7 +605,7 @@ models['de-jagdpanzer-4-l70'] = { family: 'de-panzer-4', real: true, paint: YELL
       // the hooks along the fender that the side plates hung on
       k.mirror(() => { for (const z of [3.3, 1.75, .2, -1.35, -2.9]) k.at(2.44, 2.16, z, () => { A.brick(k, .05, .34, .09); k.at(.06, .16, 0, () => A.brick(k, .14, .04, .09)); k.at(-.1, -.06, 0, () => A.brick(k, .24, .05, .09)) }, [0, 0, -.22]) })
       k.one(() => k.mirror(() => { for (let i = 0; i < 7; i++) A.onWall(k, lowSide(), .06 + i * .145, .05, () => k.lathe([[.035, 0], [0, .035]], { n: 5 })) }))
-      k.at(2.06, 2.13, 3.62, () => A.lamp(k, .17, { foot: .2 })); k.at(1.5, 3.12, -1.42, () => A.aerial(k, 1.7))
+      k.at(2.06, 2.13, 3.62, () => A.lamp(k, .17, { foot: .2 })); k.at(1.5, 3.12, -1.42, () => unit2m(k))
     })
     for (const s of [1, -1]) { A.onWall(k, wallLow(s), .42, .5, () => A.wrapMark(k, u.army, .24)); spots4(k, lowSide(s), camo, { on, seed: s > 0 ? 5 : 12 }); spots4(k, wallLow(s), camo, { on: side[s > 0 ? 0 : 1], nu: 7, nv: 2, seed: s > 0 ? 25 : 32 }) }
   })
@@ -615,15 +626,45 @@ export function paste4(k, W, camo, { on, col = .4, step = .19, high = .085, skip
   painted(k, on, () => k.one(() => { A.begin(k, 'main'); for (let i = 0; i < C; i++) for (let j = 0; j < R; j++) {
     const v = (j + .5 + (i % 2 ? .22 : -.22)) / R, u = t => (i + .07 + t * .86) / C; if (skip(...P(u(.5), v)) || skip(...P(u(0), v)) || skip(...P(u(1), v))) continue
     const bit = (a, b) => [P(u(a), v - q), P(u(b), v - q), P(u(b), v + q), P(u(a), v + q)], all = bit(0, 1), top = camo.findLastIndex(l => [...all, P(u(.5), v)].every(p => l.f(...p) > 0)); flat(all, top < 0 ? 'main' : camo[top].m, h)
-    camo.forEach((l, w) => { if (w > top) for (let t = 0; t < 3; t++) flat(cut(bit(t / 3, (t + 1) / 3), l), l.m, h + .003 * (w + 1)) })
+    camo.forEach((l, w) => { if (w > top) { const K = l.cells ?? 3; if (K > 3 && l.f(...P(u(.5), v)) < -col) return; for (let t = 0; t < K; t++) flat(cut(bit(t / K, (t + 1) / K), l), l.m, h + .003 * (w + 1)) } })
   } }))
 }
-/** The 7.5 cm PaK 39 L/48 in its cast head, shorter than that of the IV/70: a round back that leans forward, flat cheeks, cut away below; a double brake. The barrel has the dark finish of the maker. z = 0 as in gunLow4. */
-export function gunShortLow4(k, { tip = 4.31, m = 'frame' } = {}) {
+const clip4 = (T, f) => { const out = [], g = T.map(f); T.forEach((p, i) => { const e = (i + 1) % T.length; if (g[i] > 0) out.push(p); if (g[i] > 0 !== g[e] > 0) out.push(p.map((x, w) => lerp(x, T[e][w], g[i] / (g[i] - g[e])))) }); return out }
+/** One flat piece of paint: it turns its corners so that it looks along n. */
+const daub = (k, m, T, n) => { if (T.length < 3) return; k.s = SLOTS.indexOf(m); let Q = T; if (dot(cross(sub(Q[1], Q[0]), sub(Q[2], Q[0])), n) < 0) Q = [...Q].reverse(); for (let i = 1; i + 1 < Q.length; i++) k.tri(Q[0], Q[i], Q[i + 1], [n, n, n], n) }
+/**
+ * Thin camouflage lines from the spray gun on a flat plate, with smooth edges that stop at the edge of the plate. W: its corners (as for A.onWall), L: lines [colour, half width, [u, v], [u, v]...], u and v in parts of the plate. on: the plate's id.
+ * Draw it outside of coat(). Returns the lines as layers, so that paste4 can follow them.
+ */
+export function spray4(k, W, L, { on, edge = .035 } = {}) {
+  const [a, b, c, d] = W, m = mean(W), P = (u, v) => a.map((_, i) => lerp(lerp(a[i], b[i], u), lerp(d[i], c[i], u), v)); let n = unit(cross(sub(c, a), sub(d, b))); if (n[0] * m[0] + n[1] * .5 + n[2] * m[2] < 0) n = n.map(x => -x)
+  const sides = W.map((p, i) => { let e = unit(cross(n, sub(W[(i + 1) % 4], p))); if (dot(sub(m, p), e) < 0) e = e.map(x => -x); return q => dot(sub(q, p), e) - edge }), layers = []
+  painted(k, on, () => k.one(() => { A.begin(k, 'main'); L.forEach(([slot, w, ...Q], l) => {
+    const p = Q.map(q => P(...q)), at = i => p[Math.max(0, Math.min(p.length - 1, i))], S = []
+    for (let i = 0; i + 1 < p.length; i++) { const N = Math.ceil(Math.hypot(...sub(p[i + 1], p[i])) / .14); for (let j = i ? 1 : 0; j <= N; j++) { const t = j / N, [o, x, y, z] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; S.push(x.map((_, e) => .5 * (2 * x[e] + (y[e] - o[e]) * t + (2 * o[e] - 5 * x[e] + 4 * y[e] - z[e]) * t * t + (3 * x[e] - o[e] - 3 * y[e] + z[e]) * t * t * t))) } }
+    const R = S.map((_, i) => w * (.86 + .22 * Math.sin(i * 1.1 + l * 2.3)) * Math.min(1, .25 + .4 * Math.min(i, S.length - 1 - i))), E = S.map((s, i) => { const e = unit(cross(n, sub(S[Math.min(S.length - 1, i + 1)], S[Math.max(0, i - 1)]))); return [add(add(s, n, .006 + .001 * l), e, R[i]), add(add(s, n, .006 + .001 * l), e, -R[i])] })
+    for (let i = 0; i + 1 < S.length; i++) daub(k, slot, sides.reduce(clip4, [E[i][0], E[i + 1][0], E[i + 1][1], E[i][1]]), n)
+    layers.push({ m: slot, cells: 7, f: (x, y, z) => { let far = -1; for (let i = 0; i + 1 < S.length; i++) { const v = sub(S[i + 1], S[i]), q = sub([x, y, z], S[i]), t = Math.max(0, Math.min(1, dot(q, v) / (dot(v, v) || 1))); far = Math.max(far, lerp(R[i], R[i + 1], t) - Math.hypot(...add(q, v, -t))) } return far } })
+  }) })); return layers
+}
+/** n lines that wander over a plate from edge to edge, in two colours in turn; for spray4. */
+export const wander4 = (n, seed, { w = .062, colours = ['panel', 'trim'] } = {}) => { const r = j => { const x = Math.sin(seed * 12.9898 + j * 78.233) * 43758.5453; return x - Math.floor(x) }; return Array.from({ length: n }, (_, i) => { const u = (i + .5) / n, q = i * 9, e = .42 / n, lo = r(q) < .3 ? .3 : -.05, hi = r(q + 1) < .3 ? .7 : 1.05; return [colours[i % colours.length], w * (.8 + r(q + 2) * .5), ...[0, 1, 2, 3].map(j => [u + (r(q + 3 + j) - .5) * 2 * e, lerp(lo, hi, j / 3)])] }) }
+/** The same on a round body made of rings of points (the surfaces between them are flat strips). L: lines [colour, half width in rings, [ring, point], [ring, point]...]. on: its id. */
+export function sprayRound4(k, rings, L, { on } = {}) {
+  const N = rings[0].length, P = (s, a) => { const i = Math.max(0, Math.min(rings.length - 2, Math.floor(s))), j = Math.floor(a), t = s - i, q = a - j, g = (i, j) => rings[i][((j % N) + N) % N]; return g(i, j).map((_, w) => lerp(lerp(g(i, j)[w], g(i, j + 1)[w], q), lerp(g(i + 1, j)[w], g(i + 1, j + 1)[w], q), t)) }, heart = mean(rings.flat())
+  painted(k, on, () => k.one(() => { A.begin(k, 'main'); L.forEach(([slot, w, ...Q], l) => {
+    const S = []; for (let i = 0; i + 1 < Q.length; i++) { const n = Math.ceil(Math.abs(Q[i + 1][1] - Q[i][1]) * 2); for (let j = i ? 1 : 0; j <= n; j++) { const t = j / n, e = t * t * (3 - 2 * t); S.push([lerp(Q[i][0], Q[i + 1][0], e), lerp(Q[i][1], Q[i + 1][1], t)]) } }
+    const R = S.map((_, i) => w * (.85 + .2 * Math.sin(i * .9 + l)) * Math.min(1, .2 + .4 * Math.min(i, S.length - 1 - i)))
+    for (let i = 0; i + 1 < S.length; i++) { const [[s, a], [t, b]] = [S[i], S[i + 1]], [q, r] = [R[i], R[i + 1]], cuts = [-1, ...Array.from({ length: rings.length }, (_, x) => x).map(x => (x - (s + t) / 2) / ((q + r) / 2)).filter(x => x > -1 && x < 1), 1]
+      for (let c = 0; c + 1 < cuts.length; c++) { const T = [P(s + q * cuts[c], a), P(t + r * cuts[c], b), P(t + r * cuts[c + 1], b), P(s + q * cuts[c + 1], a)]; let n = unit(cross(sub(T[2], T[0]), sub(T[3], T[1]))); if (dot(n, sub(mean(T), heart)) < 0) n = n.map(x => -x); daub(k, slot, T.map(p => add(p, n, .01)), n) } }
+  }) }))
+}
+/** The 7.5 cm PaK 39 L/48 in its cast head, shorter than that of the IV/70: a round back that leans forward, flat cheeks, cut away below; a double brake. The barrel has the dark finish of the maker. z = 0 as in gunLow4. lines: see sprayRound4, 9 rings of 22 points that begin above and go to the left. */
+export function gunShortLow4(k, { tip = 4.31, m = 'frame', lines } = {}) {
   // [z, half width, up, down, how far the lower edge runs ahead of the upper one]
   const R = [[.12, .6, .56, .27, .2], [.42, .63, .58, .28, .26], [.6, .62, .56, .285, .26], [.74, .57, .5, .285, .24], [.9, .5, .41, .28, .2], [1.04, .42, .33, .27, .15], [1.18, .33, .255, .255, .09], [1.32, .25, .21, .22, .03], [1.41, .205, .19, .19, 0]], f = (p, e) => Math.sign(p) * Math.abs(p) ** e
   const ring = ([z, w, u, d, l]) => Array.from({ length: 22 }, (_, i) => { const a = i / 22 * PI * 2, s = f(Math.sin(a), .74), c = f(Math.cos(a), .74), y = c > 0 ? c * u : c * d; return [s * w, y, z - (y - .15) / .43 * l] })
-  skin(k, R.map(ring), { soft: true }); for (const x of [.33, -.33]) A.on(k, [x * 1.14, .06, 1.0], [x * 2, .25, .7], () => k.lathe([[.035, -.02], [.03, .02], [0, .02]], { n: 7, m: 'ink' }))
+  skin(k, R.map(ring), { soft: true }); if (lines) sprayRound4(k, R.map(ring), lines, { on: k.piece }); for (const x of [.33, -.33]) A.on(k, [x * 1.14, .06, 1.0], [x * 2, .25, .7], () => k.lathe([[.035, -.02], [.03, .02], [0, .02]], { n: 7, m: 'ink' }))
   let end; k.moving('recoil', [0, 0, 1.3], () => { A.barrel(k, [[1.36, .165], [1.46, .165], [1.48, .145], [3.0, .13], [tip - .7, .115]], { open: false, m }); end = A.brake(k, tip - .74, .115, { R: .21, l: .74, m }) })
   return { mouth: [[0, 0, end]] }
 }
@@ -635,22 +676,25 @@ function kitItaly4(k) {
   k.mirror(() => { k.one(() => { for (const z of [2.55, 1.95, .6, .07, -.65, -2.1]) k.at(2.36, 2.17, z, () => { A.brick(k, .2, .05, .1); k.at(.08, .07, 0, () => A.brick(k, .05, .16, .07)) }) }) })
 }
 // Jagdpanzer IV with the L/48 gun, one of about April 1944 in Italy: no turret, a low casemate whose four sides all lean in, a nose with a sharp edge, a gun with a round double brake that reaches one metre past it, out of a cast head right of the middle; one machine gun port under a cone, strips of ridged paste, eight rubber-tyred wheels and four rollers, the muffler across the back. Side plates and front flaps are lost, spare links lie before the casemate.
-models['de-jagdpanzer-4-l48'] = { family: 'de-panzer-4', real: true, paint: YELLOW, build(rig, u) {
-  const camo = [A.bands({ width: .44, gap: 1.5, slant: .7, wave: 2, seed: 31 }), A.bands({ width: .38, gap: 1.56, slant: .7, wave: 2, seed: 31, m: 'trim', at: .95 })].map(l => ({ ...l, grain: .6 })), seam = [-1.55, -1.33], wall = [[-1.47, 2.34], [-1.36, 3.13], [-3.96, 2.93], [-4.0, 2.34]]
+models['de-jagdpanzer-4-l48'] = { family: 'de-panzer-4', real: true, paint: { ...YELLOW, panel: '#98925c', trim: '#a5754c' }, build(rig, u) {
+  const seam = [-1.55, -1.33], wall = [[-1.47, 2.34], [-1.36, 3.13], [-3.96, 2.93], [-4.0, 2.34]]
   gear4(rig, { sprocket: 'late' })
   rig.add('body', null, k => {
     let on, side, bow
-    A.coat(k, { camo }, () => {
-      tubLow4(k); bow = k.piece - 1; fenders4(k, { front: false }); on = casemateLow4(k, { seam }); side = wallsLow4(k, { wall, back: 'lid' }); frontLow4(k, { slits: .68, cone: .19, bulb: true }); roofLow4(k); engineDeck4(k, { half: 1.72 }); back4(k, { small: false, lamp: false }); kitLow4(k, { wheels: [-2.1], links: false }); kitItaly4(k)
+    plain(k, () => {
+      tubLow4(k); bow = k.piece - 1; fenders4(k, { front: false }); on = casemateLow4(k, { seam }); side = wallsLow4(k, { wall, back: 'lid' }); frontLow4(k, { slits: .68, cone: .19, bulb: true, lines: [['panel', .34, [2.2, .6], [2.8, 3.2], [2.3, 5.6], [2.9, 8.2], [2.3, 11]], ['trim', .3, [3.9, 2], [3.5, 4.6], [4.1, 7.2], [3.6, 10.4]]] }); roofLow4(k); engineDeck4(k, { half: 1.72 }); back4(k, { small: false, lamp: false }); kitLow4(k, { wheels: [-2.1], links: false }); kitItaly4(k)
       k.mirror(() => { k.at(1.0, 2.11, 3.78, () => { k.plate(A.oblong(.62, .5, .12), .03, { b: .01 }); k.lathe([[.19, 0], [.17, .1], [.09, .17], [0, .185]], { n: 11, soft: true }) }); k.at(1.6, 1.96, 4.2, () => { k.lathe([[.19, -.06], [.19, .06], [.17, .08], [0, .08]], { axis: 'x', n: 14, hi: [1] }); k.lathe([[.075, .081], [0, .082]], { axis: 'x', n: 9, m: 'ink' }) }) })
-      k.at(-1.36, 3.14, -1.22, () => A.aerial(k, 1.7))
+      k.at(1.5, 3.1, -1.26, () => unit2m(k))
     })
     const nose = s => [[1.56, EDGE4[1] + .03, EDGE4[0] - .03], [-1.56, EDGE4[1] + .03, EDGE4[0] - .03], [-1.56, DECK4[1] - .03, DECK4[0] + .03], [1.56, DECK4[1] - .03, DECK4[0] + .03]]
-    for (const s of [1, -1]) { const S = [[2.36 * s, 2.14, 3.2], [2.36 * s, 2.14, seam[0]], [1.78 * s, 3.12, seam[1]], [1.78 * s, 3.12, 2.06]]; paste4(k, S, camo, { on }); paste4(k, wallLow(s, wall), camo, { on: side[s > 0 ? 0 : 1], skip: (x, y, z) => Math.hypot(y - 2.66, z + 2.83) < .26 }); A.onWall(k, wallLow(s, wall), .54, .46, () => painted(k, side[s > 0 ? 0 : 1], () => A.wrapMark(k, u.army, .22))) }
-    paste4(k, nose(), camo, { on: bow }); paste4(k, [[2.3, 2.14, 3.22], [-2.3, 2.14, 3.22], [-1.76, 3.12, 2.05], [1.76, 3.12, 2.05]], camo, { on, skip: (x, y) => x < .75 && x > -1.42 || Math.hypot(x + 1.45, y - 2.66) < .42 || Math.abs(x - .98) < .42 && y < 2.62 })
+    // thin lines from the spray gun wander over the light ground; the nose plate is nearly plain
+    for (const s of [1, -1]) { const S = [[2.36 * s, 2.14, 3.2], [2.36 * s, 2.14, seam[0]], [1.78 * s, 3.12, seam[1]], [1.78 * s, 3.12, 2.06]], own = side[s > 0 ? 0 : 1]; paste4(k, S, spray4(k, S, wander4(6, s > 0 ? 3 : 8), { on }), { on }); paste4(k, wallLow(s, wall), spray4(k, wallLow(s, wall), [['trim', .06, [.13, -.05], [.2, .4], [.12, .7], [.19, 1.05]], ['panel', .07, [.33, -.05], [.28, .35], [.36, .7], [.31, 1.05]], ['trim', .055, [.84, -.05], [.78, .5], [.85, 1.05]]], { on: own }), { on: own, skip: (x, y, z) => Math.hypot(y - 2.66, z + 2.83) < .26 }); A.onWall(k, wallLow(s, wall), .54, .46, () => painted(k, side[s > 0 ? 0 : 1], () => A.wrapMark(k, u.army, .22))) }
+    paste4(k, nose(), spray4(k, nose(), [['panel', .045, [.27, -.05], [.33, .35], [.39, .7], [.49, 1.05]]], { on: bow }), { on: bow })
+    const F = [[2.3, 2.14, 3.22], [-2.3, 2.14, 3.22], [-1.76, 3.12, 2.05], [1.76, 3.12, 2.05]]; paste4(k, F, spray4(k, F, [['panel', .06, [.05, .1], [.12, .4], [.08, .7], [.15, 1.05]], ['trim', .055, [.3, .5], [.26, .75], [.31, 1.05]], ['panel', .06, [.95, -.05], [.91, .4], [.95, 1.05]]], { on }), { on, skip: (x, y) => x < .75 && x > -1.42 || Math.hypot(x + 1.45, y - 2.66) < .42 || Math.abs(x - .98) < .42 && y < 2.62 })
+    spray4(k, [[1.765, 3.14, 2.02], [1.765, 3.17, seam[1]], [-1.765, 3.17, seam[1]], [-1.765, 3.14, 2.02]], wander4(5, 5, { w: .07 }), { on })
   })
   const g = rig.node(null, [GUNX4, 2.4, 2.35])
-  rig.main = rig.add('main', g, k => { let r; A.coat(k, { camo: camo.map(l => ({ ...l, grain: .25 })), off: [GUNX4, 2.4, 2.35] }, () => { r = gunShortLow4(k) }); return r })
+  rig.main = rig.add('main', g, k => { let r; r = gunShortLow4(k, { lines: [['trim', .24, [1.0, -7], [1.7, -3], [1.2, 2], [1.8, 7]], ['panel', .24, [2.9, -6], [2.5, -1], [3.1, 4], [2.6, 8]], ['trim', .22, [4.3, -3], [4.7, 2], [4.2, 7]], ['panel', .22, [5.7, -7], [5.3, -3], [5.9, 2]]] }); return r })
   return { gun: g }
 } }
 
@@ -717,7 +761,7 @@ models['de-brummbaer'] = { family: 'de-panzer-4', real: true, paint: YELLOW, bui
     A.coat(k, { camo, paste: true }, () => { tub4(k); engine4(k, { slots: false }); fenders4(k, { shade: true }); casemateTall4(k) })
     A.coat(k, { camo }, () => {
       kitTall4(k); nose4(k, { plate: false }); engineDeck4(k); back4(k, { small: false }); skirtsTall4(k)
-      k.at(1.86, 2.12, 3.66, () => A.lamp(k, .17, { foot: .2 })); k.at(-1.4, 4.12, -1.5, () => { A.brick(k, .2, .06, .3); A.aerial(k, 1.7) })
+      k.at(1.86, 2.12, 3.66, () => A.lamp(k, .17, { foot: .2 })); k.at(-1.4, 4.12, -1.5, () => { A.brick(k, .2, .06, .3); k.at(0, .03, 0, () => unit2m(k)) })
       // two spare wheels stand on the back plate
       k.mirror(() => k.at(1.42, 2.6, -4.16, () => { steelWheel4(k, .4, { spare: true }); k.at(.1, -.44, 0, () => A.brick(k, .4, .05, .3)) }, [0, PI / 2, 0]))
     })

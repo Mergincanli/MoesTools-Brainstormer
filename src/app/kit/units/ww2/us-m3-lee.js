@@ -235,10 +235,17 @@ export const leeRoof = k => {
 }
 /** A headlamp under its hoop on the front of the hull, in metres. */
 export const leeLamp = k => { kit(k, [0, 0, 0], [0, 1, 0], () => A.lamp(k, .16, { foot: .12, cover: false })); k.one(() => { for (const s of [1, -1]) pipe(k, [[s * .11, 0, .09], [s * .115, .2, .05], [s * .09, .31, .02], [0, .345, .01]], .012, 'main', 4); for (const s of [1, -1]) pipe(k, [[s * .11, .0, -.12], [s * .115, .2, .05]], .01, 'main', 4) }) }
+/** The casting at the foot of the front plate for the two fixed machine guns beside the driver: a wedge .36 m wide with two round openings that look level to the front, a raised field between them, rivets around it. Here the guns are out, as in every museum picture. In units, on the lower plate, +Z up it. */
+const gunPort = k => {
+  const u = .936; A.prism(k, [[.19, -.02], [.17, .045], [-.1, .135], [-.185, .0], [-.185, -.02]], { w: .6, b: .012 })
+  k.at(0, 0, 0, () => A.prism(k, [[.13, .05], [.1, .075], [-.11, .17], [-.19, .03]], { w: .17, b: .012 }))
+  for (const x of [-.185, .185]) k.at(x, .06, -.06, () => { k.lathe([[.092, -.12], [.097, .1], [.084, .116], [.072, .113]], { n: 14, hi: [2] }); k.lathe([[.074, .112], [0, .1]], { n: 12, m: 'ink' }) }, [-u, 0, 0])
+  k.one(() => { for (const [x, z] of [[.25, .25], [.03, .25], [.37, .02]]) k.at(x, .0, z, () => k.lathe([[.03, 0], [.024, .018], [0, .024]], { n: 6 })) })
+}
 /** The front of the M3: the door before the driver with its flap, the two holes of the fixed machine guns, lamps, patches on the slanted plate. In metres. */
 export function leeFace(k, { lamps = true } = {}) {
   leeFront(k, -.01, .42, () => { k.plate(A.oblong(.53 * M, .4 * M, .07), .045, { b: .015 }); k.at(0, .05, .02, () => visor(k, { w: .36, h: .26 })); k.at(-.3, .05, .33, () => k.rod(.04, .6, { axis: 'x', n: 6 })); k.at(.38, .05, -.28, () => A.brick(k, .1, .1, .12)) })
-  leeFront(k, .6, 1.84, () => { for (const x of [-.17, .17]) { k.loft([{ y: 0, p: A.oblong(.3, .24, .08) }, { y: .09, p: A.oblong(.22, .12, .04).map(([a, b]) => [a, b - .04]) }]); k.at(x, 0, 0, () => 0) } }); k.one(() => { for (const x of [.49, .69]) { leeFront(k, x, 1.84, () => { k.loft([{ y: 0, p: A.oblong(.27, .26, .08) }, { y: .1, p: A.oblong(.2, .12, .05).map(([a, b]) => [a, b - .05]) }]) }); k.at(x, 1.315, 2.155, () => k.lathe([[.026, 0], [0, .002]], { axis: 'z', n: 8, m: 'ink' })) } })
+  leeFront(k, .58, 1.8, () => gunPort(k))
   if (lamps) k.mirror(() => k.at(1.08, 1.2, 2.33, () => leeLamp(k)))
 }
 
@@ -329,6 +336,8 @@ export function m31Boom(k) {
   k.at(0, -.0, 3.95, () => { k.lathe([[.11, -.03], [.11, -.02], [.08, -.01], [.08, .01], [.11, .02], [.11, .03], [0, .03]], { axis: 'x', n: 16, m: 'metal' }); k.lathe([[.025, -.17], [.025, .17]], { axis: 'x', n: 7, m: 'metal' }) })
   // the hook at its clevis
   A.cable(k, [[0, .11, 3.95], [0, .05, 4.05], [0, -.1, 4.06], [0, -.2, 4.05]], { r: .016, step: 2, eyes: false }); k.at(0, -.27, 4.05, () => { brick(k, .07, .14, .06, { m: 'metal' }); k.tube([[0, -.06, 0], [0, -.13, .01], [0, -.2, .05], [0, -.24, 0], [0, -.2, -.06]], .018, { n: 5, m: 'metal', step: 2 }) })
+  // three spare rings for the drive wheels, flat on the two channels from the towers on, their teeth in each other
+  for (const s of [.59, 1.195, 1.8]) k.at(0, .131, s, () => spareRing(k))
   // the towers over the hinge, the roller between them, the screw from the turret, the cables to the gusset
   for (const q of [1, -1]) for (const o of [-.055, .055]) k.at(q * .27 + o, 0, 0, () => A.prism(k, [[-.16, .1], [.19, .1], [.24, .54], [.02, .61], [-.13, .38]], { w: .022, b: 0 })); k.one(() => { for (const q of [1, -1]) { k.at(q * .27, .58, .13, () => brick(k, .15, .02, .22), [-.3, 0, 0]); k.at(q * .27, .3, .205, () => brick(k, .12, .36, .02)) } })
   k.at(0, .42, .05, () => k.lathe([[.06, -.22], [.06, .22]], { axis: 'x', n: 12, m: 'metal' })); k.at(0, .3, .1, () => k.lathe([[.025, -.3], [.025, .3]], { axis: 'x', n: 7, m: 'metal' })); k.at(0, .3, .28, () => { k.lathe([[0, 0], [.13, 0], [.14, .03], [.14, .07], [.11, .1], [0, .11]], { n: 16 }) })
@@ -374,10 +383,28 @@ function m31Rear(k, id) {
   // the round cover on the back wall, the aerial beside the box, the lids of the tanks
   kit(k, [.62, 1.985, -.965], [0, 0, -1], () => k.lathe([[.22, 0], [.22, .1], [.15, .3], [0, .34]], { n: 14, soft: true })); kit(k, [1.2, leeTop(1.2, -1.12), -1.12], [0, 1, 0], () => A.aerial(k, 2.9, { r: .013 }))
 }
+/** The frame for towing low on the nose of the M31, between its two seams: a box of plate that leans out to the front, with a slot in its upper side, the pintle hook on its face and the roller for the winch cable under it. In metres. */
+const towFrame = k => {
+  A.prism(k, [[2.86, .785], [2.93, .77], [3.07, .7], [3.055, .44], [2.98, .415], [2.78, .46]], { w: .5, b: .008 })
+  k.at(0, .7445, 2.985, () => brick(k, .3, .006, .055, { m: 'ink' }), [.47, 0, 0]); k.one(() => { for (const x of [-.2, .2]) k.at(x, .752, 2.97, () => k.lathe([[.018, 0], [.012, .014], [0, .016]], { n: 6 }), [.47, 0, 0]) })
+  // the roller under it, with its nuts outside
+  k.at(0, .425, 2.93, () => { k.lathe([[.035, -.24], [.035, .24]], { axis: 'x', n: 9, m: 'metal' }); for (const s of [1, -1]) k.at(s * .255, 0, 0, () => k.lathe(s > 0 ? [[.032, 0], [.032, .03], [0, .034]] : [[0, -.034], [.032, -.03], [.032, 0]], { axis: 'x', n: 6, m: 'metal' })) })
+  // the hook that turns in its bearing: a thick collar, the lower jaw, the latch over it
+  k.at(0, .575, 3.062, () => {
+    k.lathe([[.085, 0], [.085, .02], [.06, .03], [.055, .055], [0, .055]], { axis: 'z', n: 12, hi: [1] })
+    A.prism(k, [[.05, -.045], [.05, .045], [.1, .05], [.115, .005], [.14, -.01], [.165, .03], [.19, .02], [.19, -.05], [.14, -.085], [.08, -.075]], { m: 'frame', w: .08, b: .006 }); A.prism(k, [[.05, .05], [.05, .08], [.15, .085], [.19, .05], [.185, .015], [.15, .035], [.1, .05]], { m: 'frame', w: .055, b: .005 }); k.at(0, .06, .09, () => k.lathe([[.016, -.06], [.016, .06]], { axis: 'x', n: 7, m: 'metal' }))
+  })
+}
+/** A spare toothed ring of the drive wheel, flat on its back, in metres: 13 pointed teeth, inside as many lugs with a bolt hole. */
+const spareRing = k => {
+  const P = []; for (let i = 0; i < 13; i++) for (const [d, o, q] of [[-.5, .255, .16], [-.33, .26, .165], [-.24, .275, .212], [-.07, .32, .22], [.07, .32, .22], [.24, .275, .212], [.33, .26, .165]]) { const a = (i + d) / 13 * PI * 2; P.push([Math.sin(a), Math.cos(a), o, q]) }
+  k.one(() => { A.begin(k); P.forEach(([x, z, o, q], i) => { const [X, Z, O, Q] = P[(i + 1) % P.length], h = .032, f = (c, e, l, y) => [c * l, y, e * l]; k.quad(f(x, z, q, h), f(x, z, o, h), f(X, Z, O, h), f(X, Z, Q, h), [0, 1, 0]); k.quad(f(x, z, o, h), f(x, z, o, 0), f(X, Z, O, 0), f(X, Z, O, h)); k.quad(f(X, Z, Q, h), f(X, Z, Q, 0), f(x, z, q, 0), f(x, z, q, h)) }) })
+  k.one(() => { for (let i = 0; i < 13; i++) { const a = (i + .5) / 13 * PI * 2; k.at(Math.sin(a) * .183, .0325, Math.cos(a) * .183, () => k.lathe([[.01, 0], [0, .0008]], { n: 5, m: 'ink' })) } })
+}
 /** What the M31 has in front and along its sides: short mudguards, the boxes, three spare wheels on posts, the tow rope with its clips. */
 function m31Front(k) {
   k.mirror(() => { bent(k, [[2.88, 1.06], [2.76, 1.125], [2.5, 1.18], [.95, 1.2]], .8, 1.31, .018, { wide: [[.95, 1.2], [.88, 1.3], [.8, 1.31], [.8, 1.31]] }); k.at(1.3, 1.17, 1.6, () => brick(k, .02, .05, 1.2)); k.at(1.08, 1.195, 2.3, () => leeLamp(k)) })
-  leeFace(k, { lamps: false })
+  leeFace(k, { lamps: false }); towFrame(k)
   // the box on the slope, open at its front edge, and the one on the roof
   leeFront(k, .03, 1.27, () => { k.plate(rect(.8 * M, .46 * M, .02), .2 * M, { b: .012 }); k.at(0, .2 * M - .01, 0, () => k.plate(rect(.82 * M, .48 * M, .02), .045, { b: .012 })); for (const x of [-.4, .4]) k.at(x, .2 * M - .08, -.46 * M / 2 - .02, () => A.brick(k, .09, .18, .05)) })
   k.at(.17, T, 1.03, () => { k.plate(rect(.68, .46, .01), .17, { b: .006 }); k.at(0, .165, 0, () => k.plate(rect(.7, .48, .01), .025, { b: .008 })) }, [0, -.14, 0])

@@ -4,6 +4,7 @@ import { both, rect } from '../../shape.js'
 import { cross, dot, fin, sub } from '../../forms.js'
 import { begin, coat, patches } from './armour.js'
 import { along, daub } from './de-guns-3.js'
+import { lean } from './de-trucks.js'
 import { M, beam, bent, bow, box, brick, gunTube, handWheel, painted, panel, pipe, plain, put, real, ringed, rivets } from './rolling.js'
 
 export const models = {}
@@ -22,15 +23,27 @@ export function flakJack(k, h = .42, { r = .17, sleeve = .062, turn = 0, crank =
 const flakWheel = (k, r = .16) => { k.lathe([[r - .014, 0], [r, -.014], [r + .014, 0], [r, .014], [r - .014, 0]], { m: 'frame', n: 24 }); k.one(() => { for (let i = 0; i < 5; i++) k.at(0, 0, 0, () => k.at(0, 0, r / 2, () => brick(k, .024, .014, r, { m: 'frame' })), [0, i / 5 * PI * 2, 0]) }); k.lathe([[0, -.02], [.034, -.02], [.034, .016], [.02, .026], [0, .026]], { m: 'metal', n: 12 }); k.at(0, .01, r, () => k.lathe([[.012, 0], [.018, .02], [.018, .075], [0, .085]], { m: 'trim', n: 8 })) }
 /** A pressed steel seat on a post, its foot at y = 0, looking to +Z: h high, a round dish with a bent back rest. */
 export function flakSeat(k, h = .42, { back = true, m = 'frame' } = {}) {
-  k.lathe([[.022, 0], [.022, h - .02], [.05, h]], { m: 'main', n: 10 }); k.at(0, h, 0, () => { k.lathe([[0, -.012], [.12, 0], [.17, .02], [.185, .042], [.17, .046], [.12, .024], [0, .012]], { m, n: 20, hi: [3] }); if (back) { pipe(k, [[0, .01, -.12], [0, .02, -.21], [0, .16, -.24]], .016, 'main'); k.at(0, .2, -.235, () => bent(k, [[-.02, .06], [.0, .0], [-.01, -.06]].map(([z, y]) => [z, y]), -.13, .13, .014, { m })) } })
+  k.lathe([[.022, 0], [.022, h - .02], [.05, h]], { m: 'main', n: 10 }); k.at(0, h, 0, () => { k.lathe([[0, -.012], [.12, 0], [.17, .02], [.185, .042], [.17, .046], [.12, .024], [0, .012]], { m, n: 16, hi: [3] }); if (back) { pipe(k, [[0, .01, -.12], [0, .02, -.21], [0, .16, -.24]], .016, 'main'); k.at(0, .2, -.235, () => bent(k, [[-.02, .06], [.0, .0], [-.01, -.06]].map(([z, y]) => [z, y]), -.13, .13, .014, { m })) } })
 }
-/** The 2 cm Flak 38 along +Z, its middle at the pivot: 2.25 m long, with a cone at the muzzle. side: where its flat box of rounds sticks out (1 = left, 0: none). Returns the place of the muzzle. */
-export function flak38Gun(k, side = 1, { m = 'frame' } = {}) {
-  const b = (x, y, z, w, h, l, q = m) => k.at(x, y, z, () => box(k, w, h, l, { m: q, b: .01 }))
+const quadOf = (k, a, b, c, d, n, ink) => (dot(cross(sub(c, a), sub(d, b)), n) < 0 ? k.quad(d, c, b, a, n, ink) : k.quad(a, b, c, d, n, ink))
+/** The magazine of 20 rounds of the 2 cm Flak 30 and 38, in metres: it comes out along +X from its mouth at 0 and bends forward to +Z like a flat banana, l long, w from front to back (a round is .2 m long), t thick, eight pressed ribs along each face, a row of small holes between them, a plate at its end. n: how many pieces the bend has. */
+export function flakMagazine(k, { l = .285, w = .215, t = .056, n = 5, m = 'frame' } = {}) {
+  const R = .85, h = t / 2, at = (s, v, y) => { const a = s / R; return [Math.sin(a) * (R - v), y, R - Math.cos(a) * (R - v)] }, way = s => [-Math.sin(s / R), 0, Math.cos(s / R)], S = Array.from({ length: n + 1 }, (_, i) => i / n * l), A = Array.from({ length: n + 1 }, (_, i) => .03 + i / n * (l - .058))
+  k.one(() => {
+    begin(k, m); quadOf(k, at(0, -w / 2, -h), at(0, w / 2, -h), at(0, w / 2, h), at(0, -w / 2, h), [-1, 0, 0])
+    for (let i = 0; i < n; i++) { const [a, b] = [S[i], S[i + 1]], f = way((a + b) / 2); for (const s of [1, -1]) { quadOf(k, at(a, -w / 2, s * h), at(a, w / 2, s * h), at(b, w / 2, s * h), at(b, -w / 2, s * h), [0, s, 0]); quadOf(k, at(a, s * w / 2, -h), at(a, s * w / 2, h), at(b, s * w / 2, h), at(b, s * w / 2, -h), f.map(x => x * s)) } }
+    for (const s of [1, -1]) for (let j = 0; j < 8; j++) { const v = (j - 3.5) * w * .112, q = .0065, y = s * (h + .005), up = [0, s, 0]; for (let i = 0; i < n; i++) { const [a, b] = [A[i], A[i + 1]], f = way((a + b) / 2); for (const e of [1, -1]) quadOf(k, at(a, v + e * q, s * h), at(b, v + e * q, s * h), at(b, v, y), at(a, v, y), [f[0] * e * .9, s * .44, f[2] * e * .9], up) } }
+    begin(k, 'ink'); for (const s of [1, -1]) for (let i = 0; i < 4; i++) { const c = l * (.24 + i * .17), y = s * (h + .002); quadOf(k, at(c - .006, -.005, y), at(c - .006, .005, y), at(c + .006, .005, y), at(c + .006, -.005, y), [0, s, 0]) }
+  })
+  const e = at(l, 0, 0); k.at(e[0], 0, e[2], () => brick(k, .018, t + .012, w + .012, { m }), [0, -l / R, 0])
+}
+/** The 2 cm Flak 38 along +Z, its middle at the pivot: 2.25 m long, with a cone at the muzzle. side: where its magazine sticks out (1 = left, 0: none). fine: false draws it with fewer faces, for a mount of four. mag: where the magazine sits along the gun; on a mount with a ring at each side it must pass through the ring. Returns the place of the muzzle. */
+export function flak38Gun(k, side = 1, { m = 'frame', fine = true, mag = fine ? -.045 : -.14 } = {}) {
+  const b = (x, y, z, w, h, l, q = m) => k.at(x, y, z, () => box(k, w, h, l, { m: q, b: fine ? .01 : 0 }))
   b(0, 0, -.22, .1, .12, .62); b(0, -.075, -.18, .07, .05, .44); b(0, .066, -.3, .06, .03, .3); b(0, .005, -.58, .07, .085, .14); b(side * .062, .02, -.02, .03, .07, .16, 'metal')
   k.moving('recoil', [0, 0, 0], () => lz(k, [[0, .06], [.056, .06], [.056, .34], [.046, .36], [.046, .62], [.052, .63], [.052, .72], [.034, .74], [.03, .96], [.025, 1.38], [.034, 1.385], [.034, 1.44], [.03, 1.45], [.052, 1.66], [.038, 1.66], [.028, 1.6], [0, 1.6]], { m, n: 12, hi: [11, 13] }))
   k.one(() => { for (const z of [1.49, 1.54]) for (const a of [0, 1.57, 3.14, -1.57]) k.at(0, 0, z, () => k.at(0, .033 + (z - 1.45) * .1, 0, () => brick(k, .014, .006, .024, { m: 'ink' })), [0, 0, a]) })
-  if (side) k.at(side * .07, 0, -.14, () => { k.at(side * .115, .01, 0, () => { box(k, .25, .062, .13, { m, b: .012 }); for (const z of [-.03, .03]) k.at(0, .033, z, () => brick(k, .2, .008, .016, { m: 'metal' })) }, [0, 0, side * -.1]); k.at(side * .24, -.002, 0, () => box(k, .03, .072, .14, { m: 'metal', b: .008 })) })
+  if (side) k.at(side * .045, 0, mag, () => k.at(0, 0, 0, () => flakMagazine(k, { n: fine ? 5 : 3, m }), [0, 0, side * -.06], [side, 1, 1]))
   return [0, 0, 1.66]
 }
 /** The turning mount of the Flakvierling 38: y = 0 under its turntable; the guns (quadGuns) hang on the pivot at y = QUAD. shields: its two big bent plates. up: how far the guns point up, for the rod of the sight. Good for the Sd.Kfz. 7/1 and the Wirbelwind too. */
@@ -44,7 +57,7 @@ export function quadMount(k, { shields = true, seats = true, up = 0 } = {}) {
     // in front: a chest, the hump of the balancing gear with its round spring case, and a bent guard rail around them
     k.at(0, .56, .6, () => { box(k, .5, .22, .34, { b: .015 }); for (const y of [.05, -.06]) k.at(0, y, .172, () => brick(k, .44, .012, .008)) }); fin(k, [[.42, .66], [.78, .66], [.8, .86], [.77, .98], [.69, 1.07], [.58, 1.09], [.48, 1.05], [.42, .95]], .2)
     k.at(.09, .88, .62, () => { lx(k, [[.145, 0], [.15, .02], [.15, .1], [.135, .118], [.05, .122], [.045, .14], [0, .14]], { n: 24, hi: [2] }); k.one(() => { for (let i = 0; i < 8; i++) k.at(.122, 0, 0, () => k.at(0, .09, 0, () => brick(k, .008, .085, .009, { m: 'ink' })), [i / 8 * PI * 2, 0, 0]) }) }); k.at(-.1, .84, .62, () => lx(k, [[0, -.05], [.09, -.05], [.1, -.035], [.1, 0]], { n: 20, hi: [1] }))
-    k.mirror(() => { pipe(k, [[.3, .47, .3], [.3, .55, .52], [.29, .8, .78], [.265, .98, .9], [.2, 1.0, .92]], .022, 'main', 8); pipe(k, [[.235, .5, .79], [.24, .72, .86], [.24, .97, .91]], .02, 'main', 8) }); k.at(0, .99, .915, () => box(k, .5, .06, .035, { b: .01 }))
+    k.mirror(() => { pipe(k, [[.3, .47, .3], [.3, .55, .52], [.29, .8, .78], [.265, .98, .9], [.2, 1.0, .92]], .022, 'main', 6); pipe(k, [[.235, .5, .79], [.24, .72, .86], [.24, .97, .91]], .02, 'main', 6) }); k.at(0, .99, .915, () => box(k, .5, .06, .035, { b: .01 }))
     // at both sides: a rack for six magazines, slatted foot boards behind it
     k.mirror(() => {
       k.at(.54, 0, -.185, () => { k.at(0, .42, 0, () => box(k, .34, .035, .5, { b: .008 })); k.at(-.16, .5, 0, () => box(k, .02, .16, .5, { b: .005 })); for (let i = 0; i < 7; i++) k.at(0, .52, -.225 + i * .075, () => panel(k, [[-.16, .09, 0], [.05, .09, 0], [.17, -.02, 0], [.17, -.09, 0], [-.16, -.09, 0]], { out: [0, 0, 1], th: .014 })); k.one(() => { for (const i of [0, 1, 2, 4, 5]) k.at(-.03, .53, -.188 + i * .075, () => brick(k, .2, .2, .042, { m: 'frame' })) }); k.at(-.02, .43, .27, () => k.lathe([[.03, 0], [.03, .22], [0, .22]], { m: 'main', n: 10 })) })
@@ -52,10 +65,10 @@ export function quadMount(k, { shields = true, seats = true, up = 0 } = {}) {
     })
     // behind: the gunner's seat on its two arms, the hand wheels, the pedals
     if (seats) { for (const s of [1, -1]) beam(k, [s * .16, .72, -.3], [s * .1, .76, -1.1], .05, .07); k.at(0, .76, -1.0, () => box(k, .26, .05, .16, { b: .01 })); k.at(0, .75, -1.12, () => flakSeat(k, .13)); k.mirror(() => { put(k, [.13, .52, -.62], [0, .6, -1], () => box(k, .1, .02, .16, { m: 'frame', b: .005 })); beam(k, [.13, .46, -.45], [.13, .5, -.62], .03, .03) }) }
-    k.mirror(s => { k.at(.24, s > 0 ? .98 : .9, -.5, () => box(k, .14, .16, .22, { b: .02 })); const y = s > 0 ? 1.03 : .92; pipe(k, [[.26, y, -.56], [.33, y + .01, -.68]], .022, 'metal', 8); put(k, [.34, y + .01, -.7], [.5, .2, -1], () => flakWheel(k, .16)) }); pipe(k, [[-.24, .9, -.56], [0, .88, -.6], [.24, .98, -.56]], .02)
+    k.mirror(s => { k.at(.24, s > 0 ? .98 : .9, -.5, () => box(k, .14, .16, .22, { b: .02 })); const y = s > 0 ? 1.03 : .92; pipe(k, [[.26, y, -.56], [.33, y + .01, -.68]], .022, 'metal', 6); put(k, [.34, y + .01, -.7], [.5, .2, -1], () => flakWheel(k, .16)) }); pipe(k, [[-.24, .9, -.56], [0, .88, -.6], [.24, .98, -.56]], .02)
     // the sight: a curved box arm that reaches back over the gunner's head, a head with a lever, and the rod that tilts it with the guns
     fin(k, [[-.12, 1.3], [-.1, 1.54], [-.4, 1.66], [-.78, 1.74], [-.93, 1.73], [-.97, 1.67], [-.93, 1.6], [-.72, 1.55], [-.42, 1.42], [-.3, 1.26]], .15); k.mirror(() => k.one(() => { for (let i = 0; i < 4; i++) k.at(.078, 1.47 + i * .024, -.33 - i * .07, () => brick(k, .012, .13, .022)) })); k.mirror(() => { put(k, [.074, 1.63, -.68], [1, 0, 0], () => { box(k, .2, .03, .13, { b: .008 }); k.at(0, .015, 0, () => box(k, .12, .014, .07, { b: .004 })) }, [0, 1, -.22]) }); k.at(-.1, 1.67, -.9, () => lx(k, [[0, 0], [.055, 0], [.065, .012], [.065, .188], [.055, .2], [0, .2]], { n: 16, hi: [1, 3] }))
-    k.at(0, 0, 0, () => fin(k, [[-.72, 1.7], [-.84, 1.7], [-.8, 1.85], [-.78, 2.0], [-.72, 2.02], [-.68, 1.98], [-.7, 1.84]], .05, { b: .01 })); k.at(-.06, 1.97, -.73, () => lx(k, [[0, 0], [.04, 0], [.04, .19], [0, .19]], { m: 'metal', n: 12 })); const c = Math.cos(up), e = Math.sin(up); pipe(k, [[.11, 1.97, -.73], [.33, Y + .5 * c + .56 * e, .56 * c - .5 * e]], .021, 'main', 8)
+    k.at(0, 0, 0, () => fin(k, [[-.72, 1.7], [-.84, 1.7], [-.8, 1.85], [-.78, 2.0], [-.72, 2.02], [-.68, 1.98], [-.7, 1.84]], .05, { b: .01 })); k.at(-.06, 1.97, -.73, () => lx(k, [[0, 0], [.04, 0], [.04, .19], [0, .19]], { m: 'metal', n: 12 })); const c = Math.cos(up), e = Math.sin(up); pipe(k, [[.11, 1.97, -.73], [.33, Y + .5 * c + .56 * e, .56 * c - .5 * e]], .021, 'main', 6)
     if (shields) for (const [a, b] of [[.09, .26], [-.27, -.08]]) { panel(k, [[a, 1.5, -.14], [b, 1.5, -.14], [b, 2.08, -.26], [a, 2.08, -.26]], { out: [0, .2, 1], th: .012, hi: [2] }); beam(k, [a > 0 ? a + .02 : b - .02, 1.58, -.18], [0, 1.52, -.24], .03, .04) }; k.at(.13, 1.79, -.72, () => { box(k, .13, .14, .2, { m: 'frame', b: .015 }); k.at(0, .01, .1, () => lz(k, [[.045, 0], [.05, .05], [0, .052]], { m: 'glass', n: 14 })); k.at(-.0, .02, -.17, () => lz(k, [[0, 0], [.03, 0], [.03, .08]], { m: 'frame', n: 10 })) })
     if (shields) k.mirror(() => {
       // each plate stands aslant beside the guns; its upper half leans back from a fold
@@ -69,16 +82,16 @@ export function quadMount(k, { shields = true, seats = true, up = 0 } = {}) {
 }
 /** Its four guns with the drum between them, around the pivot, pointing along +Z: the big round side plates, two curved bands with a collar for each barrel. Returns the four muzzles. */
 export function quadGuns(k) {
-  lx(k, [[0, -.21], [.45, -.21], [.47, -.2], [.47, .2], [.45, .21], [0, .21]], { n: 36 }); for (const x of [-.09, .07]) lx(k, [[.47, x], [.482, x + .003], [.482, x + .017], [.47, x + .02]], { n: 36 })
+  lx(k, [[.45, -.21], [.47, -.2], [.47, .2], [.45, .21]], { n: 32 }); for (const x of [-.09, .07]) lx(k, [[.47, x], [.482, x + .003], [.482, x + .017], [.47, x + .02]], { n: 32 })
   k.at(0, .41, .27, () => box(k, .42, .03, .03), [PI / 4, 0, 0]); k.at(0, 0, .5, () => k.rod(.02, .52, { axis: 'x', n: 8 }), [0, 0, 0])
   const at = []
   k.mirror(s => {
-    k.at(.21, 0, 0, () => { lx(k, [[.545, 0], [.56, .008], [.56, .024], [.545, .032], [.1, .032]], { n: 40, hi: [2] }); lx(k, [[.545, 0], [.0, 0]].reverse(), { n: 30 }); k.one(() => { for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; k.at(.032, Math.cos(a) * .5, Math.sin(a) * .5, () => lx(k, [[.016, 0], [0, .012]], { n: 5 })) } }) })
+    k.at(.21, 0, 0, () => { lx(k, [[.545, 0], [.56, .008], [.56, .024], [.545, .032], [.1, .032]], { n: 36, hi: [2] }); lx(k, [[.44, 0], [.545, 0]], { n: 30 }); k.one(() => { for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; k.at(.032, Math.cos(a) * .5, Math.sin(a) * .5, () => lx(k, [[.016, 0], [0, .012]], { n: 5 })) } }) })
     // the band in front, wide where the guns come through
     const L = bow([0, 0], .66, 2.3, .45, 12), W = L.map((_, i) => { const t = Math.abs(i / 12 - .5) * 2; return [.245, .47 - .1 * t ** 4] }); bent(k, L, .245, .47, .02, { wide: W, soft: true }); for (const a of [2.2, 1.57, .6]) beam(k, [.25, Math.cos(a) * .55, Math.sin(a) * .55], [.25, Math.cos(a) * .65, Math.sin(a) * .65], .03, .05)
     k.one(() => { for (const a of [2.12, 1.85, 1.57, 1.29, .98, .68]) for (const x of [.27, .435]) put(k, [x, Math.cos(a) * .66, Math.sin(a) * .66], [0, Math.cos(a), Math.sin(a)], () => k.lathe([[.012, 0], [0, .01]], { n: 5 })) })
     for (const y of [.18, -.18]) {
-      k.at(.36, y, 0, () => { at.push([s * .36, y, 1.71]); k.at(0, 0, .05, () => plain(k, () => flak38Gun(k, 1))); k.at(0, 0, .58, () => lz(k, [[.075, 0], [.082, .02], [.082, .1], [.07, .12], [.056, .12]], { n: 18, hi: [2] })) })
+      k.at(.36, y, 0, () => { at.push([s * .36, y, 1.71]); k.at(0, 0, .05, () => plain(k, () => lean(k, () => flak38Gun(k, 1, { fine: false })))); k.at(0, 0, .58, () => lz(k, [[.075, 0], [.082, .02], [.082, .1], [.07, .12], [.056, .12]], { n: 18, hi: [2] })) })
       for (const z of [-.32, .12]) k.at(.27, y, z, () => box(k, .1, .09, .1, { b: .012 })) // what holds it to the round plate
       k.at(.36, y + (y > 0 ? .13 : -.13), -.42, () => { lz(k, [[0, 0], [.022, 0], [.026, .02], [.026, .5], [.034, .51], [.034, .72], [0, .73]], { n: 12 }); lz(k, [[.03, .16], [.033, .18], [.033, .34], [.03, .36]], { m: 'metal', n: 10 }) }) // its recoil spring in a tube
       beam(k, [.43, y + .05, .16], [.47, y + .1, .12], .02, .03, { m: 'trim' })
@@ -339,7 +352,7 @@ export function flak38Field(k, { magazine = true, camo = false } = {}) {
     lz(k, [[.03, .27], [.052, .28], [.052, .415], [.047, .42], [.047, .495], [.041, .505], [.041, .672], [.036, .68]], { n: 22, hi: [2, 4, 6] }); if (camo) daub(k, along([[.28, .052], [.415, .052], [.42, .047], [.495, .047], [.505, .041], [.68, .041]]), [[.56, .5, .1, .06], [.39, 2.4, .1, .07], [.4, -1.2, .09, .06]], { m: G, id: k.piece }); k.at(0, .04, .6, () => k.lathe([[.01, 0], [.01, .012], [0, .014]], { n: 8 }))
     lz(k, [[.036, .678], [.036, .694], [.026, .7], [.024, 1.0], [.022, 1.4], [.028, 1.405], [.028, 1.45], [.0255, 1.456], [.042, 1.66], [.033, 1.66], [.02, 1.52], [0, 1.52]], { m: 'frame', n: 18, hi: [0, 8] }); k.one(() => { for (const a of [0, 1.57, 3.14, -1.57]) k.at(0, 0, 1.495, () => k.at(0, .031, 0, () => brick(k, .012, .006, .05, { m: 'ink' })), [-.075, 0, a]) })
   }))
-  if (magazine) k.at(.07, .0, -.03, () => { k.at(.14, 0, 0, () => { box(k, .28, .056, .205, { m: 'frame', b: .01 }); for (const z of [-.06, .0, .06]) k.at(0, .029, z, () => brick(k, .24, .006, .016, { m: 'metal' })); k.at(.14, 0, 0, () => box(k, .014, .064, .214, { m: 'metal', b: .004 })) }, [0, 0, -.06]) })
+  if (magazine) k.at(.07, .0, -.03, () => flakMagazine(k), [0, 0, -.06])
   return [0, 0, 1.66]
 }
 
@@ -447,7 +460,7 @@ export function flak30Field(k, { magazine = true, strap = true, camo = false } =
   k.one(() => { for (let i = 0; i < 46; i++) { const a = PI / 2 + .51 + i * 1.78 / 45; k.at(0, 0, 0, () => k.at(0, r + .003, 0, () => brick(k, .034, .018, .008, { m: 'metal' })), [a, 0, 0]) } })
   // the rest for the road is folded to the front: a broad flat arm with a pipe across its end
   if (strap) { k.at(0, -.16, .285, () => across(k, .016, .15, { m: 'metal', n: 8 })); const P = [[.28, -.16], [.33, -.175], [.45, -.2], [.55, -.212], [.68, -.243], [.755, -.262]], w = [.056, .056, .055, .045, .026, .022]; bent(k, P.slice().reverse(), -.05, .05, .012, { m: R, wide: w.slice().reverse().map(v => [-v, v]) }); k.mirror(() => panel(k, [...P.map(([z, y], i) => [w[i], y, z]), ...P.map(([z, y], i) => [w[i], y - .034 * (i < 5 ? 1 : .5), z]).reverse()], { out: [1, 0, 0], th: .01, m: R })); k.at(0, -.266, .765, () => { across(k, .02, .1, { m: R, n: 14 }); across(k, .0135, .104, { m: 'ink', n: 10 }) }) }
-  if (magazine) k.at(.05, .03, .205, () => { k.at(.15, 0, 0, () => { box(k, .29, .056, .205, { m: 'frame', b: .01 }); for (const z of [-.06, .0, .06]) k.at(0, .029, z, () => brick(k, .25, .006, .016, { m: 'metal' })); k.at(.145, 0, 0, () => box(k, .014, .064, .214, { m: 'metal', b: .004 })) }, [0, 0, -.05]) })
+  if (magazine) k.at(.05, .03, .205, () => flakMagazine(k), [0, 0, -.05])
   return [0, .029, 1.66]
 }
 

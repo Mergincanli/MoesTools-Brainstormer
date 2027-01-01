@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { lerp, sub, unit } from '../../forms.js'
 import { onPlate, visor } from './de-leichter-spaehwagen.js'
 import { mark } from './marks.js'
-import { aerial, coat, gear, oblong, patches, tool } from './armour.js'
+import { aerial, begin, coat, gear, oblong, patches, tool } from './armour.js'
 import { M, beam, box, brick, kit, mg34, painted, panel, pipe, put, real, roll, seam, tire } from './rolling.js'
 import { plate231, sign231 } from './de-sdkfz-231.js'
 
@@ -34,9 +34,15 @@ const roller = holes => (k, r) => {
   const e = v => v * M; lx(k, [[r * .3, e(-.07)], [r, e(-.066)], [r, e(-.03)], [r * .5, e(-.026)]], { m: 'rubber', n: 14 }); lx(k, [[r * .5, e(.026)], [r, e(.03)], [r, e(.064)], [r * .94, e(.072)], [r * .72, e(.072)]], { m: 'rubber', n: 16 })
   lx(k, [[r * .76, e(.07)], [r * .7, e(.074)], [r * .62, e(.05)], [r * .3, e(.05)], [r * .24, e(.072)], [0, e(.074)]], { n: 16 }); if (holes) k.one(() => ring(6, a => k.at(.0505 * M, Math.cos(a) * r * .46, Math.sin(a) * r * .46, () => lx(k, [[r * .085, 0], [0, .001 * M]], { n: 6, m: 'ink' }))))
 }
+/** The fine tread of its road tyres: narrow grooves that run across in a zigzag, and twice as many short cuts all along both shoulders. */
+function tread254(k, r, h) {
+  const on = (x, q, a) => [h * x, Math.cos(a) * q, Math.sin(a) * q], N = 36, step = PI * 2 / N, e = .0065 / r, X = [-.64, -.32, 0, .32, .64]; begin(k, 'ink')
+  for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { const a = (i + (j % 2 ? .28 : -.28)) * step, b = (i + (j % 2 ? -.28 : .28)) * step, m = (a + b) / 2; k.quad(on(X[j], r * 1.004, a - e), on(X[j], r * 1.004, a + e), on(X[j + 1], r * 1.004, b + e), on(X[j + 1], r * 1.004, b - e), [0, Math.cos(m), Math.sin(m)]) }
+  for (const s of [1, -1]) for (let i = 0; i < N * 2; i++) { const a = (i / 2 - .28) * step, c = e * 1.15; for (const [x0, q0, x1, q1, n] of [[.66, 1.0, .875, .962, .35], [.875, .962, .985, .885, .8]]) k.quad(on(s * x0, r * q0, a - c), on(s * x0, r * q0, a + c), on(s * x1, r * q1, a + c), on(s * x1, r * q1, a - c), [s * n, Math.cos(a), Math.sin(a)]) }
+}
 /** The wheel for the road: a deep dish with a large domed hub and one six-sided nut. */
 export function wheel254(k, r, w) {
-  const h = w / 2, q = r * .585; tire(k, r, w, { tread: 'bar', rim: .58, n: 26 })
+  const h = w / 2, q = r * .585; tire(k, r, w, { tread: 'none', rim: .58 }); k.one(() => tread254(k, r, h))
   lx(k, [[q * .99, h * .55], [q * 1.05, h * .82], [q * 1.0, h * .9], [q * .92, h * .72], [q * .87, h * .1], [q * .72, h * .0], [q * .68, h * .05], [q * .63, h * .42], [q * .5, h * .72], [q * .32, h * .88], [0, h * .92]], { m: 'main', n: 22, hi: [1] }); k.at(h * .9, 0, 0, () => lx(k, [[.036, 0], [.034, .022], [.02, .026], [0, .026]], { n: 6 }))
   k.at(h * .02, q * .55, q * .56, () => lx(k, [[.02, 0], [0, .002]], { n: 8, m: 'ink' })); lx(k, [[0, -h * .5], [q, -h * .7]], { m: 'frame', n: 10 })
 }
@@ -147,7 +153,7 @@ models['de-sdkfz-254-observation'] = {
   build(rig, u) {
     const army = u.army ?? 'de', dak = army === 'dak', camo = dak ? [patches({ size: .9, cover: .26, seed: 8, long: 1.2 })] : []; gear254(rig)
     rig.add('body', null, k => coat(k, { camo }, () => real(k, () => {
-      const ids = hull254(k); fittings254(k, ids); sides254(k, ids); frame254(k); const cross = (p, n, r, id, up) => kit(k, p, n, () => painted(k, id, () => k.at(0, 0, 0, () => mark(k, army, r * M), [0, 0, 0], [1, .2, 1])), up)
+      const ids = hull254(k); fittings254(k, ids, { no: dak ? '616663' : '616658' }); sides254(k, ids); frame254(k); const cross = (p, n, r, id, up) => kit(k, p, n, () => painted(k, id, () => k.at(0, 0, 0, () => mark(k, army, r * M), [0, 0, 0], [1, .2, 1])), up)
       if (dak) { cross(across(ids.apron, 0, 1.28), ids.apron.n, .15, ids.apron.id, [0, 1, 0]); k.at(0, 1.515, 1.925, () => { for (let i = 0; i < 13; i++) k.at((i - 6) * .0705, 0, 0, () => k.at(0, 0, 0, () => link254(k, .2 * M, .0705 * M), [PI, PI / 2, 0], 1 / M)) }) }
       else { k.mirror(s => { const V = left(ids.low[s > 0 ? 0 : 1]); cross(onPlate(V, 1.47, -.72, .003), V.n, .17, V.id, [0, 1, 0]) }); cross(across(ids.back, .05, 1.47, .018), ids.back.n, .15, undefined, [0, 1, 0]) }
     })))

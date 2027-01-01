@@ -101,11 +101,11 @@ function necked(W, V, all, { at, up, front }) {
   const F = all.filter(f => f.every(i => { const [x, y, z] = V[i]; return y > -.5 && !(y < 1 && z < 2 && Math.hypot(x, (z + 3.6) * 1.05) > 8.2) })), next = new Map(), twin = new Set(F.flatMap(([a, b, c]) => [`${b} ${a}`, `${c} ${b}`, `${a} ${c}`]))
   for (const [a, b, c] of F) for (const [p, q] of [[a, b], [b, c], [c, a]]) if (!twin.has(`${p} ${q}`)) next.set(p, q)
   const side = cross(up, front)
-  // the nape stays inside the collar, also when he bows his back: there the neck is no wider than this, at the height y over its root
-  const slim = v => { const e = sub(v, at), y = dot(e, up), z = dot(e, front), x = dot(e, side), far = Math.hypot(x, z), to = y < 7.5 ? 5.8 : 5.8 + (y - 7.5) * 1.5; if (far <= to || z > 0) return v; const t = Math.min(1, -z / 2.5), f = (to / far - 1) * t * t * (3 - 2 * t); return v.map((q, o) => q + (side[o] * x + front[o] * z) * f) }
+  // the nape stays inside the collar, also when he bows his back: there the neck is no wider than this, at the height y over its root. w: how much of it: skull, face and brow keep their form in every posture
+  const slim = (v, w = 1) => { const e = sub(v, at), y = dot(e, up), z = dot(e, front), x = dot(e, side), far = Math.hypot(x, z), to = y < 7.5 ? 5.8 : 5.8 + (y - 7.5) * 1.5; if (far <= to || z > 0 || !w) return v; const t = Math.min(1, -z / 2.5), f = (to / far - 1) * t * t * (3 - 2 * t) * w; return v.map((q, o) => q + (side[o] * x + front[o] * z) * f) }
   const ring = []; let i = next.keys().next().value; for (const from = i; i !== undefined && ring.length < 60;) { ring.push(i); i = next.get(i); if (i === from) break }
-  const n = ring.length, steps = 4, mid = [0, 0, -3.8]
-  W = W.map(slim); const P = W.slice()
+  const n = ring.length, steps = 3, mid = [0, 0, -3.8]
+  W = W.map(v => slim(v, soft(9, 5, v[1]) * (1 - soft(-1, 2, v[2]) * soft(0, 3, v[1])))); const P = W.slice()
   // each place on the edge goes down to its place on the root, first straight down, at last along the trunk
   const down = ring.map(j => { const p = W[j], a = Math.atan2(p[0] - mid[0], p[2] - mid[2]), s = Math.sin(a), c = Math.cos(a), q = at.map((x, o) => x + side[o] * s * 6.7 + front[o] * c * (c > 0 ? 5.3 : 5.6)); return { p, q, l: Math.hypot(...sub(p, q)), a } })
   const rows = [ring]

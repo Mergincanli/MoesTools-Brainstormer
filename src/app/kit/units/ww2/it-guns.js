@@ -26,7 +26,7 @@ const nut = (k, x, a, R, r, m = 'metal') => k.at(x, Math.cos(a) * R, Math.sin(a)
 /**
  * The cast wheel of the Italian guns that lorries tow, on a hard tyre: n fat round spokes that grow into the rim and the hub, windows with round corners between them, a hub disc with as many nuts and ribs, small rivets round the rim.
  */
-export function castWheel(k, r, w, { n = 10, rim = .81, tread = 'wave', fine = true } = {}) {
+export function castWheel(k, r, w, { n = 10, rim = .81, tread = 'wave', fine = true, gap = 1 } = {}) {
   const h = w / 2, q = r * rim, half = PI / n, N = fine ? 40 : 26
   // the tyre: flat, with a side that leans in, and wavy grooves from both shoulders
   lx(k, [[q, -h * .84], [q * 1.05, -h * .96], [r * .95, -h], [r, -h * .84], [r, h * .84], [r * .95, h], [q * 1.05, h * .96], [q, h * .84]], { m: 'rubber', n: N, hi: [3] })
@@ -41,7 +41,7 @@ export function castWheel(k, r, w, { n = 10, rim = .81, tread = 'wave', fine = t
   lx(k, [[q, h * .7], [q * 1.02, h * .84], [q * .985, h * .9], [q * .965, h * .84], [q * .95, h * .5], [q * .9, h * .42]], { n: N, hi: [1] }); lx(k, [[q * .88, -h * .5], [q * .96, -h * .6], [q, -h * .84]], { n: N - 8, m: 'frame' })
   k.one(() => ring(fine ? 40 : 24, a => k.at(h * .6, Math.cos(a) * q * .945, Math.sin(a) * q * .945, () => lx(k, [[.0065, 0], [0, .006]], { n: 4 }))))
   // the spokes, as one casting with real windows
-  const T = [[.47, 0, 1], [.565, 0, 1], [.572, .055, .8], [.59, .1, .6], [.62, .135, .42], [.7, .165, .34], [.8, .17, .34], [.84, .15, .4], [.868, .1, .6], [.88, 0, .75], [.905, 0, .7]].filter((_, i) => fine || ![0, 3, 8].includes(i)), top = t => h * (t < .6 ? .62 : lerp(.62, .5, (t - .6) / .3))
+  const T = [[.47, 0, 1], [.565, 0, 1], [.572, .055, .8], [.59, .1, .6], [.62, .135, .42], [.7, .165, .34], [.8, .17, .34], [.84, .15, .4], [.868, .1, .6], [.88, 0, .75], [.905, 0, .7]].map(([t, g, e]) => [t, g * gap, e]).filter((_, i) => fine || ![0, 3, 8].includes(i)), top = t => h * (t < .6 ? .62 : lerp(.62, .5, (t - .6) / .3))
   k.one(() => { for (let i = 0; i < n; i++) {
     const c = (i + .5) * half * 2, U = fine ? [0, .16, .4, .7, 1, 1.3, 1.6, 1.84, 2] : [0, .3, .8, 1.2, 1.7, 2], G = T.map(([t, g, e]) => U.map(u => { const v = Math.min(u, 2 - u), a = c + Math.sign(u - 1) * (1 - v) * (half - g), x = top(t) * lerp(e, 1, Math.sin(v * PI / 2) ** .8); return [x, Math.cos(a) * q * t, Math.sin(a) * q * t] }))
     skin(k, G, [1, 0, 0]); k.one(() => { k.loft([{ y: 0, p: [[0, 0]] }], { m: 'main', top: false, low: false }); for (const j of [0, U.length - 1]) for (let t = 1; t + 2 < T.length; t++) { const a = G[t][j], b = G[t + 1][j], o = [0, Math.cos(c), Math.sin(c)], m = add(a, b), d = unit(sub(m, o.map(x => x * dot(m, o)))); face(k, a, b, [-h * .3, b[1], b[2]], [-h * .3, a[1], a[2]], [0, d[1], d[2]]) } })
@@ -195,7 +195,7 @@ models['it-gun-105-28'] = {
   family: 'it-gun-105-28', real: true, paint: VERDE, paints: { dak: SABBIA },
   build(rig) {
     const up = .26, [ty, tz] = T105, end = 2.36 - tz
-    roll(rig, [[.98, 0, .665, .22]], castWheel, { steer: 99 })
+    roll(rig, [[.98, 0, .665, .3]], (k, r, w) => castWheel(k, r, w, { rim: .845, gap: 1.13 }), { steer: 99 })
     rig.add('body', null, k => real(k, () => trail105(k))); const tur = rig.node(null, [0, 0, 0]); rig.add('turret', tur, k => real(k, () => { cheeks105(k); shield105(k) }))
     const g = rig.add('main', tur, k => real(k, () => k.at(0, ty, tz, () => k.at(0, -ty, -tz, () => { cradle105(k); k.moving('recoil', [0, 0, 0], () => tube105(k)) }), [-up, 0, 0])))
     rig.main = { ...g, mouth: [[0, (ty + end * Math.sin(up) + .035 * Math.cos(up)) * M, (tz + end * Math.cos(up) - .035 * Math.sin(up)) * M]] }; return { tur }

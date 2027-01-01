@@ -8,7 +8,7 @@ import { put } from './rolling.js'
 import { bandolier, bayonet, canteen, cartridgeBelt, elbow, fieldFace, firstAid, flat, foldCollar, helmetM1, leggings, openCollar, seam, sewn, toned } from './us-dress.js'
 import { patchPocket, shirtTie, stance } from './uk-dress.js'
 import { bareFore } from './uk-dress-desert.js'
-import { buckleBoots, garrisonCap, glasses, mapCase38 } from './us-officers.js'
+import { buckleBoots, caseRings, garrisonCap, glasses, hooked, mapCase38 } from './us-officers.js'
 
 export const models = {}
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -18,7 +18,7 @@ const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
  * The Springfield M1903: a straight slim stock without a pistol grip, wood above the barrel almost to the muzzle with a hump in front of the leaf sight, the upper band with the lug for the bayonet, a bare end of the barrel with the front sight.
  * open: the bolt is turned up and drawn back. strap: the slot of its sling ('trim' web, 'frame' leather), null for none; sag: how many centimetres it hangs away from the wood, for a hand that goes between.
  */
-export const m1903 = { len: 110, butt: [0, -8.8, -34.6], grip: { at: [0, -5, -8.5], bar: [0, .5, .86], thick: 2.2 }, grip2: { at: [0, -1.4, 27], thick: 2.4 }, muzzle: 75.5, draw(k, { strap: st = 'trim', sag = 0, open = false, wood = 'frame', m = 'metal' } = {}) {
+export const m1903 = { len: 110, butt: [0, -8.8, -34.6], finger: [-.3, -4.8, -.6], grip: { at: [0, -5, -8.5], bar: [0, .5, .86], thick: 2.2, wood: { at: [0, -4.2, -8.5], dir: [0, .26, .97], w: 1.8, h: 2.65 } }, grip2: { at: [0, -1.4, 23], bar: [.3, -.1, 1], thick: 2.4, wood: { at: [0, -1.5, 23], dir: [0, 0, 1], w: 2.35, h: 2.2 } }, muzzle: 75.5, draw(k, { strap: st = 'trim', sag = 0, open = false, wood = 'frame', m = 'metal' } = {}) {
   const W = (rows, n = 14) => hide(k, form(rows.map(([z, a, b, w]) => [0, (a + b) / 2, z, w, (a - b) / 2, (a - b) / 2, 2.7])), { m: wood, n, seg: 1 }), turn = (prof, slot = m, n = 10) => k.lathe(prof, { axis: 'z', n, m: slot }), box = (x, y, z, w, h, l, slot = m, b = .15) => k.at(x, y, z, () => k.box(w, h, l, { m: slot, b }))
   W([[-34.2, -2.9, -14.7, 1.9], [-32.8, -2.7, -14.5, 2.2], [-24, -2.3, -11.6, 2.2], [-15, -2, -9, 2], [-12.6, -2.2, -8.2, 1.85], [-9, -1.6, -6.9, 1.8], [-5, -.9, -5.4, 1.85], [-1, -.5, -4, 2.1], [3, -.2, -3.6, 2.35], [14, .5, -3.4, 2.4], [20, .6, -3.3, 2.35], [30, .5, -3, 2.2], [41, .3, -2.8, 2.05], [63, .1, -2.6, 1.75]])
   fin(k, [[-34.9, -2.7], [-34, -2.7], [-34, -14.8], [-34.9, -15]], 3.9, { m, b: .3 })
@@ -39,8 +39,8 @@ export const m1903 = { len: 110, butt: [0, -8.8, -34.6], grip: { at: [0, -5, -8.
   const eye = (y, z) => k.tube([[-1.9, y, z], [-1.9, y - 1.5, z], [1.9, y - 1.5, z], [1.9, y, z]], .26, { m, n: 4, step: 2 }); eye(-3, 41); eye(-12.2, -26)
   if (st) { const low = z => -4.4 - (41 - z) * .139 - sag * Math.sin(clamp((41 - z) / 66.6, 0, 1) * PI) ** .6, P = [41, 39.6, 37, 33, 26, 18, 8, -4, -14, -21, -25.6]; ribbon(k, P.map(z => [[0, low(z), z], unit([0, -1, (low(z + 1) - low(z - 1)) / 2])]), 2.9, .32, { m: st, under: true }); for (const z of [36.6, -19.5]) k.at(0, low(z), z, () => k.box(3.6, .9, 2.2, { m, b: .2 }), [Math.atan((low(z - 1) - low(z + 1)) / 2), 0, 0]) }
 } }
-/** The M1903 with its bolt drawn back, held at the knob of the bolt: for a man who loads again. */
-const boltM1903 = { ...m1903, trigger: false, grip: { at: [-3.2, 4.9, -11.7], bar: [-.52, .85, 0], thick: 1.2 } }
+/** The M1903 with its bolt drawn back, held at the knob of the bolt, which looks out between thumb and first finger: for a man who loads again. */
+const boltM1903 = { ...m1903, trigger: false, grip: { at: [-5.0, .7, -12.4], bar: [.36, .9, .15], thick: 1.2 } }
 
 // ================================================================ badges
 const WORD = [[[[0, 0], [0, 1], [.7, 1], [.95, .78], [.7, .53], [1, .27], [.75, 0], [0, 0]], [[0, .53], [.7, .53]]], [[[0, 0], [0, 1], [.75, 1], [1, .76], [.75, .5], [0, .5]], [[.5, .5], [1, 0]]], [[[0, 0], [.5, 1], [1, 0]], [[.22, .34], [.78, .34]]], [[[.95, .84], [.7, 1], [.25, 1], [0, .76], [.25, .54], [.75, .46], [1, .24], [.75, 0], [.25, 0], [0, .16]]], [[[.5, 0], [.5, 1]]], [[[0, 1], [0, 0], [.9, 0]]]]
@@ -138,8 +138,12 @@ export const wristWatch = (k, { band = 'frame', steel = 'metal', face = 'glow', 
   const P = (q, d) => [x + Math.cos(q * 2 * PI) * (rx + d), y + Math.sin(q * 2 * PI) * (ry + d), z]; ribbon(k, Array.from({ length: 19 }, (_, i) => [P(i / 18, .1), unit(sub(P(i / 18, 1), P(i / 18, 0)))]), 1.7, .25, { m: band })
   k.at(x + rx, y, z, () => { k.lathe([[1.75, 0], [1.75, .6], [1.45, .85]], { axis: 'x', n: 14, m: steel }); k.lathe([[1.5, .8], [0, .82]], { axis: 'x', n: 14, m: face }); k.at(.86, 0, .35, () => k.box(.08, .2, .9, { m: 'ink', b: 0 })); k.at(.86, .3, -.1, () => k.box(.08, .75, .2, { m: 'ink', b: 0 })); k.at(.4, 0, 1.95, () => k.box(.5, .5, .4, { m: steel, b: .1 })) })
 })
-/** A thin strap on the surface S through places [y, v, d], d how many centimetres it lies off the cloth there: for one that runs from a coat down to the shirt and under a collar. */
-const lace = (k, S, P, w = 1.1, { m = 'frame', h = .35 } = {}) => { const C = new CatmullRomCurve3(P.map(p => new Vector3(...p)), false, 'catmullrom', .5), n = P.length * 4; ribbon(k, Array.from({ length: n + 1 }, (_, i) => { const { x, y, z } = C.getPoint(i / n), u = S.to(x); return [S(u, y, z * CM), S.normal(u, y)] }), w * CM, h * CM, { m, under: true }) }
+/** A thin strap on the surface S through places [y, v, d], d how many centimetres it lies off the cloth there: for one that runs from a coat down to the shirt and under a collar. rings: two points in the air, where it begins and ends with a snap hook. */
+const lace = (k, S, P, w = 1.1, { m = 'frame', h = .35, rings, steel = 'metal' } = {}) => {
+  const C = new CatmullRomCurve3(P.map(p => new Vector3(...p)), false, 'catmullrom', .5), n = P.length * 4; let L = Array.from({ length: n + 1 }, (_, i) => { const { x, y, z } = C.getPoint(i / n), u = S.to(x); return [S(u, y, z * CM), S.normal(u, y)] })
+  if (rings) L = hooked(k, L, rings, { w, steel })
+  ribbon(k, L, w * CM, h * CM, { m, under: true })
+}
 /**
  * A weapon g slung across the back, the muzzle up behind his right shoulder, its right side outward; its sling runs over that shoulder and down across the breast to the left hip and back to the butt. For chest(k, S) of soldier(); the other way round see acrossBack() of us-riflemen.js.
  * at: where the place mid of the weapon lies (in centimetres from its trigger), tilt: how far it leans to his right, lean: how far its muzzle lies nearer to him than its butt, ends: where the sling is fixed, in centimetres of the weapon. behind: where the sling runs between the left hip and the butt, over a coat or a jacket.
@@ -157,7 +161,7 @@ models['br-inf-rifleman'] = {
   family: 'us-brazilians', real: true,
   paint: { main: '#6e6d55', panel: '#aea17a', trim: '#8c815a', frame: '#64402c', metal: '#474a48', rubber: '#50543a', glow: '#f2efe2', accent: '#a06d4b', ink: '#15120f', glass: '#8f8a72' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-1.0, .46, .34], rot: [-.36, .46, .1], right: [-.8, -1, -.9], palm: [-.6, -.3, -.75], left: [.7, -1, -.1], palm2: [-.6, -.8, .15] }, bones: { foot: [.68, 1.0, -.82], waist: 6.06, hip: [.54, 5.16], chest: .32, bow: .06 }, look: .2,
+    pose: { butt: [-1.0, .46, .34], rot: [-.36, .46, .1], right: [-.8, -1, -.9], palm: [-1, 0, .1], left: [.7, -1, -.1], palm2: [-.6, -.8, .15] }, bones: { foot: [.68, 1.0, -.82], waist: 6.06, hip: [.54, 5.16], chest: .32, bow: .06 }, look: .2,
     gun: boltM1903, gunOptions: { open: true, sag: 6 }, coat: febBlouse({ badge: (k, S, s) => s > 0 && brasilShield(k, S), neck: (k, S) => patch(k, S, [[1.95, .0], [2.2, .24], [2.34, .5], [2.34, -.5], [2.2, -.24]], 'accent', { d: .03, size: .22, id: 70 }) }), legs: febTrousers({ swing: [.46, .12] }),
     head(k) { fieldFace(k, { who: { nose: .35, brow: .7, eye: .5, jaw: .35, chin: .5, cheek: .1, lips: .35, lid: .5, iris: 'ink', brows: [.05, 1, .15], mouth: [2.4, -.04] }, stubble: .5, tired: .8, hair: 'ink', beard: 'clipped' }); helmetM1(k, { strap: 'back' }) },
     belt(k, S) { cartridgeBelt(k, S); canteen(k, S); firstAid(k, S); hang(k, S, -.2, 1.62, () => bayonet(k, { m: 'rubber' }), { off: 1.5 }) },
@@ -166,6 +170,7 @@ models['br-inf-rifleman'] = {
 }
 
 // A first lieutenant who leads a platoon of the Brazilian force below Monte Castello, Italy, on the morning of 12 December 1944: he looks at his watch and waits for the minute of the attack, his thumb in the sling of the Thompson on his back. The short wool coat of his own army over shirt and tie, without rank or badge; two light stars on the left side of the side cap say what he is. Trousers of the same wool in American boots with two buckles. Field glasses on the breast, the map case at the left hip.
+const CASE = caseRings()
 models['br-inf-officer'] = {
   family: 'us-brazilians', real: true,
   paint: { main: '#67664e', panel: '#6e6d55', trim: '#8c815a', frame: '#4e3022', metal: '#3c4042', rubber: '#99916e', glow: '#eceade', accent: '#c99170', ink: '#15120f', glass: '#8f8a72' },
@@ -176,8 +181,8 @@ models['br-inf-officer'] = {
     hand: (n => (k, q) => { hand(k, q); if (n++ % 2) wristWatch(k) })(0),
     coat: febCoat({ bare: .5, tie: 'panel' }), legs: febTrousers({ m: 'panel', boot: { to: 1.44, boots: { m: 'frame', lace: 'ink' }, wear: buckleBoots() }, drop: .9, swing: [.1, .05] }),
     head(k) { k.at(0, 0, 0, () => { fieldFace(k, { who: 'd', stubble: .25, tired: .7, hair: 'ink' }); garrisonCap(k, { m: 'panel', pipe: null, badge: q => febStars(q) }) }, [.3, 0, .06]) },
-    belt(k, S) { for (const e of [[1.2, 1.1], [1.98, 2.14]]) strap(k, S, [[.04, e[0]], [-.18, e[1]]], 2.8, { m: 'trim', h: .45, d: 1.1, seg: 3 }); hang(k, S, -.42, 1.62, () => mapCase38(k), { off: 1 }) },
-    chest(k, S) { behindRight(k, S, guns.thompson); lace(k, S, [[-.03, 1.2, 1.1], [.25, 1.02, 1.1], [.6, .7, 1.1], [1.02, .2, 1.2], [1.5, -.36, 2], [1.74, -.68, 1.6], [1.92, -.96, .5], [2.1, -1.3, .1], [2.2, -1.78, .1], [2.06, -2.2, .2], [1.8, -2.45, .9], [1.2, -PI, 1.1], [.5, -3.78, 1.1], [-.03, -4.3, 1.1]], 2.8, { m: 'trim', h: .45 }); k.mirror(() => lace(k, S, [[.48, .19, 2], [.9, .26, 2], [1.3, .17, 2], [1.66, .2, 1.7], [1.94, .31, 1.3], [2.1, .39, .9], [2.22, .55, .3], [2.3, .8, -.2]])); hang(k, S, .74, 0, () => k.at(0, 0, 2.2, () => glasses(k), [.1, 0, 0]), { off: 1.2 }) },
+    belt(k, S) { hang(k, S, -.42, 1.62, () => { mapCase38(k); CASE.note(k) }, { off: 1 }) },
+    chest(k, S) { behindRight(k, S, guns.thompson); lace(k, S, [[.5, .8, 1.3], [.72, .58, 1.1], [1.02, .2, 1.2], [1.5, -.36, 2], [1.74, -.68, 1.6], [1.92, -.96, .5], [2.1, -1.3, .1], [2.2, -1.78, .1], [2.06, -2.2, .2], [1.8, -2.45, .9], [1.2, -PI, 1.1], [.78, -3.58, 1.1], [.46, -3.86, 1.3]], 2.8, { m: 'trim', h: .45, rings: CASE.to(k) }); k.mirror(() => lace(k, S, [[.48, .19, 2], [.9, .26, 2], [1.3, .17, 2], [1.66, .2, 1.7], [1.94, .31, 1.3], [2.1, .39, .9], [2.22, .55, .3], [2.3, .8, -.2]])); hang(k, S, .74, 0, () => k.at(0, 0, 2.2, () => glasses(k), [.1, 0, 0]), { off: 1.2 }) },
     more: stance({ left: [.6, .34, .3], right: [.64, -.42, .4], tilt: .02 }),
   }),
 }

@@ -1,10 +1,11 @@
 // German men of the other services on foot: airmen who fight as infantry, volunteers from the east of the Soviet Union, a sailor on land. Also the field cap of 1942, the arm badge of the Turkestan Legion, the round cap, the striped collar and the blue blouse of a sailor.
 import { cross, lerp, sub, unit } from '../../forms.js'
 import { SLOTS } from '../../shape.js'
-import { BELT, CM, STAND, around, cloth, cm, helmets, guns, lay, pen, ribbon, round, soldier, strap, surf, trousers, wraps } from './people.js'
+import { BELT, CM, STAND, around, cloth, cm, helmets, guns, lay, patch, pen, ribbon, round, soldier, strap, surf, trousers, wraps } from './people.js'
 import { badge, breastEagle, chevrons, held, kit, pale, rest, shortSpade, tiredFace, tunic, yStraps } from './de-dress.js'
 import { beltGrenades, flightBlouse2, looseTrunk, openNeck, sleeves, slungRifle, wornWhite } from './de-dress-special.js'
 import { painted } from './de-panzergrenadiers.js'
+import { kar98kHeld } from './de-paratroopers.js'
 import { sewn } from './uk-dress.js'
 import { toned } from './us-dress.js'
 
@@ -91,14 +92,18 @@ export const sailorCap = (k, { m = 'main', silk = 'metal', gold = 'glass', ring 
   const band = (a, y, d = 0) => polar(a, R(a) + .25 + .09 * (y + 1.5) + d, y), PROFILE = [[.2, 3.0], [1.9, 3.5], [3.3, 4.3], [3.75, 5.0], [3.3, 5.8], [1.6, 6.5], [-3, 7.1], [-7.5, 7.0]], N = 30
   const plate = (p, a) => { const c = Math.cos(a), [q, y] = along(PROFILE, p), f = clamp((q + 1) / 4.5), stand = f * (1.1 * Math.max(0, c) ** 2 - 1.3 * Math.max(0, -c) ** 1.5 + .22 * Math.sin(a * 3 + .5) + .14 * Math.sin(a * 7)); return p > .999 ? [0, y, 0] : polar(a, Math.max(0, R(a) + q + .25 * f * Math.sin(a * 5 + 1)), y + stand) }
   surf(k, (p, q) => plate(p, q * 2 * PI), { m, ps: [0, .12, .24, .36, .46, .56, .68, .82, 1], qs: N, id, turn: true })
-  surf(k, (p, q) => band(q * 2 * PI, lerp(F0(q * 2 * PI), TOP + .3, p)), { m: silk, ps: 2, qs: N, id: id + 1, turn: true }); surf(k, (p, q) => { const a = q * 2 * PI, r = R(a) + .25 - 2 * p; return polar(a, r, F0(a) + .5 * p) }, { m, ps: 1, qs: 24 })
+  surf(k, (p, q) => band(q * 2 * PI, lerp(F0(q * 2 * PI), TOP + .3 + .9 * Math.max(0, Math.cos(q * 2 * PI)) ** 2, p)), { m: silk, ps: 2, qs: N, id: id + 1, turn: true }); surf(k, (p, q) => { const a = q * 2 * PI, r = R(a) + .25 - 2 * p; return polar(a, r, F0(a) + .5 * p) }, { m, ps: 1, qs: 24 })
   // the name in gold: it runs from his right to his left, so that one reads it from the front
   const wide = [...text].reduce((w, c) => w + SCRIPT[c][0], 0) - .8, X = .62, H = .36, pt = ([x, y]) => { const a = x / 10.6, P = band(a, y, .1); return P }, line = []
   let x = -wide / 2 * X; for (const c of text) { const [w, ...L] = SCRIPT[c]; for (const S of L) for (let i = 0; i + 1 < S.length; i++) line.push([S[i], S[i + 1]].map(([u, v]) => [x + u * X, -.95 + v * H])); x += w * X }
   if (!k.held) k.piece = id; k.one(() => { k.lathe([[0, 0], [0, 0]], { m: gold }); pale(k, () => { for (const [a, b] of line) { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1, t = Math.abs(d[1] / l) * .1 + .13, n = [-d[1] / l * t, d[0] / l * t], o = d.map(v => v / l * .07), g = (e, u) => pt([e[0] + n[0] * u + o[0] * (e === a ? -1 : 1), e[1] + n[1] * u + o[1] * (e === a ? -1 : 1)]), y = polar((a[0] + b[0]) / 2 / 10.6, 1, 0); k.quad(g(a, -1), g(b, -1), g(b, 1), g(a, 1), y) } }) })
   // cockade and bird in front
   k.at(0, 3.15, R(0) + 1.1, () => { k.lathe([[1.35, -.5], [1.35, .2], [1.0, .32]], { axis: 'z', n: 14, m: ring }); pale(k, () => k.lathe([[1.02, .3], [.98, .42], [.52, .46]], { axis: 'z', n: 14, m: white })); k.lathe([[.54, .44], [.48, .56], [0, .6]], { axis: 'z', n: 10, m: red }) }, [-.12, 0, 0])
-  k.at(0, 4.9, R(0) + 3.1, () => pale(k, () => k.at(0, 0, 0, () => k.plate([[-3.3, -1], [-2.9, -.1], [-.9, .3], [-.55, .3], [-.55, 1.15], [0, 1.6], [.55, 1.15], [.55, .3], [.9, .3], [2.9, -.1], [3.3, -1], [.7, -.55], [.35, -1.35], [-.35, -1.35], [-.7, -.55]], .24, { m: gold, b: 0 }), [PI / 2, 0, 0], .9)), [.62, 0, 0])
+  // the bird is pinned on the front of the plate, which leans forward; its light comes from in front like that of the letters
+  k.at(0, 5.45, R(0) + 3.5, () => {
+    const bird = [[-3.3, .75], [-.6, .6], [-.35, .75], [-.3, 1.3], [0, 1.55], [.3, 1.3], [.35, .75], [.6, .6], [3.3, .75], [3, .25], [1.9, -.05], [.75, -.45], [.4, -1.35], [-.4, -1.35], [-.75, -.45], [-1.9, -.05], [-3, .25]].map(p => p.map(x => x * .9)); if (!k.held) k.piece = id + 2
+    k.one(() => { k.at(0, 0, 0, () => k.plate(bird.map(([x, y]) => [x, -y]).reverse(), .24, { m: gold, b: 0 }), [PI / 2, 0, 0]); toned(k, { [gold]: [gold, 'light'] }, () => { k.lathe([[0, 0], [0, 0]], { m: gold }); for (const I of [[16, 15, 1, 0], [15, 14, 1, 1], [14, 11, 7, 1], [14, 13, 12, 11], [1, 7, 6, 2], [2, 6, 5, 3], [3, 5, 4, 4], [11, 10, 7, 7], [10, 9, 8, 7]]) k.quad(...I.map(a => [...bird[a], .27]), [0, .64, .77]) }) })
+  }, [.62, 0, 0])
   // the two ends of the ribbon
   if (tails) for (const s of [1, -1]) { const B = band(PI, -1.6, .15), L = tails.map(([a, b, c], i) => [[B[0] + s * (.9 + a), B[1] + b, B[2] + c], unit([s * .25 + .3 * Math.sin(i * 1.3 + s), .1, -1])]); ribbon(k, L.map(([q, n]) => [q, n.map(v => v)]), 2.9, .08, { m: silk, under: true }) }
 }, [0, 0, -tilt]))
@@ -131,7 +136,9 @@ const BLOUSEFOLDS = [[1.3, 1.25, .9, .6, .05, .13], [1.3, -1.25, .9, -.6, .05, .
 export const sailorBlouse = ({ m = 'main', collar = 'panel', white = 'trim', gold = 'glass', knot = 'metal', shirt = 'trim', fat = .09, angles = 1, long = .46 } = {}) => ({
   ...(A => ({ ...A, upper(k, a, s, bent) { const S = A.upper(k, a, s, bent); if (s > 0) { const star = Array.from({ length: 10 }, (_, i) => { const q = i * PI / 5, r = i % 2 ? .78 : 2; return [Math.sin(q) * r, Math.cos(q) * r] }); badge(k, S, -.56, -PI / 2, star, gold, { d: .026, light: true }); chevrons(k, S, { n: angles, m: gold, y: -.94 }) } return S } }))(sleeves({ m, fat: .05, slim: .035, cuff(k, S, b) { pen(k, S, [[-b + .36, 0], [-b + .36, PI * .66], [-b + .36, PI * 1.33], [-b + .36, 2 * PI]], .024, { even: true, d: .02 }); for (const y of [.12, .26]) lay(k, S, -b + y, 1.45, () => pale(k, () => k.lathe([[.75, 0], [.65, .35], [0, .5]], { axis: 'z', n: 8, m: gold })), { d: .02 }) } })),
   torso(k) {
-    const S = cloth(k, looseTrunk(fat, .05).slice(1).map(([y, z, w, f, b, e]) => (y > -.1 ? [y, z, w - .1, f - .05, b - .2, e] : [y, z, w, f, b, e])), { m, n: 24, seg: 1.7, id: 65, folds: BLOUSEFOLDS }); openNeck(k, S, { m: shirt, to: 1.48, skinTo: 1.84, w: 1.2 }); sailorCollar(k, S, { m: collar, white, knot }); breastEagle(k, S, { m: gold, y: 1.33, v: -.74, s: .95, d: .03 }); return S
+    const S = cloth(k, looseTrunk(fat, .05).slice(1).map(([y, z, w, f, b, e]) => (y > -.1 ? [y, z, w - .1, f - .05, b - .2, e] : [y, z, w, f, b, e])), { m, n: 24, seg: 1.7, id: 65, folds: BLOUSEFOLDS }); openNeck(k, S, { m: shirt, skin: null, to: 1.48, w: 1.2 });
+    // neck and breast are one piece of skin: the number is that of the head, so no line parts them
+    patch(k, S, [[2.4, -1.15], [2.4, 1.15], [2.27, .74], [2.05, .29], [1.84, 0], [2.05, -.29], [2.27, -.74]], 'accent', { d: .036, size: .24, id: 70 }); sailorCollar(k, S, { m: collar, white, knot }); breastEagle(k, S, { m: gold, y: 1.33, v: -.74, s: .95, d: .03 }); return S
   },
   pelvis(k) { const S = cloth(k, [[-.1, .02, .95 + fat, .7 + fat, .6 + fat, 2.3], [.14, .02, .96 + fat, .71 + fat, .62 + fat, 2.3], [.3, .01, .99 + fat, .71 + fat, .66 + fat, 2.3], [long, 0, 1.06 + fat, .71 + fat, .75 + fat, 2.5]], { m, n: 22, seg: 1.7, id: 65, folds: [[-.42, .6, .6, .1, .02, .07], [-.42, -.7, .6, -.1, .02, .07], [-.42, 2.6, .7, .1, .02, .07]] }); pen(k, S, [[-long + .1, -PI], [-long + .1, -PI / 2], [-long + .1, 0], [-long + .1, PI / 2], [-long + .1, PI]], .014, { even: true, seg: 5 }); return S },
 })
@@ -141,11 +148,12 @@ export const sailorBlouse = ({ m = 'main', collar = 'panel', white = 'trim', gol
 const ASHORE = { place: [-1.02, .7, .55], rot: [-.08, .15, .01], right: [-.41, -.18, -.9], left: [.45, -.89, -.09] }
 models['de-inf-kriegsmarine'] = {
   family: 'de-sailors-airmen-eastern', real: true,
-  paint: { main: '#2f394e', panel: '#3f587f', trim: '#dcdacd', frame: '#6b4429', metal: '#303236', rubber: '#6c7460', glow: '#ffffff', accent: '#d5a07b', ink: '#15120f', glass: '#d2a640' },
+  paint: { main: '#2f394e', panel: '#3f587f', trim: '#dcdacd', frame: '#6b4429', metal: '#303236', rubber: '#a8322a', glow: '#ffffff', accent: '#d5a07b', ink: '#15120f', glass: '#d2a640' },
   build: (rig, u) => soldier(rig, u, {
-    pose: ASHORE, gun: held(guns.kar98k, { bar: [-.4, .82, .4], back: [-.89, -.45, .02], fixed: true }, { bar: [.41, -.22, .89], back: [-.37, -.93, -.06], fixed: true }), bones: { waist: 5.86, hip: [.55, 4.96], foot: [.72, 1.3, -1.15], bow: .1, chest: .3 }, look: .12,
+    pose: ASHORE, gun: held(kar98kHeld({ sag: [3, 1.4] }), { bar: [-.4, .82, .4], back: [-.89, -.45, .02], fixed: true }, { bar: [.41, -.22, .89], back: [-.37, -.93, -.06], fixed: true }), bones: { waist: 5.86, hip: [.55, 4.96], foot: [.72, 1.3, -1.15], bow: .1, chest: .2 }, look: .12,
     coat: sailorBlouse(), legs: trousers({ m: 'main', fly: false, fat: .06, to: .72, puff: .12, wear: wraps.jackboots({ y: .72 }), boots: { m: 'metal', cap: false, laces: false } }),
-    head(k) { tiredFace(k, { who: 'c', beard: .3, tired: .4, look: .1 }); sailorCap(k) },
-    ...kit({ canvas: 'rubber', felt: 'rubber', straps: false, tin: false, spade: null, buckle: 'metal' }),
+    head(k) { tiredFace(k, { who: 'c', beard: .3, tired: .4, look: .1 }); sailorCap(k, { red: 'rubber' }) },
+    // the bread bag of grey canvas: a dark tone of the white, for the red of the cockade needs the tenth colour
+    ...(K => ({ ...K, belt: (k, S) => toned(k, { rubber: ['trim', .75] }, () => K.belt(k, S)) }))(kit({ canvas: 'rubber', felt: 'frame', straps: false, tin: false, spade: null, buckle: 'glass' })),
   }),
 }

@@ -2,7 +2,7 @@
 import { BELT, CM, around, button, cloth, cm, coats, dyed, guns, hang, patch, pen, ribbon, sack, skirt, soldier, strap, surf, trousers, trunk } from './people.js'
 import { cross, fin, lerp, sub, unit } from '../../forms.js'
 import { canteen, carbinePouch, cartridgeBelt, elbow, fieldFace, fieldJacket41, firstAid, flat, foldCollar, helmetM1, openCollar, padded, pistolBelt, seam, sewn, shirtNeck, softPocket, suspenders, toned, woolShirt, woolTrousers } from './us-dress.js'
-import { buckleBoots, glassesOn, mapCase38, radio536, tankJacket, turned } from './us-officers.js'
+import { buckleBoots, caseRings, glassesOn, mapCase38, overShoulder as caseStrap, radio536, tankJacket, turned } from './us-officers.js'
 import { looseTrousers } from './us-riflemen.js'
 import { thompsonM1A1 } from './us-raiders.js'
 import { kneeling } from './su-partisans.js'
@@ -58,16 +58,17 @@ export function radioCord(k, S) {
 }
 
 // A scout of the intelligence and reconnaissance platoon of an infantry regiment, First Infantry Division, near Caumont in Normandy, late June 1944. He goes stooped along a hedge and looks out to his right, the carbine across his breast; on his back the radio that calls the guns, a tall olive steel box, its aerial bent back in the joint, the handset hooked to the harness. A wide net on the helmet, the light field jacket with the red one on his left sleeve, brown wool trousers, canvas leggings; field glasses, a map case at the hip, no haversack.
+const SNEAK = { bow: .24, chest: .12 }, CASE = caseRings(SNEAK)
 models['us-inf-scout-intelligence'] = {
   family: 'us-scouts', real: true,
   paint: { main: '#9a9366', panel: '#6b5634', trim: '#b09c6b', frame: '#63422b', metal: '#43474a', rubber: '#4f5538', glow: '#ffffff', accent: '#d8a27d', ink: '#15120f', glass: '#b3202c' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-.74, .62, .98], rot: [-.44, .95, .12], right: [-.6, -1, -.4], left: [.4, -1, -.1], palm: [-1, .1, 0], palm2: [.2, -.85, .4] }, bones: { foot: [.78, 1.5, -1.05], hip: [.54, 4.92], waist: 5.82, bow: .24, chest: .12 }, look: -.5,
+    pose: { place: [-.74, .62, .98], rot: [-.44, .95, .12], right: [-.6, -1, -.4], left: [.4, -1, -.1], palm: [-1, .1, 0], palm2: [.2, -.85, .4] }, bones: { foot: [.78, 1.5, -1.05], hip: [.54, 4.92], waist: 5.82, ...SNEAK }, look: -.5,
     gun: guns.carbine, coat: fieldJacket41({ patchOn: bigRedOne }), legs: woolTrousers(),
     head(k) { fieldFace(k, { who: 'c', stubble: .7, look: -.3 }); helmetM1(k, { net: 'trim', mesh: 10 }) },
-    belt(k, S) { pistolBelt(k, S); for (const at of [.08, .15]) carbinePouch(k, S, { at }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.33 }); hang(k, S, BELT - .1, around(S, BELT, .28), () => mapCase38(k), { off: 2.2 }) },
+    belt(k, S) { pistolBelt(k, S); for (const at of [.08, .15]) carbinePouch(k, S, { at }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.33 }); hang(k, S, BELT - .1, around(S, BELT, .28), () => { mapCase38(k); CASE.note(k) }, { off: 2.2 }) },
     chest(k, S) {
-      radioHarness(k, S); glassesOn(k, S, { y: 1.3 }); hang(k, S, 1.74, .78, () => handset(k), { off: 1.3 })
+      caseStrap(k, S, { d: .5, rings: CASE.to(k) }); radioHarness(k, S); glassesOn(k, S, { y: 1.3 }); hang(k, S, 1.74, .78, () => handset(k), { off: 1.3 })
       radioCord(k, S)
     },
     back: (k, S) => hang(k, S, 1.86, PI, () => scr300(k), { off: .8 }),
@@ -192,16 +193,16 @@ models['us-inf-scout-garand'] = {
 }
 
 // ================================================================ the mechanised cavalry in Italy
-/** The older goggles of 1938 on a helmet, for its dress: two large lenses like drops, each in a bright metal rim, joined by a hinge over the nose, on a cushion of brown leather; a short leather tab at each side and a brown elastic band round the shell. t: how low their middle sits (0 the crown, 1 the rim). */
-export const goggles38 = ({ band = 'trim', leather = 'frame', steel = 'metal', lens = 'glass', t = .58 } = {}) => (k, H) => {
+/** The older goggles of 1938 on a helmet, for its dress: two large lenses like drops, each in a bright metal rim, joined by a hinge over the nose, on a cushion of brown leather; a short leather tab at each side and a brown elastic band round the shell. rim: [slot, light tone or not] of the bright aluminium; t: how low their middle sits (0 the crown, 1 the rim). */
+export const goggles38 = ({ band = 'trim', leather = 'frame', steel = 'metal', rim = ['glass', true], lens = 'glass', t = .58 } = {}) => (k, H) => {
   const at = (a, q, d) => { const n = H.normal(a, q); return H(a, q).map((x, i) => x + n[i] * d) }, far = (p, q) => Math.hypot(...sub(p, q)), down = far(H(0, t + .08), H(0, t - .08)) / .16, P = (x, y, d) => { const q = clamp(t - y / down, .05, .985); return at(x / (far(H(.3, q), H(-.3, q)) / .6), q, d) }, side = 9.2 / (far(H(.3, t), H(-.3, t)) / .6)
   ribbon(k, Array.from({ length: 19 }, (_, i) => { const a = lerp(side, 2 * PI - side, i / 18), q = t + .06 * Math.sin(i / 18 * PI); return [at(a, q, .3), H.normal(a, q)] }), 2.2, .3, { m: band }); for (const s of [1, -1]) ribbon(k, [-.02, .05, .12].map(d => [at(s * (side + d), t + .005, .6), H.normal(s * (side + d), t)]), 2.6, .4, { m: leather })
   // half the outline, from over the nose round to below it, in centimetres
   const O = [[.35, 1.5], [1.6, 2.0], [3.4, 2.6], [5.4, 2.8], [7.2, 2.3], [8.4, 1.1], [8.7, -.5], [8.1, -2.1], [6.8, -3.3], [5.0, -3.8], [3.3, -3.4], [2.0, -2.2], [1.1, -.8], [.35, -.2]], C = [4.7, -.4], N = O.length, grow = (e, f = e) => O.map(([x, y]) => [C[0] + (x - C[0]) * e, C[1] + (y - C[1]) * f]), all = (rows, m) => k.mirror(() => k.one(() => { k.lathe([[0, 0], [0, 0]], { m }); for (let r = 0; r + 1 < rows.length; r++) for (let i = 0; i < N; i++) { const j = (i + 1) % N; k.quad(rows[r][j], rows[r][i], rows[r + 1][i], rows[r + 1][j]) } }))
-  const ring = (e, f, d) => grow(e, f).map(([x, y]) => P(x, y, d)); all([ring(1.1, 1.16, -.1), ring(1.12, 1.18, .9), ring(1.0, 1.0, 1.5)], leather); all([ring(1.03, 1.04, 1.2), ring(1.02, 1.03, 2.1), ring(.9, .87, 2.2), ring(.88, .85, 1.7)], steel)
+  const ring = (e, f, d) => grow(e, f).map(([x, y]) => P(x, y, d)); all([ring(1.1, 1.16, -.1), ring(1.12, 1.18, .9), ring(1.0, 1.0, 1.5)], leather); dyed(k, { [steel]: rim }, () => all([ring(1.03, 1.04, 1.2), ring(1.02, 1.03, 2.1), ring(.9, .87, 2.2), ring(.88, .85, 1.7)], steel))
   const L = ring(.89, .86, 1.8), mid = P(C[0], C[1], 2.1), n = H.normal(.25, t); k.mirror(() => k.one(() => { k.lathe([[0, 0], [0, 0]], { m: lens }); for (let i = 0; i < N; i++) k.tri(mid, L[(i + 1) % N], L[i], n) }))
   dyed(k, { [lens]: [lens, true] }, () => k.one(() => { k.lathe([[0, 0], [0, 0]], { m: lens }); for (const x of [-5.4, 4.0]) for (let i = 0; i < 2; i++) { const e = j => [x + (j / 2 - .5) * 1.6, lerp(-2.2, 1.5, j / 2)], [u, v] = [e(i), e(i + 1)]; k.quad(P(u[0], u[1], 2.15), P(u[0] + 1.3, u[1], 2.15), P(v[0] + 1.3, v[1], 2.15), P(v[0], v[1], 2.15), H.normal(x / 12, t)) } }))
-  const [b, bn] = [P(0, .6, 2.0), H.normal(0, t)]; k.at(...b, () => k.box(1.5, 2.3, .9, { m: steel, b: .2 }), [-Math.asin(clamp(bn[1], -1, 1)), 0, 0])
+  const [b, bn] = [P(0, .6, 2.0), H.normal(0, t)]; dyed(k, { [steel]: rim }, () => k.at(...b, () => k.box(1.5, 2.3, .9, { m: steel, b: .2 }), [-Math.asin(clamp(bn[1], -1, 1)), 0, 0]))
 }
 /** The flare pistol M8 of 37 mm: a short very thick barrel with a ring of studs at its mouth, a rail on top, two curved levers like horns behind it, a flat black frame, a steep grip with dark plates. It is held as guns.pistol: in centimetres, the barrel along Z at y = 0. */
 export const pistolM8 = { len: 24, grip: { at: [0, -7.6, -6.2], bar: [0, .9, .43], thick: 2.8 }, grip2: { at: [0, 0, 6], thick: 4.6 }, muzzle: 12.4, draw(k, { m = 'metal', wood = 'ink' } = {}) {
@@ -211,8 +212,8 @@ export const pistolM8 = { len: 24, grip: { at: [0, -7.6, -6.2], bar: [0, .9, .43
   k.tube([[0, 2.2, .2], [0, 4.0, -.1], [0, 5.4, -1.2], [0, 6.0, -2.8]], .45, { m, n: 5, step: 1 }); k.tube([[0, 1.6, -4.4], [0, 2.6, -5.8], [0, 4.0, -6.6], [0, 5.2, -6.6]], .5, { m, n: 5, step: 1 }); k.tube([[0, -4.4, -1.6], [0, -7.4, -1.0], [0, -8.2, .9], [0, -7.0, 2.8], [0, -4.4, 3.2]], .4, { m, n: 5, step: 2 }); k.tube([[0, -4.4, .8], [0, -6, .6], [0, -7, 1.3]], .4, { m, n: 5, step: 1 })
   flat([[-6.9, -2.4], [-2.8, -4.6], [-4.0, -7.6], [-6.4, -14.6], [-7.2, -15.8], [-11.4, -14.4], [-10.9, -12.4], [-8.6, -6.4]], 3.3, wood, .7)
 } }
-/** tankJacket() with the knitted collar, cuffs and waistband in a darker tone of its own cloth. tone: how light they are; o: the other options of tankJacket. Uses the slot glow. */
-export const tanJacket = ({ m = 'main', tone = .42, ...o } = {}) => Object.fromEntries(Object.entries(tankJacket({ m, knit: 'glow', ...o })).map(([part, fn]) => [part, (k, ...a) => toned(k, { glow: [m, tone] }, () => fn(k, ...a))]))
+/** tankJacket() with the knitted collar, cuffs and waistband in a darker tone of its own cloth. tone: how dark they are; raised: the arm he holds up (1 the left one, -1 the right one), whose cuff would come out light without it; o: the other options of tankJacket. Uses the slot glow. */
+export const tanJacket = ({ m = 'main', tone = .42, raised = 0, ...o } = {}) => Object.fromEntries(Object.entries(tankJacket({ m, knit: 'glow', ...o })).map(([part, fn]) => [part, (k, ...a) => toned(k, { glow: [m, tone] }, () => fn(k, ...a), { up: part === 'fore' && a[1] === raised ? [0, -1, 0] : [0, 1, 0] })]))
 
 // A trooper of the 91st Cavalry Reconnaissance Squadron, the scouts of the Fifth Army, dismounted from his armoured car near Cassino, March 1944. The rifle under his right arm, with the left hand he lifts the thick flare pistol to give the signal agreed on. The goggles of 1938 on a bare helmet, the short tan winter jacket of the tank troops with its zipper and knitted collar, an olive scarf in its neck, brown wool trousers that hang loose over the shoes; a belt of clips on web suspenders, field glasses on the breast, one canteen, no pack.
 const SIGNAL = turned([-.02, .23, -1], [-.09, .93, .5])
@@ -221,10 +222,10 @@ models['us-inf-cavalry-scout'] = {
   paint: { main: '#a8946a', panel: '#6f5b3a', trim: '#b0a077', frame: '#5f3d28', metal: '#45494b', rubber: '#4c5236', glow: '#ffffff', accent: '#d3a07b', ink: '#15120f', glass: '#7f8272' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.16, .1, .74], rot: [.1, .2, 0], right: [-.3, -1.4, -1], free: true }, bones: { foot: [.7, 1.1, -1.0], hip: [.54, 5.12], waist: 6.02, bow: .06, chest: -.12 }, look: .2,
-    gun: guns.garand, left: { at: SIGNAL.at([1.65, 3.5, 1.56], [0, -7.6, -6.2]), rot: SIGNAL.rot, draw: k => cm(k, () => pistolM8.draw(k)), grip: { ...pistolM8.grip, at: pistolM8.grip.at.map(x => x * CM), back: [1.2, 0, .34], pole: [.66, -.7, -.1] }, swing: .02 },
-    coat: tanJacket({ open: 1.6, neck: (k, S) => shirtNeck(k, S, { m: 'panel', stud: 'frame', low: 1.66, wide: .3 }) }), legs: looseTrousers({ m: 'panel', fat: .035, cap: false }),
+    gun: guns.garand, left: { at: SIGNAL.at([1.95, 4.4, 1.15], [0, -7.6, -6.2]), rot: SIGNAL.rot, draw: k => cm(k, () => pistolM8.draw(k)), grip: { ...pistolM8.grip, at: pistolM8.grip.at.map(x => x * CM), back: [1, 0, .1], pole: [.9, -.5, .1] }, swing: .02 },
+    coat: tanJacket({ raised: 1, open: 1.6, neck: (k, S) => shirtNeck(k, S, { m: 'panel', stud: 'frame', low: 1.66, wide: .3 }) }), legs: looseTrousers({ m: 'panel', fat: .035, cap: false }),
     head(k) { fieldFace(k, { who: 'c', stubble: .8, tired: .4, look: .2 }); helmetM1(k, { dress: goggles38() }) },
     belt(k, S) { cartridgeBelt(k, S); firstAid(k, S, { at: -.14, off: 3.4 }); canteen(k, S, { at: -.4, off: 3 }) },
-    chest(k, S) { neckScarf(k, S); suspenders(k, S); glassesOn(k, S, { y: 1.15 }) },
+    chest(k, S) { neckScarf(k, S); suspenders(k, S, { top: 2.04 }); glassesOn(k, S, { y: 1.15 }) },
   }),
 }

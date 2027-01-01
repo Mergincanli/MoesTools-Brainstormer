@@ -1,10 +1,14 @@
 // The Pershing, from the manual of its time and museum pieces. Sizes are written in metres and turned into units by m() and M. z = 0 is the middle of the hull, +X its left side.
+// To be used again, for the T26E4: bare pershingHull, holedPlate (a plate with a hole), splitLoader, counterweight.
 // To be used again: pershingGear (wheels and tracks), pershingHull and pershingDeck (hull, fenders with their boxes, the back), pershingTurret with pershingWall (where its side is) and pershingRoof (hatches, racks, spare links), pershingShield (the gun shield), dualWheel (a double road wheel on a torsion bar).
 import { oval, rect } from '../../shape.js'
 import { skin } from '../../forms.js'
+import { ShapeUtils, Vector2 } from 'three'
 import * as A from './armour.js'
-import { stencil } from './rolling.js'
+import { beam, panel, put, real, stencil } from './rolling.js'
 import { mastBase } from './us-sherman.js'
+import { words } from './us-jeep.js'
+import { coveredGun } from './us-m10.js'
 
 export const models = {}
 const PI = Math.PI, M = A.M, lerp = (a, b, t) => a + (b - a) * t
@@ -53,7 +57,7 @@ export const pershingGear = rig => {
 /** Half the hull between the fenders, how high its roof lies. */
 const HALF = 1.1 * M, TOP = 1.71 * M
 /** The front in one casting: a long slope, a sharp lip, the belly below it; its shoulders are round. Then the welded box behind it, which falls to the back. */
-export function pershingHull(k) {
+export function pershingHull(k, { fenders = true } = {}) {
   // [z, y] around the nose; the ends of the casting are lower and lie further back
   const P = (d, b) => m([[1.2, 1.72 - d], [2.0, 1.7 - d], [2.12, 1.63 - d], [2.94 - b, .9], [2.95 - b, .83], [2.86 - b, .77], [2.4 - b, .45], [1.2, .45]])
   skin(k, [[1.1, .3, .1], [1.085, .16, .05], [1.03, .07, .02], [.9, .015, 0], [.5, 0, 0], [-.5, 0, 0], [-.9, .015, 0], [-1.03, .07, .02], [-1.085, .16, .05], [-1.1, .3, .1]].map(([x, d, b]) => P(d, b).map(([z, y]) => [x * M, y, z])), { soft: true, hi: (i, j) => j === 3 || j === 4 })
@@ -63,6 +67,7 @@ export function pershingHull(k) {
   k.mirror(() => {
     // the drums of the last gears beside the back
     k.at(HALF - .05, .74 * M, -2.6 * M, () => X(k, [[.52, 0], [.5, .16], [.36, .26], [.3, .5]], { n: 16, m: 'main' }))
+    if (!fenders) return
     // the fender: flat on top, bent down at both ends, with a skirt along its outer edge
     const F = m([[3.13, 1.06], [3.06, 1.26], [2.93, 1.4], [2.72, 1.475], [2.3, 1.485], [1.8, 1.43], [-2.12, 1.42], [-2.5, 1.335], [-2.83, 1.155], [-3.05, .91], [-3.13, .73]]), a = HALF - .03, b = 1.757 * M
     k.one(() => skin(k, F.map(([z, y]) => [[a, y, z], [b, y, z], [b, y - .06, z - Math.sign(z) * .02], [a, y - .06, z - Math.sign(z) * .02]]), {}))
@@ -73,8 +78,9 @@ export function pershingHull(k) {
 }
 /** The boxes on both fenders, with lids, hinges and handles: [from, to] along the hull. */
 const BOXES = [[-2.24, -1.07], [-1.03, .9], [.94, 1.84]]
-/** Lamps, hatches, bow gun, boxes, engine grilles and the back with its exhaust and the clamp for the gun. */
-export function pershingDeck(k, { army, star } = {}) {
+/** It gives the numbers of its six boxes, for paint on them. Lamps, hatches, bow gun, boxes, engine grilles and the back with its exhaust and the clamp for the gun. */
+export function pershingDeck(k, { army, star, lamps = true } = {}) {
+  const ids = []
   const N = [0, .738, .675], front = (x, t, fn, up) => A.on(k, [x * M, lerp(1.66, .9, t) * M, lerp(2.09, 2.94, t) * M], N, fn, up)
   // the bow gun on the right in its raised ring, two pairs of towing lugs, the edge lid of the fan
   front(-.7, .42, () => { k.lathe([[.62, -.12], [.52, .04], [.42, .1], [.4, .06]], { n: 20, soft: true }); A.ballMount(k, { r: .36, gun: .62, lean: .74 }) })
@@ -85,12 +91,12 @@ export function pershingDeck(k, { army, star } = {}) {
     k.at(.7 * M, TOP, 1.62 * M, () => { k.plate(oval(.56, .46, 20), .07, { b: .025 }); k.at(0, .06, 0, () => k.plate(oval(.48, .38, 20), .06, { b: .03 })); k.at(.1, .1, .1, () => A.periscope(k, { s: .85 })); k.at(.42, .08, -.2, () => A.brick(k, .14, .14, .34)) })
     front(.68, .02, () => A.handle(k, .5, .13)); front(1.0, .16, () => k.at(0, -.02, 0, () => A.liftEye(k, .13), [0, PI / 2, 0]))
     // two lamps on the shoulder under a bent guard
-    k.at(1.0 * M, 1.4 * M, 2.42 * M, () => { k.at(0, .02, 0, () => A.lamp(k, .16, { foot: .2, cover: s < 0 })); k.at(.3, .02, -.03, () => A.lamp(k, .1, { foot: .22 })); k.at(.14, .02, .02, () => A.lampGuard(k, .62, .62, .56)) })
+    if (lamps) k.at(1.0 * M, 1.4 * M, 2.42 * M, () => { k.at(0, .02, 0, () => A.lamp(k, .16, { foot: .2, cover: s < 0 })); k.at(.3, .02, -.03, () => A.lamp(k, .1, { foot: .22 })); k.at(.14, .02, .02, () => A.lampGuard(k, .62, .62, .56)) })
     // the boxes
     for (const [a, b] of BOXES) {
       const l = (b - a) * M, x0 = HALF, x1 = 1.63 * M, c = (x0 + x1) / 2, w = x1 - x0
       k.at(c, 1.41 * M, (a + b) / 2 * M, () => {
-        k.box(w, .36, l, { foot: true, b: .03 }); k.at(.0, .35, 0, () => k.plate(rect(w + .05, l - .03, .03), .06, { b: .025 }))
+        k.box(w, .36, l, { foot: true, b: .03 }); ids.push(k.piece); k.at(.0, .35, 0, () => k.plate(rect(w + .05, l - .03, .03), .06, { b: .025 }))
         k.one(() => { for (let i = 0, n = Math.max(2, Math.round(l / .75)); i < n; i++) k.at(-w / 2 + .09, .41, (i + .5) * l / n - l / 2, () => A.brick(k, .16, .05, .17)) })
         k.one(() => { for (let i = 0, n = Math.max(1, Math.round(l / 1.5)); i < n; i++) A.on(k, [w / 2, .22, (i + .5) * l / n - l / 2], [1, 0, 0], () => A.handle(k, .3, .07)) })
       })
@@ -115,7 +121,7 @@ export function pershingDeck(k, { army, star } = {}) {
   // the pintle, and the clamp for the barrel, standing up
   k.at(0, .72 * M, -2.93 * M, () => { k.box(.44, .3, .34, { b: .04 }); k.at(0, .02, -.24, () => k.lathe([[.07, -.05], [.15, -.05], [.15, .05], [.07, .05], [.07, -.05]], { n: 10, m: 'metal' })) })
   k.at(0, 1.51 * M, -2.5 * M, () => { k.mirror(() => k.tube([[.44, -.04, 0], [.4, .2, 0], [.14, .34, 0]], .055, { n: 6, step: 2 })); k.at(0, .56, 0, () => k.lathe([[.17, -.07], [.25, -.07], [.25, .07], [.17, .07], [.17, -.07]], { axis: 'z', n: 14, hi: [2] })); k.at(.26, .6, 0, () => k.rod(.06, .2, { axis: 'y', n: 6, m: 'metal' })) })
-  k.at(1.22 * M, 1.42 * M + .03, 2.02 * M, () => A.tool(k, 'crank', .7))
+  k.at(1.22 * M, 1.42 * M + .03, 2.02 * M, () => A.tool(k, 'crank', .7)); return ids
 }
 
 // ---------------------------------------------------------------- the turret. Its frame: y = 0 is the roof of the hull, z = 0 the middle of its ring.
@@ -179,5 +185,110 @@ models['us-pershing-m26'] = { family: 'us-pershing', real: true, paint: OLIVE, b
   const tur = rig.node(null, [0, 1.72 * M, .76 * M]), g = rig.node(tur, [0, .4 * M, .8 * M])
   rig.add('turret', tur, k => { pershingTurret(k); pershingRoof(k, o) })
   rig.main = rig.add('main', g, k => gun90(k))
+  return { tur }
+} }
+
+// ---------------------------------------------------------------- the T26E4. In metres, inside real().
+/** A flat plate with a hole in it: corners P around it, H around the hole, th thick to the back; it looks along n. */
+export function holedPlate(k, P, H, n, th = .04, m = 'main') {
+  const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], one = a => { const l = Math.hypot(...a); return a.map(v => v / l) }
+  n = one(n); const u = one(sub(P[1], P[0])), v = X(n, u), flat = L => L.map(p => new Vector2(dot(sub(p, P[0]), u), dot(sub(p, P[0]), v))), back = p => p.map((c, i) => c - n[i] * th)
+  const F = flat(P), G = flat(H); if (!ShapeUtils.isClockWise(F) === false) { P = [...P].reverse(); F.reverse() } if (!ShapeUtils.isClockWise(G)) { H = [...H].reverse(); G.reverse() }
+  const all = [...P, ...H], T = ShapeUtils.triangulateShape(F, [G])
+  k.one(() => { A.begin(k, m); for (const [a, b, c] of T) { k.tri(all[a], all[b], all[c], n); k.tri(back(all[a]), back(all[c]), back(all[b]), n.map(c => -c)) } for (const L of [P, H]) L.forEach((a, i) => { const b = L[(i + 1) % L.length], o = X(one(sub(b, a)), n); k.quad(a, back(a), back(b), b, o) }) })
+  return k.piece
+}
+/** The hull as the workshop of the 3rd Armored Division left it: no skirts and no bent ends, only the shelf under the boxes, racks of flat steel at the back, and boiler plates in front that meet in a sharp edge. */
+const superHull = k => real(k, () => {
+  k.mirror(() => {
+    const F = [[2.68, 1.478], [2.3, 1.485], [1.8, 1.43], [-2.12, 1.42], [-2.42, 1.36], [-2.66, 1.25]], out = [1.745, 1.745, 1.745, 1.745, 1.72, 1.56]
+    k.one(() => skin(k, F.map(([z, y], i) => [[1.07, y, z], [out[i], y, z], [out[i], y - .03, z], [1.07, y - .03, z]]), {}))
+    // the strut that held the bent end, and the rack
+    beam(k, [1.13, 1.45, 2.66], [1.13, 1.2, 2.72], .05, .012, { b: 0 }); beam(k, [1.13, 1.2, 2.72], [1.42, 1.455, 2.66], .04, .012, { b: 0 })
+    const R = [[.98, -2.86], [1.53, -2.64], [1.66, -2.26]]; for (const [y, d] of [[1.70, 0], [1.50, .02]]) for (let i = 0; i < 2; i++) beam(k, [R[i][0], y - (i ? 0 : .0), R[i][1]], [R[i + 1][0], y, R[i + 1][1]], .012, .045, { b: 0 })
+    for (const [x, z, y] of [[1.53, -2.64, 1.24], [1.25, -2.75, 1.22], [1.655, -2.28, 1.4]]) beam(k, [x, y, z], [x, 1.72, z], .04, .012, { b: 0, up: [0, 0, 1] })
+  })
+  // the nose: two layers above, one below, welded where they meet
+  const E = [.985, 3.21], T = [1.535, 2.31], at = (x, s, d = 0) => [x, lerp(E[0], T[0], s) - d * .853, lerp(E[1], T[1], s) - d * .523], N = [0, .853, .523], hole = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 2 * PI, x = Math.sin(a) * .16, s = Math.cos(a) * .27; return at(-.68 + x + s * .1, .45 + s - x * .1) })
+  holedPlate(k, [at(-.94, 0), at(1.0, 0), at(1.1, .05), at(1.1, .16), at(.95, 1), at(-.95, 1), at(-.97, .03)], hole, N, .038); const top = k.piece
+  panel(k, [at(1.03, .22, .12), at(1.03, .7, .1), at(-.98, .7, .1), at(-1.12, .6, .1), at(-1.1, .035, .05), at(-.9, .035, .05), at(-.9, .22, .11)], { th: .038, out: N })
+  const L = [.47, 2.79], low = panel(k, [[1.0, E[0] - .03, E[1] + .004], [-1.0, E[0] - .03, E[1] + .004], [-1.1, .9, 3.149], [-1.1, L[0], L[1]], [1.1, L[0], L[1]], [1.1, .9, 3.149]], { th: .038, out: [0, -.6, .8] })
+  // a lamp on each shoulder under one thin hoop
+  for (const s of [1, -1]) k.at(s * 1.01, 1.47, 2.36, () => { k.at(0, 0, 0, () => A.lamp(k, .16, { foot: .16, cover: s < 0 }), [0, 0, 0], 1 / M); k.tube([[-.11, -.02, .07], [-.11, .14, .08], [-.06, .21, .08], [.06, .21, .08], [.11, .14, .08], [.11, -.02, .07]], .009, { n: 5, step: 2 }); k.tube([[0, .21, .08], [0, .17, -.07], [0, 0, -.12]], .009, { n: 5, step: 2 }) })
+  // the weld along the edge, two towing eyes with shackles, a ring on each plate
+  k.one(() => { for (let i = 0; i < 20; i++) beam(k, [-.98 + i * .1, E[0] - .012, E[1] + .004], [-.9 + i * .1, E[0] - .012, E[1] + .004], .022, .022, { b: 0 }) })
+  for (const s of [1, -1]) { put(k, at(s * .38, .07), N, () => { A.prism(k, [[-.05, -.03], [.1, -.03], [.06, .07], [0, .1], [-.05, .07]], { w: .045, b: .008 }); k.at(0, .055, .02, () => k.lathe([[.026, -.026], [.026, .026], [0, .026]], { axis: 'x', n: 8, m: 'ink' })) }, [0, 0, 1]) }
+  const ring = (n, p) => put(k, p, n, () => k.tube(Array.from({ length: 9 }, (_, i) => { const a = i / 8 * PI; return [Math.cos(a) * .045, Math.sin(a) * .06, 0] }), .011, { n: 5, step: 1 })); ring(N, at(.02, .55)); ring(low.n, [0, .9, 3.153])
+  return top
+})
+/** The numbers on the long box of each fender, as the tank was delivered. ids: from pershingDeck. */
+const superNumber = (k, ids) => real(k, () => { for (const s of [1, -1]) put(k, [s * 1.631, 1.545, 0], [s, 0, 0], () => { const o = { m: 'metal', on: ids[s > 0 ? 1 : 4] }; const c = s > 0 ? .162 : .292; k.at(c, 0, 0, () => words(k, 'U.S.A.', .074, o)); k.at(c - .37, 0, 0, () => words(k, '30103292', .074, o)) }) })
+/** A link of the steel track, upright on a wall: a bar with five knuckles for the pins and the horn that runs between the wheels. In metres. */
+const spareLink = k => { k.one(() => { k.at(0, .03, 0, () => A.brick(k, .1, .05, .6)); for (let i = 0; i < 5; i++) k.at(i % 2 ? -.065 : .065, .035, (i - 2) * .122, () => A.brick(k, .055, .062, .112, { b: 0 })) }); k.at(0, .05, 0, () => k.loft([{ y: 0, p: rect(.13, .07) }, { y: .1, p: rect(.06, .03) }], { low: false })); k.one(() => { for (const z of [.17, -.17]) k.at(0, .058, z, () => A.brick(k, .05, .004, .13, { m: 'ink' })) }) }
+/** The first loader's hatch of the Pershing: a ring with two half lids, hinged in front and behind. r in units. */
+export const splitLoader = (k, r = .7) => k.at(0, 0, 0, () => { A.splitHatch(k, { r }); for (const s of [1, -1]) k.at(s * r * .84, .17, 0, () => { A.brick(k, .2, .1, .34, { b: .03 }); k.rod(.05, .46, { axis: 'z', n: 7, m: 'main' }) }) }, [0, PI / 2, 0])
+/** The weight behind the turret of the first two long guns: two slabs of steel, one a little longer, on four ribs. In metres, in the frame of the turret. */
+export function counterweight(k) {
+  k.at(0, 0, 0, () => A.prism(k, [[-1.55, .76], [-1.82, .71], [-2.21, .71], [-2.21, .575], [-1.55, .575]], { w: .92, b: .01 })); k.at(0, 0, 0, () => A.prism(k, [[-1.55, .575], [-2.26, .575], [-2.26, .44], [-1.5, .44]], { w: .95, b: .01 }))
+  for (const x of [-.455, -.152, .152, .455]) k.at(x, 0, 0, () => A.prism(k, [[-1.5, .46], [-2.16, .46], [-2.16, .29], [-1.72, .14], [-1.5, .14]], { w: .035, b: 0 }))
+}
+/** What is on this turret: the cupola, the hatch of two halves, the heavy machine gun under canvas, the spring cases of the long gun with the box at their end, three spare links, handles, the weight. */
+function superRoof(k) {
+  const at = (x, z, fn, r) => k.at(x * M, roofAt(z) * M, z * M, fn, r)
+  at(-.62, -.5, () => k.at(0, -.03, 0, () => A.visionCupola(k, { r: .84 }), [0, 0, 0], [1, .68, 1])); at(.47, -.35, () => splitLoader(k))
+  at(.5, .3, () => A.mushroom(k, .2, .11)); at(-.78, .18, () => A.periscope(k, { s: .9, turning: false }), [.2, 0, 0]); at(-.03, -.3, () => coveredGun(k, { h: .5, tip: .1 })); at(.42, -1.5, () => mastBase(k))
+  at(-.38, -1.58, () => { k.at(0, .2, 0, () => A.brick(k, .1, .4, .12)); for (const x of [-.1, .1]) k.at(x, .5, 0, () => A.brick(k, .04, .2, .12)); k.at(0, .4, 0, () => A.brick(k, .24, .05, .12)) }); at(.02, -1.58, () => A.liftEye(k, .12))
+  // the canvas between turret and shield
+  k.at(0, .42 * M, .7 * M - .04, () => A.on(k, [0, 0, 0], [0, 0, 1], () => k.at(0, -.05, 0, () => { k.plate(A.oblong(1.5 * M, .74 * M, .22), .1, { b: .03 }); k.plate(A.oblong(1.36 * M, .66 * M, .2), .22, { m: 'frame', b: .04 }) })))
+  // three links of the track, upright, and the irons that hold them
+  for (const z of [.02, -.29, -.59]) { const y = .4 * M, Z = z * M, x = pershingWall(y, Z), d = (pershingWall(y, Z - .2) - pershingWall(y, Z + .2)) / .4; A.on(k, [x, y, Z], [1, .1, d], () => { real(k, () => k.at(0, .035, 0, () => spareLink(k))); k.one(() => { for (const s of [1, -1]) k.at(0, .08, s * .55, () => A.brick(k, .18, .16, .05)) }) }) }
+  { const y = .44 * M, z = .03 * M, x = pershingWall(y, z); A.on(k, [x, y, z], [1, .05, .2], () => k.plate(A.oblong(.5, .96, .2), .06, { b: .02 })) }
+  const wall = (s, y, z, fn, up) => { const Y = y * M, Z = z * M, x = pershingWall(Y, Z), d = (pershingWall(Y, Z - .15) - pershingWall(Y, Z + .15)) / .3; A.on(k, [s * x, Y, Z], [s, .08, d], fn, up) }
+  for (const s of [1, -1]) wall(s, .56, -1.28, () => A.liftEye(k, .15), [0, .3, 1])
+  // handles bent like an L on the right wall, with an eye and a step between them; a clamp and two steps on the left
+  for (const [z, q] of [[.3, 1], [-.64, -1]]) wall(-1, .39, z, () => k.tube([[0, -.02, .2], [0, .09, .18], [0, .09, -.14], [q * .05, .09, -.19], [q * .16, .09, -.19], [q * .17, -.02, -.19]], .03, { n: 6, step: 1 }))
+  wall(-1, .48, -.17, () => A.liftEye(k, .09)); wall(-1, .2, -.17, () => A.handle(k, .3, .09))
+  wall(1, .3, -.9, () => { A.brick(k, .16, .16, .22); k.at(0, .1, 0, () => A.brick(k, .26, .06, .08, { m: 'frame' })) }); wall(1, .6, .32, () => { A.brick(k, .1, .16, .1); k.at(0, .1, 0, () => A.brick(k, .2, .05, .06, { m: 'frame' })) })
+  real(k, () => {
+    counterweight(k)
+    // the springs that carry the weight of the long barrel, in two cases, and the box over their rear end
+    for (const x of [-.2, -.42]) k.at(x, .71, 1.66, () => {
+      k.lathe([[.07, .03], [.07, 0], [.088, 0], [.088, -1.32]], { axis: 'z', n: 14, hi: [2] }); k.lathe([[.072, .002], [.072, -.05], [0, -.05]].reverse(), { axis: 'z', n: 12, m: 'ink' }); k.lathe([[.02, -.05], [.02, .0], [0, .004]], { axis: 'z', n: 7, m: 'metal' }); k.lathe([[.088, -.53], [.1, -.53], [.1, -.47], [.088, -.47]], { axis: 'z', n: 14, hi: [1] })
+    }, [Math.atan(.3 / 1.27), 0, 0])
+    k.at(-.31, .9, 1.17, () => k.box(.14, .05, .09, { b: .01 }))
+    const six = (w, h) => [[-w, -.06], [w, -.06], [w, h - .14], [w - .13, h], [-w + .13, h], [-w, h - .14]]
+    k.at(-.31, .78, .46, () => k.at(0, 0, 0, () => { k.plate(six(.29, .38), .024, { b: .004 }); k.at(0, -.28, 0, () => k.plate(six(.265, .345), .285, { b: .01 })) }, [PI / 2, 0, 0], [1, 1, -1]))
+  })
+}
+/** The gun shield with a front plate of a Panther welded to it, two bent plates on its sides, the bracket of the springs; and the 90 mm gun T15E1 with two windows in its brake. tip: where it ends before the pivot, in units. */
+export function gunT15(k, { tip = 5.59 * M } = {}) {
+  pershingShield(k)
+  real(k, () => {
+    const a = .57, b = -.68, plate = panel(k, [[a, -.3, .48], [a, .225, .48], [b, .225, .48], [b, -.3, .48]], { th: .08, out: [0, 0, 1] })
+    for (const [x, r] of [[.41, .032], [-.53, .034]]) k.at(x, .09, .481, () => { k.lathe([[r, .004], [0, .004]], { axis: 'z', n: 12, m: 'ink' }) })
+    k.lathe([[.165, .47], [.165, .515], [.13, .53], [.13, .57], [.105, .57]], { axis: 'z', n: 20, hi: [1, 3] })
+    for (const s of [1, -1]) {
+      const w = s > 0 ? 0 : .12, Q = L => L.map(([x, y, z]) => [s * (x + w), y, z]), e = { th: .038, out: [s, 0, .4] }, f = s > 0 ? a : -b - .12
+      panel(k, Q([[f, -.06, .46], [f, .21, .46], [.88, .21, -.02], [.88, -.1, -.02]]), e); panel(k, Q([[.88, -.1, -.02], [.88, .22, -.02], [.89, .31, -.035], [.91, .37, -.06], [.95, .395, -.105], [1.06, .4, -.23], [1.06, -.13, -.23]]), e)
+      panel(k, Q([[1.06, -.13, -.23], [1.06, .4, -.23], [1.19, .4, -.68], [1.19, .07, -.68], [1.178, -.02, -.64], [1.15, -.09, -.54], [1.11, -.125, -.4]]), e)
+      // beads of weld at the plate and between the two halves
+      k.one(() => { for (let i = 0; i < 9; i++) k.at(s * (f + w + .004), -.045 + i * .03, .464, () => A.brick(k, .03, .02, .03), [0, 0, i % 2 * .5]); for (let i = 0; i < 13; i++) k.at(s * (1.064 + w), -.12 + i * .04, -.225, () => A.brick(k, .016, .028, .022), [0, 0, i % 2 * .4]) })
+    }
+    // the bracket that held the springs, on the shield
+    for (const x of [-.06, -.56]) k.at(x, 0, 0, () => A.prism(k, [[.16, .24], [.34, .21], [.42, .39], [.28, .47]], { w: .025, b: .005 })); beam(k, [-.57, .36, .3], [-.05, .36, .3], .04, .05)
+    return plate
+  })
+  let end = tip
+  k.moving('recoil', [0, 0, .8], () => { const l = .44 * M, z = tip - l, r = .066 * M; A.barrel(k, [[.5 * M, .1 * M], [1.1 * M, .099 * M], [z - .24, r], [z - .22, .074 * M], [z - .03, .074 * M], [z, .07 * M]], { open: false, n: 16 }); end = A.brake(k, z, .07 * M, { form: 'double', R: .14 * M, l, bore: .08 }) })
+  return { mouth: [[0, 0, end]] }
+}
+
+// T26E4 "Super Pershing", temporary pilot no. 1, 3rd Armored Division, Germany, April 1945: the Pershing with a gun as long as its whole hull, two spring cases over the gun shield, a flat plate cut from a Panther with two bent ears before the turret, a wedge of boiler plate on the nose, no skirts, and a stepped steel weight at the back of the turret.
+models['us-pershing-t26e4'] = { family: 'us-pershing', real: true, paint: OLIVE, build(rig) {
+  pershingGear(rig)
+  rig.add('body', null, k => { pershingHull(k, { fenders: false }); const ids = pershingDeck(k, { lamps: false }); superHull(k); superNumber(k, ids) })
+  const tur = rig.node(null, [0, 1.72 * M, .76 * M]), g = rig.node(tur, [0, .4 * M, .8 * M])
+  rig.add('turret', tur, k => { pershingTurret(k); superRoof(k) })
+  rig.main = rig.add('main', g, k => gunT15(k))
   return { tur }
 } }

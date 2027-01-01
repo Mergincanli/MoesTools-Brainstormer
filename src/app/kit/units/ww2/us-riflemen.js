@@ -25,7 +25,7 @@ models['us-inf-rifleman-garand'] = {
 
 // ================================================================ the first bazooka
 /**
- * The bazooka M1 of 1942 in centimetres: 1.38 m of plain pipe; under it two round grips of reddish wood, the front one without anything, the rear one with the trigger in a bent strap of steel, and behind them the board for the shoulder, cut off slanting; a sheet over the part where the cheek lies, on its left front corner the rear sight, at the muzzle on the left a slotted plate as front sight; on top near the breech the box of the contact with its wire, and around the breech a ring of wire on four stays.
+ * The bazooka M1 of 1942 in centimetres: 1.38 m of plain pipe; under it two round grips of reddish wood, the front one without anything, the rear one with the trigger in a bent strap of steel, and behind them the board for the shoulder, cut off slanting; a sheet over the part where the cheek lies, on its left front corner the rear sight, at the muzzle on the left a slotted plate as front sight, which hangs down: the slot for the shortest range is the upper one; on top near the breech the box of the contact with its wire, and around the breech a ring of wire on four stays.
  * In the right hand the rear grip; front: the front grip, for whoever holds it there. m: the slot of the pipe, loaded: the fins of a rocket look out behind.
  */
 export const bazookaM1 = { len: 138, grip: { at: [0, -9.2, 0], bar: [0, 1, .04], thick: 2.0 }, grip2: { at: [0, -9.2, 27], bar: [0, 1, 0], thick: 2.0 }, muzzle: 61, shoulder: -41, r: 3.3, draw(k, { m = 'panel', wood = 'frame', steel = 'metal', sling = false, loaded = false } = {}) {
@@ -39,8 +39,8 @@ export const bazookaM1 = { len: 138, grip: { at: [0, -9.2, 0], bar: [0, 1, .04],
   // the board: its front edge slants, its rear one stands against the shoulder
   fin(k, [[-16.6, -3.2], [-38.4, -3.2], [-39.2, -4.4], [-38.2, -14.2], [-36.2, -16.4], [-29.6, -17], [-27.8, -16.4]], 2.9, { m: wood, b: .6 }); box(0, -3.5, -28, 3.6, .7, 23, steel, .1)
   k.mirror(() => { k.at(1.42, -7.2, -28.4, () => k.lathe([[1.15, 0], [1.05, .3], [.6, .35], [.55, .1], [0, .1]], { axis: 'x', n: 10, m: steel })); for (const [z, y] of [[-22.4, -5.6], [-34.6, -6], [-31.4, -14.6]]) k.at(1.42, y, z, () => k.lathe([[.5, 0], [.35, .2], [0, .22]], { axis: 'x', n: 6, m: 'ink' })) })
-  // the sights at the left: a small bent leaf on the sheet, a plate with a slot at the muzzle
-  box(4.0, 2.4, 9.2, 1.1, 2.0, 2.2); box(5.0, 4.4, 10, .35, 4.6, 2.6); k.at(3.6, 1.2, 56.6, () => k.box(1.6, 3.2, 5.4, { m, b: .3 })); for (const z of [54.6, 58.2]) box(4.3, 6.6, z, .45, 8.6, 1.1, m, .1); box(4.3, 11, 56.4, .45, 1.1, 4.7, m, .1); for (const y of [4.6, 6.8, 9]) k.at(4.3, y, 56.4, () => k.box(.3, .35, 2.6, { m: steel, b: 0 }))
+  // the sights at the left: a small bent leaf on the sheet, a plate with slots that hangs down beside the muzzle
+  box(4.0, 2.4, 9.2, 1.1, 2.0, 2.2); box(5.0, 4.4, 10, .35, 4.6, 2.6); k.at(3.6, -1.0, 56.6, () => k.box(1.6, 3.6, 5.4, { m, b: .3 })); for (const z of [54.6, 58.2]) box(4.3, -6.4, z, .45, 9, 1.1, m, .1); box(4.3, -11, 56.4, .45, 1.1, 4.7, m, .1); for (const y of [-4.4, -6.6, -8.8]) k.at(4.3, y, 56.4, () => k.box(.3, .35, 2.6, { m: steel, b: 0 }))
   // the box of the contact on top, its wire along the pipe to the grip, the bands
   k.at(0, 3.0, -59, () => k.loft([{ y: 0, p: [[-2.5, -4.6], [2.5, -4.6], [2.5, 4.6], [-2.5, 4.6]] }, { y: 2.4, p: [[-2.4, -4.4], [2.4, -4.4], [2.4, 4.4], [-2.4, 4.4]] }, { y: 3.5, p: [[-1.5, -3.6], [1.5, -3.6], [1.5, 3.6], [-1.5, 3.6]] }], { m })); wire([[1.1, 3.6, -54], [2.2, 2.9, -50], [2.6, 2.4, -46], [2.7, 2.3, -27.4]], .28); wire([[0, 3.6, -64], [0, 3.6, -71], [0, 4.4, -73]], .28)
   for (const z of [-44, -68]) turn([[3.3, z - .7], [3.6, z - .6], [3.6, z + .6], [3.3, z + .7]], steel); box(0, 3.9, -74.6, 2.0, 1.3, 3.4, steel)
@@ -80,7 +80,7 @@ models['us-inf-bazooka'] = {
     coat: { ...woolShirt(), upper(k, ...a) { const S = woolShirt().upper(k, ...a); if (a[1] > 0) blueDevils(k, S); return S } }, legs: woolTrousers(),
     head(k) { fieldFace(k, { who: 'b', stubble: .9, tired: 1 }); helmetM1(k, { strap: 'back' }) },
     belt(k, S) { pistolBelt(k, S); carbinePouch(k, S, { at: .1 }); firstAid(k, S, { at: -.13 }); canteen(k, S, { at: .36 }) },
-    chest(k, S) { acrossBack(k, S, guns.carbine) },
+    chest(k, S) { acrossBack(k, S, guns.carbine, { at: [.02, .42, -.92], tilt: .7 }) },
   }),
 }
 

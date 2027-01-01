@@ -177,8 +177,8 @@ export function matildaLamp(k, hat = false) {
   lz(k, [[0, -.12], [.07, -.1], [.12, -.02], [.135, .04], [.135, .065], [.118, .07]], { n: 16, hi: [3] }); lz(k, [[.12, .062], [0, .068]], { m: 'frame', n: 14 }); k.at(0, 0, .068, () => brick(k, .12, .035, .006, { m: 'glass' })); k.at(.09, -.04, -.05, () => brick(k, .14, .04, .04)); k.at(-.13, -.06, .0, () => pipe(k, [[0, .1, 0], [-.01, 0, .0], [.03, -.1, -.03]], .009, 'frame', 4))
   if (hat) k.at(0, .01, .085, () => helmet(k), [PI / 2 - .1, 0, 0])
 }
-/** A British steel helmet lying on a surface, Y out of it. */
-export const helmet = (k, m = 'frame') => k.lathe([[.148, 0], [.15, .008], [.112, .03], [.103, .062], [.08, .1], [.04, .12], [0, .125]], { n: 18, soft: true, m })
+/** A British steel helmet lying on a surface, Y out of it: a broad, nearly flat brim, 0.30 m across, and a low round crown that takes up two thirds of it. */
+export const helmet = (k, m = 'frame') => { k.lathe([[.146, 0], [.152, .004], [.15, .011], [.106, .027]], { n: 20, hi: [2], m }); k.lathe([[.109, .02], [.107, .04], [.097, .067], [.075, .091], [.042, .106], [0, .111]], { n: 18, soft: true, m }) }
 
 // ---------------------------------------------------------------- the turret, in the same metres as the hull
 const FOOT = [[0, .93], [.56, .96], [.75, .93], [.87, .72], [.93, .49], [.95, .26], [.88, -.03], [.75, -.26], [.55, -.45], [.32, -.56], [0, -.58]]
@@ -220,8 +220,8 @@ export function matildaRoof(k, { open = false } = {}) {
 const periscope = k => { k.at(0, .03, 0, () => brick(k, .13, .07, .08, { m: 'ink' })); k.at(0, .07, .0, () => brick(k, .18, .014, .14), [-.15, 0, 0]) }
 /** The bracket of the smoke tubes on the right wall, empty: a plate with two claws and a slanted bar. Y out of the wall, front at -X. */
 const smokeRack = k => { k.plate(rect(.2, .2, .02), .02, { b: .006 }); for (const z of [.05, -.06]) k.at(.08, .05, z, () => { brick(k, .15, .05, .05, { m: 'frame' }); k.at(.05, .03, 0, () => brick(k, .05, .1, .07, { m: 'frame' })) }); k.at(-.12, .03, .02, () => brick(k, .03, .03, .25), [0, .35, 0]); k.at(.1, .06, -.14, () => brick(k, .1, .07, .08)) }
-/** Two smoke tubes in that bracket, they point ahead and up. Y out of the wall, front at -X. */
-export const matildaSmoke = k => { k.plate(rect(.16, .3, .02), .02, { b: .006 }); for (const z of [.1, -.06]) A.on(k, [0, .09, z], [-.8, .1, .55], () => { k.lathe([[0, -.15], [.03, -.15], [.035, -.06], [.052, -.05], [.052, .2], [.045, .2], [.044, .05], [0, .05]], { n: 12, m: 'frame', hi: [5] }); k.lathe([[.045, .1], [0, .1]], { n: 10, m: 'ink' }); k.at(0, -.19, 0, () => k.lathe([[.012, 0], [.012, .06]], { n: 5, m: 'metal' })) }, [0, 0, 1]) }
+/** Two wide smoke tubes side by side in that bracket, steep: they throw up and ahead. Y out of the wall, front at -X. */
+export const matildaSmoke = k => { k.plate(rect(.16, .26, .02), .02, { b: .006 }); k.at(.02, .1, -.02, () => brick(k, .05, .2, .04, { m: 'frame' })); for (const y of [.075, .19]) A.on(k, [0, y, -y * .35], [-.43, .05, .9], () => { k.lathe([[0, -.2], [.03, -.2], [.035, -.14], [.056, -.13], [.056, .17], [.049, .17], [.049, .1]], { n: 14, hi: [4, 5] }); k.lathe([[.05, .1], [0, .1]], { n: 12, m: 'ink' }); k.at(0, -.24, 0, () => k.lathe([[.012, 0], [.012, .06]], { n: 5, m: 'metal' })) }, [0, 1, 0]) }
 
 // ---------------------------------------------------------------- the gun. y = 0 is its axis, z = 0 the trunnions, 1.0 in front of the cupola
 /** The 2-pounder of British tanks in metres: a thick sleeve, a plain thin barrel without a brake. from and tip: where it leaves the mantlet and where it ends. Returns the muzzle. */
@@ -235,9 +235,9 @@ export function matildaMantlet(k, { mg = false } = {}) {
   k.at(-.26, .0, .2, () => brick(k, .075, .075, .006, { m: 'ink' })); k.at(.3, 0, .165, () => { lz(k, [[.05, 0], [.05, .03], [.042, .035], [.02, .03]], { n: 12 }); lz(k, [[.022, .032], [0, .032]], { n: 8, m: 'ink' }) })
   if (mg) k.at(-.26, 0, .18, () => lz(k, [[.02, 0], [.02, .12], [.014, .13], [.014, .24], [.02, .25], [.02, .27], [0, .27]], { n: 8, m: 'frame' }))
 }
-/** A mast with its flags on the right back of the turret: flags: [height, colour slot]. */
+/** A mast with its flags on the right back of the turret: flags: [height, colour slot, how far the tip hangs below the top, how far it blows back]. */
 function mast(k, h, flags, lean = 0) {
-  k.at(-.47, 2.02, -.42, () => { k.at(.02, .0, .05, () => brick(k, .12, .02, .14)); k.lathe([[.04, .01], [.04, .03], [.025, .05], [.022, .12], [.03, .14], [0, .16]], { n: 8, m: 'frame' }); k.at(0, .14, 0, () => { k.lathe([[.011, 0], [.007, h], [0, h]], { n: 5, m: 'frame' }); flags.forEach(([y, m]) => { k.one(() => { A.begin(k, m); const P = [[0, y, 0], [0, y - .17, 0], [.02, y - .12, -.26]], n = [1, 0, .08]; k.tri(P[0], P[1], P[2], unit(n)); k.tri(P[0], P[2], P[1], unit(n.map(v => -v))) }) }) }, [0, 0, lean]) })
+  k.at(-.47, 2.02, -.42, () => { k.at(.02, .0, .05, () => brick(k, .12, .02, .14)); k.lathe([[.04, .01], [.04, .03], [.025, .05], [.022, .12], [.03, .14], [0, .16]], { n: 8, m: 'frame' }); k.at(0, .14, 0, () => { k.lathe([[.011, 0], [.007, h], [0, h]], { n: 5, m: 'frame' }); flags.forEach(([y, m, down = .2, back = .15]) => { k.one(() => { A.begin(k, m); const P = [[0, y, 0], [0, y - .17, 0], [.02, y - down, -back]], n = [1, 0, .08]; k.tri(P[0], P[1], P[2], unit(n)); k.tri(P[0], P[2], P[1], unit(n.map(v => -v))) }) }) }, [0, 0, lean]) })
 }
 
 // ---------------------------------------------------------------- paint
@@ -298,7 +298,7 @@ models['uk-matilda-2'] = { family: 'uk-matilda', real: true, paint: CAUNTER, bui
       plain(k, id) {
         for (const s of [1, -1]) k.at(s * 1.06, 1.1, 1.72, () => matildaRack(k), [.07, 0, 0])
         // right: name and number, a helmet on the plate, the flap that stands upright on the back
-        put(k, sidePlate(.5, 1.28), [-1, .3, 0], () => name(k, 'T6980', .085, { on: id })); put(k, castPlate(.2, .45), CAST, () => name(k, 'GAMECOCK', .085, { on: id }))
+        put(k, sidePlate(.5, 1.28), [-1, .3, 0], () => name(k, 'T.6980', .085, { on: id })); put(k, castPlate(.2, .45), CAST, () => name(k, 'GAMECOCK', .085, { on: id }))
         put(k, castPlate(.62, .5), CAST, () => k.at(0, .03, 0, () => helmet(k))); k.at(-1.07, 1.28, -2.56, () => brick(k, .44, .34, .025))
         // left: the shackle bolted to the nose with five bars behind it, rope and a lamp box on the mudguard
         put(k, [.52, .775, 2.03], [0, .8, .6], () => { k.one(() => { for (let i = 0; i < 5; i++) k.at((i - 2) * .05, .04, .19, () => brick(k, .018, .03, .3, { m: 'frame' })) }); kit(k, [0, .05, -.02], [0, 1, 0], () => A.shackle(k, { w: .2, l: .34, r: .045 })); for (const z of [.0, -.13]) k.at(-.06 - z * .4, .05, z, () => k.lathe([[.032, 0], [.03, .04], [0, .045]], { n: 6, m: 'metal' })) })
@@ -311,7 +311,7 @@ models['uk-matilda-2'] = { family: 'uk-matilda', real: true, paint: CAUNTER, bui
       fields(k) { put(k, [-.8, 1.91, .22], [-1, .2, 0], () => smokeRack(k)) },
       plain(k) {
         put(k, [-.84, 1.74, .44], [-1, .2, .1], () => helmet(k), [0, 1, 0]); hook(k)
-        put(k, [.57, 2.25, -.02], [1, .25, .2], () => helmet(k)); mast(k, 1.15, [[1.12, 'accent']])
+        put(k, [.57, 2.25, -.02], [1, .25, .2], () => helmet(k)); mast(k, 1.5, [[1.43, 'trim', .19, .07]])
       },
     },
   })
@@ -325,25 +325,25 @@ models['uk-matilda-2-command'] = { family: 'uk-matilda', real: true, paint: { ..
       fields(k) { k.mirror(() => k.at(.68, .92, 2.24, () => matildaLamp(k))) },
       plain(k, id, skirt) {
         for (const s of [1, -1]) { k.at(s * 1.06, 1.1, 1.72, () => matildaRack(k), [.07, 0, 0]); k.at(s * .45, .70, 2.22, () => A.on(k, [0, 0, 0], [0, .75, .66], () => kit(k, [0, .05, 0], [0, 1, 0], () => A.shackle(k, { w: .2, l: .34, r: .045 })))) }
-        put(k, sidePlate(.52, 1.255), [-1, .3, 0], () => name(k, 'T6849', .1, { on: id })); put(k, [-SKIRT, .985, -.05], [-1, 0, 0], () => name(k, 'DEFIANCE', .085, { on: skirt }))
+        put(k, sidePlate(.52, 1.255), [-1, .3, 0], () => name(k, 'T.6849', .1, { on: id })); put(k, [-SKIRT, .985, -.05], [-1, 0, 0], () => name(k, 'DEFIANCE', .085, { on: skirt }))
         // the bar with its grip on the foot of the cast plate, a roll of canvas behind the air hood, a tin on the back
         put(k, castPlate(.45, .12), CAST, () => k.at(0, .03, 0, () => lx(k, [[0, -.15], [.016, -.14], [.016, .14], [0, .15]], { n: 7, m: 'frame' }))); k.at(.6, 1.45, -.9, () => { lx(k, [[0, -.32], [.09, -.3], [.095, 0], [.09, .3], [0, .32]], { n: 10, m: 'rubber' }); k.one(() => { for (const x of [.17, -.2]) k.at(x, 0, 0, () => lx(k, [[.097, 0], [.1, 0], [.1, .03], [.097, .03]], { n: 10, m: 'frame' })) }) })
       },
     },
     head: {
       plain(k) {
-        put(k, [-.79, 1.93, .25], [-1, .2, 0], () => matildaSmoke(k)); put(k, [-.8, 1.9, .5], [-1, .2, .15], () => k.at(0, .01, 0, () => helmet(k, 'main'))); put(k, [-.85, 1.66, .46], [-1, .2, .15], () => k.at(0, .01, 0, () => helmet(k, 'main')))
+        put(k, [-.83, 1.84, .26], [-1, .25, 0], () => { matildaSmoke(k); k.at(.06, .07, -.3, () => lz(k, [[0, -.13], [.07, -.12], [.085, 0], [.075, .1], [0, .12]], { n: 8, m: 'rubber' }), [0, .2, 0]) }); put(k, [-.8, 1.9, .5], [-1, .2, .15], () => k.at(0, .01, 0, () => helmet(k, 'main'))); put(k, [-.85, 1.66, .46], [-1, .2, .15], () => k.at(0, .01, 0, () => helmet(k, 'main')))
         put(k, [-.845, 1.56, .72], [-1, .25, .35], () => { A.begin(k, 'accent'); const P = (q, i) => [Math.sin(i / 3 * PI * 2) * q, .012, Math.cos(i / 3 * PI * 2) * q]; for (let i = 0; i < 3; i++) k.quad(P(.11, i), P(.11, i + 1), P(.06, i + 1), P(.06, i), [0, 1, 0]) })
         // left: a helmet and a bag at the front edge, the rolled canvas in its frame
         put(k, [.82, 1.75, .62], [1, .15, .3], () => { k.at(0, .01, 0, () => helmet(k, 'main')); k.at(.02, .05, -.2, () => brick(k, .12, .09, .2, { m: 'rubber' })) }); hook(k)
-        k.at(.83, 1.66, .0, () => lz(k, [[0, -.3], [.1, -.28], [.12, -.1], [.115, .2], [.09, .28], [0, .3]], { n: 9, m: 'rubber' }), [0, -.3, 0]); mast(k, 1.25, [[1.22, 'frame'], [.98, 'frame']])
+        k.at(.83, 1.66, .0, () => lz(k, [[0, -.3], [.1, -.28], [.12, -.1], [.115, .2], [.09, .28], [0, .3]], { n: 9, m: 'rubber' }), [0, -.3, 0]); mast(k, 1.3, [[1.23, 'frame', .2, .16], [.84, 'frame', .33, .11]])
       },
     },
   })
 } }
 /** Names and numbers in painted letters, each from strokes on a field 2 wide and 4 high. h: how high, on: the id of the plate below. In metres, +Z up. */
-const LETTERS = { T: '04-24 14-10', H: '00-04 24-20 02-22', R: '00-04-24-22-02 12-20', U: '04-00-20-24', L: '04-00-20', 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', A: '00-04-24-20 02-22', C: '24-14-03-01-10-20', E: '24-04-00-20 02-22', F: '24-04-00 02-22', D: '00-04-14-23-21-10-00', G: '24-04-00-20-22-12', I: '10-14', K: '04-00 24-02-20', M: '00-04-12-24-20', N: '00-04-20-24', O: '00-20-24-04-00', S: '24-14-03-21-10-00' }
+const LETTERS = { T: '04-24 14-10', H: '00-04 24-20 02-22', R: '00-04-24-22-02 12-20', U: '04-00-20-24', L: '04-00-20', '.': '00-01', 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', A: '00-04-24-20 02-22', C: '24-14-03-01-10-20', E: '24-04-00-20 02-22', F: '24-04-00 02-22', D: '00-04-14-23-21-10-00', G: '24-04-00-20-22-12', I: '10-14', K: '04-00 24-02-20', M: '00-04-12-24-20', N: '00-04-20-24', O: '00-20-24-04-00', S: '24-14-03-21-10-00' }
 export function name(k, text, h = .1, { m = 'accent', on } = {}) {
-  const u = h / 4, w = h * .17, step = 2.9 * u, W = text.length * step
-  painted(k, on, () => k.one(() => { A.begin(k, m); [...text].forEach((c, i) => { const x0 = W / 2 - i * step; for (const l of (LETTERS[c] ?? '').split(' ')) { const P = l.split('-').map(q => [x0 - q[0] * u, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / d * w / 2, (b[1] - a[1]) / d * w / 2]; k.quad(...[[a[0] - e[0] - e[1], a[1] - e[1] + e[0]], [b[0] + e[0] - e[1], b[1] + e[1] + e[0]], [b[0] + e[0] + e[1], b[1] + e[1] - e[0]], [a[0] - e[0] + e[1], a[1] - e[1] - e[0]]].map(([x, z]) => [x, .007, z]), [0, 1, 0]) } } }) }))
+  const u = h / 4, w = h * .17, step = 2.9 * u; let W = 0; const at = [...text].map(c => (W += c === '.' ? step * .4 : step) - (c === '.' ? step * .4 : step)) // a full stop takes little room
+  painted(k, on, () => k.one(() => { A.begin(k, m); [...text].forEach((c, i) => { const x0 = W / 2 - at[i]; for (const l of (LETTERS[c] ?? '').split(' ')) { const P = l.split('-').map(q => [x0 - q[0] * u, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / d * w / 2, (b[1] - a[1]) / d * w / 2]; k.quad(...[[a[0] - e[0] - e[1], a[1] - e[1] + e[0]], [b[0] + e[0] - e[1], b[1] + e[1] + e[0]], [b[0] + e[0] + e[1], b[1] + e[1] - e[0]], [a[0] - e[0] + e[1], a[1] - e[1] - e[0]]].map(([x, z]) => [x, .007, z]), [0, 1, 0]) } } }) }))
 }

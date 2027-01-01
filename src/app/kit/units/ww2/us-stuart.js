@@ -355,13 +355,13 @@ export function m3Doors(k, { open = false } = {}) {
   })
   k.one(() => { for (const y of [1.34, 1.42, 1.5, 1.58]) m3Screen(k, 0, y, () => k.lathe([[.013, 0], [0, .012]], { n: 5 })) })
 }
-/** What is on the front: the bar across the plate, its seam with a handle, the machine gun of the man on the right in a housing like a pot, the siren beside it, lugs and the folding step on the nose, the sights of the guns in the ledges. */
-export function m3Nose(k) {
+/** What is on the front: the bar across the plate, its seam with a handle, the machine gun of the man on the right in a housing like a pot, the siren beside it, lugs and the folding step on the nose, the sights of the guns in the ledges. gun: false leaves the housing empty, with a dark hole. */
+export function m3Nose(k, { gun = true } = {}) {
   m3Glacis(k, .2, 1.655, () => { A.brick(k, 1.02, .012, .07, { foot: true }); k.at(0, .03, .015, () => A.brick(k, 1.02, .05, .012)) }, [0, 0, 1])
   m3Glacis(k, .2, 1.24, () => { A.brick(k, 1.04, .012, .06, { foot: true }); k.at(.03, .0, -.07, () => { A.brick(k, .03, .03, .12, { foot: true }) }); k.at(.03, .01, -.02, () => bent(k, [[-.05, 0, 0], [-.05, .09, .01], [.05, .09, .01], [.05, 0, 0]], .009), [0, PI / 2, 0]); k.one(() => { for (let i = 0; i < 9; i++) k.at((i - 4) * .12, .012, 0, () => k.lathe([[.011, 0], [0, .01]], { n: 5 })) }) }, [0, 0, 1])
   // the seam of the plate over the gears, and the plate the machine gun stands on
   m3Glacis(k, .2, 1.03, () => k.at(0, .004, 0, () => A.brick(k, .005, .008, .36, { m: 'ink' })), [0, 0, 1]); k.at(-.42, 1.165, 1.26, () => {
-    k.loft([{ y: -.11, p: A.oblong(.34, .42, .12, 4) }, { y: .0, p: A.oblong(.3, .36, .12, 4) }, { y: .05, p: A.oblong(.22, .26, .09, 4) }]); k.at(0, .0, 0, () => { k.lathe([[.1, -.06], [.125, .06], [.125, .17], [.11, .2], [.085, .205]], { axis: 'z', n: 18, hi: [2], soft: true }); k.lathe([[.085, .18], [.075, .22], [.04, .25], [.03, .255]], { axis: 'z', n: 14, soft: true, m: 'frame' }); k.lathe([[.019, .22], [.019, .5], [.012, .5], [0, .47]], { axis: 'z', n: 8, m: 'frame' }) })
+    k.loft([{ y: -.11, p: A.oblong(.34, .42, .12, 4) }, { y: .0, p: A.oblong(.3, .36, .12, 4) }, { y: .05, p: A.oblong(.22, .26, .09, 4) }]); k.at(0, .0, 0, () => { k.lathe([[.1, -.06], [.125, .06], [.125, .17], [.11, .2], [.085, .205]], { axis: 'z', n: 18, hi: [2], soft: true }); if (gun) { k.lathe([[.085, .18], [.075, .22], [.04, .25], [.03, .255]], { axis: 'z', n: 14, soft: true, m: 'frame' }); k.lathe([[.019, .22], [.019, .5], [.012, .5], [0, .47]], { axis: 'z', n: 8, m: 'frame' }) } else { k.lathe([[.085, .205], [.078, .215], [.066, .212], [.062, .19]], { axis: 'z', n: 16, hi: [1] }); k.lathe([[.064, .2], [0, .198]], { axis: 'z', n: 14, m: 'ink' }) } })
   })
   k.at(-.64, 1.02, 1.5, () => { A.brick(k, .05, .12, .05); uni(k, 0, .05, 0, () => siren(k)) })
   k.mirror(() => {
@@ -392,6 +392,14 @@ export function m3Guards(k, { desert = false, lamps = true, tone = () => 'main' 
     })
   })
 }
+/** The two flags at the top of an aerial that leans back (its foot is the origin, its tip at y = q): a pointed one with a white ring, a tiny one below it. They fly level, to the back. */
+const pennants = (k, q) => k.one(() => {
+  const at = (d, y, t, drop = 0) => [d, q - y + t * .58 - drop * .81, -t * .81 - drop * .58]
+  for (const d of [.002, -.002]) {
+    A.begin(k, 'panel'); face(k, [at(d, 0, 0), at(d, .2, 0), at(d, .17, .22, .0), at(d, .1, .38, .03), at(d, .02, .2)], [d, 0, 0]); face(k, [at(d, .33, 0), at(d, .43, 0), at(d, .38, .1, .02)], [d, 0, 0])
+    A.begin(k, 'accent'); for (let i = 0; i < 14; i++) { const p = (j, r) => { const a = j / 14 * PI * 2; return at(d * 2.5, .1, .13 + Math.cos(a) * r, Math.sin(a) * r) }; face(k, [p(i, .056), p(i + 1, .056), p(i + 1, .034), p(i, .034)], [d, 0, 0]) }
+  }
+})
 /** The deck over the engine: the hump of the air intake with wire mesh in front, two filler caps, the doors with their handles, a can for the air filter at each corner behind the ledges with its ribbed hose, the foot of the aerial. */
 export function m3Deck(k, { aerial = 1.1, load } = {}) {
   A.prism(k, [[-.72, RY - .01], [-.745, 1.675], [-.934, 1.76], [-1.145, 1.67], [-1.15, RY - .01]], { w: .91, b: .008 }); A.on(k, [0, 1.72, -.845], [0, .912, .41], () => { k.at(0, .006, 0, () => A.brick(k, .84, .01, .15, { m: 'ink' })); k.one(() => { for (let i = 0; i < 22; i++) k.at((i - 10.5) * .039, .013, 0, () => A.brick(k, .007, .006, .15)); for (let i = 0; i < 4; i++) k.at(0, .014, (i - 1.5) * .04, () => A.brick(k, .84, .006, .007)) }) })
@@ -405,7 +413,7 @@ export function m3Deck(k, { aerial = 1.1, load } = {}) {
     const H = [[.93, 1.715, -1.31], [.84, 1.745, -1.31], [.75, 1.735, -1.3], [.7, 1.69, -1.29], [.69, 1.64, -1.285]]; k.tube(H, .038, { n: 9, step: 2 }); k.one(() => { for (let i = 0; i < 4; i++) k.at(.875 - i * .032, 1.737 + .004 * (i % 3), -1.31, () => X(k, [[.03, -.008], [.046, 0], [.03, .008]], { n: 9 })) })
   })
   // the foot of the aerial leans back on its bracket, right of the hump
-  k.at(-.37, RY, -1.2, () => { k.at(0, .035, 0, () => A.brick(k, .15, .07, .2)); k.at(0, .07, 0, () => k.at(0, 0, 0, () => mastBase(k), [-.62, 0, 0], .8 / M)); if (aerial) k.at(0, .07, 0, () => k.at(0, 0, 0, () => { k.lathe([[.007, .24], [.0045, .3 + aerial], [0, .3 + aerial]], { n: 4, m: 'frame' }); if (load === 'uk') k.one(() => { A.begin(k, 'panel'); for (const [q, c] of [[.3 + aerial, 1], [.12 + aerial, 1]]) for (const d of [.002, -.002]) face(k, [[d, q, 0], [d, q - .13, 0], [d, q - .085, -.2]], [d, 0, 0]) }) }, [-.62, 0, 0])) })
+  k.at(-.37, RY, -1.2, () => { k.at(0, .035, 0, () => A.brick(k, .15, .07, .2)); k.at(0, .07, 0, () => k.at(0, 0, 0, () => mastBase(k), [-.62, 0, 0], .8 / M)); if (aerial) k.at(0, .07, 0, () => k.at(0, 0, 0, () => { k.lathe([[.007, .24], [.0045, .3 + aerial], [0, .3 + aerial]], { n: 4, m: 'frame' }); if (load === 'uk') pennants(k, .3 + aerial) }, [-.62, 0, 0])) })
 }
 /** The tail: a bar in clamps and rings on the slope, tail lamps on its sides, the doors of the engine in the plate below with their hinges, the towing hook. shovel: on the upright plate. */
 export function m3Back(k, { shovel = true, bar = true } = {}) {
@@ -511,22 +519,23 @@ export function m3DesertLoad(k) {
   uni(k, -.93, 1.195, .86, () => A.bedroll(k, 1.15, .13), [.05, PI / 2, 0]); uni(k, -.84, 1.185, 1.1, () => A.bedroll(k, .8, .09, 'frame'), [.07, PI / 2 - .08, 0])
   bent(k, [[1.0, 1.245, .47], [.97, 1.2, 1.55]], .014, 'metal'); bent(k, [[.93, 1.25, .44], [.9, 1.195, 1.58]], .014, 'trim'); uni(k, 0, 0, 0, () => A.cable(k, m([[1.06, 1.17, 1.45], [1.07, 1.22, .9], [1.1, 1.245, .5], [1.138, 1.24, .2], [1.138, 1.255, -.4], [1.138, 1.31, -1.0], [1.1, 1.34, -1.16]]), { r: .022 }))
 }
-// M3 Stuart. American: a riveted hull with the welded turret and its cupola, at the Armored Force School, Fort Knox, in June 1942. British: T28021, a "Honey" of the 8th King's Royal Irish Hussars in the Western Desert, August 1941. Narrow and high: an upright plate with two doors over a long flat nose, rows of rivets along the ledges over the tracks, a turret of eight plates with a six-sided tower on its left back, a round shield with a thin gun, the big spoked wheel on the ground behind.
+// M3 Stuart. American: a riveted hull with the welded turret and its cupola, at the Armored Force School, Fort Knox, in June 1942, its machine guns taken out. British: T28021, a "Honey" of the 8th King's Royal Irish Hussars in the Western Desert, August 1941. Narrow and high: an upright plate with two doors over a long flat nose, rows of rivets along the ledges over the tracks, a turret of eight plates with a six-sided tower on its left back, a round shield with a thin gun, the big spoked wheel on the ground behind.
 models['us-stuart-m3'] = { family: 'us-stuart', real: true, paint: { ...OLIVE, main: '#63653f', accent: '#d8a93a' }, paints: { uk: { main: '#cbb587', frame: '#55524a', trim: '#8f7a55', panel: '#5d665a', metal: '#8d8778', glass: '#a19d84', accent: '#efe9d8' } }, build(rig, u) {
   const uk = u.army === 'uk', z0 = .07
   stuartGear(rig)
   rig.add('body', null, k => met(k, () => {
-    const on = m3Hull(k); m3Rivets(k); m3Doors(k, { open: uk }); m3Nose(k); m3Guards(k, { desert: uk, tone: (s, front) => (uk && s > 0 && !front ? 'panel' : 'main') }); m3Deck(k, { aerial: uk ? 1.15 : .8, load: uk ? 'uk' : undefined }); m3Back(k, { bar: !uk }); if (!uk) return
+    const on = m3Hull(k); m3Rivets(k); m3Doors(k, { open: uk }); m3Nose(k, { gun: uk }); m3Guards(k, { desert: uk, tone: (s, front) => (uk && s > 0 && !front ? 'panel' : 'main') }); m3Deck(k, { aerial: uk ? 1.15 : .8, load: uk ? 'uk' : undefined }); m3Back(k, { bar: !uk }); if (!uk) return
     m3DesertLoad(k); paint(k, on, 'glass', [[[[CX, 1.465, -2.263], [CX, 1.13, -2.263], [-CX, 1.13, -2.263], [-CX, 1.465, -2.263]], [0, 0, -1]]])
     for (const s of [1, -1]) {
       paint(k, on, 'panel', [[[[s * SX, 1.215, SF], [s * SX, RY, SF], [s * SX, RY, SB], ...(s > 0 ? [[s * SX, 1.215, SB]] : [[s * SX, 1.6, SB], [s * SX, 1.215, -.3]])], [s, 0, 0]], [[[s * SX, 1.215, SF], [s * SX, RY, SF], [s * CX, RY, SC], [s * CX, 1.215, SC]], [s * .344, 0, .939]]])
-      const at = (c, y) => (u, v) => m([s * (SX + .004), y + v / M, c - s * u / M]); k.at(0, 0, 0, () => { wrapFigures(k, '28021', .125 * M, at(-.065, 1.38), { on, hand: TDOT }); wrapFigures(k, 'T', .125 * M, at(-.065 + s * .315, 1.38), { on, hand: TDOT }) }, [0, 0, 0], 1 / M)
+      const at = (c, y) => (u, v) => m([s * (SX + .004), y + v / M, c - s * u / M]); // the number in white on a small black field near the front end
+      { const x = s * (SX + .003); paint(k, on, 'ink', [[[[x, 1.312, .267], [x, 1.448, .267], [x, 1.448, -.253], [x, 1.312, -.253]], [s, 0, 0]]]) }; k.at(0, 0, 0, () => { wrapFigures(k, '28021', .1 * M, at(s * -.057 + .007, 1.38), { on, hand: TDOT }); wrapFigures(k, 'T', .1 * M, at(s * .195 + .007, 1.38), { on, hand: TDOT }) }, [0, 0, 0], 1 / M)
     }
   }))
   const tur = rig.node(null, [0, RY * M, z0 * M]), g = rig.node(tur, m([0, 1.95 - RY, .743 - z0]))
   rig.add('turret', tur, k => k.at(0, -RY * M, -z0 * M, () => met(k, () => {
-    const on = m3Turret(k), top = m3Roof(k, { lid: uk ? 'open' : undefined }); if (!uk) { marksFortKnox(k, on); paint(k, top, 'accent', starOf(.17, -.24, .24).map(P => [P.map(([x, z]) => [x, TC + .022, z]), [0, 1, 0]])) } else { const H = WALLW[1] / 2; wallPaint(k, on, 'glass', 1, [[[-.7, TL], [H, TL], [H, TY], [-.7, TY]]]); wallPaint(k, on, 'glass', -1, [[[-H, TL], [.9, TL], [.9, TY], [-H, TY]]]) }
+    const on = m3Turret(k), top = m3Roof(k, { lid: uk ? 'open' : undefined, gun: uk }); if (!uk) { marksFortKnox(k, on); paint(k, top, 'accent', starOf(.17, -.24, .24).map(P => [P.map(([x, z]) => [x, TC + .022, z]), [0, 1, 0]])) } else { const H = WALLW[1] / 2; wallPaint(k, on, 'glass', 1, [[[-.7, TL], [H, TL], [H, TY], [-.7, TY]]]); wallPaint(k, on, 'glass', -1, [[[-H, TL], [.9, TL], [.9, TY], [-H, TY]]]) }
   })))
-  rig.main = rig.add('main', g, k => { const { mouth, on } = gunM5(k); if (!uk) met(k, () => shieldBand(k, on)); return { mouth } })
+  rig.main = rig.add('main', g, k => { const { mouth, on } = gunM5(k, { gun: uk }); if (!uk) met(k, () => shieldBand(k, on)); return { mouth } })
   return { tur }
 } }

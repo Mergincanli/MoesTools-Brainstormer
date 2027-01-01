@@ -1,13 +1,14 @@
 // The German Jäger divisions. Here too: the oak leaves of the Jäger on cap and sleeve, the rucksack, the pouch and the finer Gewehr 43 with its cocking handle.
 import { Euler, Quaternion, Vector3 } from 'three'
 import { cover } from '../../beasts.js'
-import { MAN, soldier, STAND, trousers, wraps, guns, cloth, ribbon, shell, strap, surf, pen, patch, lay, hang, around, bag, sack, cm, CM, BELT } from './people.js'
+import { MAN, soldier, STAND, trousers, wraps, guns, cloth, flex, ribbon, shell, strap, surf, pen, patch, lay, hang, around, bag, sack, cm, CM, BELT } from './people.js'
 import { fin } from '../../forms.js'
 import { SOLE } from './body.js'
 import { SLUNG, cap43, carrySling, held, kit, layCollar, pale, badge, rest, tiredFace, tunic } from './de-dress.js'
 import { SPLINTER, dyed, dyedSurf, dyeOn, gathers, looseTrunk, patchOn, sleeves } from './de-dress-special.js'
 import { finely } from './de-panzergrenadiers.js'
 import { sniperG43 } from './de-snipers.js'
+import { toned } from './us-dress.js'
 
 /** @type {Record<string, any>} */
 export const models = {}
@@ -56,7 +57,7 @@ export const g43Pouch = (k, { m = 'metal', web = 'frame', stud = 'metal' } = {})
  * m: canvas, web: leather, metal: buckles. w, h: how wide and how high.
  */
 export const rucksack = (k, { m = 'trim', web = 'metal', metal = 'metal', w = 40, h = 38 } = {}) => {
-  const S = cloth(k, [[0, 5, w * .24, 3, 4.6, 2.6], [1.2, 6, w * .37, 5.4, 6, 2.6], [h * .2, 7.4, w * .46, 7.6, 7.2, 2.8], [h * .5, 8.6, w * .5, 9, 8.2, 2.9], [h * .78, 9.2, w * .5, 9.8, 8.6, 2.9], [h * .93, 8.8, w * .45, 8.8, 7.6, 2.7], [h, 8, w * .33, 5.6, 5, 2.4]], { m, n: 26, seg: 2, folds: [[-h * .8, 1.25, .7, 3, .6, 3, 0], [-h * .8, -1.25, .7, -3, .6, 3, 0]] })
+  const S = cloth(k, [[0, 5, w * .24, 3, 4.6, 2.6], [1.2, 6, w * .37, 5.4, 6, 2.6], [h * .2, 7.4, w * .46, 7.6, 7.2, 2.8], [h * .5, 8.6, w * .5, 9, 8.2, 2.9], [h * .78, 9.2, w * .5, 9.8, 8.6, 2.9], [h * .93, 8.8, w * .45, 8.8, 7.6, 2.7], [h, 8, w * .33, 5.6, 5, 2.4]], { m, n: 24, seg: 2, folds: [[-h * .8, 1.25, .7, 3, .6, 3, 0], [-h * .8, -1.25, .7, -3, .6, 3, 0]] })
   const P = (y, v, d) => S(S.to(y), v, d), front = (y, v, d, fn) => { const p = P(y, v, d), n = S.normal(S.to(y), v); k.at(...p, fn, [-Math.atan2(n[1], Math.hypot(n[0], n[2])), Math.atan2(n[0], n[2]), 0]) }
   // the lid: from the back edge over the top down to two thirds, its corners round
   const N = 15, M = 9, lid = Array.from({ length: M + 1 }, (_, i) => { const t = i / M, y = -h * .66 * t; return Array.from({ length: N + 1 }, (_, j) => { const q = j / N * 2 - 1, edge = 1.28 - .28 * Math.max(0, (t - .72) / .28) ** 2, a = q * edge, sag = i === M ? .1 + .25 * Math.cos(q * 7) : 0; return P(Math.min(-.02, y), a, i === M || j === 0 || j === N ? .5 : 1.15 + sag) }) })
@@ -226,7 +227,7 @@ export const edelweissBadge = (k, { m = 'glass', heart = 'trim', line = 'ink', s
  * m: cotton, white: the other side, under: the field blouse in its neck, tabs: the bars on that collar, stud: buttons. long: from the waist to the hem.
  */
 export const windAnorak = ({ m = 'main', white = 'glass', under = 'panel', tabs = under, stud = 'metal', fat = .13, long = 1.4, hood = true } = {}) => {
-  const knob = (k, S, y, v, { r = .85, d = .03 } = {}) => lay(k, S, y, v, () => pale(k, () => k.lathe([[r, 0], [r * .9, .4], [r * .55, .42], [0, .3]], { axis: 'z', n: 8, m: stud })), { d })
+  const knob = (k, S, y, v, { r = .85, d = .03 } = {}) => lay(k, S, y, v, () => pale(k, () => k.lathe([[r, 0], [r * .9, .4], [0, .35]], { axis: 'z', n: 8, m: stud })), { d })
   // a flap whose lower edge runs in two waves to a point in the middle; n: how many such points
   const flap = (k, S, y, v0, v1, deep, n) => { const top = S.to(y), low = S.to(y - deep), w = S.to(y - deep * 1.28) - low; cover(k, S, { u: [top, q => low + w * (Math.abs(Math.sin(q * PI * n * 1)) ** 3 - .25 * Math.sin(Math.min(q, 1 - q) * PI * 4) ** 2 * (q < .25 || q > .75 ? 1 : 0))], v: [v0 - .012, v1 + .012], h: .07, m, b: .018, na: 2, nb: 5 + n * 3, sink: .02, worn: false }); for (let i = 0; i < n; i++) knob(k, S, y - deep * .82, lerp(v0, v1, (i + .5) / n), { d: .085 }) }
   return {
@@ -264,26 +265,43 @@ export const iceAxe = (k, { wood = 'trim', m = 'metal', web = 'rubber', l = 90 }
 }
 /** A climbing rope in a ring, tied in two places, around the middle of its upper edge, hanging flat on z = 0: w, h: how wide and high the ring is, n: how many turns show. m: hemp, dark: the lines between the strands. */
 export const ropeCoil = (k, { m = 'trim', dark = 'ink', w = 30, h = 38, n = 5, r = .85, tie = m } = {}) => k.at(0, -h / 2, 0, () => {
-  for (let j = 0; j < n; j++) { const ring = j % 3, q = 1 - ring * .075 - (j > 2 ? .03 : 0), z = r + (j > 2 ? 1.5 : 0) + .25 * Math.sin(j * 5), P = Array.from({ length: 17 }, (_, i) => { const a = i / 16 * 2 * PI + j * .9; return [Math.sin(a) * w / 2 * q * (1 + .035 * Math.sin(a * 3 + j * 2)), Math.cos(a) * h / 2 * q * (1 + .02 * Math.sin(a * 2 + j)), z + .3 * Math.sin(a * 4 + j)] }); k.tube(P, r, { m, n: 5, step: 1 }) }
+  for (let j = 0; j < n; j++) { const ring = j % 3, up = Math.floor(j / 3), q = 1 - ring * .088 * r - up * .03, z = r + up * 1.76 * r + .3 * r * Math.sin(j * 5), P = Array.from({ length: 16 }, (_, i) => { const a = i / 15 * 2 * PI + j * .9; return [Math.sin(a) * w / 2 * q * (1 + .035 * Math.sin(a * 3 + j * 2)), Math.cos(a) * h / 2 * q * (1 + .02 * Math.sin(a * 2 + j)), z + .3 * Math.sin(a * 4 + j)] }); k.tube(P, r, { m, n: 4, step: 1 }) }
   // the end of the rope wound around the ring above and below
-  for (const a of [.5, PI + .7]) for (let i = 0; i < 3; i++) { const b = a + (i - 1) * .11, R = .9; k.at(Math.sin(b) * w / 2 * R, Math.cos(b) * h / 2 * R, 1.6, () => k.tube(Array.from({ length: 9 }, (_, q) => { const t = q / 8 * 2 * PI; return [Math.sin(t) * 3.4, .5 * Math.cos(t), Math.cos(t) * 2.3] }), .75, { m: tie, n: 5, step: 1 }), [0, 0, PI / 2 - Math.atan2(Math.sin(b) * w, Math.cos(b) * h) + PI / 2]) }
+  for (const a of [.5, PI + .7]) for (let i = 0; i < 2; i++) { const b = a + (i - .5) * .13, R = .9; k.at(Math.sin(b) * w / 2 * R, Math.cos(b) * h / 2 * R, 1.6, () => k.tube(Array.from({ length: 8 }, (_, q) => { const t = q / 7 * 2 * PI; return [Math.sin(t) * 3.4, .5 * Math.cos(t), Math.cos(t) * 2.3] }), .75, { m: tie, n: 4, step: 1 }), [0, 0, PI / 2 - Math.atan2(Math.sin(b) * w, Math.cos(b) * h) + PI / 2]) }
 })
 
+/**
+ * That rope on the lid of the rucksack R (as rucksack() gives it back), in the same frame: it lies on the canvas all around and is held by short leather straps with a buckle that come out of the loops of the lid. y: its upper edge, tilt: how far it is turned, ties: where on the ring the straps are (0 above, clockwise). m, web, metal: their slots, w, h: as in ropeCoil().
+ */
+export const ropeOnPack = (k, { S, pocket }, { m = 'trim', web = 'metal', metal = 'metal', w = 29, h = 32, y = -3.6, tilt = .12, ties = [.1, 2.0, -2.0], dark } = {}) => {
+  const face = (T, X, Y) => { const u = T.to(Y); let a = 0, b = 1.5; for (let i = 0; i < 12; i++) { const c = (a + b) / 2; if (T(u, c)[0] < X) a = c; else b = c } return T(u, a)[2] }, low = pocket.at(pocket.n)[1], high = pocket.at(0)[1]
+  const lies = (X, Y) => { const x = Math.min(Math.abs(X), 17), q = Math.min(-1.2, Math.max(-36, Y)), s = face(S, x, q) + 1.3; return x < 12 ? Math.max(s, face(pocket, x, Math.min(high, Math.max(low, q))) + .5 - Math.max(0, q - high) * .35) : s }
+  flex(k, ([X, Y, Z]) => [X, Y, Z + (lies(X, Y - 2) + lies(X, Y) + lies(X, Y + 2)) / 3], () => k.at(0, y, 0, () => {
+    ropeCoil(k, { m, w, h, n: 6, r: .8, ...(dark ? { dark } : {}) })
+    for (const a of ties) {
+      const c = Math.sin(a), d = Math.cos(a), R = Math.hypot(c * w / 2, d * h / 2), A = Math.atan2(c * w, d * h), e = [Math.sin(A), Math.cos(A)], mid = -h / 2, at = (r, z, n, o) => [[e[0] * r, mid + e[1] * r, z], [e[0] * n, e[1] * n, o]]
+      ribbon(k, [at(R * .8 - 3.6, -.2, 0, 1), at(R * .8 - 2, .6, -.5, .8), at(R * .8 - .9, 3.2, -.6, .8), at(R * .9, 4.3, 0, 1), at(R + .6, 3.1, .7, .7), at(R + 1.3, .8, .9, .4), at(R + 1.6, -1.4, 1, 0)], 2, .4, { m: web })
+      k.at(e[0] * R * .9, mid + e[1] * R * .9, 4.7, () => pale(k, () => { for (const s of [1, -1]) { k.at(0, s * 1.2, 0, () => k.box(3, .5, .5, { m: metal, b: 0 })); k.at(s * 1.25, 0, 0, () => k.box(.5, 2.6, .5, { m: metal, b: 0 })) } }), [0, 0, -A])
+    }
+  }, [0, 0, tilt]))
+}
+
 // A Gefreiter of the 5th Mountain Division in the snow and rock of the mountains north of Cassino, January 1944, on the way up to his post: the mountain cap with the edelweiss at its left side, the brown-green wind blouse of 1942 with the white of its other side at the open breast, wide field grey trousers over short wool wraps, nailed mountain boots, grey knitted gloves.
-// On his back the tan rucksack with the rope tied on it. The Kar98k hangs across his breast from his neck, the right hand on it; he leans on the ice axe in his left.
-const CLIMB = { place: [-.71, .38, 1.42], rot: [-.32, .99, .09], right: [-.51, -.51, -.69], free: true }, UPHILL = { hip: [.54, 5.2], waist: 6.1, foot: [.68, 1.2, -.95], bow: .14, chest: .1 }
-const SLUNG98 = held(guns.kar98k, { bar: [.24, .85, .46], back: [-.85, .41, -.32], fixed: true })
+// On his back the olive rucksack with the rope strapped on its lid. The Kar98k hangs across his breast from his neck, the right hand on it; he leans on the ice axe in his left. On the left hip the short spade with the bayonet.
+const CLIMB = { place: [-.66, .35, 1.29], rot: [-.11, 1.3, .04], right: [-.51, -.48, -.71], free: true }, UPHILL = { hip: [.54, 5.2], waist: 6.1, foot: [.68, 1.2, -.95], bow: .14, chest: .1 }
+const ROUND_NECK = [[2.17, .84, 2.3], [2.22, 1.1, 2.3], [2.25, 1.5, 2.2], ...SLUNG.neck.slice(3, 6), [2.2, 5.0, 1.9], [2.1, 5.4, 1.7], [1.9, 5.66, 1.2]]
+const SLUNG98 = held(guns.kar98k, { bar: [.34, .8, .49], back: [-.62, .58, -.52], fixed: true })
 models['de-inf-gebirgsjaeger'] = {
   family: 'de-jaeger', real: true,
-  paint: { main: '#7f7349', panel: '#6c7467', trim: '#b5a375', frame: '#67402a', metal: '#37383a', rubber: '#7f8078', glow: '#ffffff', accent: '#d5a07f', ink: '#15120f', glass: '#e9e5d8' },
+  paint: { main: '#7f7349', panel: '#6c7467', trim: '#6c6a48', frame: '#67402a', metal: '#37383a', rubber: '#7f8078', glow: '#ffffff', accent: '#d5a07f', ink: '#15120f', glass: '#e9e5d8' },
   build: (rig, u) => soldier(rig, u, {
     pose: CLIMB, bones: UPHILL, look: -.2, gun: { ...SLUNG98, draw: (k, o) => guns.kar98k.draw(k, { ...o, strap: null }) }, glove: 'rubber',
-    left: { at: [1.78, -.92, 1.3], rot: [-.34, -.12, .1], draw: k => cm(k, () => iceAxe(k, { l: 94 })), grip: { at: [0, 0, 0], bar: [0, 0, 1], back: [1, .1, 0], pole: [.5, -.4, -1], thick: 1.8 }, swing: .12 },
+    left: { at: [1.78, -.92, 1.3], rot: [-.34, -.12, .1], draw: k => cm(k, () => toned(k, { trim: ['trim', 'light'] }, () => iceAxe(k, { l: 94 }))), grip: { at: [0, 0, 0], bar: [0, 0, 1], back: [1, .1, 0], pole: [.5, -.4, -1], thick: 1.8 }, swing: .12 },
     coat: windAnorak(), legs: trousers({ m: 'panel', to: 1.46, fat: .08, puff: .1, wear: shortWraps(), boots: { m: 'frame', cap: false } }),
-    head(k) { tiredFace(k, { who: 'b', beard: .75 }); k.at(0, -.05, .1, () => { mountainCap(k, { m: 'panel' }); cm(k, () => k.at(9.66, 19.1, .4, () => edelweissBadge(k, { s: 1.2 }), [0, PI / 2, 0])) }, [-.1, 0, 0], 1.05) },
-    ...kit({ ammo: 'rifle', straps: false, tin: false, spade: null, canvas: 'rubber', felt: 'rubber', extra: {
-      chest(k, S) { rucksackStraps(k, S); carrySling(k, S, { pose: CLIMB, gun: SLUNG98, bones: UPHILL, over: SLUNG.neck, a: [2.2, -1.6, 50], b: [2.2, -8.2, -19.4], w: 2.6 }) },
-      back(k, S) { hang(k, S, 2.04, PI, () => { rucksack(k); k.at(0, -3, 18.6, () => ropeCoil(k), [-.06, 0, .14]) }, { off: .8 }) },
+    head(k) { tiredFace(k, { who: 'b', beard: .75 }); k.at(0, -.05, .1, () => { mountainCap(k, { m: 'panel' }); cm(k, () => k.at(9.66, 19.1, .4, () => edelweissBadge(k, { s: 1.2, heart: 'glass' }), [0, PI / 2, 0])) }, [-.1, 0, 0], 1.05) },
+    ...kit({ ammo: 'rifle', straps: false, tin: false, canvas: 'rubber', felt: 'rubber', extra: {
+      chest(k, S) { rucksackStraps(k, S); carrySling(k, S, { pose: CLIMB, gun: SLUNG98, bones: UPHILL, over: ROUND_NECK, a: [2.1, -1.8, 50.8], via: [[3.4, 5, -18.4], [2.6, -3, -19.2]], b: [2.3, -8.4, -19.4], w: 2.6 }) },
+      back(k, S) { hang(k, S, 2.04, PI, () => { const R = rucksack(k); toned(k, { glow: ['trim', 'light'] }, () => ropeOnPack(k, R, { m: 'glow' })) }, { off: .8 }) },
     } }),
   }),
 }

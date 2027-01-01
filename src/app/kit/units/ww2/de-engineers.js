@@ -1,11 +1,12 @@
 // German engineers: the pioneer of an assault party with the canvas bags and the pack of 1941, and the assault pioneer of 1944 with the StG 44 and an anti-tank mine. Also their bags, their pack, the long wire cutters, a coil of fuse and the mine, for whoever carries them.
-import { soldier, trousers, wraps, helmets, guns, grenades, hang, bag, sack, around, cm, BELT, CM } from './people.js'
+import { soldier, trousers, wraps, helmets, guns, grenades, hang, bag, sack, around, cm, flex, BELT, CM } from './people.js'
 import { SLUNG, carrySling, chickenWire, held, kit, magPouch, overHelmet, pale, rest, tiredFace, tunic } from './de-dress.js'
 import { MARSH } from './de-dress-special.js'
 import { coveredHelmet, painted, smockOverBlouse } from './de-panzergrenadiers.js'
 import { mp40Shut } from './de-assault-troops.js'
 import { fineG43, g43Pouch } from './de-jaeger.js'
 import { stencil } from './de-paratroopers.js'
+import { overLegs, overThighs, thighsOf } from './su-partisans.js'
 import { toned } from './us-dress.js'
 
 export const models = {}
@@ -122,7 +123,7 @@ models['de-inf-sturmpioneer-stg44'] = {
   build: (rig, u) => soldier(rig, u, {
     pose: LADEN, bones: HEAVY, look: -.1,
     left: { at: [1.92, -1.1, 1.35], rot: [0, -.25, 0], draw: k => cm(k, () => tellerMine(k)), grip: { at: [0, 0, 0], bar: [-.99, -.02, .12], back: [-.1, .69, .72], pole: [.38, -.19, -.9], thick: 1.2 }, swing: .05 },
-    gun: unslung(LOW), coat: smockOverBlouse({ pat: MARSH, wet: 'panel', lace: 'trim', long: 1.25 }), legs: trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+    gun: unslung(LOW), coat: overKnee(smockOverBlouse({ pat: MARSH, wet: 'panel', lace: 'trim', long: 1.9, fat: .17 }), { from: -.3, to: -1.9, far: .8, x: .7, w: 1.1 }), legs: trousers({ m: 'rubber', fat: .02, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
     head(k) { tiredFace(k, { who: 'b', beard: .9, tired: 1.1, moustache: false }); coveredHelmet(k, { pat: MARSH, more: leafLoops }) },
     ...(K => ({ ...K, belt: (k, S) => painted(k, { glow: ['rubber', .3] }, () => K.belt(k, S)) }))(kit({ ammo: null, bag: false, bottle: false, tin: false, spade: 'folding', spadeAt: .33, bayonet: false, buckle: 'glow', canvas: 'trim', lift: .7, extra: {
       belt(k, S) {
@@ -151,6 +152,14 @@ export const throwCharge = (k, { m = 'glass', white = 'trim', paper = 'trim', fu
   k.tube([[6.3, 3, 0], [6.6, 5.2, .5], [9.4, 6.2, 1.2], [11.6, 3.6, 1.6], [10.8, .2, 1.4], [10.4, -2.4, 1]], .42, { m: fuse, n: 5, step: 3 }); k.at(10.3, -5.4, .9, () => { k.lathe([[0, -3], [.7, -3], [.8, -2.6], [.8, 2.8], [.5, 3.2], [0, 3.2]], { n: 8, m: brass }) })
 })
 
+/** A long coat C whose skirt the forward thigh pushes out in front, in one soft swell down to its hem, for a man who stands with one foot before the other. s: 1 the left leg, -1 the right one, from, to: where the swell begins and where the hem is, far: how far it is pushed there. */
+export const overKnee = (C, { s = 1, from = -.7, to = -2.4, far = .3, x: x0 = .5, w = .62 } = {}) => {
+  const soft = t => { const c = Math.min(1, Math.max(0, t)); return c * c * (3 - 2 * c) }
+  return { ...C, pelvis(k) { let S; flex(k, ([x, y, z]) => [x, y, z + far * soft((from - y) / (from - to)) * Math.exp(-(((x - s * x0) / w) ** 2)) * soft(z / .5 + .2)], () => { S = C.pelvis(k) }); return S } }
+}
+/** A coat C whose skirt lies whole over the thighs of a man who takes a long stride, with its pockets and buttons, and what hangs on his belt lies on it there. bones: his. */
+export const overStride = (C, bones, o = {}) => { const legs = thighsOf(bones), q = { turn: bones.chest * .5, ...o }; return { ...C, pelvis(k) { const S = overThighs(k, legs, () => C.pelvis(k), q); return Object.assign(overLegs(S, legs, q), { lumps: S.lumps }) } } }
+
 // The pioneer of an infantry division before the bridgehead of Anzio, February 1944: he runs at a strongpoint, bent low, and swings the charge of 3 kg back to throw it, his Gewehr 43 by its balance in the left hand. The helmet under wire mesh, the blouse of 1943 closed against the cold, with black edges on the shoulder straps, wide trousers, canvas gaiters over laced boots.
 // The pouch for his magazines left, the one for clips right; bread bag and bottle, the folding spade with the bayonet, the tent cloth rolled behind.
 const SWING = { place: [-1.72, -.75, -2.45], rot: [0, -PI / 2, -.6], right: [-.7, .1, -.4], free: true }, RUN = { hip: [.56, 4.75], waist: 5.64, foot: [.72, 1.75, -1.45], bow: .3, chest: .42 }, RIFLE = fineG43()
@@ -162,7 +171,7 @@ models['de-inf-sturmpioneer-g43'] = {
     const r = soldier(rig, u, {
       pose: SWING, bones: RUN, look: -.1, gun: CHARGE,
       left: { at: [1.85, -1.35, -.12], rot: [.09, -.04, 0], draw: k => cm(k, () => RIFLE.draw(k, { strap: null })), grip: { at: [0, -1 * CM, 21 * CM], bar: [0, 0, 1], back: [1, -.04, 0], pole: [.76, .23, -.52], thick: 3 }, mouth: [[0, 0, 77 * CM]], swing: .1 },
-      coat: tunic({ year: 43, piping: 'metal', rank: 1 }), legs: trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
+      coat: overStride(tunic({ year: 43, piping: 'metal', rank: 1, step: [.04, 0], fine: true }), RUN), legs: trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }),
       head(k) { tiredFace(k, { who: 'a', beard: .6 }); helmets.stahlhelm(k, { m: 'panel', id: 72, dress: (q, H) => chickenWire(q, H, { id: 72, w: .26 }) }) },
       ...kit({ ammo: 'rifle', ammoSides: [-1], tin: false, spade: 'folding', canvas: 'trim', buckle: 'rubber', zelt: 'belt', extra: { belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }) } } }),
     })

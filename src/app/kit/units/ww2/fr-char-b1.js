@@ -4,9 +4,8 @@ import { cross, lerp, sub, unit } from '../../forms.js'
 import { gear } from './armour.js'
 import { skin } from './it-guns.js'
 import { bar, begin, face, flank, round } from './uk-gun-17pdr.js'
-import { M, beam, bent, box, brick, gunTube, kit, painted, panel, pipe, put, real } from './rolling.js'
+import { M, beam, bent, box, brick, gunTube, painted, panel, pipe, put, real } from './rolling.js'
 import { cut, studs } from './su-guns.js'
-import { flatMark } from './us-jeep.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((x, i) => x + b[i] * s), lx = (k, prof, o) => k.lathe(prof, { axis: 'x', n: 24, ...o }), lz = (k, prof, o) => k.lathe(prof, { axis: 'z', n: 18, ...o })
@@ -124,15 +123,15 @@ function doorB1(k, P, n) {
 }
 
 // ================================================================ the hull between the tracks
-const glacis = y => 1.57 + (1.7 - y) * 1.381, NG = unit([0, 1.381, 1]), G = (x, y, h = 0) => add([x, y, glacis(y)], NG, h)
+const glacis = y => 1.637 + (1.7 - y) * 1.313, NG = unit([0, 1.313, 1]), G = (x, y, h = 0) => add([x, y, glacis(y)], NG, h)
 /** The tub, the closed left half of the nose and the recess of the big gun on the right. Returns the ids of the front plates for paint. */
 export function hullB1(k) {
   flank(k, 0, [[1.57, 1.69], [1.57, .43], [-2.45, .43], [-2.64, .55], [-2.84, .78], [-2.86, .82], [-2.86, 1.45], [-1.35, 1.735], [-1.35, 1.69]], 1.33, { b: .012 })
   // the roof with its edges that lean down to the fenders
-  k.one(() => { begin(k); for (const s of [1, -1]) face(k, [s * .69, 1.69, 1.56], [s * .69, 1.69, -1.4], [s * .62, 1.752, -1.4], [s * .62, 1.752, 1.5], [s * .6, .8, 0]); face(k, [.62, 1.752, 1.5], [-.62, 1.752, 1.5], [-.62, 1.752, -1.4], [.62, 1.752, -1.4], [0, 1, 0]); face(k, [.69, 1.69, 1.57], [-.69, 1.69, 1.57], [-.62, 1.752, 1.5], [.62, 1.752, 1.5], [0, .7, .7]); face(k, [.69, 1.69, -1.4], [-.69, 1.69, -1.4], [-.62, 1.752, -1.4], [.62, 1.752, -1.4], [0, 0, -1]) })
+  k.one(() => { begin(k); for (const s of [1, -1]) face(k, [s * .69, 1.69, 1.645], [s * .69, 1.69, -1.4], [s * .62, 1.752, -1.4], [s * .62, 1.752, 1.567], [s * .6, .8, 0]); face(k, [.62, 1.752, 1.567], [-.62, 1.752, 1.567], [-.62, 1.752, -1.4], [.62, 1.752, -1.4], [0, 1, 0]); face(k, [.69, 1.69, 1.645], [-.69, 1.69, 1.645], [-.62, 1.752, 1.567], [.62, 1.752, 1.567], [0, .7, .7]); face(k, [.69, 1.69, -1.4], [-.69, 1.69, -1.4], [-.62, 1.752, -1.4], [.62, 1.752, -1.4], [0, 0, -1]) })
   for (const s of [1, -1]) { studs(k, [s * .655, 1.722, 1.3], [s * .655, 1.722, -1.3], 18, [s * .6, .8, 0], .011); studs(k, [s * .57, 1.752, 1.35], [s * .57, 1.752, -1.3], 14, [0, 1, 0], .01) }
   // the left half of the nose: one flat plate down to its edge, the plate under it
-  flank(k, .294, [[1.56, 1.707], [2.93, .715], [2.66, .43], [1.5, .43]], .758, { b: .01 }); const nose = k.piece
+  flank(k, .294, [[1.628, 1.707], [2.93, .715], [2.66, .43], [1.5, .43]], .758, { b: .01 }); const nose = k.piece
   studs(k, G(.635, 1.28), G(.635, 1.05), 3, NG, .014); studs(k, G(.04, .755), G(.44, .755), 4, NG, .015); studs(k, G(.02, .9), G(.02, .8), 2, NG, .015); studs(k, G(.3, .955), G(.3, .79), 4, NG, .012)
   studs(k, [-.02, .625, 2.845], [.62, .625, 2.845], 7, [0, -.69, .73], .014); studs(k, [-.02, .52, 2.746], [-.02, .46, 2.69], 2, [0, -.69, .73], .014)
   // the strip of bolts that joins both halves, with its round foot
@@ -141,7 +140,7 @@ export function hullB1(k) {
   panel(k, [G(-.69, 1.7, .004), G(-.085, 1.7, .004), G(-.085, 1.11, .004), G(-.69, 1.11, .004)], { out: NG, th: .05, hi: [2] }); const plate = k.piece
   panel(k, [G(-.535, 1.5, .016), G(-.135, 1.5, .016), G(-.135, 1.11, .016), G(-.535, 1.11, .016)], { out: NG, th: .014, hi: [0, 3] })
   studs(k, G(-.65, 1.66), G(-.65, 1.2), 7, NG, .014); studs(k, G(-.55, 1.675), G(-.15, 1.675), 4, NG, .013); studs(k, G(-.5, 1.475, .016), G(-.18, 1.475, .016), 5, NG, .013); studs(k, G(-.515, 1.43, .016), G(-.515, 1.18, .016), 4, NG, .013)
-  panel(k, [[-.69, 1.69, 1.55], [-.69, 1.695, 1.57], [-.69, 1.1, 2.39], [-.69, .98, 2.66], [-.69, .6, 2.76], [-.69, .43, 2.6], [-.69, .43, 1.5]], { out: [-1, 0, 0], th: .03, inner: 'frame' })
+  panel(k, [[-.69, 1.685, 1.55], [-.69, 1.685, 1.615], [-.69, 1.1, 2.395], [-.69, .98, 2.66], [-.69, .6, 2.76], [-.69, .43, 2.6], [-.69, .43, 1.5]], { out: [-1, 0, 0], th: .03, inner: 'frame' })
   begin(k, 'ink'); face(k, [-.66, .44, 1.62], [-.09, .44, 1.62], [-.09, 1.5, 1.62], [-.66, 1.5, 1.62], [0, 0, 1]); face(k, [-.088, .44, 1.62], [-.088, .44, 2.6], [-.088, 1.1, 2.36], [-.088, 1.5, 1.8], [-1, 0, 0]); face(k, [-.66, .445, 1.6], [-.09, .445, 1.6], [-.09, .445, 2.62], [-.66, .445, 2.62], [0, 1, 0])
   hoodB1(k)
   // the cross tubes
@@ -168,28 +167,38 @@ function hoodB1(k) {
 }
 /** The box of the driver on the left: a cast front with a thick shutter, two upright slits, a round lid on top. Returns the id of the shutter. */
 export function driverB1(k) {
-  flank(k, .35, [[2.11, 1.31], [1.955, 1.84], [1.9, 1.852], [1.4, 1.868], [1.36, 1.74], [1.5, 1.6]], .66, { b: .018 }); const face0 = [2.11, 1.31], a = Math.atan2(.155, .53), F = (x, y, h = 0) => [x, y, face0[0] - (y - 1.31) * .2925 + h], n = unit([0, .2925, 1]); let id
+  flank(k, .322, [[2.11, 1.31], [1.955, 1.84], [1.9, 1.852], [1.4, 1.868], [1.36, 1.74], [1.5, 1.6]], .72, { b: .018 }); const box0 = k.piece, face0 = [2.11, 1.31], a = Math.atan2(.155, .53), F = (x, y, h = 0) => [x, y, face0[0] - (y - 1.31) * .2925 + h], n = unit([0, .2925, 1]); let id
   // the strip that bolts its foot to the front plate
-  panel(k, [G(.0, 1.415, .03), G(.69, 1.415, .03), G(.69, 1.355, .03), G(.0, 1.355, .03)], { out: NG, th: .03, hi: [0, 2] }); studs(k, G(.03, 1.385, .03), G(.655, 1.385, .03), 6, NG, .015)
+  panel(k, [G(-.04, 1.374, .03), G(.69, 1.374, .03), G(.69, 1.318, .03), G(-.04, 1.318, .03)], { out: NG, th: .03, hi: [0, 2] }); studs(k, G(.015, 1.346, .03), G(.62, 1.346, .03), 6, NG, .015)
   // the shutter: a thick arch over the dark opening, its two arms hang down beside it
   k.at(0, 1.31, 2.11, () => { k.at(0, 0, 0, () => {
-    const Q = (x, y) => [x, (y - 1.31) / Math.cos(a)], arch = [[.225, 1.825], [.535, 1.825], [.535, 1.565], [.515, 1.54], [.475, 1.54], [.455, 1.565], [.455, 1.65], [.28, 1.65], [.28, 1.565], [.26, 1.54], [.24, 1.54], [.225, 1.565]].map(p => Q(...p)); bar(k, arch, -.02, .075, { b: .012 }); id = k.piece
-    begin(k, 'ink'); const w = [[.275, 1.652], [.46, 1.652], [.46, 1.555], [.275, 1.555]].map(p => [...Q(...p), .012]); face(k, ...w, [0, 0, 1]); k.at(.3675, Q(0, 1.55)[1], .03, () => brick(k, .17, .022, .06)); k.at(.3675, Q(0, 1.66)[1], .07, () => brick(k, .2, .02, .03))
-    k.one(() => { begin(k, 'ink'); for (const x of [.178, .598]) { const y = Q(0, 1.475)[1]; face(k, [x - .008, y - .055, .003], [x + .008, y - .055, .003], [x + .008, y + .055, .003], [x - .008, y + .055, .003], [0, 0, 1]) } })
+    const Q = (x, y) => [x, (y - 1.31) / Math.cos(a)], V = (x, y, h) => [...Q(x, y), h], arch = [[.225, 1.825], [.56, 1.825], [.56, 1.6], [.53, 1.57], [.51, 1.57], [.497, 1.6], [.497, 1.69], [.288, 1.69], [.288, 1.6], [.275, 1.57], [.255, 1.57], [.225, 1.6]].map(p => Q(...p)); bar(k, arch, -.02, .075, { b: .012 }); id = k.piece
+    // the sides of the shutter slope back to the face of the box
+    k.one(() => { begin(k); for (const [x, e] of [[.228, .172], [.557, .613]]) { const s = Math.sign(e - x); face(k, V(x, 1.823, .068), V(x, 1.603, .068), V(e, 1.56, .001), V(e, 1.823, .001), [s, 0, .8]); face(k, V(x, 1.603, .068), V(x + s * -.03, 1.575, .06), V(x + s * -.02, 1.56, .001), V(e, 1.56, .001), [s * .3, -1, .5]); face(k, V(x, 1.823, .068), V(e, 1.823, .001), V(x, 1.823, .001), V(x, 1.823, .001), [0, 1, 0]) } })
+    begin(k, 'ink'); face(k, V(.288, 1.692, .012), V(.497, 1.692, .012), V(.497, 1.565, .012), V(.288, 1.565, .012), [0, 0, 1]); k.at(.3925, Q(0, 1.56)[1], .03, () => brick(k, .2, .02, .06)); k.at(.3925, Q(0, 1.672)[1], .035, () => brick(k, .206, .034, .03))
+    k.one(() => { begin(k, 'ink'); for (const x of [.205, .555]) { const y = Q(0, 1.475)[1]; face(k, [x - .009, y - .062, .003], [x + .009, y - .062, .003], [x + .009, y + .062, .003], [x - .009, y + .062, .003], [0, 0, 1]) } })
   }, [-a, 0, 0]) })
-  studs(k, F(.13, 1.43), F(.13, 1.43), 1, n, .014); studs(k, F(.64, 1.43), F(.64, 1.43), 1, n, .014)
+  studs(k, F(.14, 1.445), F(.14, 1.445), 1, n, .014); studs(k, F(.607, 1.445), F(.607, 1.445), 1, n, .014)
   // the hinges at both upper corners, the lid with the periscope in it, the bolts and the slit of the left side
-  k.one(() => { for (const x of [.02, .605]) k.at(x, 1.815, 1.965, () => lx(k, [[0, 0], [.03, 0], [.03, .085], [0, .085]], { n: 9, hi: [1] })) })
+  k.one(() => { for (const [x, l] of [[.022, .145], [.6, .09]]) k.at(x, 1.815, 1.965, () => lx(k, [[0, 0], [.03, 0], [.03, l], [0, l]], { n: 9, hi: [1] })) }); for (const x of [.068, .62]) k.at(x, 1.815, 1.965, () => lx(k, [[.031, 0], [.031, .034]], { n: 9, m: 'frame' }))
   k.at(.37, 1.855, 1.66, () => { k.lathe([[.215, 0], [.215, .014], [.2, .024], [0, .026]], { n: 24, hi: [1] }); k.at(.0, .02, .05, () => k.lathe([[.052, 0], [.05, .012], [.034, .016], [.034, .075], [.026, .085], [0, .087]], { n: 12, hi: [3] })) }, [-.02, 0, 0])
-  studs(k, [.681, 1.725, 1.9], [.681, 1.725, 1.42], 5, [1, 0, 0], .015); studs(k, [.681, 1.45, 1.98], [.681, 1.64, 1.94], 2, [1, 0, 0], .013); begin(k, 'ink'); face(k, [.6825, 1.575, 1.84], [.6825, 1.575, 1.72], [.6825, 1.587, 1.72], [.6825, 1.587, 1.84], [1, 0, 0]); return id
+  studs(k, [.681, 1.725, 1.9], [.681, 1.725, 1.42], 5, [1, 0, 0], .015); studs(k, [.681, 1.45, 1.98], [.681, 1.64, 1.94], 2, [1, 0, 0], .013); begin(k, 'ink'); face(k, [.6825, 1.575, 1.84], [.6825, 1.575, 1.72], [.6825, 1.587, 1.72], [.6825, 1.587, 1.84], [1, 0, 0]); return { shutter: id, box: box0 }
 }
-/** The fenders: one thin sheet over each track, bent down behind, held by clips with wing nuts. */
+/** The fenders: thin sheets over each track whose outer strip is bent down, a second sheet laid over the first behind the bend, the end bent down, clips with wing nuts. */
 export function fendersB1(k) {
-  const L = [[2.2, 1.5], [.87, 1.68], [-1.8, 1.7], [-3.05, 1.46], [-3.19, 1.32]]
+  const L = [[2.2, 1.5], [.87, 1.708], [-1.8, 1.712], [-3.05, 1.462], [-3.19, 1.32]], X = 1.147, Q = (x, [z, y], h = 0) => [x, y + h - Math.max(0, x - X) * .54, z]
   k.mirror(() => {
-    bent(k, L, .69, 1.28, .012, { inner: 'frame', hi: [3] }); k.one(() => { begin(k); for (let i = 0; i + 1 < L.length - 1; i++) { const [a, b] = [L[i], L[i + 1]], q = ([z, y], x, d) => [x, y - d, z]; face(k, q(a, 1.281, 0), q(b, 1.281, 0), q(b, 1.286, .05), q(a, 1.286, .05), [1, .1, 0]); face(k, q(a, 1.279, 0), q(b, 1.279, 0), q(b, 1.284, .05), q(a, 1.284, .05), [-1, 0, 0]) } })
-    for (const z of [1.72, 1.08, .35, -.15]) { const y = z > .87 ? lerp(1.68, 1.5, (z - .87) / 1.33) : lerp(1.7, 1.68, (z + 1.8) / 2.67); k.at(.92, y, z, () => { k.one(() => { pipe(k, [[-.14, 0, 0], [-.12, .012, 0], [-.07, .045, 0], [0, .008, 0], [.07, .045, 0], [.12, .012, 0], [.14, 0, 0]], .0075, 'frame', 4); for (const x of [-.035, .035]) { k.at(x, .04, 0, () => brick(k, .009, .05, .009, { m: 'metal', low: false })); k.at(x, .066, 0, () => brick(k, .045, .02, .008, { m: 'metal' })) } }) }, [0, 0, 0]) }
+    bent(k, L, .69, X, .012, { inner: 'frame', hi: [3] })
+    k.one(() => { begin(k); for (let i = 0; i + 1 < L.length; i++) face(k, Q(X, L[i], .0005), Q(X, L[i + 1], .0005), Q(1.25, L[i + 1]), Q(1.25, L[i]), [.45, .9, 0]); begin(k, 'frame'); for (let i = 0; i + 1 < L.length; i++) face(k, Q(X, L[i], -.012), Q(X, L[i + 1], -.012), Q(1.248, L[i + 1], -.004), Q(1.248, L[i], -.004), [-.45, -.9, 0]); for (const [p, n] of [[L[0], 1], [L[4], -1]]) { begin(k); face(k, Q(X, p), Q(1.25, p), Q(1.248, p, -.006), Q(X, p, -.012), [0, 0, n]) } })
+    k.one(() => { const a = [.8, 1.7082], b = [.55, 1.7085]; begin(k); face(k, Q(.7, a, .011), Q(X, a, .011), Q(X, b, .004), Q(.7, b, .004), [0, 1, 0]); face(k, Q(X, a, .011), Q(1.25, a, .011), Q(1.25, b, .004), Q(X, b, .004), [.45, .9, 0]); begin(k, 'ink'); face(k, Q(.7, a, .0015), Q(X, a, .0015), Q(X, a, .011), Q(.7, a, .011), [0, .3, 1]); face(k, Q(X, a, .0015), Q(1.25, a, .0015), Q(1.25, a, .011), Q(X, a, .011), [0, .3, 1]) })
+    for (const z of [1.72, 1.2, .37, -.13]) { const y = z > .87 ? lerp(1.708, 1.5, (z - .87) / 1.33) : 1.711; k.at(.92, y, z, () => { k.one(() => { pipe(k, [[-.14, 0, 0], [-.12, .012, 0], [-.07, .045, 0], [0, .008, 0], [.07, .045, 0], [.12, .012, 0], [.14, 0, 0]], .0075, 'frame', 4); for (const x of [-.035, .035]) { k.at(x, .04, 0, () => brick(k, .009, .05, .009, { m: 'metal', low: false })); k.at(x, .066, 0, () => brick(k, .045, .02, .008, { m: 'metal' })) } }) }, [0, 0, 0]) }
   })
+}
+/** The two hoops on the left fender between the turret and the silencer: one plain, one whose upper bar is held by two screws. */
+function hoopsB1(k) {
+  const bar2 = (a, b, w = .018, h = .009) => beam(k, a, b, w, h, { b: 0 })
+  k.at(.93, 1.711, -.74, () => k.one(() => { for (const s of [1, -1]) bar2([s * .08, 0, 0], [s * .078, .212, 0]); bar2([.087, .212, 0], [-.087, .212, 0]) }))
+  k.at(.94, 1.711, -1.29, () => { k.one(() => { for (const s of [1, -1]) bar2([s * .092, 0, 0], [s * .09, .2, 0]); bar2([.115, .204, 0], [-.115, .204, 0]) }); k.one(() => { for (const s of [1, -1]) k.at(s * .09, .2, 0, () => k.lathe([[.006, 0], [.006, .024], [.012, .026], [.012, .034], [0, .036]], { n: 6, m: 'metal' })) }) })
 }
 /** The engine deck and the back: two fields of slats, the raised lid with two handles, hooks, towing eyes. */
 export function sternB1(k) {
@@ -241,16 +250,27 @@ export function turretB1(k) {
   }
   // the lid in the back the commander sat on, its two hinges below
   const R0 = [2.05, -.845], R1 = [2.37, -.625], rn = unit([0, .22, -.32]), rc = [X, (R0[0] + R1[0]) / 2, Z + (R0[1] + R1[1]) / 2 - .005]; put(k, rc, rn, () => { k.plate(lidForm(.25, .175, .2, .05), .024, { b: .01 }); k.at(0, .024, .06, () => box(k, .12, .03, .05, { b: .01 })); k.at(0, .05, .06, () => brick(k, .05, .02, .02)); k.one(() => { for (const x of [-.16, .16]) k.at(x - .045, .012, -.2, () => lx(k, [[0, 0], [.026, 0], [.026, .09], [0, .09]], { n: 8, hi: [1] })) }) })
-  // the block of the machine gun left of the gun: a deep half round, a broad round boss before it, both barrels' holes
-  k.at(.25, 0, 0, () => {
-    flank(k, 0, [[1.25, 2.385], [1.345, 2.375], [1.385, 2.31], [1.42, 2.05], [1.41, 1.935], [1.28, 1.925]], .345, { b: .02 })
-    const S = [[2.385, .165, -.04], [2.34, .165, .0], [2.29, .165, .04], [2.2, .17, .075], [2.1, .165, .085], [2.03, .135, .085], [1.985, .105, .08], [1.95, .085, .065], [1.93, .08, .01]], zb = y => (y > 2.2 ? 1.395 + (2.345 - y) * .24 : 1.43), bump = q => { const t = Math.max(0, Math.min(1, (1 - q) / .55)); return t * t * (3 - 2 * t) }
-    skin(k, S.map(([y, w, d]) => [-1.03, -.85, -.68, -.5, -.3, 0, .3, .5, .68, .85, 1.03].map(c => [c * .17, y, zb(y) - .004 + (d < 0 ? d : d * bump(Math.abs(c * .17) / w))])), [0, 0, 1])
-    put(k, [0, 2.14, 1.508], unit([0, .06, 1]), () => k.lathe([[.15, -.045], [.153, 0], [.15, .01], [.142, .016], [.13, .018], [0, .022]], { n: 26, soft: true })); const q = k.piece
-    painted(k, q, () => { for (const [y, r, z] of [[2.055, .022, 1.535], [1.962, .0155, 1.502]]) put(k, [0, y, z], [0, 0, 1], () => { k.lathe([[r * 1.3, -.02], [r * 1.25, .003], [r, .004]], { n: 10 }); k.lathe([[r, .003], [0, .003]], { n: 10, m: 'ink' }) }) })
-  })
-  begin(k, 'ink'); face(k, [.05, 1.95, 1.382], [.08, 1.95, 1.382], [.08, 2.35, 1.335], [.05, 2.35, 1.335], [0, 0, 1]); face(k, [-.31, 1.95, 1.382], [.05, 1.95, 1.382], [.05, 2.35, 1.335], [-.31, 2.35, 1.335], [0, 0, 1])
+  // the block of the machine gun left of the gun, the dark slots beside both
+  flank(k, .185, [[1.25, 2.385], [1.345, 2.378], [1.385, 2.325], [1.392, 2.05], [1.388, 1.935], [1.28, 1.925]], .345, { b: .012 }); mgB1(k)
+  begin(k, 'ink'); for (const x of [.0155, .346]) face(k, [x, 1.95, 1.3925], [x + .01, 1.95, 1.3925], [x + .01, 2.33, 1.3885], [x, 2.33, 1.3885], [0, 0, 1])
+  face(k, [-.27, 1.95, 1.382], [.0125, 1.95, 1.382], [.0125, 2.35, 1.335], [-.27, 2.35, 1.335], [0, 0, 1])
   cupolaB1(k); return id
+}
+/** The cast boss of the machine gun: one facet slopes down from a round head to the blunt nose, two lean back beside it, a hollow under it; the sight's hole above the barrel. */
+function mgB1(k) {
+  k.at(.193, 0, 0, () => {
+    const U = [[.147, 2.28, 1.42], [.095, 2.215, 1.492], [.06, 2.16, 1.54], [.044, 2.125, 1.56]], top = [[2.345, 1.375], [2.282, 1.446], [2.215, 1.515], [2.165, 1.556]], D = [[.058, 2.075, 1.55], [.092, 2.03, 1.488], [.125, 1.985, 1.47], [.15, 1.952, 1.466]], low = [[2.085, 1.562], [2.035, 1.508], [1.985, 1.476], [1.952, 1.466]]
+    const O = [[.147, 2.28, 1.42], [.1445, 2.235, 1.407], [.142, 2.18, 1.4], [.141, 2.125, 1.398], [.142, 2.06, 1.408], [.144, 2.015, 1.425], [.147, 1.98, 1.446], [.15, 1.952, 1.466]], I = [...U, ...D], C = [-1, -.9, -.7, -.35, 0, .35, .7, .9, 1]
+    const sheet = (E, M, arc) => E.map(([x, y, z], i) => C.map(c => { const q = arc && !i ? 1 - Math.sqrt(1 - c * c) : c * c; return [c * x, lerp(M[i][0], y, q), lerp(M[i][1], z, q)] }))
+    k.one(() => {
+      skin(k, sheet(U, top, true), [0, .7, .7]); skin(k, sheet(D, low), [0, -.4, .9])
+      for (const s of [1, -1]) { const m = p => [s * p[0], p[1], p[2]]; skin(k, I.map((p, i) => [m(p), m(p.map((v, j) => lerp(v, O[i][j], .5) - (j === 2 ? .006 : 0))), m(O[i])]), [s * .7, 0, .7]); begin(k); for (let i = 0; i + 1 < O.length; i++) { const [a, b] = [m(O[i]), m(O[i + 1])], r = p => [p[0], p[1], 1.38]; face(k, a, b, r(b), r(a), [s, 0, 0]) } }
+      begin(k); const N = [0, .05, 1]; face(k, [-.044, 2.125, 1.56], [0, 2.165, 1.556], [.044, 2.125, 1.56], [0, 2.12, 1.5665], N); face(k, [-.044, 2.125, 1.56], [0, 2.12, 1.5665], [0, 2.085, 1.562], [-.058, 2.075, 1.55], N); face(k, [.044, 2.125, 1.56], [0, 2.12, 1.5665], [0, 2.085, 1.562], [.058, 2.075, 1.55], N)
+    })
+    begin(k, 'ink'); face(k, [-.15, 1.9515, 1.466], [.15, 1.9515, 1.466], [.15, 1.9515, 1.385], [-.15, 1.9515, 1.385], [0, -1, 0])
+    put(k, [-.022, 2.136, 1.558], unit([0, .06, 1]), () => { k.lathe([[.036, 0], [.034, .01], [.018, .014], [.016, .008]], { n: 16, hi: [1] }); k.lathe([[.017, .006], [.017, .011], [.0115, .012], [.0115, .075], [.0085, .076]], { n: 9, m: 'metal' }); k.lathe([[.0085, .0755], [0, .0755]], { n: 9, m: 'ink' }) })
+    put(k, [-.03, 2.222, 1.512], unit([0, .73, .69]), () => k.one(() => { k.lathe([[.031, -.004], [.029, .003], [.023, .0035]], { n: 14 }); k.lathe([[.0235, .003], [0, .003]], { n: 14, m: 'ink' }) }))
+  })
 }
 const lidForm = (w0, h, w1, r) => [[-w0 + r, -h], [w0 - r, -h], [w0, -h + r], [w1, h - r], [w1 - r, h], [-w1 + r, h], [-w1, h - r], [-w0, -h + r]]
 /** The dome of the commander: a cast cap that turns, with a slit in a raised frame in front and shutters at its sides. */
@@ -266,13 +286,13 @@ function cupolaB1(k) {
 /** The 47 mm gun in its cast shield, for a joint at TRUNNION. Returns the z of its muzzle. */
 export function gun47B1(k) {
   const end = 2.3
-  k.at(-.13, 0, 0, () => {
-    flank(k, 0, [[1.02, 2.492], [1.06, 2.5], [1.3, 2.425], [1.43, 2.37], [1.515, 2.27], [1.525, 2.02], [1.46, 1.955], [1.38, 1.945], [1.3, 2.0], [1.3, 2.34], [1.14, 2.42], [1.02, 2.45]], .33, { b: .03 })
-    k.at(0, 2.465, 1.06, () => box(k, .35, .022, .11, { b: .009 }), [.2, 0, 0]); for (const s of [1, -1]) { flank(k, s * .158, [[1.06, 2.49], [1.3, 2.43], [1.3, 1.97], [1.26, 1.96], [1.25, 2.3], [1.06, 2.44]], .03, { b: .008 }); studs(k, [s * .166, 2.28, 1.41], [s * .166, 2.28, 1.41], 1, [s, 0, 0], .016) }
-    studs(k, [-.1, 2.35, 1.462], [.1, 2.35, 1.462], 2, [0, .6, .8], .015); studs(k, [-.115, 1.99, 1.51], [.115, 1.99, 1.51], 2, [0, -.4, .9], .014)
+  k.at(-.123, 0, 0, () => {
+    flank(k, 0, [[1.02, 2.492], [1.06, 2.5], [1.3, 2.425], [1.43, 2.37], [1.515, 2.27], [1.525, 2.02], [1.46, 1.955], [1.38, 1.945], [1.3, 2.0], [1.3, 2.34], [1.14, 2.42], [1.02, 2.45]], .262, { b: .03 })
+    k.at(0, 2.465, 1.06, () => box(k, .28, .022, .11, { b: .009 }), [.2, 0, 0]); for (const s of [1, -1]) { flank(k, s * .124, [[1.06, 2.49], [1.3, 2.43], [1.3, 1.97], [1.26, 1.96], [1.25, 2.3], [1.06, 2.44]], .03, { b: .008 }); studs(k, [s * .132, 2.28, 1.41], [s * .132, 2.28, 1.41], 1, [s, 0, 0], .015) }
+    studs(k, [-.07, 2.35, 1.462], [.07, 2.35, 1.462], 2, [0, .6, .8], .015); studs(k, [-.095, 1.99, 1.51], [.095, 1.99, 1.51], 2, [0, -.4, .9], .014)
   })
   k.at(-.12, 2.13, 0, () => {
-    lz(k, [[.128, 1.5], [.128, 1.545], [.12, 1.553], [.082, 1.556], [.072, 1.575], [.07, 1.62], [.06, 1.64], [.05, 1.64]], { n: 22, hi: [1, 5] }); k.one(() => ring(6, a => studs(k, [Math.sin(a) * .104, Math.cos(a) * .104, 1.555], [0, 0, 0], 1, [0, 0, 1], .0135), .3))
+    lz(k, [[.109, 1.5], [.109, 1.545], [.102, 1.553], [.076, 1.556], [.068, 1.575], [.066, 1.62], [.058, 1.64], [.05, 1.64]], { n: 22, hi: [1, 5] }); k.one(() => ring(4, a => studs(k, [Math.sin(a) * .09, Math.cos(a) * .09, 1.555], [0, 0, 0], 1, [0, 0, 1], .012), PI / 4))
     k.moving('recoil', [0, 0, 0], () => { gunTube(k, [[1.5, .046], [1.72, .045], [end - .075, .034], [end - .07, .042], [end - .006, .042], [end, .038]], { bore: .0235, n: 16 }) })
   }); return end
 }
@@ -282,12 +302,14 @@ export function gun75B1(k) {
   const end = 2.8
   k.at(TRUNNION75[0], TRUNNION75[1], 0, () => k.moving('recoil', [0, 0, 0], () => { gunTube(k, [[2.1, .075], [2.42, .08], [2.5, .094], [end - .01, .098], [end, .094]], { bore: .0375, n: 20 }); lz(k, [[.06, end + .001], [.058, end + .003], [.04, end + .003]], { n: 16 }) })); return end
 }
-/** What the tank Vercors carried in May 1945 on its hull: the star, G8, its name under the shutter, three spare links on the nose. */
-function vercorsHull(k, { nose, plate }) {
-  kit(k, G(-.345, 1.588, .006), NG, () => painted(k, plate, () => flatMark(k, 'us', .195 * M)))
-  put(k, G(.4, 1.21), NG, () => words(k, 'G8', .15, { on: nose, w: .026 }))
-  for (let i = 0; i < 3; i++) put(k, G(.09, .79 + i * .126, .05), NG, () => k.one(() => linkB1(k)))
-  const n = unit([0, .2925, 1]); put(k, [.385, 1.475, 2.063], n, () => { k.one(() => { begin(k, 'frame'); face(k, [-.155, .003, -.045], [.155, .003, -.045], [.155, .003, .045], [-.155, .003, .045], [0, 1, 0]) }); words(k, 'VERCORS', .058, { w: .0115, lift: .006, on: k.piece }) })
+/** What the tank Vercors carried in May 1945 on its hull: the star, G8, its name between the two slits, a small white mark above the opening, three spare links on the nose. */
+function vercorsHull(k, { nose, plate, shutter, box: face0 }) {
+  // the star, broader than high: it fills the plate from its upper edge to the bolts of the frame
+  put(k, G(-.345, 1.579), NG, () => painted(k, plate, () => { begin(k, 'accent'); const P = (i, r) => [Math.sin(i * PI / 5) * .266 * r, .0225, Math.cos(i * PI / 5) * .198 * r]; for (let i = 0; i < 10; i += 2) face(k, [0, .0225, 0], P(i - 1, .382), P(i, 1), P(i + 1, .382), [0, 1, 0]) }))
+  put(k, G(.482, 1.212), NG, () => words(k, 'G8', .28, { on: nose, w: .034, step: 2.7 }))
+  for (let i = 0; i < 3; i++) put(k, G(.08, .835 + i * .152, .05), NG, () => k.one(() => linkB1(k)))
+  const n = unit([0, .2925, 1]); put(k, [.378, 1.487, 2.0585], n, () => words(k, 'VERCORS', .053, { w: .0115, step: 3.25, lift: .004, on: face0 }))
+  put(k, [.355, 1.762, 1.978], n, () => painted(k, shutter, () => { begin(k, 'accent'); face(k, [-.025, .08, -.038], [.025, .08, -.038], [.025, .08, .038], [-.025, .08, .038], [0, 1, 0]) }))
 }
 /** Its number and its name on the left of the turret. */
 function vercorsTurret(k, { turret: on }) { const [p, n] = onTurret(1, -.25, 2.26); put(k, add(p, n, .013), n, () => { k.at(0, 0, .035, () => words(k, '22', .165, { w: .03, step: 2.9, on })); k.at(.01, 0, -.1, () => words(k, 'VERCORS', .072, { w: .0135, on })) }) }
@@ -298,7 +320,7 @@ models['fr-char-b1-bis'] = {
   build(rig) {
     const at = p => p.map(v => v * M), from = (p, fn) => k => real(k, () => k.at(-p[0], -p[1], -p[2], () => fn(k))), ids = {}
     gearB1(rig)
-    rig.add('body', null, k => real(k, () => { sideB1(k, 1); sideB1(k, -1); Object.assign(ids, hullB1(k)); ids.shutter = driverB1(k); fendersB1(k); sternB1(k); exhaustB1(k); vercorsHull(k, ids) }))
+    rig.add('body', null, k => real(k, () => { sideB1(k, 1); sideB1(k, -1); Object.assign(ids, hullB1(k)); Object.assign(ids, driverB1(k)); fendersB1(k); hoopsB1(k); sternB1(k); exhaustB1(k); vercorsHull(k, ids) }))
     rig.second = rig.add('secondary', rig.node(null, at(TRUNNION75), [.23, 0, 0]), from(TRUNNION75, gun75B1)); rig.second.mouth = [at([0, 0, 2.8 - TRUNNION75[2]])]
     const tur = rig.node(null, at(TURRET)); rig.add('turret', tur, from(TURRET, k => { ids.turret = turretB1(k); vercorsTurret(k, ids) }))
     const g = rig.add('main', rig.node(tur, at(sub(TRUNNION, TURRET))), from(TRUNNION, gun47B1)); rig.main = { ...g, mouth: [at([0, 0, 2.3 - TRUNNION[2]])] }; return { tur }

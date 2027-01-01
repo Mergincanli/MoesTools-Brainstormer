@@ -2,11 +2,11 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import { rect } from '../../shape.js'
 import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, cloth, drape, flex, pen, ribbon, shards, strap, surf, cm, CM, BELT } from './people.js'
-import { cap43, held, kit, mpPouch, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
+import { cap43, feldflasche, held, kit, mpPouch, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
 import { kneeling } from './su-partisans.js'
 import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, dyedSurf, faceFringe, gathers, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
 import { coveredHelmet, finely, smockOverBlouse } from './de-panzergrenadiers.js'
-import { fineG43, g43Pouch } from './de-jaeger.js'
+import { g43Pouch } from './de-jaeger.js'
 
 export const models = {}
 const PI = Math.PI, lerp = (a, b, t) => a + (b - a) * t, bell = x => Math.exp(-x * x), smooth = (V, t) => { const s = Math.min(Math.max(t, 0), 1) * (V.length - 1), i = Math.min(V.length - 2, Math.floor(s)), f = s - i, a = V[i - 1] ?? V[i], b = V[i], c = V[i + 1], d = V[i + 2] ?? c; return b.map((_, j) => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f * f * f)) }
@@ -222,6 +222,12 @@ export const eggGrenade = (k, { m = 'rubber', steel = 'metal', cap = steel, loop
   k.lathe([[.75, 3.9], [.75, 4.6], [1.35, 5], [1.4, 5.3], [1.15, 6], [.6, 6.45], [0, 6.5]], { n: 10, m: cap })
   if (loop) { k.tube([[-.9, 4.3, 0], [0, 4.3, .95], [.9, 4.3, 0], [.5, 6.4, -.9], [0, 8.4, -.9], [-.5, 6.4, -.9], [-.9, 4.3, 0]], .28, { m: loop, n: 4, step: 2 }) }
 }
+/** An egg grenade that hangs on a strap of the belt gear by a cord: one turn of the cord around the strap, its two ends down to the neck of the fuse. In centimetres around the middle of the strap, for hang(): the strap runs along Y. strap: how wide it is, lie: how far its face stands off the cloth, turn: how the grenade swings. m, cord: their slots. */
+export const grenadeOnStrap = (k, { m = 'rubber', cord = 'trim', strap: w = 3.4, lie = 1.5, turn = 0 } = {}) => {
+  const a = w / 2 + .3, z = lie + .35, d = { m: cord, n: 4, step: 1 }
+  k.one(() => { for (const y of [0, .62]) k.tube([[-a, y, .1], [-a, y, lie], [-a + .5, y, z], [a - .5, y, z], [a, y, lie], [a, y, .1]], .3, d); for (const s of [1, -1]) k.tube([[s * .5, .3, z + .2], [s * .95, -1.4, z + .9], [s * 1.0, -2.9, z + 1.6]], .28, d) })
+  k.at(0, .3, 0, () => k.at(0, -7.1, z + 1.5, () => { eggGrenade(k, { m }); k.tube([[-1.05, 4.25, 0], [0, 4.25, 1.05], [1.05, 4.25, 0], [0, 4.25, -1.05], [-1.05, 4.25, 0]], .28, { m: cord, n: 4, step: 2 }) }), [0, 0, turn])
+}
 /** The close combat knife, in centimetres from the middle of the belt: a plain wooden handle with three rivets above the belt, a small steel guard, a black steel sheath whose spring clip goes over the belt behind the handle. 27 cm in all. wood, m: the sheath, steel: their slots. */
 export const closeKnife = (k, { wood = 'frame', m = 'metal', steel = 'metal' } = {}) => {
   const Z = 1.5; k.at(0, .2, .75, () => k.box(1.5, 7.6, .35, { m, b: .1 })); k.at(0, 3.9, .1, () => k.box(1.5, .35, 1.5, { m, b: .1 }))
@@ -243,19 +249,20 @@ export const smockSkirt = (k, shape, { m = 'main', ink = { b: 'frame', g: 'panel
 }
 
 // A grenadier of an assault party, Gothic Line north of Florence, September 1944: the others go forward and he covers them, on one knee, the butt of his Gewehr 43 in the shoulder, the muzzle a little low, and looks over the sights. The smock in splinter cloth over the field blouse, whose grey collar lies out over it, the cover of the helmet in the same cloth, field grey trousers, canvas gaiters over laced boots.
-// Light kit without a pack: the pouch for his magazines left, the one for clips right, two egg grenades on a strap, the knife on the belt, behind it bread bag and bottle, the folding spade with the bayonet.
+// Light kit without a pack: the pouch for his magazines left, the one for clips right, two egg grenades on a strap, the knife on the belt behind the clips, then bottle and bread bag, the folding spade with the bayonet.
 const COVER = kneeling({ foot: [.78, 2.0], bones: { chest: .42, bow: .12 } })
 models['de-inf-stosstruppen-g43'] = {
   family: 'de-assault-troops', real: true,
   paint: { main: '#aa9c76', panel: '#4f6440', trim: '#8f855f', frame: '#754832', metal: '#38393b', rubber: '#6a7164', glow: '#ffffff', accent: '#cf9b76', ink: '#15120f', glass: '#77806a' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { butt: [-.88, 1.9, .54], rot: [.16, .24, .02], right: [-.97, -.3, 0], left: [.36, -.93, .02] }, bones: COVER.bones, look: .04, more: COVER.more,
-    gun: held(fineG43(guns.g43, { low: 2.4 }), { bar: [-.52, .72, .45], back: [-.5, -.69, .53], fixed: true }, { bar: [.62, -.31, .72], back: [-.37, -.92, -.08], fixed: true }),
+    pose: { butt: [-1.06, 1.57, .4], rot: [.15, .32, .03], right: [-.94, -.33, -.03], left: [.22, -.97, -.1] }, bones: COVER.bones, look: .26, more: COVER.more,
+    gun: held(guns.g43, { bar: [-.52, .72, .45], back: [-.5, -.69, .53], fixed: true }, { bar: [.62, -.23, .75], back: [-.37, -.93, .02], fixed: true }),
     coat: { ...smockOverBlouse(), pelvis: k => smockSkirt(k, COVER.shape, { long: 1.55 }) }, legs: COVER.legs(trousers({ m: 'rubber', fat: .03, to: 1.5, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'trim', strap: 'metal' }) }), { m: 'rubber' }),
     head(k) { tiredFace(k, { who: 'c', beard: .8 }); coveredHelmet(k) },
-    ...kit({ ammo: 'rifle', ammoSides: [-1], canvas: 'trim', felt: 'glass', tin: false, spade: 'folding', buckle: 'rubber', lift: .7, extra: {
-      belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }); rest(k, S, BELT, around(S, BELT, -.3), () => closeKnife(k), { w: 4, h: 20, off: .4, turn: -.06 }) },
-      chest(k, S) { for (const [y, v, a] of [[1.42, .62, .12], [1.12, .55, -.1]]) hang(k, S, y, v, () => k.at(0, -6, 2.6, () => eggGrenade(k, { m: 'glass', loop: 'trim' }), [0, 0, a]), { off: .5 }) },
+    ...kit({ ammo: 'rifle', ammoSides: [-1], canvas: 'trim', bottle: false, tin: false, spade: 'folding', buckle: 'rubber', lift: .7, extra: {
+      // the knife has its place between the pouch and the bottle, which hangs a little further back
+      belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }); rest(k, S, BELT, around(S, BELT, -.267), () => closeKnife(k), { w: 3, h: 18, off: .3 }); rest(k, S, BELT - .22, around(S, BELT, -.352), () => feldflasche(k, { felt: 'glass', cup: 'metal', web: 'metal' }), { w: 12, h: 24, off: 3.4 }) },
+      chest(k, S) { for (const [y, v, a] of [[1.66, .76, .06], [1.0, .67, -.05]]) hang(k, S, y, v, () => grenadeOnStrap(k, { m: 'glass', cord: 'trim', turn: a }), { off: 0 }) },
     } }),
   }),
 }

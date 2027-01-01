@@ -1,5 +1,5 @@
 // The American two-and-a-half-ton lorry, GMC CCKW-353: six driven wheels, a long round hood, a grille of thin upright bars. Long wheelbase, closed steel cab.
-import { both, inset } from '../../shape.js'
+import { both } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { begin, wrapMark } from './armour.js'
 import { bridgeClass } from './uk-cromwell.js'
@@ -15,6 +15,8 @@ const PI = Math.PI
 export const FRONT = 2.45
 const MID = -3.607, REAR = -4.724, WR = .478, WW = .204
 const lx = (k, p, o) => k.lathe(p, { axis: 'x', n: 22, ...o }), around = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2) }
+/** The outline P drawn together by d on all sides, for the rows of a round roof: its corners stay round, where inset() by more than their radius would fold them over. */
+const drawnIn = (P, d) => { const [X, Z] = [0, 1].map(i => P.map(p => p[i])), f = V => { const a = Math.min(...V), b = Math.max(...V), c = (a + b) / 2; return v => c + (v - c) * (1 - 2 * d / (b - a)) }, x = f(X), z = f(Z); return P.map(p => [x(p[0]), z(p[1])]) }
 /** Joins a plate and a hole in it to one row of corners for panel(). */
 const wind = P => P.reduce((n, a, i) => { const c = cross(a, P[(i + 1) % P.length]); return n.map((v, q) => v + c[q]) }, [0, 0, 0])
 const holed = (P, H) => { const h = dot(wind(P), wind(H)) > 0 ? [...H].reverse() : H; let I = [Infinity]; P.forEach((p, i) => h.forEach((q, j) => { const d = Math.hypot(...sub(p, q)); if (d < I[0]) I = [d, i, j] })); return [...P.slice(0, I[1] + 1), ...h.slice(I[2]), ...h.slice(0, I[2] + 1), ...P.slice(I[1])] }
@@ -22,8 +24,8 @@ const holed = (P, H) => { const h = dot(wind(P), wind(H)) > 0 ? [...H].reverse()
 const coat = (k, id, P, n, m, d = .004) => painted(k, id, () => { begin(k, m); const Q = P.map(p => p.map((v, q) => v + n[q] * d)), N = cross(sub(Q[1], Q[0]), sub(Q[2], Q[0])); k.quad(...(dot(N, n) > 0 ? Q : [...Q].reverse()), n) })
 /** A white star r wide painted on a plate, in metres. */
 const whiteStar = (k, r) => k.at(0, 0, 0, () => k.at(0, -.034, 0, () => wrapMark(k, 'us', r * M)), [0, 0, 0], 1 / M)
-/** A white star in a ring of five parts, as the trucks had it from 1943 on: r is the outer radius of the ring. Y looks out of the plate. */
-export const ringStar = (k, id, r) => painted(k, id, () => k.one(() => { whiteStar(k, r * .74); begin(k, 'accent'); around(5, a => { for (let i = 0; i < 4; i++) { const p = (q, t) => { const b = a + .07 + (PI * .4 - .14) * t; return [Math.sin(b) * q, .005, Math.cos(b) * q] }; k.quad(p(r, i / 4), p(r, (i + 1) / 4), p(r * .84, (i + 1) / 4), p(r * .84, i / 4), [0, 1, 0]) } }, PI / 5) }))
+/** A white star in a ring of five parts, as the trucks had it from 1943 on: r is the outer radius of the ring. Its five breaks lie in line with the points of the star. Y looks out of the plate. */
+export const ringStar = (k, id, r) => painted(k, id, () => k.one(() => { whiteStar(k, r * .67); begin(k, 'accent'); around(5, a => { for (let i = 0; i < 4; i++) { const p = (q, t) => { const b = a + .08 + (PI * .4 - .16) * t; return [Math.sin(b) * q, .005, Math.cos(b) * q] }; k.quad(p(r, i / 4), p(r, (i + 1) / 4), p(r * .74, (i + 1) / 4), p(r * .74, i / 4), [0, 1, 0]) } }) }))
 
 /** The wheels: 'front' a disc that bulges out with six gaps at the rim, six nuts and the driven hub; 'outer' the outer one of the twins, its disc turned in with six holes; 'inner' only the tyre and its rim. */
 export function cckwWheel(k, r, w, kind = 'front') {
@@ -94,6 +96,8 @@ export function cckwNose(k, { text = [], star = false, hood } = {}) {
 const DF = -.87, DR = -1.72, BK = -1.93
 /** How far out the side of the cab is at height y and z: straight to the belt, then leaning in. */
 export const cabX = (y, z) => lerp(.785, .72, Math.max(0, Math.min(1, (z - DR) / (DF - DR)))) - Math.max(0, y - 1.61) * .175
+/** How far the back of the cab has come forward at height y, where it runs round into the roof. */
+const nape = y => .3 * (1 - Math.sqrt(1 - Math.min(1, Math.max(0, (y - 1.95) / .37)) ** 2))
 /** The closed steel cab: cowl, two doors with their windows, split screen with the wipers hung from above, round roof, rear wall with its window. door(k, id, at): paint on the doors, at(z, y) is a place there. Returns the ids of the doors. */
 export function closedCab(k, { door } = {}) {
   // the cowl
@@ -102,13 +106,14 @@ export function closedCab(k, { door } = {}) {
   pressed(k, [C(.612, 1.818, -.7, 0), C(.64, 1.822, -.77, .01), C(.685, 1.825, -.83, .025), C(.72, 1.825, -.885, .02)], { th: .014 }); k.at(0, 1.828, -.79, () => box(k, .26, .012, .1, { b: .003 }), [.05, 0, 0])
   const ids = {}
   k.mirror(s => {
-    const at = (z, y, d = 0) => [cabX(y, z) + d, y, z], W = [[-.985, 1.765], [-1.0, 1.84], [-1.06, 1.99], [-1.115, 2.085], [-1.15, 2.108], [-1.22, 2.112], [-1.48, 2.112], [-1.54, 2.1], [-1.565, 2.055], [-1.58, 1.83], [-1.575, 1.785], [-1.55, 1.765], [-1.5, 1.76], [-1.05, 1.76]]
-    const O = [[DF, .9], [DF, 1.6], [-.915, 1.72], [-.985, 1.9], [-1.055, 2.07], [-1.12, 2.15], [-1.22, 2.172], [-1.56, 2.172], [-1.66, 2.15], [-1.71, 2.08], [DR, 1.95], [DR, .9]]
+    const at = (z, y, d = 0) => [cabX(y, z) + d, y, z], W = [[-.984, 1.79], [-.992, 1.85], [-1.04, 1.97], [-1.09, 2.055], [-1.13, 2.092], [-1.19, 2.108], [-1.33, 2.113], [-1.43, 2.106], [-1.5, 2.083], [-1.545, 2.042], [-1.568, 1.985], [-1.58, 1.83], [-1.574, 1.788], [-1.548, 1.767], [-1.5, 1.76], [-1.05, 1.76], [-1.004, 1.766]]
+    const O = [[DF, .9], [DF, 1.6], [-.915, 1.72], [-.985, 1.9], [-1.055, 2.07], [-1.12, 2.15], [-1.22, 2.172], [-1.42, 2.17], [-1.54, 2.148], [-1.63, 2.097], [-1.688, 2.02], [-1.713, 1.93], [DR, 1.85], [DR, .9]]
     ids[s] = panel(k, holed(O.map(p => at(...p)), W.map(p => at(...p))), { out: [1, 0, 0], th: .035, inner: 'frame' }).id; door?.(k, ids[s], at, s)
     pipe(k, [...W, W[0]].map(p => at(...p, .003)), .011, 'main', 5); k.clear(() => panel(k, W.map(p => at(...p, -.016)), { out: [1, 0, 0], th: .006, m: 'glass' }), { cells: 0, full: .3 })
     beam(k, at(DF + .01, 1.605, .003), at(BK + .1, 1.605, .003), .014, .03, { b: .004 }); beam(k, at(-1.46, 1.69, .022), at(-1.66, 1.69, .022), .02, .022, { m: 'metal', b: .004 }); k.at(...at(-1.47, 1.69, .01), () => k.rod(.02, .02, { axis: 'x', m: 'metal', n: 8 })); k.one(() => { for (const y of [1.0, 1.5, 1.72]) k.at(...at(y > 1.6 ? -.93 : DF + .012, y, .01), () => box(k, .03, .08, .03, { b: .005 })) })
-    // behind the door the side runs round into the back
-    const K = [[DR, 0], [-1.8, .004], [-1.865, .03], [-1.91, .09], [BK, .2]], R = y => { const q = y > 1.61 ? (y - 1.61) * .08 : 0; return [...K.map(([z, d]) => [cabX(y, DR) - d, y, z + q]), [.3, y, BK - .005 + q], [0, y, BK - .006 + q]] }; pressed(k, [.72, 1.2, 1.61, 1.9, 2.1, 2.172].map(R), { up: [1, 0, -.6], th: .014 })
+    // behind the door the side runs round into the back; the piece over the round corner of the door
+    panel(k, [[-1.4, 2.15], [-1.53, 2.12], [-1.61, 2.075], [-1.665, 2.0], [-1.69, 1.92], [-1.7, 1.85], [DR - .004, 1.85], [DR + .03, 2.175], [-1.4, 2.175]].map(p => at(...p, -.006)), { out: [1, 0, 0], th: .012, inner: 'frame' })
+    const K = [[DR, 0], [-1.8, .004], [-1.865, .03], [-1.91, .09], [BK, .2]], R = y => { const q = y > 1.61 ? (y - 1.61) * .08 : 0, e = nape(y); return [...K.map(([z, d]) => [cabX(y, DR) - d, y, z + q + e * (DR - z) / (DR - BK)]), [.3, y, BK - .005 + q + e], [0, y, BK - .006 + q + e]] }; pressed(k, [.72, 1.2, 1.61, 1.95, 2.06, 2.13, 2.172].map(R), { up: [1, 0, -.6], th: .014 })
     // below the door: the sill, the step
     pressed(k, [[DF + .03, .9], [-1.3, .9], [-1.86, .9]].map(([z]) => [[cabX(1, z), .905, z], [cabX(1, z) + .004, .8, z], [cabX(1, z) + .035, .72, z]]), { up: [1, 0, 0], th: .012 }); k.at(.845, .685, -1.32, () => box(k, .25, .03, 1.08, { b: .006 })); k.one(() => { for (let i = 0; i < 9; i++) k.at(.86, .702, -.88 - i * .108, () => box(k, .16, .004, .05, { m: 'frame', b: 0 })) }); for (const z of [-1.0, -1.65]) beam(k, [.45, .8, z], [.9, .665, z], .05, .03, { m: 'frame', b: 0 })
     // half of the screen, its black seal, its pane, the wiper
@@ -120,7 +125,7 @@ export function closedCab(k, { door } = {}) {
   })
   beam(k, [0, 2.13, -1.006], [0, 1.85, -.89], .03, .014, { up: [0, 0, 1], b: 0 })
   // the roof
-  const P = both([[0, -1.018], [.3, -1.032], [.5, -1.075], [.6, -1.13], [.655, -1.21], [.686, -1.35], [.69, -1.55], [.688, -1.7], [.665, -1.8], [.6, -1.865], [.45, -1.888], [0, -1.892]]); k.loft([[2.155, 0], [2.2, .012], [2.245, .05], [2.282, .12], [2.306, .21], [2.316, .32]].map(([y, d]) => ({ y, p: d ? inset(P, d) : inset(P, .0001) })), { soft: true, low: false })
+  const P = both([[0, -1.018], [.3, -1.032], [.5, -1.075], [.6, -1.13], [.655, -1.21], [.686, -1.35], [.69, -1.55], [.688, -1.7], [.665, -1.8], [.6, -1.865], [.45, -1.888], [0, -1.892]]); k.loft([[2.155, 0], [2.2, .012], [2.245, .05], [2.282, .12], [2.306, .21], [2.316, .32]].map(([y, d]) => ({ y, p: drawnIn(P, d).map(([x, z]) => [x, z + nape(y) * Math.max(0, Math.min(1, (-1.3 - z) / .55))]) })), { soft: true, low: false })
   panel(k, [[.25, 2.0, BK - .01], [.25, 1.84, BK - .016], [-.25, 1.84, BK - .016], [-.25, 2.0, BK - .01]].map(([x, y, z]) => [x, y, z + (y - 1.61) * .08]), { out: [0, 0, -1], th: .006, m: 'ink', inner: 'ink' })
   // inside: floor, board with its dials, wheel, one bench for two
   k.at(0, .93, -1.3, () => box(k, 1.44, .03, 1.1, { m: 'frame', b: 0 })); k.at(0, 1.66, -.99, () => dashboard(k, 1.3, .2, { dials: 4, at: .3 })); k.at(.34, 1.62, -1.2, () => steeringWheel(k, .2, { tilt: .75, column: .5 })); k.at(0, 1.26, -1.56, () => box(k, 1.3, .18, .44, { m: 'trim', b: .04 })); k.at(0, 1.56, -1.79, () => box(k, 1.3, .52, .12, { m: 'trim', b: .04 }), [-.1, 0, 0]); pipe(k, [[0, .95, -1.15], [.02, 1.45, -1.3]], .012, 'metal', 5)
@@ -165,9 +170,9 @@ models['us-gmc-cckw-troop'] = {
   build(rig, u) {
     const army = u.army ?? 'us'; cckwWheels(rig)
     const g = rig.add('body', null, k => real(k, () => k.at(0, 0, FRONT, () => {
-      cckwNose(k, { hood: army === 'su' ? undefined : (k, id, at) => { hoodWords(k, id, at, '4130384-S', .105, .02, { wide: .44 }); hoodWords(k, id, at, 'USA', .055, -.24, { up: .6 }) } })
+      cckwNose(k, { hood: army === 'su' ? undefined : (k, id, at) => { hoodWords(k, id, at, '4130384-S', .135, .11, { wide: .44 }); hoodWords(k, id, at, 'USA', .055, -.24, { up: .6 }) } })
 
-      closedCab(k, { door: army === 'su' ? undefined : (k, id, at) => put(k, at(-1.3, 1.25), [1, 0, .076], () => ringStar(k, id, .285)) }); cckwBelly(k); const gate = cargoBody(k); if (army !== 'su') put(k, [0, 1.41, -5.656], [0, 0, -1], () => painted(k, gate, () => whiteStar(k, .1))); cckwTilt(k)
+      closedCab(k, { door: army === 'su' ? undefined : (k, id, at) => put(k, at(-1.3, 1.32), [1, 0, .076], () => ringStar(k, id, .22)) }); cckwBelly(k); const gate = cargoBody(k); if (army !== 'su') put(k, [0, 1.41, -5.656], [0, 0, -1], () => painted(k, gate, () => whiteStar(k, .1))); cckwTilt(k)
     })))
     rig.main = { ...g, mouth: [[0, 1.2 * M, 1.6 * M]] }; return {}
   },
@@ -185,7 +190,7 @@ function meshed(k, at, [a0, b0], [a1, b1], n, step = .1) {
 /** The closed steel body ST-6: round corners and roof edges, six meshed windows a side, rails pressed out below them, an air scoop and a window in front, two unequal doors behind. rear(k, id): paint on the back. steps: the ladder hung under the right door. */
 export function vanST6(k, { steps = true } = {}) {
   const c = (V0 + V1) / 2, l = V0 - V1, q = .1, arc = []; for (const [x, z, a] of [[VX - q, l / 2 - q, 0], [VX - q, -l / 2 + q, PI / 2], [-VX + q, -l / 2 + q, PI], [-VX + q, l / 2 - q, PI * 1.5]]) for (let i = 0; i <= 3; i++) arc.push([x + Math.sin(a + i / 3 * PI / 2) * q, c + z + Math.cos(a + i / 3 * PI / 2) * q])
-  k.loft([[VL, 0], [2.625, 0], [2.68, .014], [2.718, .046], [2.738, .1], [2.752, .32], [2.758, .62]].map(([y, d]) => ({ y, p: d ? inset(arc, d) : inset(arc, .0001) })), { soft: true }); const id = k.piece
+  k.loft([[VL, 0], [2.625, 0], [2.68, .014], [2.718, .046], [2.738, .1], [2.752, .32], [2.758, .62]].map(([y, d]) => ({ y, p: drawnIn(arc, d) })), { soft: true }); const id = k.piece
   k.at(0, VL - .03, c, () => box(k, 2.2, .06, l - .1, { m: 'frame', b: 0 }))
   const ring = (y, w = .009) => { const R = [[VX, V0 - q], [VX, V1 + q]]; for (const s of [1, -1]) seam(k, [s * VX, y, R[0][1]], [s * VX, y, R[1][1]], [s, 0, 0], w); seam(k, [VX - q, y, V0], [-VX + q, y, V0], [0, 0, 1], w) }; ring(2.47, .007); ring(1.005, .007)
   k.mirror(s => {

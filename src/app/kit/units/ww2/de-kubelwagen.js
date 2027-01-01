@@ -2,7 +2,9 @@
 import { SLOTS, rect } from '../../shape.js'
 import { cross, dot, fin, lerp, mean, sub, unit } from '../../forms.js'
 import { coat, jerrycan, louvre, notek, patches } from './armour.js'
-import { M, beam, bent, bow, box, brick, dashboard, foldedTop, headlamp, kit, mg34, mg42, panel, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, tire, windscreen } from './rolling.js'
+import { cut } from './su-guns.js'
+import { serial } from './uk-cromwell.js'
+import { M, beam, bent, bow, box, brick, dashboard, foldedTop, headlamp, kit, mg34, mg42, painted, panel, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, tire, windscreen } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s)
@@ -50,9 +52,10 @@ function boat(k, { front, well, rear }, inner) {
 export function wingLine(k, line) { k.mirror(() => { bent(k, line.map(p => [p[0], p[1]]), 0, 1, .018, { soft: true, wide: line.map(p => [p[2], p[3]]) }); const e = line[line.length - 1]; k.at((e[2] + e[3]) / 2, e[1] - .02, e[0], () => box(k, e[3] - e[2], .04, .014, { b: 0 })) }) }
 
 // ---------------------------------------------------------------- what belongs to it
-/** The pressed wheel of the Volkswagen field cars on its cross-country tyre: a plain disc with a raised ring; in its middle an opening with five lobes, five bolts around it, and in it the hub, which stands out. cap: the first cars had one big smooth cap over all of that. */
+/** The pressed wheel of the Volkswagen field cars on its cross-country tyre: a plain disc with a raised ring; in its middle an opening with five lobes, five bolts around it, and in it the hub, which stands out. cap: the first cars had one big smooth cap over all of that; 2: that cap as high as it is on a car, with its step and its knob. */
 export const vwWheel = cap => (k, r, w) => {
   const h = w / 2, q = r * .6; tire(k, r, w, { tread: 'block', rim: .58, n: 21 }); lx(k, [[0, -h * .5], [q, -h * .7]], { m: 'frame' })
+  if (cap === 2) return lx(k, [[q, h * .5], [q * 1.04, h * .78], [q * .96, h * .84], [q * .9, h * .62], [q * .87, h * .1], [q * .84, h * .08], [q * .81, h * .3], [q * .74, h * .52], [q * .65, h * .62], [q * .62, h * .64], [q * .6, h * .84], [q * .54, h * .98], [q * .4, h * 1.12], [q * .25, h * 1.22], [q * .21, h * 1.27], [q * .19, h * 1.4], [q * .12, h * 1.47], [0, h * 1.48]], { m: 'main', n: 24, hi: [1, 10] })
   if (cap) return lx(k, [[q, h * .5], [q * 1.04, h * .78], [q * .96, h * .84], [q * .9, h * .62], [q * .85, h * .06], [q * .68, h * .0], [q * .64, h * .12], [q * .625, h * .34], [q * .59, h * .44], [q * .42, h * .58], [q * .2, h * .64], [q * .18, h * .74], [q * .14, h * .8], [0, h * .82]], { m: 'main', n: 24, hi: [1, 8] })
   lx(k, [[q, h * .5], [q * 1.04, h * .78], [q * .96, h * .84], [q * .9, h * .62], [q * .86, h * .12], [q * .76, h * .06], [q * .71, h * .26], [q * .64, h * .28], [q * .59, h * .14], [0, h * .14]], { m: 'main', hi: [1, 6] })
   // the lobes: a dark edge and the flange of the hub in it
@@ -224,20 +227,20 @@ function fender82(k, line, zc) {
 }
 /** A rib pressed into the sheet of the side, from z0 to z1. */
 const rib = (k, y, z0, z1, r = .0115) => { const a = Math.max(z0, z1), b = Math.min(z0, z1), at = z => [X82(z) + .001, y, z]; put(k, at(b), sub(at(a), at(b)), () => { const l = Math.hypot(...sub(at(a), at(b))); k.lathe([[0, 0], [r, .035], [r, l - .035], [0, l]], { n: 6 }) }) }
-/** The body of the Type 82: flat sheets with ribs, four doors, the hood sloping down to the nose, the back sloping in; open, you look into it. */
-function body82(k) {
+/** The body of the Type 82: flat sheets with ribs, four doors, the hood sloping down to the nose, the back sloping in; open, you look into it. fine: with its real handles and hinges and what else is small on it. It returns the numbers of its sheets, for what is painted on them: the hood, and [left, right] of cheek, door and front fender. */
+function body82(k, { fine = false } = {}) {
   // the hood and the nose are one sheet
-  bent(k, [[1.6, .62], [1.585, .74], [1.555, .782], [1.5, .807], [.56, 1.137]], 0, 1, .02, { hi: [2], wide: [1.6, 1.585, 1.555, 1.5, .56].map(z => [-X82(z) - .006, X82(z) + .006]) })
+  bent(k, [[1.6, .62], [1.585, .74], [1.555, .782], [1.5, .807], [.56, 1.137]], 0, 1, .02, { hi: [2], wide: [1.6, 1.585, 1.555, 1.5, .56].map(z => [-X82(z) - .006, X82(z) + .006]) }); const ids = { hood: k.piece, cheek: [], door: [], fender: [] }
   k.mirror(() => {
     const at = ([z, y]) => [X82(z), y, z], o = { from: [0, .7, 0] }
-    panel(k, [[.57, 1.13], [1.55, .775], [1.59, .62], [1.35, .42], [.57, .36]].map(at), { ...o, th: .02 }); panel(k, [[.57, 1.108], [.57, .36], [-.72, .36], [-.72, 1.1]].map(at), { ...o, th: .03 })
+    panel(k, [[.57, 1.13], [1.55, .775], [1.59, .62], [1.35, .42], [.57, .36]].map(at), { ...o, th: .02 }); ids.cheek.push(k.piece); panel(k, [[.57, 1.108], [.57, .36], [-.72, .36], [-.72, 1.1]].map(at), { ...o, th: .03 }); ids.door.push(k.piece)
     panel(k, [[-.72, 1.1], [-.72, .36], ...FENDER.rear.slice(1).map(([z, y]) => [z, y - .01]), [-1.852, .61], [-1.59, 1.086]].map(at), { ...o, th: .02 }); bent(k, FENDER.rear, .44, .6, .012, { m: 'frame', soft: true }); panel(k, [...FENDER.rear, [-1.66, .36]].map(([z, y]) => [.45, y - .01, z]), { out: [1, 0, 0], m: 'frame', th: .01 })
-    fender82(k, FENDER.front, 1.2); fender82(k, FENDER.rear, -1.2)
+    fender82(k, FENDER.front, 1.2); ids.fender.push(k.piece); fender82(k, FENDER.rear, -1.2)
     // the doors: seams, ribs, handles, hinges on the post between them; the edge along the top
     const n = [1, 0, 0]; for (const [a, b] of [[[.61, 1.1, .555], [.61, .56, .555]], [[.61, 1.1, -.075], [.61, .56, -.075]], [[.61, 1.09, -.715], [.61, .56, -.715]], [[.61, .56, .555], [.61, .56, -.715]]]) seam(k, a, b, n, .009)
     k.one(() => { for (const [y, z0, z1] of [[1.034, .51, -.03], [.91, .36, -.03], [.784, .36, -.03], [.66, .51, -.03], [1.034, -.12, -.68], [.91, -.12, -.54], [.784, -.12, -.54], [.66, -.12, -.68], [.525, .55, -.71], [.42, .55, -.71], [.91, 1.09, .62], [.79, .9, .62], [.66, .79, .62], [1.02, -.77, -1.55], [.9, -.77, -1.6], [.77, -.77, -.87], [.77, -1.56, -1.7], [.655, -1.66, -1.78]]) rib(k, y, z0, z1) })
-    for (const [z, d] of [[.46, -1], [-.6, 1]]) { k.at(.612, .855, z, () => { lx(k, [[.02, 0], [.02, .02], [.012, .03], [0, .03]], { n: 8, m: 'metal' }); beam(k, [.03, 0, 0], [.034, -.006, d * .1], .012, .022, { m: 'metal' }) }) }
-    k.one(() => { for (const y of [.97, .68]) for (const d of [.028, -.028]) k.at(.617, y, -.075 + d, () => box(k, .014, .055, .035, { b: 0 })) })
+    if (fine) small82(k); else for (const [z, d] of [[.46, -1], [-.6, 1]]) { k.at(.612, .855, z, () => { lx(k, [[.02, 0], [.02, .02], [.012, .03], [0, .03]], { n: 8, m: 'metal' }); beam(k, [.03, 0, 0], [.034, -.006, d * .1], .012, .022, { m: 'metal' }) }) }
+    if (!fine) k.one(() => { for (const y of [.97, .68]) for (const d of [.028, -.028]) k.at(.617, y, -.075 + d, () => box(k, .014, .055, .035, { b: 0 })) })
     pipe(k, [[.607, 1.108, .55], [.607, 1.1, -.72], [.587, 1.088, -1.58]], .013, 'main', 6); k.at(.3, .35, .0, () => box(k, .5, .03, 1.6, { m: 'frame', b: 0 }));
   })
   // the back: a slope with the slits for the air, under them the lid of the engine on one long hinge, its corners reaching lower; the deck of the luggage space behind the bench
@@ -266,10 +269,11 @@ function body82(k) {
     pipe(k, [[.27, .49, -1.72], [.34, .455, -1.69], [.42, .44, -1.67]], .023, 'rubber', 8); k.at(.46, .44, -1.66, () => lx(k, [[0, -.06], [.034, -.055], [.034, .07], [.026, .075], [0, .06]], { m: 'rubber', n: 12 }))
     k.tube([[.47, .45, -1.68], [.47, .475, -1.715], [.47, .515, -1.725], [.47, .54, -1.745], [.47, .545, -1.79], [.47, .545, -1.87]], .025, { m: 'rubber', n: 9, step: 3 }); k.at(.47, .545, -1.871, () => k.lathe([[.018, 0], [0, -.001]].reverse(), { axis: 'z', n: 9, m: 'ink' }))
   })
+  return ids
 }
 /** The wheels of the Type 82: the two tubes of the axle and trailing arms in front, swinging half axles with gear boxes behind. */
-function running82(rig) {
-  roll(rig, [[.678, 1.2, .345, .16], [.678, -1.2, .345, .16]], vwWheel(false))
+function running82(rig, look = vwWheel(false)) {
+  roll(rig, [[.678, 1.2, .345, .16], [.678, -1.2, .345, .16]], look)
   rig.add('drive', null, k => real(k, () => k.mirror(() => { for (const s of [1, -1]) {
     const z = s * 1.2, r = .345; k.at(.3, r, z, () => k.rod(.03, .3, { axis: 'x', m: 'frame', n: 8 })); k.at(.565, r, z, () => lx(k, [[0, -.03], [.115, -.03], [.125, 0], [.125, .05], [0, .05]], { n: 16 }))
     if (s > 0) for (const y of [.045, .175]) { k.at(0, r + y, z - .16, () => k.rod(.042, .5, { axis: 'x', n: 10 })); beam(k, [.52, r + y, z - .17], [.55, r + y * .6, z + .02], .05, .075) } else beam(k, [.44, r + .06, z + .4], [.55, r, z], .035, .1)
@@ -298,6 +302,10 @@ function fittings82(k, { no }) {
   put(k, [.45, hood82(1.0) + .0, 1.0], lean, () => { k.at(0, .085, 0, () => box(k, .11, .15, .29, { m: 'frame', b: .01 })); k.at(0, .165, 0, () => box(k, .12, .025, .3, { m: 'frame', b: .006 })); k.at(0, .185, 0, () => pipe(k, [[0, -.01, -.05], [0, .015, -.04], [0, .015, .04], [0, -.01, .05]], .007, 'metal', 5)) })
   // a can of petrol in its frame leans on the hood at the right, over the fender
   k.at(-.62, .835, .98, () => { kit(k, [0, .02, 0], [0, 1, 0], () => jerrycan(k), undefined, .88); k.one(() => { for (const y of [.02, .16]) for (const [x, z, a, b] of [[-.09, 0, .012, .34], [.09, 0, .012, .34], [0, .17, .19, .012], [0, -.17, .19, .012]]) k.at(x, y, z, () => brick(k, a, .022, b)); for (const x of [-.09, .09]) for (const z of [-.17, .17]) k.at(x, .09, z, () => brick(k, .014, .17, .014)) }) }, [.12, 0, .1])
+  back82(k, no)
+}
+/** What hangs at the back of the Type 82: its number, the convoy lamp, the bar with its brackets and reflectors. */
+function back82(k, no) {
   // the back: the number low at the left on a plate with two corners cut, over it the convoy lamp, and the bar between two pierced brackets, with a round reflector on a strap under each
   k.at(.325, .765, -1.772, () => k.at(0, 0, 0, () => { put(k, [0, 0, -.004], [0, 0, -1], () => { k.plate([[-.165, -.1], [.165, -.1], [.165, .01], [.085, .1], [-.085, .1], [-.165, .01]], .01, { m: 'accent', b: .002 }); const id = k.piece; k.at(0, .012, .048, () => stencil(k, 'WH', .058, { m: 'ink', on: id })); k.at(0, .012, -.042, () => stencil(k, no, .056, { m: 'ink', on: id })) }); k.at(0, .15, -.02, () => { box(k, .16, .065, .05, { b: .008 }); k.one(() => { for (const x of [-.05, -.017, .017, .05]) k.at(x, 0, -.027, () => box(k, .02, .028, .005, { m: 'ink', b: 0 })) }) }) }, [slopeOf, 0, 0]))
   k.at(-.52, .575, -1.975, () => k.rod(.015, 1.04, { axis: 'x', n: 8 })); k.mirror(() => {
@@ -326,5 +334,117 @@ models['de-kubelwagen-type-82-mg34'] = {
     const tur = rig.node(null, P.map(x => x * M)); let at
     const g = rig.add('main', tur, k => real(k, () => k.at(0, .035, -.1, () => { at = mg34(k); for (const s of [1, -1]) k.at(s * .042, -.02, .11, () => box(k, .012, .085, .06, { m: 'frame', b: 0 })); k.at(0, -.05, .1, () => box(k, .09, .02, .06, { m: 'frame', b: .004 })) }, [0, 0, 0]))); rig.main = { ...g, mouth: [[at[0] * M, (at[1] + .035) * M, (at[2] - .1) * M]] }
     return { tur }
+  },
+}
+
+// ---------------------------------------------------------------- Type 82 with its roof up
+const N82 = unit([1, 0, .138])
+/** Rows of small round heads from a to b on a surface that looks along n. */
+const heads = (k, a, b, n, out, r = .006, m = 'main') => k.one(() => { for (let i = 0; i < n; i++) put(k, n > 1 ? a.map((v, j) => lerp(v, b[j], i / (n - 1))) : a, out, () => k.lathe([[r, 0], [0, r * .7]], { n: 5, m })) })
+/** The small things on the left side of the Type 82: hinges of plates with four rivets each, handles that stand off from a triangular plate, the catches on the posts, two round covers and the hole for the jack. */
+function small82(k) {
+  k.one(() => { for (const y of [.975, .655]) for (const d of [1, -1]) { k.at(.6145, y, -.07 + d * .036, () => box(k, .007, .072, .048, { b: 0 })); for (const h of [.024, -.024]) for (const e of [.024, .046]) put(k, [.618, y + h, -.07 + d * e], [1, 0, 0], () => k.lathe([[.005, 0], [0, .003]], { n: 5, m: 'main' })) } })
+  for (const y of [.975, .655]) k.at(.6175, y - .05, -.07, () => k.lathe([[0, 0], [.01, .002], [.01, .098], [0, .1]], { n: 8, m: 'main' }))
+  for (const [z, d, y] of [[.525, -1, .855], [-.655, 1, .835]]) {
+    put(k, [.612, y, z], [1, 0, 0], () => k.plate([[.03 * d, .045], [-.052 * d, -.028], [.03 * d, -.028]].map(([a, b]) => [-a, b]).reverse(), .006, { b: 0 })); k.at(.615, y - .002, z, () => lx(k, [[0, 0], [.016, 0], [.016, .016], [.011, .024], [0, .026]], { n: 9 }))
+    k.tube([[.632, y - .002, z], [.652, y - .003, z + d * .012], [.658, y - .008, z + d * .05], [.654, y - .014, z + d * .09], [.644, y - .018, z + d * .118]], .0085, { n: 7, step: 2 })
+  }
+  k.at(.605, .95, .645, () => box(k, .012, .035, .07, { b: .003 }), [0, .138, 0]); k.at(.616, .834, -.722, () => box(k, .014, .07, .02, { b: .003 }))
+  for (const [y, z] of [[1.0, .79], [.745, .85]]) put(k, [X82(z) + .001, y, z], N82, () => k.lathe([[.021, 0], [.021, .002], [.017, .004], [0, .003]], { n: 14, hi: [1] }))
+  put(k, [.611, .46, -.12], [1, 0, 0], () => { k.lathe([[.02, 0], [.02, .002], [.014, .003]], { n: 12 }); k.lathe([[.0145, .0015], [0, .0015]], { n: 12, m: 'ink' }) })
+}
+/** What belongs to hood and nose of the early car: the two joints beside the hood, the edge below the screen, catches, filler, the spare wheel, night lamp, lamps, horn, the two towing eyes with the bar between them. */
+function nose82(k, { no, on }) {
+  const H = (x, z, d = 0) => [x, hood82(z) + d, z], up = unit([0, 1, .35])
+  for (const s of [1, -1]) { const L = [[s * .553, 1.15, .612], [s * .55, 1.135, .65], [s * .544, hood82(.7) + .018, .7], [s * .537, hood82(.76) + .006, .76], [s * .53, hood82(.83), .83], [s * .432, hood82(1.5), 1.5], [s * .4245, .785, 1.5565], [s * .4225, .742, 1.5875]]; for (let i = 0; i < 7; i++) seam(k, L[i], L[i + 1], i < 6 ? [0, 1, .36] : [0, .4, 1], .0065) }
+  // the hood swings up to the screen; a raised edge runs across in front of the spare wheel
+  painted(k, on.hood, () => bent(k, [[.82, hood82(.82) - .003], [.76, hood82(.76) + .003], [.7, hood82(.7) + .016], [.65, 1.131], [.615, 1.148], [.57, 1.152]], -.56, .56, .01, { soft: true })); k.at(0, hood82(1.5) + .002, 1.5, () => box(k, .41, .008, .012, { b: 0 }), [.34, 0, 0]); k.at(0, 1.148, .6, () => box(k, 1.17, .02, .05, { b: .004 }))
+  for (const x of [.255, -.255]) put(k, H(x, .93), up, () => { k.at(0, .012, 0, () => box(k, .05, .024, .07, { b: .004 })); k.at(0, .034, .012, () => box(k, .036, .03, .024, { b: .004 })); beam(k, [0, .02, .03], [0, .062, .052], .034, .006); beam(k, [0, .062, .052], [0, .066, .082], .03, .005); k.at(.0, .016, -.045, () => box(k, .03, .005, .03, { b: 0 })) })
+  k.tube([[.06, 1.118, .64], [.09, 1.14, .632], [.15, 1.155, .628], [.205, 1.172, .61], [.2, 1.185, .6]], .006, { n: 6, step: 2 }); k.at(.065, 1.12, .64, () => box(k, .05, .016, .03, { b: .003 }))
+  // the filler of the tank at the right: a cone with the black cap
+  put(k, H(-.385, .985, -.004), [0, 1, .12], () => { k.lathe([[.078, 0], [.076, .012], [.068, .06], [.062, .098], [.055, .1]], { n: 18, hi: [0] }); k.lathe([[.06, .094], [.064, .1], [.064, .124], [.056, .134], [.05, .137], [0, .139]], { n: 18, m: 'rubber', hi: [2] }); k.at(-.055, .1, .02, () => box(k, .03, .02, .02, { b: .003 })) })
+  put(k, [.012, .97, 1.268], [0, 1, .342], () => spareWheel(k, .345, .16, vwWheel(2))); for (const x of [.16, -.16]) put(k, H(x, 1.47), up, () => box(k, .04, .03, .05, { b: .004 }))
+  // the night lamp: a flat hood with a lip in front, on its foot
+  k.at(.407, 0, 1.5, () => { k.at(0, .775, .01, () => k.lathe([[.045, 0], [.045, .008], [.03, .016], [.019, .03], [.019, .085], [0, .09]], { n: 12 })); k.loft([[.868, .118, .2, .03], [.9, .126, .212, .035], [.925, .112, .19, .035], [.944, .075, .12, .03]].map(([y, w, l, c], i) => ({ y, p: rect(w, l, c).map(([x, z]) => [x * (z > 0 ? .86 : 1), z - i * .01]), hi: i === 1 })), { m: 'main', soft: true }); k.at(0, .886, .11, () => box(k, .1, .034, .05, { b: .006 })); k.at(0, .884, .136, () => box(k, .088, .02, .003, { m: 'ink', b: 0 })) })
+  for (const s of [1, -1]) {
+    k.at(s * .606, .846, 1.445, () => { k.lathe([[0, -.088], [.03, -.082], [.052, -.055], [.064, -.015], [.066, .01]], { axis: 'z', n: 18, soft: true }); k.lathe([[.066, .004], [.071, .01], [.071, .024], [.06, .03]], { axis: 'z', n: 18, hi: [1] }); k.lathe([[.061, .026], [.035, .035], [0, .039]], { axis: 'z', n: 18, m: 'glass', soft: true }); k.at(0, -.064, -.03, () => k.lathe([[.06, -.03], [.055, -.01], [.03, .004], [.03, .02]], { n: 12 })) })
+    // the eyes come out of slits in the nose
+    put(k, [s * .402, .69, 1.592], [0, 0, 1], () => brick(k, .018, .004, .075, { m: 'ink' })); k.tube([[s * .402, .715, 1.58], [s * .402, .72, 1.63], [s * .402, .705, 1.665], [s * .402, .68, 1.668], [s * .402, .664, 1.64], [s * .402, .662, 1.58]], .0095, { n: 7, step: 2 })
+  }
+  pipe(k, [[.402, .662, 1.655], [.38, .657, 1.67], [-.38, .657, 1.67], [-.402, .662, 1.655]], .0135, 'main', 8)
+  // the number: black on a plate with a black edge; the apron below the nose has three ribs
+  put(k, [0, .696, 1.598], [0, 0, 1], () => { box(k, .53, .008, .098, { m: 'ink', b: 0 }); k.at(0, .005, 0, () => box(k, .518, .004, .086, { m: 'accent', b: 0 })); const id = k.piece; k.at(0, .0075, 0, () => { k.at(.172, -.009, 0, () => serial(k, 'WH', .07, { m: 'ink', on: id })); k.at(.0835, .001, 0, () => brick(k, .026, .001, .01, { m: 'ink' })); k.at(-.09, 0, 0, () => stencil(k, no, .07, { m: 'ink', on: id, gap: .2 })) }) })
+  for (const x of [-.13, 0, .13]) k.at(0, 0, 0, () => beam(k, [x, .6, 1.57], [x * .8, .345, 1.318], .014, .01))
+  // the horn at the left cheek of the nose
+  k.at(.553, .7, 1.575, () => { k.lathe([[0, -.05], [.036, -.046], [.046, -.02], [.05, .004], [.058, .008], [.058, .02], [.048, .026], [.03, .02], [.026, .024], [0, .024]], { axis: 'z', n: 20, hi: [4] }); k.one(() => { for (let i = 0; i < 3; i++) k.at(0, 0, 0, () => k.at(0, .013, .0255, () => brick(k, .014, .009, .003, { m: 'ink' })), [0, 0, i / 3 * PI * 2 + .5]); for (let i = 0; i < 6; i++) k.at(Math.sin(i / 3 * PI) * .05, Math.cos(i / 3 * PI) * .05, .024, () => k.lathe([[.004, 0], [0, .003]], { axis: 'z', n: 5 })) }); beam(k, [-.03, 0, -.03], [-.1, .01, -.06], .02, .03) })
+}
+/** The screen of the Type 82 standing up, with its wipers, the arms that show where the car turns on both posts, the mirror at the left. */
+function screen82(k) {
+  const a = -.518, S = (x, h, d = 0) => [x, 1.152 + h * Math.cos(a) + d * .495, .597 + h * Math.sin(a) + d * .869]
+  k.at(0, 1.152, .597, () => windscreen(k, 1.17, .385, { panes: 1, bar: .03, fold: a }))
+  for (const s of [1, -1]) {
+    k.at(s * .597, 1.15, .6, () => { box(k, .024, .06, .05, { b: .005 }); k.at(s * .022, -.035, .012, () => { lx(k, [[0, -.012], [.011, -.01], [.011, .01], [0, .012]], { n: 8 }); box(k, .006, .05, .016, { b: 0 }) }, [.5, 0, 0]) })
+    beam(k, S(s * .613, .05, .006), S(s * .613, .255, .006), .03, .052, { b: .007, up: [0, .495, .869] }); k.one(() => { for (const d of [-.014, 0, .014]) seam(k, S(s * .6295, .065, .006 + d), S(s * .6295, .24, .006 + d), [s, 0, 0], .004) })
+    const x = s > 0 ? .29 : -.285, p = S(x, .03, .03), q = S(x + .165, .085, .03), t = S(x + .085, .06, .03), e = S(x + .26, .112, .03); k.at(...p, () => box(k, .03, .02, .025, { m: 'frame', b: .004 })); beam(k, p, q, .008, .008, { m: 'frame' }); beam(k, t, e, .006, .014, { m: 'rubber', up: [0, .495, .869] })
+  }
+  // the mirror on its arm
+  pipe(k, [[.605, 1.176, .605], [.66, 1.178, .622], [.69, 1.18, .632], [.7, 1.2, .64]], .0065, 'main', 6); k.at(.706, 1.218, .622, () => k.at(0, 0, 0, () => { k.lathe([[.054, -.012], [.06, -.01], [.06, -.004], [.045, .01], [.018, .019], [0, .02]], { axis: 'z', n: 20, hi: [1] }); k.lathe([[0, -.011], [.055, -.011]], { axis: 'z', n: 20, m: 'glass' }); k.at(-.004, -.004, .024, () => box(k, .02, .024, .012, { b: .003 })) }, [-.1, .25, 0]))
+}
+// the roof from front to back, its left half: z, then how high it is at seven places across; the places themselves in front, and at the last bow, where it is wider; bows stand at -.13, -.52 and -1.25
+const ROOF_X = [0, .28, .43, .51, .56, .6, .607], ROOF_B = [0, .28, .43, .535, .595, .616, .612], ROOF = [[.452, 1.494, 1.494, 1.494, 1.493, 1.489, 1.472, 1.445], [.43, 1.507, 1.507, 1.506, 1.504, 1.497, 1.474, 1.445], [.2, 1.566, 1.565, 1.556, 1.538, 1.507, 1.47, 1.442], [.02, 1.624, 1.622, 1.61, 1.578, 1.53, 1.469, 1.439], [-.09, 1.664, 1.662, 1.646, 1.605, 1.546, 1.467, 1.437], [-.14, 1.669, 1.667, 1.65, 1.609, 1.55, 1.467, 1.436], [-.32, 1.65, 1.646, 1.628, 1.59, 1.538, 1.468, 1.432], [-.48, 1.66, 1.655, 1.631, 1.588, 1.541, 1.475, 1.43], [-.55, 1.66, 1.655, 1.63, 1.588, 1.541, 1.476, 1.43], [-.88, 1.639, 1.634, 1.608, 1.572, 1.538, 1.484, 1.43], [-1.19, 1.645, 1.642, 1.619, 1.582, 1.548, 1.502, 1.43], [-1.25, 1.647, 1.644, 1.621, 1.584, 1.55, 1.505, 1.43], [-1.285, 1.636, 1.633, 1.611, 1.575, 1.541, 1.496, 1.43]]
+const roofX = (z, j) => lerp(ROOF_X[j], ROOF_B[j], Math.max(0, Math.min(1, (-.52 - z) / .73)))
+/** The canvas roof of the Type 82 put up: over three bows, its edge above the doors, behind them down to the body, with a window of two panes in its back. In each door a window in a canvas frame. */
+function roofUp82(k) {
+  const sides = h => [...h, ...h.slice(1).reverse().map(([x, y, z]) => [-x, y, z]).reverse()], row = half => [...half.slice(1).reverse().map(([x, y, z]) => [-x, y, z]), ...half], o = { m: 'trim', inner: 'frame', th: .006, crease: .8 }
+  const last = ROOF[ROOF.length - 1], LOW = [0, .3, .46, .56, .6, .618, .624], LZ = [-1.628, -1.628, -1.628, -1.626, -1.618, -1.6, -1.575], back = t => ROOF_B.map((x, j) => [lerp(x, LOW[j], t), lerp(last[j + 1], 1.076, t), lerp(last[0], LZ[j], t) + Math.sin(t * PI) * .014 * (j < 5 ? 1 : .3)])
+  k.one(() => {
+    husk(k, ROOF.map(([z, ...h]) => row(h.map((y, j) => [roofX(z, j), y, z]))), { ...o, mid: [0, 1.2] })
+    const T = [0, .2, .45, .7, 1]; husk(k, T.map(t => row(back(t))), { ...o, mid: [0, 1.2, -.6] })
+    // the quarters: from the slanting edge behind the rear door to the corner of the back
+    for (const s of [1, -1]) husk(k, T.map(t => { const e = back(t)[6], a = [lerp(roofX(-.61, 6), .626, t), lerp(1.43, 1.08, t), lerp(-.61, -.737, t)]; return [0, .22, .5, .78, 1].map(u => [s * (lerp(a[0], e[0], u) - Math.sin(u * PI) * Math.sin(t * PI) * .008), lerp(a[1], e[1], u), lerp(a[2], e[2], u)]) }), { ...o, mid: [0, 1.25, -1.1] })
+  })
+  // the front: the hem over the screen and the flap that hangs before its upper edge
+  bent(k, [[.487, 1.408], [.468, 1.445], [.456, 1.47], [.452, 1.49]], -.59, .59, .005, { m: 'trim', inner: 'frame' }); pipe(k, [[.6, 1.484, .45], [-.6, 1.484, .45]], .0075, 'trim', 6)
+  k.mirror(() => {
+    pipe(k, [[.585, 1.486, .44], [.55, 1.514, .22], [.505, 1.582, .02], [.462, 1.636, -.12]], .003, 'trim', 4); pipe(k, [[.462, 1.618, -.52], [.53, 1.574, -.54], [.578, 1.516, -.56], [.608, 1.445, -.595]], .003, 'trim', 4)
+    pipe(k, [[.609, 1.447, .448], [.611, 1.441, .1], [.611, 1.432, -.35], [.611, 1.43, -.58], [.613, 1.405, -.617], [.62, 1.27, -.668], [.63, 1.082, -.738]], .0065, 'trim', 5)
+    // the two windows: canvas frames that stand on the doors, with brown studs at the lower corners
+    const P = l => l.map(([z, y]) => [lerp(.612, .6, (y - 1.09) / .35), y, z]), w = (out, hole) => { cut(k, P(out), [P(hole)], { out: [1, 0, 0], m: 'trim', th: .01 }); k.clear(() => cut(k, P(hole).map(([x, y, z]) => [x - .004, y, z]), [], { out: [1, 0, 0], m: 'glass', th: .003 }), { cells: 0, full: .28 }) }
+    w([[.592, 1.088], [.398, 1.44], [-.078, 1.435], [-.092, 1.084]], [[.497, 1.153], [.367, 1.4], [-.038, 1.397], [-.052, 1.157]]); w([[-.098, 1.084], [-.084, 1.435], [-.585, 1.43], [-.612, 1.4], [-.733, 1.08]], [[-.205, 1.15], [-.19, 1.392], [-.54, 1.397], [-.553, 1.385], [-.668, 1.162]])
+    for (const z of [.56, .525, -.05, -.078, -.112, -.14, -.66, -.69]) heads(k, [.6115, 1.112, z], [], 1, [1, 0, 0], .0065, 'panel')
+    // toggles hold the hem of the canvas on the body
+    k.one(() => { for (const z of [-.755, -1.01, -1.28, -1.55]) { k.at(.632, 1.098, z, () => box(k, .01, .05, .01, { m: 'frame', b: 0 })); k.at(.638, 1.108, z, () => box(k, .006, .012, .03, { m: 'frame', b: 0 })) } })
+  })
+  // in the back a window of two panes
+  const A = back(.62)[0], B = back(.96)[0], up = unit(sub(back(.4)[0], back(.8)[0])), n = unit(cross(up, [1, 0, 0])), out = n[2] < 0 ? n : n.map(v => -v)
+  put(k, [0, 1.245, lerp(A[2], B[2], (A[1] - 1.245) / (A[1] - B[1])) - .004], out, () => { for (const s of [1, -1]) k.at(s * .124, .0, 0, () => { k.at(0, .002, 0, () => box(k, .236, .006, .148, { m: 'trim', b: 0 })); k.at(0, .0055, 0, () => box(k, .208, .004, .12, { m: 'glass', b: 0 })) }) }, up)
+}
+/** The spade at the left of the hood, its handle to the front: a round blade in a holder of sheet metal, a strap on a foot on the fender. */
+function spade82(k) {
+  const a = [.535, 1.008, 1.435], b = [.598, .902, .93]; put(k, a, sub(b, a), () => { k.lathe([[0, -.022], [.02, -.016], [.0235, 0], [.019, .03], [.0165, .06], [.017, .4], [.018, .44]], { m: 'panel', n: 10 }); k.lathe([[.0185, .4], [.02, .41], [.017, .52], [.015, .53]], { n: 9 }) })
+  put(k, [.604, .868, .775], N82, () => { k.at(0, .006, 0, () => k.plate([[.13, -.1], [.13, .1], [.05, .11], [-.03, .102], [-.09, .07], [-.13, .01], [-.13, -.03], [-.09, -.08], [-.03, -.106], [.05, -.112]], .008, { b: .002, low: true })); k.at(.1, .012, -.005, () => box(k, .07, .018, .23, { b: .004 })); pipe(k, [[.062, .02, -.115], [.05, .024, -.05], [.05, .024, .05], [.062, .02, .12]], .007, 'main', 5); k.at(.045, .01, .15, () => k.lathe([[.014, 0], [.014, .006], [0, .008]], { n: 9 })) })
+  k.at(.585, 0, 1.075, () => { k.at(.004, .93, 0, () => box(k, .05, .05, .03, { m: 'frame', b: .005 })); beam(k, [.004, .905, .0], [.008, .815, .01], .006, .026); k.at(.012, .812, .012, () => box(k, .04, .008, .035, { b: 0 })) })
+}
+/** Painted white: the board with the weights on the left front door, and on the right front fender the sign of a motorised unit. */
+function signs82(k, on) {
+  const X = .6135, q = (y, z, h, l) => k.at(X, y, z, () => brick(k, .001, h, l, { m: 'accent' })); painted(k, on.door[0], () => {
+    for (const [y, L] of [[1.004, [[.412, .33], [.315, .245], [.228, .15], [.132, .06]]], [.82, [[.412, .37], [.352, .25], [.232, .135], [.117, .06]]]]) for (const [a, b] of L) q(y, (a + b) / 2, .009, a - b); for (const z of [.416, .056]) for (const [a, b] of [[1.0, .955], [.94, .875], [.86, .824]]) q((a + b) / 2, z, a - b, .009)
+  })
+  for (const [t, y, z] of [['KFZ 1', .972, .353], ['LEERGEW', .938, .318], ['0.76 T', .953, .128], ['NUTZLAST', .884, .313], ['0.45 T', .878, .128], ['VE KL', .848, .353], ['II', .846, .135]]) put(k, [X - (/5/.test(t) ? .013 : .003), y, z], [1, 0, 0], () => (/5/.test(t) ? serial : stencil)(k, t, .024, { on: on.door[0] }))
+  // on the slope of the fender: a box with gaps in its lines on two small wheels
+  put(k, [-.662, .7055, 1.5445], [0, 1, 1], () => painted(k, on.fender[1], () => { const b = (x, z, w, l) => k.at(x, .004, z, () => brick(k, w, .001, l, { m: 'accent' })); for (const s of [1, -1]) { b(s * .038, .035, .052, .006); b(s * .038, -.035, .052, .006); b(s * .064, .024, .006, .024); b(s * .064, -.022, .006, .026); k.at(s * .038, .004, -.052, () => k.one(() => { for (let i = 0; i < 6; i++) if (i) k.at(Math.sin(i / 3 * PI) * .0095, 0, Math.cos(i / 3 * PI) * .0095, () => brick(k, .009, .001, .004, { m: 'accent' }), [0, i / 3 * PI, 0]) })) } }))
+}
+// Type 82, the Kübelwagen, unarmed, as the car WH-282640 stands in the army museum in Vienna: dark grey, its tan canvas roof up over three bows, four doors with windows in canvas frames, smooth caps on the wheels as on the cars of the first years, the spare wheel with such a cap on the sloping hood, the spade at the left, a bar between the two towing eyes, the weights in white on the left front door.
+models['de-kubelwagen-type-82'] = {
+  family: 'de-kubelwagen', real: true, paint: { ...GREY, trim: '#bba985', panel: '#8c6a48' }, paints: { dak: { main: '#cbb07c', trim: '#b39c6e', panel: '#8a5c3a' } },
+  build(rig, u) {
+    running82(rig, vwWheel(2))
+    const g = rig.add('body', null, k => coat(k, { camo: [] }, () => real(k, () => {
+      const on = body82(k, { fine: true }); inside(k, { y: 1.09, floor: .4, z: [.53, .04, -.6], w: .575 }); nose82(k, { no: '282640', on }); screen82(k); roofUp82(k); spade82(k); signs82(k, on)
+      back82(k, '282640'); for (const s of [1, -1]) { k.at(s * .535, .96, -1.7, () => tailLamp(k, .06, 'panel')); beam(k, [s * .535, .985, -1.66], [s * .535, 1.0, -1.7], .03, .03) }
+    })))
+    // it carries no gun: a shot would leave over the hood
+    rig.main = { ...g, mouth: [[0, 1.35 * M, 1.8 * M]] }
+    return {}
   },
 }

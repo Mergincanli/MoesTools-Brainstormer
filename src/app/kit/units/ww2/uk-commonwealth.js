@@ -25,33 +25,39 @@ models['au-inf-rifleman'] = {
     left: SWING,
     coat: T.drillShirt(), legs: T.shorts({ hose: { m: 'rubber' } }),
     head(k) { face(k, { who: 'a', beard: .4, tired: .6, look: .2 }); T.slouchHat(k, { badge: T.risingSun }) },
-    belt(k, S) { D.belt37(k, S); hang(k, S, BELT, around(S, BELT, .25), () => D.frog37(k, { sword: true }), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, .38), () => D.bottle37(k, { m: 'rubber' }), { off: 1 }) },
-    chest(k, S) { D.straps37(k, S); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k), { off: .3 }) },
+    belt(k, S) { D.belt37(k, S); hang(k, S, BELT, around(S, BELT, .25), () => D.frog37(k, { sword: true }), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, -.4), () => D.bottle37(k, { m: 'rubber' }), { off: 1 }) },
+    chest(k, S) { D.straps37(k, S); T.packTail(k, S); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k), { off: .3 }) },
     back: (k, S) => hang(k, S, 2.08, PI, () => D.pack37(k), { off: 1 }),
   }),
 }
 
 // ================================================================ the Gurkha
-// A rifleman of a Gurkha battalion of the 4th Indian Division who charges up a hill in southern Tunisia, 16 March 1943: battledress in the cold of the spring, a helmet with sand in its paint, short puttees, web equipment with the small pack, the empty sheath of the kukri behind his right hip. The kukri is in his raised right hand, the SMLE in his left.
+// A rifleman of a Gurkha battalion of the 4th Indian Division who charges up a hill in southern Tunisia, 16 March 1943: battledress in the cold of the spring, a helmet with sand in its paint, short puttees, web equipment with the small pack, the empty sheath of the kukri behind his right hip. The kukri is held out in his right hand, the SMLE in his left, the bottle at the small of his back as in the photographs from Italy.
 models['in-inf-gurkha'] = {
   family: 'uk-commonwealth', real: true,
   paint: { main: '#77673f', panel: '#94804f', trim: '#b8a97c', frame: '#67422a', metal: '#3d3f40', rubber: '#2e221b', glow: '#ffffff', accent: '#b98156', ink: '#15110e', glass: '#a88642' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { free: true, place: [-1.27, 2.5, 3.58], rot: [-1.65, -.03, .32], right: [-.85, -.7, -.1] }, bones: { scale: .287, hip: [.56, 4.86], foot: [.66, 1.7, -1.5], waist: 5.74, bow: .4, chest: .12 }, look: -.05,
+    pose: { free: true, place: [-.65, 2.48, 3.5], rot: [-1.47, .14, .35], right: [-.85, -.75, -.1] }, bones: { scale: .287, hip: [.56, 4.86], foot: [.66, 1.7, -1.5], waist: 5.74, bow: .4, chest: .12 }, look: -.05,
     gun: T.kukri, left: { at: [1.47, -1.17, .72], rot: [-.24, -.06, -.05], draw: k => cm(k, () => T.smle.draw(k, { sag: 6 })), grip: { at: [0, -3.2 * CM, 15 * CM], bar: [.04, .13, .99], back: [.95, -.32, .01], fixed: true, thick: 2.6, pole: [.8, .05, -.6] }, swing: .03 },
     coat: D.blouse({ neck: 'closed' }), legs: D.serge({ wear: T.shortPuttees({ m: 'panel', y: 1.7 }) }),
     head(k) { face(k, { who: { nose: .05, brow: -.5, eye: -.5, jaw: .55, chin: .1, cheek: 1.3, lips: .2, lid: .85, iris: 'ink', brows: [.15, .8, 0], mouth: [2.6, -.05] }, tired: .6, hair: 'ink' }); k.at(0, 0, -.02, () => T.dish(k), [-.01, 0, -.03]) },
-    belt(k, S) { D.belt37(k, S); hang(k, S, BELT, around(S, BELT, .24), () => D.frog37(k, { sword: true }), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, .4), () => D.bottle37(k, { m: 'panel' }), { off: 1 }); hang(k, S, BELT - .02, around(S, BELT, -.36), () => T.kukriSheath(k), { off: 1, turn: .42 }) },
-    chest(k, S) { D.straps37(k, S); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k), { off: .3 }) },
+    belt(k, S) { T.slackBack(k, S, D.blouseShape(), .4, { high: .78, mid: .2 }); for (const s of [1, -1]) T.slackStrap(k, S, around(S, BELT, .5 + s * .104), { turn: -s * .33, rise: .04, w: 2.7 }); D.belt37(k, S); hang(k, S, BELT, around(S, BELT, .24), () => D.frog37(k, { sword: true }), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, .49), () => D.bottle37(k, { m: 'panel' }), { off: 1 }); hang(k, S, BELT - .02, around(S, BELT, -.36), () => T.kukriSheath(k, { lean: .42 }), { off: 1 }) },
+    chest(k, S) { D.straps37(k, S); T.packTail(k, S); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k), { off: .3 }) },
     back: (k, S) => hang(k, S, 2.08, PI, () => D.pack37(k), { off: 1 }),
   }),
 }
 
 // ================================================================ the Pole
-/** The sign of the Polish II Corps, a red shield 4.5 cm high with a pale edge and the mermaid of Warsaw on it: a sword in her raised hand, a round shield in the other, her tail curled. m: red, silver: the slot of the thread. */
+/** The sign of the Polish II Corps, after a sewn one of 1944: a red shield 5 cm high with a rim of pale thread, and on it the mermaid of Warsaw: the curved sword in her raised right hand lies arched over her head, a round shield before her left side, her tail bends down to one side and curls up to the other, where it ends in a fin. m: red, silver: the slot of the thread. */
 export const mermaid = (k, S, s, { m = 'rubber', silver = 'glow', y = -.5 } = {}) => {
-  const B = D.sewn(k, S, s, y, { text: true, id: 91 }), W = P => B.cloth(P, silver, { d: .02 }), shield = (a, b) => [[-a, b], [a, b], [a, -b * .25], [a * .78, -b * .62], [0, -b * 1.12], [-a * .78, -b * .62], [-a, -b * .25]]; B.cloth(shield(2.15, 2.35), silver, { d: .008 }); B.cloth(shield(1.85, 2.05), m, { d: .016 })
-  const P = pts => B.lines([pts], .34, silver, { d: .026 }); B.cloth([[-.28, 1.5], [.28, 1.5], [.32, 1.05], [0, .85], [-.32, 1.05]], silver, { d: .024 }); W([[-.42, .85], [.42, .85], [.3, .2], [.42, -.2], [-.42, -.2], [-.3, .2]]); W([[-.42, -.2], [.42, -.2], [.3, -.8], [-.3, -1.3], [-.9, -1.2], [-.7, -.85], [-.35, -.8]]); P([[-.85, -1.1], [-1.25, -.75], [-1.05, -.3], [-1.4, -.1]]); P([[.35, .75], [.95, .95], [1.05, 1.35]]); B.lines([[[1.05, 1.0], [.55, 1.9]]], .18, silver, { d: .026 }); P([[-.35, .7], [-.85, .5]]); B.cloth([[-1.45, .55], [-1.2, .95], [-.75, .95], [-.55, .5], [-.8, .1], [-1.25, .1]], silver, { d: .024 })
+  const B = D.sewn(k, S, s, y, { text: true, id: 91 }), rim = [[0, 2.36], [1, 2.0], [1.98, 1.8], [2.1, .35], [1.85, -.72], [1.2, -1.63], [0, -2.42]], shield = e => [...rim, ...rim.slice(1, -1).reverse().map(([x, h]) => [-x, h])].map(([x, h]) => [x * e, h * e])
+  B.cloth(shield(1), m, { d: .008 }); B.cloth(shield(.94), silver, { d: .014 }); B.cloth(shield(.85), m, { d: .02 })
+  // a band of thread along [x, y, width] places, and a round patch
+  const d = .03, G = ([x, h]) => [x * 1.05 - .04, h * 1.02 - .05], band = L => B.cloth((() => { const E = L.map(([x, h, w], i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], t = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...t) || 1; return [[x - t[1] / l * w / 2, h + t[0] / l * w / 2], [x + t[1] / l * w / 2, h - t[0] / l * w / 2]] }); return [...E.map(e => e[0]), ...E.map(e => e[1]).reverse()].map(G) })(), silver, { d, size: .3 })
+  const disc = (x, h, a, b = a, slot = silver, o = d) => B.cloth(Array.from({ length: 10 }, (_, i) => G([x + Math.sin(i / 5 * PI) * a, h + Math.cos(i / 5 * PI) * b])), slot, { d: o, size: .3 })
+  disc(.2, .8, .27, .31); band([[-.1, .36, .22], [-.68, .46, .22], [-.74, .85, .18], [-.7, 1.28, .18]]); band([[-.86, 1.2, .14], [-.5, 1.34, .17], [0, 1.45, .2], [.45, 1.46, .18], [.95, 1.3, .05]])
+  band([[.16, .55, .5], [.14, .2, .5], [.06, -.15, .36], [-.02, -.45, .52], [-.32, -.8, .46], [-.5, -1.12, .38], [-.38, -1.46, .32], [-.02, -1.58, .26], [.3, -1.4, .18], [.46, -1.16, .14]]); band([[.08, -.86, .05], [.28, -1.02, .22], [.46, -1.14, .26], [.62, -1.24, .22], [.86, -1.42, .05]])
+  disc(.62, .02, .52, .52, m, .036); disc(.62, .02, .43, .43, silver, .042)
 }
 /** The place (p from the fold to the edge, q from the wearer's left point round to the right one) on the open collar that D.blouse() draws on S, d off it. */
 const onCollar = S => (p, q, d = .05) => {
@@ -75,9 +81,9 @@ models['pl-inf-lancer'] = {
     pose: { place: [-.71, .6, 1.5], rot: [-.53, .84, .03], right: [-.51, -.62, -.6], left: [.65, -.76, 0], palm: [-.99, .08, -.09], palm2: [-.41, -.91, 0] }, bones: { hip: [.54, 5.1], foot: [.72, 1.15, -.85], waist: 6.0, bow: .1, chest: .22 }, look: .34, gun: D.no4, gunOptions: { sag: 7 },
     coat: D.blouse({ shirt: 'trim', badges(k, S, s) { dyed(k, { glow: ['trim', true] }, () => { D.title(k, S, s, { text: 'POLAND', letters: 'glow', w: 8.2 }); if (s > 0) mermaid(k, S, s) }) }, over(k, S) { dyed(k, { glow: ['trim', true] }, () => pennants(k, S)) } }),
     legs: D.serge({ metal: 'metal' }),
-    head(k) { face(k, { who: 'd', beard: .5, tired: .9, hair: 'frame', look: .2 }); k.at(0, 0, -.01, () => T.dish(k, { net: 'trim' }), [.01, 0, .04]) },
+    head(k) { face(k, { who: 'd', beard: .5, tired: .9, hair: 'frame', look: .2 }); k.at(0, 0, -.01, () => T.dish(k, { net: 'main' }), [.01, 0, .04]) },
     belt(k, S) { D.belt37(k, S, { metal: 'metal' }); hang(k, S, BELT, around(S, BELT, .24), () => D.frog37(k), { off: 1.2 }); hang(k, S, BELT, around(S, BELT, -.33), () => D.bottle37(k, { m: 'panel', metal: 'metal' }), { off: 1 }) },
-    chest(k, S) { D.straps37(k, S, { metal: 'metal' }); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k, { metal: 'metal' }), { off: .3 }) },
+    chest(k, S) { D.straps37(k, S, { metal: 'metal' }); T.packTail(k, S); for (const s of [1, -1]) hang(k, S, .74, s * .56, () => D.pouch37(k, { metal: 'metal' }), { off: .3 }) },
     back: (k, S) => hang(k, S, 2.08, PI, () => D.pack37(k, { metal: 'metal', cape: 'panel' }), { off: 1 }),
   }),
 }

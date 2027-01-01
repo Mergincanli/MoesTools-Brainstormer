@@ -7,7 +7,7 @@
 import { BELT, CM, ankle, around, blots, button, chinStrap, cloth, coats, cm, face, hang, lay, patch, pen, pocket, ribbon, round, sack, shell, skirt, strap, surf, trousers, trunk, wraps } from './people.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { SLOTS } from '../../shape.js'
-import { Vector3 } from 'three'
+import { Euler, Matrix4, Vector3 } from 'three'
 import { overShoulder, patchPocket } from './uk-dress.js'
 
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -55,17 +55,18 @@ const snap = (k, x, y, z, { m = 'metal', r = .9 } = {}) => k.at(x, y, z, () => k
 /**
  * For a man whose ten slots are not enough: what fn draws in the slot `from` is painted in another tone of a slot. map: { from: [slot, tone] }, tone: 'light' (its light tone, the same all over) or 0 to 1, how much darker than the light makes it (.5 a shirt in the colour of the jacket, 1 its full shade).
  * It changes only the paint, never the lines. dyed() of people.js is the older one, without the dark tones.
+ * up: the way up in the frame of what fn draws. A hanging arm or a leg needs none; for a limb that is raised above its joint give [0, -1, 0], for one that lies level the way that looks to the sky, or its dark tone comes out light.
  */
-export function toned(k, map, fn) {
+export function toned(k, map, fn, { up = [0, 1, 0] } = {}) {
   const own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri, to = SLOTS.map(s => map[s] && [SLOTS.indexOf(map[s][0]), map[s][1]])
   k.tri = function (...a) {
     const d = to[this.s], was = this.s; if (!d) return tri.apply(this, a); const I = this.sub.i, N = this.sub.n, from = I.length; this.s = d[0]; try { tri.apply(this, a) } finally { this.s = was }
-    for (let q = from; q < I.length; q += 3) if (d[1] === 'light') I[q + 2] = .65; else darken(N, q, d[1] * 1.5)
+    for (let q = from; q < I.length; q += 3) if (d[1] === 'light') I[q + 2] = .65; else darken(N, q, d[1] * 1.5, up)
   }
   try { return fn() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri }
 }
-/** Turns a normal in the list N, at the place q, away from the light. */
-export const darken = (N, q, w) => { const x = N[q], y = N[q + 1] - w, z = N[q + 2] - w * .25, l = Math.hypot(x, y, z) || 1; N[q] = x / l; N[q + 1] = y / l; N[q + 2] = z / l }
+/** Turns a normal in the list N, at the place q, away from the light. up: the way up there. */
+export const darken = (N, q, w, up = [0, 1, 0]) => { const x = N[q] - w * up[0], y = N[q + 1] - w * up[1], z = N[q + 2] - w * (up[2] + .25), l = Math.hypot(x, y, z) || 1; N[q] = x / l; N[q + 1] = y / l; N[q + 2] = z / l }
 /** ray(o, d): how far a line from o along d goes until it leaves the head that face() drew before, in the centimetres of the head. above: only what is higher than that. */
 export const headRay = (k, above = -99) => {
   const { H, m } = k.skin ?? {}; if (!H) return () => 0; const M = k.m.clone().invert().multiply(m), v = new Vector3(), W = H.V.map(p => v.set(...p).applyMatrix4(M).toArray()), F = H.F.filter(f => W[f[0]][1] > above)
@@ -76,7 +77,7 @@ export const headRay = (k, above = -99) => {
 /** The letters and numbers of badges and stencils, as strokes in a field one wide and one high. */
 const LETTERS = {
   A: [[[0, 0], [.5, 1], [1, 0]], [[.2, .36], [.8, .36]]], B: [[[0, 0], [0, 1], [.7, 1], [.95, .78], [.7, .53], [1, .27], [.75, 0], [0, 0]], [[0, .53], [.7, .53]]], E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, .52], [.75, .52]]],
-  G: [[[.95, .8], [.7, 1], [.25, 1], [0, .7], [0, .3], [.25, 0], [.75, 0], [1, .3], [1, .48], [.6, .48]]], I: [[[.5, 0], [.5, 1]]], N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [[[.3, 0], [0, .3], [0, .7], [.3, 1], [.7, 1], [1, .7], [1, .3], [.7, 0], [.3, 0]]],
+  G: [[[.95, .8], [.7, 1], [.25, 1], [0, .7], [0, .3], [.25, 0], [.75, 0], [1, .3], [1, .48], [.6, .48]]], I: [[[.5, 0], [.5, 1]]], L: [[[0, 1], [0, 0], [.9, 0]]], N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [[[.3, 0], [0, .3], [0, .7], [.3, 1], [.7, 1], [1, .7], [1, .3], [.7, 0], [.3, 0]]],
   R: [[[0, 0], [0, 1], [.75, 1], [1, .76], [.75, .5], [0, .5]], [[.5, .5], [1, 0]]], S: [[[.95, .82], [.7, 1], [.25, 1], [0, .76], [.25, .54], [.75, .46], [1, .24], [.75, 0], [.25, 0], [0, .18]]], U: [[[0, 1], [0, .25], [.25, 0], [.75, 0], [1, .25], [1, 1]]],
   2: [[[0, .74], [.2, 1], [.76, 1], [1, .76], [.88, .5], [0, 0], [1, 0]]], 5: [[[.95, 1], [.1, 1], [.05, .56], [.6, .62], [1, .36], [.74, 0], [0, .08]]],
 }
@@ -118,8 +119,9 @@ export function helmetM1(k, { m = 'rubber', net: cord = null, strap: st = 'back'
 export function chinCup(k, { m = 'frame', buckle = 'metal' } = {}) {
   const ray = headRay(k), o = [0, 4.4, 5.4], W = .74, to = (a, h, d) => { const r = [Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)], l = ray(o, r) + d; return [o.map((v, i) => v + r[i] * l), r] }, low = a => Math.atan(-1.61 * Math.cos(a) - .06)
   const P = (r, q, d) => { const c = Math.cos(q), s = Math.sin(q), a = c * r * W; return to(a, lerp(-.56, low(a), Math.min(1, (a / W) ** 2)) + s * r * (s > 0 ? .36 : .44), d)[0] }
-  toned(k, { [m]: [m, 'light'] }, () => surf(k, (p, q) => P(1 + .1 * Math.sin(p * PI), -q * 2 * PI, [.55, 1.0, .95, .2][Math.round(p * 3)]), { m, ps: 3, qs: 20, turn: true }))
-  surf(k, (p, q) => P(1 - p, -q * 2 * PI, .6 + .25 * p), { m, ps: 3, qs: 20 })
+  surf(k, (p, q) => P(1 + .1 * Math.sin(p * PI), -q * 2 * PI, [.55, 1.0, .95, .2][Math.round(p * 3)]), { m, ps: 3, qs: 20, turn: true })
+  // the cup itself in light leather: a dark one looks like a beard from afar
+  toned(k, { [m]: [m, 'light'] }, () => surf(k, (p, q) => P(1 - p, -q * 2 * PI, .6 + .25 * p), { m, ps: 3, qs: 20 }))
   k.mirror(() => { ribbon(k, Array.from({ length: 6 }, (_, i) => { const a = lerp(W * .9, 1.3, i / 5); return to(a, low(a), .42) }), 1.5, .4, { m }); const a = 1.27, [p, n] = to(a, low(a), .8), [p1] = to(a + .1, low(a + .1), .8), x = unit(sub(p1, p)), y = cross(n, x); k.one(() => { k.lathe([[0, 0], [0, 0]], { m: buckle }); for (const [u, v, w, h] of [[1, 0, .4, 2.5], [-1, 0, .4, 2.5], [0, 1.1, 2.3, .4], [0, -1.1, 2.3, .4]]) { const at = (e, f) => p.map((c, i) => c + x[i] * (u + e * w / 2) + y[i] * (v + f * h / 2) + n[i] * .2); k.quad(at(-1, -1), at(1, -1), at(1, 1), at(-1, 1), n) } }) })
 }
 /** A net of cord over a helmet H, as it hangs over a dome: flat lines in the colour of the cord. n: how many run each way, w: how thick. id: that of the helmet below, so that no pen line comes between them. */
@@ -368,10 +370,27 @@ export const chargeBag = (k, S, { m = 'trim', at = .27, w = 27, h = 25, d = 9 } 
 }, { off: 2.2 })
 /** The web sling of a bag in one piece, from the left hip over the right shoulder and down across the back. flip: the other way. */
 export const slingStrap = (k, S, { m = 'trim', w = 3.8, d = .9, flip = false } = {}) => { const f = flip ? 1 : -1; overShoulder(k, S, [[.0, -1.5 * f], [.3, -.95 * f], [.78, -.3 * f], [1.36, .32 * f], [1.84, .84 * f], { x: .62 * f, z: .24 }, { x: .67 * f, z: -.04 }, { x: .6 * f, z: -.33 }, [1.9, 2.5 * f], [1.55, 2.78 * f], [1.08, 3.3 * f], [.52, 3.95 * f], [.0, 4.66 * f]], w, { m, h: .45, d, seg: 4 }) }
-/** The web suspenders of 1936, which carry the belt: wide over the shoulders, narrow with a buckle in front, crossed behind. */
-export function suspenders(k, S, { m = 'trim', x = .5 } = {}) {
+/**
+ * Where the four ends of the suspenders meet the belt of a man who stoops or turns, because his belt does not go along with his chest. bow, chest: as in his bones. note(k, S) in belt() of soldier() remembers the places on the belt, to(k) in chest() gives them as the chest sees them, for the option to of suspenders(): [[front left, front right], [rear left, rear right]], each [point, the way it faces].
+ */
+export const beltEnds = ({ bow = 0, chest = 0 }, { x = .5, y = -.02, rear = .4 } = {}) => {
+  const turn = new Matrix4().makeRotationFromEuler(new Euler(bow, -chest, 0, 'YXZ')); let R
+  return {
+    note(k, S) { const u = S.to(y); R = [x * .96, PI + rear].map(v => [1, -1].map(s => [S(u, v * s, .8 * CM), S.normal(u, v * s).map((q, i) => q + S(u, v * s, .8 * CM)[i])].map(p => new Vector3(...p).applyMatrix4(k.m)))) },
+    to(k) { const M = k.m.clone().multiply(turn).invert(); return R.map(r => r.map(([p, q]) => { const [a, b] = [p, q].map(w => w.clone().applyMatrix4(M).toArray()); return [a, unit(sub(b, a))] })) },
+  }
+}
+/** The web suspenders of 1936, which carry the belt: wide over the shoulders, narrow with a buckle in front, crossed behind. to: where their ends meet the belt, from beltEnds(), for a man who stoops or turns. top: how high on the shoulder they lie, lower for a broad collar. */
+export function suspenders(k, S, { m = 'trim', x = .5, to, top = 2.22 } = {}) {
+  // a narrow end along places of the chest and then, free of it, to the belt
+  const end = (pts, s, [E, o], n = 9) => {
+    const L = Array.from({ length: n + 1 }, (_, i) => { const [y, v] = line(pts, i / n), u = S.to(y); return [S(u, v * s, .5 * CM), S.normal(u, v * s)] }).filter(([p]) => Math.hypot(...sub(p, E)) > .3 && p[1] > E[1] + .12), [p, q] = L[L.length - 1]
+    for (let i = 1; i < 4; i++) { const t = i / 3; L.push([p.map((w, j) => lerp(w, E[j], t) + q[j] * .5 * CM * Math.sin(t * PI)), unit(q.map((w, j) => lerp(w, o[j], t)))]) } ribbon(k, L, 2.6 * CM, .5 * CM, { m })
+  }
+  if (to) [1, -1].forEach((s, i) => { end([[1.0, x + .02], [.5, x], [.06, x * .96]], s, to[0][i]); end([[1.0, PI], [.5, PI + .22], [.05, PI + .4]], s, to[1][i]) })
   k.mirror(() => {
-    strap(k, S, [[.06, x * .96], [.5, x], [1.0, x + .02]], 2.6, { m, h: .5, d: .5, seg: 3 }); strap(k, S, [[.95, x + .02], [1.5, x * 1.2], [1.95, x * 1.7], [2.22, 1.42], [2.0, 2.2], [1.6, 2.62], [1.0, PI - .02]], 4.8, { m, h: .5, d: .6, seg: 3 }); strap(k, S, [[1.0, PI], [.5, PI + .22], [.05, PI + .4]], 2.6, { m, h: .5, d: .5, seg: 3 })
+    if (!to) { strap(k, S, [[.06, x * .96], [.5, x], [1.0, x + .02]], 2.6, { m, h: .5, d: .5, seg: 3 }); strap(k, S, [[1.0, PI], [.5, PI + .22], [.05, PI + .4]], 2.6, { m, h: .5, d: .5, seg: 3 }) }
+    strap(k, S, [[.95, x + .02], [1.5, x * 1.2], [1.95, x * 1.7], [top, 1.42], [2.0, 2.2], [1.6, 2.62], [1.0, PI - .02]], 4.8, { m, h: .5, d: .6, seg: 3 })
     lay(k, S, .95, x + .02, () => { box(k, 0, 1.5, 0, 5.8, .8, 1, 'metal', 0); box(k, 0, -1.5, 0, 4.4, .8, 1, 'metal', 0); for (const q of [1, -1]) box(k, q * 2.4, 0, 0, .8, 3.4, 1, 'metal', 0) }, { off: .7 })
   })
 }

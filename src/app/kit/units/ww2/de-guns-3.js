@@ -35,14 +35,23 @@ export function daub(k, R, list, { m = 'panel', id = k.piece, h = .0016, N = 24,
 export const along = way => z => { for (let i = 0; i + 1 < way.length; i++) if (z <= way[i + 1][0]) return lerp(way[i][1], way[i + 1][1], Math.max(0, (z - way[i][0]) / (way[i + 1][0] - way[i][0]))); return way[way.length - 1][1] }
 
 // ================================================================ the recoilless gun
-/** The wheel of the 7.5 cm LG 40: a closed disc of light metal with six ribs between six hollows, on both sides, and a narrow solid tyre with one groove. */
+/** The wheel of the 7.5 cm LG 40: a closed disc of light metal with six hollows pressed into it on both sides, so that six broad ribs stay between them, and a narrow solid tyre with one groove. */
 export const ribWheel = (k, R, W) => real(k, () => {
-  const r = R / M, h = W / M / 2, a = r - .04
+  const r = R / M, h = W / M / 2, a = r - .04, H = .024, D = .009, q0 = .05, q1 = a - .032, e = a - .022, T = PI / 18
   lx(k, [[a, -h * .9], [r - .012, -h], [r, -h * .8], [r, -.006], [r - .006, -.004], [r - .006, .004], [r, .006], [r, h * .8], [r - .012, h], [a, h * .9]], { m: 'rubber', n: 40 })
   for (const s of [1, -1]) k.at(0, 0, 0, () => {
-    lx(k, [[a, h * .88], [a - .008, h * .95], [a - .018, h * .8], [a - .022, .012]], { n: 40, hi: [1] }); lx(k, [[a - .02, .012], [.02, .012]], { n: 40 })
-    k.one(() => { for (let i = 0; i < 6; i++) { const c = i * PI / 3, u = [0, Math.cos(c), Math.sin(c)], v = [0, -Math.sin(c), Math.cos(c)], p = (q, w, x) => [x, u[1] * q + v[1] * w, u[2] * q + v[2] * w]; begin(k, 'main'); const q0 = .038, q1 = a - .022, H = .03, L = .013; face(k, p(q0, -.014, H), p(q0, .014, H), p(q1, .009, L), p(q1, -.009, L), [1, 0, 0]); for (const e of [1, -1]) face(k, p(q0, e * .014, H), p(q1, e * .009, L), p(q1, e * .026, .012), p(q0, e * .026, .012), [.6, v[1] * e, v[2] * e]) } })
-    lx(k, [[.045, .012], [.043, .03], [.032, .036], [.032, s > 0 ? .05 : .042], [0, s > 0 ? .05 : .042]], { n: 20, hi: [1] })
+    lx(k, [[a, h * .88], [a - .008, h * .95], [a - .018, h * .8], [e, H]], { n: 36, hi: [1] })
+    k.one(() => {
+      const at = (q, t, x) => [x, Math.cos(t) * q, Math.sin(t) * q], X = [1, 0, 0]; begin(k, 'main')
+      for (let j = 0; j < 36; j++) { const t = j * T, u = t + T; face(k, at(q1, t, H), at(e, t, H), at(e, u, H), at(q1, u, H), X); face(k, at(.03, t, H), at(q0, t, H), at(q0, u, H), at(.03, u, H), X) }
+      for (let i = 0; i < 6; i++) {
+        const c = i * 6 * T, rim = [[q0, 0], [q0, 1], [q0 + .008, 2], [q1 - .012, 2], [q1, 1], [q1, 0], [q1, -1], [q1 - .012, -2], [q0 + .008, -2], [q0, -1]], low = [[q0 + .01, 0], [q0 + .01, .6], [q0 + .016, 1.25], [q1 - .02, 1.45], [q1 - .012, .85], [q1 - .012, 0], [q1 - .012, -.85], [q1 - .02, -1.45], [q0 + .016, -1.25], [q0 + .01, -.6]], m = (q0 + q1) / 2
+        for (const t of [2, 3]) face(k, at(q0, c + t * T, H), at(q1, c + t * T, H), at(q1, c + (t + 1) * T, H), at(q0, c + (t + 1) * T, H), X)
+        for (const t of [1, -1]) for (const [q, w] of [[q0, q0 + .008], [q1, q1 - .012]]) { const A = at(q, c + t * T, H), B = at(q, c + 2 * t * T, H), C = at(w, c + 2 * t * T, H); if (dot(cross(sub(B, A), sub(C, A)), X) > 0) k.tri(A, B, C, X); else k.tri(A, C, B, X) }
+        rim.forEach(([q, t], j) => { const n = (j + 1) % 10, [Q, U] = rim[n], [v, w] = low[j], [V, O] = low[n], A = at(q, c + t * T, H), B = at(Q, c + U * T, H), C = at(V, c + O * T, D), E = at(v, c + w * T, D), N = cross(sub(B, A), sub(E, A)), g = N[0] < 0 ? -1 / Math.hypot(...N) : 1 / Math.hypot(...N); face(k, A, B, C, E, N.map(z => z * g)); const F = at(m, c, D); if (dot(cross(sub(C, E), sub(F, E)), X) > 0) k.tri(E, C, F, X); else k.tri(E, F, C, X) })
+      }
+    })
+    lx(k, [[.045, H], [.043, .032], [.032, .036], [.032, s > 0 ? .05 : .042], [0, s > 0 ? .05 : .042]], { n: 20, hi: [1] })
   }, [0, 0, 0], [s, 1, 1])
 })
 /** A hand wheel of that gun around Y: a disc with three long holes and a black knob. */
@@ -250,7 +259,7 @@ export function k5House(k) {
   }
   railing(k, [[1.2, 2.75, -15.1], [0, 2.75, -15.1], [-1.2, 2.75, -15.1]], .9, { bars: [1] }); k.at(0, 1.95, -14.57, () => { box(k, 1.1, .9, .05, { b: .01 }); k.at(.4, 0, -.04, () => brick(k, .04, .16, .05, { m: 'metal' })) })
   // the pipes: a silencer below, a cover of mesh above it
-  for (const [z, x, y] of [[-10.98, -1.24, 4.5], [-10.72, -1.05, 4.1]]) k.at(x, 0, z, () => plain(k, () => { k.at(0, 1.45, 0, () => k.lathe([[0, 0], [.13, .03], [.13, .97], [.06, 1.06]], { m: 'metal', n: 14 })); k.at(0, 2.5, 0, () => k.lathe([[.075, 0], [.075, y - 2.55], [.04, y - 2.52]], { m: 'frame', n: 12 })); pipe(k, [[0, y - .1, 0], [0, y + .14, 0], [0, y + .24, .05]], .04, 'metal', 8) }))
+  for (const [z, x, y] of [[-10.98, -1.24, 4.5], [-10.72, -1.05, 4.1]]) k.at(x, 0, z, () => plain(k, () => { k.at(0, 1.45, 0, () => k.lathe([[0, 0], [.13, .03], [.13, .97], [.06, 1.06]], { m: 'trim', n: 14 })); k.at(0, 2.5, 0, () => k.lathe([[.075, 0], [.075, y - 2.55], [.04, y - 2.52]], { m: 'frame', n: 12 })); pipe(k, [[0, y - .1, 0], [0, y + .14, 0], [0, y + .24, .05]], .04, 'metal', 8) }))
   // the crane: a box, a post, a winch with two drums, a boom, the hook with the frame for a shell
   k.at(0, 2.76, -14.38, () => {
     k.at(0, .21, 0, () => box(k, .6, .42, .6, { b: .03 })); k.at(0, .42, 0, () => k.lathe([[.2, 0], [.16, .06], [.16, .42], [.24, .5], [.24, .58], [0, .58]], { n: 18 })); k.at(0, 1.12, .1, () => { box(k, .36, .42, .74, { b: .04 }); lx(k, [[.05, -.5], [.05, .5]], { m: 'metal', n: 8 }); for (const s of [1, -1]) k.at(s * .3, .02, .5, () => lx(k, [[0, -.1], [.19, -.1], [.19, -.07], [.1, -.06], [.1, .06], [.19, .07], [.19, .1], [0, .1]], { m: 'metal', n: 16 })); k.at(-.5, 0, -.12, () => handWheel(k, .25), [0, 0, PI / 2]) })

@@ -131,10 +131,11 @@ export function chaffeeFenders(k, { ribs = [1.42, .73, -.5, -1.17, -1.75] } = {}
     for (const q of ribs) { const t = q > .5 ? FRONT(Math.max(q, 1.51)) - (q > 1.4 ? 0 : -.1) : DECK(q) - .04; A.begin(k); for (const s of [1, -1]) face(k, [[1.13, t, q + s * .004], [1.16, 1.21, q + s * .004], [1.46, 1.21, q + s * .004], [1.46, 1.225, q + s * .004]], [0, 0, s]) }
   })
 }
-/** The plates that hang over the upper half of the tracks: three a side, deeper at their ends, held by clips along the top. */
+/** The plates that hang over the upper half of the tracks: three a side, deeper at their ends, held by clips along the top. Returns the id of the left one. */
 export function chaffeeShields(k) {
   const P = [[1.94, 1.215], [2.31, .99], [1.96, .7], [.66, .865], [-1.5, .87], [-2.28, .79], [-2.46, .98], [-2.14, 1.215]]
-  k.mirror(() => { k.at(1.5, 0, 0, () => A.prism(k, P, { w: .016, b: 0 })); k.at(1.485, 1.218, -.1, () => A.brick(k, .06, .012, 4.06)); k.one(() => { for (const z of [1.55, .98, .34, -.3, -.86, -1.42, -1.86]) k.at(1.512, 1.165, z, () => A.brick(k, .012, .09, .035)); for (const z of [.66, -.86]) k.at(1.509, 1.03, z, () => A.brick(k, .004, .31, .006, { m: 'ink' })); for (const z of [1.7, 1.25, .8, .2, -.1, -.6, -1.1, -1.7, -2.05]) k.at(1.508, 1.12, z, () => X(k, [[.012, 0], [0, .01]], { n: 5 })) }) })
+  let id; k.mirror(s => { k.at(1.5, 0, 0, () => A.prism(k, P, { w: .016, b: 0 })); if (s > 0) id = k.piece; k.at(1.485, 1.218, -.1, () => A.brick(k, .06, .012, 4.06)); k.one(() => { for (const z of [1.55, .98, .34, -.3, -.86, -1.42, -1.86]) k.at(1.512, 1.165, z, () => A.brick(k, .012, .09, .035)); for (const z of [.66, -.86]) k.at(1.509, 1.03, z, () => A.brick(k, .004, .31, .006, { m: 'ink' })); for (const z of [1.7, 1.25, .8, .2, -.1, -.6, -1.1, -1.7, -2.05]) k.at(1.508, 1.12, z, () => X(k, [[.012, 0], [0, .01]], { n: 5 })) }) })
+  return id
 }
 
 // ---------------------------------------------------------------- the turret: its nodes stand on the middle of the ring, in metres above the ground
@@ -209,7 +210,9 @@ const TRUNNION = [1.82, .67]
 models['us-chaffee-m24'] = { family: 'us-chaffee', real: true, paint: OLIVE, build(rig, u) {
   chaffeeGear(rig)
   rig.add('body', null, k => met(k, () => {
-    chaffeeHull(k); chaffeeNose(k); chaffeeDeck(k); chaffeeBack(k); chaffeeFenders(k); chaffeeShields(k)
+    chaffeeHull(k); chaffeeNose(k); chaffeeDeck(k); chaffeeBack(k); chaffeeFenders(k)
+    // three lines of pale stencil on the front part of the left plate; the photograph shows where they stand, not what they say
+    smallPrint(k, chaffeeShields(k), [[[0, .13], [.22, .29], [.35, .6]], [[.13, .18], [.35, .61]], [[0, .05], [.09, .23], [.45, .56]]], (a, b) => [1.508, .905 + b, 1.97 - a], { h: .024, gap: .06 })
     // left: a grey tube and a bag, the long roll with its straps, a second bag, the box behind, spare shoes
     const roll = (x, z, l, r, m, y = 1.21) => uni(k, x, y, z, () => A.bedroll(k, l * M, r * M, m), [0, PI / 2, 0])
     k.at(1.3, 1.29, 0, () => Z(k, [[0, 1.16], [.06, 1.16], [.06, 1.56], [.045, 1.57], [0, 1.57]], { n: 11, hi: [2] })); roll(1.3, .98, .42, .095, 'trim'); roll(1.31, -.02, 1.12, .135, 'panel'); roll(1.3, -.86, .5, .13, 'trim'); k.at(1.31, 1.345, -1.33, () => k.box(.2, .27, .24, { b: .012 })); k.at(1.415, 1.345, -1.33, () => A.brick(k, .004, .17, .15, { m: 'ink' }))

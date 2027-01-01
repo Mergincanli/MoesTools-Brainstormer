@@ -81,7 +81,7 @@ models['us-mg-browning-m1917'] = {
         legs: [{ foot: [.56, .3], way: [-.4, 1], knee: [.2, 1, .5] }, { down: [-1, .35], shin: [1, -.25], dug: true }],
         arms: [{ at: [.285, .39, .055], bar: [.0, .3, 1], elbow: [.6, -1, .3], r: 1.7 }, { at: [.15, .645, -.04], bar: [0, 0, 1], elbow: [.5, -.87, .07], r: 1.7 }],
       }))
-      k.at(...BOX, () => openCase(k, .275, .165, .1, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => { for (const [z, y] of [[-.022, .15], [.024, .132]]) q.at(0, y, z, () => foldedBelt(q, .25)) } }), [0, .15, 0]); k.at(.78, 0, .52, () => caliber30Box(k), [0, .9, 0]); k.at(-.62, 0, .02, () => caliber30Box(k), [0, 1.25, 0])
+      k.at(...BOX, () => openCase(k, .275, .165, .112, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => q.at(0, .145, -.003, () => foldedBelt(q, .25)) }), [0, .15, 0]); k.at(.78, 0, .52, () => caliber30Box(k), [0, .9, 0]); k.at(-.62, 0, .02, () => caliber30Box(k), [0, 1.25, 0])
     }))
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }
     return { tur }
@@ -203,7 +203,7 @@ export function tripodM2(k, { m = 'rubber', steel = 'metal', y = M1919.y } = {})
   const e = [0, y - .088, -.3]; k.at(0, 0, z, () => { k.lathe([[0, q - .05], [.011, q - .05], [.013, q - .045], [.013, q + .012], [.019, q + .014], [.019, q + .028], [.01, q + .03]], { m: steel, n: 10 }); k.at(.03, q - .002, 0, () => k.lathe([[0, -.016], [.012, -.014], [.012, .006], [.006, .008]], { axis: 'x', m: steel, n: 9 })) }); beam(k, [0, q + .024, z], e, .012, .012, { m: steel }); k.at(0, lerp(q + .024, e[1], .5), lerp(z, e[2], .5), () => k.lathe([[.008, -.006], [.021, -.006], [.0235, -.003], [.0235, .004], [.021, .007], [.008, .007]], { m: steel, n: 14, hi: [2, 3] })); put(k, [0, e[1], e[2]], [1, 0, 0], () => k.lathe([[0, -.026], [.007, -.026], [.007, .024], [.014, .026], [.014, .038], [0, .04]], { m: steel, n: 9 }))
 }
 
-// The light machine gun of a rifle company in the hills by Venafro, Italy, late autumn 1943: the Browning M1919A4 on its tripod M2, so low that a man has to lie flat behind it. The gunner in the light field jacket of 1941 lies on his belly with his toes turned out, the right hand on the pistol grip, the left one on the screw below it, his eye behind the sight. The loader has taken his jacket off and squats on his heels at the left in the brown wool shirt, bent low over the steel box, and leads the woven belt to the gun with both hands.
+// The light machine gun of a rifle company in the hills by Venafro, Italy, late autumn 1943: the Browning M1919A4 on its tripod M2, so low that a man has to lie flat behind it. The gunner in the light field jacket of 1941 lies on his belly with his toes turned out, the right hand on the pistol grip, the left one on the screw below it, his eye behind the sight. The loader has taken his jacket off and kneels at the left and sits on his heels, in the brown wool shirt and olive work trousers, bent low over the steel box, and leads the woven belt to the gun with both hands.
 models['us-mg-browning-m1919'] = {
   family: 'us-mg-browning', real: true, paint: { ...YANK, main: '#98916a', panel: '#6e5938', trim: '#ad9d70', metal: '#4f5251', rubber: '#555a3b' },
   build(rig) {
@@ -217,9 +217,9 @@ models['us-mg-browning-m1919'] = {
     }))))
     rig.add('body', tur, k => real(k, () => {
       posed(k, yank({
-        who: 'a', stubble: .5, coat: woolShirt({ m: 'panel', legs: 'rubber' }), legsOf: hbtTrousers({ m: 'rubber' }), aid: null, clips: null, at: [.88, .25, -.38], turn: -.86, tip: .55, lean: 1.2, twist: -.1, look: -.55, nod: .5,
+        who: 'a', stubble: .5, coat: woolShirt({ m: 'panel', legs: 'rubber' }), legsOf: hbtTrousers({ m: 'rubber', y: 1.2 }), aid: null, clips: null, at: [.88, .33, -.38], turn: -.86, tip: .55, lean: 1.2, twist: -.1, look: -.55, nod: .5,
         legs: [{ down: [-.35, 1], shin: [.4, -1], dug: true }, { down: [-1, .55], shin: [1, -.5], dug: true }],
-        arms: [{ at: [.315, .215, .09], bar: [-.5, .3, -.6], elbow: [.6, -.6, .5], r: 1.7 }, { at: [.175, .29, -.048], bar: [1, -.25, .1], elbow: [.2, -.9, -.5], r: 1.7 }],
+        arms: [{ at: [.315, .215, .09], bar: [-.5, .3, -.6], elbow: [.6, -.6, .5], r: 1.7 }, { at: [.175, .29, -.048], bar: [1, -.38, .45], elbow: [.1, -.9, -.5], r: 1.7 }],
       }))
       k.at(...BOX, () => openCase(k, .275, .165, .112, { m: 'rubber', inner: 'metal', lid: 2.2, lidH: .02, th: .008, inside: q => q.at(0, .145, -.003, () => foldedBelt(q, .25)) }), [0, .1, 0]); k.at(.74, 0, .34, () => caliber30Box(k), [0, .8, 0])
     }))

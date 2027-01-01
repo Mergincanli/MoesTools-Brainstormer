@@ -5,6 +5,7 @@ import { sheet as folded } from '../../forms.js'
 import * as A from './armour.js'
 import { YELLOW, gearH, lowerH, fendersH, noseKitH } from './fr-hotchkiss.js'
 import { castSkin, gear38, wheel38 } from './de-panzer-38t.js'
+import { unit2m } from './de-panzer-4.js'
 
 export const models = {}
 const PI = Math.PI
@@ -77,7 +78,7 @@ function kitM1(k, { army }) {
   k.mirror(() => { k.at(.42, 0, 0, () => { A.prism(k, [[-3.04, 1.02], [-3.28, .98], [-3.28, .86], [-3.04, .78]], { w: .1, b: .02 }) }); k.at(.72, .9, -3.12, () => k.lathe([[0, -.24], [.05, -.22], [.12, -.02], [.12, .1]], { axis: 'z', n: 10 })) })
   // the edge: the machine gun, the telescope
   k.at(-1.52, 3.52, .02, () => { k.one(() => { for (const a of [.45, -.45]) k.at(0, .12, 0, () => A.brick(k, .06, .34, .06, { m: 'frame' }), [a, 0, 0]) }); k.at(0, .32, 0, () => A.mg34(k)) }); k.at(-1.05, 3.3, .72, () => { k.rod(.035, .5, { axis: 'y', m: 'frame', n: 6 }); for (const s of [1, -1]) k.at(s * .035, .4, 0, () => { k.lathe([[0, 0], [.045, 0], [.045, .44], [.06, .46], [.06, .56], [0, .58]], { n: 7, m: 'frame' }) }, [0, 0, s * -.16]) })
-  k.at(1.52, 3.22, -2.66, () => A.aerial(k, 1.6))
+  k.at(1.52, 3.22, -2.66, () => unit2m(k))
 }
 /** The shield that moves with the gun: a round middle like half a drum, a wide flat wing on each side of it that sweeps back beside the front of the box. Its frame is that of the gun, at y = 3.1, z = 1. */
 function shieldM1(k) {
@@ -161,7 +162,7 @@ function kitM3(k, { army }) {
   k.at(0, 2.04, -4.64, () => { k.lathe([[0, -.7], [.18, -.7], [.22, -.64], [.22, .56], [.18, .62], [0, .62]], { axis: 'x', n: 14, m: 'main', hi: [1, 3] }); k.one(() => { for (let r = 0; r < 4; r++) { const a = -.5 + r * .55; for (let i = 0; i < 9; i++) k.at(-.54 + i * .13, Math.cos(a) * .222, -Math.sin(a) * .222, () => k.at(0, 0, 0, () => k.lathe([[.036, 0], [0, .006]], { n: 5, m: 'ink' }), [-a, 0, 0])) } }); k.tube([[.6, -.02, 0], [.86, -.02, 0], [.94, -.04, -.08]], .06, { n: 7, m: 'frame', step: 2 }); k.mirror(() => k.at(.42, -.02, .16, () => A.brick(k, .1, .18, .3, { m: 'frame' }))) }); A.on(k, [0, 1.42, -4.02], [0, -.55, -.83], () => { k.lathe([[.24, 0], [.24, .04], [.1, .07], [0, .07]], { n: 16, hi: [1] }); k.tube(Array.from({ length: 13 }, (_, i) => { const a = i / 12 * PI * 2; return [Math.cos(a) * .72, .05, Math.sin(a) * .26] }), .036, { n: 5, m: 'metal', step: 1 }) })
   // the rail over the roof, the aerial, tools
   k.tube([[-1.17, 3.78, -2.5], [-1.17, 4.1, -2.52], [-1.05, 4.18, -2.52], [0, 4.2, -2.52], [1.05, 4.18, -2.52], [1.17, 4.1, -2.52], [1.17, 3.78, -2.5]], .048, { n: 6, step: 2 })
-  A.on(k, [-1.33, 3.52, -2.62], [-1, .39, 0], () => A.brick(k, .14, .16, .16)); k.at(-1.45, 3.48, -2.62, () => A.aerial(k, 1.7)); k.at(1.5, 1.99, 2.1, () => A.tool(k, 'shovel', .8), [.08, 0, 0]); k.at(-1.7, 1.93, 1.5, () => A.tool(k, 'bar', .8), [.08, 0, 0])
+  A.on(k, [-1.33, 3.52, -2.62], [-1, .39, 0], () => A.brick(k, .14, .16, .16)); k.at(-1.45, 3.56, -2.62, () => unit2m(k)); k.at(1.5, 1.99, 2.1, () => A.tool(k, 'shovel', .8), [.08, 0, 0]); k.at(-1.7, 1.93, 1.5, () => A.tool(k, 'bar', .8), [.08, 0, 0])
   k.at(1.5, 1.97, 1.42, () => { k.box(.5, .3, .7, { b: .03, foot: true }); k.one(() => { for (let i = 0; i < 5; i++) for (const y of [.09, .17, .25]) A.on(k, [.253, y - .02, -.26 + i * .13], [1, 0, 0], () => k.lathe([[.03, 0], [0, .006]], { n: 5, m: 'ink' })) }) }, [.06, 0, 0])
   k.at(1.3, 2.03, 2.86, () => A.notek(k)); k.mirror(s => { A.on(k, [1.56, 2.95, -3.1], [1, .39, 0], () => A.wrapMark(k, army, .3)) }); k.mirror(() => { A.on(k, [.8, 1.24, -3.98], [0, -.6, -.8], () => A.shackle(k, { w: .2, l: .34, r: .04 })); k.at(1.49, 0, 0, () => A.prism(k, [[-4.36, 1.76], [-4.42, 1.4], [-4.38, 1.4], [-4.3, 1.74]], { w: .56, b: 0 })) })
 }
@@ -270,14 +271,14 @@ function kitH(k, { cross }) {
   k.mirror(() => A.on(k, [.72, .98, -3.58], [0, 0, -1], () => A.shackle(k, { w: .2, l: .32, r: .038 })))
   // the prop: two legs and the clamp that holds the barrel before the shield
   k.at(0, 2.5, 2.24, () => { k.at(0, -.02, -.04, () => A.brick(k, .8, .06, .24)); k.at(0, 0, 0, () => { k.mirror(() => { sheet(k, [[.4, 0, 0], [.27, 0, 0], [.13, .6, 0], [.2, .64, 0]], .06); k.at(.33, .05, 0, () => k.rod(.05, .18, { axis: 'x', m: 'frame', n: 7 })) }); k.at(0, .24, 0, () => A.brick(k, .44, .07, .05)); k.tube([[.18, 1.06, 0], [.2, .8, 0], [.15, .66, 0], [0, .6, 0], [-.15, .66, 0], [-.2, .8, 0], [-.18, 1.06, 0]], .05, { n: 6, step: 2 }) }, [.42, 0, 0]) }); k.at(-.04, 2.2, 2.3, () => A.brick(k, .1, .56, .05), [-.25, 0, 0])
-  // the shield's sides: cross low in front; a pack strapped into a rack on the right; aerial on the left
+  // the shield's sides: cross low in front; on the right a pack that lies lengthwise, held by two straps, its back end in a steel rack with a row of holes and two slots; aerial on the left
   const at = (s, y, z) => [s * (1.56 - (y - 2.34) * .33), y, z]
   for (const s of [1, -1]) { A.on(k, at(s, 2.84, .48), [s, .33, 0], () => k.at(0, .012, 0, () => cross(s))) }
-  A.on(k, at(-1, 3.1, -.12), [-1, .33, 0], () => {
-    k.box(.84, .4, .56, { m: 'panel', b: .06, foot: true }); k.one(() => { for (const z of [-.15, .15]) k.at(0, .205, z, () => A.brick(k, .87, .43, .05, { m: 'frame' })) })
-    k.at(0, .2, -.33, () => { for (const y of [-.15, .17]) k.at(0, y, 0, () => { A.brick(k, .92, .1, .06); k.one(() => { A.begin(k, 'ink'); for (let i = 0; i < 5; i++) { const P = (a, b) => [-.34 + i * .17 + a * .03, b * .03, -.034]; k.quad(P(0, -1), P(-1, 0), P(0, 1), P(1, 0), [0, 0, -1]) } }) }); for (const x of [-.25, .25]) k.at(x, 0, 0, () => A.brick(k, .06, .34, .05)) })
+  A.on(k, at(-1, 3.12, -.34), [-1, .33, 0], () => {
+    k.box(.66, .44, .78, { m: 'panel', b: .07, foot: true }); k.one(() => { for (const z of [-.24, .25]) k.at(0, .225, z, () => A.brick(k, .69, .47, .05, { m: 'frame' })) })
+    k.at(0, .235, -.415, () => { A.brick(k, .74, .47, .05); k.at(.345, 0, .09, () => A.brick(k, .05, .47, .2)); k.at(-.345, 0, .09, () => A.brick(k, .05, .47, .2)); k.one(() => { for (const y of [-.01, .125]) k.at(-.02, y, -.027, () => A.brick(k, .46, .062, .012, { m: 'ink' })); A.begin(k, 'ink'); for (let i = 0; i < 5; i++) { const P = (a, b) => [-.3 + i * .15 + a * .034, -.165 + b * .034, -.032]; k.quad(P(0, -1), P(-1, 0), P(0, 1), P(1, 0), [0, 0, -1]) } }) })
   }, [0, 0, 1])
-  A.on(k, at(1, 3.7, .05), [1, .33, 0], () => A.brick(k, .14, .14, .16)); k.at(1.2, 3.68, .05, () => A.aerial(k, 1.5))
+  A.on(k, at(1, 3.7, .05), [1, .33, 0], () => A.brick(k, .14, .14, .16)); k.at(1.2, 3.76, .05, () => unit2m(k))
 }
 // Marder III Ausf. H as they stood in the harbour of Tunis in the winter of 1942-43 (10th Panzer Division), all in sand yellow: the riveted hull of the 38(t) with its upright front and ball machine gun, the gun high in the middle behind a folded shield that slopes down to the back, behind it a stage of perforated plate over the engine and a rusty silencer. (The other Marder III in Africa, with the Soviet 76.2 mm gun, has a small shield on a wide box.)
 models['de-marder-3-h'] = { family: 'de-marder', real: true, paint: YELLOW, paints: { dak: { main: '#c6a566', panel: '#9a8455', trim: '#9c5936' } }, build(rig, u) {

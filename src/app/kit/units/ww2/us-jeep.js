@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { skin } from '../../forms.js'
 import { mark } from './marks.js'
 import { bedroll, begin, jerrycan, tool } from './armour.js'
-import { M, axle, beam, bent, blackout, bow, box, brick, browning30, dashboard, foldedTop, headlamp, kit, leafSpring, pack, painted, panel, pedestal, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, wheelLooks, windscreen } from './rolling.js'
+import { M, axle, beam, bent, blackout, bow, box, brick, browning30, dashboard, foldedTop, glyph, headlamp, kit, leafSpring, pack, painted, panel, pedestal, pipe, put, real, roll, seam, seat, spareWheel, steeringWheel, stencil, wheelLooks, windscreen } from './rolling.js'
 
 export const models = {}
 const PI = Math.PI
@@ -12,20 +12,12 @@ const HALF = .715, REAR = -1.5, ROUND = .13
 
 /** The mark of the army as flat paint: no thicker than a coat of it. r: its size in units. */
 export const flatMark = (k, army, r) => k.at(0, 0, 0, () => mark(k, army, r), [0, 0, 0], [1, .16, 1])
-/** A code on a bumper like stencil(), with the letters C and F and the triangle of an armoured division (^) that stencil() lacks. It is read with +Z up. */
-export function code(k, text, h, { on } = {}) {
-  const S = { C: '24-04-00-20', F: '00-04-24 02-22', '^': '00-14-20-00' }, u = h / 4, step = 2.8 * u, all = [...text]
-  all.forEach((c, i) => k.at((all.length / 2 - i - .5) * step, 0, 0, () => {
-    if (!S[c]) return stencil(k, c, h, { on })
-    painted(k, on, () => k.one(() => { for (const line of S[c].split(' ')) { const P = line.split('-').map(q => [(.64 - q[0]) * u, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]); k.at((a[0] + b[0]) / 2, .003, (a[1] + b[1]) / 2, () => brick(k, h * .16, .003, d + h * .14, { m: 'accent', low: false }), [0, Math.atan2(b[0] - a[0], b[1] - a[1]), 0]) } } }))
-  }))
-}
-
-const LETTERS = { A: '00-03-14-23-20 02-22', B: '00-04-14-23-12-02 12-21-10-00', C: '23-14-03-01-10-21', D: '00-04-14-23-21-10-00', E: '24-04-00-20 02-12', F: '24-04-00 02-12', G: '23-14-03-01-10-21-22-12', H: '00-04 20-24 02-22', I: '10-14', K: '00-04 24-02-20', L: '04-00-20', M: '00-04-12-24-20', N: '00-04-20-24', O: '10-01-03-14-23-21-10', P: '00-04-14-23-12-02', R: '00-04-14-23-12-02 12-20', S: '23-14-03-12-21-10-01', T: '04-24 14-10', U: '04-01-10-21-24', V: '04-10-24', W: '04-00-12-20-24', X: '00-24 04-20', Y: '04-12-24 12-10', '-': '02-22', '.': '10-1a', '+': '02-22 11-13', 0: '10-01-03-14-23-21-10', 1: '10-14-03', 2: '03-14-23-00-20', 3: '03-14-23-12-21-10-01', 4: '10-14-01-21', 5: '24-04-02-12-21-10-01', 6: '23-14-03-01-10-21-12-02', 7: '04-24-10', 8: '12-03-14-23-12-01-10-21-12', 9: '01-10-21-23-14-03-12-22' }
-/** Words and numbers in painted capitals, h high, the whole alphabet but J, Q and Z: on a surface with +Z up, read from outside. wide: how wide a sign is for its height. on: the id of the plate below. */
+/** A code on a bumper: the signs of stencil(), with ^ for the triangle of an armoured division. It is read with +Z up. */
+export const code = (k, text, h, { on } = {}) => k.at(-h * .09 * (k.m.determinant() < 0 ? -1 : 1), 0, 0, () => stencil(k, text, h, { on })) // a little to one side, as signs() of us-greyhound.js stands
+/** Words and numbers in painted capitals, h high, closer than stencil() and with narrow figures 1 and I: on a surface with +Z up, read from outside. wide: how wide a sign is for its height. on: the id of the plate below. */
 export function words(k, text, h, { on, m = 'accent', w = h * .17, wide = .5 } = {}) {
-  const u = h / 4, q = h * wide / 2, all = [...text], size = c => (c === 'I' || c === '1' || c === '.' || c === ' ' ? .55 : 1) * h * wide + h * .24, W = all.reduce((a, c) => a + size(c), 0), way = k.m.determinant() < 0 ? -1 : 1, num = c => (c === 'a' ? .3 : +c); let x = W / 2
-  painted(k, on, () => k.one(() => { begin(k, m); for (const c of all) { const x0 = x - size(c) / 2 + q; x -= size(c); for (const l of (LETTERS[c] ?? '').split(' ')) { const P = l.split('-').filter(v => v).map(v => [(x0 - num(v[0]) * q) * way, (num(v[1]) - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const [a, b] = [P[j], P[j + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / d * w / 2, (b[1] - a[1]) / d * w / 2]; k.quad(...[[a[0] - e[0] - e[1], a[1] - e[1] + e[0]], [b[0] + e[0] - e[1], b[1] + e[1] + e[0]], [b[0] + e[0] + e[1], b[1] + e[1] - e[0]], [a[0] - e[0] + e[1], a[1] - e[1] - e[0]]].map(([a, z]) => [a, .006, z]), [0, 1, 0]) } } } }))
+  const q = h * wide / 2, all = [...text], size = c => (c === 'I' || c === '1' || c === '.' || c === ' ' ? .55 : 1) * h * wide + h * .24, W = all.reduce((a, c) => a + size(c), 0), way = k.m.determinant() < 0 ? -1 : 1; let x = W / 2
+  painted(k, on, () => k.one(() => { begin(k, m); for (const c of all) { glyph(k, c, x - size(c) / 2, q, h / 4, w, { way, y: .006 }); x -= size(c) } }))
 }
 
 /** The pressed grille of nine slots with the two lamps let into it, as the face of the hood. */
@@ -45,7 +37,7 @@ function hood(k, number = '20743321') {
   k.mirror(() => {
     seam(k, [.5, .845, 1.3], [.57, .845, .34], [1, 0, 0], .01); k.at(.468, .9, 1.16, () => { box(k, .03, .04, .16, { b: .008 }); k.at(.012, .0, .05, () => box(k, .03, .07, .03, { m: 'metal', b: .006 })) }, [0, -.12, 0])
     k.at(.2, 1.02, 1.2, () => box(k, .05, .04, .15, { m: 'trim', b: .01 })) // the blocks for the screen when it lies on the hood
-    put(k, [.5, .966, .76], [.92, .39, .107], () => stencil(k, 'USA', .04, { on: id })); put(k, [.5125, .895, .76], [1, 0, .117], () => stencil(k, number, .06, { on: id })) // the letters on the shoulder, the number below them
+    if (number) put(k, [.5, .966, .76], [.92, .39, .107], () => stencil(k, 'USA', .04, { on: id })); if (number) put(k, [.5125, .895, .76], [1, 0, .117], () => stencil(k, number, .06, { on: id })) // the letters on the shoulder, the number below them
   })
   return id
 }

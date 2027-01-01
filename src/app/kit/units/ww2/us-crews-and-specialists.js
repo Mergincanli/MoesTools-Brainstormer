@@ -6,7 +6,7 @@ import { limb } from '../../beasts.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
 import { canteen, fieldFace, fieldJacket41, firstAid, flat, helmetM1, holster, ivy, painted, pistolBelt, pistolPouch, seam, sewn, toned, woolTrousers } from './us-dress.js'
 import { greaseGun } from './us-engineers.js'
-import { bars, glasses, mapBoard, mapCase38, onShoulders, overShoulder, pencil, tankJacket } from './us-officers.js'
+import { bars, caseRings, glasses, mapBoard, mapCase38, onShoulders, overShoulder, pencil, tankJacket } from './us-officers.js'
 import { highNeck, posed } from './us-mortar.js'
 import { looseTrousers } from './us-riflemen.js'
 import { goggles44, neckScarf } from './us-scouts.js'
@@ -207,11 +207,12 @@ export const telephoneEE8 = Object.assign((k, { m = 'frame', black = 'metal', br
 }, { cordAt: [1.0, 23.4, 3.2], wireAt: [[2.4, 24.6, -1.6], [5.2, 24.6, -1.6]] })
 /** The wire of the field telephone on the ground: two thin black strands twisted around each other along the places P, in metres. */
 export const fieldWire = (k, P, { m = 'ink', r = .0022, twist = .07 } = {}) => { const long = P.slice(1).reduce((a, p, i) => a + Math.hypot(...sub(p, P[i])), 0), n = Math.ceil(long / .035), at = t => { const x = t * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)), f = x - i, [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]]; return [0, 1, 2].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)) }; for (const s of [1, -1]) k.tube(Array.from({ length: n + 1 }, (_, i) => { const p = at(i / n), a = i / n * long / twist * PI; return [p[0] + Math.cos(a) * r * s, Math.max(r, p[1] + Math.sin(a) * r * s), p[2] + Math.cos(a) * r * s] }), r, { m, n: 3, step: 2 }) }
-/** The 34th Infantry Division: a black water jar of the Mexican kind with a flat rim, on it the red skull of an ox with its wide horns and two black eyes. */
+/** The 34th Infantry Division: a black water jar of the Mexican kind with a flat rim, on it the red skull of an ox: a broad brow, the sockets of the eyes cut into it from both sides, a narrow muzzle; beside the brow two thick horns that stand alone and turn up and in. */
 export const redBull = (k, S, { black = 'ink', red = 'glass', y = -.32, v = -PI / 2 } = {}) => {
   const B = sewn(k, S, calm(S, y, v, 2.4, 2.1), v); B.area([[-2.3, 3.7], [2.3, 3.7], [2.1, 3.0], [1.9, 2.7], [3.1, 1.7], [3.65, .2], [3.3, -1.5], [2.1, -2.9], [0, -3.6], [-2.1, -2.9], [-3.3, -1.5], [-3.65, .2], [-3.1, 1.7], [-1.9, 2.7], [-2.1, 3.0]], black, .12, { from: [0, .2] })
-  B.area([[-.95, 1.25], [0, 1.4], [.95, 1.25], [1.0, .5], [.62, -.8], [.72, -1.9], [.4, -2.5], [-.4, -2.5], [-.72, -1.9], [-.62, -.8], [-1.0, .5]], red, .24, { from: [0, .2] })
-  for (const e of [1, -1]) { B.stroke([[.7, 1.0], [1.7, .95], [2.3, 1.35], [2.45, 2.15]].map(([a, b]) => [a * e, b]), .55, red, .24); B.stroke([[.8, .45], [1.65, .15]].map(([a, b]) => [a * e, b]), .45, red, .24); B.area(Array.from({ length: 6 }, (_, i) => [e * .5 + Math.sin(i / 3 * PI) * .25, .2 + Math.cos(i / 3 * PI) * .28]), black, .36) }
+  const H = [[.95, .9], [1.12, .45], [.4, -.1], [.9, -.66], [.46, -1.5], [.58, -2.35], [.34, -2.85]]; B.area([[0, 1.0], ...H, [0, -2.68], ...H.map(([x, y]) => [-x, y]).reverse()], red, .24, { from: [0, -.45] })
+  // a horn: its outer and its inner line from the root to the tip
+  const O = [[1.34, .2], [2.0, .16], [2.6, .5], [2.86, 1.1], [2.72, 1.75], [2.1, 2.36]], I = [[1.34, .86], [1.74, .9], [2.0, 1.1], [2.08, 1.4], [2.06, 1.72], [2.08, 2.34]]; for (const e of [1, -1]) for (let i = 0; i < 5; i++) { const P = [O[i], O[i + 1], I[i + 1], I[i]].map(([x, y]) => [x * e, y]); B.area(e > 0 ? P : P.reverse(), red, .24) }
 }
 
 // Where his telephone stands, in metres, and how it is turned; the handset at his right ear, the glasses below his eyes. And how he kneels: on the right knee, the left arm close to the thigh that stands.
@@ -220,10 +221,11 @@ const TALK = { at: [-.103, 1.064, -.05], up: [-.222, .297, -.929], to: [.975, .0
 const WATCH = {
   at: [0, .4, -.2], tip: .05, lean: .3, twist: -.35, look: -.12, nod: -.04, tilt: -.06,
   legs: [{ foot: [.17, .26], way: [.12, 1], knee: [.15, 1, .6] }, { down: [-.25, 1], shin: [.05, -1], dug: true }],
-  arms: [{ at: [.05, .955, .176], bar: [0, .35, -.94], back: [1, .05, .1], on: [.25, .6, .06], r: 2.9 }, { at: TALK.at, bar: TALK.up, back: [-.975, -.051, .217], elbow: [-.4, -1, .4], r: 1.7 }],
+  arms: [{ at: [.05, .955, .176], bar: [0, .35, -.94], back: [1, .05, .1], on: [.25, .6, .06], r: 2.9 }, { at: TALK.at, bar: TALK.up, elbow: [-.5, -1, .1], r: 1.7 }],
 }
 
 // A forward observer of the artillery of the 34th Infantry Division, a lieutenant, on the slopes before Cassino, January 1944: down on his right knee, he gives the correction by field telephone and has just taken the glasses from his eyes, the map on its board before him. The telephone stands open beside him in its tall case of brown leather, its wire runs back to the guns. A net on the helmet, the light field jacket over a brown wool shirt and scarf, a silver bar on each shoulder, brown wool trousers, canvas leggings; on the web belt the pistol at the right, two magazines, bandage and bottle, a map case at the left hip. On the left sleeve the red skull of an ox on a black jar.
+const CASE = caseRings()
 models['us-inf-artillery-observer'] = {
   family: 'us-crews-and-specialists', real: true,
   paint: { main: '#918c68', panel: '#6b5837', trim: '#a99a6c', frame: '#5d3926', metal: '#3d4042', rubber: '#4f5339', glow: '#eceeec', accent: '#d6a17e', ink: '#15120f', glass: '#a5281f' },
@@ -234,8 +236,8 @@ models['us-inf-artillery-observer'] = {
     rig.add('turret', tur, k => real(k, () => posed(k, {
       coat: fieldJacket41({ patchOn: (q, S) => redBull(q, S) }), legsOf: woolTrousers(),
       head(k) { fieldFace(k, { who: 'd', stubble: .7, tired: 1 }); helmetM1(k, { net: 'trim', strap: 'back' }) },
-      belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.24 }); pistolPouch(k, S, { at: .1 }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.4 }); hang(k, S, BELT - .1, around(S, BELT, .3), () => mapCase38(k), { off: 2.4 }) },
-      chest(k, S) { neckScarf(k, S); overShoulder(k, S); k.mirror(() => strap(k, S, [[2.16, .84], [2.23, .96], [2.38, 1.5], [2.5, 2.3], [2.53, PI]], 1.1, { m: 'frame', h: .35, d: 2.1, seg: 3 })); onShoulders(k, S, q => bars(q)) }, ...WATCH,
+      belt(k, S) { pistolBelt(k, S); holster(k, S, { at: -.24 }); pistolPouch(k, S, { at: .1 }); firstAid(k, S, { at: -.1 }); canteen(k, S, { at: -.4 }); hang(k, S, BELT - .1, around(S, BELT, .3), () => { mapCase38(k); CASE.note(k) }, { off: 2.4 }) },
+      chest(k, S) { neckScarf(k, S); overShoulder(k, S, { rings: CASE.to(k) }); k.mirror(() => strap(k, S, [[2.16, .84], [2.23, .96], [2.38, 1.5], [2.5, 2.3], [2.53, PI]], 1.1, { m: 'frame', h: .35, d: 2.1, seg: 3 })); onShoulders(k, S, q => bars(q)) }, ...WATCH,
     })))
     rig.add('body', tur, k => real(k, () => {
       spare(k); k.at(...PHONE, () => inCm(k, () => telephoneEE8(k)), [0, PTURN, 0])

@@ -93,12 +93,26 @@ export const rivets = (k, a, b, count, n, r = .016, m = 'main') => k.one(() => {
 export const seam = (k, a, b, n, w = .012, m = 'ink') => { const s = unit(cross(n, sub(b, a))).map(x => x * w / 2), l = unit(n).map(x => x * .009), p = [add(add(a, l), s), add(add(b, l), s), add(add(b, l), s, -1), add(add(a, l), s, -1)]; begin(k, m); face(k, ...p, unit(n)) }
 /** Runs fn as paint on the piece below it (its id: the id that panel() gives, or k.piece after a box): no ink line is drawn around a star, a cross or a number then, so it stays clear when small. */
 export function painted(k, id, fn) { if (id === undefined || k.held) return fn(); const last = k.piece; k.piece = id - 1; k.one(fn); k.piece = last }
-/** White letters and figures from a stencil, h high: on a surface it is read with +Z up. text: 0-9, U S A W H N and -. on: the id of the panel below it, so that no line is drawn around the signs. */
+/** The signs of stencil() as strokes on a field 2 wide and 4 high: a b c d stand for .5 1.5 2.5 3.5, so that round corners can be cut (e f: just inside the legs of the A). */
+const STENCIL = {
+  0: '0a-0d-a4-b4-2d-2a-b0-a0-0a', 1: '10-14', 2: '03-0d-a4-b4-2d-2c-00-20', 3: '0d-a4-b4-2d-2c-b2-2b-2a-b0-a0-0a 12-b2', 4: 'b0-b4-01-21', 5: '24-04-02-b2-2b-2a-b0-a0-0a', 6: '2d-b4-a4-0d-0a-a0-b0-2a-2b-b2-02', 7: '04-24-a0', 8: 'a2-0b-0a-a0-b0-2a-2b-b2-2c-2d-b4-a4-0d-0c-a2-b2', 9: '0a-a0-b0-2a-2d-b4-a4-0d-0c-a2-22',
+  A: '00-a4-b4-20 eb-fb', B: '00-04-b4-2d-2c-b2-2b-2a-b0-00 02-b2', C: '21-2a-b0-a0-0a-0d-a4-b4-2d-23', D: '00-04-14-23-21-10-00', E: '24-04-00-20 02-b2', F: '00-04-24 02-b2', G: '23-2d-b4-a4-0d-0a-a0-b0-2a-22-12', H: '00-04 24-20 02-22', I: '10-14', J: '24-2a-b0-a0-0a-01', K: '00-04 24-02-20', L: '04-00-20', M: '00-04-12-24-20', N: '00-04-20-24', O: '0a-0d-a4-b4-2d-2a-b0-a0-0a', P: '00-04-b4-2d-2c-b2-02', Q: '0a-0d-a4-b4-2d-2a-b0-a0-0a 11-20', R: '00-04-b4-2d-2c-b2-02 12-20', S: '2d-b4-a4-0d-0c-a2-b2-2b-2a-b0-a0-0a', T: '04-24 14-10', U: '04-0a-a0-b0-2a-24', V: '04-10-24', W: '04-a0-12-b0-24', X: '00-24 04-20', Y: '04-12-24 12-10', Z: '04-24-00-20',
+  '-': '02-22', '/': '00-24', '+': '02-22 11-13', '.': '10-1+', '^': '00-14-20-00', "'": '14-13', '"': '04-03 14-13',
+}
+/** One sign of STENCIL as flat strokes in the shape that is being drawn (see begin), read with +Z up: its middle at x, a wide and b high for each step of the field, w thick. way: -1 on a mirrored side. */
+export function glyph(k, c, x, a, b, w, { way = 1, y = .004 } = {}) {
+  const num = c => ({ a: .5, b: 1.5, c: 2.5, d: 3.5, e: .4, f: 1.6, '+': .02 })[c] ?? +c, q = w / 2
+  for (const line of (STENCIL[c] ?? '').split(' ')) {
+    const P = line.split('-').filter(Boolean).map(p => [x + (1 - num(p[0])) * a, (num(p[1]) - 2) * b]), n = P.length - 1, shut = n > 1 && P[0][0] === P[n][0] && P[0][1] === P[n][1], D = P.slice(0, -1).map((p, j) => { const d = [P[j + 1][0] - p[0], P[j + 1][1] - p[1]], l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l] })
+    // the two corners of the stroke at point j, for the part that runs along D[i]: cut slanting where two parts meet, square at an end and at a sharp corner
+    const top = v => Math.max(-2 * b - q, Math.min(2 * b + q, v)), ends = (j, i, e) => { const d = D[i], o = e > 0 ? D[i + 1] ?? (shut ? D[0] : 0) : D[i - 1] ?? (shut ? D[n - 1] : 0), t = o ? 1 + d[0] * o[0] + d[1] * o[1] : 0, [u, v] = P[j]; if (t > .5) { const m = [(-d[1] - o[1]) / t * q, (d[0] + o[0]) / t * q]; return [[u + m[0], v + m[1]], [u - m[0], v - m[1]]] } const r = o ? q * .4 * e : q * e, g = [u + d[0] * r, v + d[1] * r]; return [[g[0] - d[1] * q, top(g[1] + d[0] * q)], [g[0] + d[1] * q, top(g[1] - d[0] * q)]] }
+    for (let j = 0; j < n; j++) { const [p, r] = ends(j, j, -1), [s, t] = ends(j + 1, j, 1); face(k, ...[p, s, t, r].map(([u, v]) => [u * way, y, v]), [0, 1, 0]) }
+  }
+}
+/** White letters and figures from a stencil, h high: on a surface it is read with +Z up. text: 0-9, A-Z, - / + . ' " and ^ for the triangle of an armoured division. Every sign has the same room, as gap says. on: the id of the panel below it, so that no line is drawn around the signs. */
 export function stencil(k, text, h = .11, { m = 'accent', gap = .2, on } = {}) {
-  // each sign from strokes on a field 2 wide and 4 high
-  const S = { 0: '00-20-24-04-00', 1: '10-14', 2: '04-24-22-02-00-20', 3: '04-24-20-00 02-22', 4: '04-02-22 24-20', 5: '24-04-02-12-21-10-00', 6: '24-04-00-20-22-02', 7: '04-24-10', 8: '00-20-24-04-00 02-22', 9: '00-20-24-04-02-22', U: '04-00-20-24', S: '24-04-02-22-20-00', A: '00-04-24-20 02-22', W: '04-00-20-24 10-13', H: '00-04 24-20 02-22', N: '00-04-20-24', '-': '02-22' }
-  const u = h / 4, w = h * .16, all = [...text], wide = all.length * (2 + gap * 4) * u, way = k.m.determinant() < 0 ? -1 : 1 // it reads right on a mirrored side too
-  painted(k, on, () => k.one(() => { begin(k, m); all.forEach((c, i) => { const x0 = wide / 2 - (i + .2) * (2 + gap * 4) * u - gap * u; for (const line of (S[c] ?? '').split(' ')) { const P = line.split('-').filter(Boolean).map(q => [(x0 - q[0] * u) * way, .004, (q[1] - 2) * u]); for (let j = 0; j + 1 < P.length; j++) { const d = unit(sub(P[j + 1], P[j])), s = [d[2] * w / 2, 0, -d[0] * w / 2], a = add(P[j], d, -w / 2), b = add(P[j + 1], d, w / 2); face(k, add(a, s), add(b, s), add(b, s, -1), add(a, s, -1), [0, 1, 0]) } } }) }))
+  const u = h / 4, step = 2 + gap * 4, thin = Math.min(1, (step - 1.14) / 2), all = [...text], way = k.m.determinant() < 0 ? -1 : 1 // it reads right on a mirrored side too; thin: air between two signs also when the gap is small
+  painted(k, on, () => k.one(() => { begin(k, m); all.forEach((c, i) => glyph(k, c, (all.length / 2 - i - .5) * step * u, thin * u, u, h * .16, { way })) }))
 }
 
 // ================================================================ wheels: around the X axis, the outer face at +X. A look is (k, r, w): the radius over the tyre and its width
@@ -248,11 +262,11 @@ export function americanGear(rig, { z = -1.4, half = .81, w = .3, sprocket = 1.0
     half: half * M, w: w * M, pitch: .105 * M, in: .035 * M, link: bandLink, sag: .006,
     road: [{ at: road.map(Z), y: .2 * M, r: .155 * M, look: L((k, r) => { for (const x of [.045, -.115]) lx(k, [[r * .7, x], [r, x], [r, x + .07], [r * .7, x + .07]], { m: 'rubber', n: 16 }); lx(k, [[r * .74, .112], [r * .7, .06], [r * .3, .07], [r * .26, .13], [0, .135]], { m: 'main', n: 14, hi: [2] }); lx(k, [[0, -.115], [r * .8, -.115]], { m: 'frame', n: 12 }) }) }],
     sprocket: { at: [Z(sprocket), .6 * M], r: .3 * M, look: L((k, r) => cage(k, r)) }, idler: { at: [Z(idler), .6 * M], r: .265 * M, look: L((k, r) => cage(k, r, { spokes: 10, hub: .26 })) },
-    rollers: { at: [[Z(0), .8 * M]], r: .085 * M, look: L((k, r) => lx(k, [[0, -.08], [r, -.08], [r, .08], [r * .8, .09], [r * .3, .09], [0, .11]], { m: 'main', n: 12, hi: [2] })) },
+    rollers: { at: [[Z(0), .8 * M]], r: .085 * M, look: L((k, r) => { lx(k, [[0, -.08], [r, -.08], [r, .085], [r * .8, .095], [r * .74, .06], [r * .3, .06], [r * .3, .1], [0, .1]], { m: 'main', n: 16, hi: [2] }) }) },
     still: k => real(k, () => {
       // the bogie: a cast bracket that hangs from the frame, volute springs in it, and two arms that carry the wheels like a pair of scales
       const c = (x, y, a, b, h, m = 'main') => k.at(x, y, z, () => box(k, a, h, b, { m, b: .02 }))
-      k.at(.06, 0, z, () => k.loft([{ y: .3, p: rect(.16, .2, .03) }, { y: .36, p: rect(.2, .28, .03) }, { y: .62, p: rect(.2, .28, .03) }, { y: .68, p: rect(.16, .22, .03) }], { m: 'main' })); c(-.06, .72, .3, .2, .1); for (const s of [1, -1]) beam(k, [.1, .7, z + s * .05], [.1, .86, z + s * .05], .03, .05); c(-.22, .8, .1, .5, .3, 'frame')
+      k.at(.06, 0, z, () => k.loft([{ y: .3, p: rect(.16, .2, .03) }, { y: .36, p: rect(.2, .28, .03) }, { y: .62, p: rect(.2, .28, .03) }, { y: .68, p: rect(.16, .22, .03) }], { m: 'main' })); c(-.06, .72, .3, .2, .1); beam(k, [.128, .67, z], [.128, .8, z], .016, .05, { up: [1, 0, 0], b: .003 }); k.at(.12, .8, z, () => lx(k, [[.032, 0], [.032, .022], [.018, .026], [.016, .036], [0, .036]], { n: 10, m: 'metal' })); c(-.22, .8, .1, .5, .3, 'frame')
       for (const s of [1, -1]) for (const x of [.15, -.15]) { beam(k, [x, .3, z + s * .06], [x, .2, z + s * .41], .035, .1); beam(k, [x, .22, z + s * .2], [x, .2, z + s * .64], .035, .06) }
       k.one(() => { for (const s of [1, -1]) { k.at(.15, .3, z + s * .06, () => k.rod(.045, .05, { axis: 'x', m: 'metal', n: 8 })); k.at(.15, .2, z + s * .41, () => k.rod(.035, .05, { axis: 'x', m: 'metal', n: 8 })) } })
       // the spring of the idler, along the frame
