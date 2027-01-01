@@ -1,11 +1,31 @@
 // Soviet submachine gunners: whole companies armed with the PPSh.
-import { around, BELT, face, gear, grenades, guns, hang, helmets, soldier, surf } from './people.js'
+import { around, BELT, button, cloth, cm, face, gear, guns, hang, helmets, lay, pen, ribbon, skirt, soldier, surf, trunk } from './people.js'
+import { cover } from '../../beasts.js'
 import { cross, lerp, sub, unit } from '../../forms.js'
-import { fieldFace } from './us-dress.js'
-import { belt, grenadeBag, drumPouch, sharovary, slungIn, ssh40, telogreika, tunic43 } from './su-dress.js'
+import { fieldFace, flat } from './us-dress.js'
+import { belt, grenadeBag, drumPouch, sharovary, slungIn, ssh40, tunic43 } from './su-dress.js'
 
 export const models = {}
 const PI = Math.PI
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), soft = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
+const smooth = (V, t) => { const s = Math.max(0, Math.min(1, t)) * (V.length - 1), i = Math.min(V.length - 2, Math.floor(s)), f = s - i, a = V[i - 1] ?? V[i], b = V[i], c = V[i + 1], d = V[i + 2] ?? c; return b.map((_, j) => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)) }
+
+/**
+ * The PPSh-41 with its sling where it really runs: from the loop under the butt along the left side of the gun, beside the drum, to the loop at the left of the barrel cover. Its weight pulls it down, so each pose has its own way.
+ * way: places [x, y, z] of the sling between its two ends, in the centimetres of the gun. flat: the side its flat face looks to. slot: its colour.
+ */
+export const ppsh = (way, { slot = 'trim', flat = [1, 0, 0] } = {}) => ({ ...guns.ppsh41, draw(k, o) {
+  guns.ppsh41.draw(k, { ...o, strap: null })
+  const V = [[1.2, -13.9, -22], ...way, [3.1, -1.1, 26.5]], N = 26, at = t => smooth(V, t); ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const t = i / N, d = unit(sub(at(t + .01), at(t - .01))), g = flat[0] * d[0] + flat[1] * d[1] + flat[2] * d[2]; return [at(t), unit(flat.map((x, j) => x - d[j] * g))] }), 2.6, .4, { m: slot, under: true })
+  // the two loops of wire
+  k.tube([[2, .2, 25.2], [3.2, .2, 25.3], [3.4, -2.3, 26.2], [2, -2.3, 26.6]], .28, { m: 'metal', n: 4, step: 2 }); k.at(0, -13.4, -22, () => k.box(2.4, 1.2, 4.4, { m: 'metal', b: .2 })); k.tube([[1.1, -13.6, -23.4], [1.5, -14.8, -23.4], [1.5, -14.8, -20.6], [1.1, -13.6, -20.6]], .28, { m: 'metal', n: 4, step: 2 })
+} })
+/** The stick grenade of 1933 in its sleeve of steel, RGD-33: a can with slanting grooves, a slide on its foot, a thick handle with three rings; all of it in one paint. In centimetres, the can above 0. */
+export const rgd33 = (k, { m = 'rubber' } = {}) => {
+  k.lathe([[0, 0], [2.2, 0], [2.7, .3], [2.7, 7.4], [2.35, 8.1], [1.6, 8.1], [1.5, 8.3], [0, 8.3]], { n: 14, m, hi: [3] }); k.lathe([[0, -10.8], [1.35, -10.8], [1.6, -10.5], [1.6, -5.4], [1.72, -5.1], [1.6, -4.8], [1.6, -3.9], [1.72, -3.6], [1.6, -3.3], [1.6, -2.4], [1.72, -2.1], [1.6, -1.8], [1.5, -.5], [1.75, 0]], { n: 11, m })
+  // the grooves of the sleeve, a cross of thin lines; the slide
+  k.one(() => { for (const e of [1, -1]) for (let i = 0; i < 7; i++) k.tube([0, 1, 2, 3, 4].map(j => { const a = i / 7 * 2 * PI + e * j * .36; return [Math.sin(a) * 2.68, .9 + j * 1.5, Math.cos(a) * 2.68] }), .09, { m: 'ink', n: 3, step: 1 }) }); k.at(0, 1.1, 2.7, () => k.box(1.7, 1.2, .5, { m, b: .1 }))
+}
 
 // A private of a company of submachine gunners in a rifle regiment, Belarus, summer 1944, on the march to the next village: the plain round helmet, a sun-bleached tunic with a standing collar and shoulder boards edged in raspberry red, wide trousers in black boots, a brown leather belt with a round drum pouch, spade and water bottle, the tent cape rolled over the left shoulder, and the PPSh-41 with its drum across the breast.
 models['su-inf-smg-regular'] = {
@@ -13,7 +33,7 @@ models['su-inf-smg-regular'] = {
   paint: { main: '#9c8d61', panel: '#6f6b48', trim: '#86142a', frame: '#643e29', metal: '#34322e', rubber: '#4b5139', glow: '#86102a', accent: '#d8a581', ink: '#15120f', glass: '#efece2' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-.66, .61, 1.0], rot: [-.43, .97, .09], right: [-.56, -.55, -.61], left: [.62, -.65, -.44] }, bones: { foot: [.56, .95, -.7], bow: .05 }, look: .02,
-    gun: slungIn({ ...guns.ppsh41, grip: { ...guns.ppsh41.grip, bar: [.16, .89, .43], back: [-.91, .3, -.28], fixed: true }, grip2: { ...guns.ppsh41.grip2, bar: [.11, .25, .96], back: [-.44, -.85, .27], fixed: true } }, 'panel'), coat: tunic43({ edge: 'trim', stud: 'panel' }), legs: sharovary(),
+    gun: slungIn({ ...ppsh([[2.6, -17.6, -15], [5.4, -17.8, -6], [8.4, -13.6, 2.5], [10.4, -6.8, 9.8], [7.6, -2.6, 17.8]], { slot: 'panel' }), grip: { ...guns.ppsh41.grip, bar: [.16, .89, .43], back: [-.91, .3, -.28], fixed: true }, grip2: { ...guns.ppsh41.grip2, bar: [.11, .25, .96], back: [-.44, -.85, .27], fixed: true } }, 'panel'), coat: tunic43({ edge: 'trim', stud: 'panel' }), legs: sharovary(),
     head(k) { fieldFace(k, { who: 'd', stubble: .9 }); helmets.ssh40(k, { web: 'panel', id: 72 }) },
     belt(k, S) {
       gear.belt(k, S, { m: 'frame', w: 4.4, buckle: 'prong' }); hang(k, S, BELT - .1, around(S, BELT, .16), () => gear.drumPouch(k, { m: 'panel', web: 'frame' }), { off: .6 })
@@ -23,11 +43,50 @@ models['su-inf-smg-regular'] = {
   }),
 }
 
+// ================================================================ the quilted jacket
+const plain = S => S
+/**
+ * The quilted jacket, telogreika, after museum pieces: wadding sewn in upright rolls that run out flat at the shoulder; the left half buttons over the right one, five buttons in loops of cloth, one more at the small standing collar; low at both sides a plain pocket sewn on, its upper edge a little aslant; a plain band at the wrist, a seam down the middle of the back.
+ * m: its cloth, stud: the buttons, long: how far it reaches below the belt, pockets: where they begin and end to his left and to his right, over(k, S): what else lies on the breast, shape(S): lays the cloth S of its skirt over bent legs (kneeling() in su-partisans.js has one).
+ */
+export const quiltedJacket = ({ m = 'main', stud = 'frame', long = 1.12, fat = .1, pockets = [[.4, 1.28], [.4, 1.28]], shape = plain, over } = {}) => {
+  const still = { one() {}, held: true }
+  // n rolls around the cloth S, h high; fade(y): how much of them is left at this height. In each seam lies its own shade, no line of the pen.
+  const quilt = (k, rows, n, h, { id, folds, fade = () => 1, seg = 1.2, shape: bend = S => S }) => {
+    const S = bend(cloth(still, rows, { m, n: 20, seg: 1.4, folds })), at = (u, v) => S(u, v, .004 + h * fade(S.y(u)) * Math.abs(Math.cos(v * n / 2)) ** .6), Q = Array.from({ length: n * 3 + 1 }, (_, i) => (i === n * 3 ? 1 : i ? (Math.floor(i / 3) + [.28, .5, .72][i % 3]) / n : 0))
+    surf(k, (p, q) => at(p * S.n, q * 2 * PI), { m, ink: (p, q) => S.normal(p * S.n, q * 2 * PI), ps: Math.round(S.n * seg), qs: Q, id })
+    for (let i = 0; i < n; i++) surf(k, (p, q) => { const u = p * S.n, f = soft(.35, 1, fade(S.y(u))); return S(u, (i + .5) / n * 2 * PI + (q - .5) * (.022 + .008 * Math.sin(i * 5 + p * 19)) * f, .004 + .016 * f) }, { m, flat: [.35, -.9, -.25], ink: p => S.normal(p * S.n, (i + .5) / n * 2 * PI), ps: 9, qs: 1, id })
+    return Object.assign((u, v, d = 0) => S(u, v, d + h * .8 * fade(S.y(u))), S, { out: undefined })
+  }
+  // the belt draws the wadding in
+  const T = y => soft(2.24, 1.96, y) * (.2 + .8 * soft(.14, .45, y)), L = y => .2 + .8 * soft(-.16, -.4, y)
+  return {
+    upper: (k, a, s) => quilt(k, [[-.29, 0, .14, .15, .15], [-.2, 0, .3, .31, .31], [0, 0, .4, .43, .43], [.45, 0, .41, .45, .43], [1.1, 0, .39, .41, .4], [a, .03, .38, .4, .39], [a + .16, .05, .31, .31, .31], [a + .25, .05, .1, .1, .1]], 8, .05, { id: s > 0 ? 61 : 62, fade: y => soft(.16, -.14, y) * (1 - .75 * soft(-a + .25, -a - .05, y)), folds: [[-a + .5, PI - .15, 2.1, .2, .05, .12, .6], [-a + .16, PI, 2.3, .06, .07, .11, .6]] }),
+    fore(k, b, s) {
+      const id = s > 0 ? 61 : 62, S = quilt(k, [[-.35, .03, .06, .06, .06], [-.31, .03, .22, .22, .22], [-.18, .04, .34, .36, .33], [.06, .03, .38, .41, .38], [.5, 0, .36, .375, .37], [1.0, 0, .32, .32, .32], [b - .02, 0, .28, .28, .28], [b + .04, 0, .235, .235, .235]], 8, .045, { id, fade: y => (.25 + .75 * soft(.1, -.25, y)) * soft(-b + .2, -b + .34, y), folds: [[-.16, PI, 2.3, -.06, .07, .1, .6], [-.5, PI + .15, 2.0, -.2, .05, .11, .5]] })
+      // the plain band at the wrist with the dark of its inside, and its tab
+      cloth(k, [[b - .3, 0, .325, .325, .325], [b - .27, 0, .342, .342, .342], [b + .03, 0, .305, .305, .305], [b + .07, 0, .26, .26, .26]], { m, n: 18, seg: 1 }); return S
+    },
+    torso(k) {
+      const S = quilt(k, trunk(fat), 17, .052, { id: 65, fade: T })
+      // the collar stands a hand's breadth high, its two ends meet over the button
+      const at = (p, q, d) => { const a = lerp(.05, 2 * PI - .05, q), c = Math.cos(a), r = lerp(.56, .49, p) + d; return [Math.sin(a) * r, lerp(2.12, 2.5, p) - lerp(.1, .14, p) * c, -.01 + c * (r - .02)] }; k.one(() => { surf(k, (p, q) => at(p, q, .05), { m, ps: 2, qs: 22 }); surf(k, (p, q) => at(1, q, .05 - .09 * p), { m, ps: 1, qs: 22 }); surf(k, (p, q) => at(1 - p, q, -.04), { m, ps: 2, qs: 22 }); for (const q of [0, 1]) surf(k, (p, r) => at(p, q, .05 - .09 * r), { m, ps: 2, qs: 1, turn: q === 1 }) })
+      front(k, S, 2.12, 0); for (const y of [2.02, 1.56, 1.1, .64, .2]) { button(k, S, y, -.03, { m: stud, r: 1.05, d: .03 }); lay(k, S, y, -.11, () => k.box(3.2, .9, .35, { m, b: .1 }), { off: .7 }) } seamBack(k, S, 2.05, 0); over?.(k, S); return S
+    },
+    pelvis(k) {
+      const S = quilt(k, skirt(long, .1, fat), 17, .052, { id: 65, fade: L, seg: shape === plain ? 1 : 2.2, shape }); front(k, S, -.12, -long + .03); seamBack(k, S, -.1, -long + .03)
+      for (const e of pockets ? [1, -1] : []) { const [v0, v1] = pockets[e > 0 ? 0 : 1], a = S.to(-.3), b = S.to(-long + .1), v = t => e * lerp(v0, v1, t); cover(k, S, { u: [q => lerp(a, b, .16 * (e > 0 ? q : 1 - q)), b], v: e > 0 ? [v0, v1] : [-v1, -v0], h: .05, m, b: .02, na: 5, nb: 9, sink: .05, worn: false }); pen(k, S, [[-.38, v(.05)], [-.44, v(.5)], [-.49, v(.95)]], .014, { even: true, d: .06 }) } return S
+    },
+  }
+  // the half that lies on top, its edge at his right
+  function front(k, S, y1, y0) { if (shape !== plain && y1 < 0) return; flat(k, S, [[y1, -.17], [y1, .1], [y0, .1], [y0, -.17]], { m, h: .02 }); pen(k, S, [[y1, -.172], [(y1 + y0) / 2, -.172], [y0, -.172]], .026, { even: true, d: .02 }) }
+  function seamBack(k, S, y1, y0) { pen(k, S, [[y1, PI], [(y1 + y0) / 2, PI], [y0, PI]], .024, { even: true, d: -.03 }) }
+}
+
 // ================================================================ the steel breastplate
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), soft = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
 const rows = (R, y) => { let i = 0; while (i < R.length - 2 && y < R[i + 1][0]) i++; const a = R[i], b = R[i + 1], t = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return a.map((x, j) => lerp(x, b[j], t * t * (3 - 2 * t) * .4 + t * .6)) }
 /**
- * The steel breastplate SN-42, in chest(k, S) of a man with telogreika() or another thick coat: a plate from the neck to the belt, on his left with a lug that hooks over the shoulder, on his right cut away for the butt; under it a shorter round plate for the belly, hung on two straps, the joint covered by a band of canvas; a thick roll of canvas in the cut for the neck; canvas straps across the open back with a steel hook at his right side.
+ * The steel breastplate SN-42, in chest(k, S) of a man with quiltedJacket() or another thick coat: a plate from the neck to the belt, on his left with a lug that hooks over the shoulder, on his right cut away for the butt; under it a shorter round plate for the belly, hung on two straps, the joint covered by a band of canvas; a thick roll of canvas in the cut for the neck; canvas straps across the open back with a steel hook at his right side.
  * m: the painted steel, web: the canvas, bow: how far the man bends forward (bones.bow), so that the lower plate hangs free of his coat.
  */
 export function plateSN42(k, S, { m = 'rubber', web = 'panel', steel = 'metal', bow = .12, id = 95 } = {}) {
@@ -65,8 +124,8 @@ models['su-inf-shock-trooper-sn42'] = {
   paint: { main: '#7f7a57', panel: '#a59468', trim: '#978a5f', frame: '#5f3b27', metal: '#34322e', rubber: '#565a3b', glow: '#7d1229', accent: '#d3a07c', ink: '#15120f', glass: '#efece2' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.5, .8, 1.0], rot: [-1.36, .12, .0], right: [-.6, -1, -.7], free: true }, bones: { hip: [.54, 5.12], waist: 6.02, foot: [.72, 1.3, -1.1], bow: .12, chest: .12 }, look: .1,
-    gun: guns.ppsh41, left: { at: [1.5, -.5, .95], rot: [.5, 0, -.1], draw: k => k.at(0, 0, 0, () => grenades.rgd33(k), [0, 0, 0], .0567), grip: { at: [0, -.33, 0], bar: [0, 1, 0], back: [1, 0, .1], pole: [.6, -.6, -1], thick: 1.6 }, swing: .03 },
-    coat: sleeveless(telogreika(), tunic43({ m: 'trim' })), legs: sharovary({ m: 'trim' }),
+    gun: ppsh([[3.2, -18, -27], [4.8, -13.6, -27], [5.6, -10, -12], [5.4, -6.6, 6], [5.2, -3.4, 17.6]], { slot: 'panel' }), left: { at: [1.5, -.5, .95], rot: [.5, 0, -.1], draw: k => cm(k, () => rgd33(k)), grip: { at: [0, -.33, 0], bar: [0, 1, 0], back: [1, 0, .1], pole: [.6, -.6, -1], thick: 1.6 }, swing: .03 },
+    coat: sleeveless(quiltedJacket({ pockets: [[.86, 1.56], [.9, 1.6]] }), tunic43({ m: 'trim' })), legs: sharovary({ m: 'trim' }),
     head(k) { face(k, { who: 'c', beard: .7 }); ssh40(k, { web: 'panel' }) },
     belt(k, S) { belt(k, S); drumPouch(k, S, { at: .31 }); grenadeBag(k, S, { at: -.34 }) },
     chest: (k, S) => plateSN42(k, S),

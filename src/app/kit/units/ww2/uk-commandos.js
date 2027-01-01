@@ -60,10 +60,10 @@ models['uk-inf-commando-sten'] = {
   paint: { main: '#a08a58', panel: '#5a6040', trim: '#99946b', frame: '#69593c', metal: '#38393b', rubber: '#31473a', glow: '#ffffff', accent: '#cf9b77', ink: '#15120f', glass: '#b0904a' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.05, .45, 1.17], rot: [-.14, .18, .02], right: [-.46, -.49, -.74], left: [.74, -.66, .06], palm: [-.82, -.56, .11], palm2: [-.18, -.97, .15] }, bones: { waist: 5.86, hip: [.54, 4.98], foot: [.8, 1.05, -.95], bow: .2 }, look: -.3,
-    gun: { ...stenSilenced, grip: { ...stenSilenced.grip, bar: [-.45, .76, .47], fixed: true }, grip2: { ...stenSilenced.grip2, bar: [.53, .03, .85], fixed: true } }, coat: D.denison({ back: false }), legs: D.serge({ m: 'frame', stud: 'metal', more(k, s, S) { if (s < 0) hang(k, S, -1.3, 1.4, () => D.dagger(k), { off: .4 }) } }),
+    gun: { ...stenSilenced, grip: { ...stenSilenced.grip, bar: [-.45, .76, .47], fixed: true }, grip2: { ...stenSilenced.grip2, bar: [.53, .03, .85], fixed: true } }, coat: D.denison({ back: false, tail: 'front', pocket: .046 }), legs: D.serge({ m: 'frame', stud: 'metal', more(k, s, S) { if (s < 0) hang(k, S, -1.3, 1.4, () => D.dagger(k), { off: .4 }) } }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'b', beard: .55, tired: .75, look: -.3 }); D.beret(k) }, [-.14, 0, .03]),
     belt(k, S) { D.belt37(k, S, { d: .9 }); D.ropeWaist(k, S, { m: 'main', wood: 'frame' }) },
-    chest(k, S) { D.veil(k, S, { m2: 'frame' }); D.straps37(k, S, { x: .6, pack: false }); D.bergenStraps(k, S); k.mirror(() => hang(k, S, .74, .66, () => D.pouch37(k), { off: .7 })) },
+    chest(k, S) { D.veil(k, S, { m2: 'frame' }); D.straps37(k, S, { x: .6, pack: false, d: 1.75 }); D.bergenStraps(k, S, { d: 2.4 }); k.mirror(() => hang(k, S, .74, .66, () => D.pouch37(k), { off: 1.25 })) },
     back: (k, S) => hang(k, S, 2.05, PI, () => D.bergen(k), { off: 1 }),
     more: D.stance({ left: [.56, .98, .08], right: [.7, -.9, .5], lean: .04 }),
   }),

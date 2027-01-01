@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { cross, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
 import { Matrix4, Vector3 } from 'three'
-import { BELT, CM, around, cm, face, hang, lay, ribbon, strap } from './people.js'
+import { BELT, CM, around, cm, dyed, face, hang, lay, ribbon, strap, surf } from './people.js'
 import { openCase, spare } from './de-grw-34.js'
 import { clothBelt, foldedBelt, waterCan } from './us-mg-browning.js'
 import { belt37, bergen, blouse, bottle37, braceEnds, mk2, serge, sewn, title } from './uk-dress.js'
@@ -98,18 +98,24 @@ export const fiftiethSign = (k, S, s, { red = 'rubber', ground = 'ink', y = -.44
 export const leatherBelt = (k, S, { m = 'frame', metal = 'glass', at = [.07, .12, .17, -.09, -.15] } = {}) => { const y = BELT; strap(k, S, [[y, 0], [y, PI], [y, 2 * PI]], 4.6, { m, h: .5, d: .5, seg: 12 }); lay(k, S, y, 0, () => { k.box(5.4, 5.2, .5, { m: metal, b: .1 }); k.at(0, 0, .3, () => k.box(3.4, 3.4, .4, { m, b: 0 })); k.at(-.6, 0, .55, () => k.box(.5, 3.6, .3, { m: metal, b: 0 })) }, { off: 1.2 }); for (const [i, a] of at.entries()) lay(k, S, y, around(S, y, a), () => k.lathe(i % 2 ? [[1.5, 0], [1.3, .35], [.6, .3], [0, .6]] : [[1.2, 0], [1.2, .3], [0, .5]], { axis: 'z', n: i % 2 ? 6 : 9, m: metal }), { off: 1.05 }) }
 /** The waistband of the blouse, for a man without a belt: a broad band of the same serge with a small buckle at the right in front. */
 export const waistband = (k, S, { m = 'main', metal = 'metal' } = {}) => { const y = BELT - .02, v = around(S, y, -.09); strap(k, S, [[y, 0], [y, PI], [y, 2 * PI]], 5.8, { m, h: .5, d: .7, seg: 12 }); lay(k, S, y, v, () => { k.box(3.4, 2.9, .4, { m: metal, b: 0 }); k.at(0, 0, .2, () => k.box(2.2, 1.6, .3, { m, b: 0 })) }, { off: 1.4 }) }
+/** Letters in white thread: the light tone of trim, which stands still (glow blinks). */
+const pale = (k, fn) => dyed(k, { glow: ['trim', true] }, fn)
 /** What a man of a machine gun battalion wears at his gun in summer: battledress with the title of the regiment and the sign of the division on both sleeves, the bare flat helmet, anklets and boots, no webbing but a belt. Give it to posed() with a posture. who, beard, hair, eyes: his face. belt: 'web', 'leather' or null. bottle: the bottle at the right hip. text: the title. tip: how far the helmet sits back. held(k): what he holds before his eyes, in centimetres of the head. */
 export const machineGunner = ({ who = 'a', beard = .4, tired = .7, hair = 'frame', eyes = 0, belt = 'web', bottle = false, text = 'CHESHIRE', tip = .06, held, ...posture }) => ({
-  coat: blouse({ neck: 'open', badges(k, S, s) { title(k, S, s, { text, letters: 'glow', w: 8.6 }); fiftiethSign(k, S, s) } }), legsOf: serge({ metal: 'metal' }),
+  coat: blouse({ neck: 'open', badges(k, S, s) { pale(k, () => title(k, S, s, { text, letters: 'glow', w: 8.6 })); fiftiethSign(k, S, s) } }), legsOf: serge({ metal: 'metal' }),
   head(k) { if (k.neck) k.neck = { ...k.neck, at: add(k.neck.at, k.neck.front, .14) }; face(k, { who, hair, beard, tired, look: eyes, id: 70 }); mk2(k, { tilt: tip }); held?.(k) },
   belt(k, S) { if (belt === 'leather') leatherBelt(k, S); if (belt === 'web') { belt37(k, S); braceEnds(k, S) } if (!belt) waistband(k, S); if (bottle) hang(k, S, BELT - .04, around(S, BELT, -.3), () => bottle37(k, { m: 'main' }), { off: 1.2 }) }, ...posture,
 })
-/** The rangefinder of the machine gunners, with a base of 80 cm and about a metre long, in centimetres: a green tube along X around its middle, thicker at both ends behind rings of rubber, a small window near each end that looks to +Z, two eyepieces behind (-Z), a leather cover thrown over the front, two folded handles below, a web strap that hangs down. m: paint, black, leather, web, lens: their slots. */
+/** The rangefinder of the machine gunners, with a base of 80 cm and about a metre long, in centimetres: a green tube along X around its middle, thicker at both ends behind rings of rubber, a small window near each end that looks to +Z, two eyepieces behind (-Z), a hood of leather that is thrown over from the eyepieces to the front, two folded handles below, a web strap that hangs down. m: paint, black, leather, web, lens: their slots. */
 export const rangefinder = (k, { m = 'panel', black = 'metal', leather = 'frame', web = 'trim', lens = 'ink' } = {}) => {
   k.lathe([[0, -48.6], [4.1, -48.6], [4.1, -40.4], [3.1, -39.6], [3.1, -20], [3.45, -19.8], [3.45, -17.6], [3.1, -17.4], [3.1, 17.4], [3.45, 17.6], [3.45, 19.8], [3.1, 20], [3.1, 39.6], [4.1, 40.4], [4.1, 48.6], [0, 48.6]], { axis: 'x', n: 16, m })
   k.mirror(() => { k.lathe([[4.1, 46.4], [5.2, 46.6], [5.6, 48], [5.2, 49.6], [3.6, 50], [3.4, 49], [0, 49]], { axis: 'x', n: 16, m: black, soft: true }); k.at(43.2, 0, 3.7, () => { k.box(4.4, 3.6, 1.2, { m, b: .2 }); k.at(0, 0, .65, () => k.lathe([[1.3, 0], [0, .1]], { axis: 'z', n: 10, m: lens })) }); k.at(12, -4.1, -.4, () => k.lathe([[0, -4.6], [1.0, -4.4], [1.15, 0], [1.0, 4.4], [0, 4.6]], { axis: 'x', n: 8, m: black })); k.at(16.4, -3.4, -.4, () => k.box(1.6, 2.2, 2.2, { m: black, b: .2 }))
     k.at(3.3, 0, 0, () => k.lathe([[0, -6.8], [1.3, -6.8], [1.7, -6.6], [1.7, -5], [1.2, -4.6], [1.2, -2]].map(([r, z]) => [r, z]), { axis: 'z', n: 10, m: black })) })
-  k.box(13, 7.2, 6.6, { m, b: .5 }); ribbon(k, [[[0, 3.9, -2.4], [0, 1, 0]], [[0, 4.2, 1.6], [0, 1, .2]], [[0, 3.2, 3.9], [0, .4, 1]], [[0, -1, 4.1], [0, 0, 1]], [[0, -4.6, 4.5], [0, -.1, 1]]], 13.6, .4, { m: leather, under: true })
+  k.lathe([[3.1, -7], [3.7, -6.8], [3.7, 6.8], [3.1, 7]], { axis: 'x', n: 16, m }); k.at(0, 0, -2.3, () => k.box(11, 6, 3.4, { m, b: .6 }))
+  // the hood: stiff leather bent around the tube, broad above, its sides curve in to two tabs with studs
+  const hood = (p, q, d = 0) => { const s = q * 2 - 1, a = 2.05 - p * 2.75, tab = Math.max(0, p - .8) / .2, w = 7.5 - 2.4 * Math.sin(Math.min(1, p / .8) * PI / 2) ** .8, e = a + tab * .42 * (1 - Math.min(1, Math.abs(Math.abs(s) - .78) / .22)) * -1, R = 4.0 + .25 * Math.max(0, 1 - p * 4) + d; return [s * w, Math.sin(e) * R, Math.cos(e) * R] }
+  k.piece = 129; surf(k, (p, q) => hood(p, q, .3), { m: leather, ps: [0, .12, .25, .4, .55, .7, .8, .9, 1], qs: 18, id: 130 }); surf(k, (p, q) => hood(p, q), { m: leather, ps: 6, qs: 8, id: 130, turn: true }); for (const q of [0, 1]) surf(k, (p, r) => hood(p, q, .3 * r), { m: leather, ps: 8, qs: 1, id: 130, turn: q === 1 }); for (const p of [0, 1]) surf(k, (r, q) => hood(p, q, .3 * r), { m: leather, ps: 1, qs: 18, id: 130, turn: p === 1 })
+  for (const s of [1, -1]) { const a = hood(.97, .5 + s * .39, .3); k.at(...a, () => k.lathe([[.7, 0], [.5, .35], [0, .45]], { axis: 'z', n: 8, m: black }), [.9, 0, 0]) }
   const L = Array.from({ length: 15 }, (_, i) => { const t = i / 14, x = -33 + 66 * t, q = Math.sin(t * PI); return [[x * (1 - .12 * q), -3.2 - 15 * q ** .75, 1.2 * q], [(t - .5) * 1.6 * -(1 - q), .4, 1]] }); ribbon(k, L, 3.6, .3, { m: web, under: true }); for (const s of [1, -1]) k.at(s * 33, 0, 0, () => k.lathe([[3.15, -1.3], [3.4, -1.2], [3.4, 1.2], [3.15, 1.3]], { axis: 'x', n: 12, m: leather }))
 }
 

@@ -3,7 +3,7 @@ import { rect } from '../../shape.js'
 import { cross, fin, lerp, sub, unit } from '../../forms.js'
 import { M, beam, bent, box, brick, panel, pipe, put } from './rolling.js'
 import { openCase, spare } from './de-grw-34.js'
-import { dyed } from './people.js'
+import { dyed, lay } from './people.js'
 import { posed } from './us-mortar.js'
 import { capeRoll, drumPouch, spade, ssh40, tunic43 } from './su-dress.js'
 import { inRed, ivan } from './su-maxim.js'
@@ -23,17 +23,17 @@ export function dshk(k, { m = 'metal', wood = 'frame', bare = 'trim', brake = 'b
   const turn = (P, n = 12, o = {}) => k.lathe(P, { axis: 'z', m, n, ...o })
   // the barrel: rings, a smooth collar, a few rings more, a sleeve that carries the sight, the slimmer end
   const R = (a, b, n, r = .0305) => { const p = (b - a) / n, L = []; for (let i = 0; i < n; i++) { const z = a + i * p; L.push([.0225, z], [r - i * .00006, z + p * .2], [r - i * .00006, z + p * .72]) } return L }
-  k.one(() => { turn([[.0225, .118], ...R(.12, .61, 25), [.0225, .61]], 8); turn([...R(.644, .706, 4, .0285), [.0225, .706]], 8) })
-  turn([[.0225, .606], [.029, .609], [.0305, .612], [.0305, .64], [.029, .643], [.0225, .646]], 14, { hi: [1] }); turn([[.024, .702], [.0275, .706], [.029, .71], [.0285, .8], [.0275, .856], [.0195, .862], [.0185, 1.012]], 14, { hi: [1] })
+  k.one(() => { turn([[.0225, .118], ...R(.12, .61, 25), [.0225, .61]], 7); turn([...R(.644, .706, 4, .0285), [.0225, .706]], 7) })
+  turn([[.0225, .606], [.029, .609], [.0305, .612], [.0305, .64], [.029, .643], [.0225, .646]], 10, { hi: [1] }); turn([[.024, .702], [.0275, .706], [.029, .71], [.0285, .8], [.0275, .856], [.0195, .862], [.0185, 1.012]], 10, { hi: [1] })
   // the collar and the lug below it hold the gas tube; its regulator ends in a toothed knob
-  k.at(0, -.056, 0, () => { turn([[.0145, .1], [.0145, .612], [.0185, .616], [.0185, .636], [.013, .64], [.013, .662], [.0185, .666], [.0185, .75], [.0155, .754], [.0155, .772]], 10); k.one(() => { turn([[.0145, .772], [.0165, .775], [.0165, .794], [.009, .798], [0, .798]], 10); ring(6, a => k.at(Math.sin(a) * .0165, Math.cos(a) * .0165, .785, () => brick(k, .006, .006, .02, { m }), [0, 0, -a])) }) })
+  k.at(0, -.056, 0, () => { turn([[.0145, .1], [.0145, .612], [.0185, .616], [.0185, .636], [.013, .64], [.013, .662], [.0185, .666], [.0185, .75], [.0155, .754], [.0155, .772]], 8); k.one(() => { turn([[.0145, .772], [.0165, .775], [.0165, .794], [.009, .798], [0, .798]], 8); ring(6, a => k.at(Math.sin(a) * .0165, Math.cos(a) * .0165, .785, () => brick(k, .006, .006, .02, { m }), [0, 0, -a])) }) })
   k.at(0, -.03, .626, () => box(k, .024, .036, .03, { m })); k.at(0, -.03, .735, () => box(k, .02, .036, .034, { m }))
   // the tall front sight on its saddle, with two ears
   k.at(0, .024, .81, () => { k.loft([{ y: 0, p: rect(.03, .075) }, { y: .012, p: rect(.022, .06) }, { y: .03, p: rect(.014, .026) }, { y: .066, p: rect(.013, .02) }], { m }); k.at(0, .078, -.002, () => { box(k, .024, .028, .022, { m }); for (const s of [1, -1]) k.at(s * .0125, .024, 0, () => k.loft([{ y: -.012, p: rect(.005, .024) }, { y: .01, p: rect(.005, .022) }, { y: .02, p: rect(.005, .012) }], { m }), [0, 0, -s * .1]); k.at(0, .02, 0, () => brick(k, .0035, .024, .004, { m })) }) }, [-.12, 0, 0])
   if (brake === 'bulb') {
-    turn([[.0185, .965], [.024, .967], [.024, .974], [.055, .976], [.056, .978], [.055, .98], [.022, .982], [.022, 1.006], [.0185, 1.01]], 18, { hi: [4] })
+    turn([[.0185, .965], [.024, .967], [.024, .974], [.055, .976], [.056, .978], [.055, .98], [.022, .982], [.022, 1.006], [.0185, 1.01]], 15, { hi: [4] })
     k.one(() => ring(4, a => beam(k, [Math.sin(a) * .0165, Math.cos(a) * .0165, 1.0], [Math.sin(a) * .033, Math.cos(a) * .033, 1.074], .016, .005, { m, up: [Math.sin(a), Math.cos(a), 0], b: 0 }), PI / 4)); turn([[.0125, 1.012], [0, 1.014]], 10, { m: 'ink' })
-    turn([[.02, 1.062], [.036, 1.058], [.042, 1.068], [.0445, 1.084], [.0415, 1.102], [.032, 1.115], [.018, 1.121], [.013, 1.12]], 15, { soft: true }); turn([[.013, 1.1202], [0, 1.119]], 12, { m: 'ink' }); turn([[0, 1.066], [.036, 1.062]].reverse(), 14, { m })
+    turn([[.02, 1.062], [.036, 1.058], [.042, 1.068], [.0445, 1.084], [.0415, 1.102], [.032, 1.115], [.018, 1.121], [.013, 1.12]], 12, { soft: true }); turn([[.013, 1.1202], [0, 1.119]], 12, { m: 'ink' }); turn([[0, 1.066], [.036, 1.062]].reverse(), 12, { m })
   } else { turn([[.0185, 1.0], [.027, 1.006], [.027, 1.03], [.02, 1.034], [.02, 1.066], [.03, 1.07], [.031, 1.082], [.02, 1.088], [.02, 1.098], [.0125, 1.1]], 14); k.one(() => ring(6, a => k.at(Math.sin(a) * .028, Math.cos(a) * .028, 1.05, () => brick(k, .008, .006, .05, { m }), [0, 0, -a]))); turn([[.0125, 1.1002], [0, 1.098]], 10, { m: 'ink' }) }
   // the receiver: a long slab, higher in front where the barrel is wedged in, a round neck before it
   turn([[.03, .055], [.034, .068], [.031, .112], [.031, .122], [.0225, .124]], 16, { hi: [2] }); k.at(0, -.022, -.19, () => box(k, .078, .094, .5, { m, b: .009 })); k.at(0, .034, .012, () => box(k, .07, .034, .12, { m, b: .009 })); panel(k, [[-.035, .05, .07], [.035, .05, .07], [.028, .02, .1], [-.028, .02, .1]], { out: [0, 1, 1], th: .01, m })
@@ -63,19 +63,19 @@ export function dshk(k, { m = 'metal', wood = 'frame', bare = 'trim', brake = 'b
 }
 /** One of its cast wheels, the outer face at +X: a flat disc with nine bolts in the middle, eight spokes that spread at both ends, a flat ring with a broad worn tyre. */
 export function dshkWheel(k, { r = .205, w = .05, m = 'rubber', tyre = 'metal' } = {}) {
-  const a = r - .004, i = r - .034; k.lathe([[i, -w / 2 + .005], [a, -w / 2 + .002], [a, w / 2 - .002], [i, w / 2 - .005], [i, -w / 2 + .005]], { axis: 'x', m, n: 24 }); k.lathe([[a, -w / 2], [r, -w / 2 + .001], [r, w / 2 - .001], [a, w / 2]], { axis: 'x', m: tyre, n: 24 })
-  k.one(() => ring(8, t => k.at(0, 0, 0, () => k.loft([{ y: .058, p: rect(.03, .05) }, { y: .083, p: rect(.026, .034) }, { y: .11, p: rect(.022, .022) }, { y: .148, p: rect(.023, .026) }, { y: i + .002, p: rect(.03, .056) }], { m, top: false, low: false }), [t, 0, 0]))); k.one(() => ring(16, t => k.at(w / 2 - .0045, Math.cos(t) * (r - .018), Math.sin(t) * (r - .018), () => k.lathe([[.0052, 0], [0, .0025]], { axis: 'x', m, n: 5 })), PI / 16))
-  k.lathe([[.0, -.07], [.034, -.07], [.036, -.066], [.036, -.024], [.078, -.018], [.078, .016], [.076, .019], [0, .019]], { axis: 'x', m, n: 16, hi: [5] }); k.one(() => ring(9, t => k.at(.019, Math.cos(t) * .058, Math.sin(t) * .058, () => k.lathe([[.0075, 0], [.006, .005], [0, .005]], { axis: 'x', m, n: 5 }))))
+  const a = r - .004, i = r - .034; k.lathe([[i, -w / 2 + .005], [a, -w / 2 + .002], [a, w / 2 - .002], [i, w / 2 - .005], [i, -w / 2 + .005]], { axis: 'x', m, n: 21 }); k.lathe([[a, -w / 2], [r, -w / 2 + .001], [r, w / 2 - .001], [a, w / 2]], { axis: 'x', m: tyre, n: 21 })
+  k.one(() => ring(8, t => k.at(0, 0, 0, () => k.loft([{ y: .058, p: rect(.03, .05) }, { y: .083, p: rect(.026, .034) }, { y: .11, p: rect(.022, .022) }, { y: .148, p: rect(.023, .026) }, { y: i + .002, p: rect(.03, .056) }], { m, top: false, low: false }), [t, 0, 0]))); k.one(() => ring(16, t => k.at(w / 2 - .0045, Math.cos(t) * (r - .018), Math.sin(t) * (r - .018), () => k.lathe([[.0052, 0], [0, .0025]], { axis: 'x', m, n: 4 })), PI / 16))
+  k.lathe([[.0, -.07], [.034, -.07], [.036, -.066], [.036, -.024], [.078, -.018], [.078, .016], [.076, .019], [0, .019]], { axis: 'x', m, n: 13, hi: [5] }); k.one(() => ring(9, t => k.at(.019, Math.cos(t) * .058, Math.sin(t) * .058, () => k.lathe([[.0075, 0], [.006, .005], [0, .005]], { axis: 'x', m, n: 5 }))))
 }
 /** The low mount on its wheels: a thick axle in a half round clamp, the turntable behind it, two cheeks that carry the pivot of the gun, three legs of tube folded together as a trail with the seat, two loops to lift it and a spade; the shield. m: its paint, steel: bare and black parts. */
 export function dshkMount(k, { m = 'rubber', steel = 'metal', shield = true } = {}) {
   const A = [.205, .275], E = PIVOT
   k.at(0, A[0], A[1], () => {
-    for (const s of [1, -1]) k.at(s * .35, 0, 0, () => dshkWheel(k, { m, tyre: steel }), [0, s > 0 ? 0 : PI, 0]); k.lathe([[.026, -.285], [.026, -.23], [.021, -.222], [.021, .222], [.026, .23], [.026, .285]], { axis: 'x', m, n: 12 }); k.lathe([[.021, -.105], [.031, -.104], [.033, -.1], [.033, .1], [.031, .104], [.021, .105]], { axis: 'x', m, n: 16 })
+    for (const s of [1, -1]) k.at(s * .35, 0, 0, () => dshkWheel(k, { m, tyre: steel }), [0, s > 0 ? 0 : PI, 0]); k.lathe([[.026, -.285], [.026, -.23], [.021, -.222], [.021, .222], [.026, .23], [.026, .285]], { axis: 'x', m, n: 8 }); k.lathe([[.021, -.105], [.031, -.104], [.033, -.1], [.033, .1], [.031, .104], [.021, .105]], { axis: 'x', m, n: 10 })
     k.at(-.012, .0, .03, () => { box(k, .036, .036, .022, { m, b: .003 }); k.at(0, -.004, .012, () => k.lathe([[0, 0], [.0105, 0], [.0105, .012], [.007, .014], [.007, .022], [0, .022]], { axis: 'z', m, n: 7 })); beam(k, [.004, .01, .014], [-.002, .085, .026], .012, .008, { m: steel, up: [0, 0, 1] }) })
   })
   // the foot and the turntable, black and worn where it turns
-  k.at(0, 0, .085, () => { k.loft([{ y: .18, p: rect(.12, .15, .03) }, { y: .232, p: rect(.17, .2, .06) }], { m }); k.lathe([[.1, .232], [.108, .235], [.108, .25], [.1, .254], [.092, .256], [.092, .272], [.086, .276], [0, .276]], { m: steel, n: 24, hi: [2] }); k.at(0, .225, .13, () => box(k, .13, .05, .12, { m, b: .008 })) })
+  k.at(0, 0, .085, () => { k.loft([{ y: .18, p: rect(.12, .15, .03) }, { y: .232, p: rect(.17, .2, .06) }], { m }); k.lathe([[.1, .232], [.108, .235], [.108, .25], [.1, .254], [.092, .256], [.092, .272], [.086, .276], [0, .276]], { m: steel, n: 18, hi: [2] }); k.at(0, .225, .13, () => box(k, .13, .05, .12, { m, b: .008 })) })
   for (const s of [1, -1]) k.at(s * .058, 0, 0, () => { fin(k, [[E[2] - .036, E[1] - .006], [E[2] - .024, E[1] + .026], [E[2] + .012, E[1] + .034], [E[2] + .04, E[1] + .016], [.165, .31], [.17, .274], [.0, .274], [.01, .315]], .016, { m: steel, b: .003 }); put(k, [s * .008, E[1], E[2]], [s, 0, 0], () => { k.lathe([[.032, -.012], [.032, .004], [.028, .007], [.017, .007], [.016, .016], [0, .016]], { m: steel, n: 14, hi: [2] }) }) })
   k.at(0, .33, .06, () => fin(k, [[-.055, -.055], [.09, -.055], [.05, -.01], [-.03, .045], [-.055, .04]], .1, { m: steel, b: .003 })); pipe(k, [[-.07, E[1] - .02, -.045], [-.07, .3, -.05], [-.07, .285, -.075]], .008, steel, 6)
   // the legs: two at the sides, the thicker one with its sleeve in the middle, all the way back to the tail
@@ -116,6 +116,9 @@ export function dshkBox(k, { m = 'rubber', steel = 'metal', open = null } = {}) 
   k.one(() => { for (const s of [1, -1]) { k.at(s * (w / 2 + .003), h * .55, 0, () => beam(k, [s * .012, 0, -.045], [s * .012, 0, .045], .008, .008, { m: steel, b: 0 })); for (const y of [.05, .13]) k.at(0, y, s * (l / 2), () => brick(k, w * .86, .012, .006, { m })) } }); if (open === null) for (const s of [1, -1]) k.at(s * w * .3, h * .86, l / 2 + .006, () => brick(k, .03, .05, .01, { m: steel }))
 }
 
+/** The three narrow bars of a sergeant across both field boards of tunic43(), for its option over. */
+const sergeant = (k, S) => k.mirror(() => { for (const y of [2.09, 2.145, 2.2]) lay(k, S, y, 1.53, () => k.box(4.8, .7, .3, { m: 'glow', b: 0 }), { off: 1.45 }) })
+
 // The DShK of 1938 with an anti-aircraft machine-gun company on the Narva front in August 1944, laid at the ground: a long barrel with rings close together, a thin disc and a hollow bulb at its end, a round cover over the feed drum, a low mount on two cast wheels with one high rounded shield, three tubes together as a trail. The sergeant sits on the leaf seat with a hand on each grip and looks along the ladder sight; the loader kneels at the left and carries the heavy belt from its box.
 models['su-dshk-m1938'] = {
   family: 'su-dshk', real: true, paint: { main: '#978a5f', panel: '#6f6b48', trim: '#86142a', frame: '#6b3f26', metal: '#33332f', rubber: '#5a6137', glow: '#86142a', accent: '#d8a581', ink: '#15120f', glass: '#c4a04e', calm: true },
@@ -124,14 +127,14 @@ models['su-dshk-m1938'] = {
       spare(k); dyed(k, { trim: ['metal', true] }, () => { dshkMount(k); k.at(...at([0, 0, 0]), () => dshk(k), [-UP, 0, 0]); dshkBelt(k, [W.feed, add(W.feed, [.07, -.015, 0]), [.2, .49, -.19], [.29, .38, -.18], [.36, .27, -.175], [.4, .185, -.17]]) })
     }))
     rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
-      who: 'd', beard: .8, coat: tunic43({ white: 'trim', stripes: 3 }), on: [[drumPouch, { at: -.2 }]],
+      who: 'd', beard: .8, coat: tunic43({ white: 'trim', stud: 'panel', over: sergeant }), on: [[drumPouch, { at: -.38 }]],
       at: [0, .3, -1.01], tip: .25, lean: 1.05, look: 0, nod: .02,
       legs: [{ foot: [.4, -.4], way: [.45, 1], knee: [1, .9, .1] }, { foot: [-.4, -.36], way: [-.5, 1], knee: [-1, .9, .1] }],
-      arms: [1, -1].map(s => ({ at: [s * W.grip[0], W.grip[1], W.grip[2]], bar: W.way, elbow: [s, -.25, .15], r: 1.7 })),
+      arms: [1, -1].map(s => ({ at: [s * W.grip[0], W.grip[1], W.grip[2]], bar: W.way, elbow: [s * .5, -1, -.25], r: 1.7 })),
     }))))
     rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
-        who: 'a', beard: .3, hat: ssh40, coat: tunic43({ white: 'trim' }), on: [[spade, { at: .42 }]], extra(k, S) { capeRoll(k, S) },
+        who: 'a', beard: .3, hat: ssh40, coat: tunic43({ white: 'trim', stud: 'panel' }), on: [[spade, { at: .27 }]], extra(k, S) { capeRoll(k, S) },
         at: [.86, .37, -.32], turn: -1.35, tip: .2, lean: .7, look: -1.3, nod: .25, twist: 0,
         legs: [{ down: [-1, -.2], shin: [1, .1], dug: true }, { foot: [.5, .06], way: [-1, .2], knee: [-.6, 1, .4] }],
         arms: [{ at: [.375, .25, -.17], bar: [0, 0, 1], elbow: [.6, -1, -.4], r: 1.6 }, { at: [.21, .475, -.185], bar: [.2, 0, 1], elbow: [.6, -1, .4], r: 1.6 }],

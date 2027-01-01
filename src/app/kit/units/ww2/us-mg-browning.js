@@ -96,6 +96,9 @@ export function browning50HB(k, { m = 'metal', grip = 'frame', bare = m } = {}) 
   // the barrel, the jacket with its holes
   k.lathe([[.03, .268], [.03, .284], [.0245, .29], [.0245, .392], [.021, .4], [.0185, .955], [.0215, .96], [.0215, 1.008], [.0195, 1.012], [.009, 1.012]], { axis: 'z', m: bare, n: 14, hi: [6] }); k.lathe([[.009, 1.012], [0, 1.0]], { axis: 'z', m: 'ink', n: 10 })
   k.lathe([[.038, .0], [.042, .004], [.042, .026], [.036, .03], [.036, .25], [.039, .253], [.039, .27], [.03, .272]], { axis: 'z', m, n: 18, hi: [2, 6] }); k.one(() => { for (let j = 0; j < 8; j++) for (let i = 0; i < (j % 2 ? 3 : 4); i++) { const a = j / 8 * 2 * PI; put(k, [Math.sin(a) * .0362, Math.cos(a) * .0362, .062 + (i + (j % 2) / 2) * .047], [Math.sin(a), Math.cos(a), 0], () => k.lathe([[.0125, 0], [0, .0006]], { m: 'ink', n: 8 })) } })
+  // the handle to carry the barrel: a collar before the jacket, a bail of wire that hangs from it, its long grip along the gun
+  k.lathe([[.025, .29], [.0285, .292], [.0285, .352], [.025, .354]], { axis: 'z', m, n: 14, hi: [1] }); k.one(() => { for (let i = 0; i < 5; i++) for (const z of [.308, .336]) { const a = (i + (z > .32 ? .5 : 0)) / 5 * 2 * PI; put(k, [Math.sin(a) * .0288, Math.cos(a) * .0288, z], [Math.sin(a), Math.cos(a), 0], () => k.lathe([[.006, 0], [0, .0004]], { m: 'ink', n: 6 })) } })
+  for (const [z, s] of [[.297, -1], [.347, 1]]) pipe(k, [[-.012, -.024, z], [-.014, -.056, z], [-.017, -.07, z + s * .03], [-.019, -.088, z + s * .072], [-.022, -.118, z + s * .076], [-.022, -.12, z + s * .05]], .004, m, 5); k.at(-.022, -.12, 0, () => k.lathe([[0, .228], [.0085, .228], [.0102, .236], [.0102, .408], [.0085, .416], [0, .416]], { axis: 'z', m, n: 8 }))
   // the receiver, its cover, the feed in front
   k.at(0, -.012, -.284, () => box(k, .07, .138, .572, { m, b: .005 })); k.at(0, .064, -.21, () => box(k, .062, .022, .35, { m, b: .006 })); k.at(0, .061, -.46, () => box(k, .066, .012, .16, { m, b: .004 })); k.at(0, .078, -.375, () => { box(k, .026, .012, .03, { m, b: .003 }); k.at(0, .004, .024, () => box(k, .014, .008, .03, { m, b: .002 })) })
   k.at(.038, .026, -.075, () => { box(k, .016, .042, .115, { m, b: .003 }); k.at(.0085, .003, 0, () => brick(k, .002, .026, .1, { m: 'ink' })); k.at(.012, -.022, 0, () => box(k, .024, .006, .09, { m, b: .001 })) }); k.at(-.037, .026, -.075, () => { box(k, .01, .036, .11, { m, b: .003 }); k.at(-.0055, .002, 0, () => brick(k, .002, .022, .09, { m: 'ink' })); k.at(-.012, .026, -.01, () => brick(k, .014, .006, .07, { m })) })
@@ -133,13 +136,13 @@ export function linkBelt50(k, P, { brass = 'glass', tip = 'frame', link = 'metal
   const all = Array.from({ length: n + 1 }, (_, i) => at(i)); k.one(() => { for (const { p, z } of all) put(k, p, z, () => k.lathe([[0, -.07], [.0102, -.07], [.0098, .022], [.0068, .031], [.0066, .042]], { m: brass, n: 6 })) })
   k.one(() => { for (const { p, z } of all) put(k, p, z, () => k.lathe([[.0066, .04], [.0052, .056], [0, .069]], { m: tip, n: 6 })) }); k.one(() => { for (const { p, z, y } of all) { for (const q of [-.03, .004]) put(k, add(p, z, q), z, () => k.lathe([[.0112, -.008], [.0112, .008]], { m: link, n: 6 })); put(k, add(p, y, .0105), z, () => brick(k, .02, .05, .002, { m: link }), y) } })
 }
-/** The steel chest M2 for a belt of .50 rounds, about 30 x 16 x 19 cm, standing along X: ribs pressed into its long sides, a lid with a rim. open: the lid is off and the belt lies inside. */
+/** The steel chest M2 for a belt of .50 rounds, about 30 x 16 x 19 cm, standing along X: ribs pressed into its long sides, a lid with a rim that hinges on one long side (-Z) and is held by a wide latch on the other. open: the lid stands open and the belt lies inside. */
 export const caliber50Box = (k, { m = 'rubber', open = false } = {}) => {
   if (open) { openCase(k, .305, .18, .158, { m, inner: 'metal', lid: 1.95, lidH: .02, th: .006, inside: q => { for (const y of [.128]) q.at(0, y, 0, () => linkBelt50(q, [[-.13, 0, 0], [0, .003, 0], [.13, 0, 0]])) } }) } else k.at(0, .095, 0, () => { box(k, .3, .19, .155, { m, b: .006 }); k.at(0, .088, 0, () => box(k, .312, .024, .167, { m, b: .005 })) })
-  for (const s of [1, -1]) for (const y of [.045, .115]) k.at(0, y, s * .0805, () => box(k, .25, .045, .006, { m, b: .002 })); if (!open) { pipe(k, [[-.06, .198, 0], [-.055, .218, 0], [.055, .218, 0], [.06, .198, 0]], .006, 'metal', 5); k.at(.157, .15, 0, () => box(k, .008, .06, .04, { m: 'metal', b: .002 })) }
+  for (const s of [1, -1]) for (const y of [.045, .115]) k.at(0, y, s * .0805, () => box(k, .25, .045, .006, { m, b: .002 })); if (!open) { pipe(k, [[-.06, .198, 0], [-.055, .218, 0], [.055, .218, 0], [.06, .198, 0]], .006, 'metal', 5); k.at(0, .153, .0865, () => { box(k, .08, .062, .006, { m, b: .002 }); k.at(0, -.032, .006, () => box(k, .08, .008, .016, { m, b: .002 })); k.at(0, .012, .005, () => box(k, .05, .02, .005, { m: 'metal', b: .002 })) }); for (const x of [-.09, .09]) k.at(x, .181, -.085, () => k.lathe([[0, -.022], [.006, -.022], [.006, .022], [0, .022]], { axis: 'x', m: 'metal', n: 6 })) }
 }
 
-// The heavy Browning M2HB of the 120th Infantry, 30th Infantry Division, near Malmedy in the Ardennes, 22 December 1944: a gun as long as a man is tall, a long bare barrel, only a short jacket full of holes, a deep riveted box with two upright grips behind, all of it hardly a foot above the ground on the low tripod with one short and two long legs. Gunner and loader lie behind it: the gunner in the dark field jacket of 1943 with both hands on the grips, the loader at its left in the pale one of 1941, propped on his elbow, a hand under the belt of thick rounds that comes out of its steel chest.
+// The heavy Browning M2HB of the 120th Infantry, 30th Infantry Division, near Malmedy in the Ardennes, 22 December 1944: a gun as long as a man is tall, a long bare barrel, only a short jacket full of holes, a deep riveted box with two upright grips behind, all of it hardly a foot above the ground on the low tripod with one short and two long legs. Gunner and loader lie behind it: the gunner in the dark field jacket of 1943 with both hands on the grips, his toes turned out flat on the ground; below the barrel hangs the handle by which it is carried. The loader at its left in the pale one of 1941, propped on his elbow, a hand under the belt of thick rounds that comes out of its steel chest.
 models['us-mg-browning-m2hb'] = {
   family: 'us-mg-browning', real: true, paint: { ...YANK, main: '#97906a', rubber: '#565b3d', metal: '#45494a', panel: '#69543a', trim: '#a8976a', frame: '#5f3f2b' },
   build(rig) {
@@ -149,14 +152,14 @@ models['us-mg-browning-m2hb'] = {
     }))
     const H = [.04, .125, -1.36], A = [.66, .125, -1.02]
     rig.add('turret', tur, k => real(k, () => posed(k, yank({
-      who: 'd', coat: jacket43({ m: 'rubber', wrap: null, long: .95 }), legsOf: boots(), clips: null, bottle: null, at: H, turn: 0, tip: 1.42, lean: .84, look: 0, nod: .02,
-      legs: [{ at: [.36, .07, -2.12], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.3, .07, -2.14], knee: [-1, -.1, .1], toe: [-.65, -.12, -1], up: [0, -1, 0] }],
+      who: 'd', coat: jacket43({ m: 'rubber', wrap: null, long: .95 }), legsOf: boots(), clips: null, bottle: null, ease: 1.6, at: H, turn: 0, tip: 1.42, lean: .84, look: 0, nod: .02,
+      legs: [{ at: [.36, .058, -2.12], knee: [1, -.3, 0], toe: [.9, -.06, -.42], up: [.42, -.05, .9] }, { at: [-.3, .058, -2.14], knee: [-1, -.3, .1], toe: [-.86, -.06, -.5], up: [-.5, -.05, .86] }],
       arms: [{ at: [W.grips[0], W.grips[1], W.grips[2]], bar: [.17, 1, 0], elbow: [.9, -.42, .05], r: 1.7 }, { at: [-W.grips[0], W.grips[1], W.grips[2]], bar: [-.17, 1, 0], elbow: [-.9, -.42, .05], r: 1.7 }],
     }))))
     rig.add('body', tur, k => real(k, () => {
       posed(k, yank({
-        who: 'a', net: 'trim', coat: fieldJacket41(), at: A, turn: -.2, tip: 1.42, lean: .8, look: -.25, nod: .05,
-        legs: [{ at: [1.12, .07, -1.68], knee: [1, -.1, 0], toe: [.8, -.12, -1], up: [0, -1, 0] }, { at: [.72, .07, -1.82], knee: [-1, -.1, .1], toe: [-.5, -.12, -1], up: [0, -1, 0] }],
+        who: 'a', net: 'trim', coat: fieldJacket41(), ease: 1.6, at: A, turn: -.2, tip: 1.42, lean: .8, look: -.25, nod: .05,
+        legs: [{ at: [1.12, .058, -1.68], knee: [1, -.3, .2], toe: [.98, -.06, -.2], up: [.2, -.05, .98] }, { at: [.72, .058, -1.82], knee: [-1, -.3, .1], toe: [-.7, -.06, -.7], up: [-.7, -.05, .7] }],
         arms: [{ at: [.72, .06, -.36], bar: [-1, .1, .2], elbow: [.15, -.45, -.88], r: 1.5 }, { at: [.185, .352, -.142], bar: [1, -.12, .1], elbow: [.1, -1, .05], r: 1.7 }],
       })); k.at(...BOX, () => caliber50Box(k, { open: true })); k.at(.98, 0, .02, () => caliber50Box(k), [0, .5, 0])
     }))

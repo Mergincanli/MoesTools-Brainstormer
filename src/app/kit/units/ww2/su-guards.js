@@ -1,5 +1,5 @@
 // Guards riflemen of the Red Army, autumn and winter of 1942: one of an assault group with the SVT-40, one with the long anti-tank rifle of Simonov. Their clothes come from su-dress.js.
-import { face, soldier, STAND } from './people.js'
+import { dyed, face, soldier, STAND } from './people.js'
 import { fin } from '../../forms.js'
 import { form, hide } from '../../beasts.js'
 import { held, pale } from './de-dress.js'
@@ -22,7 +22,7 @@ export const ptrs41 = { len: 213, butt: [0, -4.6, -37], grip: { at: [0, -8.4, -6
   wood(k, [[-12, 3.4, -1.6, 1.5, 3], [-10.6, 3.9, -2.2, 2.1, 3], [6, 4.3, -3.2, 2.5, 3.2], [30, 4.4, -4.4, 2.6, 3.2], [45.4, 4.6, -4.2, 2.7, 3]], { m: 'metal' }); k.at(0, .9, 0, () => turned(k, [[2.4, 43.6], [3.5, 44], [3.5, 49.4], [2.6, 50], [0, 50]], 'metal', { n: 12 })); pale(k, () => part(k, 0, 4.3, 18, 3.2, .9, 21, 'metal', undefined, .4)); part(k, -2.9, 2.2, 22, 3.6, 1.2, 1.2); k.at(-5, 2.2, 22, () => k.lathe([[0, -1.1], [.9, -.9], [.9, .9], [0, 1.1]], { axis: 'x', n: 8, m: 'metal' }))
   slab(k, [[12.4, -2.6], [38, -3.6], [37.4, -6.6], [31, -9.6], [18, -11.2], [13.4, -9.4]], 4.6, 'metal', { b: .5 }); for (const s of [1, -1]) part(k, s * 2.35, -7, 25, .3, .7, 18); part(k, 0, 5.2, 34.4, 2.4, 1.6, 7.4); part(k, 0, 6.4, 33, 3, 1.2, 1.8); k.tube([[0, -3, -4], [0, -6.6, -3.4], [0, -7.4, 0], [0, -6.8, 4.4], [0, -3.4, 5.4]], .5, { m: 'metal', n: 5, step: 3 }); part(k, 0, -4.8, .6, .7, 3, .9, 'metal', [.25, 0, 0])
   // the stock: a wooden arm with the grip, the butt under its pad of cloth
-  wood(k, [[-37.4, 1.6, -10.2, 2.4, 3], [-35, 2.2, -10.6, 2.7, 3], [-26, 2.0, -8.4, 2.6, 3], [-20, 1.8, -4.4, 2.2, 2.8], [-9.4, 2.4, -2.6, 2.1, 2.8]], { m: w }); wood(k, [[-38.4, 2.2, -10.8, 2.6, 3], [-37.8, 2.7, -11.2, 3.1, 3], [-31, 2.7, -10.6, 3.2, 3], [-30.6, 2.2, -10.2, 2.8, 3]], { m: pad }); for (const z of [-32.2, -36]) part(k, 0, -4, z, 6.7, 14.0, .5, 'ink', [.02, 0, 0], .1)
+  wood(k, [[-37.4, 1.6, -10.2, 2.4, 3], [-35, 2.2, -10.6, 2.7, 3], [-26, 2.0, -8.4, 2.6, 3], [-20, 1.8, -4.4, 2.2, 2.8], [-9.4, 2.4, -2.6, 2.1, 2.8]], { m: w }); wood(k, [[-38.4, 2.2, -10.8, 2.6, 3], [-37.8, 2.7, -11.2, 3.1, 3], [-31, 2.7, -10.6, 3.2, 3], [-30.6, 2.2, -10.2, 2.8, 3]], { m: pad }); k.one(() => { for (const z of [-32.6, -36]) wood(k, [[z - .35, 2.95, -11.3, 3.32, 3], [z + .35, 2.95, -11.3, 3.32, 3]], { m: 'metal' }) })
   k.at(0, -2.2, -5.4, () => k.lathe([[0, -11.6], [1.7, -11.4], [1.9, -9], [1.55, -5], [1.6, 0]], { axis: 'y', n: 9, m: w }), [.28, 0, 0], [1, 1, 1.35])
   // the handle, folded to the side
   k.tube([[1.6, 1, 68], [4.6, 2.6, 68], [6.2, 2.6, 68.6], [6.4, 2.4, 70]], .55, { m: 'metal', n: 5, step: 2 }); k.at(6.4, 2.4, 70, () => turned(k, [[0, 0], [1.2, .2], [1.5, 5], [1.3, 10.4], [0, 10.8]], w))
@@ -31,28 +31,30 @@ export const ptrs41 = { len: 213, butt: [0, -4.6, -37], grip: { at: [0, -8.4, -6
 
 /** @type {Record<string, any>} */
 export const models = {}
+/** The badge of the Guards, its brass in the light tone of the leather. */
+const badge = (k, S, o) => dyed(k, { glow: ['frame', true] }, () => guardsBadge(k, S, { red: 'trim', gold: 'glow', ...o }))
 
 // A guardsman of an assault group in the works of Stalingrad, October 1942: helmet of 1940, tunic of 1935 with khaki tabs, the badge of the Guards on the right breast, high boots, his tent cape thrown back over the shoulders. Two leather pouches for the magazines, a canvas bag of stick grenades. He goes forward and fires the SVT-40 from the hip.
 models['su-inf-guards-svt40'] = {
   family: 'su-guards', real: true,
-  paint: { main: '#90855c', panel: '#66683f', trim: '#86142a', frame: '#5f3b27', metal: '#33312d', rubber: '#47502f', glow: '#a8842e', accent: '#d8a581', ink: '#15120f', glass: '#efece2' },
+  paint: { main: '#90855c', panel: '#66683f', trim: '#86142a', frame: '#68421f', metal: '#33312d', rubber: '#47502f', glow: '#86142a', accent: '#d8a581', ink: '#15120f', glass: '#efece2' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-1.04, .45, .82], rot: [-.05, .24, .04], right: [-1, -.9, -.9], left: [1, -.7, 0] }, bones: { hip: [.54, 5.06], waist: 5.96, foot: [.74, 1.25, -1.1], bow: .18, chest: .5 }, look: .12,
-    gun: held(svt40, { bar: [-.35, .7, .63], back: [-.84, -.53, .12] }, { back: [-.24, -.97, 0] }), gunOptions: { strap: 'panel', via: [[-22, -14, -1], [-17, -15.5, -7], [-6, -18, -13], [12, -19, -13], [32, -12, -7], [50, -3.4, 0]] }, coat: tunic35({ tabs: 'field' }), legs: sharovary(),
+    pose: { place: [-1.06, .6, .88], rot: [-.05, .24, .04], right: [-1, -.9, -.9], left: [1, -.7, 0] }, bones: { hip: [.54, 5.06], waist: 5.96, foot: [.74, 1.25, -1.1], bow: .18, chest: .5 }, look: .12,
+    gun: held(svt40, { bar: [-.35, .7, .63], back: [-.84, -.53, .12] }, { back: [-.24, -.97, 0] }), gunOptions: { strap: 'panel', sag: 4, out: -7 }, coat: tunic35({ tabs: 'field' }), legs: sharovary(),
     head(k) { face(k, { who: 'a', beard: .5 }); ssh40(k, { web: 'panel' }) },
     belt(k, S) { belt(k, S); svtPouches(k, S); grenadeBag(k, S, { at: -.27 }); flask(k, S, { at: .3 }) },
-    chest(k, S) { guardsBadge(k, S, { red: 'trim', gold: 'glow' }); capeWorn(k) },
+    chest(k, S) { badge(k, S); capeWorn(k) },
   }),
 }
 // A guardsman of an anti-tank rifle company on the march to the Volga, November 1942: greatcoat of the ranks with khaki tabs, closed with hooks, helmet of 1940, high boots, the badge of the Guards on the right breast. The PTRS-41 lies over his right shoulder, the muzzle up behind him, as these men carried it in column; the cartridges are in the canvas bag at his side.
 models['su-inf-guards-ptrs'] = {
   family: 'su-guards', real: true,
-  paint: { main: '#7b6f5e', panel: '#6b6945', trim: '#86142a', frame: '#5b3825', metal: '#33322f', rubber: '#47502f', glow: '#a8842e', accent: '#cf9c78', ink: '#15120f', glass: '#efece2' },
+  paint: { main: '#7b6f5e', panel: '#6b6945', trim: '#86142a', frame: '#68421f', metal: '#33322f', rubber: '#47502f', glow: '#86142a', accent: '#cf9c78', ink: '#15120f', glass: '#efece2' },
   build: (rig, u) => soldier(rig, u, {
     pose: { shoulder: [-.86, 2.4, -.05], rot: [-.6, PI, 0], right: [-1, -.8, -.15], free: true }, bones: { ...STAND, foot: [.66, .85, -.8], bow: .06, chest: .1 }, look: .16,
     gun: { ...ptrs41, trigger: false, shoulder: 46, low: -4.4, grip: { ...ptrs41.grip, back: [.8, .16, -.52] } }, gunOptions: { pad: 'panel' },
     left: { at: [1.62, -.68, .82], rot: [PI / 2 - .62, -.1, .1] },
-    coat: greatcoat({ over(k, S) { guardsBadge(k, S, { red: 'trim', gold: 'glow', v: -.3, y: 1.36 }) } }), legs: sharovary({ m: 'panel' }),
+    coat: greatcoat({ over(k, S) { badge(k, S, { v: -.3, y: 1.36 }) } }), legs: sharovary({ m: 'panel' }),
     head(k) { face(k, { who: 'd', beard: ['moustache', .35], tired: .8 }); ssh40(k, { web: 'panel' }) },
     belt(k, S) { belt(k, S); maskBag(k, S, { at: .31, w: 27, h: 24 }); flask(k, S, { at: -.36 }) },
     chest(k, S) { maskBand(k, S) },

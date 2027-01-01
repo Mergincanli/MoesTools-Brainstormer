@@ -4,9 +4,9 @@ import { Euler, Matrix4, Vector3 } from 'three'
 import { rect } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
-import { bentLimb, button, cloth, coats, cuffed, draped, flex, hand, pen, skirt, sleeveEnd, surf, trousers, trunk } from './people.js'
+import { bentLimb, button, cloth, coats, cuffed, draped, dyed, flex, hand, patch, pen, skirt, sleeveEnd, surf, trousers, trunk } from './people.js'
 export { flex } from './people.js'
-import { canteen, elbow, fieldFace, fieldJacket41, firstAid, flat, foldCollar, helmetM1, holster, ivy, openCollar, pistolBelt, pistolPouch, shirtNeck, suspenders, woolTrousers } from './us-dress.js'
+import { canteen, elbow, fieldFace, fieldJacket41, firstAid, flat, helmetM1, holster, ivy, pistolBelt, pistolPouch, suspenders, woolTrousers } from './us-dress.js'
 import { buckleBoots } from './us-officers.js'
 import { mortarBomb, mortarTube, openCase, spare } from './de-grw-34.js'
 
@@ -104,10 +104,10 @@ export function posed(k, { at, turn = 0, tip = 0, lean = .1, side = 0, twist = 0
 }
 
 // ================================================================ the crew
-/** What an American of a weapon crew wears in the summer of 1944: the light field jacket open over the wool shirt, wool trousers in tall canvas leggings, the steel helmet, a web belt with the pistol at his right, its pouch, the bottle and the bandage. who, beard, hair: his face. net: the net on the helmet. braces: the web suspenders. patchOn: the badge on his left shoulder. at...: where a thing hangs, as a part of the way around the belt (0 the buckle, .25 his left side), or null. Give it to posed() with a posture. */
-export const yank = ({ who = 'a', stubble = .8, beard = 'none', hair = 'frame', net = null, helmetStrap = 'back', braces = false, patchOn = ivy, gun = -.24, clips = .12, bottle = -.38, aid = -.12, extra, look2 = 0, ...posture }) => ({
+/** What an American of a weapon crew wears in the summer of 1944: the light field jacket open over the wool shirt, wool trousers in tall canvas leggings, the steel helmet, a web belt with the pistol at his right, its pouch, the bottle and the bandage. who, beard, hair: his face. net: the net on the helmet. braces: the web suspenders. patchOn: the badge on his left shoulder. at...: where a thing hangs, as a part of the way around the belt (0 the buckle, .25 his left side), or null. ease: how far the belt stands off the jacket, in centimetres, for a man who lies on his belly. Give it to posed() with a posture. */
+export const yank = ({ who = 'a', stubble = .8, beard = 'none', hair = 'frame', net = null, helmetStrap = 'back', braces = false, patchOn = ivy, gun = -.24, clips = .12, bottle = -.38, aid = -.12, extra, look2 = 0, ease = 0, ...posture }) => ({
   coat: fieldJacket41({ patchOn }), legsOf: woolTrousers({ boots: { laces: false } }), head(k) { fieldFace(k, { who, stubble, beard, hair, look: look2 }); helmetM1(k, { net, strap: helmetStrap }) },
-  belt(k, S) { pistolBelt(k, S); if (gun !== null) holster(k, S, { at: gun }); if (clips !== null) pistolPouch(k, S, { at: clips }); if (bottle !== null) canteen(k, S, { at: bottle }); if (aid !== null) firstAid(k, S, { at: aid }) },
+  belt(k, A) { const S = ease ? Object.assign((u, v, h = 0) => A(u, v, h + ease * .01 / MAN), A) : A; pistolBelt(k, S); if (gun !== null) holster(k, S, { at: gun }); if (clips !== null) pistolPouch(k, S, { at: clips }); if (bottle !== null) canteen(k, S, { at: bottle }); if (aid !== null) firstAid(k, S, { at: aid }) },
   chest(k, S) { if (braces) suspenders(k, S); extra?.(k, S) }, ...posture,
 })
 /** The colours of the single riflemen, for men and weapon: main the jacket, panel the trousers, trim webbing, frame leather, metal steel, rubber the helmet and the paint of the weapon. glass: brass and yellow letters. */
@@ -204,34 +204,51 @@ export function mortarM1(k, { m = 'rubber', steel = 'metal' } = {}) {
   pipe(k, [add(D(.482), [.028, 0, 0]), leg(1, .64)], .0075, m, 6); k.at(...add(D(.482), [.03, 0, 0]), () => k.lathe([[0, -.011], [.012, -.011], [.012, .011], [0, .011]], { axis: 'z', m, n: 8 })); chain(k, leg(1, .8), leg(-1, .8), .07)
 }
 /** The high explosive bomb M43 of the 81 mm mortar, 33 cm long: olive with yellow letters around its belly, a pointed fuze of light metal, fins of bare steel. */
-export const bomb81 = (k, { ink = 'glass', nose = 'metal', ...o } = {}) => { mortarBomb(k, { r: .0405, l: .335, belly: .64, fins: 9, m: 'rubber', nose, tail: 'metal', ...o }); k.one(() => { for (const s of [0, PI]) for (const [y, n] of [[.03, 4], [.012, 3], [-.006, 4]]) for (let i = 0; i <= n; i++) { if ((i * 7 + n) % 5 === 3) continue; const a = s + (i - n / 2) * .24, R = .0405 * (y > .02 ? .995 : y > 0 ? .975 : .94); k.at(Math.sin(a) * R, y, Math.cos(a) * R, () => brick(k, .0065, .011, .002, { m: ink }), [0, a, 0]) } }) }
-/** The wool sweater with a high neck of the last winter: a slit with five buttons from the breast to the chin, worn open over the shirt, ribs at the neck, the wrists and the hem. m: the wool, shirt: the collar and shirt below, stud: buttons. A coat for posed() and soldier(). */
+export const bomb81 = (k, { ink = 'glass', nose = 'glow', sides = [0, PI], ...o } = {}) => { dyed(k, { glow: ['metal', true] }, () => mortarBomb(k, { r: .0405, l: .335, belly: .64, fins: 9, m: 'rubber', nose, tail: 'metal', ...o })); k.one(() => { for (const s of sides) for (const [y, n] of [[.03, 4], [.012, 3], [-.006, 4]]) for (let i = 0; i <= n; i++) { if ((i * 7 + n) % 5 === 3) continue; const a = s + (i - n / 2) * .24, R = .0405 * (y > .02 ? .995 : y > 0 ? .975 : .94); k.at(Math.sin(a) * R, y, Math.cos(a) * R, () => brick(k, .0065, .011, .002, { m: ink }), [0, a, 0]) } }) }
+/**
+ * The high neck of a sweater, on a trunk S: one knitted band that stands up around the neck, turned out a little at its rim, without any points; in front its two ends stand apart as far as open (an angle) at the rim and meet below. edge: the slot of a zipper along these two ends.
+ */
+export const highNeck = (k, S, { m = 'main', open = .4, low = 2.14, edge = null } = {}) => {
+  const at = (p, q, d = 0) => {
+    const s = q < .5 ? 1 : -1, t = q < .5 ? q * 2 : 2 - q * 2, rise = Math.min(1, p / .72), nape = (1 - Math.cos(t * PI)) / 2, y = lerp(lerp(low, 2.32, nape), lerp(2.5, 2.68, nape), rise) - (p > .72 ? (p - .72) * .5 : 0), v = lerp(lerp(.03, open, rise ** 1.3), PI, t)
+    const f = clamp((y - 2.16) / .2), w = f * f * (3 - 2 * f), u = S.to(Math.min(y, 2.36)), a = S(u, v, .03), R = .47 + .1 * Math.max(0, 2.5 - y) + .05 * Math.sin(rise * PI) * (1 - w * .4) + .03 * rise ** 3 - (p > .72 ? (p - .72) * .25 : 0) + d, x = [Math.sin(v) * R, y, -.03 + Math.cos(v) * (R - .03) - Math.max(0, y - 2.4) * .12]
+    return a.map((e, i) => lerp(e, x[i], w)).map((e, i) => (i ? e : e * s))
+  }
+  k.one(() => surf(k, at, { m, ps: [0, .2, .42, .62, .72, .8, 1], qs: 24 }))
+  if (edge) for (const q of [.002, .998]) k.tube([0, .25, .5, .72].map(p => at(p, q, .012)), .016, { m: edge, n: 5, step: 1 })
+  // the ribs of the knitting, the seam to the breast
+  const on = (p, q, d = .012) => { const o = at(p, q), n = unit(cross(sub(at(p, q + .01), at(p, q - .01)), sub(at(p - .02, q), at(p + .02, q)))); return [o.map((e, i) => e - n[i] * d), n.map(e => -e)] }
+  k.one(() => { k.lathe([[0, 0], [0, 0]], { m: 'ink' }); const line = (a, b, w) => { const [A, n] = on(...a), [B, o] = on(...b), t = unit(cross(n, sub(B, A))).map(e => e * w); k.quad(add(A, t), sub(A, t), sub(B, t), add(B, t), [n, n, o, o]) }; for (let i = 1; i < 36; i++) line([.44, i / 36], [.68, i / 36], .003); for (let i = 0; i < 24; i++) line([.1, i / 24, .026], [.1, (i + 1) / 24, .026], .008) })
+}
+/** The wool sweater with a high neck of the last winter: a wedge of finer knitting from the neck down to the breast with a slit and five buttons, the upper two undone, so that the neck stands open over the shirt; ribs at the neck, the wrists and the hem. m: the wool, shirt: what shows in the neck, stud: buttons. A coat for posed() and soldier(). */
 export const woolSweater = ({ m = 'main', shirt = 'panel', stud = 'frame', fat = .04 } = {}) => {
-  const A = coats.feldbluse({ m }), ribs = (k, S, y0, y1, n, w = .014) => k.one(() => { for (let i = 0; i < n; i++) { const v = i / n * 2 * PI + .05; pen(k, S, [[y0, v], [y1, v]], w, { even: true, seg: 1 }) } })
+  const A = coats.feldbluse({ m }), ribs = (k, S, y0, y1, n, w = .0095) => k.one(() => { for (let i = 0; i < n; i++) { const v = i / n * 2 * PI + .05; pen(k, S, [[y0, v], [y1, v]], w, { even: true, seg: 1 }) } })
   return {
     upper: (k, a, s, bent) => A.upper(k, a, s, bent),
-    fore(k, b, s, bent) { const S = A.fore(k, b, s, bent); elbow(k, S, s, m); ribs(k, S, -b + .3, -b + .1, 12); return S },
+    fore(k, b, s, bent) { const S = A.fore(k, b, s, bent); elbow(k, S, s, m); ribs(k, S, -b + .3, -b + .08, 20); return S },
     torso(k) {
-      const S = cloth(k, trunk(fat).map(q => { const y = -q[0], d = y > .1 && y < .7 ? .03 : 0; return [q[0], q[1], q[2] + d, q[3] + d, q[4] + d, q[5]] }), { m, n: 26, seg: 2, id: 65, open: true, folds: [[1.42, 1.3, .8, .55, .045, .11], [1.42, -1.3, .8, -.55, .045, .11], [.66, 1.35, .9, -.35, .05, .11], [.6, -1.35, .9, .35, .05, .11], [.3, .85, .8, -.12, .055, .11, .7], [.28, -.9, .8, .12, .055, .11, .7], [.3, 2.3, .9, -.2, .05, .11, .7]] })
-      shirtNeck(k, S, { m: shirt, stud, low: 1.36, wide: .3 })
-      // the two edges of the slit, the open halves of the neck fallen aside
-      k.mirror(() => { flat(k, S, [[1.3, -.01], [1.6, .13], [1.96, .3], [2.16, .42], [2.1, .56], [1.9, .46], [1.6, .28], [1.26, .13]], { m, h: .05, size: .2 }) }); flat(k, S, [[1.34, -.1], [1.34, .1], [1.0, .1], [1.0, -.1]], { m, h: .055 }); foldCollar(k, S, ...openCollar({ neck: 2.6, start: [2.08, .4], tip: [2.0, .66], fall: .24 }), { m, off: .05, h: .045 })
-      for (const y of [1.24, 1.08]) button(k, S, y, 0, { m: stud, r: .75, d: .06 }); for (const [y, v] of [[1.48, -.17], [1.72, -.29], [1.94, -.4]]) button(k, S, y, v, { m: stud, r: .75, d: .055 }); return S
+      const S = cloth(k, trunk(fat).map(q => { const y = -q[0], d = y > .1 && y < .7 ? .03 : y < .1 ? -.07 : 0; return [q[0], q[1], q[2] + d, q[3] + d, q[4] + d, q[5]] }), { m, n: 26, seg: 2, id: 65, open: true, folds: [[1.42, 1.3, .8, .55, .045, .11], [1.42, -1.3, .8, -.55, .045, .11], [.66, 1.35, .9, -.35, .05, .11], [.6, -1.35, .9, .35, .05, .11], [.3, .85, .8, -.12, .055, .11, .7], [.28, -.9, .8, .12, .055, .11, .7], [.3, 2.3, .9, -.2, .05, .11, .7]] })
+      // the open neck: the shirt in it, and the throat
+      patch(k, S, [[1.84, -.02], [2.12, .17], [2.36, .5], [2.36, -.5], [2.12, -.2]], shirt, { d: .03, size: .2 }); patch(k, S, [[2.08, 0], [2.24, .17], [2.35, .36], [2.35, -.36], [2.24, -.17]], 'accent', { d: .042, size: .2, id: 70 }); highNeck(k, S, { m })
+      // the wedge with its slit: the left half lies over the right one and falls aside above
+      k.mirror(() => pen(k, S, [[2.1, .62], [1.6, .36], [1.0, .15]], .016, { even: true })); pen(k, S, [[1.0, -.15], [1.0, 0], [1.0, .15]], .016, { even: true })
+      flat(k, S, [[1.02, -.1], [1.02, .1], [1.74, .12], [2.14, .22], [2.16, .1], [1.8, -.03], [1.62, -.1]], { m, h: .035 })
+      for (const y of [1.1, 1.28, 1.46]) button(k, S, y, -.01, { m: stud, r: .75, d: .035 }); for (const [y, v] of [[1.68, -.16], [1.9, -.2]]) button(k, S, y, v, { m: stud, r: .75, d: .01 }); return S
     },
-    pelvis(k) { const S = cloth(k, skirt(.56, -.02, fat), { m, n: 24, seg: 2, id: 65 }); pen(k, S, [[-.24, 0], [-.24, PI], [-.24, 2 * PI]], .016, { even: true, seg: 9 }); ribs(k, S, -.27, -.52, 30); return S },
+    pelvis(k) { const S = cloth(k, skirt(.56, -.02, fat), { m, n: 24, seg: 2, id: 65 }); pen(k, S, [[-.24, 0], [-.24, PI], [-.24, 2 * PI]], .016, { even: true, seg: 9 }); ribs(k, S, -.26, -.54, 52); return S },
   }
 }
 /** The colours of a crew in wool sweaters in March 1945. */
 export const YANK45 = { ...YANK, main: '#786b49', panel: '#6a5334', trim: '#a29468', frame: '#613f2a', metal: '#686a66', rubber: '#53583a' }
 
-// The mortar of the heavy weapons company of a battalion, 36th Infantry Division, near Haguenau in Alsace, 9 March 1945: the thick smooth tube as high as a man's breast on a wide ribbed plate, a bridge with a bare screw across it, a second screw below in its case, two legs on large discs with a chain between them. Two men in brown wool sweaters: the gunner sits on the ground at the left with his eye near the sight and a hand at the crank, the loader stands at the right, bowed over the muzzle, and lets the bomb go with both hands. Bombs on the lid of their crate, black tubes round about.
+// The mortar of the heavy weapons company of a battalion, 36th Infantry Division, near Haguenau in Alsace, 9 March 1945: the thick smooth tube as high as a man's breast on a wide ribbed plate, a bridge with a bare screw across it, a second screw below in its case, two legs on large discs with a chain between them. Two men in brown wool sweaters: the gunner kneels at the left, sits on his heel close to the legs, his eye near the sight and a hand at the crank, the loader stands at the right, bowed over the muzzle, and lets the bomb go with both hands. Bombs on the lid of their crate, black tubes round about.
 models['us-mortar-81mm-m1'] = {
   family: 'us-mortar', real: true, paint: YANK45,
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = M1, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => real(k, () => { mortarM1(spare(k)); put(k, B, W.way, () => bomb81(k, { nose: 'trim' })) })), boots = () => trousers({ m: 'panel', fat: .03, to: 1.44, puff: .1, wear: buckleBoots(), boots: buckleBoots().boots })
+    const tur = rig.node(null, [0, 0, 0]), W = M1, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => real(k, () => { mortarM1(spare(k)); put(k, B, W.way, () => bomb81(k)) })), boots = () => trousers({ m: 'panel', fat: .03, to: 1.44, puff: .1, wear: buckleBoots(), boots: buckleBoots().boots })
     rig.add('turret', tur, k => real(k, () => posed(k, yank({
-      who: 'd', coat: woolSweater(), gun: null, aid: null, at: [.54, .125, -.16], turn: -.62, tip: -.12, lean: .34, twist: -.2, look: -.72, nod: .16,
-      legs: [{ foot: [.82, .3], way: [.25, 1], heel: 0, knee: [.7, 1, .1] }, { foot: [.42, .36], way: [-.1, 1], heel: 0, knee: [.1, 1, .1] }],
+      who: 'd', coat: woolSweater(), gun: null, aid: null, at: [.58, .27, -.3], turn: -.62, tip: .1, lean: .62, twist: -.1, look: -.5, nod: .3,
+      legs: [{ foot: [.66, .2], way: [-.1, 1], knee: [.35, 1, .3] }, { down: [-.3, 1], shin: [.25, -1], dug: true }],
       arms: [{ at: add(W.sight, [.075, .008, 0]), bar: [.1, .95, .33], elbow: [.05, -.5, .85], r: 1.4 }, { at: W.crank, bar: [1, 0, 0], elbow: [-.1, -.8, -.6], r: 1.3 }],
     }))))
     rig.add('body', tur, k => real(k, () => {
@@ -241,7 +258,7 @@ models['us-mortar-81mm-m1'] = {
         arms: [{ at: add(W.muzzle, W.way, -.075), bar: W.way, elbow: [.6, -.35, -.7], r: 4.9 }, { at: add(B, W.way, .02), bar: W.way, elbow: [-1, -.8, 0], r: 3.8 }],
       }))
       // the crate with the bombs for the next rounds on its lid, tubes on the ground
-      k.at(-1.0, 0, -.62, () => { k.at(0, .13, 0, () => brick(k, .3, .22, .62, { m: 'trim', low: false })); for (const z of [-.24, .24]) k.at(0, .13, z, () => brick(k, .32, .25, .05, { m: 'trim', low: false })); for (let i = 0; i < 3; i++) k.at(-.09 + i * .095, .285, .02 + (i % 2) * .03, () => mortarBomb(k, { fins: 6, m: 'rubber', nose: 'trim', tail: 'metal' }), [PI / 2, 0, 0]) }, [0, .35, 0])
+      k.at(-1.0, 0, -.62, () => { k.at(0, .13, 0, () => brick(k, .3, .22, .62, { m: 'trim', low: false })); for (const z of [-.24, .24]) k.at(0, .13, z, () => brick(k, .32, .25, .05, { m: 'trim', low: false })); for (let i = 0; i < 3; i++) k.at(-.09 + i * .095, .285, .02 + (i % 2) * .03, () => bomb81(k, { fins: 6, sides: [PI] }), [PI / 2, 0, 0]) }, [0, .35, 0])
       for (const [x, z, a] of [[-.93, -.02, 1.35], [-.99, .11, 1.5], [-.62, -.86, .4]]) k.at(x, .05, z, () => fibreTube(k, { r: .048, l: .4 }), [PI / 2, 0, a])
     }))
     rig.main = { ...g, mouth: [W.muzzle.map(v => v * M)] }

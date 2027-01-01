@@ -31,11 +31,11 @@ export const fg42E = { len: 96, butt: [0, -3.6, -40], grip: { at: [0, -8.4, -7.6
 // On his breast the carrier of the FG 42 in the same splinter cloth: four level pockets on each side. The first FG 42 at the ready: ribbed steel butt, a grip that slants far back, the magazine out to the left, both sights up.
 models['de-inf-fallschirmjaeger-fg42'] = {
   family: 'de-paratroopers', real: true,
-  paint: { main: '#aba686', panel: '#4c6a48', trim: '#bba97c', frame: '#6e4a36', metal: '#3b3c40', rubber: '#8f8564', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#aba686', panel: '#4c6a48', trim: '#bba97c', frame: '#6e4a36', metal: '#3b3c40', rubber: '#8f8564', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#7d6c5a' },
   build: (rig, u) => soldier(rig, u, {
     pose: { butt: [-.7, 1.82, .88], rot: [.26, .5, .1], right: [-1, -.82, .03], left: [.06, -1, .5] }, bones: { foot: [.8, .86, -.7], waist: 5.92, hip: [.54, 5.02], bow: .07, chest: .35 }, look: -.12,
     gun: held(fg42E, { bar: [-.33, .99, .14], back: [-.71, -.32, .63] }, { at: [0, -1.8, 13], bar: [.56, -.4, .83], back: [-.69, -.71, .13] }), coat: jumpSmock3({ breast: false, eagle: 'trim' }), legs: smockShorts(trousers({ m: 'trim', fat: .07, to: 1.5, puff: .13, wear: jumpBoots2(), boots: { m: 'metal', cap: false, lace: 'rubber' } })),
     head(k) { tiredFace(k, { who: 'c', beard: .3, tired: .7, look: -.3 }); helmets.para(k, { m: 'rubber', id: 72, dress: (q, H) => twineNet(q, H) }) },
-    ...kit({ ammo: 'pistol', straps: false, tin: false, spade: null, bayonet: false, canvas: 'trim', felt: 'frame', extra: { chest: (k, S) => fg42Bandolier(k, S) } }),
+    ...kit({ ammo: 'pistol', straps: false, tin: false, spade: null, bayonet: false, canvas: 'trim', felt: 'glass', extra: { chest: (k, S) => fg42Bandolier(k, S) } }),
   }),
 }

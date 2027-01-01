@@ -5,7 +5,7 @@ import { SLOTS } from '../../shape.js'
 import { cross, dot, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put, real } from './rolling.js'
 import { BELT, around, bentLimb, cuffed, draped, dyed, flex, hand, hang, helmets, sleeveEnd, trousers, wraps } from './people.js'
-import { brotbeutel, cap43, feldflasche, gunnersBox, helmetBand, koppel, maskStrap, maskTin, pistolHolster, riflePouch, shortSpade, tiredFace, tunic, yStraps } from './de-dress.js'
+import { brotbeutel, cap43, feldflasche, gunnersBox, helmetBand, koppel, maskStrap, maskTin, pistolHolster, rest, riflePouch, shortSpade, tinOnBelt, tiredFace, tunic, yStraps } from './de-dress.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -127,16 +127,16 @@ export const inSlots = (k, map, fn) => { const own = Object.hasOwn(k, 'tri'), wa
 export const beside = (k, at, rot, fn) => k.at(...at, () => fn(k), rot, .01)
 /**
  * What a German of the later war wears at his weapon: tunic() of de-dress.js, the face of a tired man, helmet, belt and straps. Give it to figure() with a posture.
- * year, rank, rolled, coat: the blouse. boots: 'gaiters' or 'boots'. who, beard, tired, moustache: his face. dress(k, H): what is on the helmet. ammo: 'mg' (the box of the gunner and the pistol), 'pistol', 'rifle' or null. pistol: { at, off, swing, turn } of its holster, further back over a raised thigh. hung: false leaves out what hangs on the belt behind: bread bag, bottle, mask and spade.
+ * year, rank, rolled, coat: the blouse. edge: the slot of the edge of the shoulder straps, white for the infantry: glass is plain pale paint on people. boots: 'gaiters' or 'boots'. who, beard, tired, moustache: his face. dress(k, H): what is on the helmet. ammo: 'mg' (the box of the gunner and the pistol), 'pistol', 'rifle' or null. pistol: { at, off, swing, turn } of its holster, further back over a raised thigh. hung: false leaves out what hangs on the belt behind: bread bag, bottle, mask and spade.
  */
-export const landser = ({ year = 43, rank = 0, rolled = false, coat = {}, boots = 'gaiters', web = 'panel', who = 'a', beard = .6, tired = 1, moustache = false, hair = 'frame', helmet: H = {}, cap = false, dress, ammo = 'pistol', pistol = {}, straps = true, sling = false, hung = {}, more = {}, ...posture }) => {
+export const landser = ({ year = 43, rank = 0, rolled = false, coat = {}, boots = 'gaiters', web = 'panel', who = 'a', beard = .6, tired = 1, moustache = false, hair = 'frame', helmet: H = {}, cap = false, dress, ammo = 'pistol', pistol = {}, straps = true, sling = false, hung = {}, more = {}, edge = 'glass', ...posture }) => {
   const at = (k, S, s, fn, { y = BELT, off = .6, swing = 0, turn = 0 } = {}) => hang(k, S, y, around(S, BELT, s), () => k.at(0, 0, 0, () => fn(k), [swing, 0, 0]), { off, turn }), G = { bag: true, bottle: true, tin: true, spade: true, ...hung }
   return {
-    coat: tunic({ year, rank, rolled, piping: 'trim', pipeLight: true, ...coat }), trousers: boots === 'boots' ? trousers({ m: 'main', to: .94, fat: .02, wear: wraps.jackboots({ m: 'metal', y: .92 }), boots: { m: 'metal', cap: false, laces: false } }) : trousers({ m: 'main', to: 1.5, fat: .02, wear: wraps.anklets({ m: web, strap: 'metal' }), boots: { m: 'metal', cap: false } }),
-    head: k => { tiredFace(k, { who, beard, tired, moustache, hair }); cap ? cap43(k, { m: 'main' }) : helmets.stahlhelm(k, { m: 'panel', dress, ...H }) },
+    coat: tunic({ year, rank, rolled, piping: edge, ...coat }), trousers: boots === 'boots' ? trousers({ m: 'main', to: .94, fat: .02, wear: wraps.jackboots({ m: 'metal', y: .92 }), boots: { m: 'metal', cap: false, laces: false } }) : trousers({ m: 'main', to: 1.5, fat: .02, wear: wraps.anklets({ m: web, strap: 'metal' }), boots: { m: 'metal', cap: false } }),
+    head: k => { tiredFace(k, { who, beard, tired, moustache, hair }); cap ? cap43(k, { m: 'main' }) : helmets.stahlhelm(k, { m: 'panel', buckle: 'metal', dress, ...H }) },
     belt(k, S) {
       koppel(k, S); if (ammo === 'mg') at(k, S, -.17, gunnersBox, { swing: -.3 }); if (ammo === 'mg' || ammo === 'pistol') at(k, S, pistol.at ?? .16, pistolHolster, { swing: -.3, ...pistol }); if (ammo === 'rifle') riflePouch(k, S)
-      if (hung) { if (G.bag) at(k, S, -.4, brotbeutel, { y: BELT - .06, swing: G.swing ?? 0 }); if (G.bottle) at(k, S, -.31, k => feldflasche(k), { y: BELT - .2, off: G.bag ? 3.4 : .6, swing: G.swing ?? 0 }); if (G.tin) at(k, S, .37, k => k.at(-9, 0, 0, () => maskTin(k), [0, .1, .8]), { y: BELT + .1, off: 1.2 }); if (G.spade) at(k, S, .275, k => shortSpade(k, { bayonet: ammo === 'rifle' }), { swing: G.swing ?? 0 }) }
+      if (hung) { if (G.bag) at(k, S, -.4, brotbeutel, { y: BELT - .06, swing: G.swing ?? 0 }); if (G.bottle) at(k, S, -.31, k => feldflasche(k), { y: BELT - .2, off: G.bag ? 3.4 : .6, swing: G.swing ?? 0 }); if (G.tin) sling ? at(k, S, .37, k => k.at(-9, 0, 0, () => maskTin(k), [0, .1, .8]), { y: BELT + .1, off: 1.2 }) : rest(k, S, BELT + .1, around(S, BELT, .37), on => tinOnBelt(k, { on }), { w: 20, h: 20, off: 1 }); if (G.spade) at(k, S, .275, k => shortSpade(k, { bayonet: ammo === 'rifle' }), { swing: G.swing ?? 0 }) }
       more.belt?.(k, S)
     },
     chest(k, S) { if (straps) yStraps(k, S); if (sling) maskStrap(k, S); more.chest?.(k, S) }, back: more.back, ...posture,

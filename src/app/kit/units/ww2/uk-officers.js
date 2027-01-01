@@ -22,7 +22,7 @@ export const webley = (() => { const s = 1.06; return { len: 27, grip: { at: [0,
 export const walkingStick = (k, { m = 'frame', tip = 'metal', l = 86 } = {}) => { k.lathe([[0, -l], [.95, -l], [1.0, -l + 4]], { n: 7, m: tip }); k.lathe([[.95, -l + 4], [1.15, -30], [1.35, 6]], { n: 7, m }); k.tube([[0, 5, 0], [0, 10, .4], [0, 13, 4], [0, 12.4, 8.4], [0, 9, 10]], 1.35, { m, n: 7, step: 3 }) }
 
 /** The Sten Mk II with a web sling that hangs below it. */
-export const stenSlung = { ...guns.sten, draw(k, o) { guns.sten.draw(k, o); D.webSling(k, { z0: -31, y0: -9, z1: 29, y1: -2.6, sag: 15, w: 2.6 }) } }
+export const stenSlung = { ...D.sten2, draw: (k, o) => D.sten2.draw(k, { strap: 'trim', sag: 15, ...o }) }
 
 /** The Sten Mk V of the airborne troops, 76 cm long: the pipe and the magazine of the others, a wooden butt with a steel plate, a wooden pistol grip, the foresight of the rifle between two ears just behind the muzzle, a loose web sling. m: steel, wood: their slots, strap: that of the sling or null. */
 export const sten5 = { len: 76, butt: [0, -6.6, -34.6], grip: { at: [0, -9.0, -6.3], bar: [0, .93, .37], thick: 1.9 }, grip2: { at: [0, -.4, 27.6], bar: [.2, 0, 1], thick: 2.7 }, muzzle: 43, draw(k, { m = 'metal', wood = 'frame', strap = 'trim', sag = 13 } = {}) {
@@ -33,13 +33,14 @@ export const sten5 = { len: 76, butt: [0, -6.6, -34.6], grip: { at: [0, -9.0, -6
   side([[-34, -.9], [-24, -.7], [-13, -1.1], [-10.4, -1.6], [-10.4, -4.4], [-14, -4.9], [-22, -7.2], [-34, -12.4]], 3.8, wood, .9); side([[-34.9, -.8], [-33.9, -.7], [-33.9, -12.6], [-34.9, -12.7]], 4.0, m, .2); side([[-8.4, -4.7], [-3.4, -4.7], [-4.2, -7.6], [-6.2, -13.6], [-8, -14.6], [-10.8, -13.6], [-9, -8.6]], 3.1, wood, .9)
   k.mirror(() => k.at(1.15, 0, 0, () => side([[37.8, .9], [40.4, .9], [40.0, 4.3], [38.4, 4.3]], .5, m, .1))); k.at(0, 2.4, 39.1, () => k.box(.4, 2.2, 1.2, { m, b: 0 })); k.at(0, 3.1, -9.4, () => k.box(2.1, 1.8, 1, { m, b: .2 })); if (strap) D.webSling(k, { m: strap, z0: -30, y0: -10.4, z1: 29, y1: -2.6, sag, w: 2.6 })
 } }
-/** Field glasses in the hand, 6 by 30, in centimetres around their hinge: he looks along +Z. Hold them at the left barrel: grip { at: [CM * 3.4, 0, 0], bar: [0, 0, -1], thick: 2.6, back: [1, .2, 0] }. Their thin strap hangs down in a loop. m: black, web: leather. */
-export const glasses = (k, { m = 'metal', web = 'frame', loop = 26 } = {}) => {
+/** Field glasses in the hand, 6 by 30, in centimetres around their hinge: he looks along +Z. Hold them at the left barrel: grip { at: [CM * 3.4, 0, 0], bar: [0, 0, -1], thick: 2.6, back: [1, .2, 0] }. Their strap is drawn on his chest: heldStrap. m: black. */
+export const glasses = (k, { m = 'metal' } = {}) => {
   k.mirror(() => k.at(3.5, 0, 0, () => { k.lathe([[0, -5.4], [1.9, -5.4], [2.0, -4.4], [1.5, -4], [1.5, -2.8], [2.2, -2.4], [2.2, 1.4], [2.6, 2], [2.9, 7.2], [2.75, 7.9], [2.3, 7.9], [2.2, 7.2], [0, 7.2]], { axis: 'z', n: 12, m }); k.at(-1.2, 0, -.5, () => k.box(3, 4, 3.6, { m, b: .6 })); k.at(0, 0, 7.3, () => k.lathe([[2.2, 0], [0, .1]], { axis: 'z', n: 10, m: 'ink' })) }))
-  k.at(0, 0, 0, () => k.lathe([[0, -3], [.7, -3], [.7, 4.4], [0, 4.4]], { axis: 'z', n: 7, m })); if (loop) ribbon(k, Array.from({ length: 13 }, (_, i) => { const t = i / 12, a = t * PI; return [[-5.6 + 11.2 * t, -1 - Math.sin(a) ** .7 * loop, -1.6 + Math.sin(a) * 1.5], [Math.cos(a) * -.6, .1, 1]] }), 1.1, .3, { m: web, under: true })
+  k.at(0, 0, 0, () => k.lathe([[0, -3], [.7, -3], [.7, 4.4], [0, 4.4]], { axis: 'z', n: 7, m }))
+  k.mirror(() => k.at(5.9, 0, -2.6, () => k.box(.8, 1.3, 1.9, { m, b: .2 })))
 }
-/** The waist of denison() where a belt gathers it: a smooth band of the painted cloth over the short lines of its folds, its strokes go on down to the belt. m, b, g: the slots of sand, brown and green. */
-export const waisted = (C, { m = 'main', b = 'frame', g = 'panel' } = {}) => ({ ...C, torso(k) { const S = C.torso(k); strap(k, S, [[.14, 0], [.14, PI], [.14, 2 * PI]], 5.4, { m, h: .3, d: .8, seg: 12, id: 65 }); for (const [slot, v, w = .3] of [[b, -.55], [g, .33], [b, -1.27], [g, 1.33], [b, 2.72], [g, 2.33, .16], [b, 3.62], [g, 4.32]]) patch(k, S, [[.31, v - w], [.31, v + w], [.12, v + w * .86], [-.02, v + w * .8], [-.02, v - w * .9]], slot, { d: .066, id: 65 }); return S } })
+/** The leather strap of glasses() in a hand: from the lug of each barrel it sags to the breast and goes round his neck under the collar. at, rot: as of the hand that holds them, bones: as given to soldier(), low: how deep it sags, d: how far off the cloth. For chest(k, S). */
+export const heldStrap = (k, S, { at, rot, bones, low = .8, d = 1, m = 'frame' }) => { for (const s of [1, -1]) { const A = D.toChest({ place: at, rot }, bones, [s * 6.2, -.3, -2.6]), E = S(S.to(1.66), s * .36), mid = f => A.map((x, i) => x + (E[i] - x) * f - (i === 1 ? low * 4 * f * (1 - f) : 0) + (i === 2 ? .16 * Math.sin(f * PI) : 0)); D.overShoulder(k, S, [{ at: A, n: [s, 0, .3] }, { at: mid(.2), n: [s, 0, .5] }, { at: mid(.5), n: [s * .6, 0, 1] }, { at: mid(.8), n: [s * .2, .2, 1] }, [1.72, s * .38], [1.94, s * .52], [2.1, s * .7], [2.22, s * 1.0]], 1.1, { m, h: .32, d, seg: 4, under: true }) } }
 /** The badge of a light infantry regiment for beret({ badge: null }), drawn after it in the same frame: a small bugle horn that hangs from a bow of cords, over the left eye. m: its slot. */
 export const bugleBadge = (k, { m = 'glass' } = {}) => cm(k, () => k.at(4.35, 20.6, 9.7, () => k.one(() => { k.tube([[-1.5, .1, 0], [-1.2, -1.1, .1], [0, -1.6, .15], [1.2, -1.2, .1], [1.7, .2, 0]], .42, { m, n: 5, step: 2 }); k.at(-1.55, .5, 0, () => k.lathe([[.4, -.5], [.8, .5], [0, .5]], { n: 7, m })); k.at(0, 1.6, .05, () => k.box(1.7, .8, .5, { m, b: .1 })); k.mirror(() => k.at(.75, .5, .05, () => k.box(.35, 1.9, .4, { m, b: 0 }), [0, 0, .5])) }), [-.16, .39, 0]))
 
@@ -53,7 +54,7 @@ models['uk-inf-officer-captain'] = {
     gun: { ...webley, grip: { ...webley.grip, bar: [-.3, .89, .35], fixed: true } }, left: { at: [1.7, -1.6, .69], rot: [-.09, -.56, .04], draw: k => cm(k, () => walkingStick(k, { l: 81 })), grip: { at: [0, .74, .2], bar: [-.28, .32, .91], thick: 1.5, back: [.74, .67, -.01], pole: [.12, -.16, -.98], fixed: true }, swing: .2 },
     coat: D.trench(), legs: D.serge({ m: 'panel', boot: 'frame' }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'd', beard: ['clipped', .15], tired: .7 }); D.serviceCap(k) }, [.02, 0, -.04]),
-    belt(k, S) { D.belt37(k, S, { d: 1.5 }); hang(k, S, BELT, around(S, BELT, -.22), () => D.pistolCase(k, { open: true }), { off: 1.6 }); hang(k, S, BELT + .16, around(S, BELT, .15), () => D.smallPouch(k), { off: 1.4 }) },
+    belt(k, S) { D.belt37(k, S, { d: 1.9 }); hang(k, S, BELT, around(S, BELT, -.22), () => D.pistolCase(k, { open: true }), { off: 1.6 }); hang(k, S, BELT + .16, around(S, BELT, .15), () => D.smallPouch(k), { off: 1.4 }) },
     chest(k, S) { D.straps37(k, S, { pack: false, x: .64, low: .1, d: 2 }); D.fieldGlasses(k, S, { d: 2.2, y: 1.2, neck: 1.45 }) },
     more: D.stance({ left: [.7, .14, .36], right: [.6, -.22, .3], tilt: .04, lean: -.05 }),
   }),
@@ -66,31 +67,32 @@ models['uk-inf-officer-lieutenant'] = {
   paints: { ca: { main: '#66623f', trim: '#9f9a70' } },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.27, .3, .88], rot: [-.24, .18, 0], right: [-.07, -.22, -.97], palm: [-.88, -.36, -.3], free: true }, bones: { hip: [.54, 5.24], waist: 6.14, foot: [.66, 1.2, -1.0], bow: .05, chest: .06 }, look: .5,
-    left: { at: [2.11, 3.9, .52], rot: [.07, .01, -.06], grip: { at: [0, 0, 0], bar: [-1, -.09, 0], back: [.02, -.26, -.97], pole: [.63, -.55, .54], thick: 2, fixed: true } }, hand: (k, q) => q.bar === 2 ? hand(k, { ...q, way: 'open' }) : hand(k, q),
+    left: { at: [2.11, 3.9, .52], rot: [.07, .01, -.06], grip: { at: [0, 0, 0], bar: [-1, -.09, 0], back: [.02, -.26, -.97], pole: [.63, -.55, .54], thick: 2, fixed: true } }, hand: (k, q) => hand(k, q.trigger ? q : { ...q, bar: 2, way: 'open' }),
     gun: { ...stenSlung, grip: { ...stenSlung.grip, bar: [-.38, .92, .1], fixed: true } }, coat: D.officerDress({ tie: 'main', badges(k, S, s) { if (u.army === 'ca') D.redPatch(k, S, s); else { D.title(k, S, s, { text: 'SUFFOLK', w: 7.6 }); D.thirdSign(k, S, s); D.strips(k, S, s, { y: -.74 }) } } }), legs: D.serge(),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'c', beard: .3, tired: .7 }); D.mk2(k, { net: 'main' }) }, [-.03, 0, .05]),
     belt(k, S) {
       D.belt37(k, S); D.braceEnds(k, S); hang(k, S, BELT, around(S, BELT, -.27), () => D.pistolCase(k), { off: 1.3 }); hang(k, S, BELT - .02, around(S, BELT, -.42), () => D.bottle37(k, { m: 'main' }), { off: 1.2 }); hang(k, S, BELT - .1, around(S, BELT, .345), () => D.mapFolder(k, { w: 21, h: 25 }), { off: 2.2 })
     },
-    chest(k, S) { D.straps37(k, S, { pack: false, x: .5, low: .3 }); k.mirror(() => hang(k, S, .26, .5, () => D.smallPouch(k), { off: .5 })); D.sling37(k, S, { w: 2.6, d: 1.6 }); D.whistleCord(k, S); D.fieldGlasses(k, S, { d: 2 }) },
+    chest(k, S) { D.straps37(k, S, { pack: false, x: .5, low: .3 }); k.mirror(() => hang(k, S, .26, .5, () => D.smallPouch(k), { off: .5 })); D.sling37(k, S, { w: 2.6, d: 1.6 }); D.whistleCord(k, S); D.fieldGlasses(k, S, { d: 2, over: 1.5 }) },
     more: D.stance({ left: [.6, 1.3, .3], right: [.62, -.95, .3], tilt: -.03, lean: .05 }),
   }),
 }
 
-// The lieutenant of a platoon that came by glider, Normandy, June 1944, light infantry of the 6th Airborne Division: he stands at his ease, has just let the field glasses sink from his eyes and looks up after an aircraft; the Sten Mk V with its wooden butt hangs in his right hand. The maroon beret with the bugle horn over the left eye, shirt and tie in the open neck of the painted smock, two pips on its shoulder straps and no badge on its sleeves, a web belt over it with the revolver, the case of the glasses and the bottle, the map in a folder at his left hip.
+const AIRBONES = { ...STAND, hip: [.54, 5.3], waist: 6.2, bow: -.03, chest: .12 }, GLASSES = { at: [.55, 2.62, 1.6], rot: [-.12, .3, .05] }
+// The lieutenant of a platoon that came by glider, Normandy, June 1944, light infantry of the 6th Airborne Division: he stands at his ease, has just let the field glasses sink from his eyes and looks up after an aircraft; the Sten Mk V stands with its wooden butt on his right hip, muzzle up. The maroon beret with the bugle horn over the left eye, shirt and tie in the open neck of the painted smock, two pips on its shoulder straps and no badge on its sleeves, its tail hanging loose behind, a web belt over it with the revolver, the case of the glasses and the bottle, the map in a folder at his left hip.
 models['uk-inf-officer-assault'] = {
   family: 'uk-officers', real: true,
   paint: { main: '#a48e5c', panel: '#59633f', trim: '#a29b74', frame: '#6b583b', metal: '#37393b', rubber: '#6d2531', glow: '#ffffff', accent: '#dba884', ink: '#15120f', glass: '#b9a468' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-1.2, -.42, .95], rot: [.42, .06, 0], right: [-.4, -.4, -1], free: true }, bones: { ...STAND, hip: [.54, 5.3], waist: 6.2, bow: -.03, chest: .12 }, look: .42,
-    gun: sten5, left: { at: [.5, 2.3, 1.62], rot: [-.12, .3, .05], draw: k => cm(k, () => glasses(k)), grip: { at: [.2, 0, 0], bar: [0, 0, -1], thick: 2.6, back: [1, .2, 0], pole: [.6, -1, -.1] }, swing: 0 },
-    coat: waisted(D.denison()), legs: D.serge({ m: 'frame', stud: 'metal' }),
+    pose: { butt: [-1.0, 0, .72], rot: [-.6, .02, 0], right: [-.34, -.74, -.58], palm: [-1, .02, -.04], free: true }, bones: AIRBONES, look: .42,
+    gun: { ...sten5, grip: { ...sten5.grip, bar: [0, .9, .43], fixed: true } }, left: { ...GLASSES, draw: k => cm(k, () => glasses(k)), grip: { at: [.2, 0, 0], bar: [0, 0, -1], thick: 2.6, back: [1, .2, 0], pole: [.6, -1, -.1] }, swing: 0 },
+    coat: D.denison({ gathers: false }), legs: D.serge({ m: 'frame', stud: 'metal' }),
     head: k => k.at(0, 0, 0, () => { face(k, { who: 'd', beard: .25, tired: .6, look: .1 }); D.beret(k, { badge: null }); bugleBadge(k) }, [-.2, 0, -.05]),
     belt(k, S) {
       D.belt37(k, S, { d: .9 }); hang(k, S, BELT, around(S, BELT, -.2), () => k.at(0, 0, 0, () => D.pistolCase(k), [-.26, 0, 0]), { off: 2.6 }); hang(k, S, BELT, around(S, BELT, .17), () => k.at(0, 0, 0, () => D.glassCase(k), [-.16, 0, 0]), { off: 1.8 }); hang(k, S, BELT - .02, around(S, BELT, -.38), () => D.bottle37(k, { m: 'frame' }), { off: 1.4 })
       hang(k, S, BELT - .1, around(S, BELT, .31), () => k.at(0, 0, 0, () => D.mapFolder(k, { w: 21, h: 25 }), [-.2, 0, 0]), { off: 3 })
     },
-    chest(k, S) { D.shirtTie(k, S, { shirt: 'trim', tie: 'frame', to: 1.98 }); D.pips37(k, S, 2, { m: 'trim', back: null, mid: 'frame', r: 1.6, d: .12 }); D.sling37(k, S, { w: 2.6, d: 2.2, low: .0 }) },
+    chest(k, S) { D.shirtTie(k, S, { shirt: 'trim', tie: 'frame', to: 1.84 }); D.pips37(k, S, 2, { m: 'trim', back: null, mid: 'frame', r: 1.6, d: .12 }); D.sling37(k, S, { w: 2.6, d: 2.2, low: .0 }); heldStrap(k, S, { ...GLASSES, bones: AIRBONES, d: 1.1 }) },
     more: D.stance({ left: [.72, .5, .3], right: [.6, -.35, .35], tilt: .04, lean: -.04 }),
   }),
 }

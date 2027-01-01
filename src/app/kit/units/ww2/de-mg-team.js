@@ -95,10 +95,10 @@ export function lafette34(k, { m = 'panel', steel = 'metal', pad = 'frame', sigh
     k.at(0, E[1], 0, () => { k.lathe([[0, -.076], [.013, -.076], [.013, -.104], [.024, -.118], [.0255, -.114], [.017, -.09], [.017, -.06], [.022, -.056], [.022, -.03], [.0275, -.026], [.0275, .038], [.023, .042], [.023, .058], [.018, .058], [.018, .05]], { axis: 'z', m: steel, n: 12, hi: [8] }); k.at(0, 0, .052, () => k.lathe([[.018, 0], [0, .001]], { axis: 'z', m: 'glass', n: 10 })); k.at(.026, 0, .006, () => rod([[.015, 0], [.015, .014], [0, .016]], { axis: 'x', n: 10 })); k.at(0, .026, .006, () => rod([[.012, 0], [.012, .012], [0, .014]], { n: 8 })) })
   }) }
 }
-/** Field glasses 6 x 30 at the eyes of a man, in the centimetres of his head: draw it at his eyes. m: black, strap: the leather around his neck. */
+/** Field glasses 6 x 30 at the eyes of a man, in the centimetres of his head: draw it at his eyes. m: black, strap: the leather, from both sides of them down over the collar and around the nape. */
 export const glassesUp = (k, { m = 'metal', strap = 'frame' } = {}) => {
   const turn = (x, pts, o) => k.at(x, 0, 0, () => k.lathe(pts, { axis: 'z', m, n: 10, ...o }))
-  k.mirror(() => { turn(3.2, [[1.5, 1], [1.7, .8], [1.9, 1.2], [1.6, 1.8], [1.35, 2.2], [1.35, 4]]); k.at(4.1, -.2, 6.3, () => k.loft([-2.3, -1.9, 1.9, 2.3].map((z, i) => ({ y: z, p: rect(4.6 - (i % 3 ? 0 : .5), 5 - (i % 3 ? 0 : .5), 1.4) })), { m }), [PI / 2, 0, 0]); turn(5, [[1.75, 8.4], [1.75, 11], [2.1, 11.3], [2.1, 13], [1.8, 13], [1.8, 12.4]]); k.at(5, 0, 12.4, () => k.lathe([[1.8, 0], [0, .1]], { axis: 'z', m: 'glass', n: 10 })); k.tube([[6.4, -1.6, 5], [8.2, -8, 4.4], [7.4, -14, -1]], .4, { m: strap, n: 4, step: 3 }) })
+  k.mirror(() => { turn(3.2, [[1.5, 1], [1.7, .8], [1.9, 1.2], [1.6, 1.8], [1.35, 2.2], [1.35, 4]]); k.at(4.1, -.2, 6.3, () => k.loft([-2.3, -1.9, 1.9, 2.3].map((z, i) => ({ y: z, p: rect(4.6 - (i % 3 ? 0 : .5), 5 - (i % 3 ? 0 : .5), 1.4) })), { m }), [PI / 2, 0, 0]); turn(5, [[1.75, 8.4], [1.75, 11], [2.1, 11.3], [2.1, 13], [1.8, 13], [1.8, 12.4]]); k.at(5, 0, 12.4, () => { k.lathe([[1.8, 0], [0, .1]], { axis: 'z', m: 'ink', n: 10 }); k.at(.5, .7, .1, () => k.lathe([[.55, 0], [0, .1]], { axis: 'z', m: 'glass', n: 6 })) }); k.tube([[6.2, -1.4, 5], [8.2, -6.6, 2.6], [9, -11, -2.6], [9, -12.9, -9], [6.8, -12.8, -14.8], [0, -12.6, -17.8]], .42, { m: strap, n: 4, step: 3 }) })
   k.lathe([[0, 3.6], [.8, 3.6], [.8, 9.2], [0, 9.3]], { axis: 'z', m, n: 8 }); for (const z of [4.6, 8]) k.at(0, 0, z, () => k.box(4.4, .8, .9, { m, b: .15 }))
 }
 
@@ -139,7 +139,7 @@ models['de-mg-42-tripod'] = {
 // A machine gun company in the north of Russia, August 1941: blouses with pleated pockets, marching boots, bare helmets. The gunner lies between the legs of the tripod on his elbows, his eye at the sight, one hand on the wheel for the height and one at the trigger. The gun leader kneels upright at his left and looks for the target through his field glasses.
 models['de-mg-34-tripod'] = {
   family: 'de-mg-team', real: true,
-  paint: { main: '#6f7767', panel: '#5b615c', trim: '#bd9f5e', frame: '#5e3a28', metal: '#36373b', rubber: '#857866', glow: '#fff0c4', accent: '#d6a481', ink: '#15120f', glass: '#8c9ea1', calm: true },
+  paint: { main: '#6f7767', panel: '#5b615c', trim: '#bd9f5e', frame: '#5e3a28', metal: '#36373b', rubber: '#857866', glow: '#fff0c4', accent: '#d6a481', ink: '#15120f', glass: '#c3cdca', calm: true },
   build(rig) {
     const tur = rig.node(null, [0, 0, 0]), G = LAFETTE34.gun, BOX = [.4, 0, .2]
     const way = [LAFETTE34.feed, [.09, .385, .095], [.17, .375, .105], [.25, .33, .125], [.32, .26, .15], [BOX[0] - .04, .2, .18], [BOX[0], .15, BOX[2]]]
@@ -150,7 +150,7 @@ models['de-mg-34-tripod'] = {
     rig.add('turret', tur, k => real(k, () => {
       const L = landser({ year: 40, boots: 'boots', who: 'b', beard: .5, ammo: 'mg', hung: { spade: false } })
       posed(k, { ...L, legsOf: L.trousers,
-        at: [.12, .13, -.98], turn: 0, tip: 1.42, lean: .885, look: 0, nod: .1,
+        at: [.12, .13, -.96], turn: 0, tip: 1.42, lean: .81, look: 0, nod: .1,
         legs: [{ at: [.46, .07, -1.73], knee: [1, -.1, 0], toe: [.75, -.12, -1], up: [0, -1, 0] }, { at: [-.2, .07, -1.77], knee: [-1, -.1, .1], toe: [-.6, -.12, -1], up: [0, -1, 0] }],
         arms: [{ at: LAFETTE34.wheel, bar: [1, .09, -.16], elbow: [0, -.82, -.58], r: 3.4 }, { at: LAFETTE34.trigger, bar: [0, 1, .16], elbow: [-.77, -.5, -.4], r: 1.7, way: 'trigger' }],
       })
@@ -160,7 +160,7 @@ models['de-mg-34-tripod'] = {
         year: 40, boots: 'boots', who: 'd', beard: .7, rank: 2, ammo: 'pistol',
         at: [.86, .46, -.62], turn: -.1, tip: 0, lean: -.02, look: .1, nod: 0,
         legs: [{ down: [.35, 1], shin: [.1, -1], dug: true }, { down: [-.5, .5], shin: [-.12, -1], dug: true }],
-        arms: [{ at: [.924, 1.177, -.499], bar: [-.14, .15, 1], elbow: [.56, -.35, .75], r: 2.4 }, { at: [.798, 1.177, -.499], bar: [0, .05, 1], elbow: [-.64, -.37, .68], r: 2.4 }],
+        arms: [{ at: [.908, 1.182, -.514], bar: [.06, -.06, -1], elbow: [.74, -1, -.26], r: 3 }, { at: [.814, 1.182, -.514], bar: [-.03, 0, -1], elbow: [-.85, -1, -.28], r: 3 }],
       }), face = L.head
       posed(k, { ...L, legsOf: L.trousers, head: k => { face(k); cm(k, () => k.at(0, 13.5, 8.4, () => glassesUp(k))) } })
       k.at(...BOX, () => openBeltBox(k, { m: 'panel' }), [0, .1, 0]); k.at(.72, 0, -.01, () => beltBox(k, { m: 'panel' }), [0, -.08, 0])

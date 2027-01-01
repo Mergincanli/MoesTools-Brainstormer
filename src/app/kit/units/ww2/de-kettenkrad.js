@@ -206,7 +206,7 @@ models['de-kettenkrad-sdkfz-2'] = {
     rig.add('body', null, k => coat(k, { camo }, () => real(k, () => { body(k); k.at(0, Y - .004, 0, () => hood(k)); tail(k); fork(k) })))
     const tur = rig.node(null, [0, 0, 0])
     // the driver: field blouse and field cap of 1943, high boots, bare hands on both grips
-    const g = rig.add('main', tur, k => real(k, () => inSlots(k, RIDER, () => figure(k, landser({ year: 43, rank: 1, who: 'd', beard: .5, cap: true, boots: 'boots', ammo: 'rifle', straps: false, hung: null, lap: .4, at: [0, .845, .115], tip: .04, lean: .16, look: .16, nod: -.02, arms: [1, -1].map(s => ({ at: [s * .355, 1.156, .58], bar: [-s * .82, .1, .55], elbow: [s, -.8, -.3], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .14, .5, .5], shoe: false, knee: [s * .25, .6, 1], toe: [0, 0, 1] })) })))))
+    const g = rig.add('main', tur, k => real(k, () => inSlots(k, RIDER, () => figure(k, landser({ year: 43, rank: 1, who: 'd', beard: .5, cap: true, boots: 'boots', ammo: 'rifle', straps: false, hung: null, lap: .4, at: [0, .845, .115], tip: .04, lean: .16, look: .16, nod: -.02, arms: [1, -1].map(s => ({ at: [s * .35, 1.157, .583], bar: [-s * .82, .06, .44], elbow: [s * .15, -.8, .04], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .14, .5, .5], shoe: false, knee: [s * .25, .6, 1], toe: [0, 0, 1] })) })))))
     rig.main = { ...g, mouth: [[0, 1.1 * M, .9 * M]] }
     return { tur }
   },

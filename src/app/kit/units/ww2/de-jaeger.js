@@ -20,31 +20,29 @@ export const oakLeaf = (l, w, a = 0, [x0, y0] = [0, 0]) => {
   return [...half.map(([t, q]) => [q * w, t * l]), ...[...half].reverse().map(([t, q]) => [-q * w, t * l])].map(([x, y]) => [x0 + x * c + y * s, y0 - x * s + y * c])
 }
 /** The metal oak leaves of the Jäger for the left side of a cap, around their middle in centimetres: three leaves that spread to the back, the stalk with its acorn in front. m: their slot. */
-export const jaegerCapBadge = (k, { m = 'glass', dark = 'ink' } = {}) => {
+export const jaegerCapBadge = (k, { m = 'metal', dark = 'ink' } = {}) => {
   const from = [-1.5, -.7], leaves = [[.6, 3.4, 0], [1.9, 3.2, 0], [1.25, 4.1, .16]]
   pale(k, () => k.one(() => { for (const [a, l, z] of leaves) flatPiece(k, oakLeaf(l, 1.9, a, from), z, .3, m); flatPiece(k, [[-2.7, -1.5], [-2.5, -1.75], [-1.3, -.95], [-1.4, -.45]], .1, .4, m); k.at(-1.5, .05, .1, () => k.lathe([[.5, 0], [.4, .4], [0, .5]], { axis: 'z', n: 7, m })) }))
   // the ribs, and the shade between the leaves
   k.one(() => { for (const [a, l, z] of [...leaves, [.93, 2.5, .17], [1.58, 2.5, .17]]) { const n = [from[0] + Math.sin(a) * l * .8, from[1] + Math.cos(a) * l * .8], s = [Math.cos(a) * .07, -Math.sin(a) * .07]; flatPiece(k, [[from[0] - s[0], from[1] - s[1]], [n[0], n[1]], [from[0] + s[0], from[1] + s[1]]], z + .31, .02, dark) } })
 }
-/** The badge of the Jäger on the right upper arm A: three light oak leaves on a dark oval with a light cord around it, the stalk low at the back. ground, m, stalk: their slots. */
-export const jaegerSleeveBadge = (k, A, { ground = 'panel', m = 'glow', stalk = 'frame', y = -.66, v = -PI / 2, d = .02 } = {}) => {
-  const oval = (a, b) => Array.from({ length: 16 }, (_, i) => [Math.sin(i / 16 * 2 * PI) * a, Math.cos(i / 16 * 2 * PI) * b]); badge(k, A, y, v, oval(3.1, 3.9), m, { d }); badge(k, A, y, v, oval(2.65, 3.45), ground, { d: d + .012 })
+/** The badge of the Jäger on the right upper arm A: a dark oval with a light cord around it, three green oak leaves that spread up and to the front from a brown stalk low at the back, a small acorn beside the stalk. ground, m, stalk: their slots. */
+export const jaegerSleeveBadge = (k, A, { ground = 'panel', m = 'glass', stalk = 'frame', y = -.66, v = -PI / 2, d = .02 } = {}) => {
+  const oval = (a, b) => Array.from({ length: 16 }, (_, i) => [Math.sin(i / 16 * 2 * PI) * a, Math.cos(i / 16 * 2 * PI) * b]); badge(k, A, y, v, oval(3.2, 3.9), m, { d, light: true }); badge(k, A, y, v, oval(2.75, 3.45), ground, { d: d + .012 })
   // soldier() draws the right arm mirrored: turn the leaves back
-  const t = l => l.map(([a, b]) => [-a, b]); for (const [a, l] of [[-.08, 4.1], [1.08, 3.7], [.46, 5.1]]) badge(k, A, y, v, t(oakLeaf(l, 2.1, a, [-1.0, -1.95])), m, { d: d + (l > 4.5 ? .03 : .024) })
-  badge(k, A, y, v, t([[-1.15, -1.9], [-.8, -1.45], [-.5, -1.7], [-.95, -2.75], [-1.35, -2.6]]), stalk, { d: d + .036 })
+  const t = l => l.map(([a, b]) => [-a, b]); for (const [i, [a, l, w, from]] of [[-.1, 4.4, 1.9, [-1.35, -1.6]], [1.02, 3.6, 2, [-.75, -1.75]], [.4, 5.1, 2.3, [-1.05, -1.7]]].entries()) badge(k, A, y, v, t(oakLeaf(l, w, a, from)), m, { d: d + .024 + i * .003 })
+  badge(k, A, y, v, t([[-1.5, -1.5], [-.75, -1.6], [-.95, -2.5], [-1.45, -2.45]]), stalk, { d: d + .036 }); badge(k, A, y, v, t([[-.55, -2.35], [-.2, -2.1], [.35, -2.25], [.5, -2.6], [.1, -2.85], [-.4, -2.75]]), m, { d: d + .036, light: true })
 }
 
-/** The Gewehr 43 with what people.js leaves out: the cocking handle on the left, the ribs of its magazine, the slots of the hand guard, the screw in the stock, the sight leaf. fine(g) does it to any gun drawn from it. low: how far the magazine stands out of its well, for a man who pushes it in. */
+/** The Gewehr 43 whose magazine is not home yet. fine(g) does it to any gun drawn from it. low: how far the magazine still stands out of its well, in centimetres, for a man who pushes it in. */
 export const fineG43 = (g = guns.g43, { low = 0 } = {}) => ({ ...g, draw(k, o) {
-  g.draw(k, o); const box = (x, y, z, w, h, l, m = 'metal', b = .12) => k.at(x, y, z, () => k.box(w, h, l, { m, b }))
-  box(2.0, 2.0, 4.4, 1.6, 1.5, 3.4); k.tube([[2.4, 2.1, 5.2], [4.0, 2.2, 5.4], [4.6, 2.2, 6.0]], .62, { m: 'metal', n: 6, step: 2 }); box(0, 4.7, 18.6, 1.5, .7, 5.4)
-  if (low) box(0, -11.2 - low / 2, 13.6, 2.8, low, 8.8)
-  pale(k, () => { for (const s of [1, -1]) for (const z of [10.6, 12.6, 14.6, 16.6]) k.at(s * 1.42, -8.4 - low / 2, z, () => k.box(.24, 4.8 + low, .7, { m: 'metal', b: 0 })) })
-  for (const s of [1, -1]) { for (const z of [43, 48]) k.at(s * 2.03, 1.6, z, () => k.box(.16, .9, 3, { m: 'ink', b: 0 })); k.at(s * 2.4, -2.4, 11, () => k.lathe([[.9, 0], [.8, .25], [0, .3]].map(([r, h]) => [r, h * s]), { axis: 'x', n: 8, m: 'metal' })) }
+  g.draw(k, o); if (!low) return
+  // its lower end, with the same ribs on both sides
+  k.at(0, -11.3 - low / 2, 14.3, () => { k.box(2.7, low + .5, 9, { m: 'metal', b: .12 }); k.mirror(() => { for (const z of [-3.4, -1.4, .6, 2.6]) k.at(1.42, 0, z, () => k.box(.26, low + .1, .7, { m: 'metal', b: 0 })) }) }, [-.066, 0, 0])
 } })
 
 /** The leather pouch for two magazines of the Gewehr 43, worn left of the buckle: two wide pockets side by side, each with a lid, a strap and a stud. In centimetres around the middle of its upper edge. m: leather, web: its straps. */
-export const g43Pouch = (k, { m = 'metal', web = 'frame', stud = 'glass' } = {}) => {
+export const g43Pouch = (k, { m = 'metal', web = 'frame', stud = 'metal' } = {}) => {
   for (const x of [-5.3, 5.3]) k.at(x, 2.2, 0, () => {
     sack(k, 10.2, 13.4, 4.4, { m, e: 6, top: .97, low: .92, n: 14 }); k.at(0, -1.6, 2.5, () => k.box(10.5, 4.6, 4.9, { m, b: .8 }))
     flatPiece(k, [[-.9, -.6], [.9, -.6], [.9, -9.6], [0, -10.6], [-.9, -9.6]], 5.0, .35, web); flatPiece(k, [[-2.3, -9.0], [2.3, -9.0], [2.3, -10.4], [-2.3, -10.4]], 4.6, .5, web); pale(k, () => k.at(0, -6.4, 5.3, () => k.lathe([[.75, 0], [.6, .5], [0, .6]], { axis: 'z', n: 7, m: stud })))
@@ -55,7 +53,7 @@ export const g43Pouch = (k, { m = 'metal', web = 'frame', stud = 'glass' } = {})
  * The rucksack of the mountain troops of 1931: tan canvas, a broad round lid that covers most of it, with short leather loops, three straps with buckles that close it over the wide outer pocket, a small pocket at each side. Draw it with hang(k, S, 2.08, PI, ...), in centimetres around the middle of its upper edge.
  * m: canvas, web: leather, metal: buckles. w, h: how wide and how high.
  */
-export const rucksack = (k, { m = 'trim', web = 'metal', metal = 'glass', w = 40, h = 38 } = {}) => {
+export const rucksack = (k, { m = 'trim', web = 'metal', metal = 'metal', w = 40, h = 38 } = {}) => {
   const S = cloth(k, [[0, 5, w * .24, 3, 4.6, 2.6], [1.2, 6, w * .37, 5.4, 6, 2.6], [h * .2, 7.4, w * .46, 7.6, 7.2, 2.8], [h * .5, 8.6, w * .5, 9, 8.2, 2.9], [h * .78, 9.2, w * .5, 9.8, 8.6, 2.9], [h * .93, 8.8, w * .45, 8.8, 7.6, 2.7], [h, 8, w * .33, 5.6, 5, 2.4]], { m, n: 26, seg: 2, folds: [[-h * .8, 1.25, .7, 3, .6, 3, 0], [-h * .8, -1.25, .7, -3, .6, 3, 0]] })
   const P = (y, v, d) => S(S.to(y), v, d), front = (y, v, d, fn) => { const p = P(y, v, d), n = S.normal(S.to(y), v); k.at(...p, fn, [-Math.atan2(n[1], Math.hypot(n[0], n[2])), Math.atan2(n[0], n[2]), 0]) }
   // the lid: from the back edge over the top down to two thirds, its corners round
@@ -72,12 +70,12 @@ export const rucksack = (k, { m = 'trim', web = 'metal', metal = 'glass', w = 40
   return { S, pocket }
 }
 /** The broad leather straps of the rucksack: from its top over both shoulders, down before the arms and back under them to its lower corners. Draw them with chest(k, S). */
-export const rucksackStraps = (k, S, { m = 'metal', metal = 'glass', low = .05 } = {}) => k.mirror(() => {
+export const rucksackStraps = (k, S, { m = 'metal', metal = 'metal', low = .05 } = {}) => k.mirror(() => {
   strap(k, S, [[1.92, PI - .1], [2.12, 2.4], [2.27, 1.42], [1.98, .82], [1.5, .72], [1.06, .84]], 4.2, { m, h: .45, d: .75, seg: 4 }); strap(k, S, [[1.1, .82], [.78, 1.1], [.5, 1.7], [low + .16, 2.3], [low, 2.62]], 2.2, { m, h: .4, d: .6, seg: 3 }); lay(k, S, 1.08, .84, () => pale(k, () => { for (const s of [1, -1]) { k.at(0, s * 1.7, 0, () => k.box(4, .6, .6, { m: metal, b: 0 })); k.at(s * 1.8, 0, 0, () => k.box(.6, 3.6, .6, { m: metal, b: 0 })) } }), { off: 1.5, turn: .3 })
 })
 
 /** The short wraps of the mountain troops: a band of field grey wool wound three or four times around the ankle, closed at the outer side by a strap with a small buckle. Give them as wear in trousers({ to: y }). */
-export const shortWraps = ({ m = 'rubber', web = 'metal', metal = 'glass', nails = 'rubber', y = 1.46 } = {}) => {
+export const shortWraps = ({ m = 'rubber', web = 'metal', metal = 'metal', nails = 'rubber', y = 1.46 } = {}) => {
   const own = wraps.anklets({ m, y, strap: m }), foot = wraps.puttees({ m, y })
   return Object.assign((k, b) => {
     // four turns of the band, each a little over the one below
@@ -98,10 +96,10 @@ export const shortWraps = ({ m = 'rubber', web = 'metal', metal = 'glass', nails
 const LOADS = held(fineG43(guns.g43, { low: 2.4 }), { bar: [-.28, .92, .28], back: [-.99, .12, .11] }, { at: [0, -14.2, 13.8], bar: [.29, -.1, .95], back: [-.27, -.95, .17], thick: 2.8 })
 models['de-inf-jaeger-g43'] = {
   family: 'de-jaeger', real: true,
-  paint: { main: '#6d7466', panel: '#45543f', trim: '#a08657', frame: '#68412b', metal: '#37383a', rubber: '#7e7c69', glow: '#82a657', accent: '#d8a380', ink: '#15120f', glass: '#a5a398' },
+  paint: { main: '#6d7466', panel: '#45543f', trim: '#a08657', frame: '#68412b', metal: '#37383a', rubber: '#7e7c69', glow: '#ffffff', accent: '#d8a380', ink: '#15120f', glass: '#82a657' },
   build: (rig, u) => soldier(rig, u, {
     pose: { butt: [-.86, .4, .62], rot: [-.6, .5, .05], right: [-.49, -.79, -.38], left: [.63, -.76, -.18] }, bones: { ...STAND, foot: [.66, .66, -.6], bow: .05, chest: .36 }, look: .16, gun: LOADS,
-    coat: (T => ({ ...T, upper(k, a, s, bent) { const A = T.upper(k, a, s, bent); if (s < 0) jaegerSleeveBadge(k, A); return A } }))(tunic({ year: 43, piping: 'glow', rank: 1 })),
+    coat: (T => ({ ...T, upper(k, a, s, bent) { const A = T.upper(k, a, s, bent); if (s < 0) jaegerSleeveBadge(k, A); return A } }))(tunic({ year: 43, piping: 'glass', rank: 1 })),
     legs: trousers({ m: 'main', to: 1.46, fat: .06, puff: .09, wear: shortWraps(), boots: { m: 'frame', cap: false } }),
     head(k) { tiredFace(k, { who: 'd', beard: .45, hair: 'trim' }); k.at(0, -.05, .1, () => { cap43(k, { m: 'main' }); cm(k, () => k.at(9.72, 18.5, -1.4, () => jaegerCapBadge(k), [0, PI / 2, 0])) }, [-.13, 0, .05], 1.05) },
     ...kit({ ammo: 'rifle', ammoSides: [-1], straps: false, tin: false, canvas: 'rubber', felt: 'rubber', extra: {
@@ -117,7 +115,7 @@ export const SPLINTER_THIN = { ...SPLINTER, rain: SPLINTER.rain.filter((_, i) =>
  * The padded winter jacket of 1943, printed side out, the white side in: loose, down over the hips, its front laid over to his right with a row of large buttons, slanting pockets with a buttoned flap, the tape of the waist hanging out in front, a button for the coloured band on each sleeve. Give it as coat.
  * m: ground, ink: { b, g } brown and green, rain: the strokes, white: the lining, tape, stud: slots. long: how far it goes below the belt.
  */
-export const winterJacket = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', pat = SPLINTER_THIN, white = 'trim', tape = 'glow', stud = 'metal', fat = .17, long = 1.24 } = {}) => {
+export const winterJacket = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', pat = SPLINTER_THIN, white = 'trim', tape = 'glass', stud = 'metal', fat = .17, long = 1.24 } = {}) => {
   const pr = { pat, ink, rain, from: PI, by: .82 }, round = (k, S, y, v, r = 1.15, d = .05) => pale(k, () => lay(k, S, y, v, () => k.lathe([[r, 0], [r * .9, .5], [r * .55, .5], [0, .3]], { axis: 'z', n: 9, m: stud }), { d })), F = [-.42, -.46]
   const C = sleeves({ m, fat: .13, slim: .06, pr, cuff(k, S, b) { strap(k, S, [[-b + .17, -.6], [-b + .17, .4], [-b + .17, 1.4]], 3.4, { m, h: .4, d: .1, seg: 3, id: 60 }); round(k, S, -b + .17, 1.05, .9, .06) } })
   return finely({
@@ -144,13 +142,15 @@ export const winterHood = (k, { m = 'main', ink = { b: 'frame', g: 'panel' }, ra
   const R = [[11.6, 7.6, 8.6, 11.8, 11], [12.4, 7.4, 10.6, 13, 13.4], [12.6, 3.6, 12.8, 15, 16.2], [12.8, -2.4, 13.4, 16, 18.4], [12, -8.4, 12, 14.8, 18.8], [10.4, -13, 8.2, 10.8, 16.6], [8.4, -15.2, 0, 0, 0]]
   const at = (p, q) => { const [y, z, w, u, d] = curve(R, p), a = q * 2 * PI, s = Math.sin(a), c = Math.cos(a), b = Math.exp(-(((c + .4) / .5) ** 2)), e = Math.sin(a * 5 + p * 8) * p * (1 - p) * 3.4; return [s * (w * (1 - .3 * Math.max(0, -c) ** 2) + b * 1.8 * Math.sin(p * PI) + e), y + c * (c > 0 ? u : d) + e * c, z + (c > 0 ? 3.4 * c * c : .6 * c) * (1 - p) ** 2] }
   dyedSurf(k, at, { m, ps: [0, .05, .16, .3, .46, .62, .78, .91, 1], qs: 24, wide: 74, high: 34, id: 74, turn: true }, { pat, ink, rain, d: .16, by: .82, move: [30, 8] })
-  const T = q => { const p = at(.012, q); return [p[0] * 1.02, 11.6 + (p[1] - 11.6) * 1.02, p[2] + .1 + .25 * Math.sin(q * 41)] }; k.tube(Array.from({ length: 25 }, (_, i) => T(i / 24)), .75, { m: white, n: 6, step: 1 })
-  surf(k, (p, q) => { const a = at(0, q); return [a[0] * lerp(1, .93, p), lerp(a[1], 11.8 + (a[1] - 11.8) * .95, p), a[2] - 3.4 * p] }, { m: white, ps: 1, qs: 22 }); surf(k, (p, q) => { const a = at(0, q); return [a[0] * lerp(.93, .86, p), 11.8 + (a[1] - 11.8) * lerp(.95, .9, p), lerp(a[2] - 3.4, -3, p)] }, { m: 'ink', ps: 1, qs: 22 })
+  // the hem: the edge turned back flat, two fingers wide, a little uneven
+  const hem = (p, q) => { const a = at(.005 + p * (.1 + .012 * Math.sin(q * 41)), q); return [a[0], a[1], a[2] + .5] }; surf(k, hem, { m: white, ps: 2, qs: 24, turn: true, id: 75 }); surf(k, (p, q) => { const a = hem(1, q); return [a[0] * (1 + .01 * p), 11.6 + (a[1] - 11.6) * (1 + .01 * p), a[2] - .8 * p] }, { m: white, ps: 1, qs: 24, turn: true, id: 75 })
+  surf(k, (p, q) => { const a = at(0, q); return [a[0] * lerp(1, .93, p), lerp(a[1], 11.8 + (a[1] - 11.8) * .95, p), a[2] + .5 - 3.9 * p] }, { m: white, ps: 1, qs: 22 }); surf(k, (p, q) => { const a = at(0, q); return [a[0] * lerp(.93, .86, p), 11.8 + (a[1] - 11.8) * lerp(.95, .9, p), lerp(a[2] - 3.4, -3, p)] }, { m: 'ink', ps: 1, qs: 22 })
   k.one(() => { for (const [x, l] of [[2.6, 9], [-1.6, 7]]) k.tube([[x, 1.2, 9.4], [x * 1.25, -2.4, 11.2], [x * 1.1, 1.2 - l, 12.4]], .34, { m: white, n: 4, step: 2 }) })
-  if (peak) { surf(k, (p, q) => { const g = (q * 2 - 1) * 1.15; return [Math.sin(g) * (9.6 - .5 * p), 18.3 + 5.6 * p, -.4 + Math.cos(g) * (10 - 1.4 * p)] }, { m: peak, ps: 2, qs: 10, turn: true }); const pk = d => (p, q) => { const g = (q * 2 - 1) * 1.0, w = Math.cos((q * 2 - 1) * PI / 2) ** .55; return [Math.sin(g) * 8.8 * (1 + .03 * p), 18.4 - 1.9 * p * w - d, 1.6 + Math.cos(g) * 8 + 3.6 * p * w] }; surf(k, pk(0), { m: peak, ps: 3, qs: 8 }); surf(k, pk(.6), { m: 'ink', ps: 1, qs: 8, turn: true }); surf(k, (p, q) => pk(.6 * p)(1, q), { m: peak, ps: 1, qs: 8 }) }
+  if (peak) { for (const [y, z] of [[19.7, 9.25], [21.5, 8.85]]) k.at(0, y, z, () => pale(k, () => k.lathe([[.68, 0], [.64, .5], [0, .6]], { axis: 'z', n: 8, m: 'metal' })), [-.22, 0, 0])
+    surf(k, (p, q) => { const g = (q * 2 - 1) * 1.15; return [Math.sin(g) * (9.6 - .5 * p), 18.3 + 5.6 * p, -.4 + Math.cos(g) * (10 - 1.4 * p)] }, { m: peak, ps: 2, qs: 10, turn: true }); const pk = d => (p, q) => { const g = (q * 2 - 1) * 1.0, w = Math.cos((q * 2 - 1) * PI / 2) ** .55; return [Math.sin(g) * 8.8 * (1 + .03 * p), 18.4 - 1.9 * p * w - d, 1.6 + Math.cos(g) * 8 + 3.6 * p * w] }; surf(k, pk(0), { m: peak, ps: 3, qs: 8 }); surf(k, pk(.6), { m: 'ink', ps: 1, qs: 8, turn: true }); surf(k, (p, q) => pk(.6 * p)(1, q), { m: peak, ps: 1, qs: 8 }) }
 })
 /** The trousers of the winter suit, printed side out: wide and straight down to the ankle, drawn together there by a tape over the boot, a second layer sewn on the knee. Give them as legs. to: where they end. */
-export const winterTrousers = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', pat = SPLINTER_THIN, tape = 'glow', leather = 'metal', fat = .1, to = 2.14 } = {}) => {
+export const winterTrousers = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, rain = 'panel', pat = SPLINTER_THIN, tape = 'glass', leather = 'metal', fat = .1, to = 2.14 } = {}) => {
   const pr = { pat, ink, rain, from: PI, by: .82 }, T = trousers({ m, fat, to, puff: .1, fly: false, boots: { m: leather, cap: false }, wear: Object.assign((k, b, s, S) => {
     dyeOn(k, S, { n: 18, seg: 1.8, id: 63 }, { ...pr, move: [s * 13, 40] }); cloth(k, [[to - .1, .02, .3, .33, .33, 2], [to, .02, .3, .33, .33, 2], [b, .02, .27, .31, .29, 2]], { m: leather, n: 12, seg: 1 })
     strap(k, S, [[-to + .13, 1.2], [-to + .13, 1.6], [-to + .13, 2.0]], 2, { m: tape, h: .3, d: .4, seg: 2 }); lay(k, S, -to + .13, 1.55, () => { for (const x of [-.7, .7]) k.at(x, 0, 0, () => k.tube([[0, 0, .3], [x, -3, 1], [x * 1.6, -6.4, .6]], .45, { m: tape, n: 4, step: 2 })) }, { d: .05 })
@@ -159,12 +159,12 @@ export const winterTrousers = ({ m = 'main', ink = { b: 'frame', g: 'panel' }, r
   return { ...T, seat(k) { return T.seat(k) }, thigh(k, a, s) { const S = T.thigh(k, a, s); dyeOn(k, S, { n: 18, seg: 2, id: 63 }, { ...pr, move: [s * 13 + 21, 5] }); return S } }
 }
 
-/** Field glasses 6 x 30 as a man holds them, in centimetres around the hinge: the eyepieces to -Z, the lenses to +Z. m: their slot, lens: that of the glass. */
-export const fieldGlasses = (k, { m = 'metal', lens = 'glass' } = {}) => {
+/** Field glasses 6 x 30 as a man holds them, in centimetres around the hinge: the eyepieces to -Z, the lenses to +Z. m: their slot, lens: that of the glass, which shines a little at one place. */
+export const fieldGlasses = (k, { m = 'metal', lens = 'ink', shine = 'trim' } = {}) => {
   const turn = (prof, slot = m, n = 12) => k.lathe(prof, { axis: 'z', n, m: slot })
   k.mirror(() => {
     k.at(3.2, .3, 0, () => { turn([[0, -5.4], [1.75, -5.4], [1.8, -4.4], [1.35, -4], [1.35, -2.8], [1.6, -2.6], [1.6, -1.5], [0, -1.5]]); k.at(0, 0, -5.42, () => k.lathe([[1.2, 0], [0, 0]].reverse(), { axis: 'z', n: 10, m: 'ink' })) })
-    k.at(4.4, 0, .5, () => k.box(5.6, 4.6, 4.2, { m, b: .7 })); k.at(5.7, -.2, 0, () => { turn([[1.9, 2.4], [1.75, 3], [1.75, 4.6], [2.15, 5], [2.15, 6.2], [1.7, 6.2]]); k.at(0, 0, 5.8, () => turn([[1.72, 0], [0, .25]], lens)) })
+    k.at(4.4, 0, .5, () => k.box(5.6, 4.6, 4.2, { m, b: .7 })); k.at(5.7, -.2, 0, () => { turn([[1.9, 2.4], [1.75, 3], [1.75, 4.6], [2.15, 5], [2.15, 6.2], [1.7, 6.2]]); k.at(0, 0, 5.8, () => { turn([[1.72, 0], [0, .25]], lens); k.at(.5, .6, .16, () => k.lathe([[.5, 0], [0, .1]], { axis: 'z', n: 6, m: shine })) }) })
   })
   k.at(0, .2, .2, () => { turn([[0, -2.6], [.8, -2.6], [.8, 3.2], [0, 3.2]], m, 8); k.box(3.6, 1.4, 1.1, { m, b: .2 }) }); k.at(0, 0, -2.2, () => k.box(4, 1, .9, { m, b: .2 }))
 }
@@ -183,13 +183,13 @@ export const glassesStrap = (k, S, { at, bones = {}, wide = 7, m = 'metal', w = 
 const SCOUT = { ...STAND, foot: [.68, .92, -.7], bow: .05, chest: .22 }, GLASSES = [.06, 2.58, 1.62]
 models['de-inf-jaeger-scout'] = {
   family: 'de-jaeger', real: true,
-  paint: { main: '#959a80', panel: '#4a7059', trim: '#e4ddcd', frame: '#5b412e', metal: '#36373a', rubber: '#73776a', glow: '#ab9c7e', accent: '#d9a785', ink: '#15120f', glass: '#8fa3a8' },
+  paint: { main: '#959a80', panel: '#4a7059', trim: '#e4ddcd', frame: '#5b412e', metal: '#36373a', rubber: '#73776a', glow: '#ffffff', accent: '#d9a785', ink: '#15120f', glass: '#ab9c7e' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.5, .44, 1.0], rot: [.04, -.1, .05], right: [-.59, -.48, -.65], free: true }, bones: SCOUT, look: -.02, gun: held(fineG43(sniperG43), { bar: [-.1, .92, .37], back: [-.94, -.03, .33] }), gunOptions: { tuft: false },
-    left: { at: GLASSES, rot: [.12, .02, 0], swing: .02, draw: k => cm(k, () => fieldGlasses(k)), grip: { at: [5.6 * CM, -.6 * CM, 1.5 * CM], bar: [.02, .15, -.99], back: [.97, .05, .26], pole: [.09, -.97, -.21], thick: 3.4 } },
+    left: { at: GLASSES, rot: [.12, .02, 0], swing: .02, draw: k => cm(k, () => fieldGlasses(k)), grip: { at: [5.6 * CM, -.6 * CM, .4 * CM], bar: [.02, .15, -.99], back: [.97, .05, .26], pole: [.09, -.97, -.21], thick: 3.4 } },
     coat: winterJacket(), legs: winterTrousers(),
     head(k) { tiredFace(k, { who: 'c', beard: .7 }); winterHood(k) },
     chest(k, S) { glassesStrap(k, S, { at: GLASSES, bones: SCOUT }) },
-    ...(({ belt }) => ({ belt }))(kit({ ammo: 'rifle', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', extra: { belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k, { stud: 'glow' }), { w: 21, h: 13, off: .5 }) } } })),
+    ...(({ belt }) => ({ belt }))(kit({ ammo: 'rifle', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', extra: { belt(k, S) { rest(k, S, BELT, around(S, BELT, .15), () => g43Pouch(k), { w: 21, h: 13, off: .5 }) } } })),
   }),
 }

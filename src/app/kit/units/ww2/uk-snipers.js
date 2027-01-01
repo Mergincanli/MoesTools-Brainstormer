@@ -23,12 +23,12 @@ export const mk2Sacking = (k, { m = 'panel', web = 'trim', tilt = .06, loops = [
 })
 
 /** The Boys on its leg: where its middle is, in metres. */
-const LAIR = [0, .312, 0]
+const LAIR = [0, .194, 0]
 /** How he lies behind it: his right shoulder in the pad, his cheek at the left of the butt, his legs apart. */
 export const LYING = {
-  at: [.262, .135, -.9], turn: -.25, tip: 1.45, lean: 1.12, look: .25, nod: .1, tilt: .22,
-  legs: [{ at: [.7, .08, -1.58], knee: [1, -.1, 0], toe: [.8, -.35, -.6], up: [.3, -.5, .8] }, { at: [.15, .08, -1.66], knee: [-1, -.1, .2], toe: [-.8, -.35, -.6], up: [-.3, -.5, .8] }],
-  arms: [{ at: [0, .177, -.294], bar: [0, .75, -.66], back: [.87, .33, .38], on: [.34, .12, -.56], r: 2 }, { at: [0, .178, -.03], bar: [0, .91, -.41], back: [-.87, .21, .46], on: [-.28, .04, -.3], r: 1.8, trigger: true }],
+  at: [.185, .137, -.8], turn: -.12, tip: 1.44, lean: 1.48, twist: -.15, look: .116, nod: .17, tilt: .34,
+  legs: [{ at: [.62, .07, -1.56], knee: [1, -.1, 0], toe: [.8, -.35, -.6], up: [.3, -.5, .8] }, { at: [.06, .07, -1.62], knee: [-1, -.1, .2], toe: [-.8, -.35, -.6], up: [-.3, -.5, .8] }],
+  arms: [{ at: [0, .059, -.294], bar: [-.3, .75, -.66], back: [.68, .62, .4], on: [.4, .12, -.5], r: 2 }, { at: [0, .06, -.03], bar: [0, .91, -.41], back: [-.71, .29, .64], on: [-.34, .06, -.34], r: 1.8, trigger: true }],
 }
 
 // A private of the infantry on the Belgian border of France, January 1940, on his belly behind the Boys: its one leg stands on its foot before him, the pad in his right shoulder, his left hand on the handle under the butt. The jerkin over his battledress, the flat helmet in a cover of sacking, collar shut, knitted gloves, small pack with the rolled gas cape. Without a telescope: the army had none for this rifle.
@@ -36,13 +36,13 @@ models['uk-inf-sniper-boys'] = {
   family: 'uk-snipers', real: true,
   paint: { main: '#6a5c42', panel: '#75694a', trim: '#a69c77', frame: '#573b27', metal: '#34383c', rubber: '#8d8f88', glow: '#ffffff', accent: '#d6a482', ink: '#15120f', glass: '#b0904a' },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), g = rig.add('main', tur, k => real(k, () => k.at(...LAIR, () => inCm(spare(k), () => boys.draw(k, { steel: 'rubber' })))))
+    const tur = rig.node(null, [0, 0, 0]), g = rig.add('main', tur, k => real(k, () => k.at(...LAIR, () => inCm(spare(k), () => boys.draw(k, { steel: 'rubber', leg: .75 })))))
     rig.add('turret', tur, k => real(k, () => posed(k, {
-      glove: 'main', coat: jerkin({ shut: true, edge: 'frame' }), legsOf: { ...D.serge(), cloth: 'main' },
+      glove: 'main', coat: jerkin({ shut: true, edge: 'frame' }), legsOf: { ...D.serge({ pockets: false }), cloth: 'main' },
       head(k) { face(k, { who: 'd', beard: .6, tired: .9 }); mk2Sacking(k) },
-      belt(k, S) { D.belt37(k, S); hang(k, S, BELT - .04, around(S, BELT, .68), () => D.bottle37(k, { m: 'main' }), { off: 1.2 }) },
-      chest(k, S) { D.straps37(k, S); k.mirror(() => hang(k, S, .74, .8, () => D.pouch37(k), { off: .3 })) },
-      back: (k, S) => hang(k, S, 2.0, PI, () => { D.pack37(k); k.at(0, 5.4, 6, () => D.capeRoll(k)) }, { off: 1 }), ...LYING,
+      belt(k, S) { D.belt37(k, S, { d: 2.6 }); hang(k, S, BELT - .04, around(S, BELT, .68), () => D.bottle37(k, { m: 'main' }), { off: 3 }) },
+      chest(k, S) { D.straps37(k, S, { d: 1.9, corner: [.7, 1.8, -.96] }); k.mirror(() => hang(k, S, .74, 1.0, () => D.pouch37(k), { off: .3 })) },
+      back: (k, S) => hang(k, S, 1.74, PI, () => { D.pack37(k); k.at(0, 5.4, 6, () => D.capeRoll(k)) }, { off: 1 }), ...LYING,
     })))
     rig.main = { ...g, mouth: [[0, LAIR[1] * M, 1.16 * M]] }
     return { tur }

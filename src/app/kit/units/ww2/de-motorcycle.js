@@ -143,14 +143,14 @@ models['de-motorcycle-bmw-r75-sidecar'] = {
     roll(rig, [[0, AT.front, ...W], [0, AT.rear, ...W]], wireWheel, { node: bike, steer: 9 }); roll(rig, [[0, AT.side, ...W]], (k, r, w) => k.at(0, 0, 0, () => wireWheel(k, r, w), [0, 0, 0], [-1, 1, 1]), { node: rig.node(null, [AT.wheel * M, 0, 0]), steer: 9 })
     rig.add('body', bike, k => real(k, () => { r75(k); inSlots(k, RIDER, () => figure(k, kradfahrer({
       who: 'a', beard: .5, eyes: true, map: true, at: [0, .915, -.29], tip: .12, lean: .36, nod: .06, look: .04,
-      arms: [1, -1].map(s => ({ at: [s * .357, 1.057, .235], bar: [-s * .9, .1, .43], elbow: [s, -.7, -.3], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .24, .36, -.16], toe: [s * .12, -.08, 1], knee: [s * .4, .4, 1] })),
+      arms: [1, -1].map(s => ({ at: [s * .357, 1.057, .235], bar: [-s * .9, .1, .32], elbow: [s * .25, -.82, -.22], r: 2 })), legs: [1, -1].map(s => ({ at: [s * .24, .36, -.16], toe: [s * .12, -.08, 1], knee: [s * .4, .4, 1] })),
     }))) }))
     rig.add('body', car, k => real(k, () => { sidecar(k); post(k) }))
     // the gun turns with the man behind it
     const tur = rig.node(car, [0, .55 * M, -.45 * M]), up = -.06, G = [0, .41, .4]
     rig.add('turret', tur, k => real(k, () => k.at(0, -.55, .45, () => inSlots(k, RIDER, () => figure(k, kradfahrer({
       who: 'c', beard: .8, tin: false, boots: false, bare: false, at: [.02, .58, -.49], tip: -.1, lean: .22, nod: .1, look: -.06,
-      arms: [{ at: [.03, .93, -.2], bar: [0, .1, 1], elbow: [1, -.8, 0], r: 2.6 }, { at: [-.005, .87, -.1], bar: [0, 1, .34], way: 'grip', elbow: [-1, -.7, -.3], r: 1.8 }],
+      arms: [{ at: [.03, .93, -.2], bar: [.2, .08, 1], elbow: [1, -.64, .2], r: 2.6 }, { at: [-.005, .87, -.1], bar: [-.08, 1, .34], way: 'grip', elbow: [-1, -.52, -.08], r: 1.8 }],
       legs: [1, -1].map(s => ({ at: [s * .1, .3, .42], shoe: false, knee: [s * .08, 1, .3], toe: [0, 0, 1] })),
     }))))))
     const g = rig.add('main', tur, k => real(k, () => k.at(...G, () => k.at(0, 0, 0, () => inSlots(k, { metal: 'frame' }, () => guns.mg34.draw(k, { legs: 'shut', drum: true })), [0, 0, 0], .01), [up, 0, 0])))

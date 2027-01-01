@@ -1,8 +1,7 @@
 // US Rangers and raiders. Also the bazookas M1A1 and M9 and the bag for their rockets, for whoever carries them.
-import { BELT, around, hang, ribbon, sack, soldier, surf, trousers } from './people.js'
-import { form, hide } from '../../beasts.js'
+import { BELT, around, guns, hang, ribbon, sack, soldier, surf, trousers } from './people.js'
 import { fin, lerp } from '../../forms.js'
-import { canteen, chevron, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, jumpBoots, maskBag, mk2, packStraps, painted, pistolBelt, pistolPouch, rangers, sewn, slingStrap, softPocket, trenchKnife, woolTrousers } from './us-dress.js'
+import { canteen, chevron, fieldFace, fieldJacket41, firstAid, haversack, helmetM1, holster, jumpBoots, maskBag, mk2, packStraps, painted, pistolBelt, pistolPouch, rangers, sewn, slingStrap, softPocket, toned, trenchKnife, woolTrousers } from './us-dress.js'
 
 export { assaultMask } from './us-dress.js'
 
@@ -59,13 +58,13 @@ export const rocketBag = (k, { m = 'trim', rocket = 'panel', w = 23, h = 44, d =
   // the tabs of the sling at both ends of the mouth
   for (const e of [1, -1]) k.at(e * (w * .5 - .2), -4.5, d * .5, () => k.box(1.2, 10, 3.8, { m, b: .2 }))
 }
-/** The orange lozenge with the black number of the battalion, painted low on the back of a Ranger's helmet above the strap: give it to helmetM1 as dress. n: '2' or '5', null for none. */
-export const lozenge = (k, H, { m = 'trim', n = '2', t = .6, w = 9.6, h = 6.4 } = {}) => { const B = painted(k, H, PI, t); B.area([[-w / 2, 0], [0, -h / 2], [w / 2, 0], [0, h / 2]], m, .02); if (n) B.text(n, 0, 0, 3.2, 'ink', .14, { w: .62, thick: .22 }) }
+/** The orange lozenge with the black number of the battalion, painted low on the back of a Ranger's helmet above the strap: give it to helmetM1 as dress. n: '2' or '5', null for none. bar: the slot in whose light tone the short level bar of a sergeant lies under it, null for none. */
+export const lozenge = (k, H, { m = 'trim', n = '2', t = .6, w = 9.6, h = 6.4, bar = null } = {}) => { const B = painted(k, H, PI, t); B.area([[-w / 2, 0], [0, -h / 2], [w / 2, 0], [0, h / 2]], m, .02); if (n) B.text(n, 0, 0, 3.2, 'ink', .14, { w: .62, thick: .22 }); if (bar) toned(k, { [bar]: [bar, 'light'] }, () => B.area([[-3.1, -h / 2 - 2.3], [3.1, -h / 2 - 2.3], [3.1, -h / 2 - .5], [-3.1, -h / 2 - .5]], bar, .03)) }
 
 // A private first class of the 2nd Ranger Battalion on the bluffs over Omaha Beach, 6 June 1944, his feet braced, about to fire: the M1A1 bazooka on his shoulder, one long dark pipe with a grip and a shoulder board of brown wood, a wide shade of sheet metal at the muzzle and a frame of wire at the breech; the bare deep helmet with the orange lozenge low on its back, a light field jacket with the blue diamond, brown wool trousers over tall laced boots. The black bag of the assault gas mask on his breast, the haversack behind, a pistol, a tall canvas bag with rockets.
 models['us-inf-ranger-bazooka'] = {
   family: 'us-raiders', real: true,
-  paint: { main: '#a4996f', panel: '#67583a', trim: '#e0602a', frame: '#6a412d', metal: '#42433f', rubber: '#4d5138', glow: '#c48a14', accent: '#d39d78', ink: '#15120f', glass: '#1f4796' },
+  paint: { main: '#a4996f', panel: '#67583a', trim: '#e67c16', frame: '#6a412d', metal: '#42433f', rubber: '#4d5138', glow: '#e67c16', accent: '#d39d78', ink: '#15120f', glass: '#1f4796' },
   build: (rig, u) => soldier(rig, u, {
     pose: { shoulder: [-.82, 2.4, .02], rot: [-.03, .03, 0], right: [-1.5, -1.23, .1], left: [1.5, -1.25, 0], palm: [-.87, -.13, .48], palm2: [-.42, -.91, 0] }, gun: { ...m1a1, grip: { ...m1a1.grip, bar: [-.13, .99, .04] }, grip2: { ...m1a1.grip2, back: [-.42, -.91, 0], pole: [1.5, -1.25, 0] } }, gunOptions: { m: 'rubber', sling: false }, bones: { foot: [.86, 1.3, -1.02], waist: 5.72, hip: [.55, 4.82], chest: .55, bow: .04, neck: 2.28, headZ: .3 }, look: .03,
     coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => chevron(k, S, { m: 'main' }) }), legs: woolTrousers({ tall: true }),
@@ -77,27 +76,8 @@ models['us-inf-ranger-bazooka'] = {
   }),
 }
 
-/**
- * The Thompson M1A1 of 1943 and 1944, 81 cm long: a plain square body, the knob of the bolt at its right side, a smooth thin barrel without rings and without a brake, a straight fore end with a long groove, a wooden pistol grip with places for the fingers, a stock that drops far, a sight behind between two fixed ears.
- * long: the magazine for thirty rounds instead of twenty. strap: the slot of its web sling, null for none; sag: which way is down for it, as [y, z] of the weapon.
- */
-export const thompsonM1A1 = { len: 81, butt: [0, -14.5, -42.4], grip: { at: [0, -9.6, -6.1], bar: [0, .91, .41], thick: 1.9 }, grip2: { at: [0, -2.3, 22.6], thick: 2.2 }, muzzle: 38, draw(k, { long = false, strap: st = 'trim', sag = [-1, 0] } = {}) {
-  const m = 'metal', w = 'frame', { turn, box, wire } = parts(k, m), wood = (rows, e = 2.7) => hide(k, form(rows.map(([z, a, b, x]) => [0, (a + b) / 2, z, x, (a - b) / 2, (a - b) / 2, e])), { m: w, n: 12, seg: 1 })
-  // the stock with its steel plate, the bolt through it
-  wood([[-42.6, -8.7, -20.7, 1.7], [-41.6, -8.2, -20.6, 2.1], [-34, -5.9, -17.1, 2.15], [-27.6, -4.6, -14.0, 2.05], [-21.6, -3.6, -10.8, 1.9], [-16, -3.0, -8.0, 1.75], [-11.6, -2.8, -5.8, 1.6]]); fin(k, [[-43.4, -8.2], [-42.3, -7.9], [-41.8, -20.9], [-42.8, -21.0]], 4.1, { m, b: .3 })
-  // the body, the frame below it, the grip, the guard and the trigger
-  fin(k, [[-21.4, -.9], [-20.4, .6], [-19, 1.0], [12.6, 1.0], [12.6, -3.3], [-19.6, -3.3], [-21.4, -2.6]], 3.9, { m, b: .35 }); fin(k, [[-13, -3], [8.6, -3], [8.6, -5.2], [3.4, -6.4], [-2, -6.4], [-5, -5.6], [-13, -4.9]], 3.0, { m, b: .3 })
-  fin(k, [[-8.4, -5.0], [-3.0, -5.4], [-3.3, -7.2], [-4.4, -8.2], [-4.4, -9.6], [-5.6, -10.6], [-5.6, -12], [-6.6, -12.8], [-7.2, -15.3], [-8.4, -16], [-11.2, -15], [-10.6, -11.6], [-9.6, -8]], 3.3, { m: w, b: .8 })
-  wire([[0, -6.2, -2], [0, -8.6, -1.6], [0, -9, 2.2], [0, -8.2, 3.6], [0, -5.8, 3.9]], .42); wire([[0, -6.2, .4], [0, -7.8, 1.2]], .4); fin(k, [[3.6, -3.4], [7.3, -3.4], [7.3, long ? -23 : -16.6], [3.6, long ? -23 : -16.6]], 2.3, { m, b: .25 })
-  // the port and the knob of the bolt in its slot at the right, the catch at the left, the sight with its two ears
-  box(-1.9, .1, 6.9, .3, 1.5, 5.4, 'ink', .05); box(-1.92, -1.2, 2.6, .2, .5, 8, 'ink', 0); k.at(-3.1, -1.2, -1.6, () => k.lathe([[0, 0], [.9, .1], [.9, 1.5], [.6, 1.7]].map(([r, x]) => [r, x]), { axis: 'x', n: 8, m })); box(2.05, -3.6, 1.8, .5, 1.5, 3.4); box(2.05, -3.4, -5.4, .5, 1.1, 2.2)
-  k.mirror(() => k.at(1.35, 0, 0, () => fin(k, [[-20, .8], [-13, .8], [-14.4, 2.7], [-16.8, 2.7]], .5, { m, b: .1 }))); box(0, 1.6, -17, 2, 1.6, .6)
-  // the barrel, the sight in front, the fore end with its two grooves, the eyes of the sling
-  turn([[1.2, 12.4], [1.2, 13.6], [1.0, 14.6], [.9, 37.6], [.8, 38], [.5, 38], [.5, 36.6], [0, 36.6]], m, 9); fin(k, [[34.6, .8], [37.8, .8], [37.4, 2.7], [36.2, 2.7]], .7, { m, b: .1 })
-  wood([[12.6, -.6, -4.3, 1.75], [14.4, -.2, -4.5, 2.05], [24, -.2, -4.5, 2.1], [32.6, -.4, -4.1, 1.9], [34.4, -1.0, -3.5, 1.5]], 3.4); k.mirror(() => box(2.02, -2.3, 23, .18, .7, 13, 'ink', .05))
-  wire([[0, -4.2, 29.4], [-1.2, -5.8, 29.4], [1.2, -5.8, 29.4], [0, -4.2, 29.4]], .3); wire([[0, -17.8, -35.6], [-1.2, -19.6, -36.2], [1.2, -19.6, -36.2], [0, -17.8, -35.6]], .3)
-  if (st) ribbon(k, Array.from({ length: 12 }, (_, i) => { const t = i / 11, f = 4 * t * (1 - t) * 8.5; return [[-.6 * Math.sin(t * PI), lerp(-19.6, -5.8, t) + sag[0] * f, lerp(-36.2, 29.4, t) + sag[1] * f], [-1.3 * Math.sin(t * PI) ** .6, -sag[0], -sag[1]]] }), 3, .3, { m: st, under: true })
-} }
+/** The Thompson M1A1, which people.js draws; here for who asked for it under this name. */
+export const thompsonM1A1 = guns.thompson
 /** The canvas pouch for five magazines of the Thompson, twenty rounds each: five narrow pockets side by side, each with its own pointed flap and a snap, along the belt. at: where its middle lies on the belt. */
 export const fivePouch = (k, S, { m = 'trim', at = .17, n = 5, metal = 'metal' } = {}) => {
   const pt = (x, y, z, w, h, l, slot, b) => k.at(x, y, z + l / 2, () => k.box(w, h, l, { m: slot, b }))
@@ -116,14 +96,14 @@ export const stripes = (k, S, { n = 3, arcs = 0, m = 'main', dark = 'ink', y = -
 /** The trousers of the work suit with their very large pockets on the hips, bloused over tall laced boots, as Rangers wore them in Normandy. */
 export const workTrousers = ({ m = 'panel', shoe = 'frame', stud = 'metal', fat = .05 } = {}) => { const T = trousers({ m, fat, to: 1.44, puff: .08, boots: { m: shoe, lace: 'ink' }, wear: jumpBoots({ m: shoe }) }); return { ...T, thigh(k, a, s) { const S = T.thigh(k, a, s); softPocket(k, S, -.36, 1.5, { w: 21, h: 25, deep: 1.9, flap: .25, corner: .9, pleat: false, m, stud, studs: [[0, 1.8]], r: .95 }); return S } } }
 
-// A staff sergeant of the 2nd Ranger Battalion inland of the cliffs of Pointe du Hoc, 6 June 1944: he keeps watch at the lane while another man goes to the guns in the orchard. Bare helmet with the orange lozenge, light field jacket with the blue diamond and his stripes, work trousers with very large pockets, tall laced boots. No pack: a web belt with five short magazines, a knife, bandage, bottle, a hand grenade and one of the incendiary grenades for the guns. The Thompson M1A1 held across his breast, its muzzle up to his left.
+// A technical sergeant of the 2nd Ranger Battalion, who leads a platoon with his lieutenant, inland of the cliffs of Pointe du Hoc, 6 June 1944: he keeps watch at the lane while another man goes to the guns in the orchard. Bare helmet with the orange lozenge and the white bar of a sergeant under it, light field jacket over the brown wool shirt with the blue diamond and his stripes, work trousers with very large pockets, tall laced boots. No pack: a web belt with five short magazines, a knife, bandage, bottle, a hand grenade and one of the incendiary grenades for the guns. The Thompson M1A1 held across his breast, its muzzle up to his left.
 models['us-inf-ranger-thompson'] = {
   family: 'us-raiders', real: true,
-  paint: { main: '#ab9f78', panel: '#6b6d4c', trim: '#e0602a', frame: '#6e432c', metal: '#44464a', rubber: '#4d5138', glow: '#c48a14', accent: '#cf9a76', ink: '#15120f', glass: '#1f4796' },
+  paint: { main: '#ab9f78', panel: '#77633f', trim: '#e67c16', frame: '#6e432c', metal: '#44464a', rubber: '#585c3f', glow: '#e67c16', accent: '#cf9a76', ink: '#15120f', glass: '#1f4796' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-.72, .62, .98], rot: [-.52, .86, 0], right: [-.8, -.7, -.6], left: [.25, -1, -.1], palm: [-1, .1, 0], palm2: [-.6, -.7, 0] }, bones: { foot: [.7, 1.12, -.86], waist: 5.95, bow: .1, chest: .3 }, look: -.5,
-    gun: thompsonM1A1, gunOptions: { strap: 'main', sag: [-.87, -.5] }, coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => stripes(k, S, { arcs: 1 }) }), legs: workTrousers(),
-    head(k) { fieldFace(k, { who: 'a', stubble: .8 }); helmetM1(k, { strap: 'chin', web: 'main', dress: (q, H) => lozenge(q, H) }) },
+    gun: thompsonM1A1, gunOptions: { strap: 'main', sag: [-.87, -.5] }, coat: fieldJacket41({ patchOn: rangers, rankOn: (k, S) => stripes(k, S, { arcs: 2 }) }), legs: workTrousers({ m: 'rubber' }),
+    head(k) { fieldFace(k, { who: 'a', stubble: .8 }); helmetM1(k, { strap: 'chin', web: 'main', dress: (q, H) => lozenge(q, H, { bar: 'main' }) }) },
     belt(k, S) { const m = 'main'; pistolBelt(k, S, { m }); fivePouch(k, S, { m }); firstAid(k, S, { m, at: -.12 }); canteen(k, S, { m, at: .4 }); hang(k, S, BELT - .06, around(S, BELT, .315), () => k.at(0, -4.4, 3.6, () => mk2(k), [0, PI / 2, 0]), { off: 1.2 }); hang(k, S, BELT - .02, around(S, BELT, -.24), () => trenchKnife(k), { off: 1.4 }); hang(k, S, BELT - .1, around(S, BELT, -.36), () => k.at(0, -8, 3.8, () => thermite(k), [0, PI / 2, 0]), { off: 1.2 }) },
   }),
 }

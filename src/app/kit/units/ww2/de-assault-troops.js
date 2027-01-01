@@ -1,9 +1,10 @@
 // German assault troops: the man with the grenade bags, the night marksman, the camouflaged storm trooper and the sergeant with the Knight's Cross.
 import { Euler, Quaternion, Vector3 } from 'three'
 import { rect } from '../../shape.js'
-import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, drape, ribbon, shards, cm, CM, BELT } from './people.js'
+import { MAN, soldier, trousers, wraps, helmets, guns, hang, lay, around, drape, flex, ribbon, shards, strap, cm, CM, BELT } from './people.js'
 import { cap43, held, kit, mpPouch, pale, pistolHolster, rest, tiredFace, tunic } from './de-dress.js'
 import { SPLINTER, armySmock, assaultBadge, buttonRibbon, dyedShell, faceFringe, grenadeBundle, ironCross, leafy, neckCross } from './de-dress-special.js'
+import { finely } from './de-panzergrenadiers.js'
 
 export const models = {}
 const PI = Math.PI, lerp = (a, b, t) => a + (b - a) * t, bell = x => Math.exp(-x * x), smooth = (V, t) => { const s = Math.min(Math.max(t, 0), 1) * (V.length - 1), i = Math.min(V.length - 2, Math.floor(s)), f = s - i, a = V[i - 1] ?? V[i], b = V[i], c = V[i + 1], d = V[i + 2] ?? c; return b.map((_, j) => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f * f * f)) }
@@ -13,43 +14,69 @@ const flat = (k, pts, z, h, m, b = 0) => k.at(0, 0, z, () => k.plate(pts.map(([x
 const taper = (k, rows, m, { c = .7, x = 0, y = 0, z = 0 } = {}) => k.at(x, y, z, () => k.loft(rows.map(([q, w, d]) => ({ y: q, p: rect(w, d, Math.min(c, w * .3, d * .3)).map(([a, b]) => [a, b + d / 2]) })), { m }))
 
 // ================================================================ what assault troops carry
-/** The stick grenade of 1924 in centimetres, upright: its handle from -24 to 5, the head above. cap: the steel cap at the end of the handle; without it the end is open, ready to be pulled. from: only the handle up to this height, for one that looks out of a bag. m: the head, wood, steel: their slots. */
+/** The stick grenade of 1924 in centimetres, upright: its handle from -24 to 5, the head above. cap: the steel cap at the end of the handle; without it the steel thread and the open end show: the cord with its porcelain bead has been torn out, as it is when he throws. from: only the handle up to this height, for one that looks out of a bag. m: the head, wood, steel: their slots. */
 export const stickGrenade = (k, { m = 'rubber', wood = 'frame', steel = 'metal', cap = true, from = null } = {}) => {
   if (from === null) { k.lathe([[0, 5], [3.3, 5], [3.5, 5.4], [3.5, 12], [3.2, 12.6], [0, 12.7]], { n: 14, m }); k.lathe([[2.2, 4.2], [2.2, 5], [3.2, 5]], { n: 10, m }) }
   k.lathe([[0, -23.6], [1.5, -23.6], [1.75, -23.2], [1.75, -20.6], [1.5, -19.4], [1.65, -13], ...(from === null ? [[1.3, -3], [1.45, 3], [1.9, 3.2], [1.9, 5]] : [[1.5, from]])], { n: 9, m: wood })
-  if (cap) k.lathe([[0, -24.6], [1.7, -24.4], [1.95, -24], [1.95, -21.6], [1.75, -21.4]], { n: 9, m: steel }); else k.lathe([[1.1, -23.7], [0, -23.7]].reverse(), { n: 8, m: 'ink' })
+  if (cap) k.lathe([[0, -24.6], [1.7, -24.4], [1.95, -24], [1.95, -21.6], [1.75, -21.4]], { n: 9, m: steel }); else { k.lathe([[1.25, -24.9], [1.55, -24.9], [1.55, -23], [1.85, -22.9], [1.85, -22]], { n: 9, m: steel }); k.lathe([[1.25, -24.8], [0, -24.8]].reverse(), { n: 8, m: 'ink' }) }
 }
 /**
- * One of the two bags for stick grenades of 1942, in centimetres from the middle of its upper edge, its back on z = 0: 40 cm of grey canvas, flat when empty, stuffed here with grenades whose heads bulge below. s: 1 the left one, -1 the right one (the strap to the other bag sits at its inner corner).
- * open: the flap is tucked behind and so many handles look out. m: canvas, web: the leather of strap and buckle, wood: the handles.
+ * One of the two bags for stick grenades of 1942, in centimetres from the middle of its upper edge, its back on z = 0: 25 by 40 cm of grey-green canvas, flat when empty, stuffed here with grenades whose heads bulge below. s: 1 the left one, -1 the right one (the strap to the other bag sits at its inner corner).
+ * open: the flap is tucked behind and so many handles look out. m: canvas, web: the blackened leather of strap and buckle, loop: the brown web that joins the two, wood: the handles.
  */
-export const grenadeBag = (k, { s = 1, open = 0, m = 'panel', web = 'frame', wood = 'frame', steel = 'metal', w = 18, h = 36 } = {}) => {
-  const n = 32, heads = [-5.8, .3, 5.9], T = y => 4.6 + 2.9 * bell((y + h - 8) / 8) + (open ? 1.2 : -1.2) * bell((y - 1) / 6), W = y => w / 2 * (1 + .07 * bell((y + h - 9) / 8) - .05 * bell((y + 15) / 7)), ring = (y, q = 1) => Array.from({ length: n }, (_, j) => {
-    const a = j / n * 2 * PI, S = Math.sin(a), C = Math.cos(a), x = Math.sign(S) * Math.abs(S) ** .62 * W(y) * q, f = Math.max(0, C) ** .5, bump = heads.reduce((t, c) => t + bell((x - c) / 2.1), 0) - .7
-    return [x, y - (q < 1 ? 0 : .7 * Math.cos(x * .5) * bell((y + h) / 5)), C > 0 ? Math.max(.1, T(y) * f * q * (1 + .42 * bump * bell((y + h - 9) / 5.5) + .13 * bump * bell((y + 12) / 9))) : -.1 * Math.max(0, -C)]
+export const grenadeBag = (k, { s = 1, open = 0, m = 'panel', loop = 'glass', web = 'metal', wood = 'frame', steel = 'metal', w = 20.5, h = 38 } = {}) => {
+  const n = 20, heads = [-6.7, .2, 6.8], T = y => 4.6 + 2.9 * bell((y + h - 8) / 8) + (open ? 1.2 : -1.2) * bell((y - 1) / 6), W = y => w / 2 * (1 + .07 * bell((y + h - 9) / 8) - .05 * bell((y + 15) / 7)), ring = (y, q = 1) => Array.from({ length: n }, (_, j) => {
+    const a = (j / (n - 1) - .5) * PI, S = Math.sin(a), C = Math.cos(a), x = Math.sign(S) * Math.abs(S) ** .62 * W(y) * q, f = Math.max(0, C) ** .5, bump = heads.reduce((t, c) => t + bell((x - c) / 2.1), 0) - .7
+    return [x, y - (q < 1 ? 0 : .7 * Math.cos(x * .5) * bell((y + h) / 5)), C > 1e-6 ? Math.max(.1, T(y) * f * q * (1 + .42 * bump * bell((y + h - 9) / 5.5) + .13 * bump * bell((y + 12) / 9))) : 0]
   })
   drape(k, [...(open ? [ring(-1.6, .9), ring(.3, .97)] : [ring(.2, .8), ring(.1, .97)]), ring(-1), ring(-5), ring(-10), ring(-15), ring(-19), ring(-22.5), ring(-25.5), ring(-28), ring(-31), ring(-33.6), ring(-h + .6, .95), ring(-h - .1, .75), ring(-h - .2, .02)], { m, id: 93 })
-  if (open) { k.at(0, -1.4, 2, () => k.box(w * .86, .2, 3, { m: 'ink', b: 0 })); for (let i = 0; i < open; i++) k.at([-5.4, .2, 5.4][i], -15 - [1.6, 0, 2.6][i], 2.7, () => stickGrenade(k, { wood, steel, from: -8 }), [[0, .03, 0][i], 0, PI + [-.05, .02, .06][i]]) }
+  if (open) { k.at(0, -1.4, 2, () => k.box(w * .86, .2, 3, { m: 'ink', b: 0 })); for (let i = 0; i < open; i++) k.at([-6.2, .2, 6.2][i], -15 - [1.6, 0, 2.6][i], 1.7, () => stickGrenade(k, { wood, steel, from: -8 }), [[0, .03, 0][i], 0, PI + [-.05, .02, .06][i]]) }
   else {
     flat(k, [[-w / 2 + .3, .6], [w / 2 - .3, .6], [w / 2 + .1, -6.4], [w / 2 - 2.6, -9.6], [-w / 2 + 2.6, -9.6], [-w / 2 - .1, -6.4]], T(-6) + .1, .6, m, .15); k.at(0, .3, T(0) / 2 + .3, () => k.box(w - .6, .7, T(0) + .8, { m, b: .25 }))
     flat(k, [[-1.1, -16.4], [0, -17.6], [1.1, -16.4], [1.1, -5], [-1.1, -5]], T(-6) + .7, .5, web); pale(k, () => { for (const q of [1, -1]) { k.at(0, -12 + q * 1.4, T(-12) + 1.4, () => k.box(3.4, .6, .5, { m: steel, b: 0 })); k.at(q * 1.5, -12, T(-12) + 1.4, () => k.box(.6, 3, .5, { m: steel, b: 0 })) } })
   }
   // the end of the strap sewn on the inner corner
-  k.at(-s * (w / 2 - 1.9), -1.4, T(-2) * .84, () => k.box(2.7, 4.4, .6, { m: web, b: .1 }))
+  k.at(-s * (w / 2 - 1.9), -1.4, T(-2) * .84 + .35, () => k.box(3.1, 4.4, .8, { m: loop, b: .1 }))
 }
 /** Both bags for stick grenades on their strap around the neck, one on each side of the breast. For chest(k, S). open: how many handles look out of the right one. y: where their upper edge hangs. */
-export const grenadeBags = (k, S, { open = 3, m = 'panel', web = 'frame', y = 1.72, v = .64, tilt = .05, ...o } = {}) => {
-  for (const s of [1, -1]) hang(k, S, 1.36, s * v, () => k.at(0, (y - 1.36) / CM, .4, () => grenadeBag(k, { s, m, web, open: s < 0 ? open : 0, ...o }), [0, 0, -s * tilt]))
+export const grenadeBags = (k, S, { open = 3, m = 'panel', web = 'metal', loop = 'glass', y = 1.78, v = .68, tilt = .05, ...o } = {}) => {
+  for (const s of [1, -1]) hang(k, S, 1.36, s * v, () => k.at(0, (y - 1.36) / CM, .4, () => grenadeBag(k, { s, m, web, loop, open: s < 0 ? open : 0, ...o }), [0, 0, -s * tilt]))
   const way = [[y - .02, .2, 4.4], [1.9, .27, 2.6], [2.08, .56, 2.6], [2.2, 1.2, 2.9], [2.25, 2.1, 3], [2.25, PI, 3.3]], all = [...way, ...way.slice(0, -1).reverse().map(([a, b, c]) => [a, 2 * PI - b, c])], N = 40
-  ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const [a, b, up] = smooth(all, i / N), u = S.to(a); return [S.out(u, b).map((x, j) => x + S.normal(u, b)[j] * up * CM), S.normal(u, b)] }), 2.6 * CM, .4 * CM, { m })
+  ribbon(k, Array.from({ length: N + 1 }, (_, i) => { const [a, b, up] = smooth(all, i / N), u = S.to(a); return [S.out(u, b).map((x, j) => x + S.normal(u, b)[j] * up * CM), S.normal(u, b)] }), 3 * CM, .4 * CM, { m: loop })
 }
-/** Wet clay smeared on a helmet H with the fingers and dried there (in dress(k, H)): broad strokes from the crown to the rim, so that the steel does not shine. m: the clay, id: that of the helmet, so that no line runs around them. */
-export const claySmears = (k, H, { m = 'panel', id = 72, n = 7 } = {}) => shards(k, H, Array.from({ length: n }, (_, i) => {
-  const r = q => ((Math.sin(i * 12.9898 + q * 78.233) * 43758.5453) % 1 + 1) % 1, a = i / n * 2 * PI + .5 * r(1), t0 = .12 + .22 * r(2), t1 = .6 + .26 * r(3), w = .14 + .08 * r(4), turn = (r(5) - .5) * .5, N = 8
-  return [1, -1].flatMap(e => Array.from({ length: N }, (_, j) => { const f = (e > 0 ? j + .5 : N - j - .5) / N, t = t0 + (t1 - t0) * f; return [a + turn * f + e * w * Math.sin(PI * f) ** .6 * (1 + .28 * Math.sin(f * 7 + 6 * r(6 + e))) / Math.max(.45, Math.sin(t * PI / 2)), t] }))
-}), m, { id, d: .3 })
-/** Marching boots with a stick grenade pushed into one of them, its head above the shaft on the outer side. J: the boots, side: 1 the left one, -1 the right one, y: where the shaft ends. */
-export const withGrenade = (J, { side = -1, m = 'rubber', wood = 'frame', y = .86 } = {}) => Object.assign((k, b, s, S) => { J(k, b, s, S); if (s === side) k.at(.4, -y + .2, .06, () => cm(k, () => stickGrenade(k, { m, wood })), [.02, 0, -.34]) }, { foot: J.foot, boots: J.boots })
+/**
+ * The MP 40 with its stock folded forward, in the centimetres of guns.mp40: the two arms lie flat along the sides of the lower body, the shoulder piece is turned around its front end and holds it from below, just behind the housing of the magazine.
+ */
+export const mp40Shut = { ...guns.mp40, draw(k, o) {
+  // the folded stock of people.js hangs down behind the magazine: left out
+  flex(k, null, () => guns.mp40.draw(k, { ...o, shut: true }), (...P) => P.every(([x, y, z]) => Math.abs(x) > 1.6 && y < -3.5 && y > -9 && z > -8.6 && z < 18.6 && Math.abs(x) < 3.1) || P.every(([x, y, z]) => Math.abs(x) < 1.4 && y < -7.3 && z > 17.9 && z < 19.7))
+  k.mirror(() => {
+    k.at(2.25, -4.5, 2, () => k.box(.7, 1.15, 21.6, { m: 'metal', b: .2 })); k.at(1.9, -3.9, -8.8, () => k.lathe([[1.9, 0], [1.9, .7], [1.2, 1], [1.2, 1.5], [0, 1.6]], { axis: 'x', n: 10, m: 'metal' })); k.at(2.4, -4.5, 12.6, () => k.lathe([[.9, 0], [.8, .5], [0, .6]], { axis: 'x', n: 8, m: 'metal' }))
+    k.tube([[2.35, -5.3, 18.4], [2.5, -4.9, 15.4], [2.5, -4.7, 12.6], [2.4, -5.8, 9.6], [1.9, -7.2, 7]], .42, { m: 'metal', n: 5, step: 2 })
+  })
+  k.at(0, -7.1, 7.2, () => k.box(3.9, .55, 1.7, { m: 'metal', b: .15 }), [.5, 0, 0]); k.at(0, -5.4, 18.6, () => k.box(4.9, 1, .5, { m: 'metal', b: .1 }))
+} }
+/** Wet clay smeared on a helmet H with the fingers and dried there (in dress(k, H)), so that the steel does not shine: each smear is the track of four fingers, thin where the hand lifts, across each other and never the same way. m: the clay, id: that of the helmet, so that no line runs around them, n: how many smears. */
+export const claySmears = (k, H, { m = 'panel', id = 72, n = 9 } = {}) => {
+  const r = (i, q) => ((Math.sin(i * 12.9898 + q * 78.233) * 43758.5453) % 1 + 1) % 1, L = []
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 2 * PI + .5 * r(i, 1), t = .3 + .5 * r(i, 2), turn = -.9 + 1.5 * r(i, 3) + (i % 3 === 0 ? 1.1 : 0), long = 5 + 4.5 * r(i, 4), c = Math.cos(turn), s = Math.sin(turn), place = (x, y) => { const q = Math.min(.97, Math.max(.06, t + (-x * s + y * c) / 21)); return [a + (x * c + y * s) / (12.5 * Math.max(.4, Math.sin(q * PI / 2))), q] }
+    for (let f = 0; f < 4; f++) { const e = j => r(i * 7 + f, j), x0 = -long * (.55 + .45 * e(1)), x1 = long * (.4 + .6 * e(2)), y = (f - 1.5) * 1.75, N = 5, w = .95 + .35 * e(3), bow = .5 * (e(4) - .5); L.push([1, -1].flatMap(g => Array.from({ length: N + 1 }, (_, j) => { const q = (g > 0 ? j : N - j) / N; return place(x0 + (x1 - x0) * q, y + bow * Math.sin(q * 5) + g * w * Math.sin(PI * (.06 + .88 * q)) ** .7 * (1 - .35 * q) * (1 + .3 * Math.sin(j * 2.6 + f * 2 + g))) }))) }
+  }
+  shards(k, H, L, m, { id, d: .25 })
+}
+/**
+ * Trousers in marching boots with a stick grenade pushed into one shaft: the handle is inside, the head stands just above the edge of the boot, which bulges there, and the cloth of the trousers gives way. J: the boots (wraps.jackboots({ y })), y: where their shaft ends, side: 1 the left one, -1 the right one, head, wood: the slots of the grenade, o: the other options of trousers().
+ */
+export const grenadeInBoot = ({ boots: J, y = .86, side = -1, head = 'rubber', wood = 'frame', ...o } = {}) => {
+  const T = trousers({ ...o, wear: Object.assign(() => {}, { foot: J.foot, boots: J.boots }), boots: { m: 'metal', cap: false, laces: false } })
+  return { ...T, shin(k, b, s) {
+    if (s !== side) { T.shin(k, b, s); J(k, b, s); return }
+    flex(k, ([X, Y, Z]) => [X - .92 * bell((Y + y - .2) / .3) * bell(Z / .25) * Math.max(0, X - .32), Y, Z], () => T.shin(k, b, s), null, .06)
+    flex(k, ([X, Y, Z]) => [X + .085 * bell((Y + y + .04) / .34) * bell(Z / .2) * Math.min(1, Math.max(0, X - .1) / .2), Y, Z], () => J(k, b, s), null, .06)
+    k.at(.395, -y, .02, () => cm(k, () => k.at(0, -1, 0, () => stickGrenade(k, { m: head, wood }))), [.03, 0, -.19])
+  } }
+}
 
 // A man of an assault party of the infantry, southern Russia, late summer 1942: he throws. Sleeves turned up, the collar open, the field blouse with pleated pockets under two canvas bags full of stick grenades that hang from his neck; three handles look out of the open one.
 // One grenade is in his right hand behind his head, its end open, one more in the right boot. The MP 40 with its stock folded is in his left hand, held by the housing of its magazine. Two canvas pouches for its long magazines, bread bag, bottle, mask tin and the short spade.
@@ -57,14 +84,14 @@ const COCKED = { place: [-1.55, 3.12, -1.22], rot: [-.9, .6, .3], right: [-1, -.
 const THROWN = { len: 36, trigger: false, grip: { at: [0, -17, 0], bar: [0, 1, 0], thick: 1.7, back: [-.7, 0, .7] }, muzzle: 0, draw: k => stickGrenade(k, { cap: false }) }
 models['de-inf-assault-mp40'] = {
   family: 'de-assault-troops', real: true,
-  paint: { main: '#737a67', panel: '#837b58', trim: '#b5ae94', frame: '#70472d', metal: '#38393c', rubber: '#4b5650', glow: '#ffffff', accent: '#d8a47e', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#737a67', panel: '#74765c', trim: '#b5ae94', frame: '#70472d', metal: '#38393c', rubber: '#4b5650', glow: '#ffffff', accent: '#d8a47e', ink: '#15120f', glass: '#80715a' },
   build(rig, u) {
     const r = soldier(rig, u, {
       pose: COCKED, bones: { waist: 5.86, hip: [.56, 4.96], foot: [.84, 1.35, -1.35], bow: -.04, chest: .55 }, look: .02,
-      gun: THROWN, left: { at: [1.2, .7, .6], rot: [.14, .04, -.1], draw: k => cm(k, () => guns.mp40.draw(k, { shut: true })), grip: { at: [0, -8 * CM, 23.6 * CM], bar: [0, 1, 0], back: [1, 0, .3], pole: [.6, -1, -.3], thick: 2 }, mouth: [[0, 0, 50 * CM]], swing: .1 },
-      coat: tunic({ year: 40, open: true, inner: 'rubber', rolled: true, rank: 1, step: [.16, -.06] }), legs: trousers({ m: 'main', to: .9, fat: .02, puff: .09, wear: withGrenade(wraps.jackboots({ y: .86 })), boots: { m: 'metal', cap: false, laces: false } }),
-      head(k) { tiredFace(k, { who: 'b', beard: .75 }); helmets.stahlhelm(k, { raw: false, id: 72, dress: (q, H) => claySmears(q, H) }) },
-      ...kit({ ammo: null, sling: false, felt: 'frame', bayonet: false, extra: { chest: (k, S) => grenadeBags(k, S), belt(k, S) { for (const s of [1, -1]) rest(k, S, BELT, around(S, BELT, s * .15), () => mpPouch(k, { s }), { w: 15, h: 24, off: .6, turn: s * .4 }) } } }),
+      gun: THROWN, left: { at: [1.2, .7, .6], rot: [.14, .04, -.1], draw: k => cm(k, () => mp40Shut.draw(k)), grip: { at: [0, -8 * CM, 23.6 * CM], bar: [0, 1, 0], back: [1, 0, .3], pole: [.6, -1, -.3], thick: 2 }, mouth: [[0, 0, 50 * CM]], swing: .1 },
+      coat: tunic({ year: 40, open: true, inner: 'rubber', rolled: true, rank: 1, step: [.16, -.06], breast: false, eagle: null }), legs: grenadeInBoot({ m: 'main', to: .9, fat: .02, puff: .09, boots: wraps.jackboots({ y: .86 }) }),
+      head(k) { tiredFace(k, { who: 'b', beard: .75 }); helmets.stahlhelm(k, { raw: false, id: 72, dress: (q, H) => claySmears(q, H, { m: 'glass' }) }) },
+      ...kit({ ammo: null, sling: false, felt: 'glass', paintM: 'rubber', bayonet: false, extra: { chest: (k, S) => grenadeBags(k, S), belt(k, S) { for (const s of [1, -1]) rest(k, S, BELT, around(S, BELT, s * .15), () => mpPouch(k, { s }), { w: 15, h: 24, off: .6, turn: s * .4 }) } } }),
     })
     // the grenade is no gun: what fires is the machine pistol in the other hand
     const [throwing, mp] = r.holds; throwing.mouth = undefined; rig.main = mp; rig.second = undefined; return r
@@ -112,7 +139,7 @@ export const nightPack = (k, { wood = 'trim', tin = 'rubber', web = 'panel', ste
     k.lathe([[0, -15], [5.2, -15], [5.7, -14.6], [5.7, -13.4], [6, -13.2], [6, 5.4], [6.4, 5.7], [6.4, 6.5], [6.15, 6.7], [6.15, 11.8], [5.8, 12.3], [0, 12.5]], { axis: 'x', n: 16, m: tin })
     for (let i = 0; i < 9; i++) { const a = i / 9 * PI * 2; k.at(-4.2, Math.cos(a) * 6, Math.sin(a) * 6, () => k.box(16, .5, .9, { m: tin, b: .15 }), [a, 0, 0]) }
     // its lid: the rim, the switch, two sockets
-    pale(k, () => k.lathe([[4.3, 12.4], [4.3, 12.9], [3.8, 12.9], [3.8, 12.4]], { axis: 'x', n: 16, m: tin })); k.lathe([[1.5, 12.4], [1.5, 13.8], [1, 14.2], [0, 14.2]], { axis: 'x', n: 10, m: steel }); k.at(14, 1.6, 1.2, () => k.box(.9, 5, 1, { m: steel, b: .3 }), [.6, 0, .15]); for (const z of [-2.6, 2.6]) k.at(0, -2.4, z, () => k.lathe([[1.1, 12.4], [1.1, 14.6], [0, 14.7]], { axis: 'x', n: 8, m: steel }))
+    pale(k, () => k.lathe([[4.3, 12.4], [4.3, 12.9], [3.8, 12.9], [3.8, 12.4]], { axis: 'x', n: 16, m: tin })); k.lathe([[1.5, 12.4], [1.5, 13.8], [1, 14.2], [0, 14.2]], { axis: 'x', n: 10, m: steel }); k.at(14, 1.6, 1.2, () => k.box(.9, 5, 1, { m: steel, b: .3 }), [.6, 0, .15]); for (const [y, z] of [[-2.4, -2.6], [-2.4, 2.6], [2.7, -2.4]]) k.at(0, y, z, () => k.lathe([[1.1, 12.4], [1.1, 14.6], [0, 14.7]], { axis: 'x', n: 8, m: steel }))
     for (const x of [-1, 8.6]) k.lathe([[6.1, x - 1.1], [6.45, x - 1], [6.45, x + 1], [6.1, x + 1.1]], { axis: 'x', n: 16, m: web })
     // from a plug in the lid a short cable goes up into the box
     k.tube([[14.4, -2.4, -2.6], [17.4, -1.6, -2.8], [17, 4.6, -1.6], [11.6, 8.2, -.6]], .42, { m: steel, n: 4, step: 3 })
@@ -125,23 +152,27 @@ export const gunTie = ({ pose: P, gun: g, bones = {} }) => {
   const B = { ...MAN, ...P.bones, ...bones }, turn = new Euler(...(P.rot ?? [0, 0, 0]), 'YXZ'), at = q => new Vector3(...q.map(x => x * CM)).applyEuler(turn), zero = new Vector3(...(P.butt ?? P.place)).sub(at(P.butt ? g.butt : g.grip.at ?? g.grip))
   const back = new Quaternion().setFromEuler(new Euler(B.bow, -B.chest, 0, 'YXZ')).invert(); return q => at(q).add(zero).applyQuaternion(back).toArray()
 }
-/** The two cables of the night sight: from the lamp and from the scope in a loop below the right forearm to the belt, around his right hip and up into the pack. tie: see gunTie(). hip: the way around the body as [height, angle, how far off]. */
-export const nightCables = (k, S, tie, { m = 'metal', hip = [[.16, -.5, 1.4], [.1, -1, 1.6], [.12, -1.6, 1.8], [.22, -2.15, 2.4], [.36, -2.5, 5]] } = {}) => {
-  const body = d => hip.map(([y, v, o]) => S(S.to(y + d * .07), v, (o + d * .3) * CM)), hang = (a, n) => a.map((x, i) => x - (i === 1 ? n : 0))
-  const run = (a, d, sag) => { const b = body(d); k.tube([...a.map(tie), hang(a.length && tie(a.at(-1)).map((x, i) => lerp(x, b[0][i], .55)), sag), ...b], .42 * CM, { m, n: 5, step: 4 }) }
-  run([[0, 22, -4.2], [-1.8, 21, -8], [-6.4, 14, -7.6], [-10.6, 4, -3.4], [-11.4, -6, -2.6]], 1, .3); run([[-10.6, 8.2, 3.6], [-12.6, 6.4, 3.4], [-12.6, -4, .4]], -1, .3)
+/**
+ * The two cables of the night sight: from the lamp on the left of the gun, from the scope in a loop below it, both inside the left forearm to the belt, around his left hip and into the lid of the tin of nightPack(). tie: see gunTie(). hip: the way around the body as [height, angle, how far off]. pack: where the pack hangs on S: [height, how far off in centimetres].
+ */
+export const nightCables = (k, S, tie, { m = 'metal', hip = [[.5, .62, 1.8], [.24, 1.0, 1.7], [.15, 1.45, 1.8], [.14, 1.9, 2.6]], pack = [1.86, 1.4] } = {}) => {
+  const u = S.to(pack[0]), n = S.normal(u, PI), o = S(u, PI).map((x, i) => x + n[i] * pack[1] * CM), plug = ([x, y, z]) => [o[0] - x * CM, o[1] + y * CM, o[2] - z * CM]
+  for (const [d, gun, sag, [x, y, z]] of [[1, [[0, 22, -4.2], [1.6, 21.4, -8], [5.4, 15, -9.4], [7.6, 5, -7], [8.6, -5, -4]], .12, [-15.6, -26.5, 10.9]], [-1, [[-10.6, 8.2, 3.6], [-13.2, 5.6, 4], [-12.4, -3.4, 5.4], [-6.4, -10.6, 7], [1, -11.4, 6]], .16, [-15.6, -31.6, 5.9]]]) {
+    const A = gun.map(tie), B = hip.map(([h, v, f]) => S(S.to(h + d * .045), v, (f + d * .2) * CM)), mid = A.at(-1).map((v, i) => lerp(v, B[0][i], .5) - (i === 1 ? sag : 0))
+    k.tube([...A, mid, ...B, plug([x - 4.4, y + 1, z - 9]), plug([x - 3.6, y + .2, z - 1.6]), plug([x, y, z])], .42 * CM, { m, n: 5, step: 4 })
+  }
 }
 
 // A veteran of a night fighting company of the army, Hungary, near Lake Balaton, March 1945: he has lowered the StG 44 and looks over the lamp into the dark. Field cap with the long peak, the smock in marsh cloth that is tied at breast and waist, wool trousers, canvas gaiters over laced boots, a long tired face.
-// On the gun the scope with the lamp above it, from both a black cable around his hip to the pack frame: the wooden battery box high on the back, the gas mask tin with the transformer across below it. One canvas pouch for bent magazines; bread bag and bottle stay behind, there is no room.
+// On the gun the scope with the lamp above it, from both a black cable around his left hip to the pack frame: the wooden battery box high on the back, the gas mask tin with the transformer across below it. One canvas pouch for bent magazines; bread bag and bottle stay behind, there is no room.
 const LOOKOUT = { butt: [-.95, 1.55, .5], rot: [.45, .42, .1], right: [-.82, -.67, -.47], left: [1.09, -.54, .3] }
 const NIGHT = { bones: { waist: 6.02, hip: [.54, 5.12], foot: [.78, .78, -.6], bow: .04, chest: .3 }, gun: held(nightStg44, { bar: [-.37, .83, .08], back: [-.75, -.06, .32] }, { at: [0, -.8, 24], thick: 3, bar: [.39, -.02, 1.12], back: [.11, -1.12, .23] }) }
 models['de-inf-obersoldat-zg1229'] = {
   family: 'de-assault-troops', real: true,
-  paint: { main: '#a2916b', panel: '#56633f', trim: '#a98f68', frame: '#6a4029', metal: '#35363a', rubber: '#666d60', glow: '#ffffff', accent: '#cf9d7c', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#a2916b', panel: '#56633f', trim: '#9a8664', frame: '#6a4029', metal: '#35363a', rubber: '#666d60', glow: '#ffffff', accent: '#cf9d7c', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: LOOKOUT, bones: NIGHT.bones, look: .12, gun: NIGHT.gun,
-    coat: armySmock({ belt: true, rain: 'panel', collar: 'rubber', bars: 'rubber', long: 1.3 }), legs: trousers({ m: 'rubber', to: 1.5, fat: .03, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'panel', strap: 'metal' }) }),
+    coat: finely(armySmock({ belt: true, rain: 'panel', collar: 'rubber', bars: 'rubber', long: 1.3 }), .6), legs: trousers({ m: 'rubber', to: 1.5, fat: .03, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'panel', strap: 'metal' }) }),
     head(k) { tiredFace(k, { who: 'a', beard: .8, moustache: true }); k.at(0, -.06, .05, () => cap43(k, { m: 'rubber', bird: 'trim' }), [-.1, 0, -.05], 1.07) },
     ...kit({ ammo: 'stg44', ammoSides: [1], bag: false, bottle: false, tin: false, spade: null, bayonet: false, extra: { back(k, S) { hang(k, S, 1.86, PI, () => nightPack(k, { web: 'metal' }), { off: 1.4 }); nightCables(k, S, gunTie({ pose: LOOKOUT, ...NIGHT })) } } }),
   }),
@@ -154,7 +185,7 @@ models['de-inf-stormtrooper-camouflage'] = {
   paint: { main: '#a59e7a', panel: '#46603f', trim: '#7c8a42', frame: '#694331', metal: '#38393b', rubber: '#676e5c', glow: '#ffffff', accent: '#cf9c78', ink: '#15120f', glass: '#ffffff' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.0, .6, 1.6], rot: [-.14, .93, -.17], right: [-.57, -1.6, -.82], left: [.3, -1, .48] }, bones: { waist: 5.46, hip: [.56, 4.56], foot: [.86, 1.4, -1.1], bow: .2, chest: .345 }, look: -.06,
-    gun: held(guns.stg44, { bar: [.35, .93, .36], back: [-.61, .475, -.63] }, { at: [0, 0, 28], thick: 3, bar: [.17, -.27, .985], back: [-.11, -.96, -.25] }), coat: armySmock({ pat: SPLINTER, rain: 'panel', belt: true, hood: 'down', collar: 'rubber', bars: 'rubber', long: 1.35, lace: 'rubber' }), legs: trousers({ m: 'rubber', to: 1.5, fat: .03, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'rubber', strap: 'metal' }) }),
+    gun: held(guns.stg44, { bar: [.35, .93, .36], back: [-.61, .475, -.63] }, { at: [0, 0, 28], thick: 3, bar: [.17, -.27, .985], back: [-.11, -.96, -.25] }), coat: finely(armySmock({ pat: SPLINTER, rain: 'panel', belt: true, hood: 'down', collar: 'rubber', bars: 'rubber', long: 1.35, lace: 'rubber' }), .6), legs: trousers({ m: 'rubber', to: 1.5, fat: .03, boots: { m: 'metal', cap: false }, wear: wraps.anklets({ m: 'rubber', strap: 'metal' }) }),
     head(k) {
       tiredFace(k, { who: 'c', beard: .9 }); helmets.stahlhelm(k, { m: 'main', id: 72, raw: false, dress(q, H) {
         dyedShell(q, H, { pat: SPLINTER, ink: { b: 'frame', g: 'panel' }, rain: 'panel' }, { id: 72 }); faceFringe(q, H)
@@ -169,12 +200,12 @@ models['de-inf-stormtrooper-camouflage'] = {
 // Below it the ribbon in the second buttonhole, the Iron Cross and the oval assault badge on the left pocket. Belt, magazine pouches on the right, the pistol on the left, marching boots; the StG 44 held low.
 models['de-inf-knights-cross-stg44'] = {
   family: 'de-assault-troops', real: true,
-  paint: { main: '#717966', panel: '#3c4d42', trim: '#c9cbc3', frame: '#70402f', metal: '#38393b', rubber: '#77745c', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#717966', panel: '#3c4d42', trim: '#c9cbc3', frame: '#70402f', metal: '#38393b', rubber: '#77745c', glow: '#ffffff', accent: '#dba983', ink: '#15120f', glass: '#7d6c5a' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-.43, .35, 1.5], rot: [.15, .51, .2], right: [-.69, -.6, -.72], left: [.84, -1, .27] }, bones: { foot: [.7, .46, -.4], bow: 0, chest: .24 }, look: -.14,
     gun: held(guns.stg44, { bar: [-.35, .93, .36], back: [-.83, -.44, .335] }, { at: [0, -.9, 23], thick: 3, bar: [.37, .4, .93], back: [.22, -.925, .31] }), coat: tunic({ year: 42, collar: 'panel', board: 'panel', piping: 'trim', tabs: 'trim', braid: 'trim', eagle: 'trim', eagleOn: 'panel', boards: { braid: 'trim', pips: 1 } }), legs: trousers({ m: 'main', to: .84, fat: .03, puff: .1, wear: wraps.jackboots({ y: .8 }), boots: { m: 'metal', cap: false, laces: false } }),
     head(k) { tiredFace(k, { who: 'd', beard: .3, tired: .8 }); k.at(0, -.06, .05, () => cap43(k, { m: 'main', bird: 'trim' }), [-.1, 0, -.05], 1.07) },
-    ...kit({ ammo: 'stg44', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', felt: 'frame', extra: {
+    ...kit({ ammo: 'stg44', ammoSides: [-1], straps: false, tin: false, spade: null, bayonet: false, canvas: 'rubber', felt: 'glass', extra: {
       belt: (k, S) => hang(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k), { off: .6 }),
       chest(k, S) { neckCross(k, S); buttonRibbon(k, S); lay(k, S, 1.16, .74, () => ironCross(k, { r: 2.2 }), { d: .06 }); assaultBadge(k, S, .93, .5, { d: .06 }) },
     } }),

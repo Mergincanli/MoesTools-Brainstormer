@@ -14,14 +14,18 @@ function shape(name) {
 const normals = (V, F) => { const N = V.map(() => [0, 0, 0]); for (const t of F) { const n = cross(sub(V[t[1]], V[t[0]]), sub(V[t[2]], V[t[0]])); for (const i of t) for (let q = 0; q < 3; q++) N[i][q] += n[q] } return N.map(n => unit(n)) }
 
 /** The ways: grip (all fingers around a bar), trigger (the first finger along a trigger), point (that finger straight), hold (around something thicker), fist, open. The bar runs along Y through 0, the back of the hand is at +X, the wrist at -Z, the thumb at the top: a left hand. bar: how thick it is, as a radius. arm: where the forearm ends and which way it goes from there, { at, to }: the wrist bends to it.
+ * fit: what the hand holds, seen from it: { finger: the place of the trigger, to which the first finger reaches; wood: { at, dir, side, w, h }, a stock that is thicker than the bar: a place in its middle, the way it runs, the way to its side, half its width and height: the fingers then lie on it and not in it }.
  * Returns { V, F, N, back(y, z): how far out the back of the hand is there, along(s, x, y): a place x and y off the middle of the wrist, s from 0 (the root of the palm) over 1 (the wrist) up the arm }. */
 const WIDE = { GRIP: 2, TRIGGER: 2, POINT: 2, HOLD: 2.7, FIST: 1.2, OPEN: 2 }
-export function handShape(way, bar, arm = { at: [2.8, -.2, -9.7], to: [0, 0, -1] }) {
+export function handShape(way, bar, arm = { at: [2.8, -.2, -9.7], to: [0, 0, -1] }, fit = null) {
   const name = way.toUpperCase(), { V: V0, F } = shape(name === 'POINT' ? 'TRIGGER' : name), d = (bar ?? WIDE[name]) - WIDE[name]
-  // the bent end of the first finger goes straight
-  const V = name !== 'POINT' ? V0 : V0.map(p => { if (p[2] < 3.6 || p[1] < 2.2) return p; const x = p[0] - 3, z = p[2] - 4.8, t = soft(-.9, .9, z * .62 - x * .78) * .9, c = Math.cos(t), s = Math.sin(t); return [3 + x * c + z * s, p[1], 4.8 - x * s + z * c] })
+  // the bent end of the first finger goes straight, or as far as it must to lie on the trigger
+  const tip = a => [3 - 3.4 * Math.cos(a) + 1.4 * Math.sin(a), 4.6, 4.8 + 3.4 * Math.sin(a) + 1.4 * Math.cos(a)], aim = name === 'TRIGGER' && fit?.finger, far = a => Math.hypot(...sub(tip(a), aim)); let bend = name === 'POINT' ? .9 : 0; if (aim) for (let a = 0; a <= 1.2; a += .05) if (far(a) < far(bend)) bend = a
+  const V = !bend ? V0 : V0.map(p => { if (p[2] < 3.6 || p[1] < 2.2) return p; const x = p[0] - 3, z = p[2] - 4.8, t = soft(-.9, .9, z * .62 - x * .78) * bend, c = Math.cos(t), s = Math.sin(t); return [3 + x * c + z * s, p[1], 4.8 - x * s + z * c] })
   // a thicker or thinner bar moves the palm out and opens the fingers a little
   const W = V.map(([x, y, z]) => { const open = clamp((z - .5) / 3, 0, 1) * (1 - clamp((x - .5) / 3.5, 0, 1)); return [x + d * (1 - 1.9 * open), y, z + d * open * .5] })
+  if (aim) { const e = sub(aim, tip(bend)), l = Math.hypot(...e), f = Math.min(1, 2 / (l || 1)); W.forEach((p, i) => { const w = soft(1, 6.5, p[2] + .35 * (3 - p[0])) * soft(2.5, 3.5, p[1]) * f; if (w > 0) W[i] = p.map((x, j) => x + e[j] * w) }) }
+  if (fit?.wood) { const { at, dir, side, w, h } = fit.wood, D = unit(dir), X = unit(sub(side, D.map(x => x * dot(side, D)))), Y = cross(D, X), most = 1.9; W.forEach((p, i) => { if (p[2] < -3.4) return; const o = sub(p, at), u = dot(o, X), v = dot(o, Y), r = Math.hypot(u / w, v / h); if (r >= most || r < 1e-3) return; const s = (1 + r / most * (most - 1)) / r - 1, g = s * soft(-3.4, -1.6, p[2]); W[i] = p.map((x, j) => x + (X[j] * u + Y[j] * v) * g) }) }
   // from the root of the palm on, the hand runs in a bow into the forearm: its middle through arm.at, there it lies along arm.to
   const Z = -4.2, A = [3.4 + d, -.3, Z], to = unit(arm.to), L = Math.hypot(...sub(arm.at, A)), K = [0, 0, -L], a = Math.acos(clamp(-to[2], -1, 1)), ax = a < 1e-3 ? [0, 1, 0] : unit(cross([0, 0, -1], to))
   const roll = (v, t) => { const c = Math.cos(t), s = Math.sin(t), q = cross(ax, v), e = dot(ax, v) * (1 - c); return v.map((x, i) => x * c + q[i] * s + ax[i] * e) }

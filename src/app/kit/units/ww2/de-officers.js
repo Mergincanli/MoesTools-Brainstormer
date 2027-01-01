@@ -2,7 +2,7 @@
 import { Euler, Quaternion, Vector3 } from 'three'
 import { cover } from '../../beasts.js'
 import { cross as times, dot, fin, lerp, sub, unit } from '../../forms.js'
-import { MAN, STAND, hand, surf, cloth, trunk, skirt, round, soldier, coats, trousers, wraps, grenades, guns, gear, strap, pen, button, collar, collarTab, shoulderBoard, around, cm, BELT, CM } from './people.js'
+import { MAN, STAND, hand, surf, cloth, patch, trunk, skirt, round, soldier, coats, trousers, wraps, grenades, guns, gear, strap, pen, button, collar, collarTab, shoulderBoard, around, cm, BELT, CM } from './people.js'
 import { badge as sewn, bodice, fallCollar, layCollar, pale, pistolHolster, rest, shoulderStraps, sleeve, steelButton, tiredFace, tunic, tunicPocket, turnBack } from './de-dress.js'
 import { buttonRibbon, free } from './de-dress-special.js'
 import { fieldGlasses, shirtTie } from './uk-dress.js'
@@ -12,40 +12,57 @@ const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 /** The bird of the air force, seen from in front, 10 wide: it flies with both wings raised and looks to its left. */
 const FLYING = [[-5.2, 2.4], [-3.4, .9], [-2.0, -.1], [-.9, -.7], [-1.1, -1.6], [-.2, -1.7], [.6, -.9], [1.3, -.7], [2.1, -.9], [2.0, -.5], [1.5, -.1], [2.7, .5], [3.9, 1.3], [4.7, 2.2], [2.6, 1.9], [1.2, 1.1], [.3, .9], [-.2, 1.3], [-1.4, 1.0], [-3.2, 2.0]]
 
+/** For flat badges on any round surface: at(x, y) is the place on it x to the right and y up, in centimetres. Gives back a pen (corners, slot, how far off it, light tone or not). id: that of the cloth below, so that no line of ink runs around them. size: one centimetre in the measure of k. */
+const sewnOn = (k, at, { id, size = 1 } = {}) => {
+  const S = Object.assign((y, x) => at(x, y), { to: y => y, normal: (y, x) => unit(times(sub(at(x + .05, y), at(x - .05, y)), sub(at(x, y + .05), at(x, y - .05)))) })
+  return (P, slot, d = .1, bright = false) => { const go = () => patch(k, S, P.map(([x, y]) => [y, x]), slot, { d: d * size, size: 1.6 * size, id }); if (bright) pale(k, go); else go() }
+}
+/** The outline of an oak leaf from its stem at 0 to its tip at l, w wide, with three round lobes on each side, turned to the angle a (0: up). */
+const oakLeaf = (x, y, a, l, w) => {
+  const side = [[.1, .1], [.2, .36], [.3, .2], [.44, .5], [.56, .27], [.7, .46], [.8, .25], [.91, .27]], P = [[0, 0], ...side.map(([t, q]) => [q * w, t * l]), [0, l], ...side.map(([t, q]) => [-q * w, t * l]).reverse()], c = Math.cos(a), s = Math.sin(a)
+  return P.map(([u, v]) => [x + u * c + v * s, y - u * s + v * c])
+}
 /**
- * The peaked cap of an army officer: a dark green band between two lines of piping, a third around the crown, which rises high in front and hangs a little at the sides, a silver cord over the steep black peak, in front a silver wreath with its cockade, above it the small plain bird.
+ * The peaked cap of an army officer: a dark green band between two lines of piping, a third around the crown, which stands round in front and hangs down softly at the sides and behind, a silver cord on the root of the steep black peak, in front two branches of oak leaves with the cockade between them, above it the small plain bird.
  * cord: false leaves out the cord and its buttons: the soft field cap of the older kind, that had none.
  * air: the badges of the air force: a wing on each side of the wreath, above it the bird in flight.
  * up: how high its front stands, soft: how much the sides hang down, tilt: pulled over to one side, bird: false leaves it out. m, band, silver, pipe, visor, red (the middle of the cockade): their slots. light: the piping in the lighter tone of its slot.
  */
-export const officerCap = (k, { m = 'main', band = 'panel', silver = 'trim', pipe = silver, light = true, visor = 'metal', red = 'frame', up = 8.6, soft = 1, tilt = 0, bird = true, cord = true, air = false } = {}) => k.at(0, 0, 0, () => cm(k, () => {
-  const oak = [...Array.from({ length: 13 }, (_, i) => { const a = lerp(-PI / 2, 1.42, i / 12), r = i % 3 === 1 ? 1.12 : i % 3 === 2 ? 1.02 : .9; return [Math.cos(a) * 2.75 * r, -Math.sin(a) * 2.02 * r] }), ...[1.36, .8, .2, -.4, -1, -PI / 2].map(a => [Math.cos(a) * 1.5, -Math.sin(a) * 1.3])]
-  const B = round(10.5, 9.7, 12.5), R = round(12.9, 13.0 + soft * .7, 13.4), h = round(up, up * .78 - soft * 1.3, 5.6 - soft * 1.2, 4.2 - soft * .6), low = round(18.1, 17, 15.3), Z = -.8, TOP = 21.9, put = (a, r, y) => [Math.sin(a) * r, y, Z + Math.cos(a) * r], turn = q => q * 2 * PI
-  surf(k, (p, q) => put(turn(q), B(turn(q)) + .2 * p, low(turn(q)) + (TOP - low(turn(q))) * p), { m: band, ps: 1, qs: 26, turn: true }); surf(k, (p, q) => put(turn(q), B(turn(q)) * (1 - .3 * p), low(turn(q)) + 2 * p), { m: 'ink', ps: 1, qs: 22 })
-  // the crown: its wall bulges, its top is a cushion that sinks behind the high front
-  const wall = (a, t) => put(a, B(a) + (R(a) - B(a)) * t ** .85 + 1.0 * Math.sin(t * PI) ** .8, TOP + h(a) * t)
-  surf(k, (p, q) => wall(turn(q), p), { m, ps: [0, .12, .3, .55, .8, 1], qs: 26, turn: true, id: 73 })
-  surf(k, (p, q) => { const a = turn(q), r = R(a) * (1 - p), y = TOP + 5.2 - soft * .5 + Math.cos(a) * r * .19, w = Math.min(1, p * 2.4); return put(a, r, (TOP + h(a)) * (1 - w) + y * w + 1.1 * Math.sin(Math.min(1, p * 2) * PI) * (1 - p)) }, { m, ps: [0, .08, .2, .38, .6, 1], qs: 26, turn: true, id: 73 })
+export const officerCap = (k, { m = 'main', band = 'panel', silver = 'trim', pipe = silver, light = true, visor = 'metal', red = 'frame', up = 7.9, soft = 1, tilt = 0, bird = true, cord = true, air = false } = {}) => k.at(0, 0, 0, () => cm(k, () => {
+  const side = up * .47 - soft * 1.1, back = up * .36 - soft * .7
+  const B = round(10.5, 9.7, 12.5), R = round(11.3, 12.1 + soft * .1, 13.3 + soft * .6, 13.5 + soft * .9, 13.4 + soft * .6, 13.3, 13.3), h = round(up, up * .94, up * .72, side + up * .07, side * .72 + back * .2, back, back * .92), low = round(18.5, 17.2, 15.5), Z = -.8, TOP = 23, put = (a, r, y) => [Math.sin(a) * r, y, Z + Math.cos(a) * r], turn = q => q * 2 * PI
+  const same = (id, fn) => { k.piece = id - 1; k.one(fn) }, white = fn => (light ? pale(k, fn) : fn())
+  surf(k, (p, q) => put(turn(q), B(turn(q)) + .2 * p, low(turn(q)) + (TOP - low(turn(q))) * p), { m: band, ps: 1, qs: 26, turn: true, id: 75 }); surf(k, (p, q) => put(turn(q), B(turn(q)) * (1 - .3 * p), low(turn(q)) + 2 * p), { m: 'ink', ps: 1, qs: 22 })
+  // the crown: its wall bulges out over the band, its top is a cushion that sinks behind the high front
+  const wall = (a, t) => put(a, B(a) + (R(a) - B(a)) * t ** .8 + (1.0 + soft * .15) * Math.sin(t * PI) ** .8, TOP + h(a) * t - soft * .5 * Math.sin(t * PI) * (1 - Math.cos(a * 2)) / 2)
+  surf(k, (p, q) => wall(turn(q), p), { m, ps: [0, .12, .3, .55, .8, 1], qs: 32, turn: true, id: 73 })
+  surf(k, (p, q) => { const a = turn(q), r = R(a) * (1 - p), y = TOP + up * .55 - soft * .5 + Math.cos(a) * r * .19, w = Math.min(1, p * 2.4); return put(a, r, (TOP + h(a)) * (1 - w) + y * w + 1.1 * Math.sin(Math.min(1, p * 2) * PI) * (1 - p)) }, { m, ps: [0, .08, .2, .38, .6, 1], qs: 32, turn: true, id: 73 })
   // the peak: steep, rounded
   const pk = d => (p, q) => { const g = (q * 2 - 1) * 1.02, w = Math.cos((q * 2 - 1) * PI / 2) ** .55, e = put(g, B(g) + .2, 18.9); return [e[0] * (1 + .03 * p), e[1] - (3.3 * p + .5 * p * p) * w - d, e[2] + (4.9 * p - .5 * p * p) * w] }
   surf(k, pk(0), { m: visor, ps: 4, qs: 12 }); surf(k, pk(.5), { m: 'ink', ps: 1, qs: 12, turn: true }); surf(k, (p, q) => pk(.5 * p)(1, q), { m: visor, ps: 1, qs: 12 })
   const ring = (y, add, r, slot, from = -PI, to = PI, n = 18) => k.tube(Array.from({ length: n + 1 }, (_, i) => { const a = from + (to - from) * i / n; return put(a, typeof add === 'function' ? add(a) : B(a) + add, typeof y === 'function' ? y(a) : y) }), r, { m: slot, n: 4, step: 1 })
-  const white = fn => (light ? pale(k, fn) : fn()); white(() => { ring(TOP, .35, .34, pipe); ring(a => TOP + h(a), a => R(a) + .1, .34, pipe); ring(a => Math.max(low(a), 17.2) + .5, .3, .3, pipe, 1.3, 2 * PI - 1.3, 12) })
-  // the cord: two strands from button to button that lie on the root of the peak, a knot at each end
-  if (cord) for (const d of [0, .85]) ring(18.2 + d, .85, .47, silver, -1.36, 1.36, 11)
-  if (cord) k.mirror(() => { k.at(9.6, 18.5, 1.0, () => k.lathe([[1, 0], [.8, .7], [0, .8]], { axis: 'x', n: 8, m: silver })); const p = put(1.12, B(1.12) + .9, 18.65); k.at(...p, () => k.box(1.2, 2.3, 1.5, { m: silver, b: .4 }), [0, 1.1, 0]) })
-  // the wreath of oak leaves above the cord, its two branches nearly meet, in it the cockade: a dark ribbed ring, a silver disc, a red middle
-  k.at(0, 20.75, 9.95, () => { k.mirror(() => k.at(0, 0, 0, () => k.plate(oak, .55, { m: silver, b: .12 }), [PI / 2, 0, 0])); k.lathe([[1.3, 0], [1.25, .6], [.95, .75]], { axis: 'z', n: 12, m: 'ink' }); k.lathe([[.98, .5], [.95, .95], [.55, 1.0]], { axis: 'z', n: 12, m: silver }); k.lathe([[.56, .9], [.5, 1.15], [0, 1.2]], { axis: 'z', n: 9, m: red }) }, [-.04, 0, 0])
+  // three lines of piping: around the crown, above and below the band; they belong to the cloth, so no line of ink runs beside them
+  white(() => { same(73, () => ring(a => TOP + h(a), a => R(a) + .1, .36, pipe, -PI, PI, 32)); same(75, () => { ring(TOP - .05, .4, .36, pipe); ring(a => low(a) + .55, .3, .36, pipe, -PI, PI, 20) }) })
+  // the cord: two strands from button to button on the root of the peak, a slide at each end
+  if (cord) k.one(() => { for (const [y, o] of [[18.55, .95], [17.85, 1.35]]) ring(a => y - .9 * Math.max(0, Math.abs(a) - 1) * 2, a => B(a) + o * Math.min(1, (1.5 - Math.abs(a)) * 2.5), .44, silver, -1.36, 1.36, 13) })
+  if (cord) k.mirror(() => { k.at(9.5, 18.05, .9, () => k.lathe([[1, 0], [.8, .7], [0, .8]], { axis: 'x', n: 8, m: silver })); const p = put(1.1, B(1.1) + .95, 18.1); k.at(...p, () => k.box(1.2, 2.0, 1.4, { m: silver, b: .4 }), [0, 1.1, 0]) })
+  // the badges are sewn on the band and on the crown: a place x beside the middle and y above it, in centimetres
+  const on = sewnOn(k, (x, y) => put(x / 10.6, B(x / 10.6) + .22, y), { id: 75 }), mid = (18.5 + .55 + TOP) / 2, disc = (r, n = 14) => Array.from({ length: n }, (_, i) => [Math.sin(i / n * 2 * PI) * r, mid + .1 + Math.cos(i / n * 2 * PI) * r])
+  // two branches of oak leaves that cross below and stay open above, the cockade in the middle: a black ring, a silver one, a red middle
+  for (const q of [1, -1]) for (const [t, w, f] of [[.2, 1.0, 1], [.78, 1.1, 1], [1.36, 1.15, 1], [1.95, 1.1, 1], [2.52, 1.0, .92]]) { const o = t - .5, A = [Math.sin(o) * 1.35, mid - Math.cos(o) * 1.25], B = [Math.sin(t) * 3.15 * f, mid - Math.cos(t) * 2.2 * f + .05], d = sub([...B, 0], [...A, 0]); on(oakLeaf(...A, Math.atan2(d[0], d[1]), Math.hypot(...d), w).map(([u, v]) => [u * q, v]), silver, .12, true) }
+  on(disc(1.32), 'ink', .2); on(disc(.95), silver, .28, true); on(disc(.52, 10), red, .36)
   // four long feathers on each side, the upper ones reach furthest
-  if (air) pale(k, () => k.mirror(() => surf(k, (p, q) => { const i = Math.min(3, Math.floor(p * 4)), a = lerp(.2, [.7, .64, .54, .41][i], q); return put(a, B(a) + .45, 21.7 - p * 2.2 * (1 - .3 * q) + q * .35) }, { m: silver, ps: [0, .24, .26, .49, .51, .74, .76, 1], qs: 4, id: 77 })))
-  if (bird) { const a = wall(0, .5), b = wall(0, .62), t = Math.atan2(b[2] - a[2], b[1] - a[1]); k.at(0, a[1], a[2] + .1, () => k.at(0, 0, 0, () => k.plate(air ? FLYING.map(([x, y]) => [x * .78, -y * .78]) : [[-3.4, -1.1], [-3.0, -.2], [-1.1, .4], [-.6, .3], [-.7, 1.4], [0, 1.9], [.7, 1.4], [.6, .3], [1.1, .4], [3.0, -.2], [3.4, -1.1], [.8, -.7], [.4, -1.5], [-.3, -1.6], [-.8, -.7]], .5, { m: silver, b: .1 }), [PI / 2, 0, 0]), [t, 0, 0]) }
+  if (air) for (const q of [1, -1]) for (let i = 0; i < 4; i++) { const y = mid + 1.25 - i * .68, l = [6.9, 6.3, 5.4, 4.3][i]; on([[2.0, y - .22], [l - .7, y - .12 + .25], [l, y + .32], [l - .9, y + .42], [2.0, y + .26]].map(([u, v]) => [u * q, v]), silver, .12, true) }
+  if (bird) { const t = (TOP + up * .5), P = air ? FLYING.map(([x, y]) => [x * .78, y * .78]) : [[-3.5, 1.1], [-3.1, .2], [-1.1, -.4], [-.6, -.3], [-.7, -1.3], [0, -1.7], [.7, -1.3], [.6, -.3], [1.1, -.4], [3.1, .2], [3.5, 1.1], [.9, .7], [.45, 1.4], [-.3, 1.5], [-.8, .7]]; sewnOn(k, (x, y) => wall(x / 11.8, (y - TOP) / h(x / 11.8)), { id: 73 })(P.map(([x, y]) => [x, t + y]), silver, .2, true) }
+  // the seam in the middle of its front, above and below the bird
+  k.one(() => { for (const [t, e] of bird ? [[.03, .5 - 1.9 / up], [.5 + 1.8 / up, .97]] : [[.03, .97]]) k.tube([0, .5, 1].map(q => { const p = wall(0, lerp(t, e, q)); return [p[0], p[1], p[2] + .03] }), .05, { m: 'ink', n: 3, step: 1 }) })
 }), [0, 0, tilt])
 
 /**
  * The leather greatcoat many officers bought for themselves, buttoned and with a belt around it: two rows of buttons, the left half over the right one, broad lapels, a wide collar over that of the tunic, deep cuffs, slanting pockets, the boards of the tunic's rank on its shoulders. It reaches to the middle of the shin; its two halves swing with the legs.
- * m: leather, stud: buttons, under, dark, silver: the cloth, collar and braid of the tunic in its neck, pipe: the cloth below the boards (in its lighter tone if light), long: from the waist to the hem.
+ * m: leather, stud: buttons, under, dark, silver: the cloth, collar and braid of the tunic in its neck, pipe: the cloth below the boards (in its lighter tone if light), long: from the waist to the hem, left: false leaves out the flap of the left pocket, if a holster hangs over it.
  */
-export const leatherCoat = ({ m = 'main', stud = 'trim', under = 'rubber', dark = 'panel', silver = 'trim', pipe = silver, light = false, long = 4.1, fat = .09 } = {}) => {
+export const leatherCoat = ({ m = 'main', stud = 'trim', under = 'rubber', dark = 'panel', silver = 'trim', pipe = silver, light = false, long = 4.1, fat = .09, left = true } = {}) => {
   const C = sleeve({ m, fat: .055, cuff(k, S, b) { cover(k, S, { u: [S.to(-b + .82), S.to(-b + .02)], v: [PI * .1, 2 * PI + PI * .16], h: .065, m, b: .022, na: 2, nb: 14, sink: .02, worn: false }) } })
   const at = (p, q, d = 0) => { const a = lerp(-.12, PI + .06, q), e = lerp(1, .76, Math.min(1, p * 1.3)), sq = x => Math.sign(x) * Math.abs(x) ** e, s = sq(Math.sin(a)), c = sq(Math.cos(a)), grow = clamp(p / .12, 0, 1), W = lerp(.88, 1.08, grow) + fat, r = 1 + p * .2 + .03 * Math.sin(a * 5 + .9) * p ** .8; return [s * (W * r + d), -.12 - p * (long - .12), .02 + (c > 0 ? c * lerp(.68, .86, grow) : c * lerp(.6, .86, grow)) * r + (c > 0 ? .74 * Math.sin(Math.min(1, p * 1.2) * PI / 2) * c ** .6 : 0) + d * c] }
   return {
@@ -67,7 +84,7 @@ export const leatherCoat = ({ m = 'main', stud = 'trim', under = 'rubber', dark 
       surf(k, (p, q) => on(p, q), { m, ps: 7, qs: 20, id: 66 }); surf(k, (p, q) => on(p, q, -.06), { m: 'ink', ps: 2, qs: 14, turn: true }); surf(k, (p, q) => on(1, q, -.06 * p), { m, ps: 1, qs: 20, id: 66 }); for (const q of [0, 1]) surf(k, (p, r) => on(p, q, -.06 * r), { m, ps: 7, qs: 1, turn: q === 1, id: 66 })
       const line = (P, r) => k.one(() => k.tube(P.map(([p, a]) => on(p, Q(a), .008)), r, { m: 'ink', n: 3, step: 1 })); line([[.45, right ? 1.5 : .6], [.7, right ? 1.46 : .66], [.94, right ? 1.44 : .7]], .009); line([[.3, 2.2], [.6, 2.26], [.94, 2.3]], .009)
       // the pocket, cut slantwise, with its narrow flap
-      surf(k, (p, q) => { const a = lerp(.98, 1.2, p) + q * .16; return on(lerp(.07, .25, p), Q(a), .05 * Math.sin(Math.min(1, (1 - q) * 3) * PI / 2) + .012) }, { m, ps: 4, qs: [0, .5, 1], id: 60 })
+      if (right || left) surf(k, (p, q) => { const a = lerp(.98, 1.2, p) + q * .16; return on(lerp(.07, .25, p), Q(a), .05 * Math.sin(Math.min(1, (1 - q) * 3) * PI / 2) + .012) }, { m, ps: 4, qs: [0, .5, 1], id: 60 })
       if (!right) { line([0, .2, .4, .6, .8, .995].map(p => [p, A + .01]), .013); line([.3, .5, .7, .85, .995].map(p => [p, PI - .08]), .011) }
       if (!right) for (const p of [.12, .245]) for (const v of [.34, -.34]) k.at(...on(p, Q(v), .02), () => pale(k, () => cm(k, () => k.lathe([[1.2, 0], [1.0, .6], [.48, .7], [0, .6]], { axis: 'z', n: 8, m: stud }))), [-.2, v * .9, 0])
     },
@@ -109,11 +126,10 @@ export const airTunic = ({ m = 'main', tab = 'panel', silver = 'trim', shirt = '
         const on = (p, q, d = 0) => at(p, q, .045 + d), cord = (P, r) => k.tube(P, r, { m: silver, n: 4, step: 1 }), [a, b, c, e] = [.1, .86, .035, .25]
         cord([...[0, .3, .6, .9].map(p => at(p, .004, .03)), ...[.02, .1, .2, .34, .5, .68, .84, 1].map(q => at(.985, q, .03))], .012)
         surf(k, (p, q) => on(lerp(a, b, p), lerp(c, e, q), .012), { m: tab, ps: 4, qs: 3, id: 91 }); cord([...[a, .35, .6, b].map(p => on(p, c, .02)), ...[.33, .66, 1].map(q => on(b, lerp(c, e, q), .02)), ...[.6, .35, a].map(p => on(p, e, .02))], .009)
-        // stitched in silver: the open wreath below, the gulls above it, each one bent stroke
-        const mid = (c + e) / 2; pale(k, () => {
-          surf(k, (p, q) => { const w = lerp(-2.5, 2.5, q), r = lerp(.6, 1.2 - .1 * Math.cos(q * 10 * PI), p); return on(.62 + .15 * r * Math.cos(w), mid + .062 * r * Math.sin(w), .026) }, { m: silver, ps: 1, qs: 20, id: 91 })
-          for (let i = 0; i < gulls; i++) surf(k, (p, q) => { const x = q * 2 - 1, h = [.03, -.04, .04, -.04, .03][Math.round(q * 4)] + .09 * x; return on(.33 - i * .14 + h + (p - .5) * .075 * (1.2 - .7 * Math.abs(x)), mid + x * .072, .026) }, { m: silver, ps: 1, qs: 4, id: 91 })
-        })
+        // stitched in silver: half a wreath of oak leaves, open above, over it the gulls with their wings spread
+        const P0 = (a + b) / 2, Q0 = (c + e) / 2, per = (A, B) => Math.hypot(...sub(A, B)) / .02 * CM ** -1, kp = per(on(P0 + .01, Q0), on(P0 - .01, Q0)), kq = per(on(P0, Q0 + .01), on(P0, Q0 - .01)), put = sewnOn(k, (x, y) => on(P0 - y * 1.22 / kp, Q0 + x * 1.16 / kq), { id: 91, size: CM * .7 })
+        for (const q of [1, -1]) for (const [x, y, t, l] of [[.1, -2.2, 1.5, 1.05], [.65, -2.05, .98, 1.1], [.98, -1.6, .55, 1.1], [1.1, -1.0, .12, .95]]) put(oakLeaf(x, y, t, l, .7).map(([u, v]) => [u * q, v]), silver, .7, true)
+        for (let i = 0; i < gulls; i++) { const y = .35 + i * .95; put([[-1.45, .5], [-.8, .52], [-.3, .16], [0, .2], [.3, .16], [.8, .52], [1.45, .5], [.8, .12], [.35, -.2], [0, -.42], [-.35, -.2], [-.8, .12]].map(([u, v]) => [u, v + y]), silver, .7, true) }
       } })
       // the left front lies over the right one
       pen(k, S, [[1.46, -.085], [1.0, -.085], [.5, -.085], [0, -.085]], .02, { even: true, d: .03 }); for (const y of [1.36, .88, .4]) steelButton(k, S, y, 0, { m: silver, r: 1.1 })
@@ -123,11 +139,17 @@ export const airTunic = ({ m = 'main', tab = 'panel', silver = 'trim', shirt = '
     },
   }
 }
-/** A map sheet folded small, in centimetres around its middle, its face along Z. m: paper, line: roads, red: marks. */
-export const foldedMap = (k, { m = 'rubber', line = 'frame', water = 'metal', w = 15, h = 21 } = {}) => {
-  const a = w / 2, b = h / 2; pale(k, () => { for (const [z, x, y] of [[-.5, .5, -.4], [-.2, -.3, .3]]) k.at(x, y, z, () => k.box(w, h, .22, { m, b: 0 })) })
-  k.at(0, 0, .02, () => printed(k, w, h, [[line, .3, [[-a, 5], [-3, 3.4], [0, 5.6], [3.4, 4.2], [a, 6.6]]], [line, .22, [[-4, -b], [-2.6, -4], [-3, 3.4], [-5, b]]], [water, .34, [[-a, -3.4], [-2, -1.4], [2, -4], [a, -2.2]]], [line, .2, [[3.4, 4.2], [2.6, -2], [4.4, -b]]], [m, .25, [[0, -b], [0, b]]], [m, .25, [[-a, 0], [a, 0]]]], { m }))
+/** A map sheet folded small, in centimetres around its middle, its face along Z; foldedMap.grip is the hand on it. Two double leaves of thin paper: they open a little at the far side and hang down softly there. m: the slot of the paper, which is drawn in its lighter tone, line: roads, water: a river. */
+export const foldedMap = (k, { m = 'trim', line = 'frame', water = 'metal', grid = 'rubber', w = 15, h = 21, sag = 4.5 } = {}) => {
+  const a = w / 2, b = h / 2, far = x => Math.max(0, (a - x) / w), z = (j, x, y) => (1 - j) * (.45 + 1.2 * far(x) ** 1.5) - sag * Math.max(0, far(x) - .42) ** 1.5 * (1 + .25 * y / b) + .22 * Math.abs(Math.sin((x / a) * PI))
+  // printed on it: two roads that cross, a river, the borders of the squares
+  const on = (slot, r, P) => free(k, slot, () => { for (let i = 0; i + 1 < P.length; i++) for (let e = 0; e < 3; e++) { const A = P[i].map((x, q) => lerp(x, P[i + 1][q], e / 3)), B = P[i].map((x, q) => lerp(x, P[i + 1][q], (e + 1) / 3)), l = Math.hypot(B[0] - A[0], B[1] - A[1]), n = [-(B[1] - A[1]) / l * r / 2, (B[0] - A[0]) / l * r / 2], c = ([x, y], s) => { const u = x + n[0] * s, v = y + n[1] * s; return [u, v, z(0, u, v) + .07] }; k.quad(c(A, -1), c(B, -1), c(B, 1), c(A, 1), [0, 0, 1]) } }, 94)
+  // each leaf is a thin slab, so that it stays whole when one looks along it
+  pale(k, () => { for (let j = 1; j >= 0; j--) { const leaf = d => (p, q) => { const x = lerp(a, -a + j * .35, q), y = lerp(-b + j * .2, b - j * .25, p); return [x, y, z(j, x, y) - d] }, [T, U] = [leaf(0), leaf(.3)], o = { m, id: 94 }, mix = (A, B, t) => A.map((x, i) => lerp(x, B[i], t)); surf(k, T, { ...o, ps: 4, qs: 8 }); surf(k, U, { ...o, ps: 4, qs: 8, turn: true }); for (const e of [0, 1]) { surf(k, (t, q) => mix(T(e, q), U(e, q), t), { ...o, ps: 1, qs: 8, turn: e === 1 }); surf(k, (t, p) => mix(T(p, e), U(p, e), t), { ...o, ps: 1, qs: 4, turn: e === 0 }) } } })
+  on(line, .34, [[-a, 5], [-3, 3.4], [0, 5.6], [3.4, 4.2], [a, 6.6]]); on(line, .26, [[-4, -b], [-2.6, -4], [-3, 3.4], [-5, b]]); on(line, .22, [[3.4, 4.2], [2.6, -2], [4.4, -b]]); on(water, .36, [[-a, -3.4], [-2, -1.4], [2, -4], [a, -2.2]]); for (const P of [[[0, -b], [0, b]], [[-a, 0], [a, 0]]]) on(grid, .2, P)
 }
+/** The left hand that holds it at its left edge, if the face looks up: the fingers stretched out below, the thumb on top. In centimetres, for the way 'open'. */
+foldedMap.grip = { at: [8.1, -4, -1.2], bar: [0, -.978, .209], back: [.129, -.2, -.969], thick: 2, fixed: true }
 
 /** What shows of a tunic under an open coat: its front, its buttons and its dark collar, no more. */
 export const coatedTunic = ({ m = 'rubber', dark = 'panel', silver = 'trim', long = 1.3 } = {}) => ({
@@ -175,7 +197,7 @@ export const pointingHand = (k, { m = 'accent' } = {}) => {
   try { hand(k, { m, way: 'trigger', bar: 2 }) } finally { if (own) k.tri = was; else delete k.tri }
 }
 /** A left arm that points the way, one finger stretched out: { ...POINTING } in soldier(), with a pose that is free. */
-export const POINTING = { left: { at: [3.16, 2.28, 2.78], rot: [-.1, .72, -.1], draw: () => {}, grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [1, 0, 0], pole: [.9, -1, -.1] }, swing: .12 }, hand: (k, q) => (q.trigger ? hand(k, q) : pointingHand(k, q)) }
+export const POINTING = { left: { at: [3.16, 2.28, 2.78], rot: [-.1, .72, -.1], draw: () => {}, grip: { at: [0, 0, 0], bar: [0, 1, 0], back: [1, 0, 0], pole: [.9, -1, -.1] }, swing: .12 }, hand: (k, q) => (q.trigger ? FINGER_OUT(k, q) : pointingHand(k, q)) }
 
 /** A place of his head as { at, rot } for what soldier() puts in his left hand: p in centimetres in the frame of head(k). bow, chest, look: his bones, nod: how far the head is bent down more than it is by itself. */
 export const onHead = ({ bow = MAN.bow, chest = MAN.chest, look = .08 }, p, nod = 0) => {
@@ -184,7 +206,7 @@ export const onHead = ({ bow = MAN.bow, chest = MAN.chest, look = .08 }, p, nod 
 }
 /** Field glasses 6 by 30 as one looks through them, in centimetres: between the eyecups, Z the way he looks. m: black enamel, ring: the slot of the worn brass edges. The place of the left hand on them is GLASSES.grip. */
 export const GLASSES = {
-  grip: { at: [5.0, .2, 7.2], bar: [0, 0, -1], thick: 2.5, back: [1, .05, 0], pole: [.42, -1, -.12] },
+  grip: { at: [5.4, 1.5, 4.7], bar: [0, -.14, -1], thick: 2.8, back: [1, .05, 0], pole: [.42, -1, -.12] },
   draw(k, { m = 'metal', cord = 'frame' } = {}) {
     // the strap runs from the tubes under his collar
     for (const s of [-1, 1]) k.tube([[s * 5.4, -1, 3.2], [s * 7, -5.5, 2.6], [s * 7.7, -10, .6], [s * 7.4, -14.6, -3], [s * 5.5, -16.4, -8]], .36, { m: cord, n: 5, step: 2 })
@@ -198,39 +220,67 @@ export const GLASSES = {
   },
 }
 /** The flare pistol of 1934, 26.65 mm: a short thick barrel that tips down, its rear half an angular block with a rib, a wide bow, a heavy curved grip with the ring of its cord. It is held as guns.pistol. */
-export const flarePistol = { len: 25, grip: { at: [0, -6.4, -5.6], bar: [0, .94, .34], thick: 1.9 }, grip2: { at: [0, 0, 6], thick: 1.8 }, muzzle: 16.4, draw(k, { m = 'metal', wood = m } = {}) {
+export const flarePistol = { len: 25, grip: { at: [0, -6.4, -4.9], bar: [0, .94, .34], thick: 2.3 }, grip2: { at: [0, 0, 6], thick: 1.8 }, muzzle: 16.4, draw(k, { m = 'metal', wood = m } = {}) {
   const plate = (pts, th, slot = m, b = .3) => fin(k, pts, th, { m: slot, b })
   k.lathe([[0, 6], [1.72, 6], [1.72, 15.9], [1.62, 16.4], [1.36, 16.4], [1.36, 15]], { axis: 'z', n: 14, m }); k.lathe([[1.36, 15.4], [0, 15.5]], { axis: 'z', n: 12, m: 'ink' })
   // the angular rear half with its rib, the breech behind it, the frame below
   k.at(0, 0, 0, () => k.lathe([[0, -1.6], [2.3, -1.6], [2.3, 7.4], [1.9, 8.1], [0, 8.1]], { axis: 'z', n: 6, m })); k.at(0, 2.2, 3.2, () => k.box(1.1, .9, 9, { m, b: .15 })); k.at(0, 2.4, 14.6, () => k.box(.5, 1.2, 1.4, { m, b: .1 }))
   plate([[-1.4, 2.1], [-1.4, -2], [8, -2], [8.6, -3], [6.4, -3.9], [-2, -4], [-5.4, -3], [-6.4, .2], [-5, 1.9]], 2.7); plate([[-5, 1.4], [-3.8, 1.6], [-4.4, 3.4], [-6.4, 3.7], [-6.6, 2.8]], .9, m, .15)
   k.tube([[0, -3.6, -2], [0, -7.4, -1.2], [0, -8, 1.8], [0, -6.6, 4.4], [0, -3.7, 5]], .42, { m, n: 5, step: 2 }); k.tube([[0, -3.6, .6], [0, -5.2, .5], [0, -6.3, 1.4]], .42, { m, n: 5, step: 1 })
-  plate([[-6.2, .4], [-2.4, -3.8], [-3, -6.4], [-4.8, -10], [-5.6, -13.2], [-11.2, -12.4], [-10, -8.4], [-8, -3.6]], 3.3, wood, .8); k.at(0, -13.9, -8.4, () => k.lathe([[1.1, -.25], [1.1, .25], [.6, .25], [.6, -.25]], { axis: 'x', n: 8, m }))
+  plate([[-6.2, .4], [-2.4, -3.8], [-3, -6.4], [-4.8, -10], [-5.6, -13.2], [-11.2, -12.4], [-10, -8.4], [-8, -3.6]], 2.9, wood, .7); k.at(0, -12.9, -8.6, () => k.box(.9, 1.6, 1.5, { m, b: .15 })); k.tube(Array.from({ length: 9 }, (_, i) => { const a = i / 8 * 2 * PI; return [0, -14.3 + Math.cos(a) * 1.05, -8.6 + Math.sin(a) * 1.05] }), .24, { m, n: 5, step: 1 })
 } }
+const side = (k, pts, th, m, b = .25) => fin(k, pts, th, { m, b }), onSides = (k, x, y, z, fn) => { for (const q of [1, -1]) k.at(q * x, y, z, () => fn(q)) }
+/** The Luger of 1908, 22 cm, in centimetres: the slim barrel, the two round knobs of the toggle, the grip that slants far back, with plates of walnut. wood: their slot. Hold it with FINGER_OUT: the first finger lies straight along its side. */
+export const luger08 = { len: 22, grip: { at: [0, -5.0, -7.9], bar: [0, .85, .53], thick: 1.9 }, muzzle: 12.6, draw(k, { m = 'metal', wood = 'frame' } = {}) {
+  k.lathe([[0, 2.4], [1.05, 2.4], [1.05, 4.2], [.8, 4.8], [.74, 11.2], [.88, 11.4], [.88, 12.5], [.42, 12.6], [.38, 11.8], [0, 11.8]].map(([x, z]) => [x, z]), { axis: 'z', n: 10, m }); k.at(0, 1.2, 11.9, () => k.box(.5, 1.1, 1, { m, b: .1 }))
+  // the barrel slides on the frame: its flat rear part, the toggle with its knobs, the link that falls away behind
+  side(k, [[-5.6, -.2], [-5.6, 1.1], [-3.4, 1.5], [2.6, 1.3], [2.8, -.2]], 2.1, m); k.at(0, 1.55, -.6, () => k.box(1.5, .6, 4.2, { m, b: .15 })); k.at(0, 1.5, -3.1, () => k.lathe([[0, -2.0], [1.15, -2.0], [1.25, -1.7], [1.25, -1.0], [.6, -.9], [.6, .9], [1.25, 1.0], [1.25, 1.7], [1.15, 2.0], [0, 2.0]], { axis: 'x', n: 12, m })); side(k, [[-3.4, 2.1], [-3.2, 1.2], [-7.6, -.2], [-8.1, .4]], 1.4, m)
+  side(k, [[2.9, .1], [2.9, -1.3], [1.9, -1.9], [-3.2, -1.9], [-6.2, -2.2], [-8.2, -1.6], [-8.6, -.4], [-8.0, .3], [-5.4, .5]], 2.5, m, .3); pale(k, () => onSides(k, 1.2, -.9, 1.5, () => k.box(.4, .6, 1.3, { m, b: .1 })))
+  // the bow, nearly round, with the trigger in it
+  k.tube([[0, -1.7, 1.5], [0, -3.2, 1.7], [0, -4.4, .6], [0, -4.7, -1.1], [0, -4.1, -2.9], [0, -3.2, -3.9]], .36, { m, n: 5, step: 2 }); k.tube([[0, -1.8, -1.0], [0, -3.0, -.7], [0, -3.8, -.1]], .3, { m, n: 4, step: 1 })
+  // the grip: steel with a wooden plate on each side, the knob of the magazine below it
+  side(k, [[-3.0, -1.6], [-4.4, -4.6], [-8.6, -11.4], [-9.4, -11.6], [-12.9, -9.5], [-12.6, -8.6], [-8.9, -4.0], [-8.3, -1.6]], 2.3, m, .3); side(k, [[-4.1, -2.0], [-5.1, -4.8], [-9.0, -10.9], [-12.2, -9.0], [-8.5, -4.2], [-7.7, -2.4]], 3.3, wood, .5); pale(k, () => k.at(0, -11.0, -11.2, () => k.lathe([[0, -1.1], [.9, -1.0], [.9, 1.0], [0, 1.1]], { axis: 'x', n: 8, m })))
+} }
+/** The Walther of 1938, 21.6 cm, in centimetres: the bare barrel in front of a slide that is open above, the hammer behind, the trigger far forward in a large bow, the grip with black ribbed plates. Hold it with FINGER_OUT. */
+export const walther38 = { len: 22, grip: { at: [0, -5.6, -5.7], bar: [0, .95, .31], thick: 1.9 }, muzzle: 12.6, draw(k, { m = 'metal', wood = m } = {}) {
+  k.at(0, .5, 0, () => k.lathe([[0, -1], [1.0, -1], [1.0, 1], [.78, 1.2], [.74, 11], [.9, 11.1], [.9, 12.5], [.45, 12.6], [.4, 11.9], [0, 11.9]], { axis: 'z', n: 10, m })); k.at(0, 1.9, 11.7, () => k.box(.45, 1.1, 1.1, { m, b: .1 }))
+  // the slide: whole behind, two cheeks beside the barrel in front, its rear end ribbed
+  side(k, [[-7.9, -.3], [-7.6, 1.6], [-5.8, 2.1], [-.6, 2.0], [-.2, 1.1], [-.2, -.3]], 2.6, m, .25); onSides(k, 1.0, 0, 0, () => side(k, [[-.4, -.3], [-.4, 1.1], [5.6, 1.1], [6.2, .8], [6.2, -.3]], .6, m, .12)); k.at(0, 2.3, -6.2, () => k.box(1.7, .7, 1, { m, b: .1 })); side(k, [[-7.9, .4], [-8.6, 1.5], [-9.2, 1.9], [-9.0, 1.1], [-8.5, -.2]], .8, m, .1)
+  pale(k, () => onSides(k, 1.45, 1.15, -4.6, () => k.box(.5, .8, 2.2, { m, b: .1 })))
+  // the frame with the spur over the hand, the bow and the trigger
+  side(k, [[6.3, -.2], [6.0, -1.2], [2.6, -1.8], [-6.8, -1.9], [-9.4, -.9], [-8.4, -.1]], 2.3, m, .25); k.tube([[0, -1.5, 3.4], [0, -3.2, 3.2], [0, -4.6, 1.7], [0, -4.9, -.2], [0, -4.2, -2.2], [0, -3.2, -3.0]], .38, { m, n: 5, step: 2 }); k.tube([[0, -1.6, .2], [0, -3.0, .5], [0, -3.8, 1.1]], .32, { m, n: 4, step: 1 })
+  side(k, [[-2.6, -1.7], [-3.2, -3.4], [-5.6, -11.4], [-6.4, -12.0], [-10.6, -10.9], [-10.3, -9.8], [-8.2, -4.4], [-8.6, -1.7]], 2.5, m, .35); side(k, [[-3.1, -2.1], [-3.8, -4.2], [-6.0, -11.1], [-9.9, -10.2], [-7.8, -4.6], [-8.1, -2.1]], 3.3, wood, .6)
+} }
+/** The hands of a man with a pistol who is not about to fire: the first finger lies straight along the frame. Give it as hand in soldier(). */
+export const FINGER_OUT = (k, { trigger, ...q }) => hand(k, trigger ? { ...q, way: 'point' } : q)
 /** A sheet of paper w by h with lines printed on it, in centimetres, its face along Z: lines: [slot, how wide, corners]. No line of the pen between print and paper. */
 export const printed = (k, w, h, lines, { m = 'trim', id = 94 } = {}) => {
   pale(k, () => free(k, m, () => k.quad([-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, h / 2, 0], [0, 0, 1]), id))
   for (const [slot, r, P] of lines) free(k, slot, () => { for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l * r / 2, (b[0] - a[0]) / l * r / 2]; k.quad([a[0] - n[0], a[1] - n[1], .06], [b[0] - n[0], b[1] - n[1], .06], [b[0] + n[0], b[1] + n[1], .06], [a[0] + n[0], a[1] + n[1], .06], [0, 0, 1]) } }, id)
 }
-/** The map board: a leather case turned back on itself, the map lies under its clear window, two pencils stand in their loops. In centimetres from its upper edge down. m: leather, map: paper, red: the slot of the line drawn on it, w, h: its size. */
-export const mapBoard = (k, { m = 'frame', map = 'trim', red = 'rubber', w = 20, h = 25 } = {}) => {
+/** The dispatch case of 1935 as it hangs closed: brown leather, 19 by 26 cm and 5 deep, its flap with round corners covers the upper half, a strap in the middle goes down to a steel catch, beside it stand the pencils in a row of narrow loops, two straps with buckles carry it on the belt. In centimetres around the middle of its upper edge. m: leather, steel: catch and buckles, ends: the slots of the two pencils. */
+export const dispatchCase = (k, { m = 'frame', steel = 'metal', ends = ['rubber', 'trim'], w = 19, h = 26 } = {}) => {
   const a = w / 2, on = (P, z, t, slot, b = 0) => k.at(0, 0, z, () => k.plate(P.map(([x, y]) => [x, -y]), t, { m: slot, b }), [PI / 2, 0, 0]), box = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
-  on([[-a + 1, -h], [a - 1, -h], [a, -h + 1], [a, 0], [-a, 0], [-a, -h + 1]], 0, 1.8, m, .4); k.at(0, .3, 1.1, () => k.box(w + .6, 1.4, 2.6, { m, b: .4 })); 
-  // on the map: roads, a river, the line of the guns and a target
-  const W = w - 5.3, L = h - 4.2, x = W / 2, y = L / 2; k.at(-.95, -h / 2 - .3, 1.95, () => printed(k, W, L, [[m, .22, [[-x, 5], [-3, 2.6], [2, 3.8], [x, .4]]], ['metal', .3, [[-x, -7.4], [-4, -4.4], [0, -6.8], [4, -3.6], [x, -5]]], [m, .22, [[-4, -y], [-2, -7], [-.6, -1], [2.4, y]]], [red, .5, [[-6, .4], [-1, -.8], [5.4, 1.4]]], [red, .45, Array.from({ length: 11 }, (_, i) => [4 + 1.5 * Math.sin(i / 5 * PI), 6.4 + 1.5 * Math.cos(i / 5 * PI)])]], { m: map }))
-  for (const [i, s] of [red, 'metal'].entries()) k.at(a - 2.5 + i * 1.25, -11, 2.2, () => { k.lathe([[0, -7.4], [.42, -5.8], [.42, 5], [0, 5.1]], { n: 6, m: s }) }); k.at(a - 1.9, -10, 2.3, () => k.box(3.2, 3, 1.1, { m, b: .2 }))
+  on([[-a + .6, -h], [a - .6, -h], [a, -h + 1.6], [a, -.5], [a - .5, 0], [-a + .5, 0], [-a, -.5], [-a, -h + 1.6]], 0, 4.2, m, .7); on([[-a + 1.4, -h + 1.2], [a - 1.4, -h + 1.2], [a - .4, -h + 3.6], [a - .4, -6], [-a + .4, -6], [-a + .4, -h + 3.6]], 4.1, .5, m, .25)
+  // the pencils beside the strap, each in its narrow loop
+  for (let i = 0; i < 4; i++) k.at(2.3 + i * 1.5, -15.2, 4.7, () => { k.lathe([[0, -4], [.6, -3.8], [.72, 4], [0, 4.1]], { n: 7, m }) }); for (const [i, slot] of ends.entries()) k.at(2.3 + i * 1.5, -10.6, 4.7, () => k.lathe([[.42, -1], [.42, .6], [0, .7]], { n: 6, m: slot }))
+  // the flap, rounder below, and over it the strap with its catch
+  const arc = Array.from({ length: 13 }, (_, i) => { const t = i / 12 * PI; return [-Math.cos(t) * (a + .25), -6.5 - Math.sin(t) ** .7 * 5.2] }); on([[a + .25, -.2], [a - .4, .5], [-a + .4, .5], [-a - .25, -.2], ...arc], 4.5, .7, m, .25); k.at(0, .1, 2.5, () => k.box(w + .5, .9, 5.2, { m, b: .35 }))
+  on(box(-1.9, 1.9, -12.6, -7.4), 5.1, .5, m, .1); on(box(-1.15, 1.15, -19.6, -8), 5.5, .5, m); pale(k, () => { on(box(-1.9, 1.9, -23, -18.2), 4.6, .6, steel, .15); on([[-.9, -18.6], [.9, -18.6], [.9, -21.6], [0, -23.4], [-.9, -21.6]], 5.8, .5, steel) })
+  // behind it the two straps that go up and over the belt
+  for (const x of [-5.2, 5.2]) { k.at(x, 2.4, 1.2, () => k.box(2.4, 8.4, .8, { m, b: .1 })); pale(k, () => { for (const y of [.9, 2.9]) k.at(x, y, 1.8, () => k.box(3.2, .5, .5, { m: steel, b: 0 })) }) }
 }
 /** Long trousers in marching boots, as an order of October 1939 had it for officers at the front. m: cloth, boot: leather, y: how far below the knee the boots begin. */
-export const inBoots = ({ m = 'main', boot = 'metal', y = .56 } = {}) => trousers({ m, fat: .03, to: y, puff: .1, wear: wraps.jackboots({ y, m: boot }), boots: { m: boot, cap: false, laces: false } })
+export const inBoots = ({ m = 'main', boot = 'metal', y = .56, fat = .03 } = {}) => trousers({ m, fat, to: y, puff: .1, wear: wraps.jackboots({ y, m: boot }), boots: { m: boot, cap: false, laces: false } })
 
 // The Leutnant of a rifle platoon, Poland, September 1939, before the order that put officers at the front into the dress of their men: peaked cap with a silver cord, tailored tunic with a pointed dark green collar and turned-back cuffs, silver boards on white, brown belt with its strap across the breast, stone grey breeches, black boots to the knee. Field glasses, the holster on the left, a map case behind on the right. The pistol down at his side, the left arm shows his men the way.
 models['de-inf-officer-leutnant'] = {
   family: 'de-officers', real: true,
-  paint: { main: '#737a68', panel: '#334539', trim: '#aeb2ac', frame: '#6b3f28', metal: '#37383c', rubber: '#777a75', glow: '#ffffff', accent: '#dcab87', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#737a68', panel: '#334539', trim: '#aeb2ac', frame: '#6b3f28', metal: '#37383c', rubber: '#777a75', glow: '#ffffff', accent: '#dcab87', ink: '#15120f', glass: '#b3342c' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-1.5, -1.3, .62], rot: [1.02, .04, 0], right: [-.35, -.2, -1], free: true }, ...POINTING, bones: { ...STAND, foot: [.66, .86, -.7], bow: .05, chest: .1 }, look: .22,
-    gun: guns.pistol, gunOptions: { of: 'luger' }, coat: officerTunic({ pipe: 'glass', light: false, bends: [.2, .15] }), legs: breeches({ m: 'rubber', wide: .16 }),
-    head(k) { tiredFace(k, { who: 'a', beard: 0, tired: .5 }); officerCap(k, { tilt: .05 }) },
+    pose: { place: [-1.5, -1.3, .62], rot: [.8, .04, 0], right: [-.35, -.2, -1], free: true }, ...POINTING, bones: { ...STAND, foot: [.66, .86, -.7], bow: .05, chest: .1 }, look: .22,
+    gun: luger08, coat: officerTunic({ bends: [.2, .15] }), legs: breeches({ m: 'rubber', wide: .16 }),
+    head(k) { tiredFace(k, { who: 'a', beard: 0, tired: .5 }); officerCap(k, { tilt: .05, red: 'glass' }) },
     belt(k, S) {
       gear.belt(k, S, { m: 'frame', w: 5, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .15), () => pistolHolster(k, { m: 'frame' }), { w: 16, h: 22, off: .5 })
       rest(k, S, BELT, around(S, BELT, -.34), () => { k.at(0, -2.8, .4, () => gear.mapCase(k, { m: 'frame' })); for (const x of [-7, 7]) k.at(x, -1.6, .8, () => k.box(1.8, 8, .8, { m: 'frame', b: 0 })) }, { w: 24, h: 28, off: .4 })
@@ -250,11 +300,11 @@ models['de-inf-officer-artillery'] = {
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.2, 1.32, 1.5], rot: [-.86, -.04, 0], right: [-.35, -1, -.25], free: true }, bones: WATCH, look: -.06,
     left: { ...onHead({ ...WATCH, look: -.06 }, [0, 13.5, 8.5]), draw: k => cm(k, () => GLASSES.draw(k)), grip: { ...GLASSES.grip, at: GLASSES.grip.at.map(x => x * CM) }, swing: 0 },
-    gun: flarePistol, coat: officerTunic({ pipe: 'rubber', light: false, core: 'rubber' }), legs: inBoots(),
+    gun: flarePistol, hand: FINGER_OUT, coat: officerTunic({ pipe: 'rubber', light: false, core: 'rubber' }), legs: inBoots({ fat: -.02 }),
     head(k) { tiredFace(k, { who: 'b', beard: .35, tired: .6 }); k.at(0, .05, .11, () => officerCap(k, { cord: false, up: 6.8, soft: 2, pipe: 'rubber', light: false, red: 'rubber' }), [-.14, 0, 0]) },
     belt(k, S) {
-      gear.belt(k, S, { m: 'metal', w: 4.6, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k, { m: 'metal' }), { w: 16, h: 22, off: .5 })
-      rest(k, S, BELT - .1, around(S, BELT, -.2), () => k.at(0, 0, .4, () => mapBoard(k), [.16, 0, 0]), { w: 24, h: 28, off: .6 })
+      gear.belt(k, S, { m: 'metal', w: 5, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k, { m: 'metal' }), { w: 16, h: 22, off: .5 })
+      rest(k, S, BELT - .17, around(S, BELT, -.235), () => dispatchCase(k), { w: 20, h: 27, off: .3 })
     },
     chest(k, S) { buttonRibbon(k, S, { slots: ['metal', 'trim', 'rubber'] }) },
   }),
@@ -264,12 +314,12 @@ models['de-inf-officer-artillery'] = {
 // He looks up for his aircraft, the folded map in his left hand, the Luger low in his right. Field glasses hang on his breast.
 models['de-inf-officer-luftwaffe'] = {
   family: 'de-officers', real: true,
-  paint: { main: '#5f6b7c', panel: '#d8a12c', trim: '#aeb2b4', frame: '#5e3a26', metal: '#303238', rubber: '#aebccb', glow: '#ffffff', accent: '#dba884', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#5f6b7c', panel: '#d8a12c', trim: '#aeb2b4', frame: '#5e3a26', metal: '#303238', rubber: '#aebccb', glow: '#ffffff', accent: '#dba884', ink: '#15120f', glass: '#b3342c' },
   build: (rig, u) => soldier(rig, u, {
-    pose: { place: [-1.6, -.5, 1.25], rot: [.42, -.2, 0], right: [-.35, -.5, -1], free: true }, bones: { ...STAND, foot: [.7, .5, -.72], hip: [.52, 5.3], bow: -.02, chest: .06 }, look: .16,
-    left: { at: [.9, .1, 1.7], rot: [-PI / 2 + .34, 0, -.25], draw: k => cm(k, () => foldedMap(k)), grip: { at: [6 * CM, 8 * CM, 0], bar: [1, -.3, 0], thick: .7, back: [0, 0, -1], pole: [.6, -.7, -1] }, swing: .2 },
-    gun: guns.pistol, gunOptions: { of: 'luger' }, coat: airTunic(), legs: breeches({ m: 'main', wide: .17 }),
-    head(k) { k.at(0, 0, 0, () => { tiredFace(k, { who: 'c', beard: 0, tired: .4 }); officerCap(k, { band: 'metal', air: true, up: 8.2, soft: 1.3 }) }, [-.3, 0, 0]) },
+    pose: { place: [-1.6, -.5, 1.25], rot: [.2, -.2, 0], right: [-.35, -.5, -1], free: true }, bones: { ...STAND, foot: [.7, .5, -.72], hip: [.52, 5.3], bow: -.02, chest: .06 }, look: .16,
+    left: { at: [0.569, 0.303, 1.848], rot: [-1.415, 0.143, 1.044], draw: k => cm(k, () => foldedMap(k)), grip: { ...foldedMap.grip, at: foldedMap.grip.at.map(x => x * CM), pole: [.5, -1, -.5] }, swing: .1 },
+    gun: luger08, hand: (k, q) => (q.trigger ? FINGER_OUT(k, q) : hand(k, { ...q, way: 'open' })), coat: airTunic(), legs: breeches({ m: 'main', wide: .17 }),
+    head(k) { k.at(0, 0, 0, () => { tiredFace(k, { who: 'c', beard: 0, tired: .4 }); officerCap(k, { band: 'metal', air: true, up: 8, soft: 1.2, red: 'glass' }) }, [-.3, 0, 0]) },
     belt(k, S) { gear.belt(k, S, { m: 'frame', w: 5, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k, { m: 'frame' }), { w: 16, h: 22, off: .5 }) },
     chest(k, S) { fieldGlasses(k, S, { m: 'metal', web: 'frame', y: 1.02, d: 1.1, neck: 1 }) },
   }),
@@ -279,13 +329,13 @@ models['de-inf-officer-luftwaffe'] = {
 // He strides ahead, the P38 in his outstretched right hand, a stick grenade in his left. Field glasses hang on his breast, the holster on his left hip.
 models['de-inf-officer-assault'] = {
   family: 'de-officers', real: true,
-  paint: { main: '#4c544c', panel: '#2e4034', trim: '#aeb2ac', frame: '#6b4a30', metal: '#2f3034', rubber: '#6f7568', glow: '#ffffff', accent: '#d6a27e', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#4c544c', panel: '#2e4034', trim: '#aeb2ac', frame: '#6b4a30', metal: '#2f3034', rubber: '#6f7568', glow: '#ffffff', accent: '#d6a27e', ink: '#15120f', glass: '#b3342c' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.12, 1.35, 2.95], rot: [-.06, .05, 0], right: [-.9, -.8, -.2], free: true }, bones: { ...STAND, foot: [.68, .85, -.8], hip: [.5, 5.26], waist: 6.16, bow: .08, chest: .2 }, look: .1,
     left: { at: [2.05, -.8, .36], rot: [.95, .16, -.1], draw: k => cm(k, () => grenades.stick(k)), grip: { at: [0, -12 * CM, 0], bar: [0, 1, 0], thick: 1.6, back: [1, 0, -.1], pole: [.7, -.2, -1] }, swing: .25 },
-    glove: 'rubber', gauntlet: 2, gun: guns.pistol, gunOptions: { of: 'p38', wood: 'metal' }, coat: leatherCoat({ pipe: 'glass' }), legs: breeches({ m: 'rubber', wide: .04 }),
-    head(k) { tiredFace(k, { who: 'd', beard: .6, tired: 1 }); officerCap(k, { m: 'rubber', up: 8, soft: 1.9, tilt: -.05 }) },
-    belt(k, S) { gear.belt(k, S, { m: 'metal', w: 4.8, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => pistolHolster(k, { m: 'metal' }), { w: 16, h: 22, off: 1.4 }) },
+    glove: 'rubber', gun: walther38, hand: FINGER_OUT, coat: leatherCoat({ light: true, left: false }), legs: breeches({ m: 'rubber', wide: .04 }),
+    head(k) { tiredFace(k, { who: 'd', beard: .6, tired: 1 }); officerCap(k, { m: 'rubber', up: 7.4, soft: 2.2, tilt: -.05, red: 'glass' }) },
+    belt(k, S) { gear.belt(k, S, { m: 'metal', w: 4.8, buckle: 'prong', metal: 'trim' }); rest(k, S, BELT, around(S, BELT, .17), () => k.at(0, 0, 0, () => pistolHolster(k, { m: 'metal' }), [-.2, 0, 0]), { w: 16, h: 22, off: 1.4 }) },
     chest(k, S) { fieldGlasses(k, S, { m: 'metal', web: 'frame', y: 1.02, d: 1.5, neck: 1 }) },
   }),
 }

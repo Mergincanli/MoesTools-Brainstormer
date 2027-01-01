@@ -3,7 +3,9 @@ import { cross, lerp, sub, unit } from '../../forms.js'
 import { BELT, STAND, around, cm, helmets, guns, soldier, strap, surf, trousers, wraps } from './people.js'
 import { held, kit, pale, rest, shortSpade, tiredFace, tunic, yStraps } from './de-dress.js'
 import { beltGrenades, flightBlouse2, slungRifle, wornWhite } from './de-dress-special.js'
+import { painted } from './de-panzergrenadiers.js'
 import { sewn } from './uk-dress.js'
+import { toned } from './us-dress.js'
 
 export const models = {}
 const PI = Math.PI
@@ -62,13 +64,13 @@ const AT_EASE = { ...STAND, foot: [.62, .5, -.12], bow: .01, chest: -.06 }
 const GROUNDED = { ...held(guns.kar98k, { at: [0, -.6, 46], bar: [0, -.55, .83], thick: 2.3, back: [-1, 0, 0] }), trigger: false }
 models['de-inf-osttruppen'] = {
   family: 'de-sailors-airmen-eastern', real: true,
-  paint: { main: '#777b68', panel: '#35483a', trim: '#b4b5a6', frame: '#674530', metal: '#313033', rubber: '#7fa6bd', glow: '#ffffff', accent: '#cf9b74', ink: '#15120f', glass: '#ffffff' },
+  paint: { main: '#777b68', panel: '#35483a', trim: '#b4b5a6', frame: '#674530', metal: '#313033', rubber: '#7fa6bd', glow: '#ffffff', accent: '#cf9b74', ink: '#15120f', glass: '#a5302a' },
   build: (rig, u) => soldier(rig, u, {
     pose: { place: [-1.78, -1.62, .62], rot: [-PI / 2 + .05, 0, 0], right: [-.7, .1, -1], free: true }, bones: AT_EASE, look: .2,
     left: { at: [.9, .02, .98], rot: [0, 0, 0], draw: () => {}, grip: { at: [0, 0, 0], bar: [0, 1, 0], thick: 1.2, back: [.45, .1, 1], pole: [1, -.25, -.4] }, swing: 0 },
-    gun: GROUNDED, coat: { ...tunic({ year: 42, collar: 'panel', tabs: 'trim', board: 'panel', piping: 'glass', eagle: 'trim', eagleOn: 'panel' }), upper(k, a, s, bent) { const S = tunic({ year: 42 }).upper(k, a, s, bent); if (s < 0) turkestanBadge(k, S, s); return S } },
+    gun: GROUNDED, coat: { ...tunic({ year: 42, collar: 'panel', tabs: 'trim', tabLight: false, board: 'panel', piping: 'trim', pipeLight: true, eagle: 'trim', eagleOn: 'panel' }), upper(k, a, s, bent) { const S = tunic({ year: 42 }).upper(k, a, s, bent); if (s < 0) turkestanBadge(k, S, s); return S } },
     legs: trousers({ m: 'main', fat: .04, to: .66, puff: .1, wear: wraps.jackboots({ y: .66 }), boots: { m: 'metal', cap: false, laces: false } }),
-    head(k) { tiredFace(k, { who: 'd', hair: 'ink', beard: .15, tired: .6 }); fieldCap42(k) },
-    ...kit({ canvas: 'main', felt: 'frame', straps: false, tin: false, spade: null, buckle: 'trim' }),
+    head(k) { tiredFace(k, { who: { nose: -.05, brow: .3, eye: .2, jaw: .35, chin: .35, cheek: -.5, lips: .5, lid: .5, iris: 'frame', brows: [.15, .9, .1], mouth: [2.45, .03] }, hair: 'ink', beard: .12, tired: .5 }); fieldCap42(k, { red: 'glass' }) },
+    ...(K => ({ ...K, belt: (k, S) => painted(k, { glow: ['main', .3] }, () => toned(k, { rubber: ['frame', .55] }, () => K.belt(k, S))) }))(kit({ canvas: 'main', felt: 'rubber', straps: false, tin: false, spade: null, buckle: 'glow' })),
   }),
 }

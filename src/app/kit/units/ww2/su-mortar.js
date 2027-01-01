@@ -2,12 +2,13 @@
 import { rect } from '../../shape.js'
 import { cross, fin, lerp, sub, unit } from '../../forms.js'
 import { M, beam, box, brick, pipe, put } from './rolling.js'
-import { helmets } from './people.js'
 import { mortarBomb, mortarTube, openCase, spare } from './de-grw-34.js'
 import { posed } from './us-mortar.js'
 import { screw } from './uk-mortar-3in.js'
-import { flask, guardsBadge, maskBag, maskBand, riflePouches, sharovary, ssh40, telogreika, tunic35, tunic43 } from './su-dress.js'
+import { flask, guardsBadge, maskBag, maskBand, riflePouches, sharovary, ssh40, tunic35, tunic43 } from './su-dress.js'
 import { inRed, ivan } from './su-maxim.js'
+import { ushanka40 } from './su-partisans.js'
+import { quiltedJacket } from './su-submachine-gunners.js'
 
 export const models = {}
 const PI = Math.PI, add = (a, b, s = 1) => a.map((v, i) => v + b[i] * s), mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)), ring = (n, fn, from = 0) => { for (let i = 0; i < n; i++) fn(from + i / n * PI * 2, i) }
@@ -17,8 +18,10 @@ const laid = (deg, foot) => { const a = deg * PI / 180, way = [0, Math.sin(a), M
 
 // ================================================================ 82 mm, model 1941
 const A = laid(62, [0, .098, -.3])
-/** Where things are on the 82 mm mortar: the way of the tube, the muzzle, the sight, the crank that raises it. */
-export const PM41 = { way: A.way, on: A.on, muzzle: A.on(1.22), sight: A.on(.79, .0, .15), crank: A.on(.7, .185, .075) }
+/** The round knob of the crank on the column, in the frame of mortar82(). */
+const CRANK = (() => { const S = A.on(.765, .088), D = unit(sub([0, .098, .395], S)), Z = unit(add([0, 0, 1], D, -D[2])); return add(add(add(S, [.066, 0, 0]), D, .162), Z, -.036) })()
+/** Where things are on the 82 mm mortar: the way of the tube, the muzzle, the sight, the crank that raises it, the notched wheel that turns it. */
+export const PM41 = { way: A.way, on: A.on, muzzle: A.on(1.22), sight: A.on(.79, .0, .15), crank: CRANK, wheel: add(A.on(.765, .088), [.168, 0, 0]) }
 /** The 82 mm battalion mortar of 1941 without its crew, its wheels taken off: a smooth tube with a ring at the muzzle, a round plate with pressed grooves and one straight edge, no pair of legs but one column on a low crossbeam that ends in two discs with spikes and the stubs of the wheels. m: its paint, steel: bare metal. */
 export function mortar82(k, { m = 'rubber', steel = 'metal' } = {}) {
   const { way, on, foot } = A
@@ -42,9 +45,9 @@ export function mortar82(k, { m = 'rubber', steel = 'metal' } = {}) {
   // the traverse: a bare tube across with a notched wheel at the left; the slim rod that levels it, with its own crank, at the right
   pipe(k, [sx(-.15), sx(.16)], .0135, steel, 10); for (const [x, l] of [[.085, .05], [-.06, .03]]) k.at(...sx(x), () => k.lathe([[.0135, -l / 2], [.02, -l / 2], [.02, l / 2], [.0135, l / 2]], { axis: 'x', m, n: 10 })); k.at(...sx(.16), () => { k.lathe([[0, -.004], [.021, -.002], [.021, .012], [.013, .014], [0, .014]], { axis: 'x', m: steel, n: 10 }); k.one(() => ring(5, a => k.at(.005, Math.sin(a) * .021, Math.cos(a) * .021, () => brick(k, .014, .01, .01, { m: steel }), [-a, 0, 0]))) })
   const D = unit(sub(C, S)), col = t => mix(S, C, t); { const a = sx(-.15), b = add(col(.34), [-.026, 0, .0]); pipe(k, [add(a, [0, .015, 0]), mix(a, b, .3)], .0085, steel, 7); pipe(k, [mix(a, b, .28), b], .0085, m, 7); k.at(...a, () => { k.lathe([[0, -.018], [.016, -.018], [.016, .02], [0, .024]], { m, n: 8 }); pipe(k, [[0, .02, 0], [-.004, .045, .0], [-.03, .055, .0], [-.035, .075, 0]], .006, m, 6); k.at(-.035, .085, 0, () => k.lathe([[0, -.014], [.0115, -.008], [.014, 0], [.0115, .009], [0, .014]], { m, n: 9, soft: true })) }) }
-  // the column: its head over the cross tube, the gear with the crank and its round knob, the thick tube, the black inner one
+  // the column: its head over the cross tube, the gear with the crank and its round knob at the left, the thick tube, the black inner one
   put(k, S, D, () => {
-    k.lathe([[0, -.028], [.024, -.026], [.029, -.016], [.029, .03], [.024, .045], [.0235, .1]], { m, n: 14 }); k.at(.04, .028, .014, () => { k.lathe([[0, -.034], [.018, -.032], [.021, -.024], [.021, .02], [.0235, .022], [.0235, .028], [.01, .03], [.0095, .062], [0, .062]], { m, n: 11 }); pipe(k, [[0, .055, 0], [.002, .085, .003], [.022, .11, .02], [.026, .118, .022]], .0075, m, 6); k.at(.026, .134, .022, () => k.lathe([[.007, -.014], [.013, -.01], [.0165, 0], [.013, .012], [0, .0165]], { m, n: 10, soft: true })) })
+    k.lathe([[0, -.028], [.024, -.026], [.029, -.016], [.029, .03], [.024, .045], [.0235, .1]], { m, n: 14 }); k.at(-.036, .028, -.018, () => { k.lathe([[0, -.034], [.018, -.032], [.021, -.024], [.021, .02], [.0235, .022], [.0235, .028], [.01, .03], [.0095, .062], [0, .062]], { m, n: 10 }); pipe(k, [[0, .055, 0], [-.003, .085, -.002], [-.026, .11, -.016], [-.03, .118, -.018]], .0075, m, 6); k.at(-.03, .134, -.018, () => k.lathe([[.007, -.014], [.013, -.01], [.0165, 0], [.013, .012], [0, .0165]], { m, n: 10, soft: true })) })
     const l = Math.hypot(...sub(C, S)); k.lathe([[.0225, .09], [.0225, .2], [.0265, .204], [.0265, .232], [.0225, .236], [.0225, l * .74], [.025, l * .745], [.025, l * .765], [.018, l * .77]], { m, n: 12 }); k.lathe([[.018, l * .765], [.018, l]], { m: steel, n: 12 })
   }, [0, 0, 1])
   // the crossbeam: a dark joint with a lever that locks it, two pressed arms that fall away to the discs, spikes and stubs
@@ -65,7 +68,7 @@ export function mortarSight(k, at, from, { m = 'rubber', steel = 'metal' } = {})
 }
 /** One of its two wheels, lying at 0 with its face up: pressed from sheet, a deep rim, six round holes, a hub with six bolts and the pin with a wire loop. */
 export function mortarWheel(k, { r = .148, w = .048, m = 'rubber', steel = 'metal' } = {}) {
-  k.lathe([[r - .004, 0], [r, .002], [r, w - .014], [r - .005, w - .004], [r - .014, w], [r * .74, w - .008], [r * .42, w - .008], [r * .3, w - .003], [r * .26, w], [0, w]], { m, n: 26, hi: [3] }); k.lathe([[r - .006, w - .01], [r - .006, 0]].reverse(), { m, n: 26 }); k.one(() => { ring(6, a => k.at(Math.sin(a) * r * .6, w - .0078, Math.cos(a) * r * .6, () => k.lathe([[r * .165, 0], [0, .0004]], { m: 'ink', n: 12 }))); ring(6, a => k.at(Math.sin(a) * r * .2, w, Math.cos(a) * r * .2, () => k.lathe([[.0055, 0], [.004, .004], [0, .004]], { m, n: 6 }))) }); k.at(0, w, 0, () => { k.lathe([[.0155, 0], [.0145, .02], [0, .022]], { m: steel, n: 9 }); pipe(k, [[-.017, .012, 0], [-.02, .008, .03], [.02, .008, .03], [.017, .012, 0]], .0025, steel, 4) })
+  k.lathe([[r - .004, 0], [r, .002], [r, w - .014], [r - .005, w - .004], [r - .014, w], [r * .74, w - .008], [r * .42, w - .008], [r * .3, w - .003], [r * .26, w], [0, w]], { m, n: 22, hi: [3] }); k.lathe([[r - .006, w - .01], [r - .006, 0]].reverse(), { m, n: 22 }); k.one(() => { ring(6, a => k.at(Math.sin(a) * r * .6, w - .0078, Math.cos(a) * r * .6, () => k.lathe([[r * .165, 0], [0, .0004]], { m: 'ink', n: 12 }))); ring(6, a => k.at(Math.sin(a) * r * .2, w, Math.cos(a) * r * .2, () => k.lathe([[.0055, 0], [.004, .004], [0, .004]], { m, n: 6 }))) }); k.at(0, w, 0, () => { k.lathe([[.0155, 0], [.0145, .02], [0, .022]], { m: steel, n: 9 }); pipe(k, [[-.017, .012, 0], [-.02, .008, .03], [.02, .008, .03], [.017, .012, 0]], .0025, steel, 4) })
 }
 /** The bomb of the 82 mm mortar: a dark drop with bands around its waist, a brass fuze, six fins. */
 export const bomb82 = (k, o = {}) => { mortarBomb(k, { r: .0405, l: .325, belly: .66, fins: 6, m: 'metal', nose: 'glass', tail: 'metal', ...o }) }
@@ -84,9 +87,9 @@ models['su-mortar-82-pm-41'] = {
     const tur = rig.node(null, [0, 0, 0]), W = PM41, B = add(W.muzzle, W.way, .075), g = rig.add('main', tur, k => inRed(k, () => { mortar82(spare(k)); put(k, B, W.way, () => bomb82(k)) }))
     rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
       who: 'c', beard: .6, coat: tunic35({ tabs: 'field', liner: null }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), on: [[maskBag, { at: .3 }]], extra(k, S) { maskBand(k, S) },
-      at: [.42, .36, -.46], turn: -.35, tip: .2, lean: .82, look: -.25, nod: .1,
+      at: [.335, .3, -.42], turn: -.28, tip: .25, lean: .95, side: .12, look: .1, nod: .12,
       legs: [{ foot: [.62, .06], way: [.0, 1], knee: [.3, 1, .4] }, { down: [-.15, 1], shin: [.2, -1], dug: true }],
-      arms: [{ at: add(W.sight, [.03, -.01, -.02]), bar: [-.17, .87, -.47], elbow: [-.19, -.91, -.38], r: 1.8 }, { at: W.crank, bar: [0, 1, .2], elbow: [-.1, -1, -.4], r: 1.7 }],
+      arms: [{ at: W.wheel, bar: [.3, .9, -.3], elbow: [.5, -1, -.1], r: 2.1 }, { at: W.crank, bar: [0, .93, -.38], elbow: [.1, -1, -.4], r: 1.7 }],
     }))))
     rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
@@ -129,7 +132,7 @@ export function mortar120(k, { m = 'rubber', steel = 'metal' } = {}) {
   put(k, S, up, () => { k.at(0, .034, 0, () => box(k, .36, .016, .06, { m, b: .003 })); for (const s of [1, -1]) k.at(s * .172, .005, 0, () => { box(k, .02, .07, .056, { m, b: .004 }); k.at(s * -.07, .044, .0, () => k.lathe([[.014, 0], [.014, .008], [0, .009]], { m: steel, n: 7 })) }) }, [0, 0, 1]); screw(k, add(S, [-.162, 0, 0]), add(S, [.162, 0, 0]), { r: .018, core: .78, n: 15, m: steel }); k.at(...S, () => k.lathe([[.018, -.045], [.027, -.043], [.027, .043], [.018, .045]], { axis: 'x', m, n: 11 }))
   k.at(...add(S, [.185, 0, 0]), () => { pipe(k, [[-.005, 0, 0], [.045, 0, 0]], .012, m, 8); k.lathe([[0, .036], [.034, .036], [.037, .04], [.037, .056], [.033, .06], [0, .06]], { axis: 'x', m: steel, n: 14 }); k.one(() => ring(7, a => k.at(.048, Math.sin(a) * .037, Math.cos(a) * .037, () => brick(k, .02, .012, .016, { m: steel }), [-a, 0, 0]))) })
   pipe(k, [S, add(S, up, -.075)], .021, m, 9); screw(k, add(H, up, .05), add(S, up, -.07), { r: .022, core: .82, n: 9, m: steel }); put(k, H, up, () => {
-    k.lathe([[0, -.05], [.036, -.048], [.044, -.038], [.044, .03], [.046, .032], [.046, .05], [.04, .056], [0, .058]], { m, n: 14, hi: [4] }); k.at(.05, .0, -.012, () => { put(k, [0, 0, 0], [1, 0, -.3], () => { k.lathe([[.019, -.02], [.019, .012], [.012, .016], [.011, .03], [0, .03]], { m, n: 9 }); pipe(k, [[0, .026, 0], [.05, .032, 0], [.085, .034, 0]], .0085, m, 6) }, [0, 1, 0]) }); put(k, [.075, .055, -.03], [1, 0, -.3], () => k.lathe([[0, .0], [.0125, .002], [.0145, .03], [.0125, .062], [0, .064]], { m: 'frame', n: 9, soft: true }))
+    k.lathe([[0, -.05], [.036, -.048], [.044, -.038], [.044, .03], [.046, .032], [.046, .05], [.04, .056], [0, .058]], { m, n: 14, hi: [4] }); k.at(.05, .0, -.012, () => { put(k, [0, 0, 0], [1, 0, -.3], () => { k.lathe([[.019, -.02], [.019, .012], [.012, .016], [.011, .03], [0, .03]], { m, n: 9 }); }, [0, 1, 0]) }); pipe(k, [[.066, .002, -.017], [.078, .004, -.021], [.079, .03, -.026], [.08, .056, -.0315]], .0085, m, 6); put(k, [.075, .055, -.03], [1, 0, -.3], () => k.lathe([[0, .0], [.0125, .002], [.0145, .03], [.0125, .062], [0, .064]], { m: 'frame', n: 9, soft: true }))
     k.lathe([[0, -.52], [.026, -.518], [.028, -.51], [.028, -.09], [.032, -.085], [.032, -.045]], { m, n: 12 }); k.at(0, -.062, .008, () => box(k, .15, .05, .06, { m, b: .008 }))
   }, [0, 0, 1])
   // the legs: from the ears of the head to wide discs with spikes, a chain of two rods to the left one for levelling
@@ -147,16 +150,16 @@ export const bomb120 = (k, { m = 'metal', powder = 'trim', ...o } = {}) => { mor
 models['su-mortar-120-pm-38'] = {
   family: 'su-mortar', real: true, paint: { ...PAINT, panel: '#7d7852', frame: '#604b38', metal: '#3a3a35' },
   build(rig) {
-    const tur = rig.node(null, [0, 0, 0]), W = PM38, up = d => W.on(1.86 + d), hat = k => helmets.ushanka(k, { m: 'panel', fur: 'frame', star: 'glow', fine: .65 }), g = rig.add('main', tur, k => inRed(k, () => { mortar120(spare(k)); put(k, up(.21), W.way, () => bomb120(k)) }))
+    const tur = rig.node(null, [0, 0, 0]), W = PM38, up = d => W.on(1.86 + d), hat = k => ushanka40(k, { m: 'panel', fur: 'frame', star: 'glow', fine: .65 }), g = rig.add('main', tur, k => inRed(k, () => { mortar120(spare(k)); put(k, up(.21), W.way, () => bomb120(k)) }))
     rig.add('turret', tur, k => inRed(k, () => posed(k, ivan({
-      who: 'd', beard: ['moustache', .8], hat, coat: telogreika({ m: 'panel' }), legsOf: sharovary({ wear: 'boots' }), on: [[flask, { at: -.3 }]],
+      who: 'd', beard: ['moustache', .8], hat, coat: quiltedJacket({ m: 'panel' }), legsOf: sharovary({ wear: 'boots' }), on: [[flask, { at: -.3 }]],
       at: [.5, .7, -.4], turn: -.3, tip: .25, lean: .78, look: -.05, nod: .2,
       legs: [{ foot: [.6, .06], way: [.1, 1], knee: [.2, .3, 1] }, { foot: [.62, -.52], way: [.3, 1], heel: .3, knee: [.1, .3, 1] }],
       arms: [{ at: W.wheel, bar: [0, 1, 0], elbow: [0, -1, .5], r: 2.8 }, { at: W.crank, bar: [-.95, .31, -.04], elbow: [0, -.5, -1], r: 1.6 }],
     }))))
     rig.add('body', tur, k => inRed(k, () => {
       posed(k, ivan({
-        who: 'b', beard: .5, hat, coat: tunic43({ white: 'trim' }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), on: [[riflePouches, {}]], extra(k, S) { guardsBadge(k, S, { gold: 'glass', white: 'trim' }) },
+        who: 'b', beard: .5, hat, coat: tunic43({ white: 'trim', stud: 'panel' }), legsOf: sharovary({ wear: 'puttees', wrap: 'panel' }), on: [[riflePouches, {}]], extra(k, S) { guardsBadge(k, S, { gold: 'glass', white: 'trim' }) },
         at: [-.55, .83, .2], turn: 1.0, tip: .0, lean: .08, look: .9, nod: -.25,
         legs: [{ foot: [-.36, .36], way: [.6, 1], knee: [.4, .3, 1] }, { foot: [-.68, -.02], way: [-.1, 1], knee: [0, .3, 1] }],
         arms: [{ at: up(.24), bar: add(W.way, [-.35, .24, -.38]), elbow: [-1, -.5, -1], r: 4.8 }, { at: up(.12), bar: add(W.way, [-.35, 0, 0]), elbow: [-1, 0, 0], r: 4.4 }],

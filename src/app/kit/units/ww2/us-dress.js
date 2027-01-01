@@ -5,7 +5,9 @@
 //
 // Places on a man: [y, v], y the height (0 the waist, 2.3 the shoulder), v the angle (0 in front, above 0 to his left, PI the back).
 import { BELT, CM, ankle, around, blots, button, chinStrap, cloth, coats, cm, face, hang, lay, patch, pen, pocket, ribbon, round, sack, shell, skirt, strap, surf, trousers, trunk, wraps } from './people.js'
-import { lerp, sub, unit } from '../../forms.js'
+import { cross, dot, lerp, sub, unit } from '../../forms.js'
+import { SLOTS } from '../../shape.js'
+import { Vector3 } from 'three'
 import { overShoulder, patchPocket } from './uk-dress.js'
 
 const PI = Math.PI, clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -25,19 +27,20 @@ export const seam = (k, S, pts, w = .022) => pen(k, S, pts, w, { even: true, seg
 const line = (P, t) => { const s = clamp(t, 0, 1) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(s)), f = s - i, a = P[i - 1] ?? P[i], b = P[i], c = P[i + 1], d = P[i + 2] ?? c; return b.map((_, j) => .5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f ** 3)) }
 /**
  * A collar that is folded over, on a trunk S: it stands up around the neck and falls down outside, on the shoulders. fold: the line where it turns over, edge: its lower edge, whose first place is the point of the collar; both as [y, v] from the front of the left side to the nape (v = PI).
- * A place above y 2.3 stands around the neck, one below lies on the cloth. off: how far it bulges between, h: how thick it is.
+ * A place above y 2.3 stands around the neck, one below lies on the cloth. off: how far it bulges between, h: how thick it is, lie: how far its under side is from the cloth, ribs: how many ribs a knitted one has.
  */
-export function foldCollar(k, S, fold, edge, { m = 'main', off = .05, h = .03, n = 11 } = {}) {
+export function foldCollar(k, S, fold, edge, { m = 'main', off = .05, h = .03, n = 11, lie = .035, ribs = 0 } = {}) {
   const on = ([y, v], d) => {
     const t = clamp((y - 2.16) / .2, 0, 1), w = t * t * (3 - 2 * t), low = Math.min(y, 2.36), u = S.to(low), a = S.normal(u, v), p = (S.out && y < 2.1 ? S.out(u, v) : S(u, v)), r = .45 + .1 * Math.max(0, 2.5 - y), q = [Math.sin(v) * r, y, -.03 + Math.cos(v) * (r - .03) - Math.max(0, y - 2.4) * .12], o = [Math.sin(v), 0, Math.cos(v)]
     return [0, 1, 2].map(i => lerp(p[i], q[i], w) + unit(a.map((x, j) => lerp(x, o[j], w)))[i] * d)
   }
-  const half = q => (q < .5 ? [1, q * 2] : [-1, 2 - q * 2]), at = (p, q, d) => { const [s, t] = half(q), a = line(fold, t), b = line(edge, t), v = lerp(a[1], b[1], p); return on([lerp(a[0], b[0], p), s < 0 ? 2 * PI - v : v], .035 + off * Math.sin(Math.min(1, p * 1.15) * PI) + d) }
+  const half = q => (q < .5 ? [1, q * 2] : [-1, 2 - q * 2]), at = (p, q, d) => { const [s, t] = half(q), a = line(fold, t), b = line(edge, t), v = lerp(a[1], b[1], p); return on([lerp(a[0], b[0], p), s < 0 ? 2 * PI - v : v], lie + off * Math.sin(Math.min(1, p * 1.15) * PI) + d) }
   k.one(() => {
     surf(k, (p, q) => at(p, q, h), { m, ps: [0, .12, .35, .65, 1], qs: n * 2 }); surf(k, (p, q) => at(1, q, h - (h + .03) * p), { m, ps: 1, qs: n * 2 })
     for (const q of [0, 1]) surf(k, (p, r) => at(p, q, h * r), { m, ps: 4, qs: 1, turn: q === 1 })
+    for (let i = 1; i < ribs; i++) surf(k, (p, r) => at(.04 + .9 * p, i / ribs + (r - .5) * .0045, h + .008), { m: 'ink', ps: 3, qs: 1 })
     // its inner side, down to the neck
-    surf(k, (p, q) => { const [s, t] = half(q), [y, v] = line(fold, t); return on([y - p * .22, s < 0 ? 2 * PI - v : v], lerp(.035 + h, -.02, Math.min(1, p * 2.5))) }, { m, ps: [0, .4, 1], qs: n * 2, turn: true })
+    surf(k, (p, q) => { const [s, t] = half(q), [y, v] = line(fold, t); return on([y - p * .22, s < 0 ? 2 * PI - v : v], lerp(lie + h, -.02, Math.min(1, p * 2.5))) }, { m, ps: [0, .4, 1], qs: n * 2, turn: true })
   })
 }
 /** The two lines of a collar worn open, for foldCollar: neck: how high it stands at the nape, start: [y, v] where it begins in front, tip: [y, v] of its point. */
@@ -48,6 +51,26 @@ const box = (k, x, y, z, w, h, l, m, b = .2, rot) => k.at(x, y, z + l / 2, () =>
 const plate = (k, pts, z, h, m, b = .2) => k.at(0, 0, z, () => k.plate(pts.map(([x, y]) => [x, -y]), h, { m, b }), [PI / 2, 0, 0])
 /** The snap of the webbing, a dark dome in a ring. */
 const snap = (k, x, y, z, { m = 'metal', r = .9 } = {}) => k.at(x, y, z, () => k.lathe([[r, 0], [r, .25], [r * .6, .55], [0, .6]], { axis: 'z', n: 8, m }))
+
+/**
+ * For a man whose ten slots are not enough: what fn draws in the slot `from` is painted in another tone of a slot. map: { from: [slot, tone] }, tone: 'light' (its light tone, the same all over) or 0 to 1, how much darker than the light makes it (.5 a shirt in the colour of the jacket, 1 its full shade).
+ * It changes only the paint, never the lines. dyed() of people.js is the older one, without the dark tones.
+ */
+export function toned(k, map, fn) {
+  const own = Object.getOwnPropertyDescriptor(k, 'tri'), tri = k.tri, to = SLOTS.map(s => map[s] && [SLOTS.indexOf(map[s][0]), map[s][1]])
+  k.tri = function (...a) {
+    const d = to[this.s], was = this.s; if (!d) return tri.apply(this, a); const I = this.sub.i, N = this.sub.n, from = I.length; this.s = d[0]; try { tri.apply(this, a) } finally { this.s = was }
+    for (let q = from; q < I.length; q += 3) if (d[1] === 'light') I[q + 2] = .65; else darken(N, q, d[1] * 1.5)
+  }
+  try { return fn() } finally { if (own) Object.defineProperty(k, 'tri', own); else delete k.tri }
+}
+/** Turns a normal in the list N, at the place q, away from the light. */
+export const darken = (N, q, w) => { const x = N[q], y = N[q + 1] - w, z = N[q + 2] - w * .25, l = Math.hypot(x, y, z) || 1; N[q] = x / l; N[q + 1] = y / l; N[q + 2] = z / l }
+/** ray(o, d): how far a line from o along d goes until it leaves the head that face() drew before, in the centimetres of the head. above: only what is higher than that. */
+export const headRay = (k, above = -99) => {
+  const { H, m } = k.skin ?? {}; if (!H) return () => 0; const M = k.m.clone().invert().multiply(m), v = new Vector3(), W = H.V.map(p => v.set(...p).applyMatrix4(M).toArray()), F = H.F.filter(f => W[f[0]][1] > above)
+  return (o, d) => { let far = 0; for (const [a, b, c] of F) { const p = W[a], u = sub(W[b], p), w = sub(W[c], p), q = cross(d, w), g = dot(u, q); if (Math.abs(g) < 1e-9) continue; const s = sub(o, p), a1 = dot(s, q) / g, r = cross(s, u), b1 = dot(d, r) / g; if (a1 > -1e-6 && b1 > -1e-6 && a1 + b1 < 1 + 1e-6) far = Math.max(far, dot(w, r) / g) } return far }
+}
 
 // ================================================================ what is sewn or painted on: flat things that follow a round surface
 /** The letters and numbers of badges and stencils, as strokes in a field one wide and one high. */
@@ -75,8 +98,6 @@ export function flatWork(k, at, id = 91) {
 export const sewn = (k, S, y, v, { flip = false, id } = {}) => { const at = onto(S, y, v); return flatWork(k, (a, b, d) => at(flip ? -a : a, b, d + .3), id) }
 /** The same on a helmet H, around the angle a (0 the front) and t (0 the crown, 1 the rim), in the centimetres of the head. */
 export const painted = (k, H, a, t, id = 72) => { const p = H(a, t), r = Math.hypot(p[0], p[2] + .7), l = Math.hypot(...sub(H(a, t + .03), H(a, t - .03))) / .06; return flatWork(k, (x, y, d) => { const a1 = a + x / r, t1 = clamp(t - y / l, .02, .985), n = H.normal(a1, t1); return { p: H(a1, t1).map((q, i) => q + n[i] * (d + .3)), n } }, id) }
-/** The slot glass is painted with bright stripes that lie in space. This is the height near y, on an arm S at the angle v, at which a badge of that colour lies between two stripes. down, up: how far it reaches from there, in centimetres. right: on the right arm. */
-const calm = (S, y, v, down, up, right = false) => { const x = S(S.to(y), v)[0] * (right ? -1 : 1), want = clamp((.62 - (down + up) * CM * 1.54) / 2, 0, .31) + down * CM * 1.54; let best = y, far = 9; for (let n = -4; n < 5; n++) { const q = ((want - .2 + n) / 1.1 - x) / 1.4; if (Math.abs(q - y) < far) { far = Math.abs(q - y); best = q } } return best }
 
 // ================================================================ helmets
 /**
@@ -89,9 +110,17 @@ export function helmetM1(k, { m = 'rubber', net: cord = null, strap: st = 'back'
     const band = (P, w, slot) => ribbon(k, Array.from({ length: 21 }, (_, i) => { const [a, t] = line(P, i / 20), n = H.normal(a, Math.min(.95, t)); return [H(a, t).map((x, j) => x + n[j] * .08), n] }), w, .3, { m: slot })
     if (leather) { band([[-1.42, 1], [-1.1, .945], [-.6, .895], [0, .875], [.6, .895], [1.1, .945], [1.42, 1]], 1.1, leather); const p = H(.42, .885), n = H.normal(.42, .885); k.at(p[0] + n[0] * .3, p[1] + n[1] * .3, p[2] + n[2] * .3, () => k.box(1.6, 1.7, .5, { m: 'metal', b: .1 }), [-Math.asin(n[1]), Math.atan2(n[0], n[2]), 0]) }
     if (st === 'back') { band([[1.5, .99], [1.85, .93], [2.4, .885], [PI, .87], [2 * PI - 2.4, .885], [2 * PI - 1.85, .93], [2 * PI - 1.5, .99]], 1.7, web); const p = H(PI + .3, .872), n = H.normal(PI + .3, .872); k.at(p[0] + n[0] * .4, p[1] + n[1] * .4, p[2] + n[2] * .4, () => k.box(2.2, 2.4, .5, { m: 'metal', b: .1 }), [-Math.asin(n[1]), Math.atan2(n[0], n[2]), 0]) }
-    else if (st) chinStrap(k, { m: web, back: st === 'para' ? -6.5 : null, cup: st === 'para' ? leather ?? 'frame' : false })
+    else if (st) { chinStrap(k, { m: web, back: st === 'para' ? -6.5 : null }); if (st === 'para') chinCup(k, { m: leather ?? 'frame' }) }
     dress?.(k, H)
   }); return H
+}
+/** The cup on the chin of a parachutist, moulded of leather: an oval with a raised rim, narrow at both ends, where a tab of the same leather runs over the web strap into a small steel buckle. Draw it after chinStrap() with its own numbers, in the centimetres of the head. */
+export function chinCup(k, { m = 'frame', buckle = 'metal' } = {}) {
+  const ray = headRay(k), o = [0, 4.4, 5.4], W = .74, to = (a, h, d) => { const r = [Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)], l = ray(o, r) + d; return [o.map((v, i) => v + r[i] * l), r] }, low = a => Math.atan(-1.61 * Math.cos(a) - .06)
+  const P = (r, q, d) => { const c = Math.cos(q), s = Math.sin(q), a = c * r * W; return to(a, lerp(-.56, low(a), Math.min(1, (a / W) ** 2)) + s * r * (s > 0 ? .36 : .44), d)[0] }
+  toned(k, { [m]: [m, 'light'] }, () => surf(k, (p, q) => P(1 + .1 * Math.sin(p * PI), -q * 2 * PI, [.55, 1.0, .95, .2][Math.round(p * 3)]), { m, ps: 3, qs: 20, turn: true }))
+  surf(k, (p, q) => P(1 - p, -q * 2 * PI, .6 + .25 * p), { m, ps: 3, qs: 20 })
+  k.mirror(() => { ribbon(k, Array.from({ length: 6 }, (_, i) => { const a = lerp(W * .9, 1.3, i / 5); return to(a, low(a), .42) }), 1.5, .4, { m }); const a = 1.27, [p, n] = to(a, low(a), .8), [p1] = to(a + .1, low(a + .1), .8), x = unit(sub(p1, p)), y = cross(n, x); k.one(() => { k.lathe([[0, 0], [0, 0]], { m: buckle }); for (const [u, v, w, h] of [[1, 0, .4, 2.5], [-1, 0, .4, 2.5], [0, 1.1, 2.3, .4], [0, -1.1, 2.3, .4]]) { const at = (e, f) => p.map((c, i) => c + x[i] * (u + e * w / 2) + y[i] * (v + f * h / 2) + n[i] * .2); k.quad(at(-1, -1), at(1, -1), at(1, 1), at(-1, 1), n) } }) })
 }
 /** A net of cord over a helmet H, as it hangs over a dome: flat lines in the colour of the cord. n: how many run each way, w: how thick. id: that of the helmet below, so that no pen line comes between them. */
 export function helmetNet(k, H, { m = 'trim', n = 14, w = .34, id } = {}) {
@@ -124,12 +153,17 @@ const bloused = fat => trunk(fat).map(r => { const y = -r[0], d = y > .2 && y < 
 export function shirtNeck(k, S, { m = 'panel', low = 1.3, wide = .4, skin = 'accent', stud = 'frame' } = {}) {
   flat(k, S, [[low - .04, 0], [1.95, wide], [2.4, wide + .3], [2.4, -wide - .3], [1.95, -wide]], { m, h: .012, size: .3 })
   // the skin of the throat, of one piece with the neck
-  if (skin) patch(k, S, [[1.98, .0], [2.2, .24], [2.34, .5], [2.34, -.5], [2.2, -.24]], skin, { d: .034, size: .22, id: 70 })
-  foldCollar(k, S, ...openCollar({ neck: 2.64, start: [2.02, .05], tip: [1.8, .36], fall: .2 }), { m, off: .02, h: .02 })
+  if (skin) patch(k, S, [[1.98, .0], [2.2, .24], [2.34, .5], [2.34, -.5], [2.2, -.24]], skin, { d: .024, size: .22, id: 70 })
+  foldCollar(k, S, ...openCollar({ neck: 2.64, start: [2.02, .05], tip: [1.8, .36], fall: .2 }), { m, off: .015, h: .02, lie: .012 })
   if (low < 1.8) { seam(k, S, [[1.92, .05], [low + .02, .05]], .016); button(k, S, 1.72, 0, { m: stud, r: .6, d: .02 }) }
 }
 /** The round end of a forearm S at the elbow, so that a bent arm shows no flat lid there. s: 1 the left arm, -1 the right one. */
 export const elbow = (k, S, s, m) => { const u = S.to(.294), ring = q => S(u, q * 2 * PI), R = Array.from({ length: 12 }, (_, i) => ring(i / 12)), c = [0, 1, 2].map(i => R.reduce((a, p) => a + p[i], 0) / 12); surf(k, (p, q) => { const g = ring(q); return [lerp(g[0], c[0], p), lerp(g[1], c[1], p) + .09 * (1 - (1 - p) ** 2), lerp(g[2], c[2], p)] }, { m, ps: 3, qs: 20, id: s > 0 ? 61 : 62, turn: true, ink: (p, q) => S.normal(u, q * 2 * PI) }) }
+/** The sleeves of a field jacket with half the triangles of those in people.js: for a man whose cloth is cut up by paint. */
+const plainSleeves = ({ m = 'main' } = {}) => ({
+  upper: (k, a, s, bent = .6) => cloth(k, [[-.27, 0, .17, .18, .18], [-.17, 0, .28, .3, .3], [.05, 0, .36, .39, .385], [.6, 0, .36, .39, .38], [a, .03, .335, .355, .345], [a + .18, .05, .25, .25, .25], [a + .25, .05, .1, .1, .1]], { m, n: 16, seg: 2, id: s > 0 ? 61 : 62, folds: [[-.3, 1.9, 1.0, .5, .045, .12, .8], [-.66, 1.2, 1.1, -.5, .05, .13], [-a + .46, PI - .15, 2.1, .2, .03 + .06 * bent, .14], [-a + .14, PI, 2.3, .06, .03 + .066 * bent, .14]] }),
+  fore: (k, b, s, bent = .6) => cloth(k, [[-.35, .03, .06, .06, .06], [-.28, .03, .22, .22, .21], [-.14, .04, .31, .33, .3], [.1, .03, .335, .365, .335], [.6, 0, .315, .33, .325], [b - .02, 0, .25, .25, .25], [b + .06, 0, .215, .215, .215]], { m, n: 16, seg: 2, id: s > 0 ? 61 : 62, folds: [[-.16, PI, 2.3, -.06, .03 + .066 * bent, .12], [-.5, PI + .15, 2.0, -.2, .03 + .05 * bent, .13], [-b + .62, .8, 1.5, .2, .045, .11, .7], [-b + .5, -1.6, 1.2, -.15, .04, .1, .7]] }),
+})
 /** The straps on the shoulders of a US jacket, with their button near the neck. */
 const loops = (k, S, { m, stud }) => k.mirror(() => { flat(k, S, [[2.22, 1.36], [2.27, 1.55], [2.22, 1.74], [1.93, 1.75], [1.93, 1.36]], { m, h: .05 }); button(k, S, 2.2, 1.55, { m: stud, r: .75, d: .05 }) })
 /**
@@ -158,8 +192,8 @@ export const fieldJacket41 = ({ m = 'main', shirt = 'panel', stud = 'frame', fat
     },
   }
 }
-/** The canvas leggings of 1938: those of people.js. y: their upper end, from the knee. For trousers({ wear: leggings() }). */
-export const leggings = ({ m = 'trim', y = .98, cord = 'accent', hook = 'metal' } = {}) => wraps.leggings({ m, y, lace: cord, hook })
+/** The canvas leggings of 1938: those of people.js, their cord paler than the web (cord: another slot for it). y: their upper end, from the knee. For trousers({ wear: leggings() }). */
+export const leggings = ({ m = 'trim', y = .98, cord = null, hook = 'metal' } = {}) => { const L = wraps.leggings({ m, y, lace: cord ?? 'glow', hook }); return cord ? L : Object.assign((k, ...a) => toned(k, { glow: [m, 'light'] }, () => L(k, ...a)), { foot: L.foot, boots: L.boots }) }
 /** Wool serge trousers, light shade: straight and roomy, bloused over leggings, or over the tall boots of the parachute troops and Rangers (tall). */
 export const woolTrousers = ({ m = 'panel', web = 'trim', shoe = 'frame', y = .98, fat = .02, cord, boots = {}, tall = false } = {}) => tall ? trousers({ m, fat, to: 1.44, puff: .08, boots: { m: shoe, lace: 'ink', ...boots }, wear: jumpBoots({ m: shoe }) }) : trousers({ m, fat, to: y - .06, puff: .07, boots: { m: shoe, cap: false, lace: 'ink', ...boots }, wear: leggings({ m: web, y, cord }) })
 
@@ -246,9 +280,10 @@ export function tieTape(k, S, y, { m = 'trim', w = 1.8, v = 1.35, high = null, y
 }
 /**
  * The jump jacket of 1942 as riggers made it stronger for Normandy: two breast pockets that slant down to the middle, two straight ones below, all with bulging sides and two press studs, a cloth belt with a buckle, loops on the shoulders, a deep pleat in the back, cuffs with two press studs, canvas on the elbows and around the lower pockets.
+ * plain: sleeves of fewer triangles, for a suit that is cut up by paint.
  */
-export const jumpJacket = ({ m = 'main', dark = 'panel', shirt = 'panel', stud = 'ink', fat = .05, long = 1.24, patchOn = null, flagOn = null } = {}) => {
-  const A = coats.feldbluse({ m })
+export const jumpJacket = ({ m = 'main', dark = 'panel', shirt = 'panel', stud = 'ink', fat = .05, long = 1.24, patchOn = null, flagOn = null, plain = false } = {}) => {
+  const A = plain ? plainSleeves({ m }) : coats.feldbluse({ m })
   return {
     upper(k, a, s, bent) { const S = A.upper(k, a, s, bent); if (dark) { patch(k, S, [[-a + .42, -.8], [-a + .34, 0], [-a + .42, .8], [-a - .1, .85], [-a - .155, .6], [-a - .155, -.6], [-a - .1, -.85]], dark, { id: s > 0 ? 61 : 62, d: .05, size: .3 }); pen(k, S, [[-a, -.8], [-a + .42, -.8], [-a + .42, .8], [-a, .8]], .018, { even: true, d: .035 }) } if (s > 0) patchOn?.(k, S); else flagOn?.(k, S); return S },
     fore(k, b, s, bent) {
@@ -315,8 +350,11 @@ export function pistolBelt(k, S, { m = 'trim', y = BELT, metal = 'metal', n = 7 
   k.one(() => { for (let i = 0; i < n * 2; i++) lay(k, S, y, around(S, y, (i < n ? 1 : -1) * (.075 + (i % n) * .4 / n)), () => { for (const q of [1.8, 0, -1.8]) k.at(0, q, 0, () => k.lathe([[.3, .02], [0, .03]], { axis: 'z', n: 6, m: 'ink' })) }, { off: .83 }) })
   lay(k, S, y, 0, () => { plate(k, [[-3.6, -2.9], [3.6, -2.9], [3.6, 2.9], [-3.6, 2.9]], 0, .5, metal, .1); plate(k, [[-2.2, -1.7], [2.2, -1.7], [2.2, 1.7], [-2.2, 1.7]], .4, .4, m, 0); box(k, 0, 0, .6, 1, 4.6, .8, metal, .1) }, { off: .8 })
 }
-/** The case for three long magazines of the .45 submachine gun: a plain canvas bag with a rounded flap and one snap, on the belt. */
-export const smgCase = (k, S, { m = 'rubber', at = .13, h = 26 } = {}) => hang(k, S, BELT + .16, around(S, BELT, at), () => { sack(k, 13.4, h, 6.4, { m, e: 5, top: .96, low: .96, n: 12 }); plate(k, [[-6.8, .7], [6.8, .7], [6.8, -5], [4, -7.6], [-4, -7.6], [-6.8, -5]], 6.2, .7, m, .15); snap(k, 0, -5.8, 6.9, { r: 1.2 }) }, { off: 1.0 })
+/** The pouch for three long magazines of the .45 submachine gun on the belt: three narrow cells side by side on one sheet of canvas, each with its own flap, pointed below, and a snap. */
+export const smgCase = (k, S, { m = 'rubber', at = .13, h = 27 } = {}) => hang(k, S, BELT + .2, around(S, BELT, at), () => {
+  plate(k, [[-7.5, .6], [7.5, .6], [7.5, -h], [-7.5, -h]], 0, .7, m, .15); box(k, 0, -.1, .3, 14, 1, 3, m, .3)
+  for (const x of [-4.75, 0, 4.75]) k.at(x, 0, .5, () => { sack(k, 4.4, h - .5, 3.1, { m, e: 4.5, top: .99, low: .97, n: 10 }); plate(k, [[-2.3, .5], [2.3, .5], [2.3, -5.4], [0, -8], [-2.3, -5.4]], 3.05, .55, m, .12); snap(k, 0, -5.3, 3.6, { r: 1.05 }) })
+}, { off: 1.0 })
 /** The pouch of the wire cutters of 1938: narrow, with a pointed flap, on the belt. */
 export const cutterPouch = (k, S, { m = 'trim', at = -.25 } = {}) => hang(k, S, BELT - .16, around(S, BELT, at), () => { wire(k); k.at(0, -.6, 0, () => { sack(k, 9, 21, 3.6, { m, e: 5, top: .98, low: .8, n: 10 }); plate(k, [[-4.7, .6], [4.7, .6], [4.7, -3.4], [0, -7], [-4.7, -3.4]], 3.5, .6, m, .15); snap(k, 0, -4.6, 4.1) }) }, { off: .9 })
 /** The hand axe of 1910, its head in a canvas cover on the belt, the handle down. */
@@ -398,34 +436,36 @@ export function bandolier(k, S, { m = 'trim', flip = false, d = 1.1, w = 9.6, n 
   const run = (a, b, h, th) => ribbon(k, a.map((_, i) => { const p = at(a[i], b[i], h), n1 = S.normal(S.to(mid(a[i])[0]), mid(a[i])[1]); return [p, n1] }), th * CM, .001, { m: 'ink' })
   for (let i = 1; i < n; i++) run([i / n, i / n, i / n], [-w * .42, 0, w * .42], .75, .28); for (let i = 0; i < n; i++) run([.08, .3, .5, .7, .92].map(q => (i + q) / n), [w * .2, w * .13, w * .11, w * .13, w * .2], deep + .55, .24)
 }
-/** The fragmentation grenade Mk 2 in centimetres, its middle at 0: deep blocks, the lever down its side, the ring. m: its body, top: the fuze. */
+/** The fragmentation grenade Mk 2 in centimetres, its middle at 0: cast iron cut into blocks by grooves both ways, five rows of eight, the lever down its side, the ring. m: its body, top: the fuze. */
 export const mk2 = (k, { m = 'rubber', top = 'metal' } = {}) => {
-  k.lathe([[0, -4.5], [1.5, -4.4], [2.5, -3], [2.9, -.6], [2.8, 1.2], [2.1, 3.2], [1.3, 4]], { n: 9, m, soft: true }); k.one(() => { for (const y of [-2.7, -1, .7, 2.3]) { const r = 2.95 - ((y + .4) * .36) ** 2 * .55; k.lathe([[r - .15, y - .22], [r + .1, y], [r - .15, y + .22]], { n: 9, m: 'ink' }) } })
-  k.lathe([[1.3, 3.8], [1.4, 5.6], [0, 5.8]], { n: 8, m: top }); k.tube([[.2, 6.1, 0], [2.3, 5.9, 0], [3.5, 3, 0], [3.7, -1.4, 0]], .5, { m: top, n: 4, step: 2 }); k.at(-1.6, 5, 1.2, () => k.lathe([[1.1, -.2], [1.5, 0], [1.1, .2]], { axis: 'z', n: 10, m: top }))
+  const R = [[-4.5, 1.3], [-3.3, 2.35], [-1.7, 2.85], [0, 2.95], [1.6, 2.65], [3.1, 1.95]], r = y => { let i = 0; while (i < 4 && R[i + 1][0] < y) i++; return lerp(R[i][1], R[i + 1][1], (y - R[i][0]) / (R[i + 1][0] - R[i][0])) }, at = (a, y, d) => [Math.sin(a) * (r(y) + d), y, Math.cos(a) * (r(y) + d)], n = 8, w = PI / n
+  k.lathe([[0, -4.5], ...R.map(([y, x]) => [x - .35, y]), [1.3, 4]], { n, m: 'ink' })
+  k.one(() => { k.lathe([[0, 0], [0, 0]], { m }); for (let j = 0; j < 5; j++) for (let i = 0; i < n; i++) { const a = i / n * 2 * PI + w, c = w * .84, y0 = R[j][0] + .12, y1 = R[j + 1][0] - .12, o = [at(a - c, y0, .1), at(a + c, y0, .1), at(a + c, y1, .1), at(a - c, y1, .1)], q = [at(a - w, y0 - .1, -.34), at(a + w, y0 - .1, -.34), at(a + w, y1 + .1, -.34), at(a - w, y1 + .1, -.34)]; k.quad(...o, unit([Math.sin(a), -.3 + .15 * j, Math.cos(a)])); for (let e = 0; e < 4; e++) { const f = (e + 1) % 4; k.quad(q[e], q[f], o[f], o[e]) } } })
+  k.lathe([[1.2, 3.3], [1.5, 3.7], [1.4, 5.6], [0, 5.8]], { n: 8, m: top }); k.tube([[.2, 6.1, 0], [2.3, 5.9, 0], [3.6, 3, 0], [3.8, -1.4, 0]], .5, { m: top, n: 4, step: 2 }); k.at(-1.6, 5, 1.2, () => k.lathe([[1.1, -.2], [1.5, 0], [1.1, .2]], { axis: 'z', n: 10, m: top }))
 }
 
 // ================================================================ badges for the shoulder: patchOn of a jacket. S is the upper arm. The slot glass is their clean colour: green, blue
 /** The Fourth Infantry Division: four green ivy leaves, one to each point of a khaki square that stands on its corner, their stems together in the middle. */
 export const ivy = (k, S, { cloth: c = 'trim', leaf = 'rubber', y = -.3, v = -PI / 2 } = {}) => {
-  const B = sewn(k, S, calm(S, y, v, 3.9, 3.9), v), L = [[0, .5], [.3, .9], [1.2, .75], [1.05, 1.5], [1.6, 2.0], [.95, 2.3], [.7, 2.75], [0, 3.95], [-.7, 2.75], [-.95, 2.3], [-1.6, 2.0], [-1.05, 1.5], [-1.2, .75], [-.3, .9]]
+  const B = sewn(k, S, y, v), L = [[0, .5], [.3, .9], [1.2, .75], [1.05, 1.5], [1.6, 2.0], [.95, 2.3], [.7, 2.75], [0, 3.95], [-.7, 2.75], [-.95, 2.3], [-1.6, 2.0], [-1.05, 1.5], [-1.2, .75], [-.3, .9]]
   B.area([[0, 4.7], [4.7, 0], [0, -4.7], [-4.7, 0]], c, .12); for (let i = 0; i < 4; i++) { const q = Math.cos(i * PI / 2), w = Math.sin(i * PI / 2), at = ([a, b]) => [a * q - b * w, a * w + b * q]; B.area(L.map(at), leaf, .2, { from: at([0, 1.9]) }); B.stroke([[0, .1], [0, 3.2]].map(at), .18, c, .26) }
 }
 /** The 82nd Airborne Division: two white letters A, back to back with round outer legs, in a blue disc on a red square; above it the bent blue tab with AIRBORNE. */
 export const allAmerican = (k, S, { red = 'panel', blue = 'glass', white = 'glow', y = -.3, v = -PI / 2 } = {}) => {
-  const B = sewn(k, S, calm(S, y, v, 2.1, 5.2), v), arc = (r, a, b, n, y0 = 0) => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(a, b, i / n); return [Math.sin(t) * r, y0 + Math.cos(t) * r] })
+  const B = sewn(k, S, y, v), arc = (r, a, b, n, y0 = 0) => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(a, b, i / n); return [Math.sin(t) * r, y0 + Math.cos(t) * r] })
   B.area([[-2.9, 3], [2.9, 3], [2.9, -3.1], [-2.9, -3.1]], red, .12); B.area(arc(2.15, 0, 2 * PI, 18).slice(0, -1), blue, .2)
   for (const e of [1, -1]) { B.stroke([[.3 * e, 1.6], [.3 * e, -1.7]], .34, white, .28); B.stroke([[.3 * e, 1.55], [.8 * e, 1.4], [1.25 * e, .95], [1.52 * e, .3], [1.58 * e, -.4], [1.42 * e, -1.1]], .36, white, .28); B.stroke([[.3 * e, -.25], [1.55 * e, -.25]], .32, white, .28) }
   B.area([...arc(10.0, -.31, .31, 6, -4.9), ...arc(8.3, .31, -.31, 6, -4.9)], blue, .12, { from: [0, 4.25] }); B.text('AIRBORNE', 0, 4.25, 1.05, white, .2, { bend: 9.15, w: .56, gap: .2, thick: .2 })
 }
 /** The flag of the landing on the right sleeve S: 13 stripes and 48 stars, the stars to the rear, as it was then (never turned around as today). */
 export const sleeveFlag = (k, S, { red = 'panel', white = 'glow', blue = 'glass', y = -.36, v = -PI / 2 } = {}) => {
-  const w = 11, h = 7, r = h / 13, top = 3.77 / 2, B = sewn(k, S, calm(S, y + .1, v, top, top, true) - (h / 2 - top) * CM, v, { flip: true })
+  const w = 11, h = 7, r = h / 13, B = sewn(k, S, y, v, { flip: true })
   B.area([[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2]], white, .12); for (let i = 0; i < 13; i += 2) { const q = h / 2 - r * (i + .5), x = i < 7 ? -w / 2 + 4.4 : -w / 2; B.stroke([[x, q], [w / 2, q]], r, red, .28) }
   B.area([[-w / 2, h / 2], [-w / 2 + 4.6, h / 2], [-w / 2 + 4.6, h / 2 - r * 7], [-w / 2, h / 2 - r * 7]], blue, .28); for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) { const x = -w / 2 + .38 + j * .55, q = h / 2 - .36 - i * .61; B.area([[x, q + .17], [x + .17, q], [x, q - .17], [x - .17, q]], white, .36) }
 }
-/** The blue diamond of the Rangers with RANGERS and its edge in gold. */
-export const rangers = (k, S, { blue = 'glass', gold = 'glow', y = -.3, v = -PI / 2 } = {}) => {
-  const B = sewn(k, S, calm(S, y, v, 2.5, 2.5), v), d = (a, b, m, q) => B.area([[-a, 0], [0, -b], [a, 0], [0, b]], m, q); d(5.1, 3.2, gold, .12); d(4.35, 2.65, blue, .2); B.text('RANGERS', 0, 0, 1.25, gold, .28, { w: .54, gap: .22, thick: .2 })
+/** The blue diamond of the Rangers with RANGERS and its edge in gold. gold: a slot, its light tone is taken (an orange gives a gold). */
+export const rangers = (k, S, { blue = 'glass', gold = 'trim', y = -.3, v = -PI / 2 } = {}) => {
+  const B = sewn(k, S, y, v), d = (a, b, m, q) => B.area([[-a, 0], [0, -b], [a, 0], [0, b]], m, q), lit = fn => toned(k, { [gold]: [gold, 'light'] }, fn); lit(() => d(5.1, 3.2, gold, .12)); d(4.35, 2.65, blue, .2); lit(() => B.text('RANGERS', 0, 0, 1.25, gold, .28, { w: .54, gap: .22, thick: .2 }))
 }
 /** The one chevron of a private first class, khaki on dark cloth, worn on both arms: rankOn of a jacket. */
 export const chevron = (k, S, { m = 'trim', dark = 'ink', y = -.82, v = -PI / 2 } = {}) => { const B = sewn(k, S, y, v), V = (w, o) => [[-w, -1.5 + o], [0, 1.5 + o], [w, -1.5 + o]]; B.stroke(V(4.0, 0), 2.0, dark, .12); B.stroke(V(3.7, .05), .85, m, .2) }
